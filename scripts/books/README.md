@@ -59,6 +59,12 @@ The model to copy for a new book is `scripts/books/data/book-the-east-asian-mira
   Lead with learning, skill and the future.
 - **Neutral.** No political stance from any side. For books on politics, power, a country's system or its
   leaders: report the author's argument as the author's, give the main criticisms, take no side.
+- **Plain language for technical books.** Textbooks and specialist titles are explained simply, with everyday
+  examples; a reader with no background must be able to follow.
+- **Old books, today's use.** For a classic, name the latest authoritative edition and say plainly which of its
+  ideas still hold today and which have been overtaken.
+- **Author's view apart from ours.** In political-economy and philosophy titles especially, what the author argues
+  and what Ditoman thinks are kept in separate, clearly labelled sections.
 - **No financial advice.** No buy/sell signals, no price predictions, no disclaimer line.
 - **Wording.** Brand is always «دیتومان». Never «زیر فشار» or «نشان بدهی». Persian digits in Persian text.
   Never the founders' names or "OBSERVIANDA". No asterisks anywhere except `**bold**` pairs, which the

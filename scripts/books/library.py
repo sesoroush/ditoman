@@ -92,12 +92,12 @@ def refresh():
     more = "" if n >= 100 else f" فعلاً {fa_num(n)} کتاب در {fa_num(k)} حوزه فهرست شده و بقیه‌ی حوزه‌ها به‌زودی اضافه می‌شود."
     more_en = "" if n >= 100 else f" So far {n} books in {k} fields are listed; the remaining fields follow soon."
     fa_lib = (f'<h3><span class="check-number">2.</span> {e(cat["title_fa"])}</h3>\n'
-              f"<p>کتابخانه‌ی دیتومان: صد کتاب در ده حوزه، از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه و اقتصاد سیاسی.{more} "
+              f"<p>کتابخانه‌ی دیتومان: صد کتاب در ده حوزه، از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان.{more} "
               "هر روز خلاصه‌ی یک کتاب در کانال دیتومان منتشر می‌شود؛ کارت‌هایی که برچسب «خلاصه آماده است» دارند به صفحه‌ی خلاصه‌ی کامل می‌روند.</p>\n"
               f"{CSS}\n{grid(cat, ready, False)}\n"
               "<blockquote>کارت‌ها طراحی دیتومان‌اند، نه جلد اصلی کتاب‌ها. عنوان فارسی، ترجمه‌ی دیتومان از عنوان اصلی است و ممکن است با نام ترجمه‌های منتشرشده در ایران فرق داشته باشد. این فهرست انتخاب تحریریه است، نه رتبه‌بندی فروش.</blockquote>")
     en_lib = (f'<h3><span class="check-number">2.</span> {e(cat["title_en"])}</h3>\n'
-              f"<p>The Ditoman library: one hundred books in ten fields, from crypto and fintech to economics, investing, development and political economy.{more_en} "
+              f"<p>The Ditoman library: one hundred books in ten fields, from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy.{more_en} "
               "One book summary goes out on the Ditoman channel every day; cards marked “Summary ready” open the full summary.</p>\n"
               f"{grid(cat, ready, True)}\n"
               "<blockquote>The cards are Ditoman designs, not the books' jackets. The list is an editorial selection, not a sales ranking.</blockquote>")
