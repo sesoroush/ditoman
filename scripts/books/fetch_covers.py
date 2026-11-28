@@ -46,6 +46,21 @@ def good(data, min_w=260):
     return im.convert("RGB")
 
 
+def is_cover(im):
+    """False for the grey "no image" placeholder and for scans of an inside page (paper and text, almost no contrast).
+
+    Measured on reviewed images: every refused one had no colour and a luminance spread under 22; every real
+    jacket, even a nearly white one, had a spread of 29 or more.
+    """
+    small = im.convert("RGB").resize((60, 90))
+    px = [small.getpixel((x, y)) for y in range(90) for x in range(60)]
+    plain = sum(1 for r, g, b in px if max(r, g, b) - min(r, g, b) < 30) / len(px)
+    lum = [(r + g + b) / 3 for r, g, b in px]
+    mean = sum(lum) / len(lum)
+    spread = (sum((v - mean) ** 2 for v in lum) / len(lum)) ** 0.5
+    return not (plain > 0.985 and spread < 25)
+
+
 def surname(authors):
     first = re.split(r",| et al| and |&", authors)[0].strip()
     if first.lower() in ("world bank", "the core team"):
@@ -53,17 +68,19 @@ def surname(authors):
     return first.split()[-1] if first else ""
 
 
-def by_isbn(book):
+def by_isbn(book, skip=()):
     """Exact edition first: the ISBNs listed for the book in the catalog."""
     for isbn in book.get("isbn", []):
-        data = get(f"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false", tries=1)
+        data = None if f"ol-isbn:{isbn}" in skip else get(f"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false", tries=1)
         im = good(data) if data else None
-        if im:
+        if im and is_cover(im):
             return im, {"source": "openlibrary-isbn", "id": isbn, "title": book["en"], "author": book["authors_en"], "year": book["year"]}
         for zoom in (3, 2):
+            if f"gb-isbn:{isbn}" in skip:
+                break
             data = get(f"https://books.google.com/books/content?vid=ISBN{isbn}&printsec=frontcover&img=1&zoom={zoom}", tries=1)
             im = good(data, 300) if data else None
-            if im:
+            if im and is_cover(im):
                 return im, {"source": "googlebooks-isbn", "id": isbn, "zoom": zoom, "title": book["en"], "author": book["authors_en"], "year": book["year"]}
     return None
 
@@ -77,14 +94,14 @@ def open_library(book, skip=()):
     if not raw:
         return None
     want = norm(book["en"])
-    docs = [d for d in json.loads(raw).get("docs", []) if d.get("cover_i") and d["cover_i"] not in skip]
+    docs = [d for d in json.loads(raw).get("docs", []) if d.get("cover_i") and f"ol-id:{d['cover_i']}" not in skip]
     exact = [d for d in docs if norm(d.get("title", "")) == want]
     if a:  # a looser title match is only trusted when the author matches too
         exact = exact or [d for d in docs if norm(d.get("title", "")).startswith(want) and a.lower() in " ".join(d.get("author_name") or []).lower()]
     for d in sorted(exact, key=lambda d: -d.get("edition_count", 0))[:6]:
         data = get(f"https://covers.openlibrary.org/b/id/{d['cover_i']}-L.jpg")
         im = good(data) if data else None
-        if im:
+        if im and is_cover(im):
             return im, {"source": "openlibrary", "id": d["cover_i"], "title": d.get("title"),
                         "author": (d.get("author_name") or [""])[0], "year": d.get("first_publish_year")}
     return None
@@ -101,15 +118,15 @@ def main():
             continue
         if (log.get(b["slug"]) or {}).get("needs_manual") and not only:
             continue  # already tried and reviewed: waits for an image placed by hand
-        skip = set((log.get(b["slug"]) or {}).get("rejected_ids", []))
-        found = by_isbn(b) or open_library(b, skip)
+        skip = set((log.get(b["slug"]) or {}).get("rejected", []))   # sources already reviewed and refused
+        found = by_isbn(b, skip) or open_library(b, skip)
         if not found:
-            log[b["slug"]] = {"source": None, "rejected_ids": sorted(skip)}
+            log[b["slug"]] = {"source": None, "rejected": sorted(skip), "needs_manual": True}
             print("MISSING", b["n"], b["en"])
             continue
         im, meta = found
         im.save(dest, "JPEG", quality=92)
-        meta.update(w=im.width, h=im.height)
+        meta.update(w=im.width, h=im.height, rejected=sorted(skip))
         log[b["slug"]] = meta
         print("ok", b["n"], b["en"], "|", meta["source"], meta["title"], im.size)
         time.sleep(1)
