@@ -99,6 +99,8 @@ def main():
         dest = OUT / f"{b['slug']}.jpg"
         if dest.exists() or (only and b["slug"] not in only):
             continue
+        if (log.get(b["slug"]) or {}).get("needs_manual") and not only:
+            continue  # already tried and reviewed: waits for an image placed by hand
         skip = set((log.get(b["slug"]) or {}).get("rejected_ids", []))
         found = by_isbn(b) or open_library(b, skip)
         if not found:
