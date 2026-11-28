@@ -10,7 +10,7 @@ One summary goes to Telegram every day at 10:00 Tehran, picked at random from th
 |---|---|
 | `data/books/catalog.json` | The list: number, slug, field, titles, authors, year, one-line notes |
 | `data/books/state.json` | Per slug: `prepared` date (page is on the site) and `posted` date (went to Telegram) |
-| `data/books/covers.json` | Which jacket image was fetched for each book; `"rejected": true` = wrong image, do not use |
+| `data/books/covers.json` | Which jacket image was fetched for each book. `"reviewed": true` = checked by eye and usable; `"needs_manual": true` = no usable image found, Soroush sends one. An image he sends goes to `assets/books/<slug>.jpg` with `{"source": "supplied by Soroush", "reviewed": true}` |
 | `assets/books/<slug>.jpg` | The book's real jacket. A banner is never made without it |
 | `scripts/books/data/<slug>/` | The summary's text: `meta.json`, `fa.md`, `en.md`, `telegram.md` |
 | `scripts/books/build.py` | Text + jacket → `<slug>.html`, `social/<slug>/*`, library on `books.html` |

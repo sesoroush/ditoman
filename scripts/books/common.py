@@ -45,8 +45,10 @@ def book(slug):
 
 
 def jacket_ok(slug):
-    """A jacket exists and was not rejected at review."""
-    return (ROOT / "assets" / "books" / f"{slug}.jpg").exists() and not (load(COVERS, {}).get(slug) or {}).get("rejected")
+    """A jacket exists and was checked by eye (covers.json: "reviewed": true) or was sent by Soroush."""
+    entry = load(COVERS, {}).get(slug) or {}
+    seen = entry.get("reviewed") or str(entry.get("source") or "").startswith("supplied")
+    return (ROOT / "assets" / "books" / f"{slug}.jpg").exists() and bool(seen)
 
 
 def telegram_text(slug, meta):
