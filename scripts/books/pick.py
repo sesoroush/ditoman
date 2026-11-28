@@ -6,7 +6,9 @@
   python3 scripts/books/pick.py status        counts, and the books still waiting for a jacket
 Prints one slug per line (nothing if none is left).
 """
-import random, sys
+import random, signal, sys
+
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `pick.py status | head -1` must not raise
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from common import DATA, ROOT, STATE, catalog, jacket_ok, load  # noqa: E402
