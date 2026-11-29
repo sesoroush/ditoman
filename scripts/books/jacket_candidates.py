@@ -7,7 +7,7 @@ session) can look at them and copy the right one to assets/books/<slug>.jpg, mar
 data/books/covers.json, and delete the candidates folder.
 
 data/books/jacket-candidates.json:
-  {"<slug>": {"isbns": ["978…", …], "urls": ["https://…jpg", …], "pdf": ["https://…pdf"]}, …}
+  {"<slug>": {"isbns": ["978…", …], "urls": ["https://…jpg", …], "pdf": ["https://…pdf"], "landscape": false}, …}
 The ISBNs in the catalog are always tried too. "pdf": the book's own PDF, whose first page is its cover.
 """
 import io, json, pathlib, subprocess, sys, tempfile
@@ -37,14 +37,17 @@ def isbn_urls(isbn):
     return urls
 
 
-def accept(data):
+def accept(data, landscape=False):
     try:
         im = Image.open(io.BytesIO(data))
         im.load()
     except Exception:  # noqa: BLE001
         return None
     w, h = im.size
-    if w < 200 or h < w * 1.05 or h > w * 2.2:     # 1x1 "not found" gifs, banners, spreads
+    if landscape:                                   # a few books (Wiley's FINTECH series) are wider than tall
+        if w < 300 or not (w * 0.6 <= h <= w * 0.95):
+            return None
+    elif w < 200 or h < w * 1.05 or h > w * 2.2:   # 1x1 "not found" gifs, banners, spreads
         return None
     im = im.convert("RGB")
     return im if is_cover(im) else None
@@ -92,7 +95,7 @@ def main():
             data = get(url, tries=1, quiet=not debug)
             if not data:
                 continue
-            im = accept(data)
+            im = accept(data, spec.get("landscape", False))
             if not im:
                 if debug:
                     try:
