@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Against the Gods | Ditoman</title>
+<meta name="description" content="Peter Bernstein tells how people learned to measure the future: from Renaissance gaming tables and the letters of Pascal and Fermat to the bell curve, the portfolio and the errors of the" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-against-the-gods.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-against-the-gods.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-against-the-gods.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-against-the-gods.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Against the Gods | Ditoman" />
+<meta property="og:description" content="Peter Bernstein tells how people learned to measure the future: from Renaissance gaming tables and the letters of Pascal and Fermat to the bell curve, the portfolio and the errors of the" />
+<meta property="og:url" content="https://ditoman.com/book-against-the-gods.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-against-the-gods.en.html#page",
+   "url": "https://ditoman.com/book-against-the-gods.en.html",
+   "name": "Book Summary: Against the Gods | Ditoman",
+   "description": "Peter Bernstein tells how people learned to measure the future: from Renaissance gaming tables and the letters of Pascal and Fermat to the bell curve, the portfolio and the errors of the",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Against the Gods",
+     "item": "https://ditoman.com/book-against-the-gods.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-against-the-gods/card.webp" srcset="social/book-against-the-gods/card.webp 900w, social/book-against-the-gods/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Against the Gods" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-against-the-gods/en-card.webp" srcset="social/book-against-the-gods/en-card.webp 900w, social/book-against-the-gods/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Against the Gods" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «در برابر خدایان»؛ ده درس از تاریخ علم ریسک</h1>
+<h1 lang="en">Book summary: Against the Gods, ten lessons from the story of risk</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">پیتر برنستاین روایت می‌کند که بشر چطور یاد گرفت آینده را بسنجد: از قمارخانه‌های رنسانس و نامه‌های پاسکال و فرما تا منحنی زنگی، سبد سرمایه‌گذاری و خطاهای ذهن.</p>
+<p class="subtitle" lang="en">Peter Bernstein tells how people learned to measure the future: from Renaissance gaming tables and the letters of Pascal and Fermat to the bell curve, the portfolio and the errors of the mind.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹۹۶</b><b lang="en">1996</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۹ فصل</b><b lang="en">19 chapters</b><span lang="fa">در پنج دوره‌ی تاریخی</span><span lang="en">in five historical periods</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Against the Gods: The Remarkable Story of Risk</td></tr><tr><td>ترجمه‌ی عنوان</td><td>در برابر خدایان؛ داستان شگفت‌انگیز ریسک</td></tr><tr><td>نویسنده</td><td>پیتر ال. برنستاین، مشاور اقتصادی سرمایه‌گذاران نهادی و سردبیر بنیان‌گذار The Journal of Portfolio Management</td></tr><tr><td>ناشر</td><td>John Wiley &amp; Sons</td></tr><tr><td>انتشار</td><td>۱۹۹۶</td></tr><tr><td>آخرین ویراست</td><td>متن همان ۱۹۹۶ است؛ چاپ جلدنرم آن در ۱۹۹۸ منتشر شد</td></tr><tr><td>حجم</td><td>حدود ۴۰۰ صفحه، ۱۹ فصل در پنج دوره‌ی تاریخی</td></tr><tr><td>موضوع</td><td>بشر چطور یاد گرفت ریسک را بفهمد، اندازه بگیرد و مدیریت کند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> به روایت برنستاین، مرز دنیای جدید و قدیم جایی است که آدم‌ها پذیرفتند آینده فقط بازیچه‌ی بخت نیست و می‌شود احتمال‌هایش را سنجید و بر اساس آن انتخاب کرد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن فهرست فصل‌ها و معرفی ناشر، نقد پیتر فورچون در نشریه‌ی بانک فدرال رزرو بوستون (۱۹۹۷) و نقدهای Kirkus و Publishers Weekly است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>«در برابر خدایان» تاریخ یک ایده است: ریسک. کتاب از دنیای باستان شروع می‌کند، به ریاضی‌دانان رنسانس و قرن هفدهم می‌رسد و با بازارهای مالی دهه‌ی ۱۹۹۰ تمام می‌شود.</p>
+<p>کتاب پنج بخش دارد که هر کدام یک دوره است: تا ۱۲۰۰، از ۱۲۰۰ تا ۱۷۰۰، از ۱۷۰۰ تا ۱۹۰۰، از ۱۹۰۰ تا ۱۹۶۰، و بخش پایانی درباره‌ی نبود قطعیت.</p>
+<p>قهرمان‌های داستان آدم‌ها هستند: یک پزشکِ قمارباز، دو ریاضی‌دان که با هم نامه‌نگاری می‌کردند، یک خانواده‌ی پر از نابغه، یک دانشجوی دکتری که به سبد سهام فکر می‌کرد، و دو روان‌شناس.</p>
+<p>سراغش رفتیم چون هر تصمیم مالی، از پس‌انداز تا راه انداختن یک کسب‌وکار، تصمیمی درباره‌ی ریسک است. فهمیدن اینکه ابزارهای سنجش ریسک از کجا آمده‌اند، کمک می‌کند بدانیم کجا به آن‌ها تکیه کنیم و کجا نه.</p>
+<p>کتاب مال ۱۹۹۶ است. تاریخی که روایت می‌کند کهنه نمی‌شود، اما بخش بازارهای مالی‌اش پیش از بحران‌های بزرگ بعدی نوشته شده است.</p>
+<h3><span class="check-number">3.</span> ده درس از تاریخ علم ریسک</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ساختار کتاب و نقدهای آن است، نه نقل مستقیم از کتاب.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. ریسک یعنی انتخاب، نه سرنوشت</strong></p>
+<p>حرف اصلی برنستاین این است: تا وقتی آدم‌ها آینده را فقط خواست نیروهای بیرون از خود می‌دانستند، چیزی برای مدیریت کردن وجود نداشت. دنیای جدید از جایی شروع شد که آینده به موضوع محاسبه و انتخاب تبدیل شد.</p>
+<p>بیمه، سرمایه‌گذاری، مهندسی پل و آزمایش دارو همه روی همین فکر ساخته شده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> نمی‌توانیم آینده را بدانیم، اما می‌توانیم برایش آماده‌تر باشیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. بدون عدد، سنجشی در کار نبود</strong></p>
+<p>فصل‌های اول می‌پرسند چرا یونانی‌ها با آن‌همه هوش، نظریه‌ی احتمال نساختند. بخشی از پاسخ کتاب ابزار است: با عددنویسی رومی حساب کردن سخت بود. تا قرن سیزدهم، عددنویسی هندی‌عربی، جبر و حسابداری به اروپا رسیده بود و زمینه آماده شد.</p>
+<p>در معرفی کتاب، نام عمر خیام هم میان چهره‌های این داستان آمده است.</p>
+<p><strong>نکته‌ی درس:</strong> ابزار فکر کردن، مرز فکر کردن را تعیین می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. قمار، آزمایشگاه احتمال بود</strong></p>
+<p>علم احتمال از میز بازی شروع شد. جیرولامو کاردانو، پزشک ایتالیایی قرن شانزدهم که خودش اهل قمار بود، از نخستین کسانی بود که شانس را با عدد نوشت.</p>
+<p>در ۱۶۵۴ پاسکال و فرما در نامه‌هایشان مسئله‌ای قدیمی را حل کردند: اگر یک بازی نیمه‌کاره بماند، پولِ وسط را چطور باید منصفانه تقسیم کرد؟ پاسخ آن‌ها پایه‌ی نظریه‌ی احتمال شد.</p>
+<p><strong>نکته‌ی درس:</strong> برای اولین بار می‌شد درباره‌ی چیزی که هنوز رخ نداده، با عدد حرف زد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. از نمونه به کل</strong></p>
+<p>یاکوب برنولی پرسید: اگر همه‌ی موارد را ندیده‌ایم، با دیدن بخشی از آن‌ها چقدر می‌توانیم مطمئن باشیم؟ به نوشته‌ی Publishers Weekly، روش‌های نمونه‌گیری او امروز پشت کارهایی مثل آزمایش داروی تازه است.</p>
+<p>توماس بیز هم، که مقاله‌اش در ۱۷۶۴ پس از مرگش منتشر شد، نشان داد چطور با رسیدن اطلاعات تازه، برآورد قبلی‌مان را اصلاح کنیم.</p>
+<p><strong>نکته‌ی درس:</strong> هر برآوردی موقت است؛ با داده‌ی تازه باید به‌روزش کرد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-how-to-lie-with-statistics.en.html" style="color:#57D9C7">خلاصه کتاب «چگونه با آمار دروغ بگوییم»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. ارزش یک مبلغ برای همه یکی نیست</strong></p>
+<p>دانیل برنولی نکته‌ای را دید که ریاضیِ خالص نمی‌دید: آدم‌ها دنبال بیشترین مبلغ مورد انتظار نیستند. یک میلیون برای کسی که هیچ ندارد خیلی بیشتر می‌ارزد تا برای کسی که صد میلیون دارد.</p>
+<p>پس یک شرط‌بندیِ یکسان می‌تواند برای یک نفر معقول و برای دیگری بی‌احتیاطی باشد.</p>
+<p><strong>نکته‌ی درس:</strong> ریسک فقط احتمال نیست؛ این هم هست که اگر بد پیش برود، چقدر به ما آسیب می‌زند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson23.en.html" style="color:#57D9C7">چقدر پول باید همیشه در دسترس باشد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. منحنی زنگی و بازگشت به میانگین</strong></p>
+<p>در ۱۷۳۳ دوموآور توزیع نرمال را پیدا کرد: بیشترِ نتیجه‌ها نزدیک میانگین جمع می‌شوند و هر چه دورتر برویم کمیاب‌تر می‌شوند. همان شکل معروف زنگ.</p>
+<p>در ۱۸۷۷ فرانسیس گالتون بازگشت به میانگین را نشان داد: نتیجه‌های خیلی خوب یا خیلی بد معمولاً با نتیجه‌های معمولی‌تر دنبال می‌شوند.</p>
+<p><strong>نکته‌ی درس:</strong> بعد از یک دوره‌ی استثنایی، انتظار دوره‌ی معمولی‌تر عاقلانه‌تر است تا انتظار تکرار استثنا.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. ریسک با نبود قطعیت یکی نیست</strong></p>
+<p>بخش چهارم کتاب به قرن بیستم می‌رسد و به شک. به نوشته‌ی Kirkus، کینز نبود قطعیت را اصلِ واقعیِ کار دنیا می‌دانست: خیلی وقت‌ها اصلاً احتمال‌ها را نمی‌دانیم که بخواهیم حساب کنیم.</p>
+<p>انداختن تاس ریسک است، چون احتمال‌ها معلوم است. آینده‌ی یک کسب‌وکار تازه نبود قطعیت است.</p>
+<p><strong>نکته‌ی درس:</strong> عدد دقیق روی کاغذ به معنی دانستن دقیق آینده نیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. همه‌ی تخم‌مرغ‌ها در یک سبد نه</strong></p>
+<p>در ۱۹۵۲ هری مارکوویتز مقاله‌ی «انتخاب سبد» را منتشر کرد. حرفش ساده اما تازه بود: ریسک یک دارایی را نباید تنها سنجید؛ باید دید کنار بقیه‌ی دارایی‌ها چه می‌کند.</p>
+<p>دو دارایی پرنوسان که با هم بالا و پایین نمی‌روند، کنار هم سبدی آرام‌تر می‌سازند.</p>
+<p><strong>نکته‌ی درس:</strong> تنوع‌بخشی رایگان‌ترین ابزار مدیریت ریسک است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson18.en.html" style="color:#57D9C7">طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. ما همیشه عاقلانه حساب نمی‌کنیم</strong></p>
+<p>بخش پایانی به دانیل کانمن و آموس تورسکی می‌رسد. آن‌ها نشان دادند درد ضرر برای ما سنگین‌تر از لذت سودِ هم‌اندازه است، و پول را در ذهنمان در «حساب»های جدا می‌گذاریم.</p>
+<p>به نوشته‌ی پیتر فورچون، برنستاین در این بحث میانه را می‌گیرد: ما عاقلیم، اما تا یک جایی.</p>
+<p><strong>نکته‌ی درس:</strong> شناختن خطاهای ذهن خودمان، بخشی از مدیریت ریسک است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">خلاصه کتاب «تفکر، سریع و کند»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. ابزار ریسک خودش می‌تواند ریسک بسازد</strong></p>
+<p>دو فصل آخر درباره‌ی ابزارهای مشتقه و حدِ مدل‌هاست. فرمول قیمت‌گذاری اختیار معامله در ۱۹۷۳ راه را برای بازاری بزرگ باز کرد که کارش جابه‌جا کردن ریسک است: از کسی که آن را نمی‌خواهد به کسی که حاضر است بپذیرد.</p>
+<p>اما برنستاین کتاب را با هشدار تمام می‌کند. مدل‌ها از گذشته ساخته می‌شوند و دنیا گاهی کاری می‌کند که در گذشته نکرده است.</p>
+<p><strong>نکته‌ی درس:</strong> خطرناک‌ترین لحظه وقتی است که فکر می‌کنیم ریسک را کاملاً اندازه گرفته‌ایم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson10.en.html" style="color:#57D9C7">چرا قیمت یک‌دفعه می‌ریزد؟</a></p>
+<h3><span class="check-number">4.</span> خط زمانی ریسک در یک جدول</h3>
+<div class="tw"><table><tr><th>سال</th><th>چه کسی</th><th>چه چیزی</th></tr><tr><td>قرن ۱۳</td><td>اروپا</td><td>عددنویسی هندی‌عربی، جبر و حسابداری جا می‌افتد</td></tr><tr><td>قرن ۱۶</td><td>کاردانو</td><td>نخستین تلاش‌ها برای نوشتن شانس با عدد</td></tr><tr><td>۱۶۵۴</td><td>پاسکال و فرما</td><td>حل مسئله‌ی تقسیم بازی نیمه‌کاره؛ پایه‌ی نظریه‌ی احتمال</td></tr><tr><td>۱۷۳۳</td><td>دوموآور</td><td>توزیع نرمال (منحنی زنگی)</td></tr><tr><td>قرن ۱۸</td><td>دانیل برنولی</td><td>مطلوبیت: ارزش پول برای همه یکی نیست</td></tr><tr><td>۱۷۶۴</td><td>بیز</td><td>اصلاح برآورد با اطلاعات تازه</td></tr><tr><td>۱۸۷۷</td><td>گالتون</td><td>بازگشت به میانگین</td></tr><tr><td>۱۹۵۲</td><td>مارکوویتز</td><td>انتخاب سبد و تنوع‌بخشی</td></tr><tr><td>۱۹۷۳</td><td>بلک و شولز</td><td>قیمت‌گذاری اختیار معامله</td></tr></table></div>
+<p style="color:#9fb6b9">تاریخ‌ها از نقد پیتر فورچون در نشریه‌ی بانک فدرال رزرو بوستون گرفته شده است.</p>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>خواننده‌ی ایرانی با نبود قطعیت غریبه نیست. برای همین درس هفتم شاید مهم‌ترین درس باشد: بخش بزرگی از چیزهایی که با آن‌ها سروکار داریم «ریسکِ قابل‌محاسبه» نیست. در چنین وضعی، حاشیه‌ی امن از پیش‌بینی دقیق مهم‌تر است.</p>
+<p>درس پنجم همین را به زبان ساده می‌گوید: پیش از هر تصمیم بپرسیم «اگر بد پیش برود، تاب می‌آورم؟». پس‌اندازِ در دسترس برای روز سخت، پاسخ عملی به همین پرسش است.</p>
+<p>درس هشتم برای پس‌انداز و برای کار است. تنوع فقط برای دارایی نیست. کسب‌وکاری که یک مشتری دارد و آدمی که یک مهارت دارد، هر دو همه‌ی تخم‌مرغ‌ها را در یک سبد گذاشته‌اند.</p>
+<p>و درس اول امید می‌دهد: ریسک دشمن نیست. همه‌ی پیشرفت‌ها حاصل کسانی است که ریسک را سنجیدند و بعد قدم برداشتند، نه کسانی که از آن فرار کردند یا چشم‌بسته به استقبالش رفتند.</p>
+<p>این‌ها اصول فکر کردن است، نه توصیه به خرید یا فروش چیزی.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>فشرده و پرجزئیات:</strong> Kirkus کتاب را خواندنی اما «فشرده» توصیف می‌کند. در نقدهایی که ما دیدیم، ایراد جدی‌تری به آن نگرفته بودند و بیشترشان ستایش بود؛ پس نقدهای بعدی از نگاه خود ماست</li>
+</ul>
+<ul>
+<li><strong>داستان مردان بزرگ اروپا:</strong> کتاب تاریخ را از راه زندگی چند نابغه روایت می‌کند و بیشتر در اروپا و آمریکا می‌گذرد. سهم دیگران، جز در بحث عددنویسی، کم‌رنگ است</li>
+</ul>
+<ul>
+<li><strong>از دریچه‌ی بازار مالی:</strong> نویسنده اهل سرمایه‌گذاری است و نیمه‌ی دوم کتاب بیشتر درباره‌ی بازارهاست. ریسک در سلامت، مهندسی یا محیط زیست کمتر دیده می‌شود</li>
+</ul>
+<ul>
+<li><strong>پیش از بحران‌های بعدی نوشته شده:</strong> کتاب مال ۱۹۹۶ است. بحران مالی ۲۰۰۸ و بحث‌های پس از آن درباره‌ی حد مدل‌های ریسک در آن نیست؛ هرچند هشدار فصل آخر با همان بحث‌ها هم‌جهت است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما فهرست فصل‌ها، معرفی ناشر و چند نقد را مبنا گذاشته‌ایم، نه متن کامل را. مثال‌های ساده‌ی هر درس از ماست</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند مفاهیمی مثل احتمال، میانگین و تنوع‌بخشی از کجا آمده‌اند</li>
+</ul>
+<ul>
+<li>سرمایه‌گذار و مدیری که با مدل‌های ریسک کار می‌کند و می‌خواهد حد آن‌ها را بشناسد</li>
+</ul>
+<ul>
+<li>دانشجوی آمار، اقتصاد و مالی که تاریخ رشته‌اش را به زبان داستان می‌خواهد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب دو چیز را با هم می‌گوید. اول اینکه سنجیدن ریسک یکی از بزرگ‌ترین دستاوردهای فکری بشر است. دوم اینکه هیچ سنجشی کامل نیست. کسی که هر دو را با هم نگه دارد، نه از آینده می‌ترسد و نه به عددها بیش از اندازه تکیه می‌کند.</p>
+<p><strong>پرسش پایانی:</strong> در آخرین تصمیم مالی مهمت، با ریسک روبه‌رو بودی یا با نبود قطعیت؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson23.en.html">چقدر پول باید همیشه در دسترس باشد؟</a></li><li><a href="lesson18.en.html">طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟</a></li><li><a href="book-thinking-fast-and-slow.en.html">خلاصه کتاب «تفکر، سریع و کند»</a></li><li><a href="book-the-intelligent-investor.en.html">خلاصه کتاب «سرمایه‌گذار هوشمند»</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.bostonfed.org/publications/regional-review/1997/spring/book-review-against-the-gods.aspx" target="_blank" rel="noopener">Federal Reserve Bank of Boston, Regional Review: book review of Against the Gods by Peter Fortune (1997)</a></li><li><a href="https://www.kirkusreviews.com/book-reviews/peter-l-bernstein/against-the-gods/" target="_blank" rel="noopener">Kirkus Reviews: Against the Gods</a></li><li><a href="https://www.publishersweekly.com/9780471121046" target="_blank" rel="noopener">Publishers Weekly: Against the Gods, The Remarkable Story of Risk</a></li><li><a href="https://www.powells.com/book/against-the-gods-the-remarkable-story-of-risk-9780471121046/1-22" target="_blank" rel="noopener">Powell's Books: Against the Gods (publisher's synopsis, author note and table of contents)</a></li><li><a href="https://fourmilab.ch/documents/reading_list/indices/book_644.html" target="_blank" rel="noopener">Fourmilab reading list: review by John Walker (1998 paperback)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Against the Gods: The Remarkable Story of Risk</td></tr><tr><td>Author</td><td>Peter L. Bernstein, economic consultant to institutional investors and founding editor of The Journal of Portfolio Management</td></tr><tr><td>Publisher</td><td>John Wiley &amp; Sons</td></tr><tr><td>Published</td><td>1996</td></tr><tr><td>Latest edition</td><td>The text is that of 1996; the paperback followed in 1998</td></tr><tr><td>Length</td><td>About 400 pages, 19 chapters in five historical periods</td></tr><tr><td>Subject</td><td>How people learned to understand, measure and manage risk</td></tr></table></div>
+<p><strong>The idea in one line:</strong> as Bernstein tells it, the line between the modern world and the old one is where people accepted that the future is not only the plaything of fate, and that its odds can be weighed and choices made on them.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the table of contents and publisher's description, Peter Fortune's review in the Federal Reserve Bank of Boston's Regional Review (1997) and the Kirkus and Publishers Weekly reviews. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Against the Gods is the history of one idea: risk. The book starts in the ancient world, moves through the mathematicians of the Renaissance and the seventeenth century, and ends in the financial markets of the 1990s.</p>
+<p>It has five parts, each a period: to 1200, 1200 to 1700, 1700 to 1900, 1900 to 1960, and a final part on uncertainty.</p>
+<p>The heroes of the story are people: a physician who gambled, two mathematicians who wrote letters to each other, a family full of geniuses, a doctoral student thinking about portfolios of shares, and two psychologists.</p>
+<p>We picked it because every financial decision, from saving to starting a business, is a decision about risk. Knowing where the tools for measuring risk came from helps us see where to lean on them and where not to.</p>
+<p>The book dates from 1996. The history it tells does not age, but its section on financial markets was written before the large crises that followed.</p>
+<h3><span class="check-number">3.</span> Ten lessons from the story of risk</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's structure and its reviews, not quotations from the book.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Risk is a choice, not a fate</strong></p>
+<p>Bernstein's main point is this: as long as people saw the future only as the will of forces outside themselves, there was nothing to manage. The modern world began where the future became a matter of calculation and choice.</p>
+<p>Insurance, investment, bridge engineering and drug trials are all built on that thought.</p>
+<p><strong>The takeaway:</strong> we cannot know the future, but we can be better prepared for it.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Without numbers there was no measuring</strong></p>
+<p>The opening chapters ask why the Greeks, for all their brilliance, built no theory of probability. Part of the book's answer is tools: calculating with Roman numerals was hard. By the thirteenth century the Hindu-Arabic numbering system, algebra and accounting had reached Europe, and the ground was ready.</p>
+<p>The publisher's description also names Omar Khayyam among the figures in this story.</p>
+<p><strong>The takeaway:</strong> the tools we think with set the limits of what we can think.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Gambling was the laboratory of probability</strong></p>
+<p>The science of probability began at the gaming table. Girolamo Cardano, a sixteenth-century Italian physician and a gambler himself, was among the first to write chance down in numbers.</p>
+<p>In 1654 Pascal and Fermat, in their letters, solved an old puzzle: if a game is left unfinished, how should the stakes be divided fairly? Their answer became the base of probability theory.</p>
+<p><strong>The takeaway:</strong> for the first time one could speak in numbers about something that had not yet happened.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. From the sample to the whole</strong></p>
+<p>Jacob Bernoulli asked: if we have not seen every case, how sure can we be after seeing some of them? According to Publishers Weekly, his sampling methods now stand behind activities such as the testing of new drugs.</p>
+<p>Thomas Bayes, whose paper was published in 1764 after his death, showed how to revise an earlier estimate as new information arrives.</p>
+<p><strong>The takeaway:</strong> every estimate is provisional; new data should update it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-how-to-lie-with-statistics.en.html" style="color:#57D9C7">Book summary: How to Lie with Statistics</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. A sum of money is not worth the same to everyone</strong></p>
+<p>Daniel Bernoulli saw what pure mathematics missed: people do not chase the largest expected amount. A million is worth far more to someone who has nothing than to someone who has a hundred million.</p>
+<p>So the same bet can be sensible for one person and reckless for another.</p>
+<p><strong>The takeaway:</strong> risk is not only the odds; it is also how badly we are hurt if things go wrong.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson23.en.html" style="color:#57D9C7">How much money should always be within reach?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. The bell curve and regression to the mean</strong></p>
+<p>In 1733 de Moivre found the normal distribution: most results gather near the average, and they grow rarer the further out we go. The familiar bell shape.</p>
+<p>In 1877 Francis Galton demonstrated regression to the mean: very good or very bad results are usually followed by more ordinary ones.</p>
+<p><strong>The takeaway:</strong> after an exceptional period, expecting a more ordinary one is wiser than expecting the exception to repeat.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Risk is not the same as uncertainty</strong></p>
+<p>The fourth part reaches the twentieth century, and doubt. According to Kirkus, Keynes took uncertainty to be the world's real operating principle: very often we do not know the odds at all, so there is nothing to calculate.</p>
+<p>Rolling a die is risk, because the odds are known. The future of a new business is uncertainty.</p>
+<p><strong>The takeaway:</strong> a precise number on paper does not mean precise knowledge of the future.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Not all the eggs in one basket</strong></p>
+<p>In 1952 Harry Markowitz published the paper "Portfolio Selection". His point was simple but new: the risk of one asset should not be judged alone; what matters is how it behaves beside the others.</p>
+<p>Two volatile assets that do not rise and fall together make a calmer portfolio between them.</p>
+<p><strong>The takeaway:</strong> diversification is the cheapest tool of risk management.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson18.en.html" style="color:#57D9C7">Gold, dollars or bitcoin: how do they differ for saving?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. We do not always calculate rationally</strong></p>
+<p>The final part comes to Daniel Kahneman and Amos Tversky. They showed that the pain of a loss weighs more on us than the pleasure of an equal gain, and that we keep money in separate "accounts" in our heads.</p>
+<p>According to Peter Fortune, Bernstein takes a middle position in this debate: we are rational, but only up to a point.</p>
+<p><strong>The takeaway:</strong> knowing the errors of our own minds is part of managing risk.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">Book summary: Thinking, Fast and Slow</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. The tools of risk can create risk themselves</strong></p>
+<p>The last two chapters deal with derivatives and the limits of models. The option-pricing formula of 1973 opened the way to a large market whose job is to move risk: from those who do not want it to those willing to take it.</p>
+<p>But Bernstein ends the book with a warning. Models are built from the past, and now and then the world does something it has not done before.</p>
+<p><strong>The takeaway:</strong> the most dangerous moment is when we think we have measured risk completely.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson10.en.html" style="color:#57D9C7">Why do prices suddenly crash?</a></p>
+<h3><span class="check-number">4.</span> A timeline of risk in one table</h3>
+<div class="tw"><table><tr><th>Year</th><th>Who</th><th>What</th></tr><tr><td>13th century</td><td>Europe</td><td>Hindu-Arabic numerals, algebra and accounting take hold</td></tr><tr><td>16th century</td><td>Cardano</td><td>First attempts to write chance in numbers</td></tr><tr><td>1654</td><td>Pascal and Fermat</td><td>The unfinished-game puzzle solved; the base of probability theory</td></tr><tr><td>1733</td><td>de Moivre</td><td>The normal distribution (the bell curve)</td></tr><tr><td>18th century</td><td>Daniel Bernoulli</td><td>Utility: money is not worth the same to everyone</td></tr><tr><td>1764</td><td>Bayes</td><td>Revising an estimate with new information</td></tr><tr><td>1877</td><td>Galton</td><td>Regression to the mean</td></tr><tr><td>1952</td><td>Markowitz</td><td>Portfolio selection and diversification</td></tr><tr><td>1973</td><td>Black and Scholes</td><td>Option pricing</td></tr></table></div>
+<p style="color:#9fb6b9">The dates are taken from Peter Fortune's review in the Federal Reserve Bank of Boston's Regional Review.</p>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>An Iranian reader is no stranger to uncertainty. That may make lesson seven the most important one: much of what we deal with is not "calculable risk". In such conditions a margin of safety matters more than a precise forecast.</p>
+<p>Lesson five says the same in plain words: before any decision, ask "if it goes badly, can I bear it?". Savings kept within reach for a hard day are the practical answer to that question.</p>
+<p>Lesson eight is for saving and for work. Diversity is not only for assets. A business with one customer and a person with one skill have both put all their eggs in one basket.</p>
+<p>And lesson one gives hope: risk is not the enemy. Every advance came from people who weighed risk and then took the step, not from those who fled it or walked into it blindfold.</p>
+<p>These are principles of thinking, not a recommendation to buy or sell anything.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Dense and detailed:</strong> Kirkus calls the book compelling but "dense". The reviews we saw raised no more serious objection and were mostly praise; so the next points are our own</li>
+</ul>
+<ul>
+<li><strong>A story of Europe's great men:</strong> the book tells history through the lives of a few geniuses and mostly takes place in Europe and America. Others' contributions, apart from the numbering system, get little space</li>
+</ul>
+<ul>
+<li><strong>Seen through the financial market:</strong> the author comes from investing and the second half is largely about markets. Risk in health, engineering or the environment gets less attention</li>
+</ul>
+<ul>
+<li><strong>Written before the later crises:</strong> the book is from 1996. The 2008 financial crisis and the debates that followed about the limits of risk models are not in it, though the warning in its final chapter points the same way</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the table of contents, the publisher's description and several reviews, not the full text. The plain examples in each lesson are ours</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to know where ideas such as probability, the average and diversification came from</li>
+</ul>
+<ul>
+<li>Investors and managers who work with risk models and want to know their limits</li>
+</ul>
+<ul>
+<li>Students of statistics, economics and finance who want their field's history told as a story</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book says two things at once. First, that measuring risk is one of humanity's great intellectual achievements. Second, that no measurement is complete. Someone who holds both together neither fears the future nor leans on the numbers too hard.</p>
+<p><strong>A closing question:</strong> in your last important financial decision, were you facing risk, or uncertainty?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson23.en.html">How much money should always be within reach?</a></li><li><a href="lesson18.en.html">Gold, dollars or bitcoin: how do they differ for saving?</a></li><li><a href="book-thinking-fast-and-slow.en.html">Book summary: Thinking, Fast and Slow</a></li><li><a href="book-the-intelligent-investor.en.html">Book summary: The Intelligent Investor</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.bostonfed.org/publications/regional-review/1997/spring/book-review-against-the-gods.aspx" target="_blank" rel="noopener">Federal Reserve Bank of Boston, Regional Review: book review of Against the Gods by Peter Fortune (1997)</a></li><li><a href="https://www.kirkusreviews.com/book-reviews/peter-l-bernstein/against-the-gods/" target="_blank" rel="noopener">Kirkus Reviews: Against the Gods</a></li><li><a href="https://www.publishersweekly.com/9780471121046" target="_blank" rel="noopener">Publishers Weekly: Against the Gods, The Remarkable Story of Risk</a></li><li><a href="https://www.powells.com/book/against-the-gods-the-remarkable-story-of-risk-9780471121046/1-22" target="_blank" rel="noopener">Powell's Books: Against the Gods (publisher's synopsis, author note and table of contents)</a></li><li><a href="https://fourmilab.ch/documents/reading_list/indices/book_644.html" target="_blank" rel="noopener">Fourmilab reading list: review by John Walker (1998 paperback)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
