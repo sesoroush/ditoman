@@ -24,8 +24,11 @@ The model to copy for a new book is `scripts/books/data/book-the-east-asian-mira
 
 ## Preparing a summary (site only, nothing goes to Telegram)
 
-1. `python3 scripts/books/pick.py prepare 3` gives books that have a reviewed jacket and no summary yet: first the ones in
-   `data/books/priority.json`, then random ones. When an article links to library books, add their slugs to that file.
+1. `python3 scripts/books/sync.py claim 5` takes books that have a reviewed jacket and no summary yet (first the ones in
+   `data/books/priority.json`, then random ones), records on main that this run is writing them, and prints the slugs.
+   Run it before any other work: it makes the tracked files equal to origin/main. Several sessions may be preparing
+   books at the same time; the claim (valid for three hours) keeps two of them off the same book. When an article links
+   to library books, add their slugs to `data/books/priority.json`. (`pick.py prepare N` only lists candidates.)
 2. Research each book with WebSearch (and WebFetch where pages open): the publisher's page, the author's own
    page, a library or bookshop record, and one or two serious reviews. Confirm title, authors, publisher,
    first publication year, edition and what the book covers. Use the catalog's facts only after checking them;
@@ -34,8 +37,12 @@ The model to copy for a new book is `scripts/books/data/book-the-east-asian-mira
 4. `python3 scripts/books/build.py <slug>`. Exit code 2 = the banner text does not fit: shorten it and rerun.
 5. Look at `social/<slug>/post.png` with the Read tool: the layout must be exactly the fixed template, nothing
    clipped, the jacket is the right book. Open nothing else.
-6. Commit and push everything the build changed (`<slug>.html`, `social/<slug>`, `scripts/books/data/<slug>`,
-   `data/books/state.json`, `books.html`, `scripts/build_seo.py`, `data/links.json`).
+6. `python3 scripts/books/sync.py push <slug>` publishes it (one book, or several slugs at once). Do not `git add`,
+   commit, rebase or push by hand: the shared files (`books.html`, `data/books/state.json`, `data/links.json`,
+   `scripts/build_seo.py`) change with every book and always conflict. `push` takes main's copy of them, writes this
+   book's entries in again and retries until the push lands. Set `BOOKS_COMMIT_TRAILER` (or pass `--trailer`) to the
+   Co-Authored-By / Claude-Session lines the session gives.
+7. A claimed book that cannot be finished in this run: `python3 scripts/books/sync.py release <slug>`.
 
 ## Sending the day's book to Telegram
 
@@ -130,8 +137,8 @@ Keep it under about 2,700 characters so the whole post stays below Telegram's 4,
 - A one-word title uses only `gold` on the banner (leave `white` out). Keep `teal` short so it stays at full size.
 - Library cards without a summary are not links and say «خلاصه به‌زودی»; once a summary is built, any page that pointed at
   `books.html#<slug>` is relinked to `<slug>.html` by `library.py`.
-- If the push is rejected or the rebase stops on `books.html`: take the remote file (`git checkout --ours books.html` during
-  the rebase), run `python3 scripts/books/library.py`, add it and continue. For `scripts/build_seo.py`, keep both sides' entries.
+- Never rebase a book commit by hand; `sync.py push` exists because the shared files always conflict.
+- Do not copy a book's famous opening lines or well-known sentences, even reworded closely; say the idea in our own words.
 
 ## The banner (fixed template, do not redesign)
 
