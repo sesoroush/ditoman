@@ -70,6 +70,7 @@ def main():
     want = json.loads(LIST.read_text(encoding="utf-8"))
     books = {b["slug"]: b for b in json.loads((ROOT / "data" / "books" / "catalog.json").read_text(encoding="utf-8"))["books"]}
     index = {}
+    debug = bool(want.get("_debug"))
     for slug, spec in want.items():
         if slug.startswith("_"):
             continue
@@ -88,11 +89,17 @@ def main():
                 found.append({"file": name, "url": url, "w": im.width, "h": im.height})
                 print("  ok pdf", im.size)
         for src, url in tries:
-            data = get(url, tries=1, quiet=True)
+            data = get(url, tries=1, quiet=not debug)
             if not data:
                 continue
             im = accept(data)
             if not im:
+                if debug:
+                    try:
+                        size = Image.open(io.BytesIO(data)).size
+                    except Exception:  # noqa: BLE001
+                        size = f"not an image ({len(data)} bytes)"
+                    print("  refused", src, size, url[:100])
                 continue
             key = (im.width, im.height, im.resize((8, 12)).tobytes())
             if key in seen:
