@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Second Machine Age | Ditoman</title>
+<meta name="description" content="Erik Brynjolfsson and Andrew McAfee on how digital technology brings both abundance and a widening gap, and why skills, education and our own choices decide the" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-second-machine-age.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-second-machine-age.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-second-machine-age.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-second-machine-age.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: The Second Machine Age | Ditoman" />
+<meta property="og:description" content="Erik Brynjolfsson and Andrew McAfee on how digital technology brings both abundance and a widening gap, and why skills, education and our own choices decide the" />
+<meta property="og:url" content="https://ditoman.com/book-the-second-machine-age.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-the-second-machine-age.en.html#page",
+   "url": "https://ditoman.com/book-the-second-machine-age.en.html",
+   "name": "Book Summary: The Second Machine Age | Ditoman",
+   "description": "Erik Brynjolfsson and Andrew McAfee on how digital technology brings both abundance and a widening gap, and why skills, education and our own choices decide the",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: The Second Machine Age",
+     "item": "https://ditoman.com/book-the-second-machine-age.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-second-machine-age/card.webp" srcset="social/book-the-second-machine-age/card.webp 900w, social/book-the-second-machine-age/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Second Machine Age" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-second-machine-age/en-card.webp" srcset="social/book-the-second-machine-age/en-card.webp 900w, social/book-the-second-machine-age/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Second Machine Age" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «عصر دوم ماشین»؛ ده درس درباره‌ی کار در روزگار ماشین‌های هوشمند</h1>
+<h1 lang="en">Book summary: The Second Machine Age, ten lessons on work in a time of smart machines</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب اریک برینیولفسون و اندرو مک‌آفی درباره‌ی اینکه فناوری دیجیتال چطور هم فراوانی می‌آورد و هم شکاف؛ و چرا مهارت، آموزش و انتخاب‌های ما نتیجه را تعیین می‌کند.</p>
+<p class="subtitle" lang="en">Erik Brynjolfsson and Andrew McAfee on how digital technology brings both abundance and a widening gap, and why skills, education and our own choices decide the outcome.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۴</b><b lang="en">2014</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۳۲۰ صفحه</b><b lang="en">320 pages</b><span lang="fa">چاپ جلد سخت ناشر</span><span lang="en">publisher's hardback</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies</td></tr><tr><td>ترجمه‌ی عنوان</td><td>عصر دوم ماشین؛ کار، پیشرفت و رفاه در روزگار فناوری‌های درخشان</td></tr><tr><td>نویسندگان</td><td>اریک برینیولفسون و اندرو مک‌آفی</td></tr><tr><td>ناشر</td><td>W. W. Norton &amp; Company</td></tr><tr><td>انتشار</td><td>چاپ اول ۲۰۱۴</td></tr><tr><td>حجم</td><td>۳۲۰ صفحه در چاپ جلد سخت ناشر</td></tr><tr><td>موضوع</td><td>فناوری دیجیتال با کار، درآمد و رفاه ما چه می‌کند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> ماشین‌ها حالا کارهای فکری را هم یاد می‌گیرند؛ این هم ثروت بزرگی می‌سازد و هم فاصله‌ها را بیشتر می‌کند، و نتیجه‌ی نهایی به انتخاب‌های ما بستگی دارد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، سابقه‌ی کتاب‌شناختی و دو نقد منتشرشده، از جمله نقد نشریه‌ی اداره‌ی آمار کار آمریکا، است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>انقلاب صنعتی به انسان کمک کرد از محدودیت زور بازو عبور کند. موتور بخار کاری را می‌کرد که صدها کارگر با هم نمی‌توانستند.</p>
+<p>حرف این کتاب این است که ما وارد دور دوم شده‌ایم. این بار ماشین‌ها به سراغ کار فکری آمده‌اند: خواندن، نوشتن، تشخیص دادن، رانندگی و ترجمه.</p>
+<p>به گفته‌ی ناشر، نویسندگان نشان می‌دهند فناوری‌های دیجیتال، یعنی سخت‌افزار، نرم‌افزار و شبکه، کارهایی را انجام می‌دهند که زمانی فقط از انسان برمی‌آمد.</p>
+<p>سراغ این کتاب رفتیم چون پرسشش پرسش امروز خیلی از ماست: وقتی ماشین این‌قدر توانا می‌شود، کار و درآمد من چه می‌شود؟ کتاب نه می‌ترساند و نه وعده‌ی بهشت می‌دهد. می‌گوید هر دو روی سکه واقعی است.</p>
+<h3><span class="check-number">3.</span> ده درس درباره‌ی کار در روزگار ماشین‌های هوشمند</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. دو عصر ماشین</strong></p>
+<p>عصر اول ماشین، نیروی بدن را چند برابر کرد. عصر دوم، نیروی ذهن را.</p>
+<p>فرقش مهم است. ماشین بخار جای بازو را گرفت ولی هنوز به آدمی نیاز داشت که فکر کند و تصمیم بگیرد. حالا ماشین در بخشی از همین فکر کردن هم شریک شده است.</p>
+<p><strong>نکته‌ی درس:</strong> تغییری که می‌بینیم ادامه‌ی ساده‌ی گذشته نیست؛ جنسش فرق دارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. رشد نمایی را دست‌کم می‌گیریم</strong></p>
+<p>توان پردازش رایانه‌ها خطی بالا نمی‌رود؛ دو برابر می‌شود و باز دو برابر. ذهن ما با این جور رشد راحت نیست.</p>
+<p>برای همین، چیزی که سال‌ها «تقریباً شدنی» به نظر می‌رسد، یک‌دفعه همه‌جا هست. اول کند و بعد ناگهانی.</p>
+<p><strong>نکته‌ی درس:</strong> اگر فناوری‌ای امروز ناشیانه کار می‌کند، دلیل نمی‌شود که دو سال بعد هم همین‌طور باشد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. همه‌چیز دیجیتال می‌شود</strong></p>
+<p>متن، صدا، تصویر، نقشه و حتی رفتار ما به داده تبدیل می‌شود. داده دو ویژگی عجیب دارد: با استفاده تمام نمی‌شود و کپی کردنش تقریباً خرجی ندارد.</p>
+<p>یک نان را فقط یک نفر می‌تواند بخورد. یک نرم‌افزار را میلیون‌ها نفر هم‌زمان استفاده می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> اقتصاد کالاهای دیجیتال با اقتصاد کالاهای فیزیکی یکی نیست.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson01.en.html" style="color:#57D9C7">بلاکچین چیست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. نوآوری یعنی ترکیب</strong></p>
+<p>نوآوری‌های بزرگ این دوره کمتر از صفر ساخته می‌شوند. بیشترشان ترکیب تازه‌ای از چیزهای موجودند: نقشه به‌علاوه‌ی تلفن همراه به‌علاوه‌ی پرداخت آنلاین می‌شود تاکسی اینترنتی.</p>
+<p>هر چه قطعه‌های دیجیتال بیشتری در دسترس باشد، ترکیب‌های ممکن هم بیشتر می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> برای نوآوری لازم نیست مخترع باشیم؛ کافی است قطعه‌های موجود را خوب بشناسیم و کنار هم بگذاریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. فراوانی واقعی است</strong></p>
+<p>نویسندگان روی خوب ماجرا را «فراوانی» می‌نامند: ابزارهای شخصی بهتر، زیرساخت پیشرفته‌تر و دسترسی تقریباً بی‌پایان به دانش و فرهنگ.</p>
+<p>خیلی از این فایده‌ها در آمار رسمی دیده نمی‌شود. دانشنامه‌ی رایگان، نقشه‌ی رایگان و تماس تصویری رایگان قیمتی ندارند که در حساب تولید بیاید، اما زندگی را بهتر کرده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> پیشرفت فناوری کیک را بزرگ‌تر می‌کند؛ این بخش ماجرا را نباید فراموش کرد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. شکاف هم واقعی است</strong></p>
+<p>روی دیگر سکه این است که سهم همه از این کیک یکسان بالا نمی‌رود. به گفته‌ی ناشر، کتاب از تغییری سخت حرف می‌زند: شغل‌هایی که زیر و رو می‌شوند، شرکت‌هایی که یا عوض می‌شوند یا از بین می‌روند، و دوره‌ای که بهره‌وری و سود بالا می‌رود ولی دستمزد و شمار شاغلان عقب می‌ماند.</p>
+<p>کاری که قاعده‌ی روشن دارد و تکراری است، زودتر به ماشین سپرده می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری به‌تنهایی عادلانه تقسیم نمی‌کند؛ این کار برعهده‌ی آدم‌ها و نهادهاست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. بازارهایی که برنده‌ی کمی دارند</strong></p>
+<p>این درس نتیجه‌ی درس سوم است. وقتی محصول دیجیتال را می‌شود بدون هزینه برای همه کپی کرد، بهترین محصول می‌تواند کل بازار را بگیرد.</p>
+<p>در بازار فیزیکی، دهمین نانوای شهر هم مشتری دارد. در بازار اپلیکیشن، دهمین برنامه‌ی نقشه تقریباً هیچ.</p>
+<p><strong>نکته‌ی درس:</strong> در کار دیجیتال، «کمی بهتر بودن» گاهی تفاوتی بسیار بزرگ در درآمد می‌سازد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. کنار ماشین، نه در برابر ماشین</strong></p>
+<p>توصیه‌ی اصلی کتاب به افراد این است که توان پردازش ماشین را با خلاقیت انسان جفت کنیم. مسابقه دادن با ماشین در کاری که او بهتر است، بازی باخته است.</p>
+<p>آنچه هنوز سخت به ماشین سپرده می‌شود: طرح پرسش تازه، فهم آدم‌ها، قضاوت در موقعیت مبهم و کار ظریف با دست.</p>
+<p><strong>نکته‌ی درس:</strong> بپرسیم «ماشین کدام بخش کار مرا بهتر انجام می‌دهد؟» و آن بخش را با خیال راحت به او بسپاریم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.en.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. آموزش را باید از نو ساخت</strong></p>
+<p>اگر ماشین حفظ کردن و حساب کردن را بهتر انجام می‌دهد، مدرسه‌ای که فقط همین دو را تمرین می‌دهد شاگردش را برای دیروز آماده می‌کند.</p>
+<p>بنا بر نقد نشریه‌ی اداره‌ی آمار کار آمریکا، پیشنهادهای کتاب در این بخش شامل دستمزد بهتر برای معلمان و گسترش دوره‌های آنلاین است.</p>
+<p><strong>نکته‌ی درس:</strong> یادگیری دیگر یک دوره‌ی چندساله در جوانی نیست؛ عادتی است برای همه‌ی عمر.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. فناوری سرنوشت نیست</strong></p>
+<p>کتاب با این فکر تمام می‌شود که فناوری امکان می‌سازد، نه نتیجه. اینکه فراوانی به چه کسانی برسد، به سیاست‌ها و انتخاب‌ها بستگی دارد: آموزش، پژوهش و قواعدی که کار تازه ساختن را آسان کند.</p>
+<p>بنا بر همان نقد، ادامه‌ی بودجه‌ی پژوهش هم از توصیه‌های نویسندگان است.</p>
+<p><strong>نکته‌ی درس:</strong> آینده را ماشین‌ها نمی‌نویسند؛ ما با تصمیم‌هایمان می‌نویسیم.</p>
+<h3><span class="check-number">4.</span> سه نیروی عصر دوم ماشین در یک جدول</h3>
+<div class="tw"><table><tr><th>نیرو</th><th>یعنی چه</th><th>مثال روزمره</th></tr><tr><td>رشد نمایی</td><td>توان پردازش پشت سر هم دو برابر می‌شود</td><td>گوشی امروز از رایانه‌ی بزرگ چند دهه پیش تواناتر است</td></tr><tr><td>دیجیتال شدن</td><td>هر چیز به داده‌ای تبدیل می‌شود که کپی‌اش خرجی ندارد</td><td>نقشه، موسیقی و کتاب روی یک صفحه</td></tr><tr><td>نوآوری ترکیبی</td><td>چیزهای موجود به شکل تازه کنار هم می‌نشینند</td><td>نقشه، تلفن همراه و پرداخت آنلاین در یک تاکسی اینترنتی</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان کتاب.</blockquote>
+<p>اولین برداشت ما امیدوارکننده است. کالای دیجیتال مرز نمی‌شناسد. برنامه‌نویس، طراح، مترجم یا تولیدکننده‌ی محتوا در هر شهری می‌تواند برای مشتری آن سر دنیا کار کند، اگر کارش خوب باشد.</p>
+<p>برداشت دوم درباره‌ی مهارت است. کتاب می‌گوید کار تکراری و قاعده‌مند زودتر خودکار می‌شود. پس ارزش دارد هر سال از خودمان بپرسیم: کدام بخش کار من تکراری است و کدام بخش به قضاوت، رابطه و خلاقیت نیاز دارد؟ سرمایه‌گذاری روی بخش دوم عاقلانه‌تر است.</p>
+<p>برداشت سوم برای کسب‌وکارهاست. نوآوری ترکیبی یعنی لازم نیست فناوری پایه را خودمان بسازیم. خیلی از کسب‌وکارهای موفق، ابزارهای آماده را برای یک نیاز محلی کنار هم گذاشته‌اند.</p>
+<p>و برداشت چهارم: ابزارهای هوش مصنوعی که این روزها در دسترس همه است، ادامه‌ی همان مسیری است که این کتاب در ۲۰۱۴ توصیف کرد. یاد گرفتن کار با آن‌ها، همان «کنار ماشین دویدن» است.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>کدام شغل‌ها؟ پاسخ دقیق نیست:</strong> منتقدان نشریه‌ی اداره‌ی آمار کار آمریکا می‌گویند بحث کتاب درباره‌ی نیروی کار ضعیف‌ترین بخش آن است و تصویر نظام‌مندی از شغل‌های در خطر نمی‌دهد</li>
+</ul>
+<ul>
+<li><strong>پیشنهادهای سیاستی تازه نیست:</strong> به نظر همان منتقدان، بیشتر توصیه‌ها همان نسخه‌های آشنای رشد اقتصادی است</li>
+</ul>
+<ul>
+<li><strong>نگاه آمریکایی:</strong> کتاب پرسش اشتغال را کمتر از زاویه‌ی کشورهای دیگر می‌بیند؛ خواننده‌ی ایرانی باید خودش آن را به شرایطش ترجمه کند</li>
+</ul>
+<ul>
+<li><strong>عدد و رقم کم دارد:</strong> منتقدان دوست داشتند نتیجه‌گیری‌ها بیشتر بر تحلیل کمّی تکیه کند</li>
+</ul>
+<ul>
+<li><strong>کتاب مال ۲۰۱۴ است:</strong> پیش از موج ابزارهای هوش مصنوعی مولد نوشته شده است. مسیر کلی‌اش هنوز درست به نظر می‌رسد، اما مثال‌هایش قدیمی شده و سرعت واقعی تغییر در بعضی حوزه‌ها از آنچه آن روز تصور می‌شد بیشتر بوده است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> مبنای ما معرفی ناشر و نقدهای منتشرشده است، نه تک‌تک فصل‌های کتاب</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند چرا فناوری هم فرصت می‌سازد و هم نگرانی</li>
+</ul>
+<ul>
+<li>دانشجو و کارمندی که درباره‌ی آینده‌ی شغلش فکر می‌کند</li>
+</ul>
+<ul>
+<li>مدیر و کارآفرینی که می‌خواهد منطق اقتصاد دیجیتال را ساده بفهمد</li>
+</ul>
+<ul>
+<li>معلم و پدر و مادری که می‌پرسند بچه‌ها باید چه یاد بگیرند</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب دو چیز را کنار هم نگه می‌دارد: فناوری کیک را بزرگ‌تر می‌کند و تقسیم آن را سخت‌تر. راه‌حلش ترمز کردن فناوری نیست؛ یاد گرفتن، سازگار شدن و ساختن قواعد بهتر است. با هم دنبال می‌کنیم که این مسیر به کجا می‌رسد.</p>
+<p><strong>پرسش پایانی:</strong> کدام بخش از کار امروز تو را ماشین بهتر انجام می‌دهد، و با وقتی که آزاد می‌شود چه مهارت تازه‌ای می‌توانی بسازی؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson21.en.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-co-intelligence.en.html">خلاصه کتاب «هم‌هوشی»</a></li><li><a href="book-the-economics-of-artificial-intelligence-an-agenda.en.html">خلاصه کتاب «اقتصاد هوش مصنوعی»</a></li><li><a href="learn.en.html">مسیر آموزش دیتومان</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://wwnorton.co.uk/books/9780393239355-the-second-machine-age" target="_blank" rel="noopener">W. W. Norton: The Second Machine Age (publisher page)</a></li><li><a href="https://search.worldcat.org/oclc/867423744" target="_blank" rel="noopener">WorldCat: The Second Machine Age, first edition (2014)</a></li><li><a href="https://www.bls.gov/opub/mlr/2015/book-review/smart-machines-and-the-future-us-workforce.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics, Monthly Labor Review: Smart machines and the future US workforce (2015 review)</a></li><li><a href="https://kirkusreviews.com/book-reviews/erik-brynjolfsson/the-second-machine-age" target="_blank" rel="noopener">Kirkus Reviews: The Second Machine Age</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies</td></tr><tr><td>Authors</td><td>Erik Brynjolfsson and Andrew McAfee</td></tr><tr><td>Publisher</td><td>W. W. Norton &amp; Company</td></tr><tr><td>Published</td><td>First edition 2014</td></tr><tr><td>Length</td><td>320 pages in the publisher's hardback</td></tr><tr><td>Subject</td><td>What digital technology does to work, income and prosperity</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Machines are now learning mental work too; that creates great wealth and widens gaps, and the final outcome depends on our choices.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record and two published reviews, including the one in the US Bureau of Labor Statistics' Monthly Labor Review. The ten lessons, the examples and the Ditoman's view section are ours, not the authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>The Industrial Revolution helped people get past the limits of muscle. A steam engine did what hundreds of workers together could not.</p>
+<p>This book argues that we are in a second round. This time machines are moving into mental work: reading, writing, recognising, driving and translating.</p>
+<p>According to the publisher, the authors show digital technologies, meaning hardware, software and networks, doing tasks that once only people could do.</p>
+<p>We picked it because its question is the one many of us ask today: when machines become this capable, what happens to my work and income? The book neither frightens nor promises paradise. It says both sides of the coin are real.</p>
+<h3><span class="check-number">3.</span> Ten lessons on work in a time of smart machines</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Two machine ages</strong></p>
+<p>The first machine age multiplied the power of the body. The second multiplies the power of the mind.</p>
+<p>The difference matters. A steam engine replaced arms but still needed a person to think and decide. Now the machine shares part of that thinking.</p>
+<p><strong>The takeaway:</strong> the change we see is not a simple continuation of the past; it is a different kind of change.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. We underestimate exponential growth</strong></p>
+<p>Computing power does not rise in a straight line; it doubles and doubles again. Our minds are not at ease with that kind of growth.</p>
+<p>That is why something that looks "almost possible" for years is suddenly everywhere. Slowly at first, then all at once.</p>
+<p><strong>The takeaway:</strong> a technology that is clumsy today will not necessarily be clumsy in two years.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Everything goes digital</strong></p>
+<p>Text, sound, images, maps and even our behaviour turn into data. Data has two odd features: it is not used up, and copying it costs almost nothing.</p>
+<p>Only one person can eat a loaf of bread. Millions can use one piece of software at the same moment.</p>
+<p><strong>The takeaway:</strong> the economics of digital goods is not the economics of physical goods.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson01.en.html" style="color:#57D9C7">What is blockchain?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Innovation is recombination</strong></p>
+<p>The big innovations of this period are rarely built from nothing. Most are new combinations of what exists: a map plus a mobile phone plus online payment becomes a ride-hailing service.</p>
+<p>The more digital building blocks there are, the more combinations become possible.</p>
+<p><strong>The takeaway:</strong> you do not need to be an inventor to innovate; you need to know the existing pieces well and put them together.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. The bounty is real</strong></p>
+<p>The authors call the good side "bounty": better personal tools, more advanced infrastructure and nearly boundless access to knowledge and culture.</p>
+<p>Much of this benefit does not show up in official statistics. A free encyclopedia, free maps and free video calls have no price to enter the output figures, yet they have made life better.</p>
+<p><strong>The takeaway:</strong> technical progress makes the cake bigger; that part of the story should not be forgotten.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. The gap is real too</strong></p>
+<p>The other side is that not everyone's share of the cake grows equally. According to the publisher, the book describes wrenching change: professions upended, companies that must transform or die, and a period in which productivity and profits rise while wages and the number of people working fall behind.</p>
+<p>Work that follows clear rules and repeats is handed to machines first.</p>
+<p><strong>The takeaway:</strong> technology does not share things out fairly by itself; that job belongs to people and institutions.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Markets with few winners</strong></p>
+<p>This follows from lesson 3. When a digital product can be copied for everyone at no cost, the best product can take the whole market.</p>
+<p>In a physical market, the tenth baker in town still has customers. In an app market, the tenth map app has almost none.</p>
+<p><strong>The takeaway:</strong> in digital work, being a little better can make a very large difference in income.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. With the machine, not against it</strong></p>
+<p>The book's main advice to individuals is to pair the machine's processing power with human ingenuity. Racing the machine at what it does better is a lost game.</p>
+<p>What is still hard to hand over: asking a new question, understanding people, judging an unclear situation, and fine work with the hands.</p>
+<p><strong>The takeaway:</strong> ask which part of your work the machine does better, and hand that part over without worry.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Education has to be rebuilt</strong></p>
+<p>If machines memorise and calculate better, a school that only drills those two prepares its pupils for yesterday.</p>
+<p>According to the review in the US Bureau of Labor Statistics' Monthly Labor Review, the book's proposals here include paying teachers more and expanding online courses.</p>
+<p><strong>The takeaway:</strong> learning is no longer a few years in youth; it is a habit for a whole life.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Technology is not destiny</strong></p>
+<p>The book ends on the thought that technology creates possibilities, not outcomes. Who receives the bounty depends on policies and choices: education, research, and rules that make it easy to build new work.</p>
+<p>According to the same review, sustained research funding is also among the authors' recommendations.</p>
+<p><strong>The takeaway:</strong> machines do not write the future; we write it with our decisions.</p>
+<h3><span class="check-number">4.</span> The three forces of the second machine age in one table</h3>
+<div class="tw"><table><tr><th>Force</th><th>What it means</th><th>An everyday example</th></tr><tr><td>Exponential growth</td><td>Computing power keeps doubling</td><td>Today's phone outperforms the large computers of a few decades ago</td></tr><tr><td>Digitisation</td><td>Everything becomes data that costs nothing to copy</td><td>Maps, music and books on one screen</td></tr><tr><td>Recombinant innovation</td><td>Existing things are put together in new ways</td><td>Map, mobile phone and online payment in one ride-hailing service</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
+<p>Our first reading is hopeful. Digital goods know no borders. A programmer, designer, translator or content maker in any city can work for a customer on the other side of the world, if the work is good.</p>
+<p>The second is about skill. The book says repetitive, rule-based work is automated first. So it is worth asking ourselves each year: which part of my work is repetitive, and which part needs judgement, relationships and creativity? Investing in the second part is the wiser choice.</p>
+<p>The third is for businesses. Recombinant innovation means we do not have to build the base technology ourselves. Many successful businesses have put ready-made tools together for a local need.</p>
+<p>The fourth: the AI tools now open to everyone continue the path this book described in 2014. Learning to work with them is exactly what running alongside the machine means.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Which jobs? No precise answer:</strong> the reviewers in the Monthly Labor Review find the workforce discussion the weakest part of the book, with no systematic picture of the occupations at risk</li>
+</ul>
+<ul>
+<li><strong>The policy advice is not new:</strong> in the same reviewers' opinion, most recommendations are the familiar prescriptions for economic growth</li>
+</ul>
+<ul>
+<li><strong>An American lens:</strong> the book looks at employment less from other countries' point of view; an Iranian reader has to translate it to local conditions</li>
+</ul>
+<ul>
+<li><strong>Short on numbers:</strong> the reviewers would have liked conclusions resting more firmly on quantitative analysis</li>
+</ul>
+<ul>
+<li><strong>The book is from 2014:</strong> it was written before the wave of generative AI tools. Its general direction still looks right, but its examples have aged and in some fields change has come faster than was imagined then</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description and published reviews, not from every chapter of the book</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to know why technology creates both opportunity and worry</li>
+</ul>
+<ul>
+<li>Students and employees thinking about the future of their jobs</li>
+</ul>
+<ul>
+<li>Managers and founders who want the logic of the digital economy in plain terms</li>
+</ul>
+<ul>
+<li>Teachers and parents asking what children should learn</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book holds two things together: technology makes the cake bigger and makes sharing it harder. Its answer is not to brake technology but to learn, adapt and build better rules. We will keep following where this road leads, together.</p>
+<p><strong>A closing question:</strong> which part of your work today does a machine do better, and what new skill could you build with the time that frees up?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="book-co-intelligence.en.html">Book summary: Co-Intelligence</a></li><li><a href="book-the-economics-of-artificial-intelligence-an-agenda.en.html">Book summary: The Economics of Artificial Intelligence</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://wwnorton.co.uk/books/9780393239355-the-second-machine-age" target="_blank" rel="noopener">W. W. Norton: The Second Machine Age (publisher page)</a></li><li><a href="https://search.worldcat.org/oclc/867423744" target="_blank" rel="noopener">WorldCat: The Second Machine Age, first edition (2014)</a></li><li><a href="https://www.bls.gov/opub/mlr/2015/book-review/smart-machines-and-the-future-us-workforce.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics, Monthly Labor Review: Smart machines and the future US workforce (2015 review)</a></li><li><a href="https://kirkusreviews.com/book-reviews/erik-brynjolfsson/the-second-machine-age" target="_blank" rel="noopener">Kirkus Reviews: The Second Machine Age</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
