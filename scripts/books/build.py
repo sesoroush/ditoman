@@ -149,23 +149,8 @@ def build(slug, cover=True):
         import cover as cover_mod
         rc = cover_mod.make(slug)
 
-    state.setdefault(slug, {}).setdefault("prepared", tehran_today().isoformat())
-    save(STATE, state)
-    # SEO article list and cross-link keywords
-    p = ROOT / "scripts" / "build_seo.py"
-    s = p.read_text(encoding="utf-8")
-    if f'"{slug}.html"' not in s:
-        p.write_text(s.replace('ARTICLES = {"', f'ARTICLES = {{"{slug}.html", "', 1), encoding="utf-8")
-    p = ROOT / "data" / "links.json"
-    s = p.read_text(encoding="utf-8")
-    if f'"{slug}"' not in s and meta.get("link_words"):
-        key = '  "book-absent-superpower": {'
-        assert s.count(key) == 1
-        s = s.replace(key, f'  "{slug}": {json.dumps(meta["link_words"], ensure_ascii=False)},\n{key}', 1)
-        json.loads(s)
-        p.write_text(s, encoding="utf-8")
-    import library
-    library.refresh()
+    from common import register
+    register(slug)   # state.json, build_seo.py ARTICLES, links.json, library page
     print(f"built {slug}.html ({len(page)} bytes); Telegram text {n}/4096")
     return rc
 

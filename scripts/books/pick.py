@@ -12,7 +12,7 @@ import random, signal, sys
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `pick.py status | head -1` must not raise
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from common import DATA, ROOT, STATE, catalog, jacket_ok, load  # noqa: E402
+from common import DATA, ROOT, STATE, catalog, fresh_claims, jacket_ok, load  # noqa: E402
 
 state = load(STATE, {})
 books = catalog()["books"]
@@ -25,7 +25,8 @@ if mode == "post":
 elif mode == "prepare":
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     done = {b["slug"] for b in prepared}
-    pool = [b["slug"] for b in books if b["slug"] not in done and jacket_ok(b["slug"])]
+    busy = fresh_claims()   # another run is writing these right now (scripts/books/sync.py claim)
+    pool = [b["slug"] for b in books if b["slug"] not in done and b["slug"] not in busy and jacket_ok(b["slug"])]
     # books that pages on the site already link to (data/books/priority.json) come first, in the listed order
     first = [s for s in load(ROOT / "data" / "books" / "priority.json", {}).get("first", []) if s in pool][:n]
     rest = [s for s in pool if s not in first]
@@ -34,6 +35,9 @@ else:
     posted = [b for b in prepared if state[b["slug"]].get("posted")]
     print(f"{len(books)} books in the catalog; {len(prepared)} summaries prepared; {len(posted)} posted to Telegram; "
           f"{len(prepared) - len(posted)} ready and waiting")
+    busy = [s for s in fresh_claims() if s not in {b["slug"] for b in prepared}]
+    todo = [b for b in books if b not in prepared and jacket_ok(b["slug"])]
+    print(f"{len(todo)} with a jacket still need a summary" + (f" ({len(busy)} being written now)" if busy else ""))
     missing = [b for b in books if not jacket_ok(b["slug"])]
     if missing:
         print("No usable jacket yet (put the image at assets/books/<slug>.jpg):")

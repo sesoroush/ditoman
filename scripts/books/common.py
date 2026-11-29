@@ -9,6 +9,8 @@ DATA = ROOT / "scripts" / "books" / "data"
 CATALOG = ROOT / "data" / "books" / "catalog.json"
 STATE = ROOT / "data" / "books" / "state.json"
 COVERS = ROOT / "data" / "books" / "covers.json"
+CLAIMS = ROOT / "data" / "books" / "claims.json"
+CLAIM_HOURS = 3
 FA_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
 EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -65,3 +67,43 @@ def telegram_len(text):
     import re
     plain = re.sub(r"\*\*(.+?)\*\*", r"\1", text, flags=re.S)
     return len(plain.encode("utf-16-le")) // 2
+
+
+def fresh_claims():
+    """Books another run is working on right now: {slug: UTC time of the claim}, younger than CLAIM_HOURS."""
+    import datetime
+    now = datetime.datetime.now(datetime.timezone.utc)
+    out = {}
+    for slug, t in (load(CLAIMS, {}) or {}).items():
+        try:
+            age = now - datetime.datetime.fromisoformat(t)
+        except ValueError:
+            continue
+        if age < datetime.timedelta(hours=CLAIM_HOURS):
+            out[slug] = t
+    return out
+
+
+def register(slug, refresh=True):
+    """Record a built summary in the shared files: state.json, build_seo.py ARTICLES, links.json, the library page.
+
+    Safe to run again on a fresh copy of main (sync.py does that before every push)."""
+    meta = load(DATA / slug / "meta.json")
+    state = load(STATE, {})
+    state.setdefault(slug, {}).setdefault("prepared", tehran_today().isoformat())
+    save(STATE, state)
+    p = ROOT / "scripts" / "build_seo.py"
+    s = p.read_text(encoding="utf-8")
+    if f'"{slug}.html"' not in s:
+        p.write_text(s.replace('ARTICLES = {"', f'ARTICLES = {{"{slug}.html", "', 1), encoding="utf-8")
+    p = ROOT / "data" / "links.json"
+    s = p.read_text(encoding="utf-8")
+    if f'"{slug}"' not in s and meta.get("link_words"):
+        key = '  "book-absent-superpower": {'
+        assert s.count(key) == 1
+        s = s.replace(key, f'  "{slug}": {json.dumps(meta["link_words"], ensure_ascii=False)},\n{key}', 1)
+        json.loads(s)
+        p.write_text(s, encoding="utf-8")
+    if refresh:
+        import library
+        library.refresh()
