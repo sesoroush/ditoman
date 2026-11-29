@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Frontiers of Digital Finance | خلاصه کتاب مرزهای مالی دیجیتال | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Frontiers of Digital Finance به ویراستاری دیرک نیپلت (CEPR، ۲۰۲۵): پرداخت دیجیتال، پول دیجیتال بانک مرکزی، استیبل‌کوین و توکنی‌شدن در ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-frontiers-of-digital-finance.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-frontiers-of-digital-finance.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-frontiers-of-digital-finance.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-frontiers-of-digital-finance/card.webp" srcset="social/book-frontiers-of-digital-finance/card.webp 900w, social/book-frontiers-of-digital-finance/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Frontiers of Digital Finance" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-frontiers-of-digital-finance/en-card.webp" srcset="social/book-frontiers-of-digital-finance/en-card.webp 900w, social/book-frontiers-of-digital-finance/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Frontiers of Digital Finance" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «مرزهای مالی دیجیتال»؛ ده درس درباره‌ی پول و پرداخت آینده</h1>
+<h1 lang="en">Book summary: Frontiers of Digital Finance, ten lessons on the money and payments of the future</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">مجموعه‌مقاله‌ی CEPR به ویراستاری دیرک نیپلت: پرداخت فوری در هند و برزیل و آفریقا، یورو دیجیتال، استیبل‌کوین، توکنی‌شدن، اعتبار بیگ‌تک و دیفای، از زبان بیش از بیست پژوهشگر.</p>
+<p class="subtitle" lang="en">A CEPR collection edited by Dirk Niepelt: instant payments in India, Brazil and Africa, the digital euro, stablecoins, tokenisation, BigTech credit and DeFi, from more than twenty researchers.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۲۵</b><b lang="en">2025</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۲۱ فصل</b><b lang="en">21 chapters</b><span lang="fa">از بیش از بیست پژوهشگر</span><span lang="en">by more than twenty researchers</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Frontiers of Digital Finance</td></tr><tr><td>ترجمه‌ی عنوان</td><td>مرزهای مالی دیجیتال</td></tr><tr><td>ویراستار</td><td>دیرک نیپلت، اقتصاددان کلان و پژوهشگر پول دیجیتال</td></tr><tr><td>نویسندگان</td><td>بیش از بیست پژوهشگر از دانشگاه‌ها، بانک‌های مرکزی و نهادهای بین‌المللی</td></tr><tr><td>ناشر</td><td>CEPR Press، مرکز پژوهش‌های سیاست اقتصادی در اروپا</td></tr><tr><td>انتشار</td><td>نوامبر ۲۰۲۵؛ نسخه‌ی PDF آن در وب‌سایت ناشر رایگان در دسترس است</td></tr><tr><td>ساختار</td><td>۲۱ فصل کوتاه در چهار بخش</td></tr><tr><td>نوع</td><td>مجموعه‌مقاله، نه کتاب تک‌نویسنده</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> پول و پرداخت در حال دیجیتال شدن‌اند و پرسش اصلی این نیست که این اتفاق می‌افتد یا نه، بلکه این است که قاعده‌ها چطور طراحی شوند تا پول امن، یکپارچه و در دسترس بماند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. این کتاب مجموعه‌مقاله است و مبنای خلاصه‌ی ما صفحه‌های آغازین نسخه‌ی رایگان ناشر، فهرست فصل‌ها و نویسندگان، و معرفی ویراستار در وب‌سایت خودش است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از ویراستار یا نویسندگان فصل‌ها.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>این کتاب یک مجموعه‌مقاله است. دیرک نیپلت مقدمه را نوشته و بقیه‌ی فصل‌ها کار پژوهشگران دیگری است؛ از استادان دانشگاه تا کارشناسان بانک‌های مرکزی و صندوق بین‌المللی پول.</p>
+<p>چون نویسندگان متعددند، کتاب یک استدلال واحد ندارد. ما هم به‌جای ساختن یک استدلال، موضوع‌های اصلی آن را مرور می‌کنیم.</p>
+<p>کتاب چهار بخش دارد: تجربه‌ی مناطق مختلف جهان، استیبل‌کوین‌ها، «یکتایی پول» و در پایان توکنی‌شدن، پلتفرم‌ها، اعتبار و مالیه‌ی غیرمتمرکز.</p>
+<p>سراغ این کتاب رفتیم چون تازه است، رایگان در دسترس است و پرسش‌هایی را که دیتومان در درس‌هایش دنبال می‌کند، از زبان پژوهشگران خط مقدم مطرح می‌کند.</p>
+<h3><span class="check-number">3.</span> ده درس درباره‌ی پول و پرداخت آینده</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی موضوع‌های اصلی فصل‌های کتاب است، نه نقل مستقیم از آن و نه نظر یک نویسنده‌ی واحد.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. هند: زیرساخت عمومی پرداخت</strong></p>
+<p>یکی از فصل‌ها داستان UPI را بررسی می‌کند؛ سامانه‌ای که در هند پرداخت فوری با گوشی را برای مردم عادی ساده کرد.</p>
+<p>نکته‌ی جالب برای ما این است که اینجا نوآوری از یک زیرساخت مشترک آمد که بانک‌ها و شرکت‌های مختلف روی آن خدمت ساختند.</p>
+<p><strong>نکته‌ی درس:</strong> گاهی بهترین بستر نوآوری، یک «جاده‌ی عمومی» است که همه بتوانند از آن استفاده کنند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson14.html" style="color:#57D9C7">وقتی کارت می‌کشیم، پول چطور جابه‌جا می‌شود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. برزیل و آفریقا: راه‌های متفاوت</strong></p>
+<p>فصل‌های دیگر تجربه‌ی برزیل و کشورهای جنوب صحرای آفریقا را بررسی می‌کنند. هر منطقه با نقطه‌ی شروع خودش، از نظام بانکی گرفته تا پوشش تلفن همراه، مسیر متفاوتی به پرداخت دیجیتال رفته است.</p>
+<p><strong>نکته‌ی درس:</strong> نسخه‌ی واحدی برای دیجیتال شدن پول وجود ندارد؛ نقطه‌ی شروع هر کشور مسیرش را تعیین می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. دلار توکنی‌شده</strong></p>
+<p>یک فصل به «اکوسیستم دلار توکنی‌شده» می‌پردازد: دلارهایی که به شکل توکن روی بلاکچین جابه‌جا می‌شوند. این پدیده دلار را از مرزهای نظام بانکی سنتی فراتر می‌برد.</p>
+<p><strong>نکته‌ی درس:</strong> پول دیجیتال می‌تواند نفوذ یک ارز را از مرز کشورها فراتر ببرد؛ این هم فرصت است و هم پرسش.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson11.html" style="color:#57D9C7">دلار دیجیتال، پشتوانه‌اش کجاست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. پول دیجیتال بانک مرکزی و حاکمیت پولی</strong></p>
+<p>چند فصل درباره‌ی پول دیجیتال بانک مرکزی است. یکی از آن‌ها، به قلم اولریش بیندزایل و پیرو چیپولونه، آن را با حفظ «حاکمیت پولی» پیوند می‌دهد: اینکه یک منطقه‌ی پولی بر پول خودش کنترل داشته باشد.</p>
+<p><strong>نکته‌ی درس:</strong> پرسش پول دیجیتال فقط فنی نیست؛ پرسش این است که چه کسی پول را صادر و اداره می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson08.html" style="color:#57D9C7">اگر پولت تاریخ انقضا داشت؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. یورو دیجیتال: حریم خصوصی و سقف نگه‌داری</strong></p>
+<p>دو فصل به دو چالش طراحی یورو دیجیتال می‌پردازند. یکی حریم خصوصی است: پول نقد ناشناس است، پول دیجیتال چطور می‌تواند باشد؟ دیگری خطر خروج سپرده از بانک‌هاست، و اینکه آیا سقف نگه‌داری برای هر نفر می‌تواند این خطر را مهار کند.</p>
+<p><strong>نکته‌ی درس:</strong> طراحی پول دیجیتال یعنی تعادل میان راحتی، حریم خصوصی و ثبات بانک‌ها.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. استیبل‌کوین: پژوهش در کنار سیاست</strong></p>
+<p>بخش دوم کتاب به استیبل‌کوین‌ها اختصاص دارد. نویسندگان از زاویه‌های مختلف می‌پرسند: آیا این توکن‌ها واقعاً آینده‌ی پرداخت‌اند؟ چه چیزی آن‌ها را امن یا شکننده می‌کند؟ و قانون‌گذار چطور باید با آن‌ها برخورد کند؟</p>
+<p>دیدگاه‌ها یکسان نیست؛ بعضی فصل‌ها محتاط‌ترند و بعضی ظرفیت این ابزار را جدی‌تر می‌گیرند.</p>
+<p><strong>نکته‌ی درس:</strong> «ثابت» در نام یک توکن، تضمین ثبات نیست؛ پشتوانه و قاعده‌ها تعیین‌کننده‌اند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. شکنندگی جانشین‌های تنظیم‌نشده‌ی دلار</strong></p>
+<p>یکی از فصل‌ها به‌طور مشخص به شکنندگی استیبل‌کوین‌های تنظیم‌نشده می‌پردازد و فصل دیگری، استیبل‌کوین‌هایی را که چند صادرکننده دارند تهدیدی برای ثبات مالی می‌داند.</p>
+<p><strong>نکته‌ی درس:</strong> هر ابزاری که شبیه پول رفتار می‌کند، دیر یا زود به قاعده‌های پول نیاز پیدا می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. یکتایی پول</strong></p>
+<p>بخش سوم کتاب مفهومی را پیش می‌کشد که برای خواننده‌ی عادی کمتر آشناست: «یکتایی پول». یعنی یک ریال یا یک دلار، هر جا که نگه داشته شود، باید همان ارزش را داشته باشد. اگر پول‌های دیجیتال مختلف با هم برابر نمانند، این اصل ساده آسیب می‌بیند.</p>
+<p>یک فصل هم می‌پرسد اگر پول «برنامه‌پذیر» شود، یعنی قاعده‌های مصرف درونش نوشته شود، این یکسانی چه می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> اعتماد به پول یعنی اینکه لازم نباشد بپرسیم این واحد پول از کجا آمده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. توکنی‌شدن: وعده و خطر</strong></p>
+<p>بخش آخر از توکنی‌شدن دارایی‌ها و سپرده‌ها شروع می‌کند. یک فصل، به قلم جان فراست و سه همکارش، هم وعده‌های آن را می‌سنجد و هم خطرهایش را.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری تازه هزینه‌ها را کم می‌کند، اما ریسک‌های قدیمی مثل اعتماد، نقدشوندگی و تقلب را از بین نمی‌برد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. بیگ‌تک، دیفای و معامله‌گر خرد</strong></p>
+<p>فصل‌های پایانی به سه پدیده می‌پردازند: شرکت‌های بزرگ فناوری که وارد وام‌دهی و پول دیجیتال می‌شوند، معامله و وام‌دهی در مالیه‌ی غیرمتمرکز، و رشد معامله‌گران خرد در عصر اپلیکیشن‌ها.</p>
+<p><strong>نکته‌ی درس:</strong> دسترسی آسان‌تر به ابزار مالی، به سواد مالی بیشتر نیاز دارد، نه کمتر.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson20.html" style="color:#57D9C7">آیا بانک‌ها در آینده ناپدید می‌شوند؟</a></p>
+<h3><span class="check-number">4.</span> چهار بخش کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش</th><th>موضوع</th><th>نمونه‌ی فصل‌ها</th></tr><tr><td>۱</td><td>تجربه‌ی مناطق</td><td>هند، برزیل، آفریقا، دلار توکنی‌شده، یورو دیجیتال</td></tr><tr><td>۲</td><td>استیبل‌کوین</td><td>پژوهش و سیاست، شکنندگی، ثبات مالی</td></tr><tr><td>۳</td><td>یکتایی پول</td><td>یکسانی ارزش، پول برنامه‌پذیر</td></tr><tr><td>۴</td><td>توکنی‌شدن و پلتفرم‌ها</td><td>توکنی‌شدن، بیگ‌تک، دیفای، معامله‌گر خرد</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر ویراستار یا نویسندگان.</blockquote>
+<p>برای خواننده‌ی ایرانی، فصل‌های هند و آفریقا یادآوری امیدوارکننده‌ای است: پرداخت دیجیتال می‌تواند میلیون‌ها نفر را که پیش‌تر از خدمات مالی دور بودند، وارد اقتصاد کند. تجربه‌ی پرداخت کارتی و موبایلی در ایران هم نشان می‌دهد این زیرساخت در کشور ما پایه‌ی محکمی دارد.</p>
+<p>درس دوم برای پس‌انداز است. وقتی ابزاری دیجیتال می‌گوید ارزشش ثابت است، پرسش درست این است: پشتوانه‌اش کجاست، چه کسی بر آن نظارت می‌کند و در روز بحران چه می‌شود؟ این کتاب نشان می‌دهد حتی پژوهشگران و بانک‌های مرکزی هم این پرسش‌ها را جدی می‌گیرند.</p>
+<p>درس سوم برای مهارت است. پرداخت، پول دیجیتال، تنظیم‌گری و امنیت حوزه‌هایی‌اند که در سال‌های آینده متخصص بیشتری می‌خواهند. یادگیری مفاهیمی مانند «یکتایی پول» و «توکنی‌شدن»، سرمایه‌گذاری روی آینده‌ی شغلی است.</p>
+<p>و درس چهارم برای کسب‌وکار است: کسب‌وکاری که پرداخت را برای مشتری ساده‌تر کند، ارزش واقعی می‌سازد؛ اما باید قاعده‌ها و ریسک‌ها را هم بشناسد.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>مجموعه‌مقاله، نه استدلال واحد:</strong> فصل‌ها کوتاه‌اند و نویسندگان مختلف دیدگاه‌های گاه متفاوتی دارند؛ خواننده تصویری چندصدایی می‌گیرد، نه یک نظریه‌ی منسجم</li>
+</ul>
+<ul>
+<li><strong>نگاه بیشتر نهادی:</strong> بخش بزرگی از نویسندگان از بانک‌های مرکزی، نهادهای بین‌المللی و دانشگاه‌های اروپا و آمریکا هستند؛ دیدگاه کاربران، کسب‌وکارهای کوچک و صنعت رمزارز کمتر شنیده می‌شود</li>
+</ul>
+<ul>
+<li><strong>پوشش محدود رمزارز:</strong> کتاب جز استیبل‌کوین و مالیه‌ی غیرمتمرکز، به بازار رمزارز به‌طور کلی نمی‌پردازد</li>
+</ul>
+<ul>
+<li><strong>حوزه‌ای با تغییر سریع:</strong> قاعده‌ها و طرح‌های پول دیجیتال در حال تغییرند و بخشی از جزئیات فصل‌ها ممکن است زود قدیمی شود</li>
+</ul>
+<ul>
+<li><strong>نقد مستقل کم:</strong> کتاب تازه است و هنگام نوشتن این خلاصه نقد مستقل منتشرشده‌ای از آن پیدا نکردیم</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما صفحه‌های آغازین، فهرست فصل‌ها و معرفی ویراستار را مبنا گذاشته‌ایم، نه متن کامل همه‌ی ۲۱ فصل. نسخه‌ی کامل رایگان در وب‌سایت ناشر در دسترس است</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند پژوهشگران و بانک‌های مرکزی درباره‌ی آینده‌ی پول به چه فکر می‌کنند</li>
+</ul>
+<ul>
+<li>فعالان فین‌تک، پرداخت و بانکداری دیجیتال</li>
+</ul>
+<ul>
+<li>دانشجوی اقتصاد و مالی که دنبال مقدمه‌ای کوتاه و به‌روز بر این بحث‌هاست</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب پاسخ نهایی نمی‌دهد؛ نقشه‌ی پرسش‌ها را می‌دهد. پول دیجیتال می‌تواند دسترسی را گسترده‌تر و پرداخت را ساده‌تر کند، به شرط اینکه اعتماد، یکتایی پول و ثبات مالی در طراحی‌اش گم نشود.</p>
+<p><strong>پرسش پایانی:</strong> اگر فردا یک پول دیجیتال تازه به تو پیشنهاد شود، نخستین پرسشی که درباره‌اش می‌پرسی چیست؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson08.html">اگر پولت تاریخ انقضا داشت؟</a></li><li><a href="lesson11.html">دلار دیجیتال، پشتوانه‌اش کجاست؟</a></li><li><a href="book-the-future-of-money.html">خلاصه کتاب «آینده‌ی پول»</a></li><li><a href="book-the-end-of-banking.html">خلاصه کتاب «پایان بانکداری»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://cepr.org/sites/default/files/publication-files/P393.pdf" target="_blank" rel="noopener">CEPR Press: Frontiers of Digital Finance, ed. Dirk Niepelt (full PDF)</a></li><li><a href="https://ideas.repec.org/b/cpr/ebooks/p393.html" target="_blank" rel="noopener">RePEc IDEAS: Frontiers of Digital Finance, chapters and authors</a></li><li><a href="https://www.niepelt.ch/?p=393686" target="_blank" rel="noopener">Dirk Niepelt: announcement of the book (12 November 2025)</a></li><li><a href="https://www.niepelt.ch/dirk-niepelt/" target="_blank" rel="noopener">Dirk Niepelt: author page</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۹ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Frontiers of Digital Finance</td></tr><tr><td>Editor</td><td>Dirk Niepelt, macroeconomist and researcher on digital money</td></tr><tr><td>Contributors</td><td>More than twenty researchers from universities, central banks and international institutions</td></tr><tr><td>Publisher</td><td>CEPR Press, the Centre for Economic Policy Research</td></tr><tr><td>Published</td><td>November 2025; the PDF is freely available on the publisher's website</td></tr><tr><td>Structure</td><td>21 short chapters in four parts</td></tr><tr><td>Type</td><td>An edited collection, not a single-author book</td></tr></table></div>
+<p><strong>The idea in one line:</strong> money and payments are going digital, and the real question is not whether this happens but how the rules are designed so that money stays safe, uniform and accessible.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. The book is an edited collection; our summary rests on the opening pages of the publisher's free edition, the list of chapters and authors, and the editor's introduction of the book on his own website. The ten lessons, the examples and the Ditoman's view section are ours, not the editor's or the chapter authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>This book is an edited collection. Dirk Niepelt wrote the introduction and the other chapters are by other researchers, from university professors to economists at central banks and the International Monetary Fund.</p>
+<p>Because there are many authors, the book has no single argument. So rather than invent one, we walk through its main themes.</p>
+<p>The book has four parts: experience from different regions, stablecoins, the "singleness of money", and finally tokenisation, platforms, credit and decentralised finance.</p>
+<p>We picked it because it is new, it is free, and it raises the questions Ditoman's lessons follow, in the words of researchers at the front line.</p>
+<h3><span class="check-number">3.</span> Ten lessons on the money and payments of the future</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the main themes of the book's chapters, not quotations from it and not the view of a single author.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. India: public payment infrastructure</strong></p>
+<p>One chapter tells the story of UPI, the system that made instant phone payments simple for ordinary people in India.</p>
+<p>What interests us is that the innovation came from shared infrastructure on which different banks and companies built their services.</p>
+<p><strong>The takeaway:</strong> sometimes the best platform for innovation is a "public road" that everyone can use.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson14.html" style="color:#57D9C7">When you tap your card, how does the money move?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Brazil and Africa: different roads</strong></p>
+<p>Other chapters look at Brazil and sub-Saharan Africa. Each region has taken its own path to digital payments, shaped by its starting point, from the banking system to mobile phone coverage.</p>
+<p><strong>The takeaway:</strong> there is no single recipe for digital money; each country's starting point sets its path.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. The tokenised dollar</strong></p>
+<p>One chapter looks at the "tokenised US dollar ecosystem": dollars moving as tokens on blockchains. This carries the dollar beyond the bounds of the traditional banking system.</p>
+<p><strong>The takeaway:</strong> digital money can extend a currency's reach beyond national borders; that is both an opportunity and a question.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson11.html" style="color:#57D9C7">Digital dollars: what backs them?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Central bank digital money and monetary sovereignty</strong></p>
+<p>Several chapters deal with central bank digital money. One, by Ulrich Bindseil and Piero Cipollone, links it to "monetary sovereignty": a currency area keeping control of its own money.</p>
+<p><strong>The takeaway:</strong> the question of digital money is not only technical; it is about who issues and runs the money.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson08.html" style="color:#57D9C7">What if your money had an expiry date?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. The digital euro: privacy and holding limits</strong></p>
+<p>Two chapters take up two design challenges for the digital euro. One is privacy: cash is anonymous, so how private can digital money be? The other is the risk of deposits leaving banks, and whether a per-person holding limit can contain it.</p>
+<p><strong>The takeaway:</strong> designing digital money means balancing convenience, privacy and bank stability.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Stablecoins: research alongside policy</strong></p>
+<p>The book's second part is about stablecoins. The authors ask from different angles: are these tokens really the future of payments? What makes them safe or fragile? And how should lawmakers treat them?</p>
+<p>Views differ; some chapters are more cautious, others take the tool's potential more seriously.</p>
+<p><strong>The takeaway:</strong> "stable" in a token's name is no guarantee of stability; backing and rules decide.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. The fragility of unregulated dollar substitutes</strong></p>
+<p>One chapter looks specifically at the fragility of unregulated stablecoins, and another sees stablecoins with several issuers as a threat to financial stability.</p>
+<p><strong>The takeaway:</strong> any tool that behaves like money sooner or later needs the rules of money.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. The singleness of money</strong></p>
+<p>The third part introduces an idea less familiar to the general reader: the "singleness of money". One rial or one dollar should be worth the same wherever it is held. If different digital monies stop trading at par, that simple principle is damaged.</p>
+<p>Another chapter asks what happens to this uniformity if money becomes "programmable", with spending rules written into it.</p>
+<p><strong>The takeaway:</strong> trusting money means never having to ask where a given unit came from.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Tokenisation: promise and perils</strong></p>
+<p>The last part starts with the tokenisation of assets and deposits. One chapter, by Jon Frost and three co-authors, weighs both its promise and its dangers.</p>
+<p><strong>The takeaway:</strong> new technology lowers costs, but it does not remove old risks such as trust, liquidity and fraud.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. BigTech, DeFi and the retail trader</strong></p>
+<p>The closing chapters look at three things: big technology firms moving into lending and digital money, trading and lending in decentralised finance, and the rise of retail traders in the app era.</p>
+<p><strong>The takeaway:</strong> easier access to financial tools calls for more financial literacy, not less.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson20.html" style="color:#57D9C7">Will banks disappear in the future?</a></p>
+<h3><span class="check-number">4.</span> The four parts in one table</h3>
+<div class="tw"><table><tr><th>Part</th><th>Theme</th><th>Sample chapters</th></tr><tr><td>1</td><td>Regional experience</td><td>India, Brazil, Africa, the tokenised dollar, the digital euro</td></tr><tr><td>2</td><td>Stablecoins</td><td>Research and policy, fragility, financial stability</td></tr><tr><td>3</td><td>Singleness of money</td><td>Uniform value, programmable money</td></tr><tr><td>4</td><td>Tokenisation and platforms</td><td>Tokenisation, BigTech, DeFi, retail trading</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what this book offers us</h3>
+<blockquote>This section is Ditoman's analysis, not the view of the editor or the authors.</blockquote>
+<p>For an Iranian reader, the chapters on India and Africa are a hopeful reminder: digital payments can bring millions of people who were outside financial services into the economy. Iran's own experience with card and mobile payments shows this infrastructure has a solid base in our country.</p>
+<p>The second lesson is for saving. When a digital tool says its value is stable, the right questions are: what backs it, who supervises it and what happens on a day of crisis? This book shows that researchers and central banks take those questions seriously too.</p>
+<p>The third is about skills. Payments, digital money, regulation and security are fields that will need more specialists in the coming years. Learning ideas such as the "singleness of money" and "tokenisation" is an investment in a future career.</p>
+<p>And the fourth is for business: a business that makes payment simpler for its customers creates real value, but it must also know the rules and the risks.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>A collection, not one argument:</strong> the chapters are short and different authors sometimes take different views; the reader gets a many-voiced picture, not one coherent theory</li>
+</ul>
+<ul>
+<li><strong>Mostly an institutional view:</strong> many of the authors come from central banks, international institutions and European and American universities; users, small businesses and the crypto industry are heard less</li>
+</ul>
+<ul>
+<li><strong>Limited crypto coverage:</strong> apart from stablecoins and decentralised finance, the book does not cover crypto markets in general</li>
+</ul>
+<ul>
+<li><strong>A fast-moving field:</strong> digital money rules and projects keep changing, and some chapter details may date quickly</li>
+</ul>
+<ul>
+<li><strong>Few independent reviews:</strong> the book is new, and we found no published independent review when writing this summary</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we relied on the opening pages, the chapter list and the editor's introduction, not the full text of all 21 chapters. The complete free edition is on the publisher's website</li>
+</ul>
+<h3><span class="check-number">7.</span> Who it is for</h3>
+<ul>
+<li>Anyone who wants to know what researchers and central banks are thinking about the future of money</li>
+</ul>
+<ul>
+<li>People working in fintech, payments and digital banking</li>
+</ul>
+<ul>
+<li>Economics and finance students looking for a short, up-to-date introduction to these debates</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not give final answers; it gives a map of the questions. Digital money can widen access and simplify payment, as long as trust, the singleness of money and financial stability are not lost in its design.</p>
+<p><strong>A closing question:</strong> if you were offered a new digital money tomorrow, what is the first question you would ask about it?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson08.html">What if your money had an expiry date?</a></li><li><a href="lesson11.html">Digital dollars: what backs them?</a></li><li><a href="book-the-future-of-money.html">Book summary: The Future of Money</a></li><li><a href="book-the-end-of-banking.html">Book summary: The End of Banking</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://cepr.org/sites/default/files/publication-files/P393.pdf" target="_blank" rel="noopener">CEPR Press: Frontiers of Digital Finance, ed. Dirk Niepelt (full PDF)</a></li><li><a href="https://ideas.repec.org/b/cpr/ebooks/p393.html" target="_blank" rel="noopener">RePEc IDEAS: Frontiers of Digital Finance, chapters and authors</a></li><li><a href="https://www.niepelt.ch/?p=393686" target="_blank" rel="noopener">Dirk Niepelt: announcement of the book (12 November 2025)</a></li><li><a href="https://www.niepelt.ch/dirk-niepelt/" target="_blank" rel="noopener">Dirk Niepelt: author page</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 30 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
