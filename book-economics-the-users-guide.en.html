@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Economics: The User's Guide | Ditoman</title>
+<meta name="description" content="Ha-Joon Chang&#x27;s book for the general reader: there is more than one way to do economics. Nine schools of thought, what each sees and misses, and why every citizen should know some" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-economics-the-users-guide.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-economics-the-users-guide.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-economics-the-users-guide.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-economics-the-users-guide.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Economics: The User&#x27;s Guide | Ditoman" />
+<meta property="og:description" content="Ha-Joon Chang&#x27;s book for the general reader: there is more than one way to do economics. Nine schools of thought, what each sees and misses, and why every citizen should know some" />
+<meta property="og:url" content="https://ditoman.com/book-economics-the-users-guide.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-economics-the-users-guide.en.html#page",
+   "url": "https://ditoman.com/book-economics-the-users-guide.en.html",
+   "name": "Book Summary: Economics: The User's Guide | Ditoman",
+   "description": "Ha-Joon Chang's book for the general reader: there is more than one way to do economics. Nine schools of thought, what each sees and misses, and why every citizen should know some",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Economics: The User's Guide",
+     "item": "https://ditoman.com/book-economics-the-users-guide.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-economics-the-users-guide/card.webp" srcset="social/book-economics-the-users-guide/card.webp 900w, social/book-economics-the-users-guide/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Economics: The User&#x27;s Guide" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-economics-the-users-guide/en-card.webp" srcset="social/book-economics-the-users-guide/en-card.webp 900w, social/book-economics-the-users-guide/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Economics: The User&#x27;s Guide" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اقتصاد؛ راهنمای کاربران»؛ ده درس از نُه مکتب اقتصادی</h1>
+<h1 lang="en">Book summary: Economics: The User's Guide, ten lessons from nine schools of thought</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب ها-جون چانگ برای خواننده‌ی عادی: اقتصاد یک راه ندارد. نُه مکتب فکری، نقطه‌ی قوت و نقطه‌ی کور هر کدام، و اینکه چرا هر شهروند باید کمی اقتصاد بداند.</p>
+<p class="subtitle" lang="en">Ha-Joon Chang's book for the general reader: there is more than one way to do economics. Nine schools of thought, what each sees and misses, and why every citizen should know some economics.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۴</b><b lang="en">2014</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۹ مکتب</b><b lang="en">9 schools</b><span lang="fa">مکتب‌های اقتصادی کتاب</span><span lang="en">schools of thought covered</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Economics: The User's Guide</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اقتصاد؛ راهنمای کاربران</td></tr><tr><td>نویسنده</td><td>ها-جون چانگ، اقتصاددان اهل کره‌ی جنوبی</td></tr><tr><td>ناشر</td><td>Pelican Books، از مجموعه‌ی Penguin</td></tr><tr><td>انتشار</td><td>۲۰۱۴؛ ناشر ویرایش تازه‌تری فهرست نکرده است</td></tr><tr><td>حجم</td><td>۳۰۴ صفحه، به گفته‌ی ناشر</td></tr><tr><td>موضوع</td><td>اقتصاد چیست، اقتصاد جهان چطور کار می‌کند و مکتب‌های مختلف درباره‌ی آن چه می‌گویند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> اقتصاد یک پاسخ درست ندارد؛ چند شیوه‌ی نگاه دارد، و هر کسی می‌تواند آن‌قدر از آن یاد بگیرد که خودش داوری کند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، سابقه‌ی کتاب‌شناختی، نوشته‌ای از انجمن جهانی اقتصاد درباره‌ی نُه مکتبِ کتاب و نقدهای منتشرشده است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>بیشتر کتاب‌های مقدماتی اقتصاد یک روش را درس می‌دهند، انگار راه دیگری وجود ندارد. این کتاب از جای دیگری شروع می‌کند: اقتصاددان‌ها خودشان با هم هم‌نظر نیستند، و این اختلاف را باید شناخت.</p>
+<p>چانگ در یک فصل نُه مکتب فکری را کنار هم می‌گذارد و برای هر کدام می‌گوید چه چیزی را خوب می‌بیند و کجا کور است. بقیه‌ی کتاب سراغ موضوع‌های واقعی می‌رود: کار و بیکاری، تجارت بین کشورها، بانک‌ها، تاریخ سرمایه‌داری و نقش دولت.</p>
+<p>به گفته‌ی خوانندگان، کتاب با یک راهنمای کوتاه شروع می‌شود که می‌گوید اگر وقت کمی داری کدام بخش‌ها را بخوانی، و هر فصل با یک جمع‌بندی تمام می‌شود.</p>
+<p>سراغش رفتیم چون برای کسی که می‌خواهد خبرهای اقتصادی را بفهمد، دانستن اینکه «این حرف از کدام نگاه می‌آید» به اندازه‌ی خودِ حرف مهم است.</p>
+<h3><span class="check-number">3.</span> ده درس از نُه مکتب اقتصادی</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. اقتصاد مثل فیزیک نیست</strong></p>
+<p>چانگ می‌گوید اقتصاد علمی از جنس فیزیک یا شیمی نیست. در آزمایشگاه می‌شود یک عامل را جدا کرد و بارها آزمود؛ در اقتصاد با آدم‌ها، قانون‌ها و تاریخ سروکار داریم.</p>
+<p>این حرف به معنای بی‌ارزش بودن اقتصاد نیست. یعنی هر جا کسی گفت «علم اقتصاد ثابت کرده»، بپرسیم با چه فرض‌هایی.</p>
+<p><strong>نکته‌ی درس:</strong> نظریه‌ی اقتصادی نقشه است، نه خودِ زمین؛ هر نقشه‌ای چیزهایی را حذف می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. یک راه نیست؛ نُه راه است</strong></p>
+<p>کتاب نُه مکتب را معرفی می‌کند: کلاسیک، نئوکلاسیک، مارکسی، توسعه‌گرا، اتریشی، شومپیتری، کینزی، نهادگرا و رفتاری.</p>
+<p>به نظر نویسنده هیچ‌کدام از این نُه مکتب بر بقیه برتری کامل ندارد و هیچ‌کدام همه‌ی حقیقت را در دست ندارد.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی دو اقتصاددان مخالف هم حرف می‌زنند، لزوماً یکی بی‌سواد نیست؛ شاید از دو مکتب نگاه می‌کنند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-principles-of-economics.en.html" style="color:#57D9C7">خلاصه کتاب «مبانی علم اقتصاد»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. هر مکتب نقطه‌ی قوت و نقطه‌ی کور دارد</strong></p>
+<p>مکتب کلاسیک و نئوکلاسیک قدرت رقابت و انتخاب فرد را خوب نشان می‌دهند. اما وقتی بازار خراب کار می‌کند یا قدرت شرکت‌ها نابرابر است، حرف کمتری دارند.</p>
+<p>مکتب مارکسی تضاد میان گروه‌ها و نقش فناوری را می‌بیند، اما پیش‌بینی‌اش درباره‌ی فروپاشی سرمایه‌داری درست درنیامد.</p>
+<p><strong>نکته‌ی درس:</strong> به جای پرسیدن «کدام مکتب درست است؟» بپرسیم «این مکتب برای کدام مسئله خوب است؟»</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. آنچه برای یک نفر خوب است، برای همه خوب نیست</strong></p>
+<p>این حرف مکتب کینزی است. اگر یک خانواده در روزهای سخت کمتر خرج کند، کار عاقلانه‌ای کرده است. اما اگر همه با هم کمتر خرج کنند، فروش مغازه‌ها کم می‌شود، کارگاه‌ها تعدیل می‌کنند و درآمد همه پایین می‌آید.</p>
+<p>از همین‌جا بحث نقش دولت و <a class="xl" href="lesson26.html">بانک مرکزی</a> در دوره‌ی رکود شروع می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> اقتصاد کل، جمعِ ساده‌ی تصمیم‌های فردی نیست.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson26.en.html" style="color:#57D9C7">بانک مرکزی چه کار می‌کند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. آدم‌ها همیشه حسابگر نیستند</strong></p>
+<p>مکتب رفتاری می‌گوید ما آن ماشین‌حساب دقیقی که بعضی مدل‌ها فرض می‌کنند نیستیم. عجله می‌کنیم، از جمع تقلید می‌کنیم و با قاعده‌های سرانگشتی تصمیم می‌گیریم.</p>
+<p>مکتب نهادگرا یک قدم دیگر می‌رود: خودِ خواسته‌های ما را هم جامعه، قانون و عرف شکل می‌دهد؛ هرچند آدم‌ها می‌توانند این قاعده‌ها را عوض کنند.</p>
+<p><strong>نکته‌ی درس:</strong> برای فهمیدن بازار، هم قیمت را ببینیم و هم قاعده‌هایی که آدم‌ها در آن بازی می‌کنند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">خلاصه کتاب «تفکر، سریع و کند»</a> و <a href="book-nudge.en.html" style="color:#57D9C7">خلاصه کتاب «تلنگر»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. هیچ‌کس همه‌چیز را نمی‌داند</strong></p>
+<p>مکتب اتریشی بر یک نکته تکیه می‌کند: دانش در جامعه پخش است و هیچ اداره‌ای نمی‌تواند همه‌ی آن را یک‌جا داشته باشد. پس باید به آدم‌ها آزادی داد تا خودشان امتحان کنند.</p>
+<p>مکتب شومپیتری موتور پیشرفت را نوآوری و کارآفرین می‌داند، و نگران است که شرکت‌ها با بزرگ شدن، اداری و کُند شوند.</p>
+<p><strong>نکته‌ی درس:</strong> نوآوری از آزمون و خطا می‌آید؛ هم برای یک کشور، هم برای یک کسب‌وکار کوچک.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-the-road-to-serfdom.en.html" style="color:#57D9C7">خلاصه کتاب «راه بردگی»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. توسعه خودبه‌خود اتفاق نمی‌افتد</strong></p>
+<p>سنت توسعه‌گرا می‌گوید اقتصادی که عقب مانده، اگر همه‌چیز را به بازار بسپارد، به صنایع پیشرفته نمی‌رسد. چانگ خودش به این نگاه نزدیک است.</p>
+<p>به گفته‌ی منتقدی که کتاب را بررسی کرده، چانگ استدلال می‌کند که تاریخ با این باور که ثروت امروز فقط حاصل تجارت آزاد بوده، جور درنمی‌آید.</p>
+<p>این بحث هنوز میان اقتصاددان‌ها باز است و مکتب‌های دیگر پاسخ خودشان را دارند.</p>
+<p><strong>نکته‌ی درس:</strong> مهارت و صنعت ساختنی است، و ساختنش زمان و برنامه می‌خواهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-how-asia-works.en.html" style="color:#57D9C7">خلاصه کتاب «آسیا چگونه کار می‌کند»</a> و <a href="book-the-east-asian-miracle.en.html" style="color:#57D9C7">خلاصه کتاب «معجزه‌ی شرق آسیا»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. عدد و تاریخ، کنار نظریه</strong></p>
+<p>کتاب فقط نظریه نیست. به گفته‌ی خوانندگان، فصل‌ها با عددهای واقعی همراه‌اند و بخشی از کتاب به تاریخ سرمایه‌داری می‌پردازد.</p>
+<p>دلیلش روشن است: نظریه‌ای که با عدد و تاریخ محک نخورد، فقط یک داستان خوش‌ساخت است.</p>
+<p><strong>نکته‌ی درس:</strong> هر ادعای اقتصادی را با دو پرسش بسنجیم: عددش چیست و قبلاً کجا امتحان شده است؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. اقتصاد از سیاست و اخلاق جدا نیست</strong></p>
+<p>اینکه چه چیزی «کارآمد» حساب شود، به این بستگی دارد که چه چیزی را مهم بدانیم: رشد، برابری، آزادی یا ثبات. به نظر چانگ، این انتخاب‌ها ارزشی‌اند و پشت معادله پنهان نمی‌شوند.</p>
+<p>این به معنای طرفداری از یک جناح نیست. یعنی هر توصیه‌ی اقتصادی برنده و بازنده دارد و باید پرسید چه کسانی.</p>
+<p><strong>نکته‌ی درس:</strong> پشت هر عدد، یک انتخاب هست؛ آن را پیدا کنیم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-what-money-cant-buy.en.html" style="color:#57D9C7">خلاصه کتاب «آنچه پول نمی‌تواند بخرد»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. اقتصاد را فقط به متخصص نسپاریم</strong></p>
+<p>هدفی که چانگ برای کتاب گفته این است: چون یک پاسخ درست وجود ندارد، هر شهروند مسئول باید کمی اقتصاد بداند.</p>
+<p>لازم نیست همه اقتصاددان شویم. کافی است آن‌قدر بدانیم که وقتی درباره‌ی <a class="xl" href="lesson12.html">تورم</a>، یارانه یا <a class="xl" href="lesson25.html">نرخ ارز</a> چیزی می‌شنویم، بتوانیم پرسش درست بپرسیم.</p>
+<p><strong>نکته‌ی درس:</strong> سواد اقتصادی یک مهارت شهروندی است، مثل خواندن و نوشتن.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson12.en.html" style="color:#57D9C7">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a> و <a href="lesson25.en.html" style="color:#57D9C7">نرخ ارز از کجا می‌آید؟</a></p>
+<h3><span class="check-number">4.</span> نُه مکتب در یک جدول</h3>
+<div class="tw"><table><tr><th>مکتب</th><th>حرف اصلی، به زبان ساده</th></tr><tr><td>کلاسیک</td><td>رقابت تولیدکننده را منظم نگه می‌دارد؛ بازار را آزاد بگذارید</td></tr><tr><td>نئوکلاسیک</td><td>فرد صلاح خودش را می‌داند؛ دخالت فقط وقتی بازار خراب کار می‌کند</td></tr><tr><td>مارکسی</td><td>سرمایه‌داری پیشرفت می‌آورد، اما با تضادهای درونی‌اش به بن‌بست می‌رسد</td></tr><tr><td>توسعه‌گرا</td><td>اقتصاد عقب‌مانده فقط با بازار به صنعت پیشرفته نمی‌رسد</td></tr><tr><td>اتریشی</td><td>هیچ‌کس به اندازه‌ی کافی نمی‌داند؛ پس آدم‌ها را آزاد بگذارید</td></tr><tr><td>شومپیتری</td><td>نوآوری موتور پیشرفت است؛ شرکت بزرگ اداری و کُند می‌شود</td></tr><tr><td>کینزی</td><td>آنچه برای فرد خوب است، شاید برای کل اقتصاد خوب نباشد</td></tr><tr><td>نهادگرا</td><td>جامعه و قاعده‌هایش آدم‌ها را شکل می‌دهد</td></tr><tr><td>رفتاری</td><td>ما همیشه عاقلانه انتخاب نمی‌کنیم و قاعده‌ی خوب کمک می‌کند</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>خواننده‌ی ایرانی هر روز با خبر اقتصادی سروکار دارد: تورم، نرخ ارز، قیمت مسکن، <a class="xl" href="lesson24.html">سود بانکی</a>. درباره‌ی هر کدام هم ده تحلیل متفاوت می‌شنود.</p>
+<p>این کتاب یک ابزار ساده می‌دهد: پیش از قبول یا رد یک تحلیل، بپرسیم از کدام نگاه آمده است. کسی که فقط به رقابت فکر می‌کند و کسی که فقط به نقش دولت، هر دو بخشی از تصویر را می‌بینند.</p>
+<p>برای کسب‌وکار هم همین است. یک فروشگاه اینترنتی وقتی قیمت می‌گذارد، هم با منطق عرضه و تقاضا سروکار دارد و هم با رفتار واقعی مشتری که همیشه حسابگرانه نیست. دانستن هر دو نگاه، تصمیم بهتری می‌سازد.</p>
+<p>و برای پس‌انداز: هیچ مکتبی آینده را پیش‌بینی نمی‌کند. آنچه از این کتاب می‌ماند فروتنی است؛ اینکه روی یک روایت قطعی حساب نکنیم و خودمان یاد بگیریم.</p>
+<p>خبر خوب این است که این یادگیری شدنی است. اقتصاد زبان خاص خودش را دارد، اما این زبان را هر کسی می‌تواند کم‌کم یاد بگیرد.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>نویسنده بی‌طرف کامل نیست:</strong> چند خواننده و منتقد می‌گویند کتاب ادعای توازن دارد، اما نگاه خودِ چانگ، که به سنت توسعه‌گرا و نهادگرا نزدیک است، در آن پیداست</li>
+</ul>
+<ul>
+<li><strong>میان دو مخاطب مانده است:</strong> به نظر بعضی خوانندگان، کتاب برای متخصص ساده و برای کسی که هیچ پیش‌زمینه‌ای ندارد در جاهایی فشرده و سنگین است. بعضی آن را «کتاب دوم اقتصاد» می‌دانند، نه کتاب اول</li>
+</ul>
+<ul>
+<li><strong>اگر همه‌ی مکتب‌ها حرفی دارند، چطور انتخاب کنیم؟</strong> اندرو هالپین در بررسی خود همین را می‌پرسد: کتاب تنوع را خوب نشان می‌دهد، اما معیار روشنی برای انتخاب میان نگاه‌ها نمی‌دهد</li>
+</ul>
+<ul>
+<li><strong>عددها کهنه شده‌اند:</strong> کتاب در ۲۰۱۴ منتشر شده است. آمارهایش به پیش از آن برمی‌گردد و رویدادهای بعدی، از همه‌گیری تا موج تورم جهانی، در آن نیست. ایده‌ها و معرفی مکتب‌ها همچنان به کار می‌آید</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل کتاب را مبنا نگذاشته‌ایم، بلکه معرفی ناشر، جدول نُه مکتب و نقدهای منتشرشده را. عنوان فصل‌ها و مثال‌های خود کتاب را نیاورده‌ایم</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که خبر اقتصادی می‌خواند و می‌خواهد بداند تحلیل‌ها از کجا می‌آیند</li>
+</ul>
+<ul>
+<li>دانشجویی که فقط یک روش را در کلاس دیده و می‌خواهد بقیه‌ی نقشه را هم ببیند</li>
+</ul>
+<ul>
+<li>مدیر و کارآفرینی که می‌خواهد تصمیم‌های سیاستی را بهتر بفهمد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب نمی‌گوید کدام مکتب درست است. می‌گوید اقتصاد چند عینک دارد و هر عینک چیزی را واضح و چیزی را تار نشان می‌دهد. کار ما این است که عینک‌ها را بشناسیم و با هم یاد بگیریم کِی کدام را به چشم بزنیم.</p>
+<p><strong>پرسش پایانی:</strong> آخرین تحلیل اقتصادی‌ای که شنیدی، از کدام یک از این نُه نگاه می‌آمد؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson12.en.html">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a></li><li><a href="lesson26.en.html">بانک مرکزی چه کار می‌کند؟</a></li><li><a href="book-the-undercover-economist.en.html">خلاصه کتاب «اقتصاددان مخفی»</a></li><li><a href="book-how-asia-works.en.html">خلاصه کتاب «آسیا چگونه کار می‌کند»</a></li><li><a href="learn.en.html">مسیر آموزش دیتومان</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.penguin.co.uk/books/187172/economics-the-users-guide-by-chang-ha-joon/9780718197032" target="_blank" rel="noopener">Penguin (Pelican Books): Economics: The User's Guide, publisher page</a></li><li><a href="https://www.worldeconomicsassociation.org/commentaries/chang-kinds-of-economics/" target="_blank" rel="noopener">World Economics Association: Chang, kinds of economics (the nine schools)</a></li><li><a href="https://juris.jotwell.com/how-to-use-economics/" target="_blank" rel="noopener">Jotwell: How to Use Economics, review by Andrew Halpin</a></li><li><a href="https://www.librarything.com/work/14969230" target="_blank" rel="noopener">LibraryThing: bibliographic record and reader reviews</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Economics: The User's Guide</td></tr><tr><td>Author</td><td>Ha-Joon Chang, an economist from South Korea</td></tr><tr><td>Publisher</td><td>Pelican Books, a Penguin imprint</td></tr><tr><td>Published</td><td>2014; the publisher lists no later edition</td></tr><tr><td>Length</td><td>304 pages, according to the publisher</td></tr><tr><td>Subject</td><td>What economics is, how the world economy works and what the different schools say about it</td></tr></table></div>
+<p><strong>The idea in one line:</strong> economics has no single right answer; it has several ways of looking, and anyone can learn enough of it to judge for themselves.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record, a World Economics Association note on the book's nine schools and published reviews. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Most introductory books teach one method as if there were no other. This one starts elsewhere: economists disagree among themselves, and the disagreement is worth knowing.</p>
+<p>In one chapter Chang sets nine schools of thought side by side and says what each sees well and where it is blind. The rest of the book turns to real subjects: work and unemployment, trade between countries, banks, the history of capitalism and the role of the state.</p>
+<p>Readers report that it opens with a short guide on which parts to read if you have little time, and that each chapter ends with a summary.</p>
+<p>We picked it because, for anyone trying to follow economic news, knowing which view a claim comes from matters as much as the claim.</p>
+<h3><span class="check-number">3.</span> Ten lessons from nine schools of economics</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Economics is not like physics</strong></p>
+<p>Chang says economics is not a science of the same kind as physics or chemistry. In a laboratory you can isolate one factor and test it again and again; in economics you deal with people, laws and history.</p>
+<p>That does not make economics worthless. It means that whenever someone says economics has proved something, we ask under which assumptions.</p>
+<p><strong>The takeaway:</strong> an economic theory is a map, not the ground; every map leaves things out.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Not one way, but nine</strong></p>
+<p>The book presents nine schools: Classical, Neoclassical, Marxist, Developmentalist, Austrian, Schumpeterian, Keynesian, Institutionalist and Behaviouralist.</p>
+<p>In the author's view none of the nine is simply superior, and none holds the whole truth.</p>
+<p><strong>The takeaway:</strong> when two economists contradict each other, one of them is not necessarily ignorant; they may be looking from two schools.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-principles-of-economics.en.html" style="color:#57D9C7">Book summary: Principles of Economics</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Every school has a strength and a blind spot</strong></p>
+<p>The Classical and Neoclassical schools show the power of competition and individual choice well. They have less to say when markets work badly or when firms hold unequal power.</p>
+<p>The Marxist school sees conflict between groups and the role of technology, but its forecast of capitalism's collapse did not come true.</p>
+<p><strong>The takeaway:</strong> instead of asking which school is right, ask which problem this school is good for.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. What is good for one is not good for all</strong></p>
+<p>This is the Keynesian point. If one family spends less in hard times, it is being sensible. If everyone spends less at once, shops sell less, workshops lay people off and everyone's income falls.</p>
+<p>This is where the debate on the role of government and the central bank in a downturn begins.</p>
+<p><strong>The takeaway:</strong> the whole economy is not the simple sum of individual decisions.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson26.en.html" style="color:#57D9C7">What does a central bank do?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. People are not always calculating</strong></p>
+<p>The Behaviouralist school says we are not the precise calculators some models assume. We rush, we copy the crowd and we decide by rules of thumb.</p>
+<p>The Institutionalist school goes a step further: our wants themselves are shaped by society, law and custom, though people can change those rules.</p>
+<p><strong>The takeaway:</strong> to understand a market, look at the price and also at the rules people are playing by.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">Book summary: Thinking, Fast and Slow</a> and <a href="book-nudge.en.html" style="color:#57D9C7">Book summary: Nudge</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Nobody knows everything</strong></p>
+<p>The Austrian school rests on one point: knowledge is spread across society and no office can hold all of it. So people should be free to try things for themselves.</p>
+<p>The Schumpeterian school sees innovation and the entrepreneur as the engine of progress, and worries that firms become bureaucratic and slow as they grow.</p>
+<p><strong>The takeaway:</strong> innovation comes from trial and error, for a country and for a small business alike.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-road-to-serfdom.en.html" style="color:#57D9C7">Book summary: The Road to Serfdom</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Development does not happen by itself</strong></p>
+<p>The Developmentalist tradition says an economy that is behind will not reach advanced industries if everything is left to the market. Chang himself is close to this view.</p>
+<p>According to one reviewer, Chang argues that history does not fit the belief that today's wealth came from free trade alone.</p>
+<p>This debate is still open among economists, and the other schools have their own answers.</p>
+<p><strong>The takeaway:</strong> skills and industries are built, and building them takes time and a plan.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-how-asia-works.en.html" style="color:#57D9C7">Book summary: How Asia Works</a> and <a href="book-the-east-asian-miracle.en.html" style="color:#57D9C7">Book summary: The East Asian Miracle</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Numbers and history, next to theory</strong></p>
+<p>The book is not only theory. Readers report that chapters come with real-world figures, and part of the book covers the history of capitalism.</p>
+<p>The reason is plain: a theory that has not been tested against numbers and history is only a well-made story.</p>
+<p><strong>The takeaway:</strong> test every economic claim with two questions: what is the number, and where has it been tried before?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Economics is not separate from politics and ethics</strong></p>
+<p>What counts as efficient depends on what we hold important: growth, equality, freedom or stability. In Chang's view these are value choices, and they do not disappear behind an equation.</p>
+<p>This is not taking a side. It means every economic recommendation has winners and losers, and we should ask who they are.</p>
+<p><strong>The takeaway:</strong> behind every number there is a choice; find it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-what-money-cant-buy.en.html" style="color:#57D9C7">Book summary: What Money Can't Buy</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Do not leave economics to the experts alone</strong></p>
+<p>The aim Chang states for the book is this: since there is no single right answer, every responsible citizen should know some economics.</p>
+<p>We do not all need to become economists. It is enough to know so much that when we hear something about inflation, subsidies or the exchange rate, we can ask the right question.</p>
+<p><strong>The takeaway:</strong> economic literacy is a citizen's skill, like reading and writing.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson12.en.html" style="color:#57D9C7">Why does money lose its buying power?</a> and <a href="lesson25.en.html" style="color:#57D9C7">Where does an exchange rate come from?</a></p>
+<h3><span class="check-number">4.</span> The nine schools in one table</h3>
+<div class="tw"><table><tr><th>School</th><th>Its main point, in plain words</th></tr><tr><td>Classical</td><td>Competition keeps producers in line; leave the market free</td></tr><tr><td>Neoclassical</td><td>Individuals know their own interest; step in only when markets fail</td></tr><tr><td>Marxist</td><td>Capitalism brings progress but runs into its own contradictions</td></tr><tr><td>Developmentalist</td><td>A backward economy will not reach advanced industry through the market alone</td></tr><tr><td>Austrian</td><td>Nobody knows enough, so leave people free</td></tr><tr><td>Schumpeterian</td><td>Innovation drives progress; big firms turn bureaucratic and slow</td></tr><tr><td>Keynesian</td><td>What is good for the individual may not be good for the whole economy</td></tr><tr><td>Institutionalist</td><td>Society and its rules shape people</td></tr><tr><td>Behaviouralist</td><td>We do not always choose wisely, and good rules help</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>An Iranian reader meets economic news every day: inflation, the exchange rate, housing prices, <a class="xl" href="lesson24.en.html">bank interest</a>. And hears ten different analyses of each.</p>
+<p>This book gives a simple tool: before accepting or rejecting an analysis, ask which view it comes from. Someone who thinks only about competition and someone who thinks only about the state each see part of the picture.</p>
+<p>The same goes for a business. An online shop setting a price deals with supply and demand, and also with real customers who are not always calculating. Knowing both views makes for a better decision.</p>
+<p>And for saving: no school predicts the future. What stays from this book is humility; not to count on one certain story, and to keep learning ourselves.</p>
+<p>The good news is that this learning is possible. Economics has its own language, but anyone can pick it up step by step.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The author is not fully impartial:</strong> several readers and reviewers say the book claims balance, but Chang's own view, close to the Developmentalist and Institutionalist traditions, shows through</li>
+</ul>
+<ul>
+<li><strong>Caught between two audiences:</strong> some readers find it simple for specialists and, in places, dense and heavy for someone with no background. Some call it a second economics book rather than a first</li>
+</ul>
+<ul>
+<li><strong>If every school has a point, how do we choose?</strong> Andrew Halpin asks exactly this in his review: the book shows the variety well but gives no clear basis for choosing between approaches</li>
+</ul>
+<ul>
+<li><strong>The figures have aged:</strong> the book came out in 2014. Its statistics are older still, and later events, from the pandemic to the global wave of inflation, are not in it. The ideas and the survey of schools remain useful</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text, but from the publisher's description, the table of nine schools and published reviews. We have not given the book's chapter titles or its own examples</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who reads economic news and wants to know where the analyses come from</li>
+</ul>
+<ul>
+<li>Students who have seen only one method in class and want the rest of the map</li>
+</ul>
+<ul>
+<li>Managers and founders who want to understand policy decisions better</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not say which school is right. It says economics has several pairs of glasses, and each makes some things sharp and others blurred. Our job is to know the glasses and learn together when to wear which.</p>
+<p><strong>A closing question:</strong> the last economic analysis you heard, which of these nine views did it come from?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson12.en.html">Why does money lose its buying power?</a></li><li><a href="lesson26.en.html">What does a central bank do?</a></li><li><a href="book-the-undercover-economist.en.html">Book summary: The Undercover Economist</a></li><li><a href="book-how-asia-works.en.html">Book summary: How Asia Works</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.penguin.co.uk/books/187172/economics-the-users-guide-by-chang-ha-joon/9780718197032" target="_blank" rel="noopener">Penguin (Pelican Books): Economics: The User's Guide, publisher page</a></li><li><a href="https://www.worldeconomicsassociation.org/commentaries/chang-kinds-of-economics/" target="_blank" rel="noopener">World Economics Association: Chang, kinds of economics (the nine schools)</a></li><li><a href="https://juris.jotwell.com/how-to-use-economics/" target="_blank" rel="noopener">Jotwell: How to Use Economics, review by Andrew Halpin</a></li><li><a href="https://www.librarything.com/work/14969230" target="_blank" rel="noopener">LibraryThing: bibliographic record and reader reviews</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
