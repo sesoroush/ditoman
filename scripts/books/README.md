@@ -10,6 +10,7 @@ One summary goes to Telegram every day at 10:00 Tehran, picked at random from th
 |---|---|
 | `data/books/catalog.json` | The list: number, slug, field, titles, authors, year, one-line notes |
 | `data/books/state.json` | Per slug: `prepared` date (page is on the site) and `posted` date (went to Telegram) |
+| `data/books/priority.json` | Slugs that must be prepared before the random picks, in order (books a page on the site already links to). `pick.py prepare` returns these first |
 | `data/books/covers.json` | Which jacket image was fetched for each book. `"reviewed": true` = checked by eye and usable; `"needs_manual": true` = no usable image found, Soroush sends one. An image he sends goes to `assets/books/<slug>.jpg` with `{"source": "supplied by Soroush", "reviewed": true}` |
 | `assets/books/<slug>.jpg` | The book's real jacket. A banner is never made without it |
 | `scripts/books/data/<slug>/` | The summary's text: `meta.json`, `fa.md`, `en.md`, `telegram.md` |
@@ -23,7 +24,8 @@ The model to copy for a new book is `scripts/books/data/book-the-east-asian-mira
 
 ## Preparing a summary (site only, nothing goes to Telegram)
 
-1. `python3 scripts/books/pick.py prepare 3` gives random books that have a reviewed jacket and no summary yet.
+1. `python3 scripts/books/pick.py prepare 3` gives books that have a reviewed jacket and no summary yet: first the ones in
+   `data/books/priority.json`, then random ones. When an article links to library books, add their slugs to that file.
 2. Research each book with WebSearch (and WebFetch where pages open): the publisher's page, the author's own
    page, a library or bookshop record, and one or two serious reviews. Confirm title, authors, publisher,
    first publication year, edition and what the book covers. Use the catalog's facts only after checking them;
@@ -117,6 +119,19 @@ page, the library and the live prices, the signature and the hashtags). First li
 `📚 **خلاصه کتاب | <Persian title>؛ <hook>**`, a two- or three-line opening, then the ten lessons, each as an
 emoji + bold heading on its own line, a blank line, and one or two sentences, and a bold closing line.
 Keep it under about 2,700 characters so the whole post stays below Telegram's 4,096 limit.
+
+## Things that trip the builder
+
+- Do not put `book-stop-letting-everything-affect-you.html` in `more`: that page is the chrome template and the builder
+  stops with "text of the template page was left behind".
+- `link_words` are auto-linked across the whole site. For a title that is also an ordinary phrase, give the Persian word with
+  its guillemets, e.g. `«واقع‌نگری»`, `«تفکر سیستمی»`, so only mentions of the book title are linked. The term must appear
+  in the page itself (the headline has it).
+- A one-word title uses only `gold` on the banner (leave `white` out). Keep `teal` short so it stays at full size.
+- Library cards without a summary are not links and say «خلاصه به‌زودی»; once a summary is built, any page that pointed at
+  `books.html#<slug>` is relinked to `<slug>.html` by `library.py`.
+- If the push is rejected or the rebase stops on `books.html`: take the remote file (`git checkout --ours books.html` during
+  the rebase), run `python3 scripts/books/library.py`, add it and continue. For `scripts/build_seo.py`, keep both sides' entries.
 
 ## The banner (fixed template, do not redesign)
 
