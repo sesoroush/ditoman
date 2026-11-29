@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Intermediate Microeconomics | Ditoman</title>
+<meta name="description" content="Hal Varian&#x27;s well-known textbook in plain language: budgets, choice, saving and interest, risk, costs, monopoly, game theory and market" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-intermediate-microeconomics.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-intermediate-microeconomics.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-intermediate-microeconomics.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-intermediate-microeconomics.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Intermediate Microeconomics | Ditoman" />
+<meta property="og:description" content="Hal Varian&#x27;s well-known textbook in plain language: budgets, choice, saving and interest, risk, costs, monopoly, game theory and market" />
+<meta property="og:url" content="https://ditoman.com/book-intermediate-microeconomics.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-intermediate-microeconomics.en.html#page",
+   "url": "https://ditoman.com/book-intermediate-microeconomics.en.html",
+   "name": "Book Summary: Intermediate Microeconomics | Ditoman",
+   "description": "Hal Varian's well-known textbook in plain language: budgets, choice, saving and interest, risk, costs, monopoly, game theory and market",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Intermediate Microeconomics",
+     "item": "https://ditoman.com/book-intermediate-microeconomics.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-intermediate-microeconomics/card.webp" srcset="social/book-intermediate-microeconomics/card.webp 900w, social/book-intermediate-microeconomics/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Intermediate Microeconomics" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-intermediate-microeconomics/en-card.webp" srcset="social/book-intermediate-microeconomics/en-card.webp 900w, social/book-intermediate-microeconomics/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Intermediate Microeconomics" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اقتصاد خرد میانه» هال واریان؛ ده درس از منطق انتخاب، قیمت و بازار</h1>
+<h1 lang="en">Book summary: Hal Varian's Intermediate Microeconomics, ten lessons on choice, prices and markets</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب درسی مشهور هال واریان به زبان ساده: محدودیت بودجه، انتخاب، پس‌انداز و بهره، ریسک، هزینه، انحصار، نظریه‌ی بازی‌ها و شکست بازار.</p>
+<p class="subtitle" lang="en">Hal Varian's well-known textbook in plain language: budgets, choice, saving and interest, risk, costs, monopoly, game theory and market failure.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹۸۷</b><b lang="en">1987</b><span lang="fa">ویراست نخست</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">ویراست ۹</b><b lang="en">9th edition</b><span lang="fa">۲۰۱۴، با به‌روزرسانی ۲۰۱۹</span><span lang="en">2014, updated 2019</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Intermediate Microeconomics: A Modern Approach</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اقتصاد خرد میانه؛ رویکردی نو</td></tr><tr><td>نویسنده</td><td>هال واریان، استاد اقتصاد و سال‌ها اقتصاددان ارشد گوگل</td></tr><tr><td>ناشر</td><td>W. W. Norton</td></tr><tr><td>ویراست نخست</td><td>۱۹۸۷</td></tr><tr><td>ویراست نهم</td><td>۲۰۱۴؛ با چاپ به‌روزشده‌ی جلد نرم در ۲۰۱۹</td></tr><tr><td>موضوع</td><td>منطق انتخاب مصرف‌کننده و بنگاه، قیمت‌ها و کارکرد بازارها</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> بیشتر رفتارهای اقتصادی را می‌شود با چند ابزار ساده فهمید: منابع محدود است، آدم‌ها بهترین گزینه‌ی در دسترس را انتخاب می‌کنند، و بازار از راه قیمت این انتخاب‌ها را به هم می‌رساند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن سابقه‌ی کتاب‌شناختی ویراست‌ها، معرفی ناشر و کتاب‌فروشی‌ها و موضوع‌های شناخته‌شده‌ی کتاب است. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>این کتاب سال‌هاست یکی از رایج‌ترین کتاب‌های درسی اقتصاد خرد در دانشگاه‌های جهان است؛ پله‌ای بعد از کتاب‌های مقدماتی و پیش از کتاب‌های پیشرفته‌ی ریاضی. ویراست نهم آن در ۲۰۱۴ منتشر شد و چاپ به‌روزشده‌اش در ۲۰۱۹ با تمرین‌های آنلاین همراه است. کتاب‌فروشی‌ها از نسخه‌ی تازه‌تری هم با تاریخ انتشار پایان ۲۰۲۳ خبر می‌دهند.</p>
+<p>نویسنده‌ی آن، هال واریان، پس از سال‌ها تدریس، اقتصاددان ارشد گوگل شد. همین تجربه باعث شده بخش‌هایی از کتاب به اقتصاد فناوری اطلاعات، حراج‌ها و اثر شبکه‌ای بپردازد.</p>
+<p>سراغ این کتاب رفتیم چون اقتصاد خرد زبان تصمیم‌های روزمره است: چه بخریم، چقدر پس‌انداز کنیم، قیمت کالایمان را چطور تعیین کنیم و با رقیب چه کنیم. این خلاصه آن ابزارها را بدون فرمول و با مثال‌های روزمره توضیح می‌دهد.</p>
+<h3><span class="check-number">3.</span> ده درس از منطق انتخاب، قیمت و بازار</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی موضوع‌های اصلی کتاب است، نه نقل مستقیم از آن. کتاب این مفهوم‌ها را با نمودار و ریاضی توضیح می‌دهد؛ ما به زبان ساده آورده‌ایم.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. محدودیت بودجه؛ نقطه‌ی شروع همه‌چیز</strong></p>
+<p>هر خانواده با یک خط ساده روبه‌روست: درآمد مشخص و قیمت‌های مشخص. هر چیزی که بیشتر بخریم، یعنی از چیز دیگری کمتر می‌خریم.</p>
+<p>کتاب این را «محدودیت بودجه» می‌نامد. وقتی قیمتی بالا می‌رود یا درآمد تغییر می‌کند، این خط جابه‌جا می‌شود و مجموعه‌ی انتخاب‌های ممکن تغییر می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> هزینه‌ی واقعی هر چیز، چیزی است که به خاطرش از دست می‌دهیم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.en.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. سلیقه و انتخاب</strong></p>
+<p>اقتصاد خرد نمی‌گوید چه چیزی را باید دوست داشته باشیم. فقط فرض می‌کند هر کس می‌تواند گزینه‌ها را با هم مقایسه کند و از میان آنچه در توانش است، بهترین را برای خودش انتخاب کند.</p>
+<p><strong>نکته‌ی درس:</strong> انتخاب خوب از دو چیز می‌آید: شناخت دقیق آنچه در توان ماست، و روشن بودن اینکه برای خودمان چه چیزی مهم‌تر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. وقتی قیمت عوض می‌شود</strong></p>
+<p>وقتی قیمت یک کالا بالا می‌رود، دو اتفاق با هم می‌افتد. اول، آن کالا نسبت به جایگزین‌ها گران‌تر شده و به سمت جایگزین می‌رویم. دوم، با همان درآمد، در کل فقیرتر شده‌ایم.</p>
+<p>کتاب این دو اثر را «اثر جانشینی» و «اثر درآمدی» می‌نامد و جدا از هم بررسی می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> در دوره‌ی <a class="xl" href="lesson12.html">تورم</a>، هر دو اثر با هم کار می‌کنند؛ هم الگوی خرید عوض می‌شود و هم قدرت خرید کم می‌شود.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson12.en.html" style="color:#57D9C7">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. امروز یا فردا؛ منطق پس‌انداز</strong></p>
+<p>یکی از فصل‌های مهم کتاب انتخاب بین زمان‌هاست: پول را امروز خرج کنیم یا پس‌انداز کنیم تا فردا بیشتر داشته باشیم؟ نرخ بهره قیمتِ این انتخاب است.</p>
+<p>از همین‌جا مفهوم «ارزش فعلی» می‌آید: پولی که سال بعد می‌رسد، امروز کمتر می‌ارزد؛ چون پول امروز می‌تواند سود بگیرد.</p>
+<p><strong>نکته‌ی درس:</strong> برای مقایسه‌ی پول‌هایی که در زمان‌های مختلف می‌رسند، اول باید همه را به یک زمان برگرداند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson24.en.html" style="color:#57D9C7">سود بانکی چطور حساب می‌شود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. ریسک و بیمه</strong></p>
+<p>آدم‌ها معمولاً از ریسک بیزارند: یک نتیجه‌ی مطمئن را به یک قمار با همان میانگین ترجیح می‌دهند. کتاب نشان می‌دهد چرا بیمه و تنوع دادن به دارایی‌ها از همین ترجیح می‌آید.</p>
+<p><strong>نکته‌ی درس:</strong> تقسیم کردن ریسک میان چند جا، بدون اینکه لزوماً میانگین را کم کند، نوسان را کم می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson23.en.html" style="color:#57D9C7">چقدر پول باید همیشه در دسترس باشد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. بازار و تعادل</strong></p>
+<p>قیمت در بازار جایی می‌نشیند که مقدار عرضه با مقدار تقاضا برابر شود. اگر قیمت بالاتر باشد، کالا روی دست فروشنده می‌ماند؛ اگر پایین‌تر باشد، صف و کمبود پیش می‌آید.</p>
+<p>کتاب با همین ابزار نشان می‌دهد که مالیات یا سقف قیمت بیشتر بر دوش چه کسی می‌افتد؛ و پاسخ همیشه آن چیزی نیست که در نگاه اول به نظر می‌رسد.</p>
+<p><strong>نکته‌ی درس:</strong> قیمت فقط یک عدد نیست؛ پیامی است درباره‌ی کمیابی.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. بنگاه؛ هزینه و حاشیه</strong></p>
+<p>بنگاه هم انتخاب می‌کند: چقدر تولید کند و با چه ترکیبی از نیروی کار و سرمایه. ابزار اصلی کتاب در اینجا «فکر کردن در حاشیه» است: یک واحد بیشتر تولید کردن، چقدر به درآمد و چقدر به هزینه اضافه می‌کند؟</p>
+<p><strong>نکته‌ی درس:</strong> تصمیم درست درباره‌ی «یکی بیشتر» گرفته می‌شود، نه درباره‌ی میانگین گذشته.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. انحصار و قیمت‌گذاری</strong></p>
+<p>وقتی رقیبی نباشد، فروشنده می‌تواند قیمت را بالاتر ببرد و کمتر بفروشد. کتاب هزینه‌ی این وضع برای جامعه را توضیح می‌دهد، و همچنین روش‌هایی مانند قیمت‌های متفاوت برای گروه‌های مختلف مشتری یا بسته‌های قیمتی.</p>
+<p><strong>نکته‌ی درس:</strong> برای یک کسب‌وکار، شناختن گروه‌های مختلف مشتری و ارزشی که هر کدام برای محصول قائل‌اند، پایه‌ی قیمت‌گذاری است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. نظریه‌ی بازی‌ها؛ وقتی تصمیم ما به تصمیم دیگران بسته است</strong></p>
+<p>در بازاری با چند رقیب، هر کس باید حدس بزند دیگران چه می‌کنند. کتاب مفاهیمی مانند تعادل نش و «معمای زندانی» را برای توضیح رقابت، همکاری و جنگ قیمت به کار می‌برد.</p>
+<p><strong>نکته‌ی درس:</strong> در بازی‌های تکراری، اعتبار و اعتماد ارزش اقتصادی دارد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-thinking-strategically.en.html" style="color:#57D9C7">خلاصه کتاب «تفکر استراتژیک»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. وقتی بازار به‌تنهایی کافی نیست</strong></p>
+<p>کتاب با موقعیت‌هایی تمام می‌شود که بازار در آن‌ها کامل کار نمی‌کند: آلودگی و دیگر «اثرهای خارجی»، کالاهای عمومی، و اطلاعات نامتقارن، یعنی وقتی فروشنده چیزی می‌داند که خریدار نمی‌داند.</p>
+<p>بخش‌هایی هم به اقتصاد فناوری اطلاعات اختصاص دارد: اثر شبکه‌ای، استانداردها و هزینه‌ی جابه‌جایی میان سرویس‌ها.</p>
+<p><strong>نکته‌ی درس:</strong> دانستن اینکه بازار کجا خوب کار می‌کند و کجا نه، هم برای سیاست‌گذار مهم است و هم برای مشتری.</p>
+<h3><span class="check-number">4.</span> مفهوم‌های اصلی کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>مفهوم</th><th>به زبان ساده</th><th>مثال روزمره</th></tr><tr><td>محدودیت بودجه</td><td>با درآمد مشخص، همه‌چیز را نمی‌شود خرید</td><td>تقسیم حقوق ماهانه</td></tr><tr><td>اثر جانشینی و درآمدی</td><td>گرانی هم انتخاب را عوض می‌کند و هم قدرت خرید را</td><td>رفتن از گوشت به مرغ</td></tr><tr><td>ارزش فعلی</td><td>پول امروز از پول فردا بیشتر می‌ارزد</td><td>مقایسه‌ی نقد و اقساط</td></tr><tr><td>بیزاری از ریسک</td><td>نتیجه‌ی مطمئن را ترجیح می‌دهیم</td><td>خرید بیمه</td></tr><tr><td>تعادل بازار</td><td>قیمت جایی است که عرضه و تقاضا برابر می‌شود</td><td>صف در زمان سقف قیمت</td></tr><tr><td>تصمیم در حاشیه</td><td>«یکی بیشتر» چه می‌دهد و چه می‌گیرد</td><td>یک ساعت کار اضافه</td></tr><tr><td>نظریه‌ی بازی‌ها</td><td>تصمیم ما به حدس ما از دیگران بسته است</td><td>جنگ قیمت دو فروشگاه</td></tr><tr><td>اطلاعات نامتقارن</td><td>یک طرف بیشتر می‌داند</td><td>خرید خودروی کارکرده</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>اول، ابزار فکر کردن. لازم نیست اقتصاددان باشیم تا از این ابزارها استفاده کنیم. «هزینه‌ی فرصت»، «تصمیم در حاشیه» و «ارزش فعلی» سه ابزار ساده‌اند که در تصمیم‌های مالی خانواده، از خرید قسطی تا انتخاب شغل، به کار می‌آیند.</p>
+<p>دوم، برای اقتصادی با تورم بالا. وقتی قیمت‌ها سریع تغییر می‌کنند، فهم اثر جانشینی و اثر درآمدی، و فهم اینکه پول امروز و فردا یکی نیست، از هر زمان مهم‌تر است.</p>
+<p>سوم، برای کسب‌وکارها. قیمت‌گذاری، شناخت گروه‌های مشتری، رقابت و اعتبار، موضوع‌های اصلی نیمه‌ی دوم کتاب‌اند. یک کارآفرین کوچک هم با همین مفهوم‌ها تصمیم بهتری می‌گیرد.</p>
+<p>چهارم، برای مهارت. اقتصاد خرد پایه‌ی بسیاری از رشته‌ها و شغل‌های امروز است: تحلیل داده، مدیریت محصول، بازاریابی و سیاست‌گذاری. یادگیری آن سرمایه‌گذاری روی مهارتی است که در بازار جهانی هم ارزش دارد.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>فرض انسان حسابگر:</strong> منتقدان می‌گویند کتاب‌های درسی اقتصاد خرد، از جمله این کتاب، بیشتر بر آدم‌های کاملاً منطقی تکیه دارند. اقتصاد رفتاری نشان داده که آدم‌ها خطاهای قابل پیش‌بینی دارند. ویراست‌های اخیر کتاب به اقتصاد رفتاری هم پرداخته‌اند</li>
+</ul>
+<ul>
+<li><strong>دور از داده‌ی واقعی:</strong> بعضی استادان می‌گویند کتاب بیشتر مدل و نمودار است تا شواهد تجربی، و دانشجو باید داده‌های واقعی را از منابع دیگر ببیند</li>
+</ul>
+<ul>
+<li><strong>فشرده برای مبتدی:</strong> خواننده‌ای که پیش‌زمینه ندارد، بهتر است اول یک کتاب مقدماتی بخواند</li>
+</ul>
+<ul>
+<li><strong>مثال‌ها آمریکایی است:</strong> بیشتر مثال‌ها از بازارهای آمریکا آمده و برای اقتصادهای پرتورم یا با بازار ارز چندنرخی باید با احتیاط تعمیم داد</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل کتاب را مبنا نگذاشته‌ایم؛ این خلاصه بر سابقه‌ی ویراست‌ها، معرفی ناشر و موضوع‌های شناخته‌شده‌ی کتاب تکیه دارد</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>دانشجوی اقتصاد، مدیریت یا مهندسی که بعد از درس مقدماتی می‌خواهد ابزارهای اقتصاد خرد را جدی‌تر یاد بگیرد</li>
+</ul>
+<ul>
+<li>کارآفرین و مدیر محصولی که می‌خواهد قیمت‌گذاری و رقابت را با منطق اقتصادی ببیند</li>
+</ul>
+<ul>
+<li>هر خواننده‌ای که می‌خواهد تصمیم‌های مالی روزمره‌اش را با چند ابزار ساده دقیق‌تر کند</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب درس‌نامه است، نه رمان؛ اما ابزارهایی که می‌دهد در زندگی روزمره به کار می‌آیند. هزینه‌ی فرصت، تصمیم در حاشیه، ارزش فعلی و فکر کردن به رفتار دیگران، چهار ابزاری‌اند که با هم دنبال می‌کنیم.</p>
+<p><strong>پرسش پایانی:</strong> آخرین تصمیم مالی‌ات را به یاد بیاور؛ هزینه‌ی فرصت آن، یعنی چیزی که به خاطرش از دست دادی، چه بود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-principles-of-economics.en.html">خلاصه کتاب «مبانی علم اقتصاد»</a></li><li><a href="book-thinking-strategically.en.html">خلاصه کتاب «تفکر استراتژیک»</a></li><li><a href="book-misbehaving.en.html">خلاصه کتاب «کج‌رفتاری»</a></li><li><a href="lesson24.en.html">سود بانکی چطور حساب می‌شود؟</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://blackwells.co.uk/bookshop/product/Intermediate-Microeconomics-by-Hal-R-Varian/9780393123968" target="_blank" rel="noopener">Blackwell's: Intermediate Microeconomics, A Modern Approach, ninth edition (W. W. Norton, 2014)</a></li><li><a href="https://booktopia.com.au/intermediate-microeconomics-9th-edition-hal-r-varian/book/9780393689891.html" target="_blank" rel="noopener">Booktopia: Intermediate Microeconomics, 9th edition, 2019 paperback</a></li><li><a href="https://www.repository.gctu.edu.gh/items/show/1514" target="_blank" rel="noopener">GCTU repository: bibliographic record of the 9th edition (W. W. Norton, 2014)</a></li><li><a href="https://openlibrary.org/search?q=intermediate+microeconomics+varian" target="_blank" rel="noopener">Open Library: Intermediate Microeconomics (first edition record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Intermediate Microeconomics: A Modern Approach</td></tr><tr><td>Author</td><td>Hal R. Varian, economics professor and for many years Google's chief economist</td></tr><tr><td>Publisher</td><td>W. W. Norton</td></tr><tr><td>First edition</td><td>1987</td></tr><tr><td>Ninth edition</td><td>2014; updated paperback printing in 2019</td></tr><tr><td>Subject</td><td>The logic of choice for consumers and firms, prices and how markets work</td></tr></table></div>
+<p><strong>The idea in one line:</strong> most economic behaviour can be understood with a few simple tools: resources are limited, people pick the best option they can afford, and markets bring those choices together through prices.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the bibliographic records of its editions, the publisher's and booksellers' descriptions and the book's well-known topics. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>For years this has been one of the most widely used microeconomics textbooks in the world's universities: a step up from introductory books and before the heavily mathematical ones. Its ninth edition came out in 2014, and the updated 2019 printing comes with online exercises. Booksellers also list a newer release dated late 2023.</p>
+<p>Its author, Hal Varian, became Google's chief economist after many years of teaching. That experience is one reason parts of the book cover the economics of information technology, auctions and network effects.</p>
+<p>We picked it because microeconomics is the language of everyday decisions: what to buy, how much to save, how to price what we sell and what to do about a competitor. This summary explains those tools without formulas and with everyday examples.</p>
+<h3><span class="check-number">3.</span> Ten lessons on choice, prices and markets</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main topics, not quotations from it. The book explains these ideas with graphs and mathematics; we put them in plain words.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. The budget constraint, where everything starts</strong></p>
+<p>Every household faces a simple line: a given income and given prices. Whatever we buy more of means buying less of something else.</p>
+<p>The book calls this the budget constraint. When a price rises or income changes, the line shifts and the set of possible choices changes.</p>
+<p><strong>The takeaway:</strong> the real cost of anything is what we give up to get it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.en.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Preferences and choice</strong></p>
+<p>Microeconomics does not say what we should like. It only assumes each person can compare options and, among those they can afford, choose the best for themselves.</p>
+<p><strong>The takeaway:</strong> good choices come from two things: knowing exactly what we can afford, and being clear about what matters more to us.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. When a price changes</strong></p>
+<p>When the price of a good rises, two things happen at once. First, it has become dearer than its substitutes, so we shift towards them. Second, on the same income, we are poorer overall.</p>
+<p>The book calls these the substitution effect and the income effect and studies them separately.</p>
+<p><strong>The takeaway:</strong> in times of inflation both effects work together; buying habits change and purchasing power falls.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson12.en.html" style="color:#57D9C7">Why does money lose its buying power?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Today or tomorrow, the logic of saving</strong></p>
+<p>One of the book's key chapters is choice across time: spend money today, or save it to have more tomorrow? The interest rate is the price of that choice.</p>
+<p>From here comes present value: money arriving next year is worth less today, because money today can earn interest.</p>
+<p><strong>The takeaway:</strong> to compare money that arrives at different times, first bring it all back to one point in time.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson24.en.html" style="color:#57D9C7">How is bank interest calculated?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Risk and insurance</strong></p>
+<p>People usually dislike risk: they prefer a sure outcome to a gamble with the same average. The book shows why insurance and spreading assets around come from this preference.</p>
+<p><strong>The takeaway:</strong> spreading risk across several places reduces swings, without necessarily lowering the average.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson23.en.html" style="color:#57D9C7">How much money should always be within reach?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Markets and equilibrium</strong></p>
+<p>A market price settles where the quantity supplied equals the quantity demanded. If the price is higher, goods stay on the seller's hands; if lower, queues and shortages appear.</p>
+<p>With the same tool the book shows who really bears a tax or a price ceiling, and the answer is not always what it first seems.</p>
+<p><strong>The takeaway:</strong> a price is not just a number; it is a message about scarcity.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. The firm: costs and the margin</strong></p>
+<p>Firms choose too: how much to produce and with what mix of labour and capital. The book's main tool here is thinking at the margin: how much does one more unit add to revenue, and how much to cost?</p>
+<p><strong>The takeaway:</strong> good decisions are made about "one more", not about past averages.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Monopoly and pricing</strong></p>
+<p>With no competitor, a seller can raise its price and sell less. The book explains the cost of this for society, as well as methods such as charging different prices to different groups of customers or selling in bundles.</p>
+<p><strong>The takeaway:</strong> for a business, knowing its customer groups and the value each places on the product is the basis of pricing.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Game theory, when our choice depends on others</strong></p>
+<p>In a market with a few rivals, each has to guess what the others will do. The book uses ideas such as Nash equilibrium and the prisoner's dilemma to explain competition, cooperation and price wars.</p>
+<p><strong>The takeaway:</strong> in repeated games, reputation and trust have economic value.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-strategically.en.html" style="color:#57D9C7">Book summary: Thinking Strategically</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. When the market alone is not enough</strong></p>
+<p>The book ends with situations where markets do not work fully: pollution and other externalities, public goods, and asymmetric information, when the seller knows something the buyer does not.</p>
+<p>Parts of it also cover the economics of information technology: network effects, standards and the cost of switching between services.</p>
+<p><strong>The takeaway:</strong> knowing where markets work well and where they do not matters to policymakers and customers alike.</p>
+<h3><span class="check-number">4.</span> The book's main ideas in one table</h3>
+<div class="tw"><table><tr><th>Idea</th><th>In plain words</th><th>Everyday example</th></tr><tr><td>Budget constraint</td><td>With a fixed income you cannot buy everything</td><td>Splitting a monthly salary</td></tr><tr><td>Substitution and income effects</td><td>A price rise changes both choices and purchasing power</td><td>Switching from beef to chicken</td></tr><tr><td>Present value</td><td>Money today is worth more than money tomorrow</td><td>Cash price versus instalments</td></tr><tr><td>Risk aversion</td><td>We prefer a sure outcome</td><td>Buying insurance</td></tr><tr><td>Market equilibrium</td><td>Price settles where supply meets demand</td><td>Queues under a price ceiling</td></tr><tr><td>Thinking at the margin</td><td>What does "one more" give and take</td><td>One extra hour of work</td></tr><tr><td>Game theory</td><td>Our choice depends on our guess about others</td><td>A price war between two shops</td></tr><tr><td>Asymmetric information</td><td>One side knows more</td><td>Buying a used car</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>First, tools for thinking. You do not need to be an economist to use them. Opportunity cost, thinking at the margin and present value are three simple tools that help in a household's money decisions, from buying on instalments to choosing a job.</p>
+<p>Second, for a high-inflation economy. When prices change fast, understanding substitution and income effects, and that money today and money tomorrow are not the same, matters more than ever.</p>
+<p>Third, for businesses. Pricing, customer groups, competition and reputation are the main topics of the book's second half. A small founder makes better decisions with the same ideas.</p>
+<p>Fourth, for skills. Microeconomics underpins many of today's fields and jobs: data analysis, product management, marketing and policy. Learning it is an investment in a skill the world market values too.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The calculating human:</strong> critics say microeconomics textbooks, this one included, lean on perfectly rational people. Behavioural economics has shown that people make predictable mistakes. Recent editions of the book also cover behavioural economics</li>
+</ul>
+<ul>
+<li><strong>Far from real data:</strong> some teachers say the book is more models and graphs than evidence, and students should see real data from other sources</li>
+</ul>
+<ul>
+<li><strong>Dense for beginners:</strong> a reader with no background is better off starting with an introductory book</li>
+</ul>
+<ul>
+<li><strong>American examples:</strong> most examples come from US markets and should be generalised with care to high-inflation economies or those with several <a class="xl" href="lesson25.en.html">exchange rates</a></li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text; this summary rests on the edition records, the publisher's description and the book's well-known topics</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Students of economics, management or engineering who, after an introductory course, want to learn microeconomic tools properly</li>
+</ul>
+<ul>
+<li>Founders and product managers who want to see pricing and competition through economic logic</li>
+</ul>
+<ul>
+<li>Any reader who wants to sharpen everyday money decisions with a few simple tools</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this is a textbook, not a novel, but the tools it gives are useful in daily life. Opportunity cost, thinking at the margin, present value and thinking about how others will act are four tools we follow together.</p>
+<p><strong>A closing question:</strong> think of your last money decision; what was its opportunity cost, the thing you gave up for it?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="book-principles-of-economics.en.html">Book summary: Principles of Economics</a></li><li><a href="book-thinking-strategically.en.html">Book summary: Thinking Strategically</a></li><li><a href="book-misbehaving.en.html">Book summary: Misbehaving</a></li><li><a href="lesson24.en.html">How is bank interest calculated?</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://blackwells.co.uk/bookshop/product/Intermediate-Microeconomics-by-Hal-R-Varian/9780393123968" target="_blank" rel="noopener">Blackwell's: Intermediate Microeconomics, A Modern Approach, ninth edition (W. W. Norton, 2014)</a></li><li><a href="https://booktopia.com.au/intermediate-microeconomics-9th-edition-hal-r-varian/book/9780393689891.html" target="_blank" rel="noopener">Booktopia: Intermediate Microeconomics, 9th edition, 2019 paperback</a></li><li><a href="https://www.repository.gctu.edu.gh/items/show/1514" target="_blank" rel="noopener">GCTU repository: bibliographic record of the 9th edition (W. W. Norton, 2014)</a></li><li><a href="https://openlibrary.org/search?q=intermediate+microeconomics+varian" target="_blank" rel="noopener">Open Library: Intermediate Microeconomics (first edition record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
