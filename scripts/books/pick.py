@@ -2,7 +2,8 @@
 """Pick books at random.
 
   python3 scripts/books/pick.py post          one prepared book that has not gone to Telegram yet
-  python3 scripts/books/pick.py prepare [N]   N books (default 3) that have a reviewed jacket but no summary yet
+  python3 scripts/books/pick.py prepare [N]   N books (default 3) that have a reviewed jacket but no summary yet;
+                                              the ones in data/books/priority.json first, then random
   python3 scripts/books/pick.py status        counts, and the books still waiting for a jacket
 Prints one slug per line (nothing if none is left).
 """
@@ -25,7 +26,10 @@ elif mode == "prepare":
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     done = {b["slug"] for b in prepared}
     pool = [b["slug"] for b in books if b["slug"] not in done and jacket_ok(b["slug"])]
-    print("\n".join(random.sample(pool, min(n, len(pool)))))
+    # books that pages on the site already link to (data/books/priority.json) come first, in the listed order
+    first = [s for s in load(ROOT / "data" / "books" / "priority.json", {}).get("first", []) if s in pool][:n]
+    rest = [s for s in pool if s not in first]
+    print("\n".join(first + random.sample(rest, min(n - len(first), len(rest)))))
 else:
     posted = [b for b in prepared if state[b["slug"]].get("posted")]
     print(f"{len(books)} books in the catalog; {len(prepared)} summaries prepared; {len(posted)} posted to Telegram; "

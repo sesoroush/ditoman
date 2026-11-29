@@ -27,6 +27,8 @@ a.bc{transition:transform .15s ease,box-shadow .15s ease}a.bc:hover{transform:tr
 .bc .a{margin-top:auto;font-size:12px;font-weight:700;color:#F2F0E9}.bc .ae{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:#9fb0bd;direction:ltr;text-align:left}
 .bc .dm{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);font-size:9px;letter-spacing:.25em;color:#57D9C7;direction:ltr;text-align:left;font-family:Inter,sans-serif}
 .bc .rd{align-self:flex-start;margin-top:8px;padding:2px 9px;border-radius:20px;background:#57D9C7;color:#0a1a2b;font-size:10.5px;font-weight:800}
+.bc .sn{align-self:flex-start;margin-top:8px;padding:2px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.22);color:#9fb0bd;font-size:10.5px;font-weight:600}
+div.bc{opacity:.82}
 .bks[dir=ltr] .bc .tf{font-size:15px;line-height:1.3}
 .lesson-content a.bc,.lesson-content a.bc:hover{text-decoration:none;border-bottom:0}
 .bdesc{font-size:12.5px;line-height:1.6;color:#b9c6c9;margin-top:6px}
@@ -38,10 +40,10 @@ e = lambda t: html.escape(str(t), quote=False)
 def card(b, c, ready, en):
     tag, close = (f'<a class="bc" href="{b["slug"]}.html" style="--c:{c["color"]}">', "</a>") if ready else (f'<div class="bc" style="--c:{c["color"]}">', "</div>")
     if en:
-        rd = '<span class="rd">Summary ready</span>' if ready else ""
+        rd = '<span class="rd">Summary ready</span>' if ready else '<span class="sn">Summary soon</span>'
         return (f'<div class="bwrap" id="{b["slug"]}">{tag}<span class="k">{e(c["en"])} · {b["year"]}</span><span class="tf">{e(b["en"])}</span>{rd}'
                 f'<span class="a">{e(b["authors_en"])}</span><span class="dm">DITOMAN</span>{close}<div class="bdesc">{e(b["note_en"])}</div></div>')
-    rd = '<span class="rd">خلاصه آماده است</span>' if ready else ""
+    rd = '<span class="rd">خلاصه آماده است</span>' if ready else '<span class="sn">خلاصه به‌زودی</span>'
     return (f'<div class="bwrap" id="{b["slug"]}">{tag}<span class="k">{e(c["fa"])} · {fa_num(b["year"])}</span><span class="tf">{e(b["fa"])}</span>'
             f'<span class="te">{e(b["en"])}</span>{rd}<span class="a">{e(b["authors_fa"])}</span><span class="ae">{e(b["authors_en"])}</span>'
             f'<span class="dm">DITOMAN</span>{close}<div class="bdesc">{e(b["note_fa"])}</div></div>')
@@ -82,9 +84,27 @@ def put(s, name, body, first_time):
     return s[:start] + block(name, body) + s[end:]
 
 
+def relink(ready):
+    """Pages that point at a library card (books.html#<slug>) go straight to the summary once it exists."""
+    changed = []
+    for p in sorted(ROOT.glob("*.html")):
+        if re.search(r"\.[a-z]{2}\.html$", p.name) or p.name == "books.html":   # language twins are rebuilt by the workflows
+            continue
+        s = p.read_text(encoding="utf-8")
+        if "books.html#book-" not in s:
+            continue
+        t = re.sub(r'href="books\.html#(book-[a-z0-9-]+)"', lambda m: f'href="{m.group(1)}.html"' if m.group(1) in ready else m.group(0), s)
+        if t != s:
+            p.write_text(t, encoding="utf-8")
+            changed.append(p.name)
+    if changed:
+        print("relinked to summaries:", ", ".join(changed))
+
+
 def refresh():
     cat, state = catalog(), load(STATE, {})
     ready = {slug for slug, v in state.items() if v.get("prepared") and (ROOT / f"{slug}.html").exists()}
+    relink(ready)
     n, k = len(cat["books"]), len(cat["categories"])
     p = ROOT / "books.html"
     s = p.read_text(encoding="utf-8")
@@ -92,12 +112,12 @@ def refresh():
     more = more_en = ""   # the heading and the intro carry the live count, so the text stays right as books are added
     fa_lib = (f'<h3><span class="check-number">2.</span> کتابخانه‌ی دیتومان؛ {fa_num(n)} کتاب در {fa_num(k)} حوزه</h3>\n'
               f"<p>{fa_num(n)} کتاب برای شناخت اقتصاد، پول، فناوری و آینده‌ی جهان، در {fa_num(k)} حوزه: از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان.{more} "
-              "هر روز خلاصه‌ی یک کتاب در کانال دیتومان منتشر می‌شود؛ کارت‌هایی که برچسب «خلاصه آماده است» دارند به صفحه‌ی خلاصه‌ی کامل می‌روند.</p>\n"
+              "هر روز خلاصه‌ی یک کتاب در کانال دیتومان منتشر می‌شود؛ کارت‌هایی که برچسب «خلاصه آماده است» دارند به صفحه‌ی خلاصه‌ی کامل می‌روند؛ خلاصه‌ی بقیه به‌نوبت آماده می‌شود و برچسب «خلاصه به‌زودی» دارند.</p>\n"
               f"{CSS}\n{grid(cat, ready, False)}\n"
               "<blockquote>کارت‌ها طراحی دیتومان‌اند، نه جلد اصلی کتاب‌ها. عنوان فارسی، ترجمه‌ی دیتومان از عنوان اصلی است و ممکن است با نام ترجمه‌های منتشرشده در ایران فرق داشته باشد. این فهرست انتخاب تحریریه است، نه رتبه‌بندی فروش.</blockquote>")
     en_lib = (f'<h3><span class="check-number">2.</span> The Ditoman library: {n} books in {k} fields</h3>\n'
               f"<p>{n} books to understand the economy, money, technology and the future, in {k} fields: from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy.{more_en} "
-              "One book summary goes out on the Ditoman channel every day; cards marked “Summary ready” open the full summary.</p>\n"
+              "One book summary goes out on the Ditoman channel every day; cards marked “Summary ready” open the full summary; the rest are marked “Summary soon” and are being prepared in turn.</p>\n"
               f"{grid(cat, ready, True)}\n"
               "<blockquote>The cards are Ditoman designs, not the books' jackets. The list is an editorial selection, not a sales ranking.</blockquote>")
 
