@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: How to Lie with Statistics | خلاصه کتاب چگونه با آمار دروغ بگوییم | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از How to Lie with Statistics نوشته‌ی دارل هاف (۱۹۵۴): نمونه‌ی کج، میانگین، نمودار گمراه‌کننده، هم‌زمانی و علت، و پنج پرسش از هر آمار. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-how-to-lie-with-statistics.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-how-to-lie-with-statistics.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-how-to-lie-with-statistics.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-how-to-lie-with-statistics/card.webp" srcset="social/book-how-to-lie-with-statistics/card.webp 900w, social/book-how-to-lie-with-statistics/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of How to Lie with Statistics" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-how-to-lie-with-statistics/en-card.webp" srcset="social/book-how-to-lie-with-statistics/en-card.webp 900w, social/book-how-to-lie-with-statistics/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of How to Lie with Statistics" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «چگونه با آمار دروغ بگوییم»؛ ده درس برای گول نخوردن از عدد</h1>
+<h1 lang="en">Book summary: How to Lie with Statistics, ten lessons for not being fooled by numbers</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب کلاسیک دارل هاف درباره‌ی نمونه‌ی کج، میانگینِ انتخابی، نمودارِ بریده و درصدهای گمراه‌کننده؛ با مثال‌هایی از خبر اقتصادی و تبلیغ سرمایه‌گذاری و پنج پرسش برای هر آمار.</p>
+<p class="subtitle" lang="en">Darrell Huff's classic on crooked samples, chosen averages, cut-off charts and misleading percentages, with examples from economic news and investment advertising and five questions for any statistic.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹۵۴</b><b lang="en">1954</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۴۲ صفحه</b><b lang="en">142 pages</b><span lang="fa">حجم کتاب</span><span lang="en">length</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۰ دقیقه</b><b lang="en">10 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>How to Lie with Statistics</td></tr><tr><td>ترجمه‌ی عنوان</td><td>چگونه با آمار دروغ بگوییم</td></tr><tr><td>نویسنده</td><td>دارل هاف (۱۹۱۳ تا ۲۰۰۱)، روزنامه‌نگار؛ با تصویرگری ایروینگ گایس</td></tr><tr><td>ناشر</td><td>W. W. Norton، نیویورک</td></tr><tr><td>انتشار</td><td>۱۹۵۴؛ چاپ‌های تازه‌ی آن هنوز در بازار است</td></tr><tr><td>حجم</td><td>۱۴۲ صفحه، با کاریکاتور</td></tr><tr><td>موضوع</td><td>ترفندهایی که با آن‌ها می‌شود با عددِ درست، تصویرِ نادرست ساخت؛ و راه تشخیصشان</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> برای گمراه کردن لازم نیست عدد را جعل کنیم؛ کافی است نمونه، میانگین یا نمودارِ مناسب را انتخاب کنیم. پس خواننده باید یاد بگیرد از عدد سؤال کند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن سابقه‌ی کتاب‌شناختی، مقاله‌ی نشریه‌ی Statistical Science درباره‌ی کتاب و زندگی‌نامه‌ی نویسنده است. ده درس از موضوع ده فصل کتاب گرفته شده؛ مثال‌ها و بخش «نگاه دیتومان» از ماست.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>دارل هاف آماردان نبود؛ روزنامه‌نگاری بود که می‌دید تبلیغات و مطبوعات چطور با عدد بازی می‌کنند. کتابی کوچک و شوخ نوشت که عنوانش وارونه است: هدفش یاد دادن دروغ نیست، یاد دادنِ دفاع است.</p>
+<p>به نوشته‌ی نشریه‌ی علمی Statistical Science، این کتاب پرفروش‌ترین کتاب آمار در نیمه‌ی دوم سده‌ی بیستم بوده است.</p>
+<p>سراغش رفتیم چون هفتاد سال بعد، همان ترفندها هر روز در خبر اقتصادی، تبلیغ سرمایه‌گذاری و شبکه‌های اجتماعی تکرار می‌شود.</p>
+<blockquote>درباره‌ی کهنگی: مثال‌ها و قیمت‌های کتاب مربوط به آمریکای دهه‌ی ۱۹۵۰ است و بعضی تصویرها و تعبیرهایش امروز قدیمی به نظر می‌آید. اما ترفندها همان است.</blockquote>
+<h3><span class="check-number">3.</span> ده درس برای گول نخوردن از عدد</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی موضوع ده فصل کتاب است، نه نقل مستقیم از آن. مثال‌ها از ماست.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. نمونه‌ی کج</strong></p>
+<p>نتیجه‌ی هر نظرسنجی به این بسته است که از چه کسانی پرسیده‌اند. اگر فقط کسانی جواب داده باشند که دلشان می‌خواسته جواب بدهند، نتیجه درباره‌ی همان‌هاست، نه درباره‌ی همه.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از عدد بپرسیم: از چه کسانی، و چطور انتخاب شده‌اند؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. کدام میانگین؟</strong></p>
+<p>«میانگین» سه معنا دارد: جمع تقسیم بر تعداد، عددِ وسط، و عددِ پرتکرار. وقتی چند نفر درآمد خیلی بالایی دارند، این سه عدد از هم دور می‌شوند و هر کس آن را انتخاب می‌کند که به کارش می‌آید.</p>
+<p><strong>نکته‌ی درس:</strong> هر جا «میانگین» شنیدیم، بپرسیم کدام میانگین و عددِ وسط چند است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson12.html" style="color:#57D9C7">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. عددهایی که نیستند</strong></p>
+<p>گاهی مهم‌ترین عدد همانی است که گفته نشده: تعداد نمونه، دامنه‌ی تغییر، یا اینکه چند بار آزمایش شده تا این نتیجه بیاید.</p>
+<p><strong>نکته‌ی درس:</strong> نتیجه‌ی چشمگیر با نمونه‌ی خیلی کوچک، بیشتر شانس است تا کشف.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. هیاهو برای هیچ</strong></p>
+<p>هر اندازه‌گیری خطا دارد. تفاوتی که از دامنه‌ی خطا کوچک‌تر است، تفاوت نیست؛ حتی اگر با تیتر درشت گزارش شود.</p>
+<p><strong>نکته‌ی درس:</strong> بپرسیم این اختلاف آن‌قدر بزرگ هست که در عمل فرقی بکند؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. نموداری که داد می‌زند</strong></p>
+<p>اگر محور عمودی به جای صفر از یک عدد بالا شروع شود، یک تغییر کوچک مثل جهش به نظر می‌آید. کش دادن یا فشردن محورها هم همین کار را می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> اول به عددهای کنار محور نگاه کنیم، بعد به شکل خط.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. تصویری که بزرگ‌نمایی می‌کند</strong></p>
+<p>وقتی برای نشان دادنِ «دو برابر»، تصویری را هم از بلندی و هم از پهنا دو برابر می‌کنند، چشم ما آن را چهار برابر می‌بیند.</p>
+<p><strong>نکته‌ی درس:</strong> در اینفوگرافیک، عدد را بخوانیم، نه اندازه‌ی شکل را.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. عددِ نیمه‌مربوط</strong></p>
+<p>یک چیز را ثابت می‌کنند و چیز دیگری را نتیجه می‌گیرند. نمونه‌ای از جنس مثال‌های خودِ کتاب: «این دارو در آزمایشگاه میکروب را کشت» ثابت نمی‌کند که سرماخوردگی شما را خوب می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> بپرسیم عددی که داده‌اند، دقیقاً همان چیزی را می‌سنجد که ادعا می‌کنند؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. هم‌زمانی، علت نیست</strong></p>
+<p>دو چیز که با هم بالا و پایین می‌روند، لزوماً یکی علتِ دیگری نیست. ممکن است عامل سومی هر دو را تکان بدهد، یا فقط تصادف باشد.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از پذیرفتنِ «الف باعث ب شد»، دو توضیح دیگر هم برای خودمان بسازیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. ترفندهای ریز</strong></p>
+<p>درصد را می‌شود از پایه‌ی کوچک حساب کرد تا بزرگ دیده شود. می‌شود درصدها را جمع زد در حالی که جمع‌شدنی نیستند. می‌شود با چند رقم اعشار، دقتی را وانمود کرد که وجود ندارد.</p>
+<p><strong>نکته‌ی درس:</strong> هر درصدی را دیدیم بپرسیم: درصدِ چه چیزی؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. پنج پرسش از هر آمار</strong></p>
+<p>کتاب با پنج پرسش تمام می‌شود که خواننده از هر عددی بپرسد. چه کسی می‌گوید و چه نفعی دارد؟ از کجا می‌داند؟ چه چیزی گفته نشده؟ موضوع وسط راه عوض نشده؟ و اصلاً با عقل جور درمی‌آید؟</p>
+<p><strong>نکته‌ی درس:</strong> این پنج پرسش را می‌شود روی یک کارت نوشت و همیشه همراه داشت.</p>
+<h3><span class="check-number">4.</span> ترفند و پرسشِ مقابلش در یک جدول</h3>
+<div class="tw"><table><tr><th>ترفند</th><th>نشانه‌اش</th><th>پرسشِ ما</th></tr><tr><td>نمونه‌ی کج</td><td>«طبق نظرسنجی ما…»</td><td>از چه کسانی پرسیده‌اید؟</td></tr><tr><td>میانگینِ انتخابی</td><td>«میانگین درآمد…»</td><td>عددِ وسط چند است؟</td></tr><tr><td>عددِ ناگفته</td><td>نتیجه بدون تعداد نمونه</td><td>چند نفر؟ چند بار؟</td></tr><tr><td>نمودارِ بریده</td><td>محور از صفر شروع نمی‌شود</td><td>مقیاس چیست؟</td></tr><tr><td>درصد از پایه‌ی کوچک</td><td>«رشد پانصد درصدی»</td><td>از چه عددی به چه عددی؟</td></tr><tr><td>هم‌زمانی به جای علت</td><td>«از وقتی… شد»</td><td>عامل سومی در کار نیست؟</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>بازارهای مالی، به‌ویژه رمزارز، پر از همین ترفندهاست. «رشد هزار درصدی» اغلب یعنی از یک عدد خیلی کوچک به یک عدد کوچک. «سود سالانه» گاهی از نتیجه‌ی یک هفته حساب شده است. و «بیشتر کاربران ما سود کرده‌اند» چیزی درباره‌ی کسانی که رفته‌اند نمی‌گوید.</p>
+<p>آمار رسمی اقتصادی هم همین دقت را می‌خواهد. نرخ تورم یک میانگین است و سبد خرید هر خانواده با آن فرق دارد. دانستن این نکته به معنی بی‌اعتمادی به آمار نیست؛ به معنی درست خواندنِ آن است.</p>
+<p>و یک هشدار: هدف این کتاب بدبینی به هر عدد نیست. بدون آمار، فقط حدس و شایعه می‌ماند. هدف، پرسیدنِ پرسش درست است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson05.html" style="color:#57D9C7">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a> و <a href="lesson06.html" style="color:#57D9C7">پنج پرسش پیش از خرید</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>نویسنده آماردان نبود:</strong> کتاب ساده‌سازی می‌کند و جای یک کتاب درسی آمار را نمی‌گیرد</li>
+</ul>
+<ul>
+<li><strong>ماجرای دخانیات:</strong> هاف بعدها با حمایت مالی صنعت دخانیات روی کتابی کار کرد که قرار بود آمارِ پیوند سیگار و بیماری را زیر سؤال ببرد. آن کتاب هرگز منتشر نشد و اسنادش سال‌ها بعد علنی شد. این ماجرا یادآوری می‌کند که شک‌کردن به آمار هم می‌تواند ابزار گمراه‌کردن باشد</li>
+</ul>
+<ul>
+<li><strong>خطر بدبینیِ مطلق:</strong> خواننده ممکن است نتیجه بگیرد «همه‌ی آمارها دروغ است»، که خودش یک خطاست</li>
+</ul>
+<ul>
+<li><strong>مثال‌های قدیمی:</strong> نمونه‌ها از دهه‌ی ۱۹۵۰ است و ترفندهای تازه‌تر، مثل گزینش از میان انبوه داده، در آن نیست</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما سابقه‌ی کتاب‌شناختی، مقاله‌ی Statistical Science درباره‌ی کتاب و زندگی‌نامه‌ی نویسنده را مبنا گذاشته‌ایم. مثال‌های این صفحه از ماست، نه از کتاب</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>هر کسی که خبر اقتصادی می‌خواند یا تبلیغ سرمایه‌گذاری می‌بیند</li>
+</ul>
+<ul>
+<li>دانشجو، روزنامه‌نگار و مدیری که با گزارش و نمودار کار می‌کند</li>
+</ul>
+<ul>
+<li>کسی که از ریاضی می‌ترسد؛ کتاب فرمول ندارد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب کوچک یک عادت می‌سازد: قبل از باور کردنِ عدد، پرسیدن. چه کسی می‌گوید؟ از کجا می‌داند؟ چه چیزی را نگفته است؟ همین سه پرسش، جلوی بیشترِ خطاهای مالی را می‌گیرد.</p>
+<p><strong>پرسش پایانی:</strong> آخرین عددی که بدون پرسیدن باور کردی چه بود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson05.html">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></li><li><a href="lesson06.html">پنج پرسش پیش از خرید</a></li><li><a href="book-factfulness.html">خلاصه کتاب «واقع‌نگری»</a></li><li><a href="learn-to-think-10-skills-10-books.html">ده مهارت فکر کردن، ده کتاب</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.projecteuclid.org/euclid.ss/1124891285" target="_blank" rel="noopener">J. Michael Steele: Darrell Huff and Fifty Years of How to Lie with Statistics (Statistical Science, 2005)</a></li><li><a href="https://search.worldcat.org/title/28507867" target="_blank" rel="noopener">WorldCat: How to Lie with Statistics (Norton)</a></li><li><a href="https://en.wikipedia.org/wiki/Darrell_Huff" target="_blank" rel="noopener">Wikipedia: Darrell Huff (biography and the tobacco episode, with references)</a></li><li><a href="https://penguin.co.uk/authors/22474/darrell-huff" target="_blank" rel="noopener">Penguin UK: Darrell Huff, How to Lie with Statistics</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>How to Lie with Statistics</td></tr><tr><td>Author</td><td>Darrell Huff (1913 to 2001), journalist; illustrated by Irving Geis</td></tr><tr><td>Publisher</td><td>W. W. Norton, New York</td></tr><tr><td>Published</td><td>1954; recent printings are still on sale</td></tr><tr><td>Length</td><td>142 pages, with cartoons</td></tr><tr><td>Subject</td><td>The tricks that turn correct numbers into a false picture, and how to spot them</td></tr></table></div>
+<p><strong>The idea in one line:</strong> To mislead, nobody needs to forge a number; choosing the right sample, average or chart is enough. So the reader has to learn to question numbers.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the bibliographic record, the Statistical Science article about the book and the author's biography. The ten lessons follow the subjects of the book's ten chapters; the examples and the Ditoman's view section are ours.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Darrell Huff was not a statistician; he was a journalist who saw how advertising and the press played with numbers. He wrote a small, witty book whose title is upside down: its aim is not to teach lying but to teach defence.</p>
+<p>According to the journal Statistical Science, it was the best-selling statistics book of the second half of the twentieth century.</p>
+<p>We picked it because seventy years on, the same tricks are repeated every day in economic news, investment advertising and social media.</p>
+<blockquote>On its age: the book's examples and prices come from 1950s America, and some of its pictures and expressions look dated today. The tricks are the same.</blockquote>
+<h3><span class="check-number">3.</span> Ten lessons for not being fooled by numbers</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the subjects of the book's ten chapters, not quotations from it. The examples are ours.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. The crooked sample</strong></p>
+<p>The result of any survey depends on who was asked. If only those who felt like answering replied, the result is about them, not about everyone.</p>
+<p><strong>The takeaway:</strong> before the number, ask: who was asked, and how were they chosen?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Which average?</strong></p>
+<p>"Average" has three meanings: the sum divided by the count, the middle value, and the most common value. When a few people have very high incomes, the three drift apart, and each speaker picks the one that suits.</p>
+<p><strong>The takeaway:</strong> whenever you hear "average", ask which average, and what the middle value is.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson12.html" style="color:#57D9C7">Why does our money lose purchasing power every year?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. The numbers that are not there</strong></p>
+<p>Sometimes the most important number is the one left out: the size of the sample, the range, or how many times the test was run before this result came up.</p>
+<p><strong>The takeaway:</strong> a striking result from a very small sample is more luck than discovery.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Much noise about nothing</strong></p>
+<p>Every measurement has error. A difference smaller than the margin of error is not a difference, even when it is reported in a large headline.</p>
+<p><strong>The takeaway:</strong> ask whether the gap is big enough to matter in practice.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. The chart that shouts</strong></p>
+<p>If the vertical axis starts at a high number and not at zero, a small change looks like a leap. Stretching or squeezing the axes does the same.</p>
+<p><strong>The takeaway:</strong> look at the numbers beside the axis first, then at the shape of the line.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. The picture that magnifies</strong></p>
+<p>When a picture is doubled in both height and width to show "twice as much", the eye sees four times as much.</p>
+<p><strong>The takeaway:</strong> in an infographic, read the number, not the size of the shape.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. The half-related figure</strong></p>
+<p>One thing is proved and another concluded. A case of the kind the book itself uses: "this medicine killed germs in the laboratory" does not prove it will cure your cold.</p>
+<p><strong>The takeaway:</strong> ask whether the number given measures exactly what is being claimed.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Together is not because</strong></p>
+<p>Two things that rise and fall together are not necessarily cause and effect. A third factor may be moving both, or it may be chance.</p>
+<p><strong>The takeaway:</strong> before accepting that A caused B, make up two other explanations for yourself.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. The small tricks</strong></p>
+<p>A percentage can be worked out from a small base so that it looks big. Percentages can be added up when they cannot be added. A few decimal places can pretend to a precision that does not exist.</p>
+<p><strong>The takeaway:</strong> whenever you see a percentage, ask: a percentage of what?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. Five questions for any statistic</strong></p>
+<p>The book ends with five questions the reader should put to any number. Who says so, and what do they gain? How do they know? What has been left out? Did the subject change along the way? And does it make sense at all?</p>
+<p><strong>The takeaway:</strong> the five questions fit on one card that you can always carry.</p>
+<h3><span class="check-number">4.</span> The trick and the question that answers it in one table</h3>
+<div class="tw"><table><tr><th>Trick</th><th>The sign</th><th>Our question</th></tr><tr><td>The crooked sample</td><td>"According to our survey…"</td><td>Who did you ask?</td></tr><tr><td>The chosen average</td><td>"Average income…"</td><td>What is the middle value?</td></tr><tr><td>The unstated number</td><td>A result with no sample size</td><td>How many people? How many tries?</td></tr><tr><td>The cut-off chart</td><td>The axis does not start at zero</td><td>What is the scale?</td></tr><tr><td>A percentage of a small base</td><td>"Growth of five hundred per cent"</td><td>From what number to what number?</td></tr><tr><td>Together in place of because</td><td>"Ever since…"</td><td>Is there no third factor?</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what does this book offer us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>Financial markets, crypto especially, are full of these tricks. "A thousand per cent growth" often means from a very small number to a small one. "Annual yield" has sometimes been worked out from a single week's result. And "most of our users made a profit" says nothing about those who left.</p>
+<p>Official economic statistics need the same care. An inflation rate is an average, and each family's shopping basket differs from it. Knowing that does not mean distrusting statistics; it means reading them correctly.</p>
+<p>And one warning: the aim of this book is not suspicion of every number. Without statistics only guesswork and rumour remain. The aim is asking the right question.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson05.html" style="color:#57D9C7">How to check any token before you touch it</a> and <a href="lesson06.html" style="color:#57D9C7">Five questions to ask before you buy</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The author was not a statistician:</strong> the book simplifies and does not replace a statistics textbook</li>
+</ul>
+<ul>
+<li><strong>The tobacco episode:</strong> Huff later worked, with funding from the tobacco industry, on a book meant to cast doubt on the statistics linking smoking and disease. It was never published, and its papers became public years later. The episode is a reminder that doubting statistics can itself be a tool for misleading</li>
+</ul>
+<ul>
+<li><strong>The risk of total cynicism:</strong> a reader may conclude that all statistics lie, which is an error of its own</li>
+</ul>
+<ul>
+<li><strong>Dated examples:</strong> the cases are from the 1950s, and newer tricks, such as picking from a mass of data, are not in it</li>
+</ul>
+<ul>
+<li><strong>The limits of this summary:</strong> we relied on the bibliographic record, the Statistical Science article about the book and the author's biography. The examples on this page are ours, not the book's</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who reads economic news or sees investment advertising</li>
+</ul>
+<ul>
+<li>Students, journalists and managers who work with reports and charts</li>
+</ul>
+<ul>
+<li>People who are afraid of mathematics; the book has no formulas</li>
+</ul>
+<p><strong>Ditoman's summary:</strong> this small book builds one habit: asking before believing a number. Who says so? How do they know? What did they leave out? Those three questions alone prevent most money mistakes.</p>
+<p><strong>A closing question:</strong> what was the last number you believed without asking?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson05.html">How to check any token before you touch it</a></li><li><a href="lesson06.html">Five questions to ask before you buy</a></li><li><a href="book-factfulness.html">Book summary: Factfulness</a></li><li><a href="learn-to-think-10-skills-10-books.html">Ten thinking skills, ten books</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.projecteuclid.org/euclid.ss/1124891285" target="_blank" rel="noopener">J. Michael Steele: Darrell Huff and Fifty Years of How to Lie with Statistics (Statistical Science, 2005)</a></li><li><a href="https://search.worldcat.org/title/28507867" target="_blank" rel="noopener">WorldCat: How to Lie with Statistics (Norton)</a></li><li><a href="https://en.wikipedia.org/wiki/Darrell_Huff" target="_blank" rel="noopener">Wikipedia: Darrell Huff (biography and the tobacco episode, with references)</a></li><li><a href="https://penguin.co.uk/authors/22474/darrell-huff" target="_blank" rel="noopener">Penguin UK: Darrell Huff, How to Lie with Statistics</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
