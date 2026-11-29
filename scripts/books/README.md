@@ -1,6 +1,6 @@
 # Ditoman book summaries: how they are made
 
-Ditoman's library is a list of 100 books in ten fields (`data/books/catalog.json`). Every book gets a
+Ditoman's library is a list of books in ten fields (`data/books/catalog.json`): the original 100 plus titles added later (101 onward). Every book gets a
 bilingual summary page on ditoman.com, a banner in the fixed book template, and a short Telegram post.
 One summary goes to Telegram every day at 10:00 Tehran, picked at random from the prepared ones.
 

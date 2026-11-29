@@ -89,15 +89,14 @@ def refresh():
     p = ROOT / "books.html"
     s = p.read_text(encoding="utf-8")
     en_at = lambda t: t.index('<div class="lesson-content en"')
-    more = "" if n >= 100 else f" فعلاً {fa_num(n)} کتاب در {fa_num(k)} حوزه فهرست شده و بقیه‌ی حوزه‌ها به‌زودی اضافه می‌شود."
-    more_en = "" if n >= 100 else f" So far {n} books in {k} fields are listed; the remaining fields follow soon."
-    fa_lib = (f'<h3><span class="check-number">2.</span> {e(cat["title_fa"])}</h3>\n'
-              f"<p>کتابخانه‌ی دیتومان: صد کتاب در ده حوزه، از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان.{more} "
+    more = more_en = ""   # the heading and the intro carry the live count, so the text stays right as books are added
+    fa_lib = (f'<h3><span class="check-number">2.</span> کتابخانه‌ی دیتومان؛ {fa_num(n)} کتاب در {fa_num(k)} حوزه</h3>\n'
+              f"<p>{fa_num(n)} کتاب برای شناخت اقتصاد، پول، فناوری و آینده‌ی جهان، در {fa_num(k)} حوزه: از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان.{more} "
               "هر روز خلاصه‌ی یک کتاب در کانال دیتومان منتشر می‌شود؛ کارت‌هایی که برچسب «خلاصه آماده است» دارند به صفحه‌ی خلاصه‌ی کامل می‌روند.</p>\n"
               f"{CSS}\n{grid(cat, ready, False)}\n"
               "<blockquote>کارت‌ها طراحی دیتومان‌اند، نه جلد اصلی کتاب‌ها. عنوان فارسی، ترجمه‌ی دیتومان از عنوان اصلی است و ممکن است با نام ترجمه‌های منتشرشده در ایران فرق داشته باشد. این فهرست انتخاب تحریریه است، نه رتبه‌بندی فروش.</blockquote>")
-    en_lib = (f'<h3><span class="check-number">2.</span> {e(cat["title_en"])}</h3>\n'
-              f"<p>The Ditoman library: one hundred books in ten fields, from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy.{more_en} "
+    en_lib = (f'<h3><span class="check-number">2.</span> The Ditoman library: {n} books in {k} fields</h3>\n'
+              f"<p>{n} books to understand the economy, money, technology and the future, in {k} fields: from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy.{more_en} "
               "One book summary goes out on the Ditoman channel every day; cards marked “Summary ready” open the full summary.</p>\n"
               f"{grid(cat, ready, True)}\n"
               "<blockquote>The cards are Ditoman designs, not the books' jackets. The list is an editorial selection, not a sales ranking.</blockquote>")
