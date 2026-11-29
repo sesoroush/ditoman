@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 FONTS = ROOT / "scripts" / "report" / "fonts"
 LOGO = ROOT / "tmn-logo-512.png"
 BG = ROOT / "press" / "bg.png"
+BG_WORLD = ROOT / "press" / "bg-world.png"      # same, with a cup of coffee instead of the tea (scripts/press/make_world_bg.py)
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FA_M = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"]
 FA_WD = ["دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه","یکشنبه"]
@@ -124,7 +125,7 @@ def render(d, out_png, en_only=False, kind="iran"):
     from playwright.sync_api import sync_playwright
     fa, en, _, _ = dates(d)
     tpl = HTML_EN if en_only else HTML
-    doc = tpl % dict(css=CSS % dict(f=FONTS.as_uri(), bg=BG.as_uri()), logo=LOGO.as_uri(), fa_date=fa, en_date=en, **KINDS[kind])
+    doc = tpl % dict(css=CSS % dict(f=FONTS.as_uri(), bg=(BG_WORLD if kind == "world" else BG).as_uri()), logo=LOGO.as_uri(), fa_date=fa, en_date=en, **KINDS[kind])
     tmp = out_png.with_suffix(".html"); tmp.write_text(doc, encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1254, "height": 1254})
