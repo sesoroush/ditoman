@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Law: freedom or control? | Ditoman</title>
+<meta name="description" content="How to use the law to build a better" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/law-freedom-or-control.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/law-freedom-or-control.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/law-freedom-or-control.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/law-freedom-or-control.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Law: freedom or control? | Ditoman" />
+<meta property="og:description" content="How to use the law to build a better" />
+<meta property="og:url" content="https://ditoman.com/law-freedom-or-control.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/law-freedom-or-control.en.html#page",
+   "url": "https://ditoman.com/law-freedom-or-control.en.html",
+   "name": "Law: freedom or control? | Ditoman",
+   "description": "How to use the law to build a better",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Law: freedom or control?",
+     "item": "https://ditoman.com/law-freedom-or-control.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.tw table{min-width:0 !important}.tw td,.tw th{min-width:84px}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/law-freedom-or-control/card.webp" srcset="social/law-freedom-or-control/card.webp 900w, social/law-freedom-or-control/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Law: freedom or control?" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/law-freedom-or-control/en-card.webp" srcset="social/law-freedom-or-control/en-card.webp 900w, social/law-freedom-or-control/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Law: freedom or control?" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Education · Law</span><span lang="fa">آموزش · قانون</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">قانون؛ ابزار آزادی یا کنترل؟</h1>
+<h1 lang="en">Law: freedom or control?</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">چطور قانون را به نفع زندگی‌مان بشناسیم؟</p>
+<p class="subtitle" lang="en">How to use the law to build a better life</p>
+<div class="stats">
+<div class="stat"><b lang="fa">بیش از ۴٬۰۰۰ سال</b><b lang="en">4,000+ years</b><span lang="fa">قدیمی‌ترین قانون‌نامه‌ی شناخته‌شده، اور-نمو (حدود ۲۱۰۰ تا ۲۰۵۰ پ.م.)</span><span lang="en">the oldest known law code, Ur-Nammu (c. 2100 to 2050 BCE)</span></div>
+<div class="stat"><b lang="fa">۵٫۱ میلیارد</b><b lang="en">5.1 billion</b><span lang="fa">نفر با دست‌کم یک نیاز حقوقی برآورده‌نشده (WJP، ۲۰۱۹)</span><span lang="en">people with at least one unmet justice need (WJP, 2019)</span></div>
+<div class="stat"><b lang="fa">۶۸٪</b><b lang="en">68%</b><span lang="fa">از ۱۴۳ کشور شاخص حاکمیت قانون ۲۰۲۵ افت کردند</span><span lang="en">of 143 countries fell in the 2025 Rule of Law Index</span></div>
+<div class="stat"><b lang="fa">۲۲٫۸٪</b><b lang="en">22.8%</b><span lang="fa">احتمال بیشتر دریافت نفقه با پاراحقوقدان‌های محلی، لیبریا</span><span lang="en">higher chance of child support with local paralegals, Liberia</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>قانون را معمولاً یکی از دو چهره می‌بینیم: یا دیوار و جریمه و کاغذبازی، یا ایده‌آلی که «باید همه رعایت کنند». هر دو دیدگاه نیمی از واقعیت‌اند. قانون در اصل یک ابزار است؛ ابزاری که بیش از چهار هزار سال پیش کوشید تاوان را جایگزین خشونت کند و امروز می‌تواند هم سپر باشد، هم افسار. این گزارش می‌پرسد این ابزار از کجا آمده، در جامعه‌های مختلف چطور کار می‌کند، چرا برای همه یکسان کار نمی‌کند و ــ مهم‌تر از همه ــ یک آدم عادی چطور می‌تواند در هر کشوری از آن به نفع زندگی‌اش استفاده کند.</blockquote>
+<p>دو نفر را در نظر بگیرید که در یک کشور زندگی می‌کنند، درآمد تقریباً یکسانی دارند و تابع قانون‌های یکسانی هستند. یکی می‌داند چطور قرارداد ببندد، از حقش دفاع کند، مالیاتش را قانونی مدیریت کند و از امکانات اجتماعی استفاده کند. دیگری بسیاری از فرصت‌ها را از دست می‌دهد، فقط چون از وجودشان خبر ندارد. فاصله‌ی این دو نفر همیشه پول، هوش یا تلاش نیست؛ گاهی فقط شناخت قاعده‌های جامعه‌ای است که در آن زندگی می‌کنند.</p>
+<p>ما از تولد تا پس از مرگ با قانون سروکار داریم: ازدواج، تحصیل، کار، مالکیت، مهاجرت، سرمایه‌گذاری، درمان و حتی فضای مجازی. ولی بیشترمان فقط وقتی سراغ قانون می‌رویم که مشکلی پیش آمده؛ در حالی که شناخت قانون پیش از مشکل، یکی از ارزشمندترین مهارت‌های زندگی است.</p>
+<p>خبر مهم این است که فاصله‌ی «قانون روی کاغذ» تا «قانون در زندگی» قابل اندازه‌گیری است و قابل کم‌شدن هم هست. پژوهش‌های میدانی نشان داده‌اند که وقتی مردم عادی ابزار و راهنما و یک کمک حقوقی ساده پیدا می‌کنند، نتیجه‌ی ملموس می‌گیرند. پس هدف این متن نه ستایش قانون است، نه بدبینی به آن؛ هدف این است که بدانیم با آن چه کار می‌شود کرد.</p>
+<h3>در یک نگاه</h3>
+<ul><li>قدیمی‌ترین قانون‌نامه‌ی شناخته‌شده، قانون اور-نمو، حدود ۲۱۰۰ تا ۲۰۵۰ پیش از میلاد در بین‌النهرین نوشته شد؛ بیشتر مجازات‌هایش جریمه‌ی <a class="xl" href="silver-drivers.html">نقره</a> بود و اعدام در آن کم بود</li></ul><ul><li>کلمه‌ی «قانون» عربی است و از یونانی «کانون» (خط‌کش، معیار) می‌آید؛ واژه‌ی ایرانی کهن‌تر «داد» است، به معنی «آنچه گذاشته و داده شده». انگلیسی law هم از ریشه‌ای می‌آید که یعنی «آنچه نهاده شده»</li></ul><ul><li>در هر سه زبان، قانون چیزی است که «نهاده شده»، «معیار» است یا «داده شده»؛ یعنی کسی آن را وضع کرده و می‌شود پرسید برای چه کسی و با چه هدفی</li></ul><ul><li>شاخص حاکمیت قانون ۲۰۲۵ (WJP، ۱۴۳ کشور): در ۶۸٪ کشورها امتیاز افت کرد؛ ولی دومینیکن، سنگال و سیرالئون از بزرگ‌ترین بهبودها بودند. مسیر برگشت‌پذیر است</li></ul><ul><li>WJP برآورد می‌کند ۵٫۱ میلیارد نفر (حدود دوسوم جهان) دست‌کم یک نیاز حقوقی برآورده‌نشده دارند؛ و ۴٫۵ میلیارد نفر از فرصت‌هایی که قانون می‌دهد کنار مانده‌اند، مثل نداشتن سند هویت، زمین یا کار رسمی</li></ul><ul><li>در یک آزمایش تصادفی در لیبریا، حضور «پاراحقوقدان» محلی احساس انصاف در حل اختلاف را حدود ۳۵٪ بالا برد و خانوارهای تک‌سرپرست زن ۲۲٫۸٪ بیشتر نفقه‌ی فرزند گرفتند</li></ul><ul><li>نتیجه‌ی این گزارش: بزرگ‌ترین مزیت یک آدم عادی، «آماده بودن پیش از دعواست»: مدرک، قرارداد، سابقه‌ی مکتوب و دانستن مسیر. این همان چیزی است که ثروتمندان همیشه داشته‌اند و دیگران هم می‌توانند یاد بگیرند</li></ul>
+<h3><span class="check-number">۱.</span> قانون چیست و برای چه آمد؟</h3>
+<p>ساده‌ترین تعریف: قانون مجموعه‌ای از قاعده‌های مشترک است که نهادها پشتش ایستاده‌اند و دو کار می‌کند: رفتار را قابل‌پیش‌بینی می‌کند و اختلاف را بدون خشونت حل می‌کند. وقتی گروه‌ها از چند خانواده به شهر و دولت رسیدند، دیگر نمی‌شد هر دعوا را با اعتماد شخصی یا انتقام خانوادگی تمام کرد. قاعده‌ای لازم بود که قبل از دعوا معلوم باشد و داور بی‌طرف‌تری داشته باشد.</p>
+<p>قانون معمولاً چند کارکرد هم‌زمان دارد:</p>
+<ul><li>هماهنگی: همه بدانند در خیابان از کدام طرف می‌رانند و قرارداد یعنی چه</li></ul><ul><li>حل اختلاف: به‌جای انتقام، به یک داور مراجعه شود</li></ul><ul><li>حفاظت: حق جان، مال و آبروی افراد، به‌ویژه ضعیف‌ترها</li></ul><ul><li>مهار قدرت: قدرتمندان هم، دست‌کم روی کاغذ، به قاعده‌ای که خودشان ننوشته‌اند مقیدند</li></ul><ul><li>امکان برنامه‌ریزی: کسی که می‌داند فردا قاعده عوض نمی‌شود، می‌تواند کسب‌وکار و زندگی بسازد</li></ul>
+<p>این فهرست چهره‌ی روشن قانون است. چهره‌ی دیگرش را در بخش‌های بعد می‌بینیم: قانون هم‌زمان می‌تواند ابزار کنترل باشد، و کیفیتش به این بستگی دارد که چه کسی می‌نویسد و چه کسی اجرایش می‌کند.</p>
+<h3><span class="check-number">۲.</span> ریشه‌ی کلمه؛ سه زبان، یک نکته</h3>
+<p>ریشه‌ی واژه‌ها خودش یک روایت جالب دارد، چون هر زبان قانون را از زاویه‌ی خودش نگاه کرده است:</p>
+<div class="tw"><table><tr><th>زبان و واژه</th><th>ریشه و معنا</th><th>نکته</th></tr><tr><td>انگلیسی: law</td><td>از انگلیسی کهن lagu (قاعده، فرمان) و از نُرس کهن lagu، جمع lag به معنی «آنچه نهاده و برقرار شده»؛ در پایان به ریشه‌ی هندواروپایی legh- «دراز کشیدن، نهادن» می‌رسد. عبارت «law of the land» در حدود ۱۳۰۰ میلادی ثبت شده است</td><td>قانون = چیزی که کسی گذاشته و ثابتش کرده</td></tr><tr><td>لاتین: lex و ius</td><td>lex یعنی قانون‌نامه و قاعده‌ی نوشته؛ ius یعنی حق و امر حقوقی</td><td>لاتین از همان ابتدا «قاعده» و «حق» را از هم جدا کرده</td></tr><tr><td>یونانی ← عربی ← فارسی: کانون / قانون</td><td>kanōn یونانی یعنی «میله‌ی راست» و سپس «معیار و قاعده»، که خودش از واژه‌ی اکدی qanûm گرفته شده. بعد از فتح مصر به دست عثمانی‌ها (حدود ۱۵۱۶) در عربی رایج شد. در کاربرد عثمانی، «قانون» حقوق دولتی و مالی و جزایی بود، جدا از شریعت</td><td>قانون = خط‌کشی که با آن همه را اندازه می‌گیرند</td></tr><tr><td>فارسی کهن: داد (اوستایی dāta-)</td><td>در اوستا و فارسی میانه به معنی قانون، حق، دستور و عدالت؛ ریشه‌اش از «دادن» است (دادِ پادشاهی، «dād ī šahr» یعنی قانون سرزمین). از همین خانواده‌اند داور و دادگر</td><td>قانون = چیزی که «داده شده»، و هم‌زمان عدالت</td></tr></table></div>
+<p>حاصل جالب است: «law» می‌گوید قانون چیزی است که نهاده شده، «قانون» می‌گوید قانون معیاری است که با آن اندازه می‌گیرند، و «داد» می‌گوید قانون هم دستور است هم عدالت. به نظر ما (تحلیل دیتومان) نکته‌ی مشترک این است که قانون را کسی گذاشته، معیار کرده یا داده است؛ پس می‌شود پرسید برای چه کسی و می‌شود اصلاحش کرد.</p>
+<div class="note"><p>یک احتیاط: ریشه‌ی «قانون» از منابع انگلیسی (Wikipedia و Online Etymology Dictionary) و ریشه‌ی «داد» از دانشنامه‌ی ایرانیکا گرفته شده است. دقت کنید که ما ریشه‌ی «حقوق» و «شرع» را در این گزارش بررسی نکردیم، چون منبع معتبری در این جلسه پیدا نکردیم.</p></div>
+<h3><span class="check-number">۳.</span> از لوح‌های سنگی تا اعلامیه‌ی جهانی؛ چند نقطه‌ی عطف</h3>
+<div class="tw"><table><tr><th>زمان</th><th>رویداد</th><th>چرا مهم است</th></tr><tr><td>حدود ۲۱۰۰ تا ۲۰۵۰ پ.م.</td><td>قانون اور-نمو (بین‌النهرین)</td><td>قدیمی‌ترین قانون‌نامه‌ی شناخته‌شده؛ بیشتر جریمه‌ی نقره، اعدام اندک و ادعای منشأ الهی. به نظر می‌رسد از همان ابتدا هدف، جایگزین‌کردن خشونت با تاوان بود</td></tr><tr><td>حدود قرن هجدهم پ.م.</td><td>قانون حمورابی</td><td>رویکرد تلافی‌جویانه (retributive)؛ از معروف‌ترین قانون‌نامه‌های باستان</td></tr><tr><td>حدود ۵۳۹ تا ۵۳۰ پ.م.</td><td>استوانه‌ی کوروش (بابل)</td><td>موزه‌ی بریتانیا می‌گوید عنوان «نخستین منشور حقوق بشر» با یک سنت قدیمی‌تر بین‌النهرینی هم‌خوان است که در آن پادشاهان اصلاحات خود را اعلام می‌کردند. یعنی سند مهمی است، ولی نباید آن را با منشور امروزی یکی دانست</td></tr><tr><td>حدود ۴۵۰ پ.م.</td><td>قانون دوازده لوح (روم)</td><td>نخستین قانون نوشته‌ی روم که در دید عموم قرار گرفت؛ پایه‌ی سنتی که بعدها به حقوق نوشته‌ی اروپا رسید</td></tr><tr><td>قرن ششم میلادی</td><td>مجموعه‌ی حقوقی ژوستینین (بیزانس)</td><td>گردآوری حقوق روم در یک مجموعه؛ منبع اصلی حقوق نوشته‌ی امروز اروپا</td></tr><tr><td>۱۲۱۵</td><td>ماگنا کارتا، بند ۳۹</td><td>«هیچ انسان آزاده‌ای را نمی‌شود بازداشت، زندانی یا از حقوقش محروم کرد، مگر با حکم قانونی همتایانش یا بر پایه‌ی قانون سرزمین». از شناخته‌شده‌ترین نمونه‌ها که قدرت پادشاه را به قاعده‌ی دادرسی گره می‌زند</td></tr><tr><td>دسامبر ۱۹۰۶ و اکتبر ۱۹۰۷</td><td>قانون اساسی و متمم آن در ایران</td><td>امضای قانون اساسی، نخستین مجلس منتخب و بعد متمم؛ نمونه‌ای از اینکه جامعه‌ای تصمیم می‌گیرد قاعده‌های بازی را مکتوب کند</td></tr><tr><td>۱۷۸۹ و ۱۸۰۴</td><td>اعلامیه‌ی حقوق انسان و شهروند و قانون مدنی ناپلئون (فرانسه)</td><td>یکی حق‌ها را اعلام کرد، دیگری قاعده‌های زندگی مدنی را در یک کتاب جمع کرد؛ الگوی قانون مدنی بسیاری از کشورها</td></tr><tr><td>۱۰ دسامبر ۱۹۴۸</td><td>اعلامیه‌ی جهانی حقوق بشر</td><td>ماده‌ی ۷: «همه در برابر قانون برابرند و حق دارند بدون هیچ تبعیضی از حمایت برابر قانون برخوردار باشند»؛ ماده‌ی ۸: حق جبران مؤثر از دادگاه صالح</td></tr><tr><td>قرن بیست‌ویکم</td><td>قانون‌های اینترنت، داده، رمزارز و هوش مصنوعی</td><td>قانون دارد به جاهایی می‌رسد که ده سال پیش وجود نداشتند</td></tr></table></div>
+<p>الگو روشن است: قانون از «تاوان به‌جای انتقام» شروع شد، بعد به «مهار قدرتمند» رسید، و در قرن بیستم به «برابری همه» رسید. هنوز در حال تمام‌شدن است.</p>
+<h3><span class="check-number">۴.</span> در جامعه‌های مختلف قانون چطور کار می‌کند؟</h3>
+<p>همه‌ی کشورها یک جور قانون ندارند. حقوق‌دانان معمولاً چهار سنت را نام می‌برند و بیشتر کشورها ترکیبی‌اند (<a href="https://en.wikipedia.org/wiki/List_of_national_legal_systems" target="_blank" rel="noopener">فهرست نظام‌های حقوقی ملی</a>):</p>
+<div class="tw"><table><tr><th>سنت</th><th>قاعده‌ی کار</th><th>نمونه</th></tr><tr><td>حقوق نوشته (Civil law)</td><td>منبع اصلی قانون اساسی و قانون‌نامه‌های مدون است؛ قاضی قانون را تفسیر می‌کند، وضع نمی‌کند</td><td>فرانسه، آلمان، پرتغال، کشورهای اسکاندیناوی؛ گسترده‌ترین از نظر وسعت و جمعیت</td></tr><tr><td>حقوق عرفی-قضایی (Common law)</td><td>رأی قاضی‌ها منبع قانون است و آرای پیشین الزام‌آور می‌شود</td><td>انگلستان و کشورهای مشترک‌المنافع</td></tr><tr><td>حقوق دینی</td><td>قاعده‌ها از متن و سنت دینی می‌آیند: شریعت، هلاخا، حقوق کلیسایی</td><td>شریعت یکی از سه نظام رایج جهان معرفی شده است</td></tr><tr><td>حقوق عرفی (Customary)</td><td>قاعده‌ها از رسم و داوری بزرگان محلی می‌آیند</td><td>در بسیاری جوامع محلی و قبیله‌ای، گاهی کنار قانون رسمی</td></tr></table></div>
+<p>در عمل بسیاری از کشورها آمیخته‌اند؛ اسکاتلند و آفریقای جنوبی نمونه‌های شناخته‌شده‌ی نظام ترکیبی‌اند، مثلاً حقوق نوشته‌ی ایتالیا و سوئیس را «تلفیقی» می‌نامند و نیجریه حقوق عرفی-قضایی را با سنت‌های دیگر ترکیب کرده است. آمار دقیق تعداد کشورهای ترکیبی را در منابع معتبر پیدا نکردیم و عدد نمی‌دهیم.</p>
+<h3>وقتی قانون از رودخانه هم یک «شخص» می‌سازد</h3>
+<p>مثال زیبا و امیدبخش: نیوزیلند در ۲۰۱۷ با قانون «ته آوا توپوا» رودخانه‌ی وانگانویی را یک شخص حقوقی دانست؛ «با همه‌ی حقوق، اختیارات، وظایف و مسئولیت‌های یک شخص حقوقی» (بند ۱۴) و «یک کل زنده و تقسیم‌ناپذیر» (بند ۱۲). دو نماینده، یکی از طرف قبیله (iwi) و یکی از طرف دولت، چهره‌ی انسانی رودخانه می‌شوند (<a href="https://www.legislation.govt.nz/act/public/2017/7/en/latest/" target="_blank" rel="noopener">متن قانون</a>). این نشان می‌دهد وقتی نیاز تغییر می‌کند، می‌شود قانون را برای دیدگاه‌ها و ارزش‌های دیگر هم باز کرد.</p>
+<h3><span class="check-number">۵.</span> قانون برای بهتر زندگی‌کردن یا کنترل آدم‌ها؟</h3>
+<p>دو فهرست کنار هم:</p>
+<div class="tw"><table><tr><th>قانون به‌عنوان سپر</th><th>قانون به‌عنوان افسار</th></tr><tr><td>حفاظت از مالکیت</td><td>تعیین حدود رفتار</td></tr><tr><td>جلوگیری از خشونت</td><td>وضع مالیات</td></tr><tr><td>اعتبار قراردادها</td><td>محدودیت فعالیت‌ها و مجوزها</td></tr><tr><td>حمایت از مصرف‌کننده و کارگر</td><td>تعیین مجازات</td></tr><tr><td>مهار سوءاستفاده از قدرت</td><td>کنترل دسترسی به منابع</td></tr></table></div>
+<p>مثال ساده: قانون سرعت، آزادی شما را برای رانندگی با هر سرعتی محدود می‌کند، ولی همین محدودیت امنیت همه را بالا می‌برد. در مقابل، مقرراتی که بی‌دلیل هزینه‌ی ورود به کار یا کسب‌وکار را بالا می‌برند، فرصت‌های اقتصادی را محدود می‌کنند. پس وجود قانون به‌تنهایی عدالت یا رفاه را تضمین نمی‌کند؛ کیفیت، نحوه‌ی اجرا و امکان اصلاحش مهم‌تر است.</p>
+<p>هر دو، و تفاوت در جزئیات است. هر قانونی مقداری آزادی را محدود می‌کند، چون ماهیتش قاعده‌گذاری است؛ پرسش این است که این محدودیت در خدمت چیست. مارتین لوتر کینگ در «نامه‌ای از زندان بیرمنگام» دو معیار ساده می‌دهد (<a href="https://www.themarginalian.org/2015/03/18/martin-luther-king-letter-from-birmingham-city-jail/" target="_blank" rel="noopener">متن نامه</a>):</p>
+<ul><li>«دو نوع قانون هست: قانون عادلانه و قانون ناعادلانه»</li></ul><ul><li>«قانون ناعادلانه، مجموعه‌ای است که با قانون اخلاقی هم‌خوان نیست»</li></ul><ul><li>«هر قانونی که شخصیت انسان را ارتقا دهد عادلانه است و هر قانونی که آن را تحقیر کند ناعادلانه»</li></ul>
+<p>این معیار برای هر کشوری و هر نظامی کار می‌کند، بی‌آنکه لازم باشد به نظام خاصی اشاره کنیم: آیا این قاعده کرامت آدم‌ها را بالا می‌برد یا پایین می‌آورد؟ آیا برای همه یکسان اجرا می‌شود؟ آیا قابل پرسش و اصلاح است؟ قانونی که این سه پرسش را جواب بدهد، بیشتر «سپر» است؛ قانونی که جواب ندهد، بیشتر «افسار».</p>
+<h3><span class="check-number">۶.</span> آیا قانون برای پولدارهاست؟</h3>
+<p>پرسش بی‌پاسخ نیست و هم مثال آزاردهنده دارد هم مثال امیدبخش. پاسخ صادقانه: قانون روی کاغذ برای همه است، ولی «استفاده از قانون» هزینه دارد: وقت، دانش، وکیل و توان صبر. هر که این‌ها را بیشتر دارد، از قانون بهتر استفاده می‌کند. این را می‌شود با چند عدد دید:</p>
+<div class="tw"><table><tr><th>شاهد</th><th>یافته</th><th>منبع</th></tr><tr><td>مالیات</td><td>شبکه‌ی عدالت مالیاتی برآورد می‌کند در شش سال حدود ۱٫۷ تریلیون دلار مالیات شرکتی جهان به‌خاطر سوءاستفاده‌ی مالیاتی از دست رفته است؛ سهم شرکت‌های چندملیتی آمریکایی ۴۹۵ میلیارد دلار (۲۹٪)؛ و گزارش عمومی کشور به کشور می‌توانست از ۴۷۵ میلیارد دلار آن جلوگیری کند (۲۰۱۶ تا ۲۰۲۱)</td><td><a href="https://taxjustice.net/reports/the-state-of-tax-justice-2025/" target="_blank" rel="noopener">Tax Justice Network</a></td></tr><tr><td>دادگاه</td><td>مارک گالانتر در مقاله‌ی ۱۹۷۴ میان «بازیگران تکراری» (که پیوسته با نظام حقوقی سروکار دارند) و «یک‌باره‌ای‌ها» (که فقط گاهی) فرق می‌گذارد و می‌گوید تکرار تعامل و ساختار نظام، الگوی قابل‌پیش‌بینی از برنده‌ها می‌سازد</td><td><a href="https://www.law.georgetown.edu/georgetown-law-journal/?p=1219" target="_blank" rel="noopener">Galanter, ۱۹۷۴</a></td></tr><tr><td>دسترسی</td><td>۵٫۱ میلیارد نفر دست‌کم یک نیاز حقوقی برآورده‌نشده دارند و ۱٫۵ میلیارد نفر نمی‌توانند برای مسئله‌ی مدنی، اداری یا کیفری عدالت بگیرند</td><td><a href="https://worldjusticeproject.org/measuring-justice-gap-0" target="_blank" rel="noopener">WJP, ۲۰۱۹</a></td></tr><tr><td>اعتماد</td><td>کم‌درآمدها در بارومتر ۲۰۲۶ اِدلمن، نهادها را از نظر توانایی ۱۸ امتیاز و از نظر اخلاق ۱۵ امتیاز پایین‌تر ارزیابی می‌کنند</td><td><a href="https://www.edelman.com/news-awards/2026-edelman-trust-barometer-society-slides-into-insularity" target="_blank" rel="noopener">Edelman, ۲۰۲۶</a></td></tr></table></div>
+<p>یک مقایسه‌ی مفهومی (نه آماری، و الزاماً درباره‌ی همه صدق نمی‌کند):</p>
+<div class="tw"><table><tr><th>موقعیت</th><th>فرد با منابع محدود</th><th>فرد با منابع مالی بیشتر</th></tr><tr><td>بررسی قرارداد</td><td>خودش یا هیچ‌کس</td><td>مشاور متخصص</td></tr><tr><td>پیگیری پرونده</td><td>پرهزینه نسبت به درآمد</td><td>توان مالی و زمانی بیشتر</td></tr><tr><td>برنامه‌ریزی مالیاتی</td><td>اطلاعات محدود</td><td>بررسی همه‌ی گزینه‌های قانونی</td></tr><tr><td>اختلاف تجاری</td><td>پذیرفتن ضرر برای فرار از هزینه</td><td>پیگیری طولانی‌تر</td></tr><tr><td>حفاظت از دارایی</td><td>آشنایی کم با ابزارها</td><td>دسترسی به ساختارهای حقوقی متنوع</td></tr></table></div>
+<p>نتیجه: درست است که بخشی از قانون، با راه‌هایی که فقط کسی که می‌تواند هزینه بدهد در دسترس دارد، دور زده می‌شود ــ مثلاً با طراحی پیچیده‌ی مالیاتی و وکلای گران. ولی این پایان ماجرا نیست. وقتی گالانتر می‌گوید تفاوت از «تکرار تعامل» می‌آید، یعنی بخشی از برتری ثروتمندان از جنس «آشنایی با مسیر» است، نه فقط پول. و آشنایی با مسیر را، دست‌کم تا حدی، می‌شود یاد گرفت (بخش ۱۳ را ببینید).</p>
+<div class="note"><p>باید سه رفتار را از هم جدا کرد: <b>استفاده‌ی قانونی از فرصت‌ها</b> (معافیت مالیاتی، حق قراردادی، امکانات حمایتی)؛ <b>بهره‌گیری بحث‌برانگیز از خلأها</b> (استفاده از ابهام مقررات برای نتیجه‌ای که شاید با هدف قانون جور نباشد)؛ و <b>نقض قانون</b> (رشوه، جعل، فرار مالیاتی، پنهان‌کاری). ثروت توان دفاع و تحمل هزینه‌ی دعوا را بالا می‌برد، ولی مصونیت نمی‌آورد. این گزارش فقط اولی را توصیه می‌کند و درباره‌ی هیچ دولت یا گروه خاصی داوری سیاسی نمی‌کند.</p></div>
+<p>ولی تصویر فقط تیره نیست. شاخص حاکمیت قانون ۲۰۲۵ (WJP) در ۱۴۳ کشور، که ۹۵٪ جمعیت جهان را پوشش می‌دهد، دانمارک، نروژ، فنلاند، سوئد و نیوزیلند را در صدر گذاشته است. در ۶۸٪ کشورها امتیاز افت کرده، ولی جمهوری دومینیکن (۲٫۱٪+)، سنگال (۱٫۶٪+) و سیرالئون (۱٫۴٪+) بیشترین بهبود را داشتند (<a href="https://worldjusticeproject.org/news/wjp-rule-law-index-2025-global-press-release" target="_blank" rel="noopener">گزارش WJP</a>). یعنی مسیر یک‌طرفه نیست.</p>
+<h3><span class="check-number">۷.</span> هزینه‌ی واقعی ناآشنایی با قانون</h3>
+<p>طبق OECD، از ۱٫۵ میلیارد نفری که در جهان مشکل حل‌نشده‌ی کیفری، مدنی یا اداری دارند، حدود ۶۰۰ میلیون نفر در کشورهای عضو OECD، یعنی ثروتمندترین اقتصادهای جهان، زندگی می‌کنند (<a href="https://www.oecd.org/en/publications/making-justice-systems-more-effective-and-people-centred_e02fd90b-en/full-report/a-responsive-rule-of-law-setting-the-context_f246714d.html" target="_blank" rel="noopener">OECD</a>). مشکل‌های رایج: بدهی، طلاق، اخراج ناعادلانه، تخلیه‌ی مسکن و محرومیت از خدمات عمومی. OECD می‌گوید نتیجه‌شان «کینه‌های کهنه، بهره‌وری ازدست‌رفته و رابطه‌های آسیب‌دیده» است و اعتماد به نهادها را هم فرسوده می‌کند.</p>
+<p>یک نمونه‌ی فرضی از زنجیره‌ای که یک مشکل حقوقی حل‌نشده می‌سازد:</p>
+<ul><li>اختلاف کاری یا پرداخت‌نشدن حقوق</li></ul><ul><li>کاهش درآمد و بالا رفتن بدهی</li></ul><ul><li>سختی پرداخت اجاره و هزینه‌های زندگی</li></ul><ul><li>فشار روی خانواده و کیفیت زندگی</li></ul><ul><li>کم شدن توان شروع دوباره</li></ul>
+<p>برای همین، سواد حقوقی باید کنار سواد مالی و سواد دیجیتال یک مهارت پایه‌ی زندگی باشد.</p>
+<h3><span class="check-number">۸.</span> قانون را باید رعایت کرد یا فقط مرجع نگه داشت؟</h3>
+<p>تام تایلر، پژوهشگر حقوق، در کتاب «چرا مردم از قانون پیروی می‌کنند» (پرینستون) نشان می‌دهد مردم بیشتر وقتی قانون را رعایت می‌کنند که آن را مشروع بدانند، نه فقط از ترس مجازات (<a href="https://press.princeton.edu/node/58748" target="_blank" rel="noopener">ناشر</a>). یعنی رعایت قانون پایدار از اعتماد می‌آید، نه از تهدید.</p>
+<p>پس پاسخ ما این است: رعایت‌کردن و مرجع‌داشتن دو چیز متضاد نیستند؛ دو مرحله‌اند.</p>
+<ul><li>رعایت می‌کنید، چون بیشتر قاعده‌ها زندگی مشترک را ممکن می‌کنند و هزینه‌ی نقض‌شان معمولاً به خودتان برمی‌گردد</li></ul><ul><li>مرجع نگه می‌دارید، یعنی می‌دانید چه حقی دارید، چه مهلتی دارید، به چه مرجعی می‌شود رجوع کرد</li></ul><ul><li>اگر قاعده‌ای را ناعادلانه می‌دانید، مسیر سالم اصلاح است: اعتراض مدنی، نهاد صنفی، رسانه، رأی، شکایت. لوتر کینگ در همان نامه تصریح می‌کند: «به هیچ معنا طرفدار دورزدن یا سرپیچی از قانون نیستم»</li></ul>
+<p>در عمل، همه‌ی قاعده‌ها یک جور نیستند و دانستن نوعشان یعنی دانستن جای مانور قانونی:</p>
+<div class="tw"><table><tr><th>نوع قاعده</th><th>نحوه‌ی برخورد</th></tr><tr><td>قاعده‌ی آمره (اجباری)</td><td>رعایتش الزامی است و با توافق کنار نمی‌رود</td></tr><tr><td>قاعده‌ی تکمیلی</td><td>در موارد مجاز، با توافق می‌شود شرط دیگری گذاشت</td></tr><tr><td>حق و امتیاز</td><td>اگر شرایطش را دارید، می‌توانید از آن استفاده کنید</td></tr><tr><td>مقررات دارای استثنا</td><td>باید شرایط استثنا را بررسی کرد</td></tr><tr><td>تصمیم قابل اعتراض</td><td>از مسیر پیش‌بینی‌شده می‌شود بازبینی خواست</td></tr></table></div>
+<p>یک اشتباه رایج: خیلی‌ها فکر می‌کنند هر «نه» از یک اداره، بانک، شرکت یا کارفرما، حرف آخر است. در بسیاری موارد، پرسیدن دلیل تصمیم و شناخت مسیر اعتراض، فرصت بازبینی را باز می‌کند.</p>
+<div class="note"><p>این گزارش توصیه‌ی حقوقی نیست و قانون‌شکنی را تشویق نمی‌کند. قانون در هر کشور فرق می‌کند؛ برای تصمیم‌های بزرگ با یک وکیل یا مرجع رسمی همان کشور مشورت کنید.</p></div>
+<h3><span class="check-number">۹.</span> اقوام، اقشار و نسل‌ها چطور با قانون کنار می‌آیند؟</h3>
+<p>رابطه‌ی هر گروه با قانون به تجربه‌اش از قانون بستگی دارد. چند نکته‌ی تأییدشده:</p>
+<ul><li>اقوام و جوامع محلی: بسیاری جوامع سنت حقوقی خودشان را دارند. مثال نیوزیلند نمونه‌ای است از قانون رسمی که نگاه یک قوم بومی را به رسمیت می‌شناسد</li></ul><ul><li>اقشار: بارومتر ۲۰۲۶ اِدلمن گزارش می‌دهد ۷ نفر از هر ۱۰ نفر دچار «گوشه‌گیری» اعتمادی‌اند، یعنی از اعتماد به کسانی که ارزش‌های متفاوت دارند خودداری یا تردید می‌کنند؛ اعتماد به دولت ۵۳٪ است؛ و کم‌درآمدها نهادها را ضعیف‌تر می‌بینند (۱۸ امتیاز در توانایی، ۱۵ در اخلاق)</li></ul><ul><li>کسانی که از چارچوب بیرونند: ۴٫۵ میلیارد نفر در جهان از فرصت‌های حقوقی دور مانده‌اند، چون سند هویت، حق مالکیت یا کار رسمی ندارند. اول باید «وارد چارچوب شد» تا از آن بهره گرفت</li></ul>
+<p>درباره‌ی «نسل‌ها» داده‌ی آماری معتبر و قابل‌مقایسه‌ای پیدا نکردیم و عدد نمی‌سازیم. ولی می‌شود دید که هر مرحله‌ی زندگی، پرسش‌های حقوقی خودش را دارد (این تقسیم‌بندی تحلیلی است، نه پژوهش آماری):</p>
+<div class="tw"><table><tr><th>مرحله</th><th>پرسش‌های حقوقی رایج</th></tr><tr><td>سالمندان</td><td>مالکیت، ارث، وصیت، بازنشستگی، هزینه‌ی درمان</td></tr><tr><td>میانسالان</td><td>قرارداد کار، کسب‌وکار، خانواده، خرید مسکن، مالیات، بیمه</td></tr><tr><td>جوانان</td><td>اجاره، کار انعطاف‌پذیر و فریلنس، مهاجرت، حریم خصوصی، مالکیت محتوا، دارایی دیجیتال</td></tr><tr><td>نسل‌های بعد</td><td>مالکیت داده، مسئولیت تصمیم‌های هوش مصنوعی، هویت دیجیتال</td></tr></table></div>
+<p>کسی که امروز وارد بازار کار می‌شود ممکن است هم‌زمان برای شرکتی در کشور دیگر کار کند، در کشور محل اقامتش مالیات بدهد و دارایی‌اش را در چند کشور نگه دارد. برای او شناخت قانون دیگر به یک کشور محدود نیست.</p>
+<h3><span class="check-number">۱۰.</span> قانون در زندگی روزمره؛ جاهایی که هر روز با آن روبه‌رو هستید</h3>
+<div class="tw"><table><tr><th>حوزه</th><th>قانون چه می‌کند</th><th>نمونه‌ی ملموس</th></tr><tr><td>خرید</td><td>حق بازگشت و ضمانت</td><td>در اتحادیه‌ی اروپا برای خرید آنلاین، تلفنی و درب منزل ۱۴ روز حق انصراف دارید؛ استثنا دارد: کالای فاسدشدنی، سفارشی، نرم‌افزار و فایل صوتی و تصویری بازشده، بلیت و رزرو هتل. خرید از فروشنده‌ی شخصی هم شامل نمی‌شود (<a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener">Your Europe</a>)</td></tr><tr><td>کار</td><td>قرارداد، ساعت و دستمزد</td><td>قراردادی که کتبی و روشن است، در اختلاف مرجع شماست</td></tr><tr><td>مسکن</td><td>اجاره، ودیعه، تخلیه</td><td>نسخه‌ی امضاشده و رسید پرداخت، مهم‌ترین مدرک‌اند</td></tr><tr><td>داده‌ی شخصی</td><td>حریم خصوصی و رضایت</td><td>پیش از «قبول» زدن بخوانید چه داده‌ای می‌دهید</td></tr><tr><td>مالیات و حساب</td><td>تکلیف و معافیت‌ها</td><td>بسیاری معافیت‌ها فقط برای کسی است که بپرسد و ثبت کند</td></tr><tr><td>خانواده</td><td>ارث، نفقه، سرپرستی</td><td>حق قانونی بدون سند و ثبت، در عمل بی‌اثر می‌شود</td></tr><tr><td>بانک و وام</td><td>کارمزد، ضمانت، جریمه</td><td>پیش از امضا، هزینه‌ی کل و شرط فسخ را بپرسید</td></tr><tr><td>مهاجرت</td><td>اقامت، تمدید، کار</td><td>مهلت تمدید را از دست دادن می‌تواند سال‌ها هزینه داشته باشد</td></tr><tr><td>کسب‌وکار</td><td>ساختار شرکت، قرارداد</td><td>ساختار درست می‌تواند دارایی شخصی را از ریسک کسب‌وکار جدا کند</td></tr><tr><td>بازنشستگی</td><td>سابقه‌ی بیمه</td><td>سابقه‌ی بیمه را هر چند سال یک بار چک کنید</td></tr></table></div>
+<p>نکته‌ی مشترک همه‌ی این ردیف‌ها: قانون بیشتر به کسی کمک می‌کند که «مکتوب و ثبت‌شده» عمل کرده باشد.</p>
+<h3><span class="check-number">۱۱.</span> نقشه‌ی حقوقی شخصی؛ قانون را متناسب با زندگی خودتان یاد بگیرید</h3>
+<p>هیچ‌کس نمی‌تواند همه‌ی قانون‌های یک کشور را حفظ کند؛ حتی وکیل‌ها هم تخصصی کار می‌کنند. آنچه مهم است، شناخت قانون‌هایی است که بیشترین ربط را به زندگی، کار و دارایی خود شما دارد:</p>
+<div class="tw"><table><tr><th>اگر ... هستید</th><th>اول این‌ها را بشناسید</th></tr><tr><td>دانشجو</td><td>قانون آموزش، کار دانشجویی، کمک‌هزینه، قرارداد اجاره</td></tr><tr><td>کارمند</td><td>قانون کار، بیمه، بازنشستگی، مالیات، قرارداد</td></tr><tr><td>صاحب کسب‌وکار</td><td>قانون تجارت، قرارداد، مسئولیت شرکت، مالیات، مالکیت فکری</td></tr><tr><td>مهاجر</td><td>اقامت، اجازه‌ی کار، مالیات، بیمه، انتقال دارایی</td></tr><tr><td>سرمایه‌گذار</td><td>مالکیت، بازار مالی، مالیات، ورشکستگی، حفاظت از سرمایه</td></tr></table></div>
+<p>همین نگاه در اقتصاد هم کار می‌کند. کسی که کسب‌وکار راه می‌اندازد، می‌تواند اولین ساختار پیشنهادی را انتخاب کند، یا اول گزینه‌های قانونی را از نظر هزینه، مسئولیت شخصی، مالیات و امکان رشد مقایسه کند. در حالت دوم، احتمالاً دارایی شخصی‌اش را بهتر حفظ می‌کند و برای جذب سرمایه آماده‌تر است. این دورزدن قانون نیست؛ استفاده‌ی آگاهانه از انتخاب‌هایی است که خود قانون داده است.</p>
+<h3><span class="check-number">۱۲.</span> هوش مصنوعی چطور رابطه‌ی ما با قانون را عوض می‌کند؟</h3>
+<p>تا چند سال پیش خواندن متن حقوقی برای آدم عادی سخت بود. امروز ابزارهای هوش مصنوعی می‌توانند بخشی از این فاصله را کم کنند: توضیح ساده‌ی قرارداد، ترجمه‌ی متن حقوقی، پیدا کردن بندهای پرریسک، مقایسه‌ی گزینه‌ها، آماده‌کردن پرسش برای وکیل و جست‌وجوی اولیه در قانون.</p>
+<p>ولی هوش مصنوعی ممکن است قانون منسوخ، تفسیر اشتباه یا حتی ماده‌ای ساختگی بدهد و تفاوت قانون کشورها را درست تشخیص ندهد. پس آن را ابزار آگاهی و آمادگی بدانید، نه جایگزین مشاور متخصص در تصمیم‌های مهم. فرصت بزرگش این است که دانشی را که قبلاً گران بود، به دست آدم‌های بیشتری برساند.</p>
+<h3><span class="check-number">۱۳.</span> چطور از این چارچوب به نفع خودتان استفاده کنید؟</h3>
+<p>همه‌ی این‌ها قانونی و بی‌هزینه یا کم‌هزینه است. این فهرست راهنمای عمومی است، نه مشاوره‌ی حقوقی:</p>
+<ul><li>اول وارد چارچوب شوید: سند هویت، حساب بانکی، قرارداد کتبی، ثبت مالکیت یا اجاره. بدون این، حق شما در عمل وجود ندارد</li></ul><ul><li>همه چیز را مکتوب کنید: قرارداد، پیام، رسید، عکس. وقتی اختلاف پیش آمد، حافظه کافی نیست، مدرک لازم است</li></ul><ul><li>مهلت‌ها و حق‌های خاص را بشناسید: مثل ۱۴ روز انصراف در اروپا. بسیاری از حق‌ها پس از مدتی از بین می‌روند</li></ul><ul><li>پیش از امضا بخوانید و بپرسید: یک ساعت مشاوره‌ی حقوقی پیش از یک تصمیم بزرگ معمولاً ارزان‌تر از یک دعوا بعد از آن است</li></ul><ul><li>از مسیرهای ارزان استفاده کنید: کمک حقوقی رایگان، مراکز مشاوره، سازمان‌های صنفی و مصرف‌کننده، میانجی‌گری. شواهد این مسیرها امیدبخش است</li></ul><ul><li>جمعی عمل کنید: انجمن مستأجران، صنف، سندیکا یا گروه مصرف‌کنندگان. مسئله‌ی همه، وقتی صدای جمعی شد، یک «بازیگر تکراری» می‌سازد</li></ul><ul><li>مسیر اصلاح را رها نکنید: رأی، گزارش، پیشنهاد، حمایت از سازمان‌های حقوقی. قانون وقتی بهتر می‌شود که کسی از آن استفاده و درباره‌اش حرف بزند</li></ul>
+<p>شواهدش: مرور پژوهش‌های «توانمندسازی حقوقی» ۱۹۹ پژوهش را بررسی کرده و نویسندگان خودشان هشدار می‌دهند سوگیری انتشار ممکن است تصویر را خوش‌بینانه کند (<a href="https://link.springer.com/article/10.1007/s40803-016-0047-5" target="_blank" rel="noopener">مرور Springer</a>). در آزمایش تصادفی لیبریا، پاراحقوقدان‌های سیار احساس انصاف را ۳۴٫۸٪ و رضایت را ۳۷٪ بالا بردند و خانوارهای تک‌سرپرست زن ۲۲٫۸٪ بیشتر نفقه‌ی فرزند گرفتند. در موزامبیک، پاراحقوقدان‌هایی که با وکیل در ارتباط بودند بهتر کار کردند.</p>
+<h3><span class="check-number">۱۴.</span> چک‌لیست سواد حقوقی برای زندگی بهتر</h3>
+<p>هر کدام را که دارید علامت بزنید؛ ابزار خودارزیابی آموزشی است، نه آزمون صلاحیت حقوقی:</p>
+<ul><li>☐ قانون‌های مربوط به شغل و درآمدم را می‌شناسم</li></ul><ul><li>☐ حق‌ها و تعهدهای قراردادهای اصلی زندگی‌ام را می‌دانم</li></ul><ul><li>☐ بیمه، بازنشستگی و حمایت‌های اجتماعی‌ام را بررسی کرده‌ام</li></ul><ul><li>☐ معافیت‌های مالیاتی قانونی مربوط به خودم را می‌شناسم</li></ul><ul><li>☐ مدارک، قراردادها و رسیدهای مهم را نگه می‌دارم</li></ul><ul><li>☐ می‌دانم اگر حقم ضایع شد، به کجا مراجعه کنم</li></ul><ul><li>☐ پیش از تصمیم مالی بزرگ، پیامد حقوقی‌اش را بررسی می‌کنم</li></ul><ul><li>☐ مهلت اعتراض به تصمیم‌های مربوط به خودم را می‌دانم</li></ul><ul><li>☐ منبع رسمی را از اطلاعات غیرقابل‌اعتماد تشخیص می‌دهم</li></ul>
+<h3><span class="check-number">۱۵.</span> بزرگ‌ترین راه برای زندگی بهتر، در هر کشور و با هر قانونی</h3>
+<p>اگر بخواهیم همه‌ی این گزارش را در یک جمله خلاصه کنیم، تحلیل دیتومان این است: <b>یاد بگیرید در زندگی خودتان «بازیگر تکراری» باشید، نه «یک‌باره‌ای».</b></p>
+<p>گالانتر نشان می‌دهد کسی که پیوسته با نظام سروکار دارد مسیرها را می‌شناسد و با آمادگی وارد می‌شود. ما نمی‌توانیم پول و وکیل ثروتمندان را داشته باشیم، ولی می‌توانیم آمادگی‌شان را یاد بگیریم: سند داشتن، مکتوب‌کردن، پرسیدن پیش از امضا، دانستن مرجع و مهلت، و همراه‌شدن با دیگران. این‌ها نه به یک کشور خاص بسته است، نه به یک نظام خاص؛ در هر جایی که قانونی وجود دارد، «آماده بودن» ارزشمند است.</p>
+<p>و یک نکته‌ی مهم‌تر: قانون را نه دشمن بدانید، نه بت. نه «همه‌اش دام است» درست است، نه «همه‌اش عدالت است». قانون ابزاری است که کیفیتش را آدم‌ها، با همین کارهای کوچک و پیوسته، بهتر یا بدتر می‌کنند. ۴٬۰۰۰ سال تاریخ نشان می‌دهد جهت حرکت، با همه‌ی افت‌وخیزها، به سمت قاعده‌های برابرتر و در دسترس‌تر بوده است.</p>
+<h3><span class="check-number">۱۶.</span> جمع‌بندی و تحلیل دیتومان</h3>
+<p>قانون یک ابزار است، نه طبیعت. ریشه‌ی کلمه‌هایش در سه زبان همین را می‌گوید: چیزی که «نهاده شده»، «معیار» و «داده شده». هم برای زندگی بهتر به کار می‌رود، هم برای کنترل؛ هم برای ثروتمندها راحت‌تر کار می‌کند، هم می‌شود آن را برای همه در دسترس‌تر کرد. فاصله‌ی «قانون روی کاغذ» و «قانون در زندگی» را مردم عادی هم با ثبت، مدرک، دانش و همکاری می‌توانند کم کنند.</p>
+<p>نه نیاز است همه‌چیز را قبول کنیم و نه همه‌چیز را رد. می‌شود رعایت کرد، به‌عنوان مرجع نگه داشت، و برای اصلاحش حرف زد. بزرگ‌ترین مزیت یک آدم عادی همین است: بداند و آماده باشد.</p>
+<p>قرار نیست همه‌ی ما وکیل شویم؛ ولی ارزش دارد آن‌قدر از قانون بدانیم که تصمیم‌های مهم زندگی‌مان را ناآگاهانه به دیگران نسپاریم.</p>
+<p>سؤال امروز: اگر فقط یک کار می‌توانستید برای «آماده‌تر بودن» در برابر قانون در زندگی‌تان بکنید، کدام را اول می‌گذاشتید؟ مدرک و قرارداد، دانستن حق‌ها، یا همراهی با دیگران؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="book-a-theory-of-justice.en.html">کتاب «نظریه‌ی عدالت»</a></li><li><a href="book-the-narrow-corridor.en.html">کتاب «راهروی باریک»</a></li><li><a href="book-why-nations-fail.en.html">کتاب «چرا ملت‌ها شکست می‌خورند»</a></li><li><a href="brain-computer-interface-mental-privacy.en.html">آخرین حریم خصوصی انسان</a></li><li><a href="uk-pensions-iran-social-security.en.html">بازنشستگی؛ تضمین رفاه یا چالش نسل‌های آینده؟</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.etymonline.com/word/Law" target="_blank" rel="noopener">Online Etymology Dictionary: law</a></li><li><a href="https://en.wikipedia.org/wiki/Qanun_(law)" target="_blank" rel="noopener">Wikipedia: Qanun (law)</a></li><li><a href="https://www.iranicaonline.org/articles/dad-1-law" target="_blank" rel="noopener">Encyclopaedia Iranica: Dad (law)</a></li><li><a href="https://www.worldhistory.org/Code_of_Ur-Nammu/" target="_blank" rel="noopener">World History Encyclopedia: Code of Ur-Nammu</a></li><li><a href="https://www.britishmuseum.org/explore/highlights/highlight_objects/me/c/cyrus_cylinder.aspx" target="_blank" rel="noopener">British Museum: the Cyrus Cylinder</a></li><li><a href="https://magnacarta.cmp.uea.ac.uk/read/magna_carta_1215/Clause_39" target="_blank" rel="noopener">Magna Carta Project (University of East Anglia): clause 39 of the 1215 charter</a></li><li><a href="https://www.ebsco.com/research-starters/politics-and-government/persia-adopts-constitution" target="_blank" rel="noopener">EBSCO Research Starters: Persia adopts a constitution (1906)</a></li><li><a href="https://rwi.lu.se/universal-declaration-of-human-rights/" target="_blank" rel="noopener">Raoul Wallenberg Institute: Universal Declaration of Human Rights (Articles 7 and 8)</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_national_legal_systems" target="_blank" rel="noopener">Wikipedia: List of national legal systems</a></li><li><a href="https://www.legislation.govt.nz/act/public/2017/7/en/latest/" target="_blank" rel="noopener">New Zealand Legislation: Te Awa Tupua (Whanganui River Claims Settlement) Act 2017</a></li><li><a href="https://www.themarginalian.org/2015/03/18/martin-luther-king-letter-from-birmingham-city-jail/" target="_blank" rel="noopener">The Marginalian: Martin Luther King Jr., Letter from Birmingham Jail</a></li><li><a href="https://press.princeton.edu/node/58748" target="_blank" rel="noopener">Princeton University Press: Tom Tyler, Why People Obey the Law</a></li><li><a href="https://worldjusticeproject.org/news/wjp-rule-law-index-2025-global-press-release" target="_blank" rel="noopener">World Justice Project: Rule of Law Index 2025, global press release</a></li><li><a href="https://worldjusticeproject.org/measuring-justice-gap-0" target="_blank" rel="noopener">World Justice Project: Measuring the Justice Gap (2019)</a></li><li><a href="https://taxjustice.net/reports/the-state-of-tax-justice-2025/" target="_blank" rel="noopener">Tax Justice Network: The State of Tax Justice 2025</a></li><li><a href="https://www.law.georgetown.edu/georgetown-law-journal/?p=1219" target="_blank" rel="noopener">Georgetown Law Journal: Marc Galanter, Why the Haves Come Out Ahead (1974)</a></li><li><a href="https://link.springer.com/article/10.1007/s40803-016-0047-5" target="_blank" rel="noopener">Springer: review of legal empowerment evidence</a></li><li><a href="https://www.edelman.com/news-awards/2026-edelman-trust-barometer-society-slides-into-insularity" target="_blank" rel="noopener">Edelman: 2026 Trust Barometer</a></li><li><a href="https://www.oecd.org/en/publications/making-justice-systems-more-effective-and-people-centred_e02fd90b-en/full-report/a-responsive-rule-of-law-setting-the-context_f246714d.html" target="_blank" rel="noopener">OECD: Making justice systems more effective and people centred (2025), a responsive rule of law</a></li><li><a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener">Your Europe: returning goods bought online or by phone (14-day right)</a></li></ul>
+<p style="opacity:.7;font-size:.9em">مدیریت تولید محتوا: SMA</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>We usually see law in one of two ways: as a wall of fines and paperwork, or as an ideal that "everyone should simply obey". Both are half of the truth. Law is a tool. Over four thousand years ago it was already trying to replace violence with compensation, and today it can be a shield and a leash at the same time. This report asks where the tool came from, how it works in different societies, why it does not work equally for everyone and, most importantly, how an ordinary person can use it for a better life in any country.</blockquote>
+<p>Imagine two people who live in the same country, earn about the same and are subject to the same laws. One knows how to sign a contract, defend a right, manage taxes lawfully and use social programmes. The other misses many opportunities simply because they do not know they exist. The gap between them is not always money, intelligence or effort; sometimes it is only knowing the rules of the society they live in.</p>
+<p>We deal with law from birth until after death: marriage, education, work, property, migration, investment, healthcare and even life online. Yet most of us only look at the law once something has gone wrong, while knowing it before a problem is one of the most valuable life skills there is.</p>
+<p>The useful news is that the gap between "law on paper" and "law in life" can be measured, and it can shrink. Field research shows that when ordinary people get tools, guidance and simple legal help, they get concrete results. So this text is neither a celebration of law nor a cynical dismissal of it. It is about what can actually be done with it.</p>
+<h3>At a glance</h3>
+<ul><li>The oldest known law code, the Code of Ur-Nammu, was written in Mesopotamia around 2100 to 2050 BCE; most of its penalties were <a class="xl" href="silver-drivers.en.html">silver</a> fines, with few capital crimes</li></ul><ul><li>The English word "law" comes from a root meaning "something laid down"; the Persian word "dad" comes from "to give" and meant law, right and justice; "qanun" comes from Greek "kanon", a straight rod and then a measure</li></ul><ul><li>In all three the idea is similar: law is something someone set, measured or gave, so it can be asked about and improved</li></ul><ul><li>The World Justice Project Rule of Law Index 2025 (143 countries): scores fell in 68% of countries, yet the Dominican Republic, Senegal and Sierra Leone were among the biggest improvers. The direction is reversible</li></ul><ul><li>WJP estimates that 5.1 billion people (about two thirds of the world) have at least one unmet justice need, and 4.5 billion are excluded from opportunities the law provides, such as ID, land tenure or formal work</li></ul><ul><li>In a randomized trial in Liberia, mobile paralegals raised perceived fairness in dispute resolution by about 35%, and single-mother households were 22.8% more likely to receive child support</li></ul><ul><li>The conclusion of this report: an ordinary person's best advantage is being prepared before a dispute starts, with documents, contracts, written records and knowing the route. It is what wealthy people have always had, and others can learn it too</li></ul>
+<h3><span class="check-number">1.</span> What is law and why did it appear?</h3>
+<p>The simplest definition: law is a set of shared rules, backed by institutions, that does two things. It makes behaviour predictable, and it settles disputes without violence. When groups grew from a few families into cities and states, every quarrel could no longer be ended by personal trust or family revenge. A rule was needed that was known before the dispute and a referee who was more neutral than the parties.</p>
+<p>Law usually performs several functions at once:</p>
+<ul><li>Coordination: everyone knows which side of the road to drive on and what a contract means</li></ul><ul><li>Dispute resolution: a referee instead of revenge</li></ul><ul><li>Protection of life, property and reputation, especially for the weak</li></ul><ul><li>Restraint of power: the powerful, at least on paper, are bound by rules they did not write for themselves</li></ul><ul><li>Planning: someone who knows the rules will not change tomorrow can build a business and a life</li></ul>
+<p>That is the bright face of law. The next sections show the other: law can also be an instrument of control, and its quality depends on who writes it and who enforces it.</p>
+<h3><span class="check-number">2.</span> The roots of the word: three languages, one point</h3>
+<p>Words carry stories, and each language looked at law from its own angle:</p>
+<div class="tw"><table><tr><th>Language and word</th><th>Root and meaning</th><th>Idea</th></tr><tr><td>English: law</td><td>From Old English lagu (ordinance, rule), from Old Norse lagu, plural of lag, "something laid down, that which is fixed"; ultimately from the Proto-Indo-European root legh-, "to lie down, to lay". "Law of the land" is attested around 1300</td><td>Law = something someone laid down and fixed</td></tr><tr><td>Latin: lex and ius</td><td>lex is the written rule or statute; ius is right and the legal sphere</td><td>Latin separated "the rule" from "the right" from the start</td></tr><tr><td>Greek, then Arabic: kanon, qanun</td><td>Greek kanon meant a straight rod and then a measure or rule, itself derived from Akkadian qanum. The word entered Arabic after the Ottoman conquest of Egypt (around 1516). In Ottoman use, qanun meant state, fiscal and penal law, distinct from sharia</td><td>Law = the ruler by which everything is measured</td></tr><tr><td>Old Iranian: dad (Avestan data-)</td><td>In the Avesta and Middle Persian it meant law, right, command and justice; it comes from the verb "to give" ("dad i shahr" means "law of the land"). The same family gives words for a judge and for a just person</td><td>Law = what is "given", and justice at the same time</td></tr></table></div>
+<p>The result is interesting: "law" says it was laid down, "qanun" says it is a measure, and "dad" says it is both a command and justice. In our reading (Ditoman analysis) the shared point is that someone set law, measured with it or gave it, so we can ask for whom and for what, and we can improve it.</p>
+<div class="note"><p>A caution: the origin of "qanun" comes from English-language sources (Wikipedia and the Online Etymology Dictionary), and the origin of "dad" from the Encyclopaedia Iranica. We did not research the roots of other Persian legal terms in this report, because we did not find a reliable source for them.</p></div>
+<h3><span class="check-number">3.</span> From stone tablets to a universal declaration: some turning points</h3>
+<div class="tw"><table><tr><th>When</th><th>Event</th><th>Why it matters</th></tr><tr><td>c. 2100 to 2050 BCE</td><td>Code of Ur-Nammu (Mesopotamia)</td><td>The oldest known law code; mostly silver fines, few capital crimes, presented as divinely given. It seems the aim was already to replace violence with compensation</td></tr><tr><td>c. 18th century BCE</td><td>Code of Hammurabi</td><td>A retributive approach; one of the best-known ancient law codes</td></tr><tr><td>c. 539 to 530 BCE</td><td>Cyrus Cylinder (Babylon)</td><td>The British Museum notes that the label "first charter of human rights" sits within an older Mesopotamian tradition of kings announcing reforms. An important document, but not to be confused with a modern charter</td></tr><tr><td>c. 450 BCE</td><td>The Twelve Tables (Rome)</td><td>Rome's first written law put on public display; the root of the tradition that later became European civil law</td></tr><tr><td>6th century CE</td><td>Justinian's legal compilation (Byzantium)</td><td>Roman law gathered into one body; a main source of today's European civil law</td></tr><tr><td>1215</td><td>Magna Carta, clause 39</td><td>"No free man is to be arrested, or imprisoned, or disseised, or outlawed, or exiled, or in any other way ruined, nor will we go against him or send against him, except by the lawful judgment of his peers or by the law of the land." One of the best-known cases of tying royal power to due process</td></tr><tr><td>December 1906 and October 1907</td><td>Persia's Fundamental Law and its supplement</td><td>A constitution signed, a first elected assembly, then a supplementary law: an example of a society deciding to write its rules down</td></tr><tr><td>1789 and 1804</td><td>Declaration of the Rights of Man and of the Citizen, and the Napoleonic Code (France)</td><td>One declared rights, the other gathered the rules of civil life into one book; a model for the civil codes of many countries</td></tr><tr><td>10 December 1948</td><td>Universal Declaration of Human Rights</td><td>Article 7: "All are equal before the law and are entitled without any discrimination to equal protection of the law." Article 8: the right to an effective remedy by competent national tribunals</td></tr><tr><td>21st century</td><td>Laws on the internet, data, crypto-assets and AI</td><td>Law is reaching places that did not exist ten years ago</td></tr></table></div>
+<p>The pattern is clear: law began as "compensation instead of revenge", moved on to "restraining the powerful", and in the twentieth century reached "equality for all". It is still unfinished.</p>
+<h3><span class="check-number">4.</span> How does law work in different societies?</h3>
+<p>Not every country has the same kind of law. Lawyers usually name four traditions, and most countries are a mix (<a href="https://en.wikipedia.org/wiki/List_of_national_legal_systems" target="_blank" rel="noopener">list of national legal systems</a>):</p>
+<div class="tw"><table><tr><th>Tradition</th><th>How it works</th><th>Examples</th></tr><tr><td>Civil law</td><td>Codified constitutions and statutes are the main source; judges interpret rather than make law</td><td>France, Germany, Portugal, Scandinavia; the most widespread by land and population</td></tr><tr><td>Common law</td><td>Judicial decisions are a source of law, and earlier decisions bind later ones</td><td>England and Commonwealth countries</td></tr><tr><td>Religious law</td><td>Rules come from religious texts and tradition: sharia, halakha, canon law</td><td>Sharia is described as one of the three most common legal systems in the world</td></tr><tr><td>Customary law</td><td>Rules come from custom and the judgment of local elders</td><td>Many local and tribal communities, sometimes beside formal law</td></tr></table></div>
+<p>In practice many countries are hybrids; Scotland and South Africa are well-known mixed systems, for example, Italian and Swiss civil law are called hybrid, and Nigeria adapted common law into a mixed system. We did not find a reliable count of mixed systems, so we give no number.</p>
+<h3>When law makes a river a person</h3>
+<p>A beautiful and hopeful example: in 2017 New Zealand's Te Awa Tupua Act made the Whanganui River a legal person, "with all the rights, powers, duties, and liabilities of a legal person" (section 14) and "an indivisible and living whole" (section 12). Two representatives, one nominated by the iwi (tribe) and one by the Crown, act as the river's human face (<a href="https://www.legislation.govt.nz/act/public/2017/7/en/latest/" target="_blank" rel="noopener">text of the Act</a>). It shows that when needs change, law can be opened to other views and values.</p>
+<h3><span class="check-number">5.</span> Law for living better, or for controlling people?</h3>
+<p>Two lists side by side:</p>
+<div class="tw"><table><tr><th>Law as a shield</th><th>Law as a leash</th></tr><tr><td>Protecting property</td><td>Setting limits on behaviour</td></tr><tr><td>Preventing violence</td><td>Imposing taxes</td></tr><tr><td>Making contracts enforceable</td><td>Restricting activities and requiring licences</td></tr><tr><td>Protecting consumers and workers</td><td>Setting punishments</td></tr><tr><td>Restraining abuse of power</td><td>Controlling access to resources</td></tr></table></div>
+<p>A simple example: a speed limit restricts your freedom to drive at any speed, but the same restriction makes everyone safer. By contrast, rules that raise the cost of entering work or business without good reason narrow economic opportunity. So the existence of law alone guarantees neither justice nor welfare; its quality, how it is enforced and whether it can be reformed matter more.</p>
+<p>Both, and the difference is in the details. Every law limits some freedom, because rule-making is what law is; the question is what the limit serves. In his "Letter from Birmingham Jail", Martin Luther King Jr. gives simple criteria (<a href="https://www.themarginalian.org/2015/03/18/martin-luther-king-letter-from-birmingham-city-jail/" target="_blank" rel="noopener">text of the letter</a>):</p>
+<ul><li>"There are two types of laws: There are just and unjust laws"</li></ul><ul><li>"An unjust law is a code that is out of harmony with the moral law"</li></ul><ul><li>"Any law that uplifts human personality is just. Any law that degrades human personality is unjust"</li></ul>
+<p>This test works in any country and any system, without pointing at any particular one: does the rule raise or lower human dignity? Is it applied equally? Can it be questioned and amended? A law that answers those three questions is more of a shield; one that does not is more of a leash.</p>
+<h3><span class="check-number">6.</span> Is law for the rich?</h3>
+<p>The question has both uncomfortable and encouraging answers. The honest one: on paper, law is for everyone, but using law has costs: time, knowledge, a lawyer and the ability to wait. Whoever has more of these uses law better. Some numbers show it:</p>
+<div class="tw"><table><tr><th>Evidence</th><th>Finding</th><th>Source</th></tr><tr><td>Tax</td><td>The Tax Justice Network estimates that about US$1.7 trillion of global corporate tax was lost to tax abuse over six years; US multinationals account for US$495bn (29%); public country-by-country reporting could have prevented US$475bn of it (2016 to 2021)</td><td><a href="https://taxjustice.net/reports/the-state-of-tax-justice-2025/" target="_blank" rel="noopener">Tax Justice Network</a></td></tr><tr><td>Courts</td><td>Marc Galanter's 1974 article distinguishes "repeat players" (who deal with the legal system often) from "one-shotters" (who deal with it occasionally), and argues that frequency of interaction and the structure of the system create a predictable pattern of who wins</td><td><a href="https://www.law.georgetown.edu/georgetown-law-journal/?p=1219" target="_blank" rel="noopener">Galanter, 1974</a></td></tr><tr><td>Access</td><td>5.1 billion people have at least one unmet justice need, and 1.5 billion cannot get justice for civil, administrative or criminal problems</td><td><a href="https://worldjusticeproject.org/measuring-justice-gap-0" target="_blank" rel="noopener">WJP, 2019</a></td></tr><tr><td>Trust</td><td>In the 2026 Edelman Trust Barometer, low-income respondents rate institutions 18 points lower on competence and 15 points lower on ethics</td><td><a href="https://www.edelman.com/news-awards/2026-edelman-trust-barometer-society-slides-into-insularity" target="_blank" rel="noopener">Edelman, 2026</a></td></tr></table></div>
+<p>A conceptual comparison (not statistical, and it does not apply to everyone):</p>
+<div class="tw"><table><tr><th>Situation</th><th>Person with limited resources</th><th>Person with more financial resources</th></tr><tr><td>Reviewing a contract</td><td>Themselves or no one</td><td>A specialist adviser</td></tr><tr><td>Pursuing a case</td><td>Costly relative to income</td><td>More money and time</td></tr><tr><td>Tax planning</td><td>Limited information</td><td>Reviewing every lawful option</td></tr><tr><td>Business dispute</td><td>Accepting a loss to avoid costs</td><td>Pursuing it for longer</td></tr><tr><td>Protecting assets</td><td>Little knowledge of the tools</td><td>Access to a range of legal structures</td></tr></table></div>
+<p>The conclusion: it is true that part of the law is escaped through routes that only people who can pay have access to, for example complex tax structures and expensive lawyers. But that is not the end of the story. When Galanter says the difference comes from frequent interaction, part of the wealthy's advantage is of the kind "familiarity with the route", not only money. And familiarity with the route can, at least in part, be learned (see section 13).</p>
+<div class="note"><p>Three behaviours must be separated: <b>lawful use of opportunities</b> (tax exemptions, contractual rights, support programmes); <b>controversial use of gaps</b> (using unclear rules for a result that may not match the law's purpose); and <b>breaking the law</b> (bribery, forgery, tax evasion, concealment). Wealth raises the ability to defend oneself and to bear the cost of a dispute, but it does not bring immunity. This report recommends only the first, and makes no political judgment about any particular government or group.</p></div>
+<p>But the picture is not only dark. The WJP Rule of Law Index 2025 covers 143 countries, 95% of the world's population, and places Denmark, Norway, Finland, Sweden and New Zealand at the top. Scores fell in 68% of countries, yet the Dominican Republic (+2.1%), Senegal (+1.6%) and Sierra Leone (+1.4%) improved the most (<a href="https://worldjusticeproject.org/news/wjp-rule-law-index-2025-global-press-release" target="_blank" rel="noopener">WJP report</a>). The path is not one-way.</p>
+<h3><span class="check-number">7.</span> The real cost of not knowing the law</h3>
+<p>According to the OECD, of the 1.5 billion people in the world with an unresolved criminal, civil or administrative justice problem, around 600 million live in OECD member countries, the world's richest economies (<a href="https://www.oecd.org/en/publications/making-justice-systems-more-effective-and-people-centred_e02fd90b-en/full-report/a-responsive-rule-of-law-setting-the-context_f246714d.html" target="_blank" rel="noopener">OECD</a>). Common problems: debt, divorce, unfair dismissal, eviction and denial of public services. The OECD says the result is "festering grievances, lost productivity and damaged relationships", and it also wears down trust in institutions.</p>
+<p>A hypothetical example of the chain one unresolved legal problem can create:</p>
+<ul><li>A workplace dispute or unpaid wages</li></ul><ul><li>Lower income and growing debt</li></ul><ul><li>Difficulty paying rent and living costs</li></ul><ul><li>Pressure on the family and quality of life</li></ul><ul><li>Less ability to start again</li></ul>
+<p>That is why legal literacy should sit beside financial and digital literacy as a basic life skill.</p>
+<h3><span class="check-number">8.</span> Should law be obeyed or kept as a reference?</h3>
+<p>In "Why People Obey the Law" (Princeton), Tom Tyler shows that people obey the law mainly when they see it as legitimate, not only out of fear of punishment (<a href="https://press.princeton.edu/node/58748" target="_blank" rel="noopener">publisher</a>). Lasting compliance comes from trust, not threat.</p>
+<p>Our answer: obeying and keeping law as a reference are not opposites; they are two steps.</p>
+<ul><li>You obey, because most rules make shared life possible and the cost of breaking them usually falls on you</li></ul><ul><li>You keep it as a reference: you know what rights you have, what deadlines apply and which body to turn to</li></ul><ul><li>If you think a rule is unjust, the healthy route is reform: civil protest, professional bodies, media, voting, complaint. King himself states in the same letter: "In no sense do I advocate evading or defying the law"</li></ul>
+<p>In practice, not all rules are alike, and knowing which kind you face means knowing where you have lawful room to move:</p>
+<div class="tw"><table><tr><th>Type of rule</th><th>How to deal with it</th></tr><tr><td>Mandatory rule</td><td>Must be followed and cannot be set aside by agreement</td></tr><tr><td>Default rule</td><td>Where permitted, the parties can agree on something else</td></tr><tr><td>Right or benefit</td><td>If you meet the conditions, you can use it</td></tr><tr><td>Rule with exceptions</td><td>Check the conditions of the exception</td></tr><tr><td>Appealable decision</td><td>A review can be requested through the set route</td></tr></table></div>
+<p>A common mistake: many people assume every "no" from an office, a bank, a company or an employer is final. In many cases, asking for the reason and knowing the appeal route opens the door to a review.</p>
+<div class="note"><p>This report is not legal advice and does not encourage breaking the law. Law differs from country to country; for big decisions consult a lawyer or an official body in that country.</p></div>
+<h3><span class="check-number">9.</span> How do peoples, classes and generations cope with law?</h3>
+<p>Each group's relationship with law depends on its experience of law. A few confirmed points:</p>
+<ul><li>Peoples and local communities: many communities have their own legal traditions. The New Zealand example is a case of formal law recognising an indigenous people's view of a river</li></ul><ul><li>Classes: the 2026 Edelman Trust Barometer reports that 7 in 10 people show "insularity", meaning they are unwilling or hesitant to trust people with different values; trust in government is 53%; and low-income respondents rate institutions as weaker (18 points on competence, 15 on ethics)</li></ul><ul><li>People outside the framework: 4.5 billion people are excluded from legal opportunities because they lack ID, land or housing tenure or formal work. You must first get inside the framework to benefit from it</li></ul>
+<p>On generations we found no reliable, comparable statistics and will not invent numbers. But each stage of life clearly has its own legal questions (this grouping is analytical, not a statistical study):</p>
+<div class="tw"><table><tr><th>Stage</th><th>Common legal questions</th></tr><tr><td>Older people</td><td>Property, inheritance, wills, pensions, healthcare costs</td></tr><tr><td>Middle-aged</td><td>Employment contracts, business, family, buying a home, tax, insurance</td></tr><tr><td>Young people</td><td>Renting, flexible and freelance work, migration, privacy, content ownership, digital assets</td></tr><tr><td>Future generations</td><td>Data ownership, liability for AI decisions, digital identity</td></tr></table></div>
+<p>Someone entering the job market today may work for a company in another country, pay tax where they live and hold assets in several countries. For them, knowing the law is no longer limited to one country.</p>
+<h3><span class="check-number">10.</span> Law in everyday life: where you meet it every day</h3>
+<div class="tw"><table><tr><th>Area</th><th>What law does</th><th>A concrete example</th></tr><tr><td>Shopping</td><td>Right of return and guarantees</td><td>In the EU you have a 14-day right to withdraw from online, phone and doorstep purchases; there are exceptions: perishable goods, made-to-order items, unsealed audio, video and software, tickets and hotel bookings. Goods from private sellers are not covered (<a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener">Your Europe</a>)</td></tr><tr><td>Work</td><td>Contract, hours and pay</td><td>A clear written contract is your reference in a dispute</td></tr><tr><td>Housing</td><td>Rent, deposit, eviction</td><td>A signed copy and payment receipts are the most important evidence</td></tr><tr><td>Personal data</td><td>Privacy and consent</td><td>Before clicking "accept", read what data you are giving</td></tr><tr><td>Tax and accounts</td><td>Duties and exemptions</td><td>Many exemptions go only to those who ask and register</td></tr><tr><td>Family</td><td>Inheritance, maintenance, custody</td><td>A legal right without documents and registration is often weak in practice</td></tr><tr><td>Banking and loans</td><td>Fees, guarantees, penalties</td><td>Before signing, ask for the total cost and the exit terms</td></tr><tr><td>Migration</td><td>Residence, renewal, work</td><td>Missing a renewal deadline can cost years</td></tr><tr><td>Business</td><td>Company structure, contracts</td><td>The right structure can separate personal assets from business risk</td></tr><tr><td>Pensions</td><td>Contribution record</td><td>Check your contribution record every few years</td></tr></table></div>
+<p>The common point across these rows: law helps most those who acted in writing and on the record.</p>
+<h3><span class="check-number">11.</span> Your personal legal map: learn the law that fits your life</h3>
+<p>No one can memorise all of a country's laws; even lawyers specialise. What matters is knowing the laws most connected to your own life, work and assets:</p>
+<div class="tw"><table><tr><th>If you are...</th><th>Know these first</th></tr><tr><td>A student</td><td>Education rules, student work, grants, tenancy contracts</td></tr><tr><td>An employee</td><td>Labour law, insurance, pensions, tax, contracts</td></tr><tr><td>A business owner</td><td>Commercial law, contracts, company liability, tax, intellectual property</td></tr><tr><td>A migrant</td><td>Residence, work permits, tax, insurance, moving assets</td></tr><tr><td>An investor</td><td>Property, financial markets, tax, insolvency, investor protection</td></tr></table></div>
+<p>The same view works in economic life. Someone starting a business can take the first structure suggested, or first compare the lawful options on cost, personal liability, tax and room to grow. In the second case they will probably protect personal assets better and be readier to raise capital. That is not evading the law; it is making informed use of the choices the law itself provides.</p>
+<h3><span class="check-number">12.</span> How is AI changing our relationship with the law?</h3>
+<p>Until a few years ago, legal texts were hard for ordinary people to read. Today AI tools can close part of that gap: plain-language explanations of contracts, translation of legal texts, spotting risky clauses, comparing options, preparing questions for a lawyer and a first search through the law.</p>
+<p>But AI can give outdated law, a wrong interpretation or even an invented article, and it may not tell the laws of different countries apart. Use it as a tool for awareness and preparation, not as a substitute for a specialist on important decisions. Its big opportunity is to bring knowledge that used to be expensive to many more people.</p>
+<h3><span class="check-number">13.</span> How can you use this framework for your own benefit?</h3>
+<p>All of this is lawful and free or low-cost. This list is general guidance, not legal advice:</p>
+<ul><li>Get inside the framework first: ID, a bank account, a written contract, registered ownership or tenancy. Without these your right barely exists in practice</li></ul><ul><li>Put everything in writing: contracts, messages, receipts, photos. When a dispute arrives, memory is not enough, evidence is</li></ul><ul><li>Know the deadlines and special rights, such as the 14-day withdrawal period in the EU. Many rights expire</li></ul><ul><li>Read and ask before you sign: an hour of legal advice before a big decision is usually cheaper than a dispute afterwards</li></ul><ul><li>Use low-cost routes: free legal aid, advice centres, consumer and professional bodies, mediation. The evidence for these routes is encouraging</li></ul><ul><li>Act together: a tenants' association, a trade body, a union or a consumer group. A shared problem with a shared voice becomes a "repeat player"</li></ul><ul><li>Do not abandon the route of reform: voting, reporting, proposing, supporting legal organisations. Law improves when people use it and talk about it</li></ul>
+<p>The evidence: a review of "legal empowerment" research covered 199 studies, and its authors themselves warn that publication bias may make the picture too rosy (<a href="https://link.springer.com/article/10.1007/s40803-016-0047-5" target="_blank" rel="noopener">Springer review</a>). In the randomized Liberia trial, mobile paralegals raised perceived fairness by 34.8% and satisfaction by 37%, and single-mother households were 22.8% more likely to receive child support. In Mozambique, paralegals linked to lawyers did better.</p>
+<h3><span class="check-number">14.</span> A legal-literacy checklist for a better life</h3>
+<p>Tick the ones that apply to you; this is an educational self-assessment, not a test of legal competence:</p>
+<ul><li>☐ I know the laws that affect my job and income</li></ul><ul><li>☐ I know the rights and duties in the main contracts of my life</li></ul><ul><li>☐ I have checked my insurance, pension and social protection</li></ul><ul><li>☐ I know the lawful tax exemptions that apply to me</li></ul><ul><li>☐ I keep important documents, contracts and receipts</li></ul><ul><li>☐ I know where to go if my rights are violated</li></ul><ul><li>☐ I check the legal consequences before a big financial decision</li></ul><ul><li>☐ I know the deadlines to appeal decisions that affect me</li></ul><ul><li>☐ I can tell official sources from unreliable information</li></ul>
+<h3><span class="check-number">15.</span> The biggest route to a better life, in any country and under any law</h3>
+<p>If we had to compress this whole report into one sentence, Ditoman's analysis is this: <b>learn to be a "repeat player" in your own life, not a "one-shotter".</b></p>
+<p>Galanter shows that someone who deals with the system constantly knows the routes and arrives prepared. We cannot have the wealthy's money and lawyers, but we can learn their preparation: having documents, putting things in writing, asking before signing, knowing the body and the deadline, and joining others. None of this depends on one country or one system; wherever a law exists, being prepared is valuable.</p>
+<p>And one more important point: do not treat law as an enemy, and do not treat it as an idol. "It is all a trap" is not true, and neither is "it is all justice". Law is a tool whose quality people make better or worse through exactly these small, continuous actions. Four thousand years of history show that, with all the setbacks, the direction has been towards rules that are more equal and more accessible.</p>
+<h3><span class="check-number">16.</span> Summary and Ditoman analysis</h3>
+<p>Law is a tool, not nature. The roots of its words in three languages say so: something "laid down", a "measure", something "given". It serves a better life and it serves control; it works more easily for the wealthy, and it can be made more accessible for everyone. The gap between "law on paper" and "law in life" can be narrowed by ordinary people too, with records, documents, knowledge and cooperation.</p>
+<p>We need not accept everything or reject everything. We can obey, keep law as a reference, and speak up to improve it. An ordinary person's biggest advantage is exactly this: to know and to be prepared.</p>
+<p>None of us needs to become a lawyer; but it is worth knowing enough about the law not to hand the important decisions of our lives to others without understanding them.</p>
+<p>Question for today: if you could do only one thing to be better prepared in front of the law in your life, which would you put first: documents and contracts, knowing your rights, or joining others?</p>
+<h3>Read more</h3><ul><li><a href="book-a-theory-of-justice.en.html">Book: A Theory of Justice</a></li><li><a href="book-the-narrow-corridor.en.html">Book: The Narrow Corridor</a></li><li><a href="book-why-nations-fail.en.html">Book: Why Nations Fail</a></li><li><a href="brain-computer-interface-mental-privacy.en.html">The last frontier of privacy</a></li><li><a href="uk-pensions-iran-social-security.en.html">Pensions: a promise of welfare or a challenge for future generations?</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.etymonline.com/word/Law" target="_blank" rel="noopener">Online Etymology Dictionary: law</a></li><li><a href="https://en.wikipedia.org/wiki/Qanun_(law)" target="_blank" rel="noopener">Wikipedia: Qanun (law)</a></li><li><a href="https://www.iranicaonline.org/articles/dad-1-law" target="_blank" rel="noopener">Encyclopaedia Iranica: Dad (law)</a></li><li><a href="https://www.worldhistory.org/Code_of_Ur-Nammu/" target="_blank" rel="noopener">World History Encyclopedia: Code of Ur-Nammu</a></li><li><a href="https://www.britishmuseum.org/explore/highlights/highlight_objects/me/c/cyrus_cylinder.aspx" target="_blank" rel="noopener">British Museum: the Cyrus Cylinder</a></li><li><a href="https://magnacarta.cmp.uea.ac.uk/read/magna_carta_1215/Clause_39" target="_blank" rel="noopener">Magna Carta Project (University of East Anglia): clause 39 of the 1215 charter</a></li><li><a href="https://www.ebsco.com/research-starters/politics-and-government/persia-adopts-constitution" target="_blank" rel="noopener">EBSCO Research Starters: Persia adopts a constitution (1906)</a></li><li><a href="https://rwi.lu.se/universal-declaration-of-human-rights/" target="_blank" rel="noopener">Raoul Wallenberg Institute: Universal Declaration of Human Rights (Articles 7 and 8)</a></li><li><a href="https://en.wikipedia.org/wiki/List_of_national_legal_systems" target="_blank" rel="noopener">Wikipedia: List of national legal systems</a></li><li><a href="https://www.legislation.govt.nz/act/public/2017/7/en/latest/" target="_blank" rel="noopener">New Zealand Legislation: Te Awa Tupua (Whanganui River Claims Settlement) Act 2017</a></li><li><a href="https://www.themarginalian.org/2015/03/18/martin-luther-king-letter-from-birmingham-city-jail/" target="_blank" rel="noopener">The Marginalian: Martin Luther King Jr., Letter from Birmingham Jail</a></li><li><a href="https://press.princeton.edu/node/58748" target="_blank" rel="noopener">Princeton University Press: Tom Tyler, Why People Obey the Law</a></li><li><a href="https://worldjusticeproject.org/news/wjp-rule-law-index-2025-global-press-release" target="_blank" rel="noopener">World Justice Project: Rule of Law Index 2025, global press release</a></li><li><a href="https://worldjusticeproject.org/measuring-justice-gap-0" target="_blank" rel="noopener">World Justice Project: Measuring the Justice Gap (2019)</a></li><li><a href="https://taxjustice.net/reports/the-state-of-tax-justice-2025/" target="_blank" rel="noopener">Tax Justice Network: The State of Tax Justice 2025</a></li><li><a href="https://www.law.georgetown.edu/georgetown-law-journal/?p=1219" target="_blank" rel="noopener">Georgetown Law Journal: Marc Galanter, Why the Haves Come Out Ahead (1974)</a></li><li><a href="https://link.springer.com/article/10.1007/s40803-016-0047-5" target="_blank" rel="noopener">Springer: review of legal empowerment evidence</a></li><li><a href="https://www.edelman.com/news-awards/2026-edelman-trust-barometer-society-slides-into-insularity" target="_blank" rel="noopener">Edelman: 2026 Trust Barometer</a></li><li><a href="https://www.oecd.org/en/publications/making-justice-systems-more-effective-and-people-centred_e02fd90b-en/full-report/a-responsive-rule-of-law-setting-the-context_f246714d.html" target="_blank" rel="noopener">OECD: Making justice systems more effective and people centred (2025), a responsive rule of law</a></li><li><a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener">Your Europe: returning goods bought online or by phone (14-day right)</a></li></ul>
+<p style="opacity:.7;font-size:.9em">Content managed by SMA</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer sn-all" href="index.en.html#stories"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span><span lang="en">This is the newest story</span></small><b><span lang="fa" dir="rtl">همه‌ی مطالب</span><span lang="en">All stories</span></b></span></a><a class="sn sn-older" href="uk-pensions-iran-social-security.en.html"><img lang="fa" src="social/uk-pensions-iran-social-security/thumb.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><img lang="en" src="social/uk-pensions-iran-social-security/en-thumb.webp" alt="" width="72" height="72" loading="lazy" decoding="async" /><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">Older story</span></small><b><span lang="fa" dir="rtl">بازنشستگی؛ تضمین رفاه یا چالش نسل‌های آینده؟</span><span lang="en">Pensions: A Promise of Welfare or a Challenge for the Future?</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
