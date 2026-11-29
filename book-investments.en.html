@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Investments | Ditoman</title>
+<meta name="description" content="The well-known university textbook on risk and return, diversification, bonds, valuation, derivatives and investment policy, in plain language and without buy or sell" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-investments.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-investments.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-investments.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-investments.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Investments | Ditoman" />
+<meta property="og:description" content="The well-known university textbook on risk and return, diversification, bonds, valuation, derivatives and investment policy, in plain language and without buy or sell" />
+<meta property="og:url" content="https://ditoman.com/book-investments.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-investments.en.html#page",
+   "url": "https://ditoman.com/book-investments.en.html",
+   "name": "Book Summary: Investments | Ditoman",
+   "description": "The well-known university textbook on risk and return, diversification, bonds, valuation, derivatives and investment policy, in plain language and without buy or sell",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Investments",
+     "item": "https://ditoman.com/book-investments.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-investments/card.webp" srcset="social/book-investments/card.webp 900w, social/book-investments/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Investments" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-investments/en-card.webp" srcset="social/book-investments/en-card.webp 900w, social/book-investments/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Investments" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «سرمایه‌گذاری»؛ ده درس از درسنامه‌ی بادی، کین و مارکوس</h1>
+<h1 lang="en">Book summary: Investments, ten lessons from the Bodie, Kane and Marcus textbook</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">درسنامه‌ی دانشگاهی مشهور درباره‌ی ریسک و بازده، تنوع‌بخشی، اوراق قرضه، ارزش‌گذاری، مشتقه‌ها و سیاست سرمایه‌گذاری؛ به زبان ساده و بدون توصیه‌ی خرید و فروش.</p>
+<p class="subtitle" lang="en">The well-known university textbook on risk and return, diversification, bonds, valuation, derivatives and investment policy, in plain language and without buy or sell advice.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹۸۹</b><b lang="en">1989</b><span lang="fa">نخستین ویرایش</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">۲۸ فصل</b><b lang="en">28 chapters</b><span lang="fa">در هفت بخش</span><span lang="en">in seven parts</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Investments</td></tr><tr><td>ترجمه‌ی عنوان</td><td>سرمایه‌گذاری</td></tr><tr><td>نویسندگان</td><td>زوی بادی، الکس کین و آلن مارکوس</td></tr><tr><td>ناشر</td><td>McGraw Hill</td></tr><tr><td>نخستین ویرایش</td><td>۱۹۸۹</td></tr><tr><td>آخرین ویرایش</td><td>ویرایش سیزدهم، ۲۰۲۴؛ ناشر اکنون کتاب را با مدل به‌روزرسانی پیوسته و بدون شماره‌ی ویرایش عرضه می‌کند</td></tr><tr><td>ساختار</td><td>۲۸ فصل در هفت بخش؛ هم‌راستا با برنامه‌ی آموزشی CFA</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> سرمایه‌گذاری علمِ سنجیدن ریسک در کنار بازده است؛ هیچ بازده بیشتری بدون ریسک بیشتر به دست نمی‌آید، و تنوع‌بخشی هوشمندانه ساده‌ترین راه کم کردن ریسکی است که پاداشی ندارد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌ی ناشر، پیشگفتار و فهرست فصل‌های ویرایش سیزدهم و برگه‌ی تغییرات آن ویرایش است. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسندگان. هیچ بخشی از این صفحه توصیه‌ی سرمایه‌گذاری نیست.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>این کتاب یکی از رایج‌ترین درسنامه‌های دانشگاهی سرمایه‌گذاری در جهان است و در دوره‌های کارشناسی ارشد مالی و آمادگی آزمون CFA زیاد به کار می‌رود. فصل آخرش هم به چارچوب سیاست سرمایه‌گذاری مؤسسه‌ی CFA اختصاص دارد.</p>
+<p>درسنامه است و پر از فرمول و داده. ما ایده‌های اصلی را بدون فرمول و با مثال‌های روزمره توضیح داده‌ایم.</p>
+<p>ویرایش سیزدهم موضوع‌های تازه‌ای هم دارد: سرمایه‌گذاری با معیارهای محیط‌زیستی و اجتماعی، فین‌تک و رمزارزها، شرکت‌های SPAC، ماجرای سهام گیم‌استاپ و یادگیری ماشینی در تحلیل.</p>
+<p>سراغش رفتیم چون پایه‌ی هر تصمیم مالی، از سپرده‌ی بانکی تا خرید سهام، همین مفاهیم است. این صفحه آموزش است، نه توصیه‌ی خرید یا فروش.</p>
+<h3><span class="check-number">3.</span> ده درس از یک درسنامه‌ی کلاسیک</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی فصل‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. ریسک و بازده دو روی یک سکه‌اند</strong></p>
+<p>پایه‌ی همه‌ی کتاب این است که بازده بالاتر معمولاً با ریسک بالاتر همراه است. کتاب داده‌های تاریخی دارایی‌های مختلف را کنار هم می‌گذارد تا این رابطه دیده شود.</p>
+<p><strong>نکته‌ی درس:</strong> هر کس بازده بالا را بدون ریسک وعده می‌دهد، یا چیزی را پنهان کرده یا اشتباه می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. اول تعیین کنیم چقدر ریسک می‌پذیریم</strong></p>
+<p>کتاب تصمیم سرمایه‌گذاری را از یک پرسش ساده شروع می‌کند: چه سهمی از پول در دارایی امن بماند و چه سهمی در دارایی پرریسک برود؟ پاسخ برای هر کس فرق می‌کند و به هدف، زمان و تحمل او بستگی دارد.</p>
+<p><strong>نکته‌ی درس:</strong> مهم‌ترین تصمیم، تقسیم میان امن و پرریسک است؛ نه انتخاب یک دارایی خاص.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. تنوع‌بخشی</strong></p>
+<p>وقتی پول میان دارایی‌هایی پخش شود که همیشه با هم بالا و پایین نمی‌روند، ریسک کل کمتر می‌شود، بی‌آنکه بازده مورد انتظار به همان اندازه کم شود.</p>
+<p><strong>نکته‌ی درس:</strong> همه‌ی تخم‌مرغ‌ها در یک سبد، ریسکی است که بازار برایش پاداشی نمی‌دهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson18.en.html" style="color:#57D9C7">طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. دو نوع ریسک</strong></p>
+<p>کتاب ریسک را دو نوع می‌داند. ریسک خاص یک شرکت، مثل یک مدیر بد یا یک محصول شکست‌خورده، با تنوع‌بخشی کم می‌شود. ریسک کل بازار، مثل رکود یا <a class="xl" href="lesson12.html">تورم</a>، با تنوع‌بخشی از بین نمی‌رود.</p>
+<p>مدل‌های مشهور کتاب، از جمله مدل قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM) و مدل‌های چندعاملی، می‌گویند بازار فقط برای نوع دوم پاداش می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> ریسکی که می‌شود ارزان حذفش کرد، ارزش نگه داشتن ندارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. شکست دادن بازار سخت است</strong></p>
+<p>فرضیه‌ی بازار کارا می‌گوید قیمت‌ها اطلاعات در دسترس را به‌سرعت در خود جذب می‌کنند. کتاب شواهد موافق و مخالف را کنار هم می‌گذارد و نتیجه‌اش این است که شکست دادن مداوم بازار، بعد از کسر هزینه‌ها، برای بیشتر افراد بسیار دشوار است.</p>
+<p><strong>نکته‌ی درس:</strong> هزینه‌ها و کارمزدها را جدی بگیریم؛ بخش قطعی بازده‌اند، نه بخش احتمالی آن.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. ما همیشه منطقی نیستیم</strong></p>
+<p>کتاب فصلی جداگانه به مالی رفتاری دارد: سوگیری‌هایی مثل اعتمادبه‌نفس بیش از حد یا جست‌وجوی شواهدی که فقط باور قبلی ما را تأیید کند. ویرایش تازه همین را درباره‌ی تحلیل تکنیکال هم بررسی می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> بزرگ‌ترین ریسک سرمایه‌گذار گاهی خود اوست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. قیمت اوراق قرضه و نرخ بهره خلاف هم حرکت می‌کنند</strong></p>
+<p>وقتی نرخ بهره بالا می‌رود، قیمت اوراق قرضه‌ی قبلی پایین می‌آید؛ چون اوراق تازه سود بیشتری می‌دهند. هر چه سررسید دورتر باشد، این اثر بیشتر است.</p>
+<p><strong>نکته‌ی درس:</strong> «درآمد ثابت» به معنای «قیمت ثابت» نیست.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson24.en.html" style="color:#57D9C7">سود بانکی چطور حساب می‌شود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. ارزش یک سهم از سود آینده‌ی آن می‌آید</strong></p>
+<p>بخش تحلیل اوراق بهادار توضیح می‌دهد که ارزش یک شرکت به جریان سود آینده‌اش و ریسک آن بستگی دارد. برای تخمین آن باید هم اقتصاد کلان و صنعت را شناخت و هم صورت‌های مالی شرکت را خواند.</p>
+<p><strong>نکته‌ی درس:</strong> خرید سهم یعنی خرید سهمی از یک کسب‌وکار، نه یک عدد روی صفحه.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. مشتقه‌ها؛ ابزار بیمه و ابزار ریسک</strong></p>
+<p>اختیار معامله، قراردادهای آتی و سوآپ‌ها ابزارهایی هستند که می‌توانند مثل بیمه ریسک را کم کنند. همین ابزارها اگر برای شرط‌بندی به کار بروند، ریسک را چند برابر می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> یک ابزار مالی خوب یا بد نیست؛ نحوه‌ی استفاده از آن تعیین‌کننده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. سیاست سرمایه‌گذاری، پیش از انتخاب دارایی</strong></p>
+<p>فصل پایانی کتاب، بر پایه‌ی چارچوب مؤسسه‌ی CFA، می‌گوید سرمایه‌گذاری با نوشتن هدف‌ها و محدودیت‌ها شروع می‌شود: برای چه پس‌انداز می‌کنیم، چه زمانی پول را لازم داریم، چقدر نقدشوندگی می‌خواهیم و چه قواعدی باید رعایت شود.</p>
+<p>عملکرد هم باید با ریسک سنجیده شود؛ بازده بالا با ریسک خیلی بالا، لزوماً عملکرد خوبی نیست.</p>
+<p><strong>نکته‌ی درس:</strong> اول برنامه، بعد دارایی.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson23.en.html" style="color:#57D9C7">چقدر پول باید همیشه در دسترس باشد؟</a></p>
+<h3><span class="check-number">4.</span> ساختار کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش</th><th>موضوع</th></tr><tr><td>۱</td><td>محیط سرمایه‌گذاری، دارایی‌ها، معاملات و صندوق‌ها</td></tr><tr><td>۲</td><td>نظریه‌ی سبد: ریسک، بازده و تنوع‌بخشی</td></tr><tr><td>۳</td><td>تعادل در <a class="xl" href="iran.html">بازار سرمایه</a>: CAPM، مدل‌های چندعاملی، کارایی بازار و مالی رفتاری</td></tr><tr><td>۴</td><td>اوراق با درآمد ثابت</td></tr><tr><td>۵</td><td>تحلیل اوراق بهادار: اقتصاد کلان، ارزش‌گذاری و صورت‌های مالی</td></tr><tr><td>۶</td><td>اختیار معامله، قراردادهای آتی و مشتقه‌های دیگر</td></tr><tr><td>۷</td><td>مدیریت کاربردی سبد: ارزیابی عملکرد، تنوع بین‌المللی، دارایی‌های جایگزین و سیاست سرمایه‌گذاری</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
+<p>مثال‌ها و داده‌های این کتاب بیشتر از بازارهای آمریکاست، اما منطق آن جهانی است. برای خواننده‌ی ایرانی، مهم‌ترین درس شاید این باشد که پیش از پرسیدن «چه بخرم؟» بپرسیم «هدفم چیست و چقدر ریسک می‌توانم تحمل کنم؟»</p>
+<p>در اقتصادی با تورم بالا، یک مفهوم کتاب اهمیت دوچندان دارد: بازده واقعی. سودی که از نرخ تورم کمتر باشد، در عمل قدرت خرید را کم می‌کند. فهمیدن این تفاوت، نقطه‌ی شروع هر برنامه‌ی پس‌انداز است.</p>
+<p>درس تنوع‌بخشی هم فقط برای سبد سهام نیست. منابع درآمد، مهارت‌ها و حتی بازارهای یک کسب‌وکار را هم می‌شود متنوع کرد.</p>
+<p>و درس مالی رفتاری شاید کاربردی‌ترین بخش باشد: هیجان جمعی، ترس از جا ماندن و اعتمادبه‌نفس بیش از حد، در هر بازاری هزینه دارند. داشتن یک برنامه‌ی مکتوب، بهترین محافظ در برابر آن‌هاست.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson12.en.html" style="color:#57D9C7">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>مدل‌هایی با فرض‌های ساده:</strong> بخش بزرگی از کتاب بر مدل‌هایی مثل CAPM بنا شده که شواهد تجربی همیشه از آن‌ها پشتیبانی نمی‌کند؛ خود کتاب فصلی به شواهد تجربی و مدل‌های چندعاملی دارد و ویرایش تازه آن فصل را تا حد زیادی بازنویسی کرده است</li>
+</ul>
+<ul>
+<li><strong>بحث بازار کارا و مالی رفتاری باز است:</strong> کتاب هر دو دیدگاه را می‌آورد، اما اقتصاددانان درباره‌ی وزن هر کدام هنوز اختلاف دارند</li>
+</ul>
+<ul>
+<li><strong>تمرکز بر بازارهای توسعه‌یافته:</strong> نهادها، ابزارها و داده‌ها بیشتر آمریکایی‌اند و همه‌ی آن‌ها در بازارهای دیگر وجود ندارند یا یکسان عمل نمی‌کنند</li>
+</ul>
+<ul>
+<li><strong>فنی و حجیم:</strong> درسنامه‌ی دانشگاهی است و برای خواندن کامل آن آشنایی با آمار و ریاضی مقدماتی لازم است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما بر صفحه‌ی ناشر، پیشگفتار و فهرست فصل‌ها تکیه کرده‌ایم، نه بر متن کامل؛ این خلاصه جایگزین خواندن درسنامه نیست</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>دانشجوی مالی، اقتصاد و مدیریت</li>
+</ul>
+<ul>
+<li>داوطلب آزمون CFA</li>
+</ul>
+<ul>
+<li>هر کسی که می‌خواهد پیش از سرمایه‌گذاری، مفاهیم پایه را عمیق و دقیق یاد بگیرد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این درسنامه به ما یاد می‌دهد که سرمایه‌گذاری با پیش‌بینی قیمت شروع نمی‌شود؛ با شناختن هدف، سنجیدن ریسک، تنوع‌بخشی و کنترل هزینه شروع می‌شود. این‌ها درس‌هایی‌اند که در هر بازار و هر زمانی کار می‌کنند.</p>
+<p><strong>پرسش پایانی:</strong> اگر امروز قرار بود سیاست سرمایه‌گذاری شخصی‌ات را در سه خط بنویسی، هدف، زمان و حد ریسکت را چطور می‌نوشتی؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson24.en.html">سود بانکی چطور حساب می‌شود؟</a></li><li><a href="lesson18.en.html">طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟</a></li><li><a href="book-a-random-walk-down-wall-street.en.html">خلاصه کتاب «گام تصادفی در وال‌استریت»</a></li><li><a href="book-investment-valuation.en.html">خلاصه کتاب «ارزش‌گذاری سرمایه‌گذاری»</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.mheducation.com/highered/product/investments-bodie-kane/1264412665.html" target="_blank" rel="noopener">McGraw Hill: Investments, Bodie, Kane and Marcus (publisher page)</a></li><li><a href="https://info.mheducation.com/rs/128-SJW-347/images/Bodie_Preface_Investments_13e.pdf" target="_blank" rel="noopener">McGraw Hill: Preface and contents of Investments, 13th edition (PDF)</a></li><li><a href="https://www.mheducation.com.sg/media/wysiwyg/pdp/ISE_Changes_Bodie_Investments_13e.pdf" target="_blank" rel="noopener">McGraw Hill: What is new in Investments, 13th edition (PDF)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Investments</td></tr><tr><td>Authors</td><td>Zvi Bodie, Alex Kane and Alan J. Marcus</td></tr><tr><td>Publisher</td><td>McGraw Hill</td></tr><tr><td>First edition</td><td>1989</td></tr><tr><td>Latest edition</td><td>The thirteenth, 2024; the publisher now offers the book on a continuously updated model without edition numbers</td></tr><tr><td>Structure</td><td>28 chapters in seven parts; aligned with the CFA curriculum</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Investing is the discipline of weighing risk alongside return; no higher return comes without higher risk, and sensible diversification is the simplest way to cut the risk that carries no reward.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's page, the preface and table of contents of the thirteenth edition and that edition's list of changes. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the authors'. Nothing on this page is investment advice.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>This is one of the most widely used university investment textbooks in the world, often used in master's courses in finance and in preparation for the CFA exams. Its last chapter is devoted to the CFA Institute's framework for investment policy.</p>
+<p>It is a textbook, full of formulas and data. We have explained the main ideas without formulas and with everyday examples.</p>
+<p>The thirteenth edition also adds new topics: investing with environmental and social criteria, fintech and crypto, SPACs, the GameStop episode and machine learning in analysis.</p>
+<p>We picked it because these ideas underlie every financial decision, from a bank deposit to buying shares. This page is education, not advice to buy or sell.</p>
+<h3><span class="check-number">3.</span> Ten lessons from a classic textbook</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main chapters, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Risk and return are two sides of one coin</strong></p>
+<p>The foundation of the whole book is that higher return usually comes with higher risk. The book sets out the historical data of different assets side by side so that this relationship can be seen.</p>
+<p><strong>The takeaway:</strong> anyone promising high returns without risk is either hiding something or mistaken.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. First decide how much risk you accept</strong></p>
+<p>The book starts the investment decision with a simple question: what share of the money stays in a safe asset and what share goes into risky ones? The answer differs for everyone and depends on goals, time and tolerance.</p>
+<p><strong>The takeaway:</strong> the most important decision is the split between safe and risky, not the choice of one particular asset.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Diversification</strong></p>
+<p>When money is spread across assets that do not always rise and fall together, total risk falls, without expected return falling by as much.</p>
+<p><strong>The takeaway:</strong> all the eggs in one basket is a risk the market does not reward.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson18.en.html" style="color:#57D9C7">Gold, dollar or bitcoin: how do they differ for saving?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Two kinds of risk</strong></p>
+<p>The book divides risk into two kinds. Risk specific to one company, such as a bad manager or a failed product, shrinks with diversification. Risk of the whole market, such as a recession or inflation, does not go away with diversification.</p>
+<p>The book's well-known models, including the capital asset pricing model (CAPM) and multifactor models, say the market rewards only the second kind.</p>
+<p><strong>The takeaway:</strong> risk that can be removed cheaply is not worth keeping.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Beating the market is hard</strong></p>
+<p>The efficient market hypothesis says prices absorb available information quickly. The book sets out the evidence for and against, and its conclusion is that consistently beating the market, after costs, is very difficult for most people.</p>
+<p><strong>The takeaway:</strong> take costs and fees seriously; they are the certain part of returns, not the uncertain part.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. We are not always rational</strong></p>
+<p>The book has a separate chapter on behavioural finance: biases such as overconfidence, or looking only for evidence that confirms what we already believe. The new edition examines the same for technical analysis.</p>
+<p><strong>The takeaway:</strong> an investor's biggest risk is sometimes the investor.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Bond prices and interest rates move in opposite directions</strong></p>
+<p>When interest rates rise, the price of existing bonds falls, because new bonds pay more. The further away the maturity, the larger the effect.</p>
+<p><strong>The takeaway:</strong> "fixed income" does not mean "fixed price".</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson24.en.html" style="color:#57D9C7">How is bank interest calculated?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. A share's value comes from its future profits</strong></p>
+<p>The security analysis part explains that a company's value depends on its stream of future profits and their risk. To estimate it you need to know the economy and the industry and to read the company's financial statements.</p>
+<p><strong>The takeaway:</strong> buying a share means buying a part of a business, not a number on a screen.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Derivatives: tools for insurance and tools for risk</strong></p>
+<p>Options, futures and swaps can reduce risk, like insurance. The same tools used for betting multiply risk.</p>
+<p><strong>The takeaway:</strong> a financial tool is neither good nor bad; how it is used decides.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Investment policy before choosing assets</strong></p>
+<p>The book's final chapter, based on the CFA Institute's framework, says investing begins by writing down goals and constraints: what we are saving for, when we will need the money, how much liquidity we want and which rules must be respected.</p>
+<p>Performance should also be measured against risk; a high return taken with very high risk is not necessarily good performance.</p>
+<p><strong>The takeaway:</strong> first the plan, then the assets.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson23.en.html" style="color:#57D9C7">How much money should always be at hand?</a></p>
+<h3><span class="check-number">4.</span> The book's structure in one table</h3>
+<div class="tw"><table><tr><th>Part</th><th>Subject</th></tr><tr><td>1</td><td>The investment environment, assets, trading and funds</td></tr><tr><td>2</td><td>Portfolio theory: risk, return and diversification</td></tr><tr><td>3</td><td>Equilibrium in capital markets: CAPM, multifactor models, market efficiency and behavioural finance</td></tr><tr><td>4</td><td>Fixed-income securities</td></tr><tr><td>5</td><td>Security analysis: macroeconomics, valuation and financial statements</td></tr><tr><td>6</td><td>Options, futures and other derivatives</td></tr><tr><td>7</td><td>Applied portfolio management: performance, international diversification, alternative assets and investment policy</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
+<p>The book's examples and data come mostly from American markets, but its logic is universal. For an Iranian reader, perhaps the most important lesson is to ask "what is my goal and how much risk can I bear?" before asking "what should I buy?"</p>
+<p>In an economy with high inflation, one of the book's ideas matters twice as much: the real return. A return below the inflation rate in practice reduces purchasing power. Understanding this difference is the starting point of any savings plan.</p>
+<p>The lesson of diversification is not only for a share portfolio either. Sources of income, skills and even a business's markets can be diversified.</p>
+<p>And the behavioural finance lesson may be the most practical part: crowd excitement, fear of missing out and overconfidence have a cost in every market. A written plan is the best protection against them.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson12.en.html" style="color:#57D9C7">Why does our money lose purchasing power every year?</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Models with simple assumptions:</strong> much of the book is built on models such as CAPM that empirical evidence does not always support; the book itself has a chapter on the empirical evidence and on multifactor models, and the new edition largely rewrote it</li>
+</ul>
+<ul>
+<li><strong>The efficient-market and behavioural debate is open:</strong> the book presents both views, but economists still disagree about the weight of each</li>
+</ul>
+<ul>
+<li><strong>Focus on developed markets:</strong> the institutions, tools and data are mostly American, and not all of them exist or work the same way in other markets</li>
+</ul>
+<ul>
+<li><strong>Technical and long:</strong> it is a university textbook, and reading it in full requires basic statistics and mathematics</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we have relied on the publisher's page, the preface and the table of contents, not on the full text; this summary does not replace reading the textbook</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Students of finance, economics and management</li>
+</ul>
+<ul>
+<li>CFA candidates</li>
+</ul>
+<ul>
+<li>Anyone who wants to learn the basic ideas deeply and precisely before investing</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this textbook teaches us that investing does not start with forecasting prices; it starts with knowing the goal, measuring risk, diversifying and controlling costs. These lessons work in any market and at any time.</p>
+<p><strong>A closing question:</strong> if you had to write your personal investment policy in three lines today, how would you put your goal, your time horizon and your risk limit?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson24.en.html">How is bank interest calculated?</a></li><li><a href="lesson18.en.html">Gold, dollar or bitcoin: how do they differ for saving?</a></li><li><a href="book-a-random-walk-down-wall-street.en.html">Book summary: A Random Walk Down Wall Street</a></li><li><a href="book-investment-valuation.en.html">Book summary: Investment Valuation</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.mheducation.com/highered/product/investments-bodie-kane/1264412665.html" target="_blank" rel="noopener">McGraw Hill: Investments, Bodie, Kane and Marcus (publisher page)</a></li><li><a href="https://info.mheducation.com/rs/128-SJW-347/images/Bodie_Preface_Investments_13e.pdf" target="_blank" rel="noopener">McGraw Hill: Preface and contents of Investments, 13th edition (PDF)</a></li><li><a href="https://www.mheducation.com.sg/media/wysiwyg/pdp/ISE_Changes_Bodie_Investments_13e.pdf" target="_blank" rel="noopener">McGraw Hill: What is new in Investments, 13th edition (PDF)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
