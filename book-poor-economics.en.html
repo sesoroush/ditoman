@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Poor Economics | Ditoman</title>
+<meta name="description" content="The book by Abhijit Banerjee and Esther Duflo, winners of the 2019 Nobel in economics, on food, health, schooling, saving and small business, and why small, tested steps beat grand" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-poor-economics.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-poor-economics.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-poor-economics.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-poor-economics.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Poor Economics | Ditoman" />
+<meta property="og:description" content="The book by Abhijit Banerjee and Esther Duflo, winners of the 2019 Nobel in economics, on food, health, schooling, saving and small business, and why small, tested steps beat grand" />
+<meta property="og:url" content="https://ditoman.com/book-poor-economics.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-poor-economics.en.html#page",
+   "url": "https://ditoman.com/book-poor-economics.en.html",
+   "name": "Book Summary: Poor Economics | Ditoman",
+   "description": "The book by Abhijit Banerjee and Esther Duflo, winners of the 2019 Nobel in economics, on food, health, schooling, saving and small business, and why small, tested steps beat grand",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Poor Economics",
+     "item": "https://ditoman.com/book-poor-economics.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-poor-economics/card.webp" srcset="social/book-poor-economics/card.webp 900w, social/book-poor-economics/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Poor Economics" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-poor-economics/en-card.webp" srcset="social/book-poor-economics/en-card.webp 900w, social/book-poor-economics/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Poor Economics" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اقتصاد فقیر»؛ ده درس درباره‌ی تصمیم‌های واقعی آدم‌های کم‌درآمد</h1>
+<h1 lang="en">Book summary: Poor Economics, ten lessons on the real choices of people on low incomes</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب آبهیجیت بنرجی و استر دوفلو، برندگان نوبل اقتصاد ۲۰۱۹، درباره‌ی غذا، سلامت، آموزش، پس‌انداز و کسب‌وکار کوچک؛ و اینکه چرا قدم‌های کوچکِ آزموده از نسخه‌های بزرگ کارسازترند.</p>
+<p class="subtitle" lang="en">The book by Abhijit Banerjee and Esther Duflo, winners of the 2019 Nobel in economics, on food, health, schooling, saving and small business, and why small, tested steps beat grand recipes.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۱</b><b lang="en">2011</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۲۰۱۹</b><b lang="en">2019</b><span lang="fa">نوبل اقتصاد نویسندگان</span><span lang="en">authors' Nobel in economics</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اقتصاد فقیر؛ بازاندیشی بنیادی در راه مبارزه با فقر جهانی</td></tr><tr><td>نویسندگان</td><td>آبهیجیت بنرجی و استر دوفلو، اقتصاددانان دانشگاه ام‌آی‌تی</td></tr><tr><td>ناشر</td><td>PublicAffairs در آمریکا؛ Random House در هند</td></tr><tr><td>انتشار</td><td>۲۰۱۱</td></tr><tr><td>حجم</td><td>حدود ۳۲۰ صفحه</td></tr><tr><td>جایزه</td><td>کتاب سال کسب‌وکار فایننشال تایمز و گلدمن ساکس، ۲۰۱۱</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> فقر یک مسئله‌ی بزرگ نیست که با یک نسخه حل شود؛ صدها مسئله‌ی کوچک است که هر کدام را می‌شود با دقت فهمید، آزمود و کمی بهتر کرد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، سابقه‌ی کتاب‌شناختی، گفت‌وگوی منتشرشده با نویسندگان و نقدهای منتشرشده درباره‌ی کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>بحث درباره‌ی فقر سال‌ها میان دو اردوگاه گیر کرده بود. یک گروه می‌گفت کمک خارجی زیاد و برنامه‌ی بزرگ لازم است. گروه دیگر می‌گفت کمک خارجی بیشتر ضرر دارد و باید کار را به بازار سپرد.</p>
+<p>بنرجی و دوفلو پرسش را عوض می‌کنند. به‌جای «کمک خوب است یا بد؟» می‌پرسند: این برنامه‌ی مشخص، برای این مردم مشخص، جواب می‌دهد یا نه؟ و برای پاسخ، از آزمایش‌های میدانی با گروه گواه استفاده می‌کنند، همان روشی که در پزشکی برای سنجیدن دارو به کار می‌رود.</p>
+<p>هشت سال بعد از انتشار کتاب، این دو نفر همراه با مایکل کرمر جایزه‌ی نوبل اقتصاد ۲۰۱۹ را گرفتند.</p>
+<p>سراغ این کتاب رفتیم چون نگاهش به آدم‌های کم‌درآمد محترمانه است: آن‌ها را تصمیم‌گیرندگانی جدی می‌بیند که در شرایط سخت انتخاب می‌کنند. همین نگاه برای فهمیدن تصمیم‌های مالی خودمان هم به کار می‌آید.</p>
+<h3><span class="check-number">3.</span> ده درس از کتاب</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. پرسش بزرگ را خرد کن</strong></p>
+<p>نویسندگان می‌گویند پرسش «چطور فقر را ریشه‌کن کنیم؟» آن‌قدر بزرگ است که پاسخ دقیقی ندارد. اما پرسش‌هایی مثل «چطور بچه‌ها بیشتر واکسن بزنند؟» یا «چطور معلم سر کلاس حاضر شود؟» پاسخ دارند.</p>
+<p><strong>نکته‌ی درس:</strong> مسئله‌ای که خرد شود، قابل حل می‌شود؛ هر پیروزی کوچک، پله‌ی بعدی را می‌سازد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. آزمودن بهتر از حدس زدن</strong></p>
+<p>روش اصلی کتاب، آزمایش میدانی است: یک برنامه را به‌طور تصادفی برای بخشی از روستاها یا خانواده‌ها اجرا می‌کنند و نتیجه را با بقیه مقایسه می‌کنند. این‌طور معلوم می‌شود اثر واقعاً از خود برنامه است.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از آنکه پول زیادی پای یک ایده بگذاریم، آن را در مقیاس کوچک امتحان کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. غذا فقط کالری نیست</strong></p>
+<p>کتاب نشان می‌دهد آدم‌های بسیار کم‌درآمد هم وقتی پول کمی اضافه می‌آورند، همه‌اش را خرج کالری بیشتر نمی‌کنند. غذای خوش‌طعم‌تر، مراسم خانوادگی یا یک تلویزیون هم برایشان مهم است.</p>
+<p>نویسندگان این را بی‌عقلی نمی‌دانند؛ زندگی برای همه، فقط زنده ماندن نیست.</p>
+<p><strong>نکته‌ی درس:</strong> برای فهمیدن تصمیم دیگران، اول باید زندگی‌شان را از نگاه خودشان دید.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. پیشگیری ارزان، اما کم‌استفاده</strong></p>
+<p>یکی از معماهای کتاب این است که ابزارهای ارزان سلامت، مثل پشه‌بند، کلر برای آب یا واکسن، کمتر از انتظار استفاده می‌شوند، در حالی که مردم برای درمان‌های گران‌تر پول خرج می‌کنند.</p>
+<p>پاسخ نویسندگان این است که فایده‌ی پیشگیری دیر و نامرئی است و هزینه‌اش همین امروز. یک انگیزه‌ی کوچک، مثلاً هدیه‌ای ساده هنگام واکسن، می‌تواند رفتار را عوض کند.</p>
+<p><strong>نکته‌ی درس:</strong> آدم‌ها فایده‌ی دور را کم می‌بینند؛ طراحی خوب، کار درست را آسان و فوری می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">خلاصه کتاب «تفکر، سریع و کند»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. مدرسه رفتن با یاد گرفتن فرق دارد</strong></p>
+<p>بسیاری از بچه‌ها سال‌ها مدرسه می‌روند و هنوز خواندن ساده را خوب بلد نیستند. کتاب یک دلیلش را برنامه‌ای می‌داند که برای شاگردان قوی نوشته شده و بقیه را جا می‌گذارد.</p>
+<p>برنامه‌هایی که درس را با سطح واقعی هر بچه جور می‌کنند، به گفته‌ی نویسندگان، نتیجه‌ی خوبی داشته‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> در یادگیری، از جایی شروع کنیم که واقعاً هستیم، نه از جایی که باید باشیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. زندگی بدون تور ایمنی</strong></p>
+<p>آدم کم‌درآمد با خطرهای بزرگ زندگی می‌کند: بیماری، خشکسالی، بیکاری. بیمه‌ی رسمی معمولاً به او نمی‌رسد. پس با راه‌های پرهزینه خودش را بیمه می‌کند: چند کار هم‌زمان، کمک خویشاوندان یا محافظه‌کاری زیاد در کسب‌وکار.</p>
+<p><strong>نکته‌ی درس:</strong> کسی که تور ایمنی ندارد، نمی‌تواند ریسک‌های سازنده را بپذیرد؛ اول تور ایمنی، بعد جسارت.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson23.en.html" style="color:#57D9C7">چقدر پول باید همیشه در دسترس باشد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. وام خرد مفید است، نه معجزه</strong></p>
+<p>کتاب درباره‌ی وام‌های خرد واقع‌بین است. این وام‌ها به خانواده‌ها کمک می‌کنند خرجشان را مدیریت کنند و گاهی کسب‌وکار کوچکی راه بیندازند، اما شواهد آزمایش‌ها نشان نمی‌دهد که بیشتر وام‌گیرندگان را از فقر بیرون بکشند.</p>
+<p><strong>نکته‌ی درس:</strong> ابزار خوب را با وعده‌ی بزرگ‌تر از توانش خراب نکنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. پس‌انداز سخت است، و این تقصیر آدم‌ها نیست</strong></p>
+<p>پس‌انداز با درآمد کم و نامنظم دشوار است: همیشه خرجی فوری‌تر پیدا می‌شود. کتاب از ابزارهای ساده‌ای می‌گوید که به مردم کمک می‌کنند به خودشان تعهد بدهند، مثلاً خرید زودهنگام کود بعد از برداشت، وقتی پول در دست است.</p>
+<p><strong>نکته‌ی درس:</strong> پس‌انداز بیشتر به طراحی بستگی دارد تا به اراده؛ کاری کنیم که پس‌انداز، پیش از خرج کردن اتفاق بیفتد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.en.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. کارآفرین از سر ناچاری</strong></p>
+<p>بیشتر کسب‌وکارهای کوچکی که آدم‌های کم‌درآمد راه می‌اندازند، کوچک می‌مانند. نویسندگان می‌گویند بسیاری از این کارآفرینان اگر شغل ثابتی با حقوق منظم پیدا کنند، آن را ترجیح می‌دهند.</p>
+<p><strong>نکته‌ی درس:</strong> ثبات درآمد خودش سرمایه است؛ امکان برنامه‌ریزی برای آینده را می‌دهد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. سه مانع: ایدئولوژی، ناآگاهی، عادت</strong></p>
+<p>کتاب می‌گوید بسیاری از برنامه‌ها نه به خاطر کمبود پول، که به خاطر سه چیز شکست می‌خورند: پیش‌داوری‌های کلی، نداشتن اطلاعات درست درباره‌ی زندگی واقعی مردم و ادامه دادن کارها فقط چون همیشه همین‌طور بوده‌اند.</p>
+<p>خبر خوب این است که هر سه را می‌شود با سنجش و بازبینی، کم‌کم اصلاح کرد.</p>
+<p><strong>نکته‌ی درس:</strong> بهبود بیشتر از دقت در جزئیات می‌آید تا از انقلاب در کلیات.</p>
+<h3><span class="check-number">4.</span> پنج حوزه در یک جدول</h3>
+<div class="tw"><table><tr><th>حوزه</th><th>مسئله‌ای که کتاب می‌بیند</th><th>راهی که آزموده و امیدبخش دانسته</th></tr><tr><td>سلامت</td><td>پیشگیری ارزان کم‌استفاده است</td><td>انگیزه‌ی کوچک و دسترسی آسان</td></tr><tr><td>آموزش</td><td>برنامه‌ی درسی بچه‌های عقب‌مانده را جا می‌گذارد</td><td>آموزش در سطح واقعی شاگرد</td></tr><tr><td>ریسک</td><td>بیمه‌ی رسمی نمی‌رسد</td><td>تور ایمنی ساده و قابل اعتماد</td></tr><tr><td>وام</td><td>وام خرد معجزه نمی‌کند</td><td>انتظار واقع‌بینانه از ابزار</td></tr><tr><td>پس‌انداز</td><td>خرج فوری بر هدف دور غلبه می‌کند</td><td>ابزارهای تعهد و پس‌انداز خودکار</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
+<p>مهم‌ترین چیزی که از این کتاب برمی‌داریم، <strong>روش</strong> است. لازم نیست اقتصاددان باشیم تا آزمایش کوچک کنیم. یک کسب‌وکار کوچک می‌تواند دو قیمت، دو متن تبلیغ یا دو روش فروش را روی دو گروه مشتری امتحان کند و ببیند کدام بهتر جواب می‌دهد.</p>
+<p>دوم، <strong>پس‌انداز با طراحی.</strong> در شرایطی که <a class="xl" href="lesson12.html">تورم</a> بالاست و خرج‌های فوری زیاد، تکیه بر اراده کافی نیست. کنار گذاشتن بخش کوچکی از درآمد در همان روز دریافت حقوق، همان ابزار تعهدی است که کتاب از آن تعریف می‌کند.</p>
+<p>سوم، <strong>تور ایمنی پیش از ریسک.</strong> پیش از راه انداختن کسب‌وکار یا تغییر شغل، یک ذخیره‌ی اضطراری چند ماهه به ما اجازه می‌دهد با آرامش تصمیم بگیریم.</p>
+<p>و چهارم، <strong>احترام به تصمیم دیگران.</strong> وقتی رفتار مالی کسی به نظرمان نامعقول می‌آید، شاید دلیلی دارد که هنوز نمی‌بینیم.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>آزمایش‌ها به پرسش‌های کوچک پاسخ می‌دهند:</strong> مارتین راوالیون، اقتصاددان بانک جهانی، در نقدش می‌گوید این روش برای سنجیدن اصلاحات کوچک خوب است، اما پرسش‌های بزرگ مثل تله‌ی فقر یا برنامه‌های توسعه‌ی منطقه‌ای را کمتر پوشش می‌دهد</li>
+</ul>
+<ul>
+<li><strong>تعمیم‌پذیری:</strong> آنگوس دیتون، برنده‌ی نوبل اقتصاد ۲۰۱۵، یادآوری می‌کند که نتیجه‌ی یک آزمایش در یک روستا لزوماً در جای دیگر تکرار نمی‌شود</li>
+</ul>
+<ul>
+<li><strong>ساختارهای بزرگ کمتر دیده می‌شوند:</strong> برخی منتقدان می‌گویند تمرکز بر اصلاحات جزئی، نقش رشد اقتصادی، صنعتی شدن و نهادهای کلان را در کاهش فقر کم‌رنگ می‌کند</li>
+</ul>
+<ul>
+<li><strong>روش‌های دیگر هم ارزش دارند:</strong> به گفته‌ی منتقدان، پیمایش‌های خوب‌طراحی‌شده و داده‌های غیرآزمایشی هم می‌توانند به همان اندازه آموزنده باشند</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل کتاب را مبنا نگذاشته‌ایم؛ این خلاصه بر معرفی ناشر، گفت‌وگو با نویسندگان و نقدهای منتشرشده تکیه دارد</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند پشت تصمیم‌های مالی آدم‌های کم‌درآمد چه منطقی هست</li>
+</ul>
+<ul>
+<li>مدیر برنامه‌های اجتماعی و خیریه که می‌خواهد اثر کارش را بسنجد</li>
+</ul>
+<ul>
+<li>کارآفرین و مدیر محصولی که با روش آزمودن و سنجیدن کار می‌کند</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> «اقتصاد فقیر» به ما یاد می‌دهد به‌جای شعار بزرگ، با فروتنی و دقت سراغ مسئله‌ها برویم. پیشرفت اغلب از جمع شدن صدها بهبود کوچک و آزموده ساخته می‌شود.</p>
+<p><strong>پرسش پایانی:</strong> کدام تصمیم مالی کوچک را می‌توانی این ماه به‌شکل یک آزمایش امتحان کنی و نتیجه‌اش را بسنجی؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-the-end-of-poverty.en.html">خلاصه کتاب «پایان فقر»</a></li><li><a href="book-thinking-fast-and-slow.en.html">خلاصه کتاب «تفکر، سریع و کند»</a></li><li><a href="lesson22.en.html">پول ماهانه‌ام کجا می‌رود؟</a></li><li><a href="lesson23.en.html">چقدر پول باید همیشه در دسترس باشد؟</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Poor_Economics" target="_blank" rel="noopener">Wikipedia: Poor Economics (bibliographic details)</a></li><li><a href="https://www.goldmansachs.com/pressroom/press-releases/2011/book-winner" target="_blank" rel="noopener">Goldman Sachs: FT and Goldman Sachs Business Book of the Year 2011 winner</a></li><li><a href="https://knowledge.wharton.upenn.edu/article/to-end-poverty-what-works-what-doesnt-and-why-a-conversation-with-the-authors-of-poor-economics/" target="_blank" rel="noopener">Knowledge at Wharton: a conversation with the authors of Poor Economics (2011)</a></li><li><a href="https://blogs.worldbank.org/impactevaluations/marrying-randomistas-with-regressionistas-a-review-of-ravallion-s-review-of-poor-economics" target="_blank" rel="noopener">World Bank, Development Impact: on Martin Ravallion's review of Poor Economics (2012)</a></li><li><a href="https://www.princeton.edu/~deaton/downloads/randomization-in-the-tropics-revisited.pdf" target="_blank" rel="noopener">Angus Deaton: Randomization in the tropics revisited (2020)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty</td></tr><tr><td>Authors</td><td>Abhijit Banerjee and Esther Duflo, economists at MIT</td></tr><tr><td>Publisher</td><td>PublicAffairs in the US; Random House in India</td></tr><tr><td>Published</td><td>2011</td></tr><tr><td>Length</td><td>About 320 pages</td></tr><tr><td>Award</td><td>Financial Times and Goldman Sachs Business Book of the Year, 2011</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Poverty is not one big problem with one recipe; it is hundreds of small problems, each of which can be understood, tested and made a little better.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record, a published interview with the authors and published reviews of the book. The ten lessons, the examples and the Ditoman's view section are ours, not the authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>For years the debate on poverty was stuck between two camps. One said large amounts of aid and big plans were needed. The other said aid does more harm than good and the market should be left to work.</p>
+<p>Banerjee and Duflo change the question. Instead of "is aid good or bad?" they ask: does this specific programme work for these specific people? To answer, they use field experiments with a control group, the same method medicine uses to test a drug.</p>
+<p>Eight years after the book came out, the two of them, together with Michael Kremer, won the 2019 Nobel Prize in economics.</p>
+<p>We picked it because it looks at people on low incomes with respect: as serious decision-makers choosing under hard conditions. That view also helps us understand our own money decisions.</p>
+<h3><span class="check-number">3.</span> Ten lessons from the book</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Break the big question down</strong></p>
+<p>The authors say "how do we end poverty?" is too big a question to have a precise answer. But questions like "how do we get more children vaccinated?" or "how do we get teachers to show up?" do have answers.</p>
+<p><strong>The takeaway:</strong> a problem broken into pieces becomes solvable; each small win builds the next step.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Testing beats guessing</strong></p>
+<p>The book's main method is the field experiment: a programme is run at random in some villages or families and the results are compared with the rest. That way you know the effect really comes from the programme.</p>
+<p><strong>The takeaway:</strong> before putting a lot of money behind an idea, try it on a small scale.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Food is not just calories</strong></p>
+<p>The book shows that even very poor people, when they have a little extra money, do not spend it all on more calories. Tastier food, family celebrations or a television matter to them too.</p>
+<p>The authors do not call this irrational; life for everyone is more than survival.</p>
+<p><strong>The takeaway:</strong> to understand other people's choices, first see their life through their own eyes.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Cheap prevention, little used</strong></p>
+<p>One of the book's puzzles is that cheap health tools, such as bed nets, chlorine for water or vaccines, are used less than expected, while people pay for more expensive cures.</p>
+<p>The authors' answer is that prevention's benefit is late and invisible, while its cost is today. A small incentive, such as a simple gift at vaccination, can change behaviour.</p>
+<p><strong>The takeaway:</strong> people underweight distant benefits; good design makes the right choice easy and immediate.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">Book summary: Thinking, Fast and Slow</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Going to school is not the same as learning</strong></p>
+<p>Many children go to school for years and still cannot read simple text well. The book sees one reason in curricula written for the strongest pupils, which leave the rest behind.</p>
+<p>Programmes that match teaching to each child's real level have, the authors say, done well.</p>
+<p><strong>The takeaway:</strong> in learning, start from where we really are, not where we are supposed to be.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Life without a safety net</strong></p>
+<p>People on low incomes live with big risks: illness, drought, losing work. Formal insurance rarely reaches them, so they insure themselves in costly ways: several jobs at once, help from relatives or extreme caution in business.</p>
+<p><strong>The takeaway:</strong> someone without a safety net cannot take productive risks; safety net first, boldness second.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson23.en.html" style="color:#57D9C7">How much money should always be within reach?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Microcredit helps, but it is no miracle</strong></p>
+<p>The book is realistic about microloans. They help families manage spending and sometimes start a small business, but the experimental evidence does not show them lifting most borrowers out of poverty.</p>
+<p><strong>The takeaway:</strong> do not spoil a good tool by promising more than it can do.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Saving is hard, and that is not people's fault</strong></p>
+<p>Saving on a small, irregular income is difficult: there is always a more urgent expense. The book describes simple tools that help people commit themselves, such as buying fertiliser early, right after harvest, while the money is in hand.</p>
+<p><strong>The takeaway:</strong> saving depends more on design than on willpower; make saving happen before spending.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.en.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Entrepreneurs out of necessity</strong></p>
+<p>Most <a class="xl" href="ai-small-business.en.html">small businesses</a> that people on low incomes start stay small. The authors say many of these entrepreneurs would prefer a steady job with a regular wage if they could find one.</p>
+<p><strong>The takeaway:</strong> a stable income is itself capital; it makes planning for the future possible.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Three obstacles: ideology, ignorance, inertia</strong></p>
+<p>The book says many programmes fail not for lack of money but because of three things: sweeping preconceptions, a lack of good information about how people really live, and carrying on with things only because they have always been done that way.</p>
+<p>The good news is that all three can be fixed, bit by bit, by measuring and revising.</p>
+<p><strong>The takeaway:</strong> improvement comes more from care with details than from revolutions in principle.</p>
+<h3><span class="check-number">4.</span> Five areas in one table</h3>
+<div class="tw"><table><tr><th>Area</th><th>The problem the book sees</th><th>The tested, promising path it describes</th></tr><tr><td>Health</td><td>Cheap prevention is underused</td><td>Small incentives and easy access</td></tr><tr><td>Schooling</td><td>The curriculum leaves weaker pupils behind</td><td>Teaching at the pupil's real level</td></tr><tr><td>Risk</td><td>Formal insurance does not reach people</td><td>A simple, reliable safety net</td></tr><tr><td>Credit</td><td>Microcredit does not work miracles</td><td>Realistic expectations of the tool</td></tr><tr><td>Saving</td><td>Urgent spending beats distant goals</td><td>Commitment tools and automatic saving</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what does this book offer us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
+<p>The most important thing we take from this book is the <strong>method</strong>. You do not need to be an economist to run a small experiment. A small business can try two prices, two ad texts or two sales approaches on two groups of customers and see which works better.</p>
+<p>Second, <strong>saving by design.</strong> When <a class="xl" href="lesson12.en.html">inflation</a> is high and urgent expenses are many, willpower is not enough. Setting aside a small share of income on payday itself is exactly the kind of commitment tool the book praises.</p>
+<p>Third, <strong>a safety net before risk.</strong> Before starting a business or changing jobs, an emergency fund of a few months lets us decide calmly.</p>
+<p>And fourth, <strong>respect for other people's choices.</strong> When someone's money behaviour looks irrational to us, there may be a reason we cannot yet see.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Experiments answer small questions:</strong> Martin Ravallion, a World Bank economist, argues in his review that the method suits testing small reforms but covers big questions, such as poverty traps or regional development programmes, less well</li>
+</ul>
+<ul>
+<li><strong>Generalising:</strong> Angus Deaton, winner of the 2015 Nobel in economics, points out that the result of an experiment in one village will not necessarily repeat elsewhere</li>
+</ul>
+<ul>
+<li><strong>Big structures fade from view:</strong> some critics say the focus on small fixes downplays the role of economic growth, industrialisation and large institutions in reducing poverty</li>
+</ul>
+<ul>
+<li><strong>Other methods count too:</strong> critics say well-designed surveys and non-experimental data can be just as informative</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text; this summary rests on the publisher's description, an interview with the authors and published reviews</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to understand the logic behind the money decisions of people on low incomes</li>
+</ul>
+<ul>
+<li>People running social programmes and charities who want to measure their impact</li>
+</ul>
+<ul>
+<li>Entrepreneurs and product managers who work by testing and measuring</li>
+</ul>
+<p><strong>Ditoman's bottom line:</strong> Poor Economics teaches us to approach problems with humility and care instead of big slogans. Progress is often built from hundreds of small, tested improvements added together.</p>
+<p><strong>A closing question:</strong> which small money decision could you run as an experiment this month, and measure the result?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="book-the-end-of-poverty.en.html">Book summary: The End of Poverty</a></li><li><a href="book-thinking-fast-and-slow.en.html">Book summary: Thinking, Fast and Slow</a></li><li><a href="lesson22.en.html">Where does my monthly money go?</a></li><li><a href="lesson23.en.html">How much money should always be within reach?</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://en.wikipedia.org/wiki/Poor_Economics" target="_blank" rel="noopener">Wikipedia: Poor Economics (bibliographic details)</a></li><li><a href="https://www.goldmansachs.com/pressroom/press-releases/2011/book-winner" target="_blank" rel="noopener">Goldman Sachs: FT and Goldman Sachs Business Book of the Year 2011 winner</a></li><li><a href="https://knowledge.wharton.upenn.edu/article/to-end-poverty-what-works-what-doesnt-and-why-a-conversation-with-the-authors-of-poor-economics/" target="_blank" rel="noopener">Knowledge at Wharton: a conversation with the authors of Poor Economics (2011)</a></li><li><a href="https://blogs.worldbank.org/impactevaluations/marrying-randomistas-with-regressionistas-a-review-of-ravallion-s-review-of-poor-economics" target="_blank" rel="noopener">World Bank, Development Impact: on Martin Ravallion's review of Poor Economics (2012)</a></li><li><a href="https://www.princeton.edu/~deaton/downloads/randomization-in-the-tropics-revisited.pdf" target="_blank" rel="noopener">Angus Deaton: Randomization in the tropics revisited (2020)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
