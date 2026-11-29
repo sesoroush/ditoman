@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Internet of Money | Ditoman</title>
+<meta name="description" content="Andreas Antonopoulos&#x27;s collected talks on why bitcoin is more than a currency: an open, permissionless network and a new chapter in money&#x27;s long history; with the criticisms and what has changed since" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-internet-of-money.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-internet-of-money.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-internet-of-money.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-internet-of-money.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: The Internet of Money | Ditoman" />
+<meta property="og:description" content="Andreas Antonopoulos&#x27;s collected talks on why bitcoin is more than a currency: an open, permissionless network and a new chapter in money&#x27;s long history; with the criticisms and what has changed since" />
+<meta property="og:url" content="https://ditoman.com/book-the-internet-of-money.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-the-internet-of-money.en.html#page",
+   "url": "https://ditoman.com/book-the-internet-of-money.en.html",
+   "name": "Book Summary: The Internet of Money | Ditoman",
+   "description": "Andreas Antonopoulos's collected talks on why bitcoin is more than a currency: an open, permissionless network and a new chapter in money's long history; with the criticisms and what has changed since",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: The Internet of Money",
+     "item": "https://ditoman.com/book-the-internet-of-money.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-internet-of-money/card.webp" srcset="social/book-the-internet-of-money/card.webp 900w, social/book-the-internet-of-money/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Internet of Money" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-internet-of-money/en-card.webp" srcset="social/book-the-internet-of-money/en-card.webp 900w, social/book-the-internet-of-money/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Internet of Money" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اینترنت پول»؛ ده درس درباره‌ی پولی که مثل اینترنت کار می‌کند</h1>
+<h1 lang="en">Book summary: The Internet of Money, ten lessons on money that works like the internet</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">مجموعه‌ی سخنرانی‌های آندریاس آنتونوپولوس درباره‌ی اینکه چرا بیت‌کوین بیش از یک ارز است: شبکه‌ای باز، بی‌نیاز از اجازه و تازه در تاریخ طولانی پول؛ همراه با نقدها و آنچه از ۲۰۱۶ تا امروز تغییر کرده است.</p>
+<p class="subtitle" lang="en">Andreas Antonopoulos's collected talks on why bitcoin is more than a currency: an open, permissionless network and a new chapter in money's long history; with the criticisms and what has changed since 2016.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۶</b><b lang="en">2016</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۱ سخنرانی</b><b lang="en">11 talks</b><span lang="fa">محتوای جلد اول</span><span lang="en">in volume one</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Internet of Money: A collection of talks</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اینترنت پول؛ مجموعه‌ای از سخنرانی‌ها</td></tr><tr><td>نویسنده</td><td>آندریاس آنتونوپولوس؛ نویسنده‌ی کتاب فنی Mastering Bitcoin</td></tr><tr><td>ناشر</td><td>Merkle Bloom، نشر مستقل خود نویسنده</td></tr><tr><td>انتشار</td><td>۲۰۱۶؛ جلد دوم ۲۰۱۷ و بعد جلد سوم</td></tr><tr><td>حجم</td><td>حدود ۱۵۰ صفحه، یازده سخنرانی</td></tr><tr><td>موضوع</td><td>چرا <a class="xl" href="lesson03.html">بیت‌کوین</a> بیش از یک ارز است و پول باز چه چیزی را عوض می‌کند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> بیت‌کوین را نباید فقط با قیمتش سنجید؛ مهم‌تر از آن، شبکه‌ای است که هر کسی بدون اجازه‌ی کسی می‌تواند به آن وصل شود و رویش چیز تازه بسازد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست سخنرانی‌های جلد اول، ویدیوهای عمومی همین سخنرانی‌ها و نقدهای منتشرشده درباره‌ی کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>آندریاس آنتونوپولوس از چهره‌های شناخته‌شده‌ی آموزش بیت‌کوین است. او بین سال‌های ۲۰۱۵ و ۲۰۱۶ در شهرهای مختلف برای مخاطب عام سخنرانی کرد. این کتاب، متن ویرایش‌شده‌ی یازده سخنرانی از همان دوره است.</p>
+<p>کتاب فنی نیست. فرمول و کد ندارد. بیشتر درباره‌ی «چرا» است تا «چطور»: چرا یک پول باز اهمیت دارد، برای چه کسانی و چه چیزی را در تاریخ پول عوض می‌کند.</p>
+<p>سراغش رفتیم چون نگاه طرفداران اولیه‌ی بیت‌کوین را از زبان خودشان و بی‌واسطه می‌گوید. برای فهمیدن یک فناوری، دانستن انگیزه‌ی سازندگان و مدافعانش لازم است؛ حتی اگر در پایان با همه‌ی آن موافق نباشیم.</p>
+<h3><span class="check-number">3.</span> ده درس درباره‌ی پولی که مثل اینترنت کار می‌کند</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی موضوع‌های اصلی سخنرانی‌هاست، نه نقل مستقیم از کتاب.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. بیت‌کوین شبکه است، نه فقط ارز</strong></p>
+<p>بیشتر خبرها درباره‌ی <a class="xl" href="prices.html">قیمت بیت‌کوین</a> است. نویسنده می‌گوید این نگاه، اصل ماجرا را نمی‌بیند. بیت‌کوین پیش از هر چیز یک شبکه است؛ مثل اینترنت، که ارزش اصلی‌اش در وصل کردن آدم‌هاست.</p>
+<p>واحد پول بیت‌کوین فقط سوختی است که این شبکه را می‌چرخاند.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی فناوری تازه‌ای را می‌سنجیم، بپرسیم چه کاری را ممکن می‌کند، نه فقط قیمتش چند است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson03.en.html" style="color:#57D9C7">چرا بیت‌کوین ساخته شد</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. پول بارها شکل عوض کرده است</strong></p>
+<p>پول همیشه این شکلی نبوده است. از صدف و فلز تا اسکناس و کارت بانکی، هر نسل پول را با ابزار زمان خودش ساخته است.</p>
+<p>به نظر نویسنده، بیت‌کوین ادامه‌ی همین مسیر است: نخستین پولی که برای دنیای شبکه ساخته شده، نه پولی قدیمی که روی شبکه گذاشته شده باشد.</p>
+<p><strong>نکته‌ی درس:</strong> هر چه امروز «طبیعی» به نظر می‌رسد، روزی خودش نوآوری بوده است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson13.en.html" style="color:#57D9C7">پول من کجاست؟ از حساب بانکی تا کیف پول دیجیتال</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. نوآوری بی‌اجازه</strong></p>
+<p>اینترنت از این رو رشد کرد که برای ساختن یک سایت یا برنامه از کسی اجازه نمی‌خواستی. نویسنده همین را مهم‌ترین ویژگی بیت‌کوین می‌داند: هر کسی می‌تواند کیف پول، سرویس یا کسب‌وکاری رویش بسازد.</p>
+<p>در نظام بانکی سنتی، تقریباً هر نوآوری باید از دروازه‌ی یک نهاد بگذرد.</p>
+<p><strong>نکته‌ی درس:</strong> هر جا ورود آزاد است، نوآوری سریع‌تر است؛ و هر جا دروازه‌بان هست، کندتر.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. «شبکه‌ی گنگ»، لبه‌های هوشمند</strong></p>
+<p>نویسنده از ایده‌ای در طراحی اینترنت کمک می‌گیرد: شبکه‌ای که در مرکزش ساده و «گنگ» است و کار هوشمند را به لبه‌ها می‌سپارد، جا را برای خلاقیت باز می‌گذارد.</p>
+<p>شبکه‌ی بیت‌کوین هم فقط یک کار را خوب انجام می‌دهد: ثبت تراکنش‌ها. باقی کارها را سازندگانِ لبه‌ها می‌سازند.</p>
+<p><strong>نکته‌ی درس:</strong> پایه‌ی ساده و محکم، از پایه‌ی پیچیده و همه‌کاره بیشتر دوام می‌آورد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson27.en.html" style="color:#57D9C7">چه کسی بلاکچین را اداره می‌کند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. اعتماد به قاعده، نه به واسطه</strong></p>
+<p>در پول سنتی به بانک و نهاد ناظر اعتماد می‌کنیم. در بیت‌کوین، به گفته‌ی نویسنده، اعتماد به قاعده‌هایی است که همه می‌توانند ببینند و بررسی کنند.</p>
+<p>این اعتماد را حذف نمی‌کند؛ جای آن را عوض می‌کند. از اعتماد به یک نهاد، به اعتماد به یک نظام باز و قابل‌بررسی.</p>
+<p><strong>نکته‌ی درس:</strong> بپرسیم در هر نظامی دقیقاً به چه چیزی اعتماد می‌کنیم و چرا.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. حریم خصوصی بخشی از آزادی مالی است</strong></p>
+<p>یکی از سخنرانی‌ها درباره‌ی هویت، نظارت و پول است. نویسنده می‌گوید پول دیجیتال سنتی هر خرید ما را ثبت می‌کند و این داده می‌تواند علیه صاحبش به کار برود.</p>
+<p>در عین حال باید دانست تراکنش‌های بیت‌کوین در دفتری عمومی ثبت می‌شوند. یعنی بیت‌کوین ناشناس کامل نیست و حفظ حریم خصوصی در آن به رفتار کاربر هم بستگی دارد.</p>
+<p><strong>نکته‌ی درس:</strong> حریم خصوصی هم مثل امنیت، مهارتی است که باید یاد گرفت.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson16.en.html" style="color:#57D9C7">آدرس، شبکه، کارمزد: یک تراکنش کریپتویی چطور کار می‌کند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. آنان که بیرون مانده‌اند، زودتر می‌آیند</strong></p>
+<p>نویسنده بارها به این نکته برمی‌گردد که میلیاردها نفر در جهان به خدمات بانکی خوب دسترسی ندارند. به نظر او پول باز برای همین گروه‌ها معنای بیشتری دارد تا برای کسی که بانک خوبی در دسترس دارد.</p>
+<p>نمونه‌هایش: کارگری که برای خانواده‌اش در کشور دیگر پول می‌فرستد، یا کسی که در اقتصادی با <a class="xl" href="lesson12.html">تورم</a> بالا زندگی می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> ارزش یک فناوری برای همه یکسان نیست؛ بپرسیم برای چه کسی بیشترین فرق را می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson15.en.html" style="color:#57D9C7">چرا فرستادن پول به یک کشور دیگر هنوز سخت و گران است؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. وارونگی زیرساخت</strong></p>
+<p>یک سخنرانی درباره‌ی الگویی تکرارشونده است. فناوری تازه اول روی زیرساخت قدیمی سوار می‌شود؛ مثل اینترنت که اول روی خط تلفن می‌آمد. بعد روزی می‌رسد که جای دو تا عوض می‌شود و تلفن روی اینترنت کار می‌کند.</p>
+<p>نویسنده انتظار دارد پول هم همین مسیر را برود: امروز بیت‌کوین را با پول بانکی می‌خریم، اما شاید روزی خدمات مالی روی شبکه‌های باز ساخته شوند.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری‌های بزرگ اول کوچک و حاشیه‌ای به نظر می‌رسند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. پول مثل زبان؛ آینده‌ی چندارزی</strong></p>
+<p>نویسنده پول را به زبان تشبیه می‌کند: وسیله‌ای برای گفت‌وگوی ارزش بین آدم‌ها. همان‌طور که مردم چند زبان می‌دانند، شاید در آینده هم با چند پول کار کنند و نرم‌افزار بین آن‌ها ترجمه کند.</p>
+<p><strong>نکته‌ی درس:</strong> آینده‌ی پول احتمالاً یک برنده‌ی تنها ندارد؛ آشنایی با چند نظام، مهارت این دوره است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson29.en.html" style="color:#57D9C7">کوین و توکن چه فرقی دارند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. بحران‌های رشد، پایان کار نیستند</strong></p>
+<p>آخرین سخنرانی جلد اول به بحث داغ آن سال‌ها می‌پردازد: آیا بیت‌کوین می‌تواند بزرگ شود؟ نویسنده می‌گوید شبکه‌های باز بارها با «شکست در مقیاس» روبه‌رو شده‌اند و هر بار راه تازه‌ای پیدا کرده‌اند؛ اینترنت هم همین‌طور بود.</p>
+<p>این بحث در ۲۰۱۷ به یکی از بزرگ‌ترین اختلاف‌ها در جامعه‌ی بیت‌کوین تبدیل شد.</p>
+<p><strong>نکته‌ی درس:</strong> هر نظام بازی که رشد می‌کند، دیر یا زود با محدودیت‌هایش روبه‌رو می‌شود؛ مهم، شیوه‌ی حل اختلاف است.</p>
+<h3><span class="check-number">4.</span> پول سنتی و پول باز در یک جدول</h3>
+<div class="tw"><table><tr><th>ویژگی</th><th>پول سنتی، به روایت کتاب</th><th>شبکه‌ی باز، به روایت کتاب</th></tr><tr><td>ورود</td><td>با اجازه‌ی بانک و نهاد ناظر</td><td>آزاد برای هر کسی</td></tr><tr><td>اعتماد</td><td>به نهاد واسطه</td><td>به قاعده‌های باز و قابل‌بررسی</td></tr><tr><td>نوآوری</td><td>از دروازه‌ی نهادها</td><td>بی‌اجازه، از لبه‌ها</td></tr><tr><td>مرز</td><td>محدود به کشور و شبکه‌ی بانکی</td><td>جهانی</td></tr><tr><td>حریم خصوصی</td><td>داده نزد واسطه</td><td>دفتر عمومی؛ وابسته به رفتار کاربر</td></tr><tr><td>مسئولیت</td><td>بخشی با بانک</td><td>تقریباً همه با خود کاربر</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>مهم‌ترین چیزی که از این کتاب می‌شود برداشت، یک عادت فکری است: پشت قیمت، کارکرد را ببینیم. هر فناوری تازه را می‌شود با این پرسش سنجید که چه کاری را ممکن می‌کند و برای چه کسی.</p>
+<p>برای خواننده‌ی ایرانی، چند موضوع کتاب ملموس است: سختی پرداخت بین‌المللی، کار با مشتری خارجی و نگه‌داشتن ارزش پس‌انداز. اما همین‌جا یک نکته‌ی مهم هست: پول باز یعنی مسئولیت با خود کاربر. کلید گم‌شده برنمی‌گردد و کلاهبرداری در این فضا کم نیست.</p>
+<p>پس مهارت، پیش از هر چیز است: شناختن کیف پول، شبکه، کارمزد و امنیت، و آشنایی با قوانین کشور خودمان. <a class="xl" href="remote-income-from-iran.html">فریلنسری</a> که این‌ها را بلد است، تصمیم آگاهانه‌تری می‌گیرد؛ چه از این ابزارها استفاده کند و چه نکند.</p>
+<p>و درس آخر، فروتنی در پیش‌بینی است. این سخنرانی‌ها مال ۲۰۱۶ است و از آن زمان بسیاری چیزها عوض شده است. ما هم با هم دنبال می‌کنیم که کدام ایده‌ها ماند و کدام نه.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson18.en.html" style="color:#57D9C7">طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>خوش‌بینی بیش از اندازه:</strong> منتقدان، از جمله کرت واکرت در نقدی در CoinGeek در ۲۰۲۳، کتاب را بیش از حد آرمان‌گرا می‌دانند و می‌گویند برخی پیش‌بینی‌هایش درست از آب درنیامد. این منتقد خود از طرفداران شاخه‌ی رقیب بیت‌کوین است</li>
+</ul>
+<ul>
+<li><strong>کتاب مدافع است، نه بی‌طرف:</strong> این‌ها سخنرانی‌های یک مدافع پرشور است. هزینه‌ها و خطرها، مثل نوسان شدید قیمت، کلاهبرداری و مصرف انرژی، کمتر از فرصت‌ها در آن جا گرفته است</li>
+</ul>
+<ul>
+<li><strong>تکرار:</strong> چون کتاب از سخنرانی‌های جداگانه ساخته شده، چند ایده در فصل‌های مختلف تکرار می‌شود</li>
+</ul>
+<ul>
+<li><strong>تاریخ‌دار بودن:</strong> کتاب پیش از اختلاف مقیاس‌پذیری ۲۰۱۷، رشد <a class="xl" href="lesson11.html">استیبل‌کوین‌ها</a> و ورود نهادهای مالی بزرگ به این بازار نوشته شده است. ایده‌ی «شبکه‌ی باز» هنوز پابرجاست، اما تصویر بازار امروز بسیار متفاوت است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما فهرست سخنرانی‌ها، معرفی ناشر، ویدیوهای عمومی سخنرانی‌ها و نقدها را مبنا گذاشته‌ایم، نه متن کامل کتاب را</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند طرفداران اولیه‌ی بیت‌کوین چرا به آن دل بستند، بی‌آنکه وارد جزئیات فنی شود</li>
+</ul>
+<ul>
+<li>دانشجو و علاقه‌مند فناوری که دنبال پیوند بین تاریخ اینترنت و تاریخ پول است</li>
+</ul>
+<ul>
+<li>کسی که پیش از هر تصمیمی، می‌خواهد پرسش‌های درست را بشناسد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> «اینترنت پول» کتابی درباره‌ی قیمت نیست؛ درباره‌ی ایده‌ی پول باز است. ایده‌ای که ارزش فکر کردن دارد، به شرط آنکه کنارش نقدها، خطرها و مسئولیت شخصی را هم ببینیم.</p>
+<p><strong>پرسش پایانی:</strong> اگر پول هم مثل اینترنت برای همه باز باشد، به نظرت بزرگ‌ترین فرصت و بزرگ‌ترین خطرش برای زندگی کاری تو چیست؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson03.en.html">چرا بیت‌کوین ساخته شد</a></li><li><a href="lesson27.en.html">چه کسی بلاکچین را اداره می‌کند؟</a></li><li><a href="lesson17.en.html">چطور پول دیجیتالمان را از دست ندهیم؟</a></li><li><a href="book-the-ascent-of-money.en.html">خلاصه کتاب «صعود پول»</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://bookshop.org/a/14514/9781537000459" target="_blank" rel="noopener">Bookshop.org: The Internet of Money, a collection of talks (2016 paperback record)</a></li><li><a href="https://archive.org/details/TheInternetOfMoney-Volume1" target="_blank" rel="noopener">Internet Archive: The Internet of Money, Volume 1, list of talks</a></li><li><a href="https://openlibrary.org/works/OL20727683W" target="_blank" rel="noopener">Open Library: The Internet of Money, Volume Two (Merkle Bloom, 2017)</a></li><li><a href="https://coingeek.com/the-internet-of-money-review-7-years-later/" target="_blank" rel="noopener">CoinGeek: The Internet of Money review, 7 years later (2023)</a></li><li><a href="https://theobjectivestandard.com/p/the-internet-of-money-by-andreas-m-antonopoulos" target="_blank" rel="noopener">The Objective Standard: review of The Internet of Money (2017)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Internet of Money: A collection of talks</td></tr><tr><td>Author</td><td>Andreas M. Antonopoulos; author of the technical book Mastering Bitcoin</td></tr><tr><td>Publisher</td><td>Merkle Bloom, the author's own imprint</td></tr><tr><td>Published</td><td>2016; Volume Two in 2017, later a Volume Three</td></tr><tr><td>Length</td><td>About 150 pages, eleven talks</td></tr><tr><td>Subject</td><td>Why bitcoin is more than a currency, and what open money changes</td></tr></table></div>
+<p><strong>The idea in one line:</strong> bitcoin should not be judged by its price alone; more important is a network anyone can join and build on without asking anyone's permission.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the list of talks in volume one, the public videos of those talks and published reviews of the book. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Andreas Antonopoulos is one of the best-known teachers of bitcoin. In 2015 and 2016 he gave talks for general audiences in many cities. This book is the edited text of eleven talks from that period.</p>
+<p>It is not a technical book. There are no formulas and no code. It is more about "why" than "how": why open money matters, for whom, and what it changes in the history of money.</p>
+<p>We picked it because it gives the view of bitcoin's early advocates in their own words. To understand a technology you need to know the motives of the people who built and defended it, even if in the end we do not agree with all of it.</p>
+<h3><span class="check-number">3.</span> Ten lessons on money that works like the internet</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the main themes of the talks, not quotations from the book.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Bitcoin is a network, not just a currency</strong></p>
+<p>Most news about bitcoin is about its price. The author says this view misses the point. Bitcoin is first of all a network; like the internet, its main value lies in connecting people.</p>
+<p>The bitcoin unit is only the fuel that keeps this network running.</p>
+<p><strong>The takeaway:</strong> when we judge a new technology, ask what it makes possible, not only what it costs.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson03.en.html" style="color:#57D9C7">Why Bitcoin was created</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Money has changed shape many times</strong></p>
+<p>Money has not always looked like this. From shells and metal to banknotes and bank cards, each generation has built money with the tools of its time.</p>
+<p>In the author's view, bitcoin continues that path: the first money built for a networked world, rather than old money placed on a network.</p>
+<p><strong>The takeaway:</strong> whatever looks "natural" today was once an innovation itself.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson13.en.html" style="color:#57D9C7">Where is my money? From bank account to digital wallet</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Permissionless innovation</strong></p>
+<p>The internet grew because you did not need anyone's permission to build a site or an app. The author sees the same as bitcoin's most important feature: anyone can build a wallet, a service or a business on it.</p>
+<p>In the traditional banking system, almost every innovation has to pass through an institution's gate.</p>
+<p><strong>The takeaway:</strong> where entry is free, innovation is faster; where there is a gatekeeper, it is slower.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. A "dumb network" with smart edges</strong></p>
+<p>The author borrows an idea from the design of the internet: a network that is simple, or "dumb", at its centre and leaves the clever work to the edges leaves room for creativity.</p>
+<p>The bitcoin network does one job well: recording transactions. Everything else is built by those at the edges.</p>
+<p><strong>The takeaway:</strong> a simple, solid base outlasts a complex base that tries to do everything.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson27.en.html" style="color:#57D9C7">Who runs a blockchain?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Trust in rules, not in middlemen</strong></p>
+<p>With traditional money we trust a bank and a regulator. With bitcoin, the author says, the trust is in rules that everyone can see and check.</p>
+<p>This does not remove trust; it moves it. From trust in one institution to trust in an open system that can be checked.</p>
+<p><strong>The takeaway:</strong> ask what exactly we are trusting in any system, and why.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Privacy is part of financial freedom</strong></p>
+<p>One talk is about identity, surveillance and money. The author argues that traditional digital money records every purchase, and that this data can be used against its owner.</p>
+<p>At the same time, bitcoin transactions are recorded on a public ledger. Bitcoin is not fully anonymous, and keeping privacy in it also depends on how the user behaves.</p>
+<p><strong>The takeaway:</strong> privacy, like security, is a skill to be learned.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson16.en.html" style="color:#57D9C7">Address, network, fee: how a crypto transaction works</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Those left outside come first</strong></p>
+<p>The author returns again and again to the billions of people without access to good banking. In his view open money means more to them than to someone who already has a good bank.</p>
+<p>His examples: a worker sending money to family in another country, or someone living in an economy with high <a class="xl" href="lesson12.en.html">inflation</a>.</p>
+<p><strong>The takeaway:</strong> a technology is not worth the same to everyone; ask for whom it makes the biggest difference.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson15.en.html" style="color:#57D9C7">Why is sending money abroad still slow and expensive?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. The infrastructure inversion</strong></p>
+<p>One talk describes a repeating pattern. A new technology first rides on the old infrastructure, as the internet once came over telephone lines. Then a day comes when the two swap places and the telephone runs over the internet.</p>
+<p>The author expects money to follow the same path: today we buy bitcoin with bank money, but one day financial services may be built on open networks.</p>
+<p><strong>The takeaway:</strong> big technologies look small and marginal at first.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Money as language, a multi-currency future</strong></p>
+<p>The author compares money to language: a way for people to communicate value. Just as people speak several languages, in future they may use several moneys, with software translating between them.</p>
+<p><strong>The takeaway:</strong> the future of money probably has no single winner; knowing several systems is a skill of this era.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson29.en.html" style="color:#57D9C7">What is the difference between a coin and a token?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Growing pains are not the end</strong></p>
+<p>The last talk of volume one takes on the hot debate of those years: can bitcoin grow? The author says open networks have faced "failing to scale" many times and each time found a new way; the internet did too.</p>
+<p>In 2017 this debate became one of the biggest splits in the bitcoin community.</p>
+<p><strong>The takeaway:</strong> every open system that grows meets its limits sooner or later; what matters is how disagreements are settled.</p>
+<h3><span class="check-number">4.</span> Traditional money and open money in one table</h3>
+<div class="tw"><table><tr><th>Feature</th><th>Traditional money, as the book tells it</th><th>Open network, as the book tells it</th></tr><tr><td>Entry</td><td>With a bank's and a regulator's permission</td><td>Open to anyone</td></tr><tr><td>Trust</td><td>In the middleman</td><td>In open rules that can be checked</td></tr><tr><td>Innovation</td><td>Through institutions' gates</td><td>Permissionless, at the edges</td></tr><tr><td>Borders</td><td>Limited to a country and its banks</td><td>Global</td></tr><tr><td>Privacy</td><td>Data held by the middleman</td><td>Public ledger; depends on the user</td></tr><tr><td>Responsibility</td><td>Partly with the bank</td><td>Almost all with the user</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>The most useful thing to take from this book is a habit of thought: look past the price to the function. Any new technology can be tested by asking what it makes possible, and for whom.</p>
+<p>For an Iranian reader several of the book's themes are close to home: the difficulty of international payments, working with foreign clients and keeping the value of savings. But there is an important point here: open money means the responsibility is the user's. A lost key does not come back, and scams in this space are not rare.</p>
+<p>So skill comes first: understanding wallets, networks, fees and security, and knowing our own country's rules. A freelancer who knows these makes a better-informed decision, whether they use these tools or not.</p>
+<p>And the last lesson is humility about forecasts. These talks are from 2016, and much has changed since then. We follow together which ideas lasted and which did not.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson18.en.html" style="color:#57D9C7">Gold, dollars or bitcoin: how do they differ for saving?</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Too much optimism:</strong> critics, including Kurt Wuckert in a 2023 CoinGeek review, find the book too idealistic and say some of its forecasts did not come true. That critic himself supports a rival branch of bitcoin</li>
+</ul>
+<ul>
+<li><strong>An advocate's book, not a neutral one:</strong> these are the talks of a passionate advocate. Costs and risks, such as sharp price swings, scams and energy use, get less room than the opportunities</li>
+</ul>
+<ul>
+<li><strong>Repetition:</strong> because the book is built from separate talks, some ideas recur across chapters</li>
+</ul>
+<ul>
+<li><strong>Dated:</strong> the book was written before the 2017 scaling split, the rise of <a class="xl" href="lesson11.en.html">stablecoins</a> and the arrival of large financial institutions in this market. The open-network idea still stands, but today's market looks very different</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the list of talks, the publisher's description, the public videos of the talks and reviews, not the full text of the book</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to know why bitcoin's early advocates believed in it, without the technical detail</li>
+</ul>
+<ul>
+<li>Students and technology readers looking for the link between the history of the internet and the history of money</li>
+</ul>
+<ul>
+<li>Anyone who, before any decision, wants to know the right questions</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> The Internet of Money is not a book about price; it is about the idea of open money. The idea is worth thinking about, provided we also see the criticisms, the risks and the personal responsibility beside it.</p>
+<p><strong>A closing question:</strong> if money were as open to everyone as the internet, what would be the biggest opportunity and the biggest risk for your working life?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson03.en.html">Why Bitcoin was created</a></li><li><a href="lesson27.en.html">Who runs a blockchain?</a></li><li><a href="lesson17.en.html">How not to lose your digital money</a></li><li><a href="book-the-ascent-of-money.en.html">Book summary: The Ascent of Money</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://bookshop.org/a/14514/9781537000459" target="_blank" rel="noopener">Bookshop.org: The Internet of Money, a collection of talks (2016 paperback record)</a></li><li><a href="https://archive.org/details/TheInternetOfMoney-Volume1" target="_blank" rel="noopener">Internet Archive: The Internet of Money, Volume 1, list of talks</a></li><li><a href="https://openlibrary.org/works/OL20727683W" target="_blank" rel="noopener">Open Library: The Internet of Money, Volume Two (Merkle Bloom, 2017)</a></li><li><a href="https://coingeek.com/the-internet-of-money-review-7-years-later/" target="_blank" rel="noopener">CoinGeek: The Internet of Money review, 7 years later (2023)</a></li><li><a href="https://theobjectivestandard.com/p/the-internet-of-money-by-andreas-m-antonopoulos" target="_blank" rel="noopener">The Objective Standard: review of The Internet of Money (2017)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
