@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Options, Futures, and Other Derivatives | خلاصه کتاب اختیار معامله، آتی‌ها و سایر مشتقات | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از کتاب Options, Futures, and Other Derivatives جان هال: آتی، اختیار معامله، سوآپ، پوشش ریسک و ده درس به زبان ساده. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-options-futures-and-other-derivatives.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-options-futures-and-other-derivatives.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-options-futures-and-other-derivatives.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-options-futures-and-other-derivatives/card.webp" srcset="social/book-options-futures-and-other-derivatives/card.webp 900w, social/book-options-futures-and-other-derivatives/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Options, Futures, and Other Derivatives" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-options-futures-and-other-derivatives/en-card.webp" srcset="social/book-options-futures-and-other-derivatives/en-card.webp 900w, social/book-options-futures-and-other-derivatives/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Options, Futures, and Other Derivatives" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اختیار معامله، آتی‌ها و سایر مشتقات»؛ ده درس به زبان ساده</h1>
+<h1 lang="en">Book summary: Options, Futures, and Other Derivatives, ten lessons in plain words</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب درسی مشهور جان هال درباره‌ی قرارداد آتی، اختیار معامله، سوآپ، پوشش ریسک و قیمت‌گذاری؛ بدون فرمول و با مثال‌های روزمره.</p>
+<p class="subtitle" lang="en">John Hull's well-known textbook on futures, options, swaps, hedging and pricing, explained without formulas and with everyday examples.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹۸۹</b><b lang="en">1989</b><span lang="fa">نخستین چاپ</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">ویراست ۱۱</b><b lang="en">11th ed.</b><span lang="fa">آخرین ویراست، ۲۰۲۱</span><span lang="en">latest edition, 2021</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Options, Futures, and Other Derivatives</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اختیار معامله، آتی‌ها و سایر مشتقات</td></tr><tr><td>نویسنده</td><td>جان هال، استاد مالی در دانشکده‌ی مدیریت روتمن، دانشگاه تورنتو</td></tr><tr><td>ناشر</td><td>Pearson</td></tr><tr><td>نخستین چاپ</td><td>۱۹۸۹</td></tr><tr><td>آخرین ویراست</td><td>ویراست یازدهم، ۲۰۲۱</td></tr><tr><td>ساختار</td><td>۳۷ فصل، از بازار آتی تا مدل‌های نرخ بهره و درس‌های شکست‌ها</td></tr><tr><td>موضوع</td><td>ابزارهای مشتقه چه هستند، چطور معامله می‌شوند و چطور قیمت‌گذاری می‌شوند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> مشتقه قراردادی است که ارزشش از چیز دیگری می‌آید؛ اگر بفهمیم چطور قیمت‌گذاری می‌شود، هم ابزار مدیریت ریسک را شناخته‌ایم و هم خطرش را.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست فصل‌های ویراست یازدهم، صفحه‌ی خود نویسنده درباره‌ی تغییرات این ویراست و نوشته‌های منتشرشده درباره‌ی کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>این کتاب سال‌هاست یکی از رایج‌ترین کتاب‌های درسی دوره‌های مشتقات و مهندسی مالی در دانشگاه‌ها و در میان کارشناسان بانک و بازار است. جان هال آن را نخستین بار در ۱۹۸۹ منتشر کرد و از آن زمان بارها به‌روزش کرده است.</p>
+<p>کتاب از ساده شروع می‌کند: قرارداد آتی چیست و چرا کشاورز یا شرکت هواپیمایی سراغش می‌رود. بعد به اختیار معامله، سوآپ، مدل‌های قیمت‌گذاری و مدیریت ریسک بانک‌ها می‌رسد.</p>
+<p>ویراست یازدهم کنار گذاشته شدن نرخ لایبور، مدل‌های تازه‌ی نوسان و ورود یادگیری ماشین به قیمت‌گذاری و پوشش ریسک را هم اضافه کرده است.</p>
+<p>سراغش رفتیم چون این ابزارها دیگر فقط مال وال‌استریت نیستند. بورس کالا، صندوق‌ها و بازارهای کریپتو هم پر از قرارداد آتی و اختیار معامله‌اند، و کسی که نمی‌شناسدشان راحت آسیب می‌بیند.</p>
+<blockquote>کتاب پر از ریاضی است. ما در این خلاصه فرمولی نمی‌آوریم و فقط ایده‌ها را با مثال‌های روزمره توضیح می‌دهیم.</blockquote>
+<h3><span class="check-number">3.</span> ده درس از کتاب</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی موضوع‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. مشتقه یعنی قراردادی درباره‌ی آینده</strong></p>
+<p>مشتقه ارزش مستقلی ندارد؛ ارزشش از چیز دیگری «مشتق» می‌شود: قیمت گندم، نفت، سهام، ارز یا نرخ بهره.</p>
+<p>ساده‌ترین مثالش قول‌وقراری است که امروز می‌گذاریم برای معامله‌ای در آینده، با قیمتی که از امروز معلوم است.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از هر چیز باید پرسید این قرارداد به چه چیزی بسته است و چه زمانی تسویه می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. پوشش ریسک، کاربرد اصلی</strong></p>
+<p>نانوایی را در نظر بگیرید که می‌ترسد قیمت آرد شش ماه دیگر بالا برود. اگر امروز قیمت خریدش را قفل کند، دیگر نگران نوسان نیست؛ هر چند اگر قیمت پایین بیاید، از ارزانی هم سودی نمی‌برد.</p>
+<p>کتاب فصل کاملی به همین «پوشش ریسک» دارد: هدف، حذف نااطمینانی است، نه سود بیشتر.</p>
+<p><strong>نکته‌ی درس:</strong> پوشش ریسک مثل بیمه است؛ هزینه‌ای می‌دهیم تا آرامش بخریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. همان ابزار، برای سفته‌بازی</strong></p>
+<p>همان قراردادی که نانوا برای آرامش می‌خرد، کس دیگری برای شرط بستن روی جهت قیمت می‌خرد. ابزار یکی است؛ نیت فرق دارد.</p>
+<p>وجود سفته‌باز بد نیست؛ اغلب طرف مقابل کسی است که می‌خواهد ریسکش را بفروشد. مشکل وقتی است که آدم ندانسته از پوشش ریسک به شرط‌بندی برسد.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از هر معامله‌ی مشتقه بپرسیم: من دارم ریسک کم می‌کنم یا ریسک اضافه؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. اهرم، دو لبه دارد</strong></p>
+<p>در بیشتر قراردادهای آتی فقط بخش کوچکی از ارزش معامله را به‌عنوان وجه تضمین می‌گذاریم. پس تغییر کوچک قیمت، اثر بزرگی بر پول ما دارد؛ در سود و در زیان.</p>
+<p>کتاب سازوکار «تسویه‌ی روزانه» و درخواست افزایش وجه تضمین را توضیح می‌دهد: اگر بازار برخلاف ما برود، باید همان روز پول بیشتری بگذاریم یا معامله بسته می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> اهرم سرعت را بالا می‌برد، اما ترمز را کوتاه می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson10.html" style="color:#57D9C7">چرا قیمت یک‌دفعه می‌ریزد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. قیمت منصفانه از «نبود سود بی‌ریسک» می‌آید</strong></p>
+<p>یکی از ایده‌های محوری کتاب این است: اگر دو راه به یک نتیجه‌ی قطعی برسند، باید یک قیمت داشته باشند. وگرنه کسی ارزان می‌خرد، گران می‌فروشد و بی‌ریسک سود می‌برد، و همین کار شکاف را می‌بندد.</p>
+<p>برای همین قیمت آتی با قیمت امروز، نرخ بهره و هزینه‌ی نگهداری کالا رابطه‌ی روشنی دارد.</p>
+<p><strong>نکته‌ی درس:</strong> در بازار کارا، سود بی‌ریسک دوام ندارد؛ اگر کسی وعده‌اش را می‌دهد، باید محتاط شد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. اختیار معامله یعنی حق، نه تعهد</strong></p>
+<p>خریدار اختیار خرید حق دارد کالایی را با قیمت معین بخرد، اما مجبور نیست. اگر قیمت به نفعش نشد، فقط پولی را که برای این حق داده از دست می‌دهد.</p>
+<p>این یعنی زیان خریدار محدود است و سودش می‌تواند بزرگ باشد. فروشنده‌ی همین اختیار، برعکس، مبلغ کمی می‌گیرد و ریسک بزرگی را می‌پذیرد.</p>
+<p><strong>نکته‌ی درس:</strong> در هر قرارداد اختیار، ببینیم کدام طرفیم: کسی که حق خریده یا کسی که تعهد داده.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. ارزش اختیار از نوسان می‌آید</strong></p>
+<p>هر چه قیمت دارایی پرنوسان‌تر باشد، احتمال اینکه اختیار معامله به سود برسد بیشتر است و پس گران‌تر است. زمان هم مهم است: اختیاری که مهلت بیشتری دارد، شانس بیشتری دارد.</p>
+<p>مدل مشهور بلک-شولز-مرتون و درخت‌های دوجمله‌ای که کتاب با حوصله توضیح می‌دهد، در اصل همین شهود را به عدد تبدیل می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> در اختیار معامله، ما در واقع روی میزان نااطمینانی قیمت می‌گذاریم، نه فقط روی جهتش.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. حساسیت‌ها را بشناسیم</strong></p>
+<p>کتاب چند عدد را معرفی می‌کند که با حروف یونانی نام‌گذاری شده‌اند. هر کدام یک پرسش ساده را جواب می‌دهد: اگر قیمت کمی تغییر کند، اگر یک روز بگذرد، یا اگر نوسان بیشتر شود، ارزش قرارداد چقدر عوض می‌شود؟</p>
+<p>معامله‌گران حرفه‌ای با همین اعداد ریسک خود را روزانه مدیریت می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> فقط سود و زیان امروز را نبینیم؛ بپرسیم موقعیت ما در برابر چه تغییری آسیب‌پذیر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. مدل‌ها ساده‌سازی‌اند</strong></p>
+<p>کتاب فصل‌هایی دارد درباره‌ی اینکه بازار واقعی با فرض‌های مدل‌ها نمی‌خواند: نوسان ثابت نیست، جهش‌های ناگهانی پیش می‌آید و حرکت‌های شدید بیشتر از آن رخ می‌دهد که مدل‌های ساده انتظار دارند.</p>
+<p>فصل‌های ارزش در معرض ریسک و ریسک اعتباری هم یادآوری می‌کنند که بحران ۲۰۰۷ و ۲۰۰۸ تا حدی از اعتماد بیش از حد به همین مدل‌ها آمد.</p>
+<p><strong>نکته‌ی درس:</strong> مدل نقشه است، نه خود زمین؛ کنارش همیشه حاشیه‌ی امنیت بگذاریم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-the-black-swan.html" style="color:#57D9C7">خلاصه کتاب «قوی سیاه»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. از شکست‌ها درس بگیریم</strong></p>
+<p>فصل آخر کتاب به زیان‌های بزرگ مشتقات در شرکت‌ها و بانک‌ها می‌پردازد. الگوی مشترک بیشتر آن‌ها ساده است: حد ریسک تعیین نشده بود یا رعایت نمی‌شد، یک نفر بی‌نظارت معامله می‌کرد، یا کسی ابزاری را خریده بود که نمی‌فهمید.</p>
+<p><strong>نکته‌ی درس:</strong> ابزار مالی خطرناک نیست؛ ابزاری که نمی‌فهمیم و حدی برایش نگذاشته‌ایم، خطرناک است.</p>
+<h3><span class="check-number">4.</span> ابزارهای اصلی در یک جدول</h3>
+<div class="tw"><table><tr><th>ابزار</th><th>به زبان ساده</th><th>کاربرد رایج</th></tr><tr><td>قرارداد سلف و آتی</td><td>قیمت امروز برای معامله‌ی فردا</td><td>قفل کردن قیمت کالا یا ارز</td></tr><tr><td>اختیار خرید</td><td>حق خریدن با قیمت معین</td><td>سود از بالا رفتن، با زیان محدود</td></tr><tr><td>اختیار فروش</td><td>حق فروختن با قیمت معین</td><td>بیمه کردن دارایی در برابر ریزش</td></tr><tr><td>سوآپ</td><td>تعویض دو جریان پرداخت</td><td>تبدیل نرخ بهره‌ی متغیر به ثابت</td></tr><tr><td>مشتقات اعتباری</td><td>بیمه در برابر نکول وام‌گیرنده</td><td>انتقال ریسک اعتباری</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>برای خواننده‌ی ایرانی، اولین فایده‌ی این کتاب شناختن زبان بازار است. قرارداد آتی سکه و کالا در بورس کالا، اختیار معامله در بازار سهام و قراردادهای دائمی در صرافی‌های کریپتو، همه از همین خانواده‌اند.</p>
+<p>دومین فایده برای کسب‌وکارهاست. تولیدکننده یا واردکننده‌ای که با نوسان نرخ ارز و قیمت مواد اولیه روبه‌رو است، با منطق پوشش ریسک می‌تواند برنامه‌ریزی آرام‌تری داشته باشد؛ حتی اگر ابزارش فقط یک قرارداد خرید پیش‌پرداخت با تأمین‌کننده باشد.</p>
+<p>سومین فایده، مهارت است. شناخت مشتقات و مدیریت ریسک از مهارت‌هایی است که بازار جهانی کار برایش ارزش قائل است؛ از بانک و بیمه تا شرکت‌های انرژی و فین‌تک.</p>
+<p>و مهم‌تر از همه، احتیاط. اگر یک چیز از این کتاب با خودمان ببریم، این است: معامله‌ی اهرمی بدون فهمیدن سازوکار تسویه و بدون حد زیان، راه سریع از دست دادن پس‌انداز است. ما با هم یاد می‌گیریم که ابزار را بفهمیم، نه اینکه دنبال سود سریع برویم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-against-the-gods.html" style="color:#57D9C7">خلاصه کتاب «در برابر خدایان»</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>برای مبتدی سنگین است:</strong> فصل‌های میانی و پایانی به ریاضی احتمال و حسابان تکیه دارند و بدون آن‌ها دنبال کردنشان سخت است. خود نویسنده کتاب ساده‌تری به نام Fundamentals of Futures and Options Markets هم دارد</li>
+</ul>
+<ul>
+<li><strong>تکیه بر مدل‌های کلاسیک:</strong> اسپن هاوگ و نسیم طالب در مقاله‌ای در ۲۰۱۱ استدلال کردند که معامله‌گران در عمل به قاعده‌های تجربی تکیه می‌کنند و آموزش دانشگاهی بیش از حد بر فرمول بلک-شولز-مرتون متمرکز است</li>
+</ul>
+<ul>
+<li><strong>نگاه بازار غربی:</strong> مثال‌ها و مقررات بیشتر از بازارهای آمریکا و اروپاست و بازارهای کوچک‌تر با نقدشوندگی کم در آن جای کمتری دارند</li>
+</ul>
+<ul>
+<li><strong>کریپتو در مرکز نیست:</strong> قراردادهای دائمی و مشتقات بازار کریپتو، که امروز حجم بزرگی دارند، موضوع اصلی کتاب نیستند؛ هر چند منطق آن‌ها همان است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما معرفی ناشر، فهرست فصل‌ها و صفحه‌ی نویسنده را مبنا گذاشته‌ایم، نه خواندن تک‌تک ۳۷ فصل را. این خلاصه جای خواندن کتاب و حل تمرین‌هایش را نمی‌گیرد</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>دانشجوی مالی، اقتصاد و مهندسی مالی که مرجع اصلی درس مشتقات را می‌خواهد</li>
+</ul>
+<ul>
+<li>کارشناس بانک، بیمه و بورس کالا که با پوشش ریسک سروکار دارد</li>
+</ul>
+<ul>
+<li>مدیر مالی شرکتی که با نوسان ارز و قیمت مواد اولیه روبه‌روست</li>
+</ul>
+<ul>
+<li>کسی که در بازار کریپتو قرارداد آتی می‌بیند و می‌خواهد پیش از هر کاری سازوکارش را بفهمد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> مشتقات نه جادو هستند و نه قمار ذاتی. ابزاری‌اند برای جابه‌جا کردن ریسک از کسی که نمی‌خواهدش به کسی که می‌پذیردش. این کتاب کمک می‌کند بفهمیم این جابه‌جایی چطور قیمت‌گذاری می‌شود و کجا می‌شکند.</p>
+<p><strong>پرسش پایانی:</strong> در کار یا زندگی خودت، کدام نوسان قیمت بیشترین نگرانی را می‌سازد، و آیا راهی برای قفل کردن بخشی از آن داری؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson10.html">چرا قیمت یک‌دفعه می‌ریزد؟</a></li><li><a href="book-against-the-gods.html">خلاصه کتاب «در برابر خدایان»</a></li><li><a href="book-the-black-swan.html">خلاصه کتاب «قوی سیاه»</a></li><li><a href="book-investments.html">خلاصه کتاب «سرمایه‌گذاری‌ها»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917" target="_blank" rel="noopener">Pearson: Options, Futures, and Other Derivatives, 11th edition (publisher page and contents)</a></li><li><a href="https://www-2.rotman.utoronto.ca/~hull/ofodnew/index.html" target="_blank" rel="noopener">John Hull, University of Toronto: what is new in the 11th edition</a></li><li><a href="https://eld.bl.uk/catalog/020294536" target="_blank" rel="noopener">British Library: catalogue record of the 11th edition</a></li><li><a href="https://doi.org/10.1016/j.jebo.2010.09.013" target="_blank" rel="noopener">Haug and Taleb: Option traders use (very) sophisticated heuristics, never the Black–Scholes–Merton formula (2011)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۹ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Options, Futures, and Other Derivatives</td></tr><tr><td>Author</td><td>John C. Hull, professor of finance at the Rotman School of Management, University of Toronto</td></tr><tr><td>Publisher</td><td>Pearson</td></tr><tr><td>First edition</td><td>1989</td></tr><tr><td>Latest edition</td><td>11th edition, 2021</td></tr><tr><td>Structure</td><td>37 chapters, from futures markets to interest-rate models and the lessons of famous losses</td></tr><tr><td>Subject</td><td>What derivatives are, how they trade and how they are priced</td></tr></table></div>
+<p><strong>The idea in one line:</strong> a derivative is a contract whose value comes from something else; understand how it is priced and you know both a tool for managing risk and its dangers.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the chapter list of the eleventh edition, the author's own page on what changed in it, and published writing about the book. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>For years this has been one of the most widely used textbooks in university derivatives and financial-engineering courses, and among bank and market professionals. John Hull first published it in 1989 and has updated it many times since.</p>
+<p>It starts simply: what a futures contract is, and why a farmer or an airline would use one. Then it moves on to options, swaps, pricing models and how banks manage risk.</p>
+<p>The eleventh edition adds the move away from LIBOR, new volatility models and the arrival of machine learning in pricing and hedging.</p>
+<p>We picked it because these tools no longer belong to Wall Street alone. Commodity exchanges, funds and crypto markets are full of futures and options, and people who do not understand them get hurt easily.</p>
+<blockquote>The book is full of mathematics. In this summary we use no formulas and explain the ideas with everyday examples.</blockquote>
+<h3><span class="check-number">3.</span> Ten lessons from the book</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main topics, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. A derivative is a contract about the future</strong></p>
+<p>A derivative has no value of its own; its value is derived from something else: the price of wheat, oil, a share, a currency or an interest rate.</p>
+<p>The simplest example is an agreement made today for a trade in the future, at a price fixed today.</p>
+<p><strong>The takeaway:</strong> first ask what the contract is tied to and when it settles.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Hedging, the main use</strong></p>
+<p>Picture a bakery afraid that the price of flour will rise in six months. If it locks in its purchase price today, it no longer worries about swings, though if the price falls it does not benefit either.</p>
+<p>The book has a full chapter on hedging: the aim is to remove uncertainty, not to earn more.</p>
+<p><strong>The takeaway:</strong> hedging is like insurance; we pay a cost to buy calm.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. The same tool, for speculation</strong></p>
+<p>The contract the baker buys for peace of mind, someone else buys to bet on the direction of the price. The tool is the same; the intention differs.</p>
+<p>Speculators are not bad in themselves; they are often the other side for someone who wants to sell a risk. The trouble starts when people drift from hedging into betting without noticing.</p>
+<p><strong>The takeaway:</strong> before any derivatives trade, ask: am I reducing risk or adding it?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Leverage cuts both ways</strong></p>
+<p>In most futures contracts we put up only a small part of the trade's value as margin. So a small price move has a large effect on our money, in gains and in losses.</p>
+<p>The book explains daily settlement and margin calls: if the market moves against us, we must add money that day or the position is closed.</p>
+<p><strong>The takeaway:</strong> leverage raises the speed and shortens the brakes.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson10.html" style="color:#57D9C7">Why do prices suddenly crash?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Fair prices come from "no free lunch"</strong></p>
+<p>One of the book's central ideas: if two routes lead to the same certain result, they must cost the same. Otherwise someone buys cheap, sells dear and profits without risk, and that very trading closes the gap.</p>
+<p>That is why the futures price has a clear link to today's price, the interest rate and the cost of storing the goods.</p>
+<p><strong>The takeaway:</strong> in an efficient market riskless profit does not last; when someone promises it, be careful.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. An option is a right, not an obligation</strong></p>
+<p>The buyer of a call option has the right to buy something at a set price but does not have to. If the price does not move their way, they lose only what they paid for the right.</p>
+<p>So the buyer's loss is limited and the gain can be large. The seller of the same option takes a small amount and accepts a large risk.</p>
+<p><strong>The takeaway:</strong> in any option, know which side you are on: the one who bought a right or the one who gave a promise.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. An option's value comes from volatility</strong></p>
+<p>The more a price swings, the likelier the option ends up in profit, so the more it costs. Time matters too: an option with longer to run has more chances.</p>
+<p>The famous Black–Scholes–Merton model and the binomial trees the book explains patiently essentially turn this intuition into numbers.</p>
+<p><strong>The takeaway:</strong> with options we are really pricing uncertainty, not only direction.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Know your sensitivities</strong></p>
+<p>The book introduces a few numbers named after Greek letters. Each answers a simple question: if the price moves a little, if a day passes, or if volatility rises, how much does the contract's value change?</p>
+<p>Professional traders manage their risk with these numbers every day.</p>
+<p><strong>The takeaway:</strong> do not look only at today's profit and loss; ask what change your position is exposed to.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Models are simplifications</strong></p>
+<p>The book has chapters on how real markets break the models' assumptions: volatility is not constant, sudden jumps happen, and extreme moves come more often than simple models expect.</p>
+<p>Its chapters on value at risk and credit risk are also a reminder that the 2007–8 crisis came partly from too much trust in such models.</p>
+<p><strong>The takeaway:</strong> a model is a map, not the ground; always leave a margin of safety beside it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-black-swan.html" style="color:#57D9C7">Book summary: The Black Swan</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. Learn from the failures</strong></p>
+<p>The book's last chapter looks at large derivatives losses at companies and banks. Most share a simple pattern: no risk limits were set or they were ignored, one person traded unsupervised, or someone bought an instrument they did not understand.</p>
+<p><strong>The takeaway:</strong> a financial tool is not dangerous in itself; a tool we do not understand and have set no limit on is.</p>
+<h3><span class="check-number">4.</span> The main instruments in one table</h3>
+<div class="tw"><table><tr><th>Instrument</th><th>In plain words</th><th>Common use</th></tr><tr><td>Forwards and futures</td><td>Today's price for tomorrow's trade</td><td>Locking in a commodity or currency price</td></tr><tr><td>Call option</td><td>The right to buy at a set price</td><td>Gaining from a rise, with limited loss</td></tr><tr><td>Put option</td><td>The right to sell at a set price</td><td>Insuring an asset against a fall</td></tr><tr><td>Swap</td><td>Exchanging two streams of payments</td><td>Turning a floating interest rate into a fixed one</td></tr><tr><td>Credit derivatives</td><td>Insurance against a borrower's default</td><td>Transferring credit risk</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>For an Iranian reader, the first benefit is learning the market's language. Gold-coin and commodity futures on the Iran Mercantile Exchange, options on the stock market and perpetual contracts on crypto exchanges all belong to this family.</p>
+<p>The second benefit is for businesses. A producer or importer facing swings in the exchange rate and in raw-material prices can plan more calmly with the logic of hedging, even if the tool is just an advance purchase agreement with a supplier.</p>
+<p>The third is skill. Understanding derivatives and risk management is valued in the global job market, from banks and insurers to energy and fintech firms.</p>
+<p>And above all, caution. If we take one thing from this book, it is this: leveraged trading without understanding settlement and without a loss limit is a fast way to lose savings. Together we learn to understand the tool, not to chase quick profit.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-against-the-gods.html" style="color:#57D9C7">Book summary: Against the Gods</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Heavy for beginners:</strong> the middle and later chapters rely on probability and calculus and are hard to follow without them. The author also has a simpler book, Fundamentals of Futures and Options Markets</li>
+</ul>
+<ul>
+<li><strong>Reliance on classic models:</strong> in a 2011 paper Espen Haug and Nassim Taleb argued that traders in practice rely on rules of thumb and that university teaching focuses too much on the Black–Scholes–Merton formula</li>
+</ul>
+<ul>
+<li><strong>A Western-market view:</strong> examples and regulation come mostly from US and European markets; smaller, less liquid markets get little space</li>
+</ul>
+<ul>
+<li><strong>Crypto is not central:</strong> perpetual contracts and crypto derivatives, large today, are not the book's main subject, though their logic is the same</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description, the chapter list and the author's page, not from reading all 37 chapters. This summary does not replace the book and its exercises</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Finance, economics and financial-engineering students who want the standard derivatives text</li>
+</ul>
+<ul>
+<li>Bank, insurance and commodity-exchange professionals who deal with hedging</li>
+</ul>
+<ul>
+<li>Finance managers at firms facing currency and raw-material swings</li>
+</ul>
+<ul>
+<li>Anyone who sees futures on a crypto exchange and wants to understand how they work before doing anything</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> derivatives are neither magic nor gambling by nature. They are tools for moving risk from someone who does not want it to someone who accepts it. This book helps us see how that transfer is priced, and where it breaks.</p>
+<p><strong>A closing question:</strong> in your own work or life, which price swing worries you most, and is there a way to lock in part of it?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson10.html">Why do prices suddenly crash?</a></li><li><a href="book-against-the-gods.html">Book summary: Against the Gods</a></li><li><a href="book-the-black-swan.html">Book summary: The Black Swan</a></li><li><a href="book-investments.html">Book summary: Investments</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917" target="_blank" rel="noopener">Pearson: Options, Futures, and Other Derivatives, 11th edition (publisher page and contents)</a></li><li><a href="https://www-2.rotman.utoronto.ca/~hull/ofodnew/index.html" target="_blank" rel="noopener">John Hull, University of Toronto: what is new in the 11th edition</a></li><li><a href="https://eld.bl.uk/catalog/020294536" target="_blank" rel="noopener">British Library: catalogue record of the 11th edition</a></li><li><a href="https://doi.org/10.1016/j.jebo.2010.09.013" target="_blank" rel="noopener">Haug and Taleb: Option traders use (very) sophisticated heuristics, never the Black–Scholes–Merton formula (2011)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 30 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
