@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Nudge | Ditoman</title>
+<meta name="description" content="By Richard Thaler, winner of the 2017 Nobel in economics, and Cass Sunstein: how the arrangement of options, with no force and no bans, changes our decisions on saving, health and spending, and the criticisms it has" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-nudge.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-nudge.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-nudge.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-nudge.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Nudge | Ditoman" />
+<meta property="og:description" content="By Richard Thaler, winner of the 2017 Nobel in economics, and Cass Sunstein: how the arrangement of options, with no force and no bans, changes our decisions on saving, health and spending, and the criticisms it has" />
+<meta property="og:url" content="https://ditoman.com/book-nudge.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-nudge.en.html#page",
+   "url": "https://ditoman.com/book-nudge.en.html",
+   "name": "Book Summary: Nudge | Ditoman",
+   "description": "By Richard Thaler, winner of the 2017 Nobel in economics, and Cass Sunstein: how the arrangement of options, with no force and no bans, changes our decisions on saving, health and spending, and the criticisms it has",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Nudge",
+     "item": "https://ditoman.com/book-nudge.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-nudge/card.webp" srcset="social/book-nudge/card.webp 900w, social/book-nudge/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Nudge" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-nudge/en-card.webp" srcset="social/book-nudge/en-card.webp 900w, social/book-nudge/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Nudge" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «تلنگر»؛ ده درس از معماری انتخاب</h1>
+<h1 lang="en">Book summary: Nudge, ten lessons from choice architecture</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب ریچارد تیلر، برنده‌ی نوبل اقتصاد ۲۰۱۷، و کاس سانستین: چطور چیدمانِ گزینه‌ها، بدون اجبار و بدون ممنوعیت، تصمیم ما را درباره‌ی پس‌انداز، سلامت و خرید عوض می‌کند؛ و نقدهایی که به آن شده است.</p>
+<p class="subtitle" lang="en">By Richard Thaler, winner of the 2017 Nobel in economics, and Cass Sunstein: how the arrangement of options, with no force and no bans, changes our decisions on saving, health and spending, and the criticisms it has drawn.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۰۸</b><b lang="en">2008</b><span lang="fa">چاپ نخست</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">۲۰۲۱</b><b lang="en">2021</b><span lang="fa">ویراست نهایی</span><span lang="en">the final edition</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Nudge: Improving Decisions About Health, Wealth, and Happiness</td></tr><tr><td>ترجمه‌ی عنوان</td><td>تلنگر؛ بهتر کردن تصمیم‌ها درباره‌ی سلامت، ثروت و خوشبختی</td></tr><tr><td>نویسندگان</td><td>ریچارد تیلر، اقتصاددان و برنده‌ی نوبل اقتصاد ۲۰۱۷؛ کاس سانستین، استاد حقوق</td></tr><tr><td>چاپ نخست</td><td>آوریل ۲۰۰۸، Yale University Press، ۳۰۴ صفحه</td></tr><tr><td>تازه‌ترین ویراست</td><td>Nudge: The Final Edition، اوت ۲۰۲۱، Penguin Books، ۳۸۴ صفحه</td></tr><tr><td>فروش</td><td>به گفته‌ی ناشر، بیش از دو میلیون نسخه</td></tr><tr><td>موضوع</td><td>چطور شیوه‌ی ارائه‌ی گزینه‌ها، بدون گرفتن حق انتخاب، تصمیم آدم‌ها را عوض می‌کند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> هیچ چیدمانی بی‌طرف نیست؛ پس حالا که هر فرم، هر منو و هر اپلیکیشن ما را به سمتی هل می‌دهد، بهتر است آن را طوری بچینیم که انتخابِ خوب آسان‌تر شود و حق انتخاب هم سر جایش بماند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌ی ناشر، پیش‌گفتار ویراست نهایی که نویسندگان منتشر کرده‌اند، گزارش NPR از تغییرهای ویراست تازه، یک مرور دانشگاهی و دو مقاله‌ی علمی در نقد تلنگرهاست. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>کتاب با یک غذاخوری مدرسه شروع می‌شود. مدیر غذاخوری می‌فهمد که فقط با عوض کردن جای غذاها، بچه‌ها چیز دیگری برمی‌دارند. هیچ غذایی حذف نشده و هیچ قیمتی عوض نشده است.</p>
+<p>نویسندگان به این کار «معماری انتخاب» می‌گویند؛ اصطلاحی که به گفته‌ی ناشر خودشان ساخته‌اند. و به هر تغییر کوچکی که رفتار را عوض کند، بدون اینکه چیزی را ممنوع کند یا انگیزه‌ی مالی را جدی تغییر دهد، «تلنگر» می‌گویند.</p>
+<p>کتاب پس از ۲۰۰۸ بر سیاست‌گذاری در کشورهای زیادی اثر گذاشت. نویسندگان در ۲۰۲۱ آن را از نو نوشتند و قول دادند ویراست دیگری در کار نباشد.</p>
+<p>سراغش رفتیم چون بیشترِ تصمیم‌های مالی ما، از پس‌انداز تا خرید قسطی، در همین چیدمان‌ها گرفته می‌شود.</p>
+<h3><span class="check-number">3.</span> ده درس از معماری انتخاب</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. چیدمانِ بی‌طرف وجود ندارد</strong></p>
+<p>هر کس گزینه‌ها را جلوی دیگران می‌گذارد، معمار انتخاب است: طراح فرم بانک، چیننده‌ی قفسه‌ی فروشگاه، سازنده‌ی اپلیکیشن.</p>
+<p>بالاخره یک چیز باید اول بیاید و یک گزینه باید از پیش تیک خورده باشد. پس پرسش این نیست که اثر بگذاریم یا نه؛ این است که چه اثری.</p>
+<p><strong>نکته‌ی درس:</strong> هر جا انتخاب می‌کنیم، کسی پیش‌تر صحنه را چیده است. دیدنِ این چیدمان، اولین قدم است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. آدمِ واقعی، آدمِ کتاب درسی نیست</strong></p>
+<p>اقتصاد کلاسیک آدم را حسابگری بی‌خطا فرض می‌کرد. آدم واقعی حواسش پرت می‌شود، کار را عقب می‌اندازد، و امروز را به فردا ترجیح می‌دهد.</p>
+<p>این خطاها اتفاقی نیستند؛ الگو دارند و می‌شود پیش‌بینی‌شان کرد.</p>
+<p><strong>نکته‌ی درس:</strong> برای خودِ واقعی‌مان برنامه بریزیم، نه برای خودِ آرمانی.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">خلاصه کتاب «تفکر، سریع و کند»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. تلنگر یعنی هل دادنِ ملایم، نه اجبار</strong></p>
+<p>تلنگر دو شرط دارد: هیچ گزینه‌ای حذف نمی‌شود، و کنار گذاشتنش آسان و ارزان است. گذاشتن میوه جلوی چشم تلنگر است؛ ممنوع کردن شیرینی نیست.</p>
+<p><strong>نکته‌ی درس:</strong> اگر نتوانی به‌راحتی «نه» بگویی، اسمش تلنگر نیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. قدرتِ پیش‌فرض</strong></p>
+<p>به گفته‌ی گزارش NPR، مهم‌ترین سهم نویسندگان شاید همین باشد: آدم‌ها معمولاً گزینه‌ای را که از پیش انتخاب شده، دست نمی‌زنند.</p>
+<p>نمونه‌اش طرح‌های بازنشستگی در آمریکاست. NPR به نقل از شرکت ونگارد می‌نویسد: در طرح‌هایی که کارمند خودکار عضو می‌شود، ۹۱ درصد عضو می‌مانند؛ در طرح‌هایی که باید خودش ثبت‌نام کند، ۲۸ درصد.</p>
+<p><strong>نکته‌ی درس:</strong> برای کاری که می‌دانیم درست است، پیش‌فرض را روی «انجام می‌شود» بگذاریم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.en.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. فردا بیشتر پس‌انداز کن</strong></p>
+<p>یکی از طرح‌های معروف کتاب این است: از کارمند نمی‌خواهند امروز از حقوقش کم کند. از او می‌خواهند از حالا قبول کند که با هر افزایش حقوقِ آینده، سهم پس‌اندازش هم بالا برود.</p>
+<p>به گفته‌ی ناشر، این طرح در بعضی شرکت‌ها نرخ پس‌انداز را بیش از سه برابر کرده است.</p>
+<p><strong>نکته‌ی درس:</strong> قول دادن از طرفِ خودِ آینده آسان‌تر از دل کندن از پولِ امروز است. از همین استفاده کنیم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson23.en.html" style="color:#57D9C7">چقدر پول باید همیشه در دسترس باشد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. آزادی انتخاب سر جایش می‌ماند</strong></p>
+<p>نویسندگان اسم فلسفه‌شان را «پدرسالاری آزادی‌خواهانه» گذاشته‌اند؛ اسمی که به شوخیِ خودشان فقط خودشان دوستش دارند. یعنی کمک به آدم‌ها برای رسیدن به چیزی که خودشان می‌خواهند، بدون بستن هیچ راهی.</p>
+<p>این بحث‌برانگیزترین بخش کتاب است. منتقدان می‌پرسند: چه کسی تعیین می‌کند «خوب» چیست؟ در بخش نقدها به آن برمی‌گردیم.</p>
+<p><strong>نکته‌ی درس:</strong> تلنگرِ خوب آن است که اگر آشکارا بگویی چه کرده‌ای، کسی احساس فریب نکند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. «لجن»؛ روی تاریک ماجرا</strong></p>
+<p>ویراست نهایی فصل تازه‌ای درباره‌ی مانع‌تراشی دارد که نویسندگان به آن «لجن» می‌گویند: هر چیزی که انتخاب درست را بی‌دلیل سخت می‌کند.</p>
+<p>مثال NPR آشناست: اشتراک روزنامه‌ای که با یک کلیک شروع می‌شود، اما برای لغوش باید تلفن بزنی و منتظر بمانی.</p>
+<p><strong>نکته‌ی درس:</strong> اگر ورود آسان و خروج سخت است، آن چیدمان به سود ما ساخته نشده است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson19.en.html" style="color:#57D9C7">خرید امروز، پرداخت فردا؛ فرصت یا تله‌ی بدهی؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. اطلاعاتی که بشود با آن مقایسه کرد</strong></p>
+<p>فصل تازه‌ی دیگر درباره‌ی «افشای هوشمند» است. دادنِ اطلاعات کافی نیست؛ باید به شکلی باشد که ماشین بتواند بخواندش و ابزارهای مقایسه بر پایه‌ی آن ساخته شود. نویسندگان به این ابزارها «موتور انتخاب» می‌گویند.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی نمی‌توانیم دو وام یا دو بیمه را کنار هم بگذاریم و مقایسه کنیم، اطلاعات هنوز به دست ما نرسیده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. آسان، سرگرم‌کننده، گزیده</strong></p>
+<p>ویراست نهایی چند ابزار تازه هم دارد: پیش‌فرضی که برای هر نفر جدا تنظیم شود، سرگرم‌کننده کردنِ کار درست، و «گزینش»، یعنی کم کردن گزینه‌ها به چند انتخاب خوب.</p>
+<p><strong>نکته‌ی درس:</strong> گزینه‌ی بیشتر همیشه آزادی بیشتر نیست. گاهی سه انتخاب خوب از سی انتخاب گیج‌کننده بهتر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. تلنگر همه‌چیز را حل نمی‌کند</strong></p>
+<p>نویسندگان در ویراست تازه جای بیشتری به تغییر اقلیم و همه‌گیری کووید داده‌اند، و خودشان می‌گویند تلنگر جای قانون و مالیات را نمی‌گیرد.</p>
+<p>آن‌ها بعضی چیزها را هم پس گرفته‌اند. پژوهش‌های یک محقق تغذیه که بعداً بی‌اعتبار شد حذف شده، و فصل اهدای عضو از نو نوشته شده است تا روشن شود از «رضایتِ فرض‌شده» دفاع نمی‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> ابزار خوب را باید جای خودش به کار برد؛ و کتابی که خودش را اصلاح می‌کند، بیشتر قابل اعتماد است.</p>
+<h3><span class="check-number">4.</span> ابزارهای کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>ابزار</th><th>یعنی چه؟</th><th>مثال در پول روزمره</th></tr><tr><td>پیش‌فرض</td><td>گزینه‌ای که اگر کاری نکنیم اجرا می‌شود</td><td>انتقال خودکار بخشی از حقوق به حساب پس‌انداز</td></tr><tr><td>تعهد از پیش</td><td>امروز برای خودِ آینده تصمیم می‌گیریم</td><td>قرار با خودمان: نصف هر افزایش درآمد، پس‌انداز</td></tr><tr><td>افشای هوشمند</td><td>اطلاعاتِ قابل مقایسه</td><td>دیدن هزینه‌ی کل وام، نه فقط قسط ماهانه</td></tr><tr><td>گزینش</td><td>کم کردن گزینه‌ها</td><td>سه انتخاب روشن به جای ده‌ها طرح مبهم</td></tr><tr><td>لجن</td><td>مانعِ بی‌دلیل سر راه انتخاب درست</td><td>لغو سخت اشتراک، کارمزد پنهان</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
+<p>این کتاب را می‌شود دو جور خواند: از چشم کسی که صحنه را می‌چیند، و از چشم کسی که در آن انتخاب می‌کند. ما هر دو هستیم.</p>
+<p>برای پس‌انداز: معمارِ انتخابِ خودمان باشیم. اگر پس‌انداز به اراده‌ی آخر ماه بسته باشد، معمولاً چیزی نمی‌ماند. اگر روز دریافت حقوق، خودکار کنار برود، پیش‌فرض به سود ما کار می‌کند.</p>
+<p>برای خرید: لجن را بشناسیم. اشتراکی که لغوش سخت است، خرید قسطی‌ای که هزینه‌ی کلش دیده نمی‌شود، اپلیکیشنی که دکمه‌ی «بعداً» ندارد؛ این‌ها نشانه‌اند.</p>
+<p>برای کسب‌وکار: کاری که به سود مشتری است آسان‌ترین مسیر باشد. کسب‌وکاری که با مانع‌تراشی مشتری نگه می‌دارد، اعتماد را خرج می‌کند؛ و اعتماد دیر برمی‌گردد.</p>
+<p>و برای یادگیری: به جای تکیه بر اراده، محیط را عوض کنیم. کتاب روی میز، اعلان‌های خاموش، و ساعتی که از پیش برای یادگیری کنار گذاشته شده است.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>اثرِ واقعی چقدر است؟</strong> در ۲۰۲۲ گروهی از پژوهشگران (مایر و همکاران) یک فراتحلیل بزرگ درباره‌ی تلنگرها را دوباره بررسی کردند. میانگین اثر در آن فراتحلیل ۰٫۴۳ بود؛ پس از اصلاح برای «سوگیری انتشار»، یعنی این واقعیت که پژوهش‌های بی‌نتیجه کمتر چاپ می‌شوند، به ۰٫۰۴ رسید. نتیجه‌ی آن‌ها این بود که شاهدی بر اثربخشیِ کلی تلنگرها نمی‌ماند، هرچند بعضی تلنگرها ممکن است واقعاً کار کنند</li>
+</ul>
+<ul>
+<li><strong>فرد یا ساختار؟</strong> نیک چیتر و جورج لوونستاین، دو پژوهشگر شناخته‌شده‌ی همین حوزه، در ۲۰۲۳ نوشتند که تمرکز بر راه‌حل‌های کوچکِ فردی نتیجه‌ی کمی داشته و نگاه‌ها را از تغییر قواعد و ساختارها دور کرده است؛ در اقلیم، چاقی و پس‌انداز بازنشستگی</li>
+</ul>
+<ul>
+<li><strong>استقلال و دست‌کاری:</strong> منتقدان می‌پرسند چه کسی «انتخاب خوب» را تعیین می‌کند و مرز تلنگر با دست‌کاری کجاست. نویسندگان فصلی برای اعتراض‌ها دارند، اما به گفته‌ی خودشان به منتقدان پاسخ نظام‌مند نداده‌اند</li>
+</ul>
+<ul>
+<li><strong>بحران تکرارپذیری:</strong> بخشی از پژوهش‌های روان‌شناسی که چاپ اول به آن‌ها تکیه داشت بعدها تکرار نشد. تیلر خودش می‌پذیرد که همه‌ی تلنگرها تکرارپذیر از آب درنمی‌آیند</li>
+</ul>
+<ul>
+<li><strong>برای چه کسانی؟</strong> کای روگری در مروری دانشگاهی می‌گوید مثال‌های کتاب بیشتر به کار خواننده‌ی طبقه‌ی متوسطِ مرفه می‌آید</li>
+</ul>
+<ul>
+<li><strong>کدام ویراست؟</strong> چاپ ۲۰۰۸ در مثال‌های مالی و فناوری کهنه شده است. اگر کتاب را می‌خوانید، ویراست نهایی ۲۰۲۱ را بخوانید. به گفته‌ی نویسندگان چهار فصل نخست تغییر زیادی نکرده، اما فصل‌های مالی از نو نوشته شده است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما پیش‌گفتار نویسندگان، معرفی ناشر، گزارش‌ها و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه متن کامل کتاب را</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بفهمد چرا با اینکه «می‌داند»، پس‌انداز نمی‌کند</li>
+</ul>
+<ul>
+<li>طراح محصول، مدیر فروش و صاحب کسب‌وکاری که فرم، منو یا اپلیکیشن می‌سازد</li>
+</ul>
+<ul>
+<li>سیاست‌گذار و مدیر منابع انسانی که می‌خواهد بدون اجبار رفتاری را بهتر کند</li>
+</ul>
+<ul>
+<li>هر مصرف‌کننده‌ای که می‌خواهد ترفندهای چیدمان را بشناسد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> «تلنگر» دو چیز ماندگار به ما داده است: اینکه چیدمان مهم است، و اینکه کار درست را باید آسان کرد. اینکه تلنگرها در عمل چقدر اثر دارند هنوز محل بحث است. پس بهترین استفاده از کتاب شاید همان استفاده‌ی شخصی باشد: چیدنِ صحنه‌ی زندگی مالی خودمان.</p>
+<p><strong>پرسش پایانی:</strong> کدام تصمیم مالی‌ات هنوز به «اراده‌ی آخر ماه» بسته است و می‌شود آن را خودکار کرد؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson22.en.html">پول ماهانه‌ام کجا می‌رود؟</a></li><li><a href="lesson19.en.html">خرید امروز، پرداخت فردا؛ فرصت یا تله‌ی بدهی؟</a></li><li><a href="book-thinking-fast-and-slow.en.html">خلاصه کتاب «تفکر، سریع و کند»</a></li><li><a href="book-the-psychology-of-money.en.html">خلاصه کتاب «روان‌شناسی پول»</a></li><li><a href="learn.en.html">مسیر آموزش دیتومان</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein" target="_blank" rel="noopener">Penguin Random House: Nudge, The Final Edition (publisher page)</a></li><li><a href="https://www.chicagobooth.edu/review/nudge-preface-final-edition" target="_blank" rel="noopener">Chicago Booth Review: Nudge, preface to the final edition (Thaler and Sunstein)</a></li><li><a href="https://www.npr.org/sections/money/2021/07/27/1020966312/the-behavioral-economics-manifesto-gets-revised" target="_blank" rel="noopener">NPR Planet Money: The behavioral economics manifesto gets revised (2021)</a></li><li><a href="https://www.porchlightbooks.com/products/nudge-richard-h-thaler-9780300122237" target="_blank" rel="noopener">Porchlight Books: Nudge, 2008 Yale University Press edition (record)</a></li><li><a href="https://www.cambridge.org/core/product/35442ACE43119136C45F51FFB0D51554/core-reader" target="_blank" rel="noopener">Kai Ruggeri: review of Nudge, The Final Edition (Cambridge University Press)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501" target="_blank" rel="noopener">Maier and others: No evidence for nudging after adjusting for publication bias (PNAS, 2022)</a></li><li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A799C9C57F388A712BE5A8D34D5229A1/S0140525X22002023a.pdf/the-i-frame-and-the-s-frame-how-focusing-on-individual-level-solutions-has-led-behavioral-public-policy-astray.pdf" target="_blank" rel="noopener">Chater and Loewenstein: The i-frame and the s-frame (Behavioral and Brain Sciences, 2023)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۸ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Nudge: Improving Decisions About Health, Wealth, and Happiness</td></tr><tr><td>Authors</td><td>Richard H. Thaler, economist and winner of the 2017 Nobel in economics; Cass R. Sunstein, professor of law</td></tr><tr><td>First edition</td><td>April 2008, Yale University Press, 304 pages</td></tr><tr><td>Latest edition</td><td>Nudge: The Final Edition, August 2021, Penguin Books, 384 pages</td></tr><tr><td>Sales</td><td>More than two million copies, according to the publisher</td></tr><tr><td>Subject</td><td>How the way options are presented changes people's decisions without taking away their right to choose</td></tr></table></div>
+<p><strong>The idea in one line:</strong> no arrangement is neutral; since every form, menu and app pushes us somewhere, it is better to arrange it so that the good choice is easier and the freedom to choose stays in place.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's page, the preface to the final edition as published by the authors, NPR's report on what changed in the new edition, an academic review and two scientific papers critical of nudging. The ten lessons, the examples and the Ditoman's view section are ours, not the authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>The book opens in a school cafeteria. The person running it finds that simply by changing where the food sits, children pick something different. No dish has been removed and no price changed.</p>
+<p>The authors call this choice architecture, a term the publisher says they invented. Any small change that shifts behaviour without banning anything or seriously changing money incentives they call a nudge.</p>
+<p>After 2008 the book shaped policy in many countries. In 2021 the authors rewrote it and promised there would be no further edition.</p>
+<p>We picked it because most of our money decisions, from saving to buying on instalments, are made inside such arrangements.</p>
+<h3><span class="check-number">3.</span> Ten lessons from choice architecture</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. There is no neutral arrangement</strong></p>
+<p>Whoever sets options before others is a choice architect: the designer of a bank form, the person stocking a shop shelf, the maker of an app.</p>
+<p>Something has to come first, and some box has to be ticked in advance. So the question is not whether to influence, but how.</p>
+<p><strong>The takeaway:</strong> wherever we choose, someone has already set the stage. Seeing the arrangement is the first step.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Real people are not textbook people</strong></p>
+<p>Classical economics assumed a flawless calculator. Real people get distracted, put things off and prefer today to tomorrow.</p>
+<p>These errors are not random; they have patterns and can be predicted.</p>
+<p><strong>The takeaway:</strong> plan for your real self, not your ideal self.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-fast-and-slow.en.html" style="color:#57D9C7">Book summary: Thinking, Fast and Slow</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. A nudge is a gentle push, not force</strong></p>
+<p>A nudge has two conditions: no option is removed, and setting it aside is easy and cheap. Putting fruit at eye level is a nudge; banning sweets is not.</p>
+<p><strong>The takeaway:</strong> if you cannot easily say no, it is not a nudge.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. The power of the default</strong></p>
+<p>According to NPR's report, this may be the authors' most important contribution: people usually leave the pre-selected option untouched.</p>
+<p>Retirement plans in the United States are the example. NPR, citing Vanguard, writes that in plans where staff are enrolled automatically 91 percent stay in; in plans where they must sign up themselves, 28 percent.</p>
+<p><strong>The takeaway:</strong> for something we know is right, set the default to done.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.en.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Save more tomorrow</strong></p>
+<p>One of the book's well-known schemes: staff are not asked to give up pay today. They are asked to agree now that with each future pay rise their saving share will rise too.</p>
+<p>According to the publisher, the scheme has more than tripled saving rates in some firms.</p>
+<p><strong>The takeaway:</strong> promising on behalf of your future self is easier than parting with today's money. Use that.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson23.en.html" style="color:#57D9C7">How much money should always be within reach?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Freedom of choice stays in place</strong></p>
+<p>The authors named their philosophy libertarian paternalism, a name that, by their own joke, only they love. It means helping people reach what they themselves want, without closing any road.</p>
+<p>This is the most disputed part of the book. Critics ask who decides what good is. We return to that below.</p>
+<p><strong>The takeaway:</strong> a good nudge is one where, if you said openly what you did, nobody would feel deceived.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Sludge, the dark side</strong></p>
+<p>The final edition has a new chapter on friction the authors call sludge: anything that makes the right choice needlessly hard.</p>
+<p>NPR's example is familiar: a newspaper subscription that starts with one click but can only be cancelled by phoning and waiting.</p>
+<p><strong>The takeaway:</strong> if getting in is easy and getting out is hard, that arrangement was not built for our benefit.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson19.en.html" style="color:#57D9C7">Buy today, pay tomorrow: opportunity or debt trap?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Information you can compare with</strong></p>
+<p>Another new chapter is on smart disclosure. Giving information is not enough; it has to be in a form machines can read, so comparison tools can be built on it. The authors call such tools choice engines.</p>
+<p><strong>The takeaway:</strong> when we cannot put two loans or two insurance plans side by side, the information has not really reached us.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Easy, fun, curated</strong></p>
+<p>The final edition adds several tools: defaults tuned to each person, making the right thing enjoyable, and curation, cutting options down to a few good ones.</p>
+<p><strong>The takeaway:</strong> more options are not always more freedom. Sometimes three good choices beat thirty confusing ones.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. A nudge does not solve everything</strong></p>
+<p>In the new edition the authors give more room to climate change and the Covid pandemic, and say themselves that nudges do not replace laws and taxes.</p>
+<p>They have also taken some things back. The work of a food researcher later discredited is gone, and the organ-donation chapter has been rewritten to make clear they do not support presumed consent.</p>
+<p><strong>The takeaway:</strong> a good tool belongs in its own place; and a book that corrects itself is easier to trust.</p>
+<h3><span class="check-number">4.</span> The book's tools in one table</h3>
+<div class="tw"><table><tr><th>Tool</th><th>What it means</th><th>An everyday money example</th></tr><tr><td>Default</td><td>The option that runs if we do nothing</td><td>An automatic transfer of part of pay to savings</td></tr><tr><td>Pre-commitment</td><td>Deciding today for our future self</td><td>A deal with ourselves: half of every rise is saved</td></tr><tr><td>Smart disclosure</td><td>Comparable information</td><td>Seeing a loan's total cost, not only the monthly payment</td></tr><tr><td>Curation</td><td>Fewer options</td><td>Three clear choices instead of dozens of vague plans</td></tr><tr><td>Sludge</td><td>A needless barrier to the right choice</td><td>Hard-to-cancel subscriptions, hidden fees</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
+<p>This book can be read two ways: as the one who sets the stage, and as the one who chooses on it. We are both.</p>
+<p>For saving: be your own choice architect. If saving depends on willpower at the end of the month, usually nothing is left. If it moves out automatically on payday, the default works for us.</p>
+<p>For spending: learn to spot sludge. A subscription that is hard to cancel, an instalment plan whose total cost is hidden, an app with no later button; these are signs.</p>
+<p>For business: make what serves the customer the easiest path. A business that keeps customers through friction spends trust, and trust is slow to return.</p>
+<p>And for learning: change the surroundings instead of leaning on willpower. A book on the desk, notifications off, an hour set aside in advance.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>How large is the real effect?</strong> In 2022 a group of researchers (Maier and colleagues) re-examined a large meta-analysis of nudges. The average effect in that analysis was 0.43; after correcting for publication bias, the fact that studies with no result are published less, it fell to 0.04. Their conclusion was that no evidence remains that nudges work in general, though some nudges may really work</li>
+</ul>
+<ul>
+<li><strong>The individual or the system?</strong> Nick Chater and George Loewenstein, two well-known researchers in the same field, wrote in 2023 that the focus on small individual-level fixes has had modest results and has drawn attention away from changing rules and systems; in climate, obesity and retirement saving</li>
+</ul>
+<ul>
+<li><strong>Autonomy and manipulation:</strong> critics ask who defines a good choice and where a nudge ends and manipulation begins. The authors have a chapter on objections but, by their own account, have not answered critics systematically</li>
+</ul>
+<ul>
+<li><strong>The replication crisis:</strong> some of the psychology the first edition leaned on later failed to replicate. Thaler himself accepts that not every nudge will replicate</li>
+</ul>
+<ul>
+<li><strong>For whom?</strong> Kai Ruggeri, in an academic review, says the book's examples mostly serve upper-middle-income readers</li>
+</ul>
+<ul>
+<li><strong>Which edition?</strong> The 2008 edition has dated in its finance and technology examples. If you read the book, read the 2021 final edition. According to the authors the first four chapters changed little, but the finance chapters were rewritten</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the authors' preface, the publisher's description, reports and published critiques, not the full text</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to understand why they do not save even though they know they should</li>
+</ul>
+<ul>
+<li>Product designers, sales managers and business owners who build forms, menus or apps</li>
+</ul>
+<ul>
+<li>Policy makers and HR managers who want to improve a behaviour without compulsion</li>
+</ul>
+<ul>
+<li>Any consumer who wants to recognise the tricks of arrangement</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> Nudge has given us two lasting things: that arrangement matters, and that the right thing should be made easy. How much nudges achieve in practice is still debated. So the best use of the book may be the personal one: setting the stage of our own money life.</p>
+<p><strong>A closing question:</strong> which of your money decisions still depends on end-of-month willpower, and could be made automatic?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson22.en.html">Where does my monthly money go?</a></li><li><a href="lesson19.en.html">Buy today, pay tomorrow: opportunity or debt trap?</a></li><li><a href="book-thinking-fast-and-slow.en.html">Book summary: Thinking, Fast and Slow</a></li><li><a href="book-the-psychology-of-money.en.html">Book summary: The Psychology of Money</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.penguinrandomhouse.com/books/690485/nudge-by-richard-h-thaler-and-cass-r-sunstein" target="_blank" rel="noopener">Penguin Random House: Nudge, The Final Edition (publisher page)</a></li><li><a href="https://www.chicagobooth.edu/review/nudge-preface-final-edition" target="_blank" rel="noopener">Chicago Booth Review: Nudge, preface to the final edition (Thaler and Sunstein)</a></li><li><a href="https://www.npr.org/sections/money/2021/07/27/1020966312/the-behavioral-economics-manifesto-gets-revised" target="_blank" rel="noopener">NPR Planet Money: The behavioral economics manifesto gets revised (2021)</a></li><li><a href="https://www.porchlightbooks.com/products/nudge-richard-h-thaler-9780300122237" target="_blank" rel="noopener">Porchlight Books: Nudge, 2008 Yale University Press edition (record)</a></li><li><a href="https://www.cambridge.org/core/product/35442ACE43119136C45F51FFB0D51554/core-reader" target="_blank" rel="noopener">Kai Ruggeri: review of Nudge, The Final Edition (Cambridge University Press)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501" target="_blank" rel="noopener">Maier and others: No evidence for nudging after adjusting for publication bias (PNAS, 2022)</a></li><li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A799C9C57F388A712BE5A8D34D5229A1/S0140525X22002023a.pdf/the-i-frame-and-the-s-frame-how-focusing-on-individual-level-solutions-has-led-behavioral-public-policy-astray.pdf" target="_blank" rel="noopener">Chater and Loewenstein: The i-frame and the s-frame (Behavioral and Brain Sciences, 2023)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 29 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
