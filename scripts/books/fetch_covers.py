@@ -13,10 +13,10 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "assets" / "books"
 LOG = ROOT / "data" / "books" / "covers.json"
-UA = "Mozilla/5.0 (compatible; book-library-covers/1.0)"
+UA = "book-library-covers/1.0 (https://ditoman.com)"
 
 
-def get(url, tries=3):
+def get(url, tries=3, quiet=False):
     err = None
     for i in range(tries):
         try:
@@ -26,7 +26,8 @@ def get(url, tries=3):
         except Exception as ex:  # noqa: BLE001
             err = ex
             time.sleep(3 * (i + 1))
-    print("  failed", url[:110], err)
+    if not quiet:
+        print("  failed", url[:110], err)
     return None
 
 
@@ -68,9 +69,57 @@ def surname(authors):
     return first.split()[-1] if first else ""
 
 
+def isbn10(isbn13):
+    core = isbn13[3:12]
+    check = (11 - sum(int(d) * (10 - i) for i, d in enumerate(core)) % 11) % 11
+    return core + ("X" if check == 10 else str(check))
+
+
+def publisher_urls(book, isbn):
+    """Cover addresses on the publishers' own image servers, tried by ISBN (most do not apply to a given book)."""
+    i10 = isbn10(isbn) if isbn.startswith("978") else ""
+    kebab = re.sub(r"[^a-z0-9]+", "-", book["en"].lower().replace("'", "")).strip("-")
+    urls = [("prh", f"https://images.penguinrandomhouse.com/cover/{isbn}"),
+            ("macmillan", f"https://images.macmillan.com/folio-assets/macmillan_us_frontbookcovers_1000H/{isbn}.jpg"),
+            ("oup", f"https://global.oup.com/academic/covers/pdp/{isbn}"),
+            ("norton", f"https://cdn.wwnorton.com/dam_booktitles/{isbn[4:7]}/img/cover/{isbn}_300.jpeg"),
+            ("sns", f"https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr{isbn}/{kebab}-{isbn}_hr.jpg")]
+    if i10:
+        urls.insert(1, ("wiley", f"https://media.wiley.com/product_data/coverImage300/{i10[-2:]}/{i10[:8]}/{i10}.jpg"))
+    return urls
+
+
+def wikipedia(book, skip=()):
+    """Last resort: the cover shown in the book's own English Wikipedia article (small, but the real jacket)."""
+    for title in (book["en"], book["en"] + " (book)"):
+        if f"wiki:{title}" in skip:
+            continue
+        q = {"action": "query", "format": "json", "redirects": "1", "prop": "pageimages|description", "piprop": "original",
+             "pilicense": "any", "titles": title}
+        raw = get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(q), tries=2)
+        if not raw:
+            continue
+        for page in json.loads(raw).get("query", {}).get("pages", {}).values():
+            src = (page.get("original") or {}).get("source")
+            if not src or "book" not in (page.get("description") or "").lower():
+                continue
+            data = get(src, tries=2)
+            im = good(data, 200) if data else None
+            if im and is_cover(im):
+                return im, {"source": "wikipedia", "id": title, "title": page.get("title"), "author": page.get("description"), "year": book["year"]}
+    return None
+
+
 def by_isbn(book, skip=()):
     """Exact edition first: the ISBNs listed for the book in the catalog."""
     for isbn in book.get("isbn", []):
+        for name, url in publisher_urls(book, isbn):
+            if f"{name}:{isbn}" in skip:
+                continue
+            data = get(url, tries=1, quiet=True)
+            im = good(data, 280) if data else None
+            if im and is_cover(im):
+                return im, {"source": f"publisher-{name}", "id": isbn, "title": book["en"], "author": book["authors_en"], "year": book["year"]}
         data = None if f"ol-isbn:{isbn}" in skip else get(f"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false", tries=1)
         im = good(data) if data else None
         if im and is_cover(im):
@@ -119,7 +168,7 @@ def main():
         if (log.get(b["slug"]) or {}).get("needs_manual") and not only:
             continue  # already tried and reviewed: waits for an image placed by hand
         skip = set((log.get(b["slug"]) or {}).get("rejected", []))   # sources already reviewed and refused
-        found = by_isbn(b, skip) or open_library(b, skip)
+        found = by_isbn(b, skip) or open_library(b, skip) or wikipedia(b, skip)
         if not found:
             log[b["slug"]] = {"source": None, "rejected": sorted(skip), "needs_manual": True}
             print("MISSING", b["n"], b["en"])
