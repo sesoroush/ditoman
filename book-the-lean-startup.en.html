@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Lean Startup | Ditoman</title>
+<meta name="description" content="Eric Ries&#x27;s method for working under uncertainty: the minimum viable product, the build-measure-learn loop, pivot or persevere, and the criticisms the method has" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-lean-startup.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-lean-startup.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-lean-startup.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-lean-startup.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: The Lean Startup | Ditoman" />
+<meta property="og:description" content="Eric Ries&#x27;s method for working under uncertainty: the minimum viable product, the build-measure-learn loop, pivot or persevere, and the criticisms the method has" />
+<meta property="og:url" content="https://ditoman.com/book-the-lean-startup.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-the-lean-startup.en.html#page",
+   "url": "https://ditoman.com/book-the-lean-startup.en.html",
+   "name": "Book Summary: The Lean Startup | Ditoman",
+   "description": "Eric Ries's method for working under uncertainty: the minimum viable product, the build-measure-learn loop, pivot or persevere, and the criticisms the method has",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: The Lean Startup",
+     "item": "https://ditoman.com/book-the-lean-startup.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-lean-startup/card.webp" srcset="social/book-the-lean-startup/card.webp 900w, social/book-the-lean-startup/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Lean Startup" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-lean-startup/en-card.webp" srcset="social/book-the-lean-startup/en-card.webp 900w, social/book-the-lean-startup/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Lean Startup" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «نوپای ناب»؛ ده درس برای ساختن کسب‌وکار با آزمون و یادگیری</h1>
+<h1 lang="en">Book summary: The Lean Startup, ten lessons on building a business by testing and learning</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">روش اریک ریس برای کار در شرایط عدم قطعیت: کمینه محصول پذیرفتنی، چرخه‌ی ساخت، سنجش و یادگیری، تغییر مسیر یا ادامه؛ و نقدهایی که به این روش شده است.</p>
+<p class="subtitle" lang="en">Eric Ries's method for working under uncertainty: the minimum viable product, the build-measure-learn loop, pivot or persevere, and the criticisms the method has drawn.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۱</b><b lang="en">2011</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۵ اصل</b><b lang="en">5 principles</b><span lang="fa">اصول روش نوپای ناب</span><span lang="en">principles of the method</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses</td></tr><tr><td>ترجمه‌ی عنوان</td><td>نوپای ناب؛ کارآفرینان امروز چطور با نوآوری پیوسته کسب‌وکارهای موفق می‌سازند</td></tr><tr><td>نویسنده</td><td>اریک ریس، کارآفرین و از بنیان‌گذاران و مدیر فنی شرکت IMVU</td></tr><tr><td>ناشر</td><td>Crown Business (گروه پنگوئن رندم‌هاوس)</td></tr><tr><td>انتشار</td><td>سپتامبر ۲۰۱۱</td></tr><tr><td>موضوع</td><td>چطور در شرایط عدم قطعیت، با آزمون‌های کوچک و سنجش واقعی، کسب‌وکار بسازیم</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> نوپا (استارتاپ) کارش ساختن چیزی تازه در عدم قطعیت شدید است؛ پس پیشرفت واقعی‌اش این است که هر چه زودتر و ارزان‌تر یاد بگیرد مشتری چه می‌خواهد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌ی ناشر و بخش منتشرشده از کتاب، صفحه‌ی اصول روش در وب‌سایت رسمی کتاب، سابقه‌ی کتاب‌شناختی و نقدهای منتشرشده درباره‌ی این روش است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>اریک ریس پیش از این کتاب چند کسب‌وکار راه انداخته بود و دست‌کم یکی‌شان شکست خورده بود، چون تیم مشتری را نمی‌شناخت و همه‌ی توانش را روی یک عرضه‌ی بزرگ گذاشته بود.</p>
+<p>او از ۲۰۰۸ در وبلاگش ایده‌ی «نوپای ناب» را مطرح کرد: ترکیبی از روش «توسعه‌ی مشتری» استیو بلنک، که سرمایه‌گذار شرکت IMVU بود، و اصول تولید ناب تویوتا. کتاب در ۲۰۱۱ این ایده‌ها را جمع کرد.</p>
+<p>سراغش رفتیم چون پرسش اصلی‌اش پرسش هر کسی است که می‌خواهد کاری راه بیندازد: چطور پیش از خرج کردن همه‌ی پول و وقت، بفهمیم ایده‌مان جواب می‌دهد؟</p>
+<h3><span class="check-number">3.</span> ده درس برای ساختن با آزمون و یادگیری</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. نوپا یعنی کار در ناشناخته</strong></p>
+<p>تعریف ریس از نوپا به اندازه یا صنعت ربطی ندارد: هر گروهی که چیزی تازه را در عدم قطعیت شدید می‌سازد، نوپاست؛ حتی تیمی داخل یک شرکت بزرگ یا یک سازمان دولتی.</p>
+<p>به همین دلیل اولین اصل او این است که کارآفرین همه‌جا هست.</p>
+<p><strong>نکته‌ی درس:</strong> اگر جواب را از پیش نمی‌دانیم، باید طوری کار کنیم که زود به جواب برسیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. کارآفرینی هم مدیریت می‌خواهد</strong></p>
+<p>تصور رایج این است که نوپا با شور و الهام جلو می‌رود و مدیریت مال شرکت‌های بزرگ است. ریس می‌گوید نوپا هم مدیریت می‌خواهد، فقط از نوعی دیگر: مدیریتی که برای عدم قطعیت ساخته شده باشد.</p>
+<p><strong>نکته‌ی درس:</strong> نظم داشتن با چابک بودن تضادی ندارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. پیشرفت یعنی یادگیری تأییدشده</strong></p>
+<p>در کارخانه، پیشرفت یعنی تولید بیشتر. در نوپا، به گفته‌ی ریس، واحد پیشرفت «یادگیری تأییدشده» است: چیزی که با آزمایش واقعی روی مشتری ثابت شده، نه حدسی که خوب به نظر می‌رسد.</p>
+<p><strong>نکته‌ی درس:</strong> کار زیاد کردن روی چیزی که کسی نمی‌خواهد، پیشرفت نیست؛ اتلاف است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. چرخه‌ی ساخت، سنجش، یادگیری</strong></p>
+<p>قلب روش یک حلقه است: ایده را به محصولی ساده تبدیل کن، واکنش مشتری را بسنج و از آن یاد بگیر. بعد دوباره.</p>
+<p>هدف، کوتاه کردن زمان هر دور این چرخه است؛ هر چه دورها سریع‌تر، یادگیری بیشتر.</p>
+<p><strong>نکته‌ی درس:</strong> سرعت یادگیری مهم‌تر از سرعت ساختن است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. کمینه محصول پذیرفتنی</strong></p>
+<p>«کمینه محصول پذیرفتنی» (MVP) ساده‌ترین نسخه‌ای است که با کمترین تلاش، بیشترین یادگیری درباره‌ی مشتری را بدهد. لازم نیست کامل باشد؛ باید فرضیه‌ی اصلی را بیازماید.</p>
+<p>مثال معروف: بنیان‌گذار زاپوس برای سنجیدن اینکه مردم کفش را آنلاین می‌خرند یا نه، از کفش‌های مغازه‌های محلی عکس گرفت و در سایت گذاشت؛ پیش از آنکه انبار و سیستم بسازد.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از ساختن کارخانه، بپرسیم کوچک‌ترین آزمونی که فرضیه‌مان را می‌سنجد چیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. حسابداری نوآوری، نه عددهای خودنما</strong></p>
+<p>ریس هشدار می‌دهد که عددهایی مثل تعداد کل بازدید یا ثبت‌نام، حس خوبی می‌دهند اما چیزی درباره‌ی سلامت کسب‌وکار نمی‌گویند. او این‌ها را «شاخص‌های خودنما» می‌نامد.</p>
+<p>در عوض، «حسابداری نوآوری» پیشنهاد می‌کند: نقطه‌ی شروع را بسنج، هدف بگذار و ببین هر تغییر واقعاً چه اثری داشته است.</p>
+<p><strong>نکته‌ی درس:</strong> عددی را دنبال کنیم که بر اساسش تصمیم می‌گیریم، نه عددی که فقط خوشحالمان می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.en.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. تغییر مسیر یا ادامه</strong></p>
+<p>بعد از هر چند دور آزمون، باید تصمیم گرفت: ادامه بدهیم یا مسیر را عوض کنیم؟ تغییر مسیر (پیوت) در این کتاب یعنی اصلاح ساختاریافته‌ی یک فرضیه‌ی اصلی، مثلاً مشتری هدف یا راه درآمد، بدون دور ریختن همه‌ی آموخته‌ها.</p>
+<p><strong>نکته‌ی درس:</strong> تغییر مسیر شکست نیست؛ ادامه دادن در مسیر غلط شکست است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. دسته‌های کوچک</strong></p>
+<p>ریس از تولید ناب این ایده را می‌گیرد که کار را در دسته‌های کوچک انجام دهیم. وقتی چیزی را کم‌کم و زود عرضه کنیم، خطاها زودتر پیدا می‌شوند و هزینه‌ی اصلاحشان کمتر است.</p>
+<p><strong>نکته‌ی درس:</strong> یک قدم کوچک امروز، از یک جهش بزرگ ماه بعد آموزنده‌تر است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-the-toyota-way.en.html" style="color:#57D9C7">خلاصه کتاب «راه تویوتا»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. پنج بار «چرا»</strong></p>
+<p>وقتی مشکلی پیش می‌آید، ریس روشی ساده از سنت تویوتا پیشنهاد می‌کند: چند بار پشت سر هم بپرس «چرا؟» تا از نشانه به ریشه برسی.</p>
+<p>هدف پیدا کردن مقصر نیست؛ پیدا کردن جایی است که فرایند را باید درست کرد.</p>
+<p><strong>نکته‌ی درس:</strong> هر خطا اگر تا ریشه دنبال شود، به یک بهبود ماندگار تبدیل می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. ناب یعنی بی‌اتلاف، نه ارزان</strong></p>
+<p>«ناب» در این کتاب به معنای کم‌خرج بودن به هر قیمت نیست؛ یعنی دوری از اتلاف، و بزرگ‌ترین اتلاف ساختن چیزی است که کسی نمی‌خواهد.</p>
+<p>خود ریس هم هشدار داده که مبادا واژه‌هایی مثل «پیوت» و «کمینه محصول» به شعار بی‌پشتوانه تبدیل شوند.</p>
+<p><strong>نکته‌ی درس:</strong> روش ابزار است، نه دین؛ باید فهمید چرا به کار می‌آید.</p>
+<h3><span class="check-number">4.</span> روش نوپای ناب در یک جدول</h3>
+<div class="tw"><table><tr><th>مفهوم</th><th>یعنی چه</th><th>پرسشی که جواب می‌دهد</th></tr><tr><td>یادگیری تأییدشده</td><td>دانسته‌ای که با آزمون واقعی ثابت شده</td><td>واقعاً چه یاد گرفتیم؟</td></tr><tr><td>کمینه محصول پذیرفتنی</td><td>ساده‌ترین نسخه برای آزمودن فرضیه</td><td>کوچک‌ترین آزمون ممکن چیست؟</td></tr><tr><td>ساخت، سنجش، یادگیری</td><td>چرخه‌ی تکرارشونده‌ی آزمون</td><td>دور بعد را چطور سریع‌تر کنیم؟</td></tr><tr><td>حسابداری نوآوری</td><td>سنجیدن اثر واقعی هر تغییر</td><td>کدام عدد تصمیم ما را عوض می‌کند؟</td></tr><tr><td>تغییر مسیر یا ادامه</td><td>تصمیم بر پایه‌ی شواهد</td><td>فرضیه‌ی اصلی‌مان درست بود؟</td></tr><tr><td>پنج «چرا»</td><td>رسیدن از نشانه به ریشه</td><td>ریشه‌ی واقعی خطا کجاست؟</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>برای کسی که در شرایط نااطمینانی کار می‌کند، این کتاب بیش از همیشه کاربرد دارد. وقتی آینده روشن نیست، بهترین راه، تصمیم‌های کوچک و برگشت‌پذیر است.</p>
+<p>برای کسب‌وکار: پیش از اجاره‌ی مغازه، خرید دستگاه یا استخدام، می‌شود ایده را کوچک آزمود: یک صفحه‌ی معرفی، چند سفارش آزمایشی، یک نسخه‌ی ساده برای ده مشتری اول. هزینه‌ی این آزمون‌ها کم است و جلوی ضررهای بزرگ را می‌گیرد.</p>
+<p>برای فریلنسر و کارمند: همین منطق در مسیر شغلی هم کار می‌کند. پیش از یک تغییر بزرگ، یک پروژه‌ی کوچک در حوزه‌ی تازه بگیریم و ببینیم بازار چه می‌گوید.</p>
+<p>برای پس‌انداز: تفکیک عدد واقعی از عدد خودنما فقط کار کسب‌وکار نیست. در بودجه‌ی خانواده هم باید عددی را دید که تصمیم می‌سازد.</p>
+<p>و امروز با ابزارهای ساده‌ی ساخت سایت و هوش مصنوعی، ساختن نسخه‌ی اول یک ایده ارزان‌تر از هر زمانی است. این فرصت را با هم دنبال می‌کنیم.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>شواهد روایی:</strong> به گزارش ویکی‌پدیا، تری گریفیث در ۲۰۱۲ نوشت که پشتوانه‌ی این روش در ابتدا بیشتر داستان و تجربه‌ی شخصی بود تا پژوهش دقیق</li>
+</ul>
+<ul>
+<li><strong>ناب بودن هدف نیست:</strong> بن هوروویتز در ۲۰۱۰ هشدار داد که تأکید بیش از حد بر کم‌خرج ماندن می‌تواند وسیله را به هدف تبدیل کند</li>
+</ul>
+<ul>
+<li><strong>همه‌ی مشتری‌ها نسخه‌ی ناقص نمی‌خواهند:</strong> جان فینران در ۲۰۱۳ نوشت که در بعضی بازارها مشتری محصول کامل می‌خواهد و پیدا کردن کسی که نسخه‌ی خام را بیازماید سخت است</li>
+</ul>
+<ul>
+<li><strong>نثر خشک:</strong> نقد پابلیشرز ویکلی ایده‌ها را محکم دانست، اما نثر کتاب را خشک خواند</li>
+</ul>
+<ul>
+<li><strong>کتاب قدیمی‌تر شده است:</strong> مثال‌ها بیشتر از نوپاهای اینترنتی دهه‌ی ۲۰۰۰ و ۲۰۱۰ است؛ اصل روش هنوز به کار می‌آید، اما ابزارهای ساخت و سنجش امروز بسیار ساده‌تر شده‌اند</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما صفحه‌ی ناشر، اصول رسمی روش و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه تک‌تک فصل‌ها را</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>هر کسی که ایده‌ای دارد و نمی‌خواهد همه‌ی پس‌اندازش را روی یک حدس بگذارد</li>
+</ul>
+<ul>
+<li>مدیرانی که در شرکت‌های بزرگ مسئول محصول یا پروژه‌ی تازه‌اند</li>
+</ul>
+<ul>
+<li>فریلنسرها و صاحبان <a class="xl" href="ai-small-business.html">کسب‌وکارهای کوچک</a> که می‌خواهند منظم‌تر آزمون کنند</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> پیام اصلی کتاب ساده و امیدوارکننده است: لازم نیست از اول همه‌چیز را بدانیم. کافی است کوچک بسازیم، صادقانه بسنجیم و از هر دور یاد بگیریم.</p>
+<p><strong>پرسش پایانی:</strong> کوچک‌ترین آزمونی که همین هفته می‌توانی برای ایده‌ات انجام بدهی چیست؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-zero-to-one.en.html">خلاصه کتاب «صفر به یک»</a></li><li><a href="book-the-toyota-way.en.html">خلاصه کتاب «راه تویوتا»</a></li><li><a href="book-the-innovators-dilemma.en.html">خلاصه کتاب «معمای نوآور»</a></li><li><a href="lesson22.en.html">پول ماهانه‌ام کجا می‌رود؟</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.randomhousebooks.com/books/210088/BC" target="_blank" rel="noopener">Random House: The Lean Startup (publisher page and excerpt)</a></li><li><a href="https://www.theleanstartup.com/principles" target="_blank" rel="noopener">The Lean Startup: the five principles (official site)</a></li><li><a href="https://search.worldcat.org/oclc/693809631" target="_blank" rel="noopener">WorldCat: The Lean Startup (Crown Business, 2011)</a></li><li><a href="https://www.publishersweekly.com/9780307887894" target="_blank" rel="noopener">Publishers Weekly: review of The Lean Startup (2011)</a></li><li><a href="https://en.wikipedia.org/wiki/Lean_startup" target="_blank" rel="noopener">Wikipedia: Lean startup (history of the method and its critics)</a></li><li><a href="https://steveblank.com/2013/05/06/free-reprints-of-why-the-lean-startup-changes-everything" target="_blank" rel="noopener">Steve Blank: Why the Lean Start-Up Changes Everything (Harvard Business Review, 2013)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۹ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses</td></tr><tr><td>Author</td><td>Eric Ries, entrepreneur, co-founder and chief technology officer of IMVU</td></tr><tr><td>Publisher</td><td>Crown Business (Penguin Random House)</td></tr><tr><td>Published</td><td>September 2011</td></tr><tr><td>Subject</td><td>How to build a business under uncertainty with small tests and real measurement</td></tr></table></div>
+<p><strong>The idea in one line:</strong> A startup's job is to create something new under extreme uncertainty, so its real progress is learning, as early and cheaply as possible, what customers want.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's page and published excerpt, the principles page on the book's official site, the bibliographic record and published criticism of the method. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Before this book Eric Ries had started several businesses, and at least one had failed because the team did not know its customers and put everything into one big launch.</p>
+<p>From 2008 he set out the lean startup idea on his blog: a blend of Steve Blank's customer development method (Blank was an investor in IMVU) and the principles of Toyota's lean production. The 2011 book brought these ideas together.</p>
+<p>We picked it because its core question is everyone's who wants to start something: how do we find out whether an idea works before spending all our money and time?</p>
+<h3><span class="check-number">3.</span> Ten lessons on building by testing and learning</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. A startup means working in the unknown</strong></p>
+<p>Ries's definition of a startup has nothing to do with size or industry: any group building something new under extreme uncertainty is a startup, even a team inside a large company or a government body.</p>
+<p>That is why his first principle is that entrepreneurs are everywhere.</p>
+<p><strong>The takeaway:</strong> if we do not know the answer in advance, we should work in a way that gets us to it quickly.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Entrepreneurship needs management too</strong></p>
+<p>The common picture is that startups run on passion and inspiration and management belongs to big companies. Ries says startups need management too, just a different kind: management built for uncertainty.</p>
+<p><strong>The takeaway:</strong> discipline and agility are not opposites.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Progress means validated learning</strong></p>
+<p>In a factory, progress means more output. In a startup, Ries says, the unit of progress is validated learning: something proven by a real experiment with customers, not a guess that sounds good.</p>
+<p><strong>The takeaway:</strong> working hard on something nobody wants is not progress; it is waste.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. The build-measure-learn loop</strong></p>
+<p>At the heart of the method is a loop: turn an idea into a simple product, measure how customers respond and learn from it. Then again.</p>
+<p>The aim is to shorten each turn of the loop; the faster the turns, the more learning.</p>
+<p><strong>The takeaway:</strong> the speed of learning matters more than the speed of building.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. The minimum viable product</strong></p>
+<p>The minimum viable product (MVP) is the simplest version that yields the most learning about customers for the least effort. It need not be complete; it must test the core hypothesis.</p>
+<p>A well-known example: to test whether people would buy shoes online, the founder of Zappos photographed shoes in local shops and put them on a website, before building any warehouse or system.</p>
+<p><strong>The takeaway:</strong> before building the factory, ask what the smallest test of our hypothesis is.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Innovation accounting, not vanity metrics</strong></p>
+<p>Ries warns that numbers such as total visits or sign-ups feel good but say nothing about a business's health. He calls them vanity metrics.</p>
+<p>Instead he proposes innovation accounting: measure the starting point, set targets and see what effect each change really had.</p>
+<p><strong>The takeaway:</strong> track the number we make decisions on, not the number that just cheers us up.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.en.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Pivot or persevere</strong></p>
+<p>After a few rounds of tests, a decision is due: carry on, or change course? A pivot in this book is a structured correction of one core hypothesis, such as the target customer or the revenue model, without throwing away everything learned.</p>
+<p><strong>The takeaway:</strong> changing course is not failure; staying on the wrong course is.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Small batches</strong></p>
+<p>From lean production Ries takes the idea of working in small batches. When we release things little by little and early, mistakes surface sooner and cost less to fix.</p>
+<p><strong>The takeaway:</strong> a small step today teaches more than a big leap next month.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-toyota-way.en.html" style="color:#57D9C7">Book summary: The Toyota Way</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Five whys</strong></p>
+<p>When something goes wrong, Ries suggests a simple method from the Toyota tradition: ask "why?" several times in a row to get from the symptom to the root.</p>
+<p>The aim is not to find someone to blame but to find where the process needs fixing.</p>
+<p><strong>The takeaway:</strong> any mistake followed to its root becomes a lasting improvement.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Lean means without waste, not cheap</strong></p>
+<p>Lean in this book does not mean cheap at any cost; it means avoiding waste, and the biggest waste is building something nobody wants.</p>
+<p>Ries himself warned that words like pivot and MVP could turn into slogans without substance.</p>
+<p><strong>The takeaway:</strong> a method is a tool, not a creed; we should understand why it works.</p>
+<h3><span class="check-number">4.</span> The lean startup method in one table</h3>
+<div class="tw"><table><tr><th>Concept</th><th>What it means</th><th>The question it answers</th></tr><tr><td>Validated learning</td><td>Knowledge proven by a real test</td><td>What did we actually learn?</td></tr><tr><td>Minimum viable product</td><td>The simplest version to test a hypothesis</td><td>What is the smallest possible test?</td></tr><tr><td>Build-measure-learn</td><td>A repeating loop of tests</td><td>How do we make the next turn faster?</td></tr><tr><td>Innovation accounting</td><td>Measuring the real effect of each change</td><td>Which number changes our decision?</td></tr><tr><td>Pivot or persevere</td><td>A decision based on evidence</td><td>Was our core hypothesis right?</td></tr><tr><td>Five whys</td><td>From symptom to root</td><td>Where is the real root of the mistake?</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>For anyone working amid uncertainty, this book is more useful than ever. When the future is unclear, the best path is small, reversible decisions.</p>
+<p>For business: before renting a shop, buying equipment or hiring, an idea can be tested small: an introduction page, a few trial orders, a simple version for the first ten customers. These tests cost little and prevent large losses.</p>
+<p>For freelancers and employees: the same logic works for careers. Before a big change, take one small project in the new field and see what the market says.</p>
+<p>For saving: separating real numbers from vanity numbers is not only for business. In a family budget too, we should watch the number that drives decisions.</p>
+<p>And today, with simple website builders and AI tools, building the first version of an idea is cheaper than ever. We follow this opportunity together.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Anecdotal evidence:</strong> as Wikipedia reports, Trey Griffith wrote in 2012 that the method's early support was mostly stories and personal experience rather than rigorous research</li>
+</ul>
+<ul>
+<li><strong>Lean is not the goal:</strong> Ben Horowitz warned in 2010 that too much emphasis on staying lean can turn a means into an end</li>
+</ul>
+<ul>
+<li><strong>Not every customer wants an unfinished product:</strong> John Finneran wrote in 2013 that in some markets customers want a polished product and early testers of rough versions are hard to find</li>
+</ul>
+<ul>
+<li><strong>Dry prose:</strong> Publishers Weekly found the ideas solid but the writing dry</li>
+</ul>
+<ul>
+<li><strong>The book has aged:</strong> its examples come mostly from internet startups of the 2000s and 2010s; the core method still applies, but today's tools for building and measuring are far simpler</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's page, the method's official principles and published criticism, not every chapter</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone with an idea who does not want to put all their savings on a single guess</li>
+</ul>
+<ul>
+<li>Managers in large companies responsible for a new product or project</li>
+</ul>
+<ul>
+<li>Freelancers and small-business owners who want to test more systematically</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> the book's main message is simple and hopeful: we do not need to know everything from the start. It is enough to build small, measure honestly and learn from every round.</p>
+<p><strong>A closing question:</strong> what is the smallest test you could run on your idea this week?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="book-zero-to-one.en.html">Book summary: Zero to One</a></li><li><a href="book-the-toyota-way.en.html">Book summary: The Toyota Way</a></li><li><a href="book-the-innovators-dilemma.en.html">Book summary: The Innovator's Dilemma</a></li><li><a href="lesson22.en.html">Where does my monthly money go?</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.randomhousebooks.com/books/210088/BC" target="_blank" rel="noopener">Random House: The Lean Startup (publisher page and excerpt)</a></li><li><a href="https://www.theleanstartup.com/principles" target="_blank" rel="noopener">The Lean Startup: the five principles (official site)</a></li><li><a href="https://search.worldcat.org/oclc/693809631" target="_blank" rel="noopener">WorldCat: The Lean Startup (Crown Business, 2011)</a></li><li><a href="https://www.publishersweekly.com/9780307887894" target="_blank" rel="noopener">Publishers Weekly: review of The Lean Startup (2011)</a></li><li><a href="https://en.wikipedia.org/wiki/Lean_startup" target="_blank" rel="noopener">Wikipedia: Lean startup (history of the method and its critics)</a></li><li><a href="https://steveblank.com/2013/05/06/free-reprints-of-why-the-lean-startup-changes-everything" target="_blank" rel="noopener">Steve Blank: Why the Lean Start-Up Changes Everything (Harvard Business Review, 2013)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 30 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
