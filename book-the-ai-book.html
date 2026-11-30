@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The AI Book | خلاصه کتاب کتاب هوش مصنوعی | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از The AI Book (Wiley، ۲۰۲۰): ده درس از کاربرد هوش مصنوعی در بانک، بیمه، پرداخت و سرمایه‌گذاری، با نگاهی به اعتماد و اخلاق. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-ai-book.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-ai-book.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-ai-book.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-ai-book/card.webp" srcset="social/book-the-ai-book/card.webp 900w, social/book-the-ai-book/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The AI Book" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-ai-book/en-card.webp" srcset="social/book-the-ai-book/en-card.webp 900w, social/book-the-ai-book/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The AI Book" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «کتاب هوش مصنوعی»؛ ده درس از هوش مصنوعی در بانک، بیمه و سرمایه‌گذاری</h1>
+<h1 lang="en">Book summary: The AI Book, ten lessons on AI in banking, insurance and investing</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">مجموعه‌ای از ۷۴ نوشته‌ی کوتاه از فعالان فین‌تک درباره‌ی کاربرد هوش مصنوعی در خدمات مالی؛ از وام و پرداخت تا اعتماد، اخلاق و مقررات.</p>
+<p class="subtitle" lang="en">A collection of 74 short pieces by fintech practitioners on AI in financial services, from lending and payments to trust, ethics and regulation.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۲۰</b><b lang="en">2020</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۷۴ فصل</b><b lang="en">74 chapters</b><span lang="fa">در ۹ بخش</span><span lang="en">in 9 parts</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The AI Book: The Artificial Intelligence Handbook for Investors, Entrepreneurs and FinTech Visionaries</td></tr><tr><td>ترجمه‌ی عنوان</td><td>کتاب هوش مصنوعی؛ راهنمای هوش مصنوعی برای سرمایه‌گذاران، کارآفرینان و آینده‌نگران فین‌تک</td></tr><tr><td>ویراستاران</td><td>سوزان شیشتی (بنیان‌گذار FINTECH Circle)، ایوانا بارتولتی، آن لزلی و شان میلی</td></tr><tr><td>نوع کتاب</td><td>مجموعه‌ی نوشته‌های نویسندگان مختلف، نه کتاب یک نویسنده</td></tr><tr><td>ناشر</td><td>Wiley، از مجموعه‌ی کتاب‌های FINTECH</td></tr><tr><td>انتشار</td><td>۲۰۲۰؛ ویراست نخست و تنها ویراست</td></tr><tr><td>حجم</td><td>۳۰۴ صفحه، ۷۴ فصل کوتاه در ۹ بخش</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> هوش مصنوعی در خدمات مالی از آزمایش گذشته و به کار روزمره رسیده است؛ برنده کسی است که آن را با اعتماد، داده‌ی خوب و قاعده‌ی روشن همراه کند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. کتاب مجموعه‌ای از نوشته‌های نویسندگان مختلف است و مبنای ما معرفی ناشر، خبر انتشار وایلی، فهرست کامل بخش‌ها و فصل‌ها و سابقه‌ی کتاب‌شناختی آن است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از ویراستاران یا نویسندگان فصل‌ها.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>«کتاب هوش مصنوعی» یک کتاب با یک استدلال نیست؛ مجموعه‌ای از نوشته‌های کوتاه فعالان فین‌تک، بانکداران، حقوقدانان و پژوهشگران است. به گفته‌ی وایلی، فراخوان نویسندگی آن ۱۷۰ پیشنهاد دریافت کرد و از میان آن‌ها فصل‌ها انتخاب شد.</p>
+<p>کتاب جدیدترین عضو یک مجموعه است: پیش از آن «کتاب فین‌تک»، «کتاب اینشورتک»، «کتاب ولث‌تک» و «کتاب پی‌تک» منتشر شده بود.</p>
+<p>نه بخش کتاب تقریباً کل صنعت مالی را می‌پوشاند: مبانی هوش مصنوعی، سپرده و وام، بیمه، پرداخت، مدیریت ثروت، بازار سرمایه، اعتماد و اخلاق، حقوق و مقررات، و آینده.</p>
+<p>سراغش رفتیم چون تصویری از نگاه خود فعالان صنعت می‌دهد. چون کتاب چند صدایی است، به‌جای یک استدلال واحد، موضوع‌های اصلی آن را در ده درس مرور می‌کنیم.</p>
+<h3><span class="check-number">3.</span> ده درس از هوش مصنوعی در خدمات مالی</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی بخش‌ها و موضوع‌های اصلی کتاب است، نه نقل مستقیم از نویسندگان آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. اول بفهمیم هوش مصنوعی چیست</strong></p>
+<p>بخش اول کتاب برای کسی است که از صفر شروع می‌کند. هوش مصنوعی در مالی بیشتر یعنی یادگیری ماشین: برنامه‌ای که از داده‌های گذشته الگو پیدا می‌کند و برای تصمیم تازه پیشنهاد می‌دهد.</p>
+<p>ابزارهای دیگری هم کنارش هستند: گفت‌وگوی خودکار با مشتری، فهم متن و زبان، و در آینده‌ی دورتر رایانش کوانتومی.</p>
+<p><strong>نکته‌ی درس:</strong> هوش مصنوعی ابزار است، نه جادو؛ کیفیتش به داده و پرسشی بستگی دارد که به آن می‌دهیم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. از آزمایش به کار روزمره</strong></p>
+<p>چند فصل اول به این می‌پردازند که چطور یک شرکت مالی هوش مصنوعی را واقعاً به کار بگیرد. پیام مشترک این است که مشکل اصلی معمولاً فناوری نیست؛ داده‌ی پراکنده، فرایندهای قدیمی و نبود مهارت در تیم است.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری را می‌شود خرید؛ آمادگی سازمان را باید ساخت.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. وام و اعتبارسنجی</strong></p>
+<p>در بخش سپرده و وام، نویسندگان نشان می‌دهند هوش مصنوعی چطور می‌تواند ریسک وام‌گیرنده را با داده‌های بیشتری بسنجد. این می‌تواند به کسانی که سابقه‌ی بانکی کمی دارند فرصت وام بدهد.</p>
+<p>اما همین ابزار اگر بد طراحی شود، تبعیض‌های گذشته را تکرار می‌کند؛ چون از داده‌هایی یاد می‌گیرد که خودشان نابرابر بوده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> الگوریتم آینه‌ی داده‌هایش است؛ اگر داده کج باشد، تصمیم هم کج می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. بیمه‌ی هوشمندتر</strong></p>
+<p>بخش بیمه درباره‌ی قیمت‌گذاری دقیق‌تر، رسیدگی سریع‌تر به خسارت و کشف تقلب است. نویسندگان در عین حال یادآوری می‌کنند که بیمه بر پایه‌ی تقسیم ریسک میان همه است و قیمت‌گذاری خیلی شخصی می‌تواند این پایه را سست کند.</p>
+<p><strong>نکته‌ی درس:</strong> دقت بیشتر همیشه به معنای انصاف بیشتر نیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. پرداخت و مبارزه با تقلب</strong></p>
+<p>در پرداخت‌ها، هوش مصنوعی بیشتر در پشت صحنه کار می‌کند: تشخیص تراکنش مشکوک در لحظه، کاهش هزینه‌ی بررسی و تجربه‌ی ساده‌تر برای مشتری.</p>
+<p><strong>نکته‌ی درس:</strong> بهترین فناوری مالی اغلب همانی است که مشتری اصلاً متوجهش نمی‌شود.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson14.html" style="color:#57D9C7">وقتی کارت می‌کشیم، پول چطور جابه‌جا می‌شود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. مدیریت ثروت برای همه</strong></p>
+<p>بخش مدیریت ثروت به مشاوران خودکار و سبدهای سرمایه‌گذاری الگوریتمی می‌پردازد. ایده این است که خدمتی که قبلاً فقط برای ثروتمندان بود، با هزینه‌ی کم در دسترس بیشتر مردم قرار بگیرد.</p>
+<p><strong>نکته‌ی درس:</strong> هوش مصنوعی می‌تواند هزینه‌ی مشاوره را پایین بیاورد، اما مسئولیت تصمیم را از ما برنمی‌دارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. بازار سرمایه و حدود پیش‌بینی</strong></p>
+<p>فصل‌های بازار سرمایه از کاربرد یادگیری ماشین در معامله و تحلیل داده می‌گویند. یکی از فصل‌ها، با عنوانی مثل «اعترافات یک مدیر سبد هوش مصنوعی»، از تجربه‌ی دست‌اول در این کار می‌گوید.</p>
+<p>برداشت ما از این بخش این است: بازار پر از نویز است و مدلی که روی گذشته خوب کار کرده، تضمینی برای آینده ندارد.</p>
+<p><strong>نکته‌ی درس:</strong> هیچ الگوریتمی آینده‌ی قیمت را نمی‌داند؛ ادعای خلافش نشانه‌ی خطر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. اعتماد و شفافیت</strong></p>
+<p>یکی از بزرگ‌ترین بخش‌های کتاب، با ده فصل، درباره‌ی اعتماد، شفافیت و اخلاق است. پرسش اصلی این است: اگر الگوریتمی درخواست وام کسی را رد کند، آیا می‌تواند توضیح بدهد چرا؟</p>
+<p>نویسندگان روی «توضیح‌پذیری» تأکید می‌کنند: سیستمی که تصمیمش را نتوان توضیح داد، اعتماد مشتری و ناظر را جلب نمی‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> بدون اعتماد، هیچ الگوریتمی در خدمات مالی جا نمی‌افتد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. قانون و مسئولیت</strong></p>
+<p>بخش حقوق و مقررات به پرسش‌هایی مثل حریم خصوصی داده، امنیت سایبری و مسئولیت خطا می‌پردازد. وقتی ماشین اشتباه می‌کند، چه کسی پاسخگوست؟</p>
+<p><strong>نکته‌ی درس:</strong> قاعده‌ی روشن، مانع نوآوری نیست؛ زمینی است که نوآوری روی آن می‌ایستد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. آینده‌ی کار در مالی</strong></p>
+<p>بخش آخر نگاهی به آینده دارد. نویسندگان بیشتر از اینکه از حذف کامل شغل‌ها حرف بزنند، از تغییر شکل کار می‌گویند: کارهای تکراری به ماشین می‌رسد و ارزش انسان در قضاوت، ارتباط با مشتری و طراحی سیستم‌ها بالا می‌رود.</p>
+<p><strong>نکته‌ی درس:</strong> آینده مال کسی است که یاد بگیرد با ماشین کار کند، نه در رقابت با آن.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson20.html" style="color:#57D9C7">آیا بانک‌ها در آینده ناپدید می‌شوند؟</a></p>
+<h3><span class="check-number">4.</span> نه بخش کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش</th><th>موضوع اصلی</th></tr><tr><td>مبانی</td><td>هوش مصنوعی چیست و چطور به کار گرفته می‌شود</td></tr><tr><td>سپرده و وام</td><td>اعتبارسنجی، وام و خطر تبعیض</td></tr><tr><td>بیمه</td><td>قیمت‌گذاری، خسارت و کشف تقلب</td></tr><tr><td>پرداخت</td><td>تراکنش سریع و تشخیص تقلب</td></tr><tr><td>مدیریت ثروت</td><td>مشاور خودکار و سبد الگوریتمی</td></tr><tr><td>بازار سرمایه</td><td>معامله، تحلیل داده و حدود پیش‌بینی</td></tr><tr><td>اعتماد و اخلاق</td><td>توضیح‌پذیری، انصاف و شفافیت</td></tr><tr><td>حقوق و مقررات</td><td>حریم خصوصی، امنیت و مسئولیت</td></tr><tr><td>آینده</td><td>تغییر شکل کار و صنعت مالی</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر ویراستاران یا نویسندگان فصل‌ها.</blockquote>
+<p>بانک‌ها، بیمه‌ها و فین‌تک‌های ایرانی هم به سمت اعتبارسنجی خودکار، تشخیص تقلب و گفت‌وگوی خودکار با مشتری رفته‌اند. این کتاب نقشه‌ای می‌دهد که نشان می‌دهد این ابزارها در جهان کجا به کار رفته‌اند و کجا مشکل ساخته‌اند.</p>
+<p>برای مسیر شغلی، درس روشنی دارد: ترکیب فهم مالی با فهم داده یکی از مهارت‌های پرتقاضای جهان است. لازم نیست همه برنامه‌نویس شوند؛ کسی که بتواند میان تیم فنی و کسب‌وکار ترجمه کند هم ارزش زیادی دارد.</p>
+<p>برای خود ما به‌عنوان مشتری هم درسی دارد: هر جا سرویسی ادعا کرد هوش مصنوعی‌اش بازار را پیش‌بینی می‌کند یا سود تضمینی می‌دهد، باید محتاط بود. خود فعالان این صنعت در کتاب از حدود پیش‌بینی می‌گویند.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>پیش از موج هوش مصنوعی مولد:</strong> کتاب در ۲۰۲۰ منتشر شد، پیش از آنکه مدل‌های زبانی بزرگ و چت‌بات‌های امروزی همه‌گیر شوند. بخش بزرگی از تحولات امروز در آن نیست و ویراست تازه‌ای هم ندارد</li>
+</ul>
+<ul>
+<li><strong>کیفیت ناهمگون:</strong> در مجموعه‌ای با ۷۴ فصل کوتاه از نویسندگان مختلف، عمق و دقت فصل‌ها طبیعتاً یکسان نیست</li>
+</ul>
+<ul>
+<li><strong>نگاه از درون صنعت:</strong> بیشتر نویسندگان در همین صنعت کار می‌کنند؛ این تجربه‌ی دست‌اول می‌دهد، اما نگاه انتقادی بیرونی کمتر است</li>
+</ul>
+<ul>
+<li><strong>کوتاهی فصل‌ها:</strong> هر فصل چند صفحه است؛ برای آشنایی خوب است، نه برای یادگیری عمیق یک موضوع</li>
+</ul>
+<ul>
+<li><strong>نقد منتشرشده:</strong> بررسی جدی و مستقلی از کتاب پیدا نکردیم</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما فهرست فصل‌ها و معرفی ناشر را مبنا گذاشته‌ایم و موضوع‌های مشترک را جمع‌بندی کرده‌ایم، نه استدلال تک‌تک نویسندگان را</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کارمند بانک، بیمه یا فین‌تک که می‌خواهد تصویر کلی کاربرد هوش مصنوعی در صنعتش را ببیند</li>
+</ul>
+<ul>
+<li>مدیر یا کارآفرینی که می‌خواهد بداند از کجا شروع کند و از چه خطاهایی دوری کند</li>
+</ul>
+<ul>
+<li>دانشجویی که میان مالی و داده دنبال مسیر شغلی است</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> «کتاب هوش مصنوعی» یک عکس دسته‌جمعی از صنعت مالی در ۲۰۲۰ است: چه چیزهایی جواب داده، چه چیزهایی نه، و چه پرسش‌هایی هنوز باز است. فناوری از آن زمان خیلی جلو رفته، اما پرسش‌های اصلی کتاب، یعنی اعتماد، انصاف و مسئولیت، امروز مهم‌تر هم شده‌اند.</p>
+<p><strong>پرسش پایانی:</strong> آخرین باری که یک سرویس مالی برایت تصمیمی گرفت، می‌دانستی آن تصمیم بر چه پایه‌ای گرفته شده است؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-the-fintech-book.html">خلاصه کتاب «کتاب فین‌تک»</a></li><li><a href="book-ai-superpowers.html">خلاصه کتاب «ابرقدرت‌های هوش مصنوعی»</a></li><li><a href="lesson20.html">آیا بانک‌ها در آینده ناپدید می‌شوند؟</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.wiley-vch.de/en/areas-interest/finance-economics-law/the-ai-book-978-1-119-55190-4" target="_blank" rel="noopener">Wiley: The AI Book, product page (Wiley-VCH)</a></li><li><a href="https://investors.wiley.com/news/news-details/2020/The-AI-Book-The-Artificial-Intelligence-Handbook-for-Investors-Entrepreneurs-and-Fintech-Visionaries-2020-6-9/default.aspx" target="_blank" rel="noopener">Wiley investor news: release on The AI Book (June 2020)</a></li><li><a href="https://www.oreilly.com/library/view/the-ai-book/9781119551904/" target="_blank" rel="noopener">O'Reilly: The AI Book, table of contents</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00004686529" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۹ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The AI Book: The Artificial Intelligence Handbook for Investors, Entrepreneurs and FinTech Visionaries</td></tr><tr><td>Editors</td><td>Susanne Chishti (founder of FINTECH Circle), Ivana Bartoletti, Anne Leslie and Shân M. Millie</td></tr><tr><td>Type of book</td><td>A collection of pieces by many authors, not a single-author book</td></tr><tr><td>Publisher</td><td>Wiley, in its FINTECH book series</td></tr><tr><td>Published</td><td>2020; first and only edition</td></tr><tr><td>Length</td><td>304 pages, 74 short chapters in 9 parts</td></tr></table></div>
+<p><strong>The idea in one line:</strong> AI in financial services has moved past experiments into daily work; the winners are those who pair it with trust, good data and clear rules.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. The book is a collection by many authors, and we relied on the publisher's description, Wiley's release, the full list of parts and chapters and its bibliographic record. The ten lessons, the examples and the Ditoman's view section are ours, not the editors' or the chapter authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>The AI Book is not a book with one argument; it is a collection of short pieces by fintech practitioners, bankers, lawyers and researchers. According to Wiley, its call for authors drew 170 proposals, from which the chapters were chosen.</p>
+<p>The book is the latest in a series: The FINTECH Book, The INSURTECH Book, The WEALTHTECH Book and The PAYTECH Book came before it.</p>
+<p>Its nine parts cover almost the whole financial industry: AI basics, deposits and lending, insurance, payments, wealth management, capital markets, trust and ethics, law and regulation, and the future.</p>
+<p>We picked it because it gives a picture from the industry's own practitioners. Because the book has many voices, instead of a single argument we go through its main themes in ten lessons.</p>
+<h3><span class="check-number">3.</span> Ten lessons on AI in financial services</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's parts and main themes, not quotations from its authors.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. First understand what AI is</strong></p>
+<p>The first part is for someone starting from zero. In finance, AI mostly means machine learning: a program that finds patterns in past data and makes suggestions for a new decision.</p>
+<p>Other tools sit beside it: automated conversation with customers, understanding text and language, and further out, quantum computing.</p>
+<p><strong>The takeaway:</strong> AI is a tool, not magic; its quality depends on the data and the question we give it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. From experiment to daily work</strong></p>
+<p>Several early chapters are about how a financial firm actually puts AI to work. The shared message is that the main problem is usually not the technology; it is scattered data, old processes and a lack of skills in the team.</p>
+<p><strong>The takeaway:</strong> technology can be bought; an organisation's readiness has to be built.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Lending and credit scoring</strong></p>
+<p>In the part on deposits and lending, authors show how AI can measure a borrower's risk with more data. That can give people with little banking history a chance to borrow.</p>
+<p>But the same tool, badly designed, repeats past discrimination, because it learns from data that was itself unequal.</p>
+<p><strong>The takeaway:</strong> an algorithm mirrors its data; if the data is skewed, so is the decision.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Smarter insurance</strong></p>
+<p>The insurance part is about more precise pricing, faster claims and fraud detection. Authors also remind us that insurance rests on sharing risk across everyone, and very personal pricing can weaken that base.</p>
+<p><strong>The takeaway:</strong> more precision does not always mean more fairness.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Payments and fighting fraud</strong></p>
+<p>In payments, AI mostly works behind the scenes: spotting a suspicious transaction in real time, lowering the cost of checks and making the experience simpler for the customer.</p>
+<p><strong>The takeaway:</strong> the best financial technology is often the one the customer never notices.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson14.html" style="color:#57D9C7">When you tap your card, how does the money move?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Wealth management for everyone</strong></p>
+<p>The wealth-management part covers robo-advisers and algorithmic portfolios. The idea is that a service once only for the wealthy becomes available to more people at low cost.</p>
+<p><strong>The takeaway:</strong> AI can lower the cost of advice, but it does not take the responsibility for a decision off our shoulders.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. Capital markets and the limits of prediction</strong></p>
+<p>The capital-markets chapters cover machine learning in trading and data analysis. One chapter, with a title like "Confessions of an AI Portfolio Manager", speaks from first-hand experience of this work.</p>
+<p>Our reading of this part: markets are full of noise, and a model that worked well on the past has no guarantee for the future.</p>
+<p><strong>The takeaway:</strong> no algorithm knows future prices; a claim otherwise is a warning sign.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Trust and transparency</strong></p>
+<p>One of the book's largest parts, with ten chapters, is about trust, transparency and ethics. The central question: if an algorithm turns down someone's loan, can it explain why?</p>
+<p>Authors stress "explainability": a system whose decision cannot be explained will not win the trust of customers or regulators.</p>
+<p><strong>The takeaway:</strong> without trust, no algorithm takes hold in financial services.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Law and accountability</strong></p>
+<p>The law and regulation part covers questions such as data privacy, cybersecurity and liability for errors. When a machine gets it wrong, who answers for it?</p>
+<p><strong>The takeaway:</strong> clear rules are not a barrier to innovation; they are the ground innovation stands on.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. The future of work in finance</strong></p>
+<p>The final part looks ahead. Rather than talking about jobs disappearing entirely, authors talk about work changing shape: repetitive tasks go to machines, and human value rises in judgement, customer relationships and designing systems.</p>
+<p><strong>The takeaway:</strong> the future belongs to those who learn to work with machines, not against them.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson20.html" style="color:#57D9C7">Will banks disappear in the future?</a></p>
+<h3><span class="check-number">4.</span> The book's nine parts in one table</h3>
+<div class="tw"><table><tr><th>Part</th><th>Main subject</th></tr><tr><td>Basics</td><td>What AI is and how it is put to work</td></tr><tr><td>Deposits and lending</td><td>Credit scoring, loans and the risk of discrimination</td></tr><tr><td>Insurance</td><td>Pricing, claims and fraud detection</td></tr><tr><td>Payments</td><td>Fast transactions and fraud detection</td></tr><tr><td>Wealth management</td><td>Robo-advisers and algorithmic portfolios</td></tr><tr><td>Capital markets</td><td>Trading, data analysis and the limits of prediction</td></tr><tr><td>Trust and ethics</td><td>Explainability, fairness and transparency</td></tr><tr><td>Law and regulation</td><td>Privacy, security and accountability</td></tr><tr><td>The future</td><td>The changing shape of work and of the financial industry</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what this book offers us</h3>
+<blockquote>This section is Ditoman's analysis, not the view of the editors or chapter authors.</blockquote>
+<p>Iranian banks, insurers and fintechs have also moved toward automated credit scoring, fraud detection and automated customer conversation. This book gives a map of where these tools have worked around the world and where they have caused problems.</p>
+<p>For careers, it has a clear lesson: combining financial understanding with an understanding of data is one of the most sought-after skills in the world. Not everyone has to become a programmer; someone who can translate between the technical team and the business is very valuable too.</p>
+<p>And it has a lesson for us as customers: wherever a service claims its AI predicts the market or offers guaranteed returns, caution is due. The industry's own practitioners speak in the book about the limits of prediction.</p>
+<h3><span class="check-number">6.</span> Criticism and limits</h3>
+<ul>
+<li><strong>Before the generative-AI wave:</strong> the book came out in 2020, before large language models and today's chatbots spread. Much of today's change is not in it, and there is no newer edition</li>
+</ul>
+<ul>
+<li><strong>Uneven quality:</strong> in a collection of 74 short chapters by different authors, the depth and precision of the chapters naturally vary</li>
+</ul>
+<ul>
+<li><strong>A view from inside the industry:</strong> most authors work in the industry itself; that gives first-hand experience but less critical outside perspective</li>
+</ul>
+<ul>
+<li><strong>Short chapters:</strong> each chapter is a few pages; good for an overview, not for learning one subject in depth</li>
+</ul>
+<ul>
+<li><strong>Published reviews:</strong> we did not find a serious independent review of the book</li>
+</ul>
+<ul>
+<li><strong>The limits of this summary:</strong> we relied on the chapter list and the publisher's description and summarised shared themes, not each author's argument</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>A bank, insurance or fintech employee who wants an overview of AI's uses in their industry</li>
+</ul>
+<ul>
+<li>A manager or entrepreneur who wants to know where to start and which mistakes to avoid</li>
+</ul>
+<ul>
+<li>A student looking for a career path between finance and data</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> The AI Book is a group photo of the financial industry in 2020: what worked, what did not and which questions are still open. The technology has moved far since then, but the book's core questions, trust, fairness and accountability, have become even more important today.</p>
+<p><strong>A closing question:</strong> the last time a financial service made a decision for you, did you know what that decision was based on?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="book-the-fintech-book.html">Book summary: The FINTECH Book</a></li><li><a href="book-ai-superpowers.html">Book summary: AI Superpowers</a></li><li><a href="lesson20.html">Will banks disappear in the future?</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.wiley-vch.de/en/areas-interest/finance-economics-law/the-ai-book-978-1-119-55190-4" target="_blank" rel="noopener">Wiley: The AI Book, product page (Wiley-VCH)</a></li><li><a href="https://investors.wiley.com/news/news-details/2020/The-AI-Book-The-Artificial-Intelligence-Handbook-for-Investors-Entrepreneurs-and-Fintech-Visionaries-2020-6-9/default.aspx" target="_blank" rel="noopener">Wiley investor news: release on The AI Book (June 2020)</a></li><li><a href="https://www.oreilly.com/library/view/the-ai-book/9781119551904/" target="_blank" rel="noopener">O'Reilly: The AI Book, table of contents</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00004686529" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 30 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
