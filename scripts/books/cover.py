@@ -121,7 +121,7 @@ function fit(el, max, cap) {{
   return size;
 }}
 const g = document.querySelector('.t1 .g'), w = document.querySelector('.t1 .w');
-const gs = fit(g, 484, 128);
+const gs = fit(g, 456, 128);   // room for Persian letters whose tails reach past the text box (ن, ی)
 if (w) fit(w, 470, gs >= 128 ? 128 : Math.round(gs * 0.8));
 fit(document.querySelector('.t2'), 500, 38);
 fit(document.querySelector('.au'), 500, 33);
