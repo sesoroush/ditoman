@@ -232,6 +232,14 @@
   // English twins (X.en.html) are locked to English; the switch then goes to the Persian URL.
   var lock = root.getAttribute("data-lang-lock");
   if (lock) root.setAttribute("data-lang", lock);
+  // Links shared on Telegram point to the Persian page: ?lang=fa (or en) beats a saved preference,
+  // and so does arriving from the Telegram in-app browser or a t.me referrer.
+  if (!lock) {
+    var asked = (location.search.match(/[?&]lang=(fa|en)(?:&|#|$)/) || [])[1];
+    var fromTg = !asked && (/Telegram/i.test(navigator.userAgent || "") || /(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(document.referrer || ""));
+    if (asked) { try { localStorage.setItem(KEY, asked); } catch (e) {} }
+    if (asked || fromTg) root.setAttribute("data-lang", asked || "fa");
+  }
   if (!root.hasAttribute("data-lang")) {
     var saved0 = null;
     try { saved0 = localStorage.getItem(KEY); } catch (e) {}

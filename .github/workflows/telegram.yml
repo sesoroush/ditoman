@@ -103,6 +103,8 @@ jobs:
             # **bold** markers -> real Telegram bold (entities), markers removed from the text.
             # prices.html had a cached old preview in Telegram; the extensionless URL shows the new homepage image.
             text="$(printf '%s' "$text" | sed 's#https://ditoman.com/prices.html#https://ditoman.com/prices#g')"
+            # Telegram readers are Persian: article links open the Persian page even if the browser saved English (lang.js reads ?lang=).
+            text="$(printf '%s' "$text" | sed -E 's#(https://ditoman\.com/[A-Za-z0-9_-]+\.html)#\1?lang=fa#g; s#(https://ditoman\.com/prices)([^.A-Za-z0-9?_-]|$)#\1?lang=fa\2#g')"
             printf '%s' "$text" > /tmp/post.txt
             conv="$(python3 scripts/tg_bold.py /tmp/post.txt)"
             text="$(printf '%s' "$conv" | jq -r .text)"
