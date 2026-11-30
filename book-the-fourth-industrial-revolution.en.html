@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Fourth Industrial Revolution | Ditoman</title>
+<meta name="description" content="Klaus Schwab&#x27;s short book on the fusion of physical, digital and biological technologies, and what it means for work, business, government and our own" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-fourth-industrial-revolution.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-fourth-industrial-revolution.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-fourth-industrial-revolution.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-fourth-industrial-revolution.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: The Fourth Industrial Revolution | Ditoman" />
+<meta property="og:description" content="Klaus Schwab&#x27;s short book on the fusion of physical, digital and biological technologies, and what it means for work, business, government and our own" />
+<meta property="og:url" content="https://ditoman.com/book-the-fourth-industrial-revolution.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-the-fourth-industrial-revolution.en.html#page",
+   "url": "https://ditoman.com/book-the-fourth-industrial-revolution.en.html",
+   "name": "Book Summary: The Fourth Industrial Revolution | Ditoman",
+   "description": "Klaus Schwab's short book on the fusion of physical, digital and biological technologies, and what it means for work, business, government and our own",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: The Fourth Industrial Revolution",
+     "item": "https://ditoman.com/book-the-fourth-industrial-revolution.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-fourth-industrial-revolution/card.webp" srcset="social/book-the-fourth-industrial-revolution/card.webp 900w, social/book-the-fourth-industrial-revolution/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Fourth Industrial Revolution" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-fourth-industrial-revolution/en-card.webp" srcset="social/book-the-fourth-industrial-revolution/en-card.webp 900w, social/book-the-fourth-industrial-revolution/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Fourth Industrial Revolution" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «انقلاب صنعتی چهارم»؛ ده درس درباره‌ی جهانی که فناوری از نو می‌سازد</h1>
+<h1 lang="en">Book summary: The Fourth Industrial Revolution, ten lessons on a world technology is rebuilding</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب کوتاه کلاوس شواب، بنیان‌گذار مجمع جهانی اقتصاد، درباره‌ی درهم‌آمیختن فناوری‌های فیزیکی، دیجیتال و زیستی و اثرش بر کار، کسب‌وکار، دولت و زندگی ما.</p>
+<p class="subtitle" lang="en">Klaus Schwab's short book on the fusion of physical, digital and biological technologies, and what it means for work, business, government and our own lives.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۶</b><b lang="en">2016</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۹۲ صفحه</b><b lang="en">192 pages</b><span lang="fa">حجم کتاب</span><span lang="en">length</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Fourth Industrial Revolution</td></tr><tr><td>ترجمه‌ی عنوان</td><td>انقلاب صنعتی چهارم</td></tr><tr><td>نویسنده</td><td>کلاوس شواب، بنیان‌گذار مجمع جهانی اقتصاد</td></tr><tr><td>ناشر</td><td>نخست مجمع جهانی اقتصاد در ژنو؛ سپس Crown Business در آمریکا و Penguin در بریتانیا</td></tr><tr><td>انتشار</td><td>ژانویه‌ی ۲۰۱۶، هم‌زمان با نشست داووس؛ چاپ آمریکایی و بریتانیایی در ژانویه‌ی ۲۰۱۷</td></tr><tr><td>حجم</td><td>۱۹۲ صفحه</td></tr><tr><td>موضوع</td><td>فناوری‌های تازه چطور اقتصاد، کسب‌وکار، دولت‌ها و زندگی فردی را تغییر می‌دهند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> فناوری‌های فیزیکی، دیجیتال و زیستی در حال درهم‌آمیختن‌اند و این تغییر چنان سریع و گسترده است که فقط با همکاری دولت، کسب‌وکار و جامعه می‌شود آن را به سود همه هدایت کرد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشران، فهرست فصل‌ها، اطلاعیه‌های مجمع جهانی اقتصاد و دو نقد منتشرشده درباره‌ی کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>کلاوس شواب این کتاب را برای نشست داووس ۲۰۱۶ نوشت که موضوعش همین «انقلاب صنعتی چهارم» بود. از آن به بعد این اصطلاح در سخنرانی‌ها، برنامه‌های دولتی و گزارش‌های شرکت‌ها همه‌جا تکرار شد.</p>
+<p>کتاب کوتاه است و سه بخش اصلی دارد: اول اینکه این انقلاب چیست و از کجا آمده؛ دوم اینکه کدام فناوری‌ها آن را جلو می‌برند؛ و سوم اینکه بر اقتصاد، کسب‌وکار، کشورها، جامعه و تک‌تک ما چه اثری دارد. در پایان هم از راه پیش رو می‌گوید.</p>
+<p>سراغ این کتاب رفتیم چون واژه‌ای که امروز در هر بحثی درباره‌ی آینده‌ی کار می‌شنویم، از همین‌جا جا افتاد. فهمیدن چارچوبش کمک می‌کند خبرهای فناوری را مرتب‌تر بخوانیم.</p>
+<h3><span class="check-number">3.</span> ده درس درباره‌ی جهانی که فناوری از نو می‌سازد</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. چهار موج، یک داستان</strong></p>
+<p>شواب تاریخ صنعت را در چهار موج می‌بیند. موج اول با ماشین بخار و راه‌آهن آمد؛ موج دوم با برق و تولید انبوه؛ موج سوم با رایانه و اینترنت.</p>
+<p>موج چهارم، به نظر او، روی همان موج سوم ساخته می‌شود اما چیز تازه‌ای دارد: مرز میان دنیای فیزیکی، دیجیتال و زیستی کم‌رنگ می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> هر موج، مهارت‌های ارزشمند را عوض کرده است؛ پرسش این است که ما برای موج بعد چه یاد می‌گیریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. چه چیزی این بار فرق دارد؟</strong></p>
+<p>نویسنده سه دلیل می‌آورد که این را یک انقلاب تازه بدانیم، نه ادامه‌ی موج سوم: سرعت تغییر، که دیگر خطی نیست؛ گستردگی و عمق آن، چون چند فناوری با هم ترکیب می‌شوند؛ و اثرش بر کل سیستم‌ها، از شرکت تا کشور.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی تغییر تند می‌شود، صبر کردن تا «روشن شدن اوضاع» خودش یک تصمیم پرهزینه است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. موج فیزیکی</strong></p>
+<p>دسته‌ی اول فناوری‌ها را می‌شود دید و لمس کرد: خودروهای خودران، <a class="xl" href="gold-3d-printing.html">چاپ سه‌بعدی</a>، ربات‌های پیشرفته و مواد تازه.</p>
+<p>نمونه‌ی ساده‌اش کارخانه‌ای است که قطعه‌ی یدکی را به‌جای انبار کردن، هر وقت لازم شد چاپ می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری فیزیکی تازه، هزینه‌ی ساختن را پایین می‌آورد و راه را برای تولیدکننده‌های کوچک باز می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. موج دیجیتال</strong></p>
+<p>دسته‌ی دوم، دنیای داده و شبکه است: اشیای متصل به اینترنت، پلتفرم‌هایی که خریدار و فروشنده را به هم می‌رسانند، و بلاکچین.</p>
+<p>پلتفرم‌ها هزینه‌ی پیدا کردن یکدیگر را تقریباً صفر کرده‌اند. راننده، مسافر، فریلنسر و کارفرما بدون واسطه‌ی سنتی به هم وصل می‌شوند.</p>
+<p><strong>نکته‌ی درس:</strong> در اقتصاد پلتفرمی، کسی برنده است که اعتماد بسازد؛ امتیاز و سابقه‌ی خوب، سرمایه است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson01.en.html" style="color:#57D9C7">بلاکچین چیست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. موج زیستی</strong></p>
+<p>دسته‌ی سوم، زیست‌فناوری است: خواندن ژن که روزبه‌روز ارزان‌تر می‌شود، زیست‌شناسی مصنوعی و ویرایش ژن.</p>
+<p>اینجا پرسش‌های اخلاقی از همه‌جا جدی‌تر است، و خود کتاب هم بر این تأکید می‌کند که جامعه باید درباره‌ی مرزها گفت‌وگو کند.</p>
+<p><strong>نکته‌ی درس:</strong> هرچه فناوری به بدن و زندگی نزدیک‌تر شود، اعتماد و قاعده‌ی روشن مهم‌تر می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. نقطه‌های عطف؛ پیش‌بینی با احتیاط</strong></p>
+<p>کتاب از یک نظرسنجی مجمع جهانی اقتصاد در ۲۰۱۵ کمک می‌گیرد. در آن، بیش از ۸۰۰ مدیر و کارشناس گفتند انتظار دارند ۲۱ فناوری کی به «نقطه‌ی عطف» برسند؛ یعنی کی وارد زندگی روزمره شوند.</p>
+<p>مثلاً ۹۰ درصد پاسخ‌دهندگان انتظار داشتند تا ۲۰۲۵ دست‌کم ۱۰ درصد مردم لباس متصل به اینترنت بپوشند. امروز که از ۲۰۲۵ گذشته‌ایم، می‌شود دید بعضی از این انتظارها زودتر از واقع بود.</p>
+<p><strong>نکته‌ی درس:</strong> جهت تغییر را می‌شود دید، اما زمانش را به‌سختی؛ برنامه‌ی خود را روی جهت بچینیم، نه روی تاریخ.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. اقتصاد و کار</strong></p>
+<p>شواب می‌پرسد چرا با این‌همه فناوری، رشد بهره‌وری در بسیاری از کشورها کند بوده است. پاسخ قطعی نمی‌دهد، اما می‌گوید بخشی از ارزش تازه در آمارهای قدیمی دیده نمی‌شود.</p>
+<p>درباره‌ی کار هم دو نیرو را کنار هم می‌گذارد: ماشین بعضی کارها را جایگزین می‌کند، و هم‌زمان کارها و صنعت‌های تازه می‌سازد. نتیجه بستگی دارد به اینکه آدم‌ها چقدر سریع مهارت تازه یاد بگیرند.</p>
+<p><strong>نکته‌ی درس:</strong> کاری که فقط تکرار است در خطر است؛ کاری که داوری، خلاقیت و رابطه با آدم‌ها می‌خواهد، دیرتر جایگزین می‌شود.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.en.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. کسب‌وکار؛ مشتری در مرکز</strong></p>
+<p>به نظر کتاب، شرکت‌ها از چهار طرف تغییر می‌کنند: انتظار مشتری بالا می‌رود، محصول با داده هوشمندتر می‌شود، نوآوری بیشتر با همکاری شرکت‌ها رخ می‌دهد، و مدل‌های کسب‌وکار به سمت پلتفرم و خدمت می‌روند.</p>
+<p>یک شرکت کوچک با یک ایده‌ی خوب و یک پلتفرم می‌تواند در مدت کوتاهی به بازار بزرگی برسد؛ همین سرعت برای غول‌های قدیمی هم تهدید است.</p>
+<p><strong>نکته‌ی درس:</strong> اندازه دیگر سپر نیست؛ سرعت یاد گرفتن از مشتری مزیت اصلی است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson20.en.html" style="color:#57D9C7">آیا بانک‌ها در آینده ناپدید می‌شوند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. دولت‌ها و امنیت</strong></p>
+<p>قانون معمولاً آهسته‌تر از فناوری جلو می‌رود. شواب می‌گوید دولت‌ها باید چابک‌تر قاعده بگذارند و با کسب‌وکار و جامعه همکاری کنند، وگرنه یا جلوی نوآوری را می‌گیرند یا از آن جا می‌مانند.</p>
+<p>او به امنیت سایبری و رقابت میان کشورها هم می‌پردازد: هرچه بیشتر چیزها به شبکه وصل شود، آسیب‌پذیری هم بیشتر می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> قاعده‌ی خوب برای فناوری تازه، آزمایش کوچک و اصلاح پیوسته است، نه منع کامل یا رها کردن کامل.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson17.en.html" style="color:#57D9C7">چطور پول دیجیتالمان را از دست ندهیم؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. چهار نوع هوش برای راه پیش رو</strong></p>
+<p>بخش پایانی کتاب از آدم‌ها می‌گوید، نه ماشین‌ها. نویسنده چهار نوع هوش را برای این دوره لازم می‌داند: هوش زمینه‌ای برای فهمیدن تصویر بزرگ، هوش هیجانی برای کار با دیگران، هوش الهام‌بخش برای معنا و هدف، و هوش جسمی برای مراقبت از خود.</p>
+<p>پیام او این است که آینده از پیش نوشته نشده؛ انتخاب‌های ما، از سیاست‌گذار تا تک‌تک آدم‌ها، شکلش را تعیین می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> در جهانی که ماشین‌ها هوشمندتر می‌شوند، مهارت‌های انسانی ارزشمندتر می‌شود، نه کم‌ارزش‌تر.</p>
+<h3><span class="check-number">4.</span> نقشه‌ی کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش کتاب</th><th>پرسش اصلی</th><th>پیام کوتاه</th></tr><tr><td>زمینه‌ی تاریخی</td><td>این انقلاب از کجا آمده؟</td><td>چهارمین موج، روی شانه‌ی موج دیجیتال</td></tr><tr><td>موج فیزیکی</td><td>چه چیزهایی را می‌سازیم؟</td><td>خودران، چاپ سه‌بعدی، ربات، مواد تازه</td></tr><tr><td>موج دیجیتال</td><td>چطور به هم وصل می‌شویم؟</td><td>اشیای متصل، پلتفرم، بلاکچین</td></tr><tr><td>موج زیستی</td><td>با زندگی چه می‌کنیم؟</td><td>ژن‌خوانی و زیست‌شناسی مصنوعی</td></tr><tr><td>اقتصاد و کار</td><td>چه کسی سود می‌برد؟</td><td>جایگزینی و آفرینش کار، هم‌زمان</td></tr><tr><td>کسب‌وکار</td><td>شرکت‌ها چطور تغییر می‌کنند؟</td><td>مشتری، داده، همکاری، پلتفرم</td></tr><tr><td>دولت و جامعه</td><td>قاعده چطور عقب نماند؟</td><td>قانون‌گذاری چابک و همکاری</td></tr><tr><td>راه پیش رو</td><td>ما چه کنیم؟</td><td>چهار نوع هوش انسانی</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>اولین برداشت ما امید است. فناوری‌هایی که کتاب از آن‌ها می‌گوید، بیشترشان مرز نمی‌شناسند. یک برنامه‌نویس، طراح یا تحلیل‌گر داده در ایران با یک اینترنت و یک مهارت خوب می‌تواند برای مشتری در هر جای جهان کار کند.</p>
+<p>درس دوم برای کار و مهارت است. کارهای تکراری، چه در اداره و چه در کارخانه، زودتر از همه با ماشین جایگزین می‌شوند. سرمایه‌گذاری روی مهارت‌هایی مثل تحلیل، نوشتن روشن، کار با ابزارهای هوش مصنوعی و ارتباط با آدم‌ها، مطمئن‌ترین راه آماده شدن است.</p>
+<p>درس سوم برای کسب‌وکارهاست. لازم نیست کارخانه‌ی بزرگ داشته باشیم تا از این موج سهم ببریم. یک کارگاه کوچک با چاپ سه‌بعدی، یک فروشگاه آنلاین با داده‌ی خوب از مشتری، یا یک خدمت تخصصی روی پلتفرم، نسخه‌ی کوچک همین انقلاب است.</p>
+<p>و درس چهارم برای پس‌انداز و تصمیم مالی است. هر موج فناوری هیجان و وعده‌ی سود سریع هم با خودش می‌آورد. همان‌طور که نقطه‌های عطف کتاب نشان می‌دهد، زمان‌بندی آینده سخت است؛ پس پیش از دل بستن به هر «فناوری انقلابی»، آرام و با پرسش جلو برویم.</p>
+<p>با هم دنبال می‌کنیم که این موج در کار و زندگی ما چه شکلی پیدا می‌کند.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>پیشنهاد مشخص کم است:</strong> اندرو برگ در نقدش برای مجله‌ی صندوق بین‌المللی پول، کتاب را کوتاه و خوش‌خوان می‌داند، اما می‌گوید جای پیشنهادهای مشخص سیاستی در آن خالی است و صرفِ هم‌فکری نخبگان برای حل مسئله کافی نیست</li>
+</ul>
+<ul>
+<li><strong>نوشته‌شده «در خلأ»:</strong> نقدی در The Conversation می‌گوید کتاب به پژوهش‌های گسترده‌ای که درباره‌ی نوآوری مسئولانه و ارزیابی فناوری انجام شده کمتر ارجاع می‌دهد و بیشتر برای مدیران و سیاست‌گذاران نوشته شده است</li>
+</ul>
+<ul>
+<li><strong>آیا واقعاً انقلاب چهارم است؟</strong> بعضی اقتصاددانان و تاریخ‌نگاران معتقدند آنچه کتاب توصیف می‌کند ادامه‌ی همان انقلاب دیجیتال است، نه موجی جداگانه</li>
+</ul>
+<ul>
+<li><strong>از دید داووس:</strong> کتاب از جایگاه مجمع جهانی اقتصاد و برای مخاطبان آن نوشته شده؛ بعضی خوانندگان آن را بیشتر نقشه‌ی راه مدیران بزرگ می‌دانند تا تصویر زندگی کارگر و کارمند معمولی</li>
+</ul>
+<ul>
+<li><strong>پیش از موج هوش مصنوعی مولد:</strong> کتاب در ۲۰۱۶ نوشته شده، سال‌ها پیش از آنکه چت‌بات‌ها و مدل‌های زبانی بزرگ به زندگی روزمره بیایند. چارچوبش هنوز به کار می‌آید، اما مثال‌ها و پیش‌بینی‌هایش کهنه شده است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما معرفی ناشران، فهرست فصل‌ها، اطلاعیه‌های مجمع و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه خواندن تک‌تک صفحه‌ها را. آخرین چاپ معتبر، چاپ ۲۰۱۷ پنگوئن و Crown است؛ نویسنده در ۲۰۱۸ کتاب دنباله‌ای هم با نام Shaping the Future of the Fourth Industrial Revolution منتشر کرد</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد در یک کتاب کوتاه، تصویر کلی فناوری‌های تازه و اثرشان را ببیند</li>
+</ul>
+<ul>
+<li>مدیر و کارآفرینی که می‌خواهد زبان مشترک بحث‌های امروز درباره‌ی آینده‌ی صنعت را بشناسد</li>
+</ul>
+<ul>
+<li>دانشجو و جوانی که در حال انتخاب مهارت و مسیر شغلی است</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب بیشتر یک نقشه است تا یک راهنمای عملی. ارزشش در این است که فناوری‌های پراکنده را کنار هم می‌گذارد و یادمان می‌آورد که آینده‌ی کار را فقط ماشین‌ها نمی‌سازند؛ مهارت، انتخاب و همکاری ما هم می‌سازد.</p>
+<p><strong>پرسش پایانی:</strong> اگر کار امروزت را به دو بخش تکراری و غیرتکراری تقسیم کنی، برای تقویت بخش دوم از همین ماه چه مهارتی را شروع می‌کنی؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.en.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson21.en.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-the-second-machine-age.en.html">خلاصه کتاب «عصر دوم ماشین»</a></li><li><a href="book-rise-of-the-robots.en.html">خلاصه کتاب «ظهور ربات‌ها»</a></li><li><a href="learn.en.html">مسیر آموزش دیتومان</a></li><li><a href="prices.en.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://penguinrandomhouse.com/books/551710/the-fourth-industrial-revolution-by-klaus-schwab" target="_blank" rel="noopener">Penguin Random House: The Fourth Industrial Revolution (US edition, 2017)</a></li><li><a href="https://www.penguin.co.uk/books/304971/the-fourth-industrial-revolution-by-schwab-klaus/9780241980538" target="_blank" rel="noopener">Penguin UK: The Fourth Industrial Revolution (paperback)</a></li><li><a href="https://openlibrary.org/books/OL27227627M/The_fourth_industrial_revolution" target="_blank" rel="noopener">Open Library: first US edition record and table of contents</a></li><li><a href="https://weforum.org/press/2016/01/shaping-the-fourth-industrial-revolution-to-benefit-all-new-book-by-professor-schwab" target="_blank" rel="noopener">World Economic Forum: launch of the book (January 2016)</a></li><li><a href="https://weforum.org/press/2015/09/robots-in-the-boardroom-and-other-technology-tipping-points" target="_blank" rel="noopener">World Economic Forum: technology tipping points survey (September 2015)</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2016/12/book3.htm" target="_blank" rel="noopener">IMF Finance &amp; Development: review by Andrew Berg (December 2016)</a></li><li><a href="https://theconversation.com/the-fourth-industrial-revolution-what-does-wefs-klaus-schwab-leave-out-53049" target="_blank" rel="noopener">The Conversation: what does Klaus Schwab leave out?</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۹ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Fourth Industrial Revolution</td></tr><tr><td>Author</td><td>Klaus Schwab, founder of the World Economic Forum</td></tr><tr><td>Publisher</td><td>First the World Economic Forum in Geneva; then Crown Business in the US and Penguin in the UK</td></tr><tr><td>Published</td><td>January 2016, in time for the Davos meeting; US and UK editions in January 2017</td></tr><tr><td>Length</td><td>192 pages</td></tr><tr><td>Subject</td><td>How new technologies are changing the economy, business, governments and individual lives</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Physical, digital and biological technologies are fusing, and the change is so fast and so wide that only cooperation between government, business and society can steer it to benefit everyone.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publishers' descriptions, the table of contents, World Economic Forum releases and two published reviews of the book. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Klaus Schwab wrote this book for the 2016 Davos meeting, whose theme was the "Fourth Industrial Revolution". From then on the phrase was repeated everywhere: in speeches, government programmes and company reports.</p>
+<p>The book is short and has three main parts: first, what this revolution is and where it came from; second, which technologies drive it; and third, what it does to the economy, business, countries, society and each of us. It closes with the way forward.</p>
+<p>We picked it because the phrase we hear in every debate about the future of work took hold here. Knowing its framework helps us read technology news in a more orderly way.</p>
+<h3><span class="check-number">3.</span> Ten lessons on a world technology is rebuilding</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Four waves, one story</strong></p>
+<p>Schwab sees the history of industry in four waves. The first came with steam and railways; the second with electricity and mass production; the third with computers and the internet.</p>
+<p>The fourth, in his view, is built on the third but has something new: the line between the physical, digital and biological worlds is fading.</p>
+<p><strong>The takeaway:</strong> every wave has changed which skills are valuable; the question is what we learn for the next one.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. What is different this time?</strong></p>
+<p>The author gives three reasons to treat this as a new revolution rather than a continuation of the third: the speed of change, which is no longer linear; its breadth and depth, because several technologies combine; and its impact on whole systems, from a company to a country.</p>
+<p><strong>The takeaway:</strong> when change speeds up, waiting until "things become clear" is itself a costly decision.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. The physical wave</strong></p>
+<p>The first group of technologies can be seen and touched: self-driving vehicles, <a class="xl" href="gold-3d-printing.en.html">3D printing</a>, advanced robots and new materials.</p>
+<p>A simple example is a factory that prints a spare part when it is needed instead of keeping it in a warehouse.</p>
+<p><strong>The takeaway:</strong> new physical technology lowers the cost of making things and opens the way for small producers.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. The digital wave</strong></p>
+<p>The second group is the world of data and networks: objects connected to the internet, platforms that bring buyers and sellers together, and blockchain.</p>
+<p>Platforms have made the cost of finding each other almost zero. Driver and passenger, freelancer and employer connect without the traditional middleman.</p>
+<p><strong>The takeaway:</strong> in the platform economy, the winner is whoever builds trust; good ratings and a good record are capital.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson01.en.html" style="color:#57D9C7">What is blockchain?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. The biological wave</strong></p>
+<p>The third group is biotechnology: reading genes, which gets cheaper every year, synthetic biology and gene editing.</p>
+<p>Here the ethical questions are more serious than anywhere else, and the book itself stresses that society must talk about the limits.</p>
+<p><strong>The takeaway:</strong> the closer technology gets to the body and to life, the more trust and clear rules matter.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Tipping points: forecasting with care</strong></p>
+<p>The book draws on a 2015 World Economic Forum survey. In it, more than 800 executives and experts said when they expected 21 technologies to reach a "tipping point", the moment they enter everyday life.</p>
+<p>For example, 90 percent of respondents expected at least 10 percent of people to be wearing internet-connected clothes by 2025. Now that 2025 is behind us, we can see that some of these expectations were early.</p>
+<p><strong>The takeaway:</strong> the direction of change can be seen, its timing hardly at all; build plans on the direction, not on the date.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. The economy and work</strong></p>
+<p>Schwab asks why, with so much technology, productivity growth has been slow in many countries. He gives no final answer, but says part of the new value does not show up in old statistics.</p>
+<p>On work he puts two forces side by side: machines replace some jobs, and at the same time they create new jobs and industries. The outcome depends on how fast people learn new skills.</p>
+<p><strong>The takeaway:</strong> work that is only repetition is at risk; work that needs judgement, creativity and dealing with people is replaced later.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Business: the customer at the centre</strong></p>
+<p>In the book's view, companies are changing from four sides: customer expectations rise, products become smarter with data, innovation happens more through collaboration between companies, and business models move towards platforms and services.</p>
+<p>A small company with a good idea and a platform can reach a large market quickly; that same speed is a threat to old giants.</p>
+<p><strong>The takeaway:</strong> size is no longer a shield; the main advantage is how fast you learn from the customer.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson20.en.html" style="color:#57D9C7">Will banks disappear in the future?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Governments and security</strong></p>
+<p>Law usually moves more slowly than technology. Schwab says governments must make rules more nimbly and work with business and society, or they will either block innovation or fall behind it.</p>
+<p>He also covers cyber security and competition between countries: the more things are connected to networks, the more vulnerable they become.</p>
+<p><strong>The takeaway:</strong> good rules for new technology mean small experiments and constant correction, not a total ban or total neglect.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson17.en.html" style="color:#57D9C7">How not to lose our digital money</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Four kinds of intelligence for the way forward</strong></p>
+<p>The book's last part is about people, not machines. The author names four kinds of intelligence this era needs: contextual intelligence to grasp the big picture, emotional intelligence to work with others, inspired intelligence for meaning and purpose, and physical intelligence to look after ourselves.</p>
+<p>His message is that the future is not written in advance; our choices, from policymakers to each individual, decide its shape.</p>
+<p><strong>The takeaway:</strong> in a world where machines get smarter, human skills become more valuable, not less.</p>
+<h3><span class="check-number">4.</span> The book's map in one table</h3>
+<div class="tw"><table><tr><th>Part of the book</th><th>Main question</th><th>Short message</th></tr><tr><td>Historical context</td><td>Where did this revolution come from?</td><td>The fourth wave, standing on the digital one</td></tr><tr><td>Physical wave</td><td>What do we build?</td><td>Self-driving, 3D printing, robots, new materials</td></tr><tr><td>Digital wave</td><td>How do we connect?</td><td>Connected objects, platforms, blockchain</td></tr><tr><td>Biological wave</td><td>What do we do with life?</td><td>Gene reading and synthetic biology</td></tr><tr><td>Economy and work</td><td>Who benefits?</td><td>Jobs replaced and created at the same time</td></tr><tr><td>Business</td><td>How do companies change?</td><td>Customer, data, collaboration, platforms</td></tr><tr><td>Government and society</td><td>How do rules keep up?</td><td>Nimble regulation and cooperation</td></tr><tr><td>The way forward</td><td>What do we do?</td><td>Four kinds of human intelligence</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what this book offers us</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>Our first takeaway is hope. Most of the technologies the book describes know no borders. A programmer, designer or data analyst in Iran with an internet connection and a good skill can work for a client anywhere in the world.</p>
+<p>The second is about work and skills. Repetitive work, in an office or a factory, is the first to be replaced by machines. Investing in skills such as analysis, clear writing, working with AI tools and dealing with people is the surest way to get ready.</p>
+<p>The third is for businesses. You do not need a big factory to share in this wave. A small workshop with a 3D printer, an online shop with good customer data, or a specialist service on a platform is a small version of this same revolution.</p>
+<p>And the fourth is about saving and money decisions. Every technology wave also brings excitement and promises of quick profit. As the book's tipping points show, the timing of the future is hard to call; so before falling for any "revolutionary technology", let us move calmly and ask questions.</p>
+<p>We will follow together what shape this wave takes in our work and lives.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Few concrete proposals:</strong> Andrew Berg, reviewing it for the IMF's Finance &amp; Development, finds the book short and graceful, but says it lacks specific policy recommendations and that a shared understanding among elites is not enough to solve the problem</li>
+</ul>
+<ul>
+<li><strong>Written "in a vacuum":</strong> a critique in The Conversation says the book refers little to the large body of work on responsible innovation and technology assessment, and is written mainly for executives and policymakers</li>
+</ul>
+<ul>
+<li><strong>Is it really a fourth revolution?</strong> Some economists and historians argue that what the book describes is the continuation of the digital revolution, not a separate wave</li>
+</ul>
+<ul>
+<li><strong>The view from Davos:</strong> the book is written from the World Economic Forum's position and for its audience; some readers see it more as a roadmap for big-company leaders than a picture of the life of an ordinary worker</li>
+</ul>
+<ul>
+<li><strong>Before the generative AI wave:</strong> the book was written in 2016, years before chatbots and large language models entered daily life. Its framework is still useful, but its examples and forecasts have dated</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we have relied on the publishers' descriptions, the table of contents, the Forum's releases and published reviews, not on reading every page. The latest authoritative edition is the 2017 Penguin and Crown edition; in 2018 the author also published a follow-up, Shaping the Future of the Fourth Industrial Revolution</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants, in one short book, the big picture of new technologies and their effects</li>
+</ul>
+<ul>
+<li>Managers and entrepreneurs who want to know the shared language of today's debates about the future of industry</li>
+</ul>
+<ul>
+<li>Students and young people choosing a skill and a career path</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book is more a map than a practical guide. Its value is that it puts scattered technologies side by side and reminds us that the future of work is not made by machines alone; our skills, choices and cooperation make it too.</p>
+<p><strong>Final question:</strong> if you split your current work into repetitive and non-repetitive parts, which skill will you start this month to strengthen the second part?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="book-the-second-machine-age.en.html">Book summary: The Second Machine Age</a></li><li><a href="book-rise-of-the-robots.en.html">Book summary: Rise of the Robots</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://penguinrandomhouse.com/books/551710/the-fourth-industrial-revolution-by-klaus-schwab" target="_blank" rel="noopener">Penguin Random House: The Fourth Industrial Revolution (US edition, 2017)</a></li><li><a href="https://www.penguin.co.uk/books/304971/the-fourth-industrial-revolution-by-schwab-klaus/9780241980538" target="_blank" rel="noopener">Penguin UK: The Fourth Industrial Revolution (paperback)</a></li><li><a href="https://openlibrary.org/books/OL27227627M/The_fourth_industrial_revolution" target="_blank" rel="noopener">Open Library: first US edition record and table of contents</a></li><li><a href="https://weforum.org/press/2016/01/shaping-the-fourth-industrial-revolution-to-benefit-all-new-book-by-professor-schwab" target="_blank" rel="noopener">World Economic Forum: launch of the book (January 2016)</a></li><li><a href="https://weforum.org/press/2015/09/robots-in-the-boardroom-and-other-technology-tipping-points" target="_blank" rel="noopener">World Economic Forum: technology tipping points survey (September 2015)</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2016/12/book3.htm" target="_blank" rel="noopener">IMF Finance &amp; Development: review by Andrew Berg (December 2016)</a></li><li><a href="https://theconversation.com/the-fourth-industrial-revolution-what-does-wefs-klaus-schwab-leave-out-53049" target="_blank" rel="noopener">The Conversation: what does Klaus Schwab leave out?</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 30 November 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
