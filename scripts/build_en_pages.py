@@ -108,10 +108,20 @@ def set_meta(s, title=None, desc=None):
 
 
 # Pages whose English twin carries only English text in the HTML itself (not swapped in by script)
+# Every English twin is English-only in the HTML, except the few pages listed in scripts/static_en_skip.json
+# (their own scripts still read the Persian markup; see the regression notes there).
 try:
-    STATIC_EN = set(json.loads((ROOT / "scripts" / "static_en.json").read_text(encoding="utf-8")))
+    STATIC_SKIP = set(json.loads((ROOT / "scripts" / "static_en_skip.json").read_text(encoding="utf-8")))
 except FileNotFoundError:
-    STATIC_EN = {"index.html"}
+    STATIC_SKIP = set()
+
+
+class _AllBut:
+    def __contains__(self, name):
+        return name not in STATIC_SKIP
+
+
+STATIC_EN = _AllBut()
 ARIA_EN = {"دیتومان": "Ditoman", "بخش‌ها": "Sections"}
 
 
