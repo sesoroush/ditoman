@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Curse of Bigness | Ditoman</title>
+<meta name="description" content="Tim Wu&#x27;s short book on the history of American antitrust law, from Louis Brandeis and Standard Oil to the tech giants, together with the critics who say big is…" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-curse-of-bigness.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-curse-of-bigness.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-curse-of-bigness.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-curse-of-bigness.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: The Curse of Bigness | Ditoman" />
+<meta property="og:description" content="Tim Wu&#x27;s short book on the history of American antitrust law, from Louis Brandeis and Standard Oil to the tech giants, together with the critics who say big is…" />
+<meta property="og:url" content="https://ditoman.com/book-the-curse-of-bigness.en.html" />
+<meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/book-the-curse-of-bigness.en.html#page",
+   "url": "https://ditoman.com/book-the-curse-of-bigness.en.html",
+   "name": "Book Summary: The Curse of Bigness | Ditoman",
+   "description": "Tim Wu's short book on the history of American antitrust law, from Louis Brandeis and Standard Oil to the tech giants, together with the critics who say big is…",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: The Curse of Bigness",
+     "item": "https://ditoman.com/book-the-curse-of-bigness.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/book-the-curse-of-bigness/en-card.webp" srcset="social/book-the-curse-of-bigness/en-card.webp 900w, social/book-the-curse-of-bigness/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Curse of Bigness" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span></div>
+
+<h1 lang="en">Book summary: The Curse of Bigness, ten lessons on monopoly, competition and power</h1>
+
+<p class="subtitle" lang="en">Tim Wu's short book on the history of American antitrust law, from Louis Brandeis and Standard Oil to the tech giants, together with the critics who say big is not always bad.</p>
+<div class="stats">
+<div class="stat"><b lang="en">2018</b><span lang="en">published</span></div>
+<div class="stat"><b lang="en">154 pages</b><span lang="en">length</span></div>
+<div class="stat"><b lang="en">10 lessons</b><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="en">11 min</b><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Curse of Bigness: Antitrust in the New Gilded Age</td></tr><tr><td>Author</td><td>Tim Wu, professor at Columbia Law School</td></tr><tr><td>Publisher</td><td>Columbia Global Reports</td></tr><tr><td>Published</td><td>13 November 2018</td></tr><tr><td>Length</td><td>154 pages according to the publisher; a short book for general readers</td></tr><tr><td>Subject</td><td>Why America built antitrust law, why it let the law go quiet, and what the author proposes</td></tr></table></div>
+<p><strong>The idea in one line:</strong> In the author's view, when a few giant firms dominate an economy the issue is not only price but power, and antitrust law should again be the brake on that power.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the book's record in Columbia Law School's archive and five published reviews, both favourable and critical. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>The curse of bigness is a phrase from Louis Brandeis, the American lawyer and judge of the early twentieth century. He believed a company grown too large is a danger both to the economy and to democracy.</p>
+<p>Tim Wu takes up that idea and, in a short book, tells the history of American antitrust law. According to the publisher, his point is that the lessons of that era were forgotten over the last forty years and should be revived.</p>
+<p>The book is one side of a live debate. The other side says bigness often means efficiency and lower prices. So in this summary we keep three things apart: the author's argument, the critics, and Ditoman's view.</p>
+<p>We picked it because each of us deals with a few large platforms every day, and understanding the rules of competition is useful to any business.</p>
+<h3><span class="check-number">3.</span> Ten lessons on monopoly, competition and power</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it. Where we write "the author says", it is his argument, not Ditoman's position.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Monopoly is not only about price</strong></p>
+<p>The book starts from the claim that economic concentration brings concentrated power. A firm without rivals does not only set prices; it also shapes suppliers, employees and lawmakers.</p>
+<p><strong>The takeaway:</strong> when we look at a market, ask not only whether it is cheap but how many real choices we have.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Brandeis and the root of an idea</strong></p>
+<p>Going by the reviews, the book opens with Louis Brandeis: his childhood in Louisville, a town of small independent businesses, and later his legal fight with the New Haven Railroad, backed by J. P. Morgan.</p>
+<p>Brandeis wanted an economy in which people could start their own work and stand on their own feet.</p>
+<p><strong>The takeaway:</strong> behind every economic law is a picture of the good life.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. A law that waited to be used</strong></p>
+<p>The Sherman Act passed in 1890 but, in the book's telling, was little enforced for years. It was Theodore Roosevelt who put it to work and became known as the trustbuster.</p>
+<p><strong>The takeaway:</strong> a law on paper is not enough; someone has to blow the whistle.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Breaking up a giant is not the end</strong></p>
+<p>The book's examples are Standard Oil and AT&amp;T. Standard Oil was split into several companies that later carried names such as Exxon, Mobil and Chevron.</p>
+<p>From this the author concludes that splitting a dominant firm can open the way for newcomers and innovation.</p>
+<p><strong>The takeaway:</strong> sometimes several mid-sized firms build more than one giant.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. The author's historical warning</strong></p>
+<p>Wu points to Germany and Japan before the Second World War, where, he says, monopolies were not merely allowed but encouraged. His argument is that extreme economic concentration can prepare the ground for dangerous political concentration.</p>
+<p>This is the most disputed part of the book. Critics call it overstated and thinly sourced; we return to it under Critique.</p>
+<p><strong>The takeaway:</strong> this is the author's claim, not settled fact; it is worth knowing both accounts.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. The great turn: consumer welfare only</strong></p>
+<p>From the 1970s the Chicago School and the lawyer Robert Bork brought in a new test: antitrust should step in only when consumers are harmed, which usually means when prices rise.</p>
+<p>In Wu's view this test shrank the law and left the door open to large mergers. Its defenders say that this very clarity prevents arbitrary intervention.</p>
+<p><strong>The takeaway:</strong> how we define harm decides the case in advance.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Concentration in today's markets</strong></p>
+<p>The author's examples are beer, airlines and telecoms, markets where a wave of mergers left a handful of large players.</p>
+<p>As quoted by a critic, Wu writes that about 75 percent of American industries became more concentrated between 1997 and 2012. Critics reply that such concentration measures can mislead because they do not show actual competition.</p>
+<p><strong>The takeaway:</strong> a concentration number is where the question starts, not where it ends.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. The tech giants</strong></p>
+<p>One of the closing chapters deals with the large technology firms: Amazon, Google, Facebook and Apple. The author's central case is Facebook's purchase of Instagram and WhatsApp.</p>
+<p>His point is that when a service is free, a price test has nothing to measure, while a future rival is bought before it grows.</p>
+<p><strong>The takeaway:</strong> in the digital economy we sometimes pay with data and attention rather than money.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. The author's proposals</strong></p>
+<p>Going by the reviews, Wu proposes several things: tougher rules on mergers, including a ban on any merger that would leave fewer than four major firms in a market; a second look at mergers that should not have been cleared; and a preference for break-ups over long supervisory settlements.</p>
+<p>He also wants the consumer welfare test dropped.</p>
+<p><strong>The takeaway:</strong> these are one side's proposals; judging them means hearing the other side too.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. The other side: big is not always bad</strong></p>
+<p>Critics point out that large firms often produce more cheaply, spend more on research and pay better. They say monopoly won through competition should be told apart from monopoly granted by government.</p>
+<p>Both sides agree on one thing: a good market is one a newcomer can enter.</p>
+<p><strong>The takeaway:</strong> the right question is not big or small, but whether the door is still open.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-zero-to-one.en.html" style="color:#57D9C7">Book summary: Zero to One</a></p>
+<h3><span class="check-number">4.</span> Two views of antitrust in one table</h3>
+<div class="tw"><table><tr><th>Question</th><th>Brandeisian view (the author)</th><th>Consumer welfare test (the critics)</th></tr><tr><td>What is the law for?</td><td>Checking economic power, keeping competition</td><td>Preventing harm to consumers</td></tr><tr><td>What signals a problem?</td><td>High concentration, fewer players</td><td>Higher prices or lower quality</td></tr><tr><td>What about big mergers?</td><td>Strictness in advance</td><td>Case-by-case study of effects</td></tr><tr><td>Main worry</td><td>Unchecked corporate power</td><td>Arbitrary, political intervention</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view. Ditoman takes neither side in the political debate around the book.</blockquote>
+<p>Our first reading is for business owners. If all our sales come through one platform, one customer or one supplier, we face bigness at our own scale. Several sales channels and a direct line to customers are a business's insurance.</p>
+<p>Second, for anyone planning to start something. A market with a dominant player is not closed; it has corners the giant does not reach: specialised, local or personal service.</p>
+<p>Third, for us as consumers. A free service has a price as well. It is worth knowing where our data goes and what the alternatives are.</p>
+<p>Fourth, for reading the news. When we read about a large merger or a monopoly case, this book and its critics help us see what the dispute is about, without rushing to take a side.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Concentration measures mislead:</strong> Alec Stapp, reviewing for the Niskanen Center, writes that market share alone does not show real competition, and re-examines the airline, beer and technology examples</li>
+</ul>
+<ul>
+<li><strong>Bigness has benefits:</strong> the same critic finds the book's case for small business weak and says it does not separate natural monopoly from government-granted monopoly</li>
+</ul>
+<ul>
+<li><strong>The link between monopoly and tyranny:</strong> both the Niskanen review and National Review find this part overstated and thinly sourced</li>
+</ul>
+<ul>
+<li><strong>The risk of politics:</strong> National Review warns that dropping a clear price test frees government to act on preference</li>
+</ul>
+<ul>
+<li><strong>Short and general:</strong> the Harvard Law Review essay, itself sympathetic, notes that Wu wrote deliberately for general readers and that this simplicity drew criticism from lawyers</li>
+</ul>
+<ul>
+<li><strong>A 2018 book:</strong> later cases and debates about technology firms are not in it, and its subject is American law, not other countries</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description and the reviews, not every page of the book</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to learn the history of antitrust law in a few hours</li>
+</ul>
+<ul>
+<li>Students of law, economics or management following the competition debate</li>
+</ul>
+<ul>
+<li>Founders and managers working alongside a large platform</li>
+</ul>
+<ul>
+<li>Readers who want to follow technology-company news with more understanding</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book is one side of a debate that is still open. We need not agree with the author to learn from it: competition does not last by itself, it needs rules and a referee; and for any business, not depending on a single player is an asset in itself.</p>
+<p><strong>A closing question:</strong> which large platform or customer does your work or income depend on most today, and what is your second route?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="book-zero-to-one.en.html">Book summary: Zero to One</a></li><li><a href="book-power-and-progress.en.html">Book summary: Power and Progress</a></li><li><a href="book-the-code-of-capital.en.html">Book summary: The Code of Capital</a></li><li><a href="lesson20.en.html">Will banks disappear in the future?</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://globalreports.columbia.edu/books/the-curse-of-bigness" target="_blank" rel="noopener">Columbia Global Reports: The Curse of Bigness (publisher page)</a></li><li><a href="https://scholarship.law.columbia.edu/books/63" target="_blank" rel="noopener">Columbia Law School Scholarship Archive: record of the book</a></li><li><a href="https://www.publishersweekly.com/9780999745465" target="_blank" rel="noopener">Publishers Weekly: review of The Curse of Bigness</a></li><li><a href="https://www.porchlightbooks.com/blogs/book-reviews/the-curse-of-bigness-antitrust-in-the-new-gilded-age" target="_blank" rel="noopener">Porchlight Book Company: review by Dylan Schleicher (2018)</a></li><li><a href="https://www.niskanencenter.org/tim-wus-morality-play-a-review-of-the-curse-of-bigness/" target="_blank" rel="noopener">Niskanen Center: Tim Wu's Morality Play, review by Alec Stapp (2018)</a></li><li><a href="https://harvardlawreview.org/2020/03/the-end-of-antitrust-history-revisited/" target="_blank" rel="noopener">Harvard Law Review: The End of Antitrust History Revisited (2020)</a></li><li><a href="https://www.nationalreview.com/2019/01/book-review-the-curse-of-bigness-tim-wu-government-regulation/amp/" target="_blank" rel="noopener">National Review: review of The Curse of Bigness (2019)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 1 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
