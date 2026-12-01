@@ -13,6 +13,7 @@
     // navigation and menu
     "Learn": "آموزش", "Iran": "ایران", "Navigator": "راهنمای مجوزها", "Prices": "قیمت‌ها",
     "Calendar": "تقویم", "Whitepaper": "وایت‌پیپر", "Posts": "یادداشت‌ها", "Companies": "شرکت‌ها",
+    "About": "درباره‌ی ما", "Editorial": "اصول تحریریه", "Contact": "تماس",
     "Start learning": "شروع یادگیری", "Menu": "منو", "Telegram": "تلگرام", "Instagram": "اینستاگرام",
     "Short bilingual lessons with quizzes": "درس‌های کوتاه دوزبانه با آزمونک",
     "Industry, energy, transport, mines, tech, tourism": "صنعت، انرژی، حمل‌ونقل، معدن، فناوری، گردشگری",
