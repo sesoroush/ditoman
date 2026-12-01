@@ -24,6 +24,7 @@ ORG = {
     "url": BASE,
     "logo": {"@type": "ImageObject", "url": BASE + "tmn-logo-512.png", "width": 512, "height": 512},
     "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
     "sameAs": ["https://www.instagram.com/ditoman.tmn/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
 }
 SITE = {
@@ -32,7 +33,8 @@ SITE = {
     "name": "Ditoman",
     "alternateName": ["دیتومان", "DiToman"],
     "url": BASE,
-    "inLanguage": ["fa", "en"],
+    "description": "Iran is building. We document it: industry and technology stories, price history, fact checks and free finance and crypto lessons.",
+    "inLanguage": ["fa", "en", "ar", "tr", "ru", "zh", "pt", "es", "fr", "de"],
     "publisher": {"@id": BASE + "#organization"},
 }
 
@@ -92,9 +94,12 @@ def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
     short = clean(title)
-    if name == "index.html":
-        return [ORG, SITE, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
-                            "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#organization"}}]
+    home_lang = re.fullmatch(r"index\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html", name)
+    if name == "index.html" or home_lang:
+        page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
+                "inLanguage": home_lang.group(1) if home_lang else "fa",
+                "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#organization"}}
+        return [ORG, SITE, page]
     is_lesson = re.fullmatch(r"lesson\d+\.html", name)
     if is_lesson or name in ARTICLES:
         short = re.sub(r"^(Ditoman Learn\s*\|\s*)?(Lesson \d+\s*\|\s*)?", "", short)

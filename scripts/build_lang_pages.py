@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_en_pages  # noqa: E402
 import lang_rules  # noqa: E402
 
 BASE = "https://ditoman.com/"
@@ -118,7 +120,12 @@ def run(lang, names):
         p = ROOT / f"{name}.en.html"
         if not p.exists():
             continue
-        out = make(strip(p.read_text(encoding="utf-8")), name)
+        src = strip(p.read_text(encoding="utf-8"))
+        if f"{name}.html" in build_en_pages.STATIC_EN:
+            # the English twin is plain English text in the HTML; the translation keys come from the script-swapped form
+            fa_src = strip((ROOT / f"{name}.html").read_text(encoding="utf-8"))
+            src = strip(build_en_pages.make_en(fa_src, f"{name}.html", set(), static=False))
+        out = make(src, name)
         built.append((name, out))
     return built, missing
 

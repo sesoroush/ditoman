@@ -73,6 +73,85 @@ def h1_texts(src):
     return fa, en
 
 
+# Pages whose English description is written by hand (the first English paragraph is not a summary)
+EN_DESC = {"index.html": "Ditoman documents Iran's industry and technology: market data, fact checks and free finance and crypto lessons, in Persian and English. Home of the TMN token."}
+# Pages whose English twin carries only English text in the HTML itself (not swapped in by script)
+STATIC_EN = {"index.html"}
+ARIA_EN = {"دیتومان": "Ditoman", "بخش‌ها": "Sections"}
+
+
+def _end_of(s, start, tag):
+    """Index just after the closing </tag> that matches the tag opened at s[start]."""
+    depth, pos = 0, start
+    pat = re.compile(r"<(/?)" + tag + r"(?=[\s>/])[^>]*?(/?)>", re.I)
+    for m in pat.finditer(s, start):
+        if m.group(2):
+            continue
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return m.end()
+    return -1
+
+
+def static_english(s):
+    """English twin without the Persian copy: drop lang="fa" elements, write data-en text into the markup."""
+    body0 = s.index("<body")
+    head, body = s[:body0], s[body0:]
+    scripts = []
+    body = re.sub(r"<(script|style)\b.*?</\1>", lambda m: scripts.append(m.group(0)) or f"<!--KEEP{len(scripts) - 1}-->", body, flags=re.S | re.I)
+    open_tag = re.compile(r"<(span|p|h1|h2|h3|h4|a|div|small|b|li|em|strong|button)\b([^>]*)>", re.I)
+    out, pos = [], 0
+    while True:
+        m = None
+        for cand in open_tag.finditer(body, pos):
+            if cand.group(1).lower() == "a" and 'class="co-card"' in cand.group(2):
+                m = cand      # story cards are handled on their own below
+                break
+            if 'lang="fa"' in cand.group(2):
+                m = cand
+                break
+            if "data-en=" in cand.group(2) and not cand.group(0).endswith("/>"):
+                m = cand
+                break
+        if not m:
+            out.append(body[pos:])
+            break
+        tag, attrs = m.group(1), m.group(2)
+        end = _end_of(body, m.start(), tag)
+        if end < 0:
+            out.append(body[pos:m.end()])
+            pos = m.end()
+            continue
+        out.append(body[pos:m.start()])
+        if 'class="co-card"' in attrs and tag.lower() == "a":
+            # story cards: the page scripts group them by the Persian category label, so that one stays
+            card, cats = body[m.start():end], []
+            card = re.sub(r'<span class="co-cat[^"]*">.*?</span>\s*</span>', lambda c: cats.append(c.group(0)) or f"<!--CAT{len(cats) - 1}-->", card, flags=re.S)
+            card = re.sub(r'\s*<(span|p)\b[^>]*\blang="fa"[^>]*>(?:(?!<\1\b).)*?</\1>', "", card, flags=re.S)
+            card = re.sub(r"<!--CAT(\d+)-->", lambda c: cats[int(c.group(1))], card)
+            out.append(card)
+            pos = end
+            continue
+        if 'lang="fa"' in attrs:
+            pos = end
+            continue
+        de = re.search(r'data-en="([^"]*)"', attrs).group(1)
+        close = body.rindex("</", m.end(), end)
+        out.append(body[m.start():m.end()] + html.unescape(de) + body[close:end])
+        pos = end
+    body = "".join(out)
+
+    def aria(mm):
+        v = html.unescape(mm.group(2))
+        if not FA.search(v):
+            return mm.group(0)
+        v = ARIA_EN.get(v) or re.sub(r"\s*\|?\s*[؀-ۿ][؀-ۿ\s‌]*", "", v).strip() or "Ditoman"
+        return mm.group(1) + html.escape(v) + '"'
+    body = re.sub(r'(aria-label=")([^"]*)"', aria, body)
+    body = re.sub(r"<!--KEEP(\d+)-->", lambda m: scripts[int(m.group(1))], body)
+    return head + body
+
+
 def en_description(src):
     for pat in (r'class="subtitle"[^>]*lang="en"[^>]*>(.*?)</p>', r'<p class="subtitle" lang="en">(.*?)</p>',
                 r'<p lang="en"[^>]*>(.*?)</p>', r'<p[^>]*data-en="([^"]*)"', r'class="hero-lede"[^>]*lang="en"[^>]*>(.*?)</p>'):
@@ -115,13 +194,13 @@ def put_hreflang(src, name):
     return src.replace("</head>", "  " + block + "\n</head>", 1)
 
 
-def make_en(src, name, names):
+def make_en(src, name, names, static=True):
     old, _, en_title = titles(src, name)
     s = src
     # language of the document
     s = re.sub(r"<html[^>]*>", '<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">', s, count=1)
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_title, quote=False)}</title>", s, count=1, flags=re.S)
-    desc = en_description(src)
+    desc = EN_DESC.get(name) or en_description(src)
     if desc:
         s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
         s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
@@ -129,6 +208,8 @@ def make_en(src, name, names):
     s = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + html.escape(en_title) + m.group(2), s, count=1)
     s = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + html.escape(en_title) + m.group(2), s, count=1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*"', '<meta property="og:locale" content="en_US"', s, count=1)
+    if static and name in STATIC_EN:
+        s = static_english(s)
     own = BASE + en_name(name)
     s = re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{own}"', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*"', f'<meta property="og:url" content="{own}"', s, count=1)
