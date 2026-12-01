@@ -57,10 +57,31 @@ def run(lang, names):
         t = norm(raw)
         if not t or not LAT.search(t) or FA.search(t):
             return None
-        out = lang_rules.apply(lang, t) or D.get(t)
+        out = lang_rules.apply(lang, t) or D.get(t) or shortened(t)
         if out is None:
             missing.setdefault(t, where)
         return out
+
+    SENT = re.compile(r"[.!?。！？](?=\s|$)|[。！？]")
+
+    def shortened(t):
+        """A description trimmed by build_en_pages.trim(): reuse the translation of the full text, cut the same way."""
+        if len(t) < 60:
+            return None
+        if t.endswith("…"):
+            full = next((k for k in D if k.startswith(t[:-1]) and len(k) > len(t)), None)
+            if not full:
+                return None
+            v = D[full]
+            cut = v[: max(40, round(len(v) * (len(t) - 1) / len(full)))]
+            return (cut.rsplit(" ", 1)[0] if " " in cut[40:] else cut).rstrip(",;:，、 ") + "…"
+        if t[-1] in ".!?":
+            full = next((k for k in D if k.startswith(t + " ")), None)
+            if not full:
+                return None
+            n, ends = len(SENT.findall(t)), [m.end() for m in SENT.finditer(D[full])]
+            return D[full][: ends[n - 1]].strip() if 0 < n <= len(ends) else None
+        return None
 
     def translate_body(s, name):
         parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", s, flags=re.S | re.I)

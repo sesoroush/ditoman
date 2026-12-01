@@ -58,6 +58,11 @@ class Text(HTMLParser):
             self._h1.append(data)
 
 
+try:
+    META = json.loads((Path(__file__).resolve().parent / "meta.json").read_text(encoding="utf-8"))
+except FileNotFoundError:
+    META = {}
+
 def meta(src, name):
     m = re.search(r'<meta (?:name|property)="%s" content="([^"]*)"' % re.escape(name), src)
     return html.unescape(m.group(1)).strip() if m else ""
@@ -124,6 +129,11 @@ def main():
         fa_title = fa_title or next((x for x in core if FA.search(x)), "")
         if not fa_title:
             fa_title = next((h for h in parser.h1 if FA.search(h)), "")
+        hand = META.get(name, {})   # hand-written titles (scripts/meta.json): the Persian <title> no longer carries the English one
+        if hand.get("en", {}).get("title"):
+            en_title = re.sub(r"\s*\|\s*Ditoman( Learn)?$", "", hand["en"]["title"])
+        if hand.get("fa", {}).get("title"):
+            fa_title = re.sub(r"\s*\|\s*(آموزش )?دیتومان$", "", hand["fa"]["title"])
         desc = meta(src, "description") or meta(src, "og:description")
         image = meta(src, "og:image").replace("https://ditoman.com/", "")
 
