@@ -15,6 +15,7 @@ Run before scripts/build_seo.py (which then writes structured data and the sitem
 Running it twice changes nothing.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -76,7 +77,10 @@ def h1_texts(src):
 # Pages whose English description is written by hand (the first English paragraph is not a summary)
 EN_DESC = {"index.html": "Ditoman documents Iran's industry and technology: market data, fact checks and free finance and crypto lessons, in Persian and English. Home of the TMN token."}
 # Pages whose English twin carries only English text in the HTML itself (not swapped in by script)
-STATIC_EN = {"index.html"}
+try:
+    STATIC_EN = set(json.loads((ROOT / "scripts" / "static_en.json").read_text(encoding="utf-8")))
+except FileNotFoundError:
+    STATIC_EN = {"index.html"}
 ARIA_EN = {"دیتومان": "Ditoman", "بخش‌ها": "Sections"}
 
 
@@ -93,30 +97,43 @@ def _end_of(s, start, tag):
     return -1
 
 
+VOID = {"img", "br", "hr", "input", "source", "meta", "link", "use", "path", "rect", "circle", "line", "polyline", "polygon", "ellipse", "stop", "track", "wbr", "col", "area", "embed"}
+
+
 def static_english(s):
-    """English twin without the Persian copy: drop lang="fa" elements, write data-en text into the markup."""
+    """English twin without the Persian copy: drop lang="fa" elements and #fa-content,
+    write data-en text into the markup, show #en-content without waiting for the script."""
     body0 = s.index("<body")
     head, body = s[:body0], s[body0:]
     scripts = []
     body = re.sub(r"<(script|style)\b.*?</\1>", lambda m: scripts.append(m.group(0)) or f"<!--KEEP{len(scripts) - 1}-->", body, flags=re.S | re.I)
-    open_tag = re.compile(r"<(span|p|h1|h2|h3|h4|a|div|small|b|li|em|strong|button)\b([^>]*)>", re.I)
+    body = re.sub(r'(<body\b[^>]*?)\s+lang="fa"', r'\1 lang="en"', body, count=1)
+    open_tag = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
     out, pos = [], 0
     while True:
         m = None
         for cand in open_tag.finditer(body, pos):
-            if cand.group(1).lower() == "a" and 'class="co-card"' in cand.group(2):
+            tg, at = cand.group(1).lower(), cand.group(2)
+            if tg in ("body", "html"):
+                continue
+            if tg == "a" and 'class="co-card"' in at:
                 m = cand      # story cards are handled on their own below
                 break
-            if 'lang="fa"' in cand.group(2):
+            if re.search(r'\blang="fa"', at) or re.search(r'\bid="fa-content"', at):
                 m = cand
                 break
-            if "data-en=" in cand.group(2) and not cand.group(0).endswith("/>"):
+            if "data-en=" in at and tg not in VOID and not cand.group(0).endswith("/>"):
                 m = cand
                 break
         if not m:
             out.append(body[pos:])
             break
         tag, attrs = m.group(1), m.group(2)
+        gone = re.search(r'\blang="fa"', attrs) or re.search(r'\bid="fa-content"', attrs)
+        if tag.lower() in VOID or m.group(0).endswith("/>"):
+            out.append(body[pos:m.start()] if gone else body[pos:m.end()])
+            pos = m.end()
+            continue
         end = _end_of(body, m.start(), tag)
         if end < 0:
             out.append(body[pos:m.end()])
@@ -132,7 +149,9 @@ def static_english(s):
             out.append(card)
             pos = end
             continue
-        if 'lang="fa"' in attrs:
+        if gone:
+            if re.search(r'\bid="fa-content"', attrs):
+                out.append(body[m.start():m.end()] + f"</{tag}>")   # the page script still looks this element up
             pos = end
             continue
         de = re.search(r'data-en="([^"]*)"', attrs).group(1)
@@ -140,6 +159,8 @@ def static_english(s):
         out.append(body[m.start():m.end()] + html.unescape(de) + body[close:end])
         pos = end
     body = "".join(out)
+    # the English block is in the markup, so it does not have to wait for the script to be shown
+    body = re.sub(r'(<[a-zA-Z0-9]+\b[^>]*\bid="en-content"[^>]*?)\s+style="display:\s*none;?"', r"\1", body, count=1)
 
     def aria(mm):
         v = html.unescape(mm.group(2))
