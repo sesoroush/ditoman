@@ -148,3 +148,24 @@ left; the real jacket as a standing book on the right; three tags and the ditoma
 texts, the jacket and the faint background glow change. Keep the gold line to one or two words where
 possible, the bullets to one short sentence each. If a book has no usable jacket, do not make a banner and do
 not prepare the book: `pick.py status` lists those, and Soroush sends the image.
+
+## The daily rhythm (from 1 Dec 2026)
+
+Soroush asked for the library to keep growing by itself and for two posts a day. Tehran times:
+
+| Time | Task | What it does |
+|---|---|---|
+| 09:40 → 10:03 | Ditoman book of the day | posts one prepared book (slot "am") |
+| 12:47 | Ditoman books: find 10 new books | adds 10 new best-selling / most-read books in our fields, with reviewed jackets |
+| 14:17, 17:17, 01:17, 04:17 | Ditoman books: prepare summaries | each run claims 3 books and publishes their summaries (site only) |
+| 21:40 → 22:03 | Ditoman book of the day | posts one prepared book (slot "pm") |
+
+- `pick.py slot` says which slot it is and whether that slot's book already went out today.
+- `pick.py post` never repeats the field of the previous post, and gives the turn to the field that has waited longest,
+  so consecutive posts (every 12 hours) always come from different fields.
+- New books: `add.py check` before choosing, `add.py add new-books.json`, push, wait for the jacket workflow, then
+  `jackets.py sheet` / `use` / `none` / `clean`, push again. Only books with a reviewed jacket are ever prepared or posted.
+- Choosing new books: best-sellers, most-read and most-downloaded books, from anywhere in the world, that fit one of the
+  catalog's fields (crypto, fintech, economics, investing, development, political economy, technology and AI, behavioural
+  economics and thinking, trade and entrepreneurship, the future of the world economy, law and economics). Keep the fields
+  balanced: add to the fields that have fewest books first. Write the reason ("why") for each pick.

@@ -107,3 +107,8 @@ def register(slug, refresh=True):
     if refresh:
         import library
         library.refresh()
+
+
+def tehran_now():
+    import datetime
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3, minutes=30)))

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Pick books at random.
 
-  python3 scripts/books/pick.py post          one prepared book that has not gone to Telegram yet
+  python3 scripts/books/pick.py post          one prepared book that has not gone to Telegram yet, from a different field
+                                              than the last post: the field that has waited longest goes next
+  python3 scripts/books/pick.py slot          "am" (10:00 Tehran post) or "pm" (22:00) for the current Tehran time, then
+                                              "done" if that slot's book already went out today, else "open"
   python3 scripts/books/pick.py prepare [N]   N books (default 3) that have a reviewed jacket but no summary yet;
                                               the ones in data/books/priority.json first, then random
   python3 scripts/books/pick.py status        counts, and the books still waiting for a jacket
@@ -18,10 +21,29 @@ state = load(STATE, {})
 books = catalog()["books"]
 prepared = [b for b in books if state.get(b["slug"], {}).get("prepared") and (ROOT / f"{b['slug']}.html").exists()]
 mode = sys.argv[1] if len(sys.argv) > 1 else "status"
+def when(slug):
+    v = state.get(slug, {})
+    return v.get("posted_at") or ((v.get("posted") or "") + ("T22" if v.get("slot") == "pm" else "T10"))
+
+
 if mode == "post":
-    pool = [b["slug"] for b in prepared if not state[b["slug"]].get("posted")]
-    if pool:
-        print(random.choice(pool))
+    pool = [b for b in prepared if not state[b["slug"]].get("posted")]
+    posted = sorted((b for b in prepared if state[b["slug"]].get("posted")), key=lambda b: when(b["slug"]))
+    last_cat = posted[-1]["cat"] if posted else None
+    last_seen = {}
+    for b in posted:
+        last_seen[b["cat"]] = when(b["slug"])
+    fields = sorted({b["cat"] for b in pool if b["cat"] != last_cat} or {b["cat"] for b in pool},
+                    key=lambda c: (last_seen.get(c, ""), random.random()))
+    if fields:
+        print(random.choice([b["slug"] for b in pool if b["cat"] == fields[0]]))
+elif mode == "slot":
+    from common import tehran_now
+    now = tehran_now()
+    slot = "am" if now.hour < 16 else "pm"
+    today = now.date().isoformat()
+    done = any(v.get("posted") == today and v.get("slot", "am") == slot for v in state.values())
+    print(slot, "done" if done else "open")
 elif mode == "prepare":
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     done = {b["slug"] for b in prepared}

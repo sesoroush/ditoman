@@ -10,7 +10,7 @@ Run from the repo root, then commit and push everything it changed.
 import html, json, re, sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from common import DATA, ROOT, STATE, book, dates, load, save, tehran_today, telegram_len, telegram_text  # noqa: E402
+from common import tehran_now, DATA, ROOT, STATE, book, dates, load, save, tehran_today, telegram_len, telegram_text  # noqa: E402
 
 
 def main(slug):
@@ -49,7 +49,10 @@ def main(slug):
           </a>
 '''
         p.write_text(s.replace(anchor, anchor + card, 1), encoding="utf-8")
+    now = tehran_now()
     state[slug]["posted"] = d["iso"]
+    state[slug]["slot"] = "am" if now.hour < 16 else "pm"
+    state[slug]["posted_at"] = now.replace(microsecond=0).isoformat()
     save(STATE, state)
     print(f"ready to push: {post.relative_to(ROOT)} ({telegram_len(text)}/4096), index.html, data/books/state.json")
 
