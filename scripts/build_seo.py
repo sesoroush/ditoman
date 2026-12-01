@@ -90,6 +90,11 @@ def company_slugs():
     return {f.stem + ".html" for f in (ROOT / "data" / "companies").glob("*.json")}
 
 
+def page_lang(name):
+    m = re.search(r"\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html$", name)
+    return m.group(1) if m else "fa"
+
+
 def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
@@ -104,14 +109,14 @@ def graph_for(name, title, desc, image, text):
     if is_lesson or name in ARTICLES:
         short = re.sub(r"^(Ditoman Learn\s*\|\s*)?(Lesson \d+\s*\|\s*)?", "", short)
         art = {"@type": "Article", "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
-               "description": desc, "image": BASE + image, "inLanguage": ["fa", "en"],
+               "description": desc, "image": BASE + image, "inLanguage": page_lang(name),
                "author": {"@id": BASE + "#organization"}, "publisher": ORG}
         published = first_date(name)
         if published:
             art["datePublished"] = published
         trail = [home, ("Learn", "learn.html"), (short, name)] if is_lesson else [home, (short, name)]
         return [art, crumbs(*trail)]
-    page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
+    page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": page_lang(name),
             "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG}
     if name in company_slugs():
         firm = re.sub(r"\s*\(.*$", "", short)
