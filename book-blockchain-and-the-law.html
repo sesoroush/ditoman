@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Blockchain and the Law | خلاصه کتاب بلاکچین و قانون | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Blockchain and the Law نوشته‌ی د فیلیپی و رایت (۲۰۱۸): قرارداد هوشمند، دائو، توکن، حکمرانی کد و راه‌های تنظیم‌گری در ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-blockchain-and-the-law.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-blockchain-and-the-law.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-blockchain-and-the-law.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-blockchain-and-the-law/card.webp" srcset="social/book-blockchain-and-the-law/card.webp 900w, social/book-blockchain-and-the-law/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Blockchain and the Law" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-blockchain-and-the-law/en-card.webp" srcset="social/book-blockchain-and-the-law/en-card.webp 900w, social/book-blockchain-and-the-law/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Blockchain and the Law" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «بلاکچین و قانون»؛ ده درس از حکمرانی کد</h1>
+<h1 lang="en">Book summary: Blockchain and the Law, ten lessons on the rule of code</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">پریماورا د فیلیپی و آرون رایت توضیح می‌دهند وقتی قاعده را کد اجرا می‌کند نه قاضی، چه چیزی به دست می‌آید، چه چیزی به خطر می‌افتد و قانون از کجا هنوز می‌تواند وارد شود.</p>
+<p class="subtitle" lang="en">Primavera De Filippi and Aaron Wright explain what is gained and what is put at risk when rules are enforced by code rather than by a judge, and where law can still step in.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۸</b><b lang="en">2018</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۲ فصل</b><b lang="en">12 chapters</b><span lang="fa">در پنج بخش</span><span lang="en">in five parts</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Blockchain and the Law: The Rule of Code</td></tr><tr><td>ترجمه‌ی عنوان</td><td>بلاکچین و قانون؛ حکمرانی کد</td></tr><tr><td>نویسندگان</td><td>پریماورا د فیلیپی، پژوهشگر مرکز ملی پژوهش‌های علمی فرانسه و همکار مرکز برکمن کلاین در دانشکده‌ی حقوق هاروارد؛ آرون رایت، استاد دانشکده‌ی حقوق کاردوزو در نیویورک</td></tr><tr><td>ناشر</td><td>Harvard University Press</td></tr><tr><td>انتشار</td><td>۲۰۱۸؛ چاپ جلد نرم سپتامبر ۲۰۱۹</td></tr><tr><td>حجم</td><td>۳۱۲ صفحه در چاپ جلد نرم؛ دوازده فصل در پنج بخش</td></tr><tr><td>موضوع</td><td>بلاکچین چه چیزی را در قرارداد، پول، سازمان و ثبت اطلاعات عوض می‌کند و قانون چطور باید با آن روبه‌رو شود</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> بلاکچین نوعی نظم تازه می‌سازد که در آن قاعده را کدِ خوداجرا پیاده می‌کند؛ این نظم می‌تواند هم به قانون کمک کند و هم از آن بگریزد، و به نظر نویسندگان بدون قواعد و فکر حقوقی تازه به بار نمی‌نشیند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست فصل‌ها، سابقه‌ی کتابخانه‌ای و دو نقد منتشرشده (مجله‌ی حقوق و فناوری SCRIPTed و مجله‌ی فورچون) است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>بیشتر کتاب‌های بلاکچین را مهندسان یا سرمایه‌گذاران نوشته‌اند. این یکی را دو حقوق‌دان نوشته‌اند و پرسش آن فرق دارد: وقتی یک برنامه بدون واسطه و بدون اجازه‌ی کسی اجرا می‌شود، قانون کجای ماجراست؟</p>
+<p>کتاب پنج بخش دارد: فناوری؛ پول و قرارداد و اوراق بهادار؛ ثبت و نگهداری اطلاعات؛ سازمان‌ها و خودکارسازی؛ و در پایان، راه‌های تنظیم‌گری.</p>
+<p>نویسندگان برای این نظم تازه نامی ساخته‌اند: «لکس کریپتوگرافیکا»، یعنی قواعدی که قراردادهای هوشمندِ خوداجرا اداره‌شان می‌کنند، نه قانون‌گذار و قاضی.</p>
+<p>سراغش رفتیم چون هر کسی که با رمزارز، قرارداد هوشمند یا توکن سروکار دارد، دیر یا زود با این پرسش روبه‌رو می‌شود: اگر مشکلی پیش بیاید، چه کسی پاسخ‌گوست؟</p>
+<blockquote>این کتاب درباره‌ی قانون و تنظیم‌گری است. استدلال نویسندگان، نقد منتقدان و نگاه دیتومان را جدا از هم آورده‌ایم. این صفحه مشاوره‌ی حقوقی نیست.</blockquote>
+<h3><span class="check-number">3.</span> ده درس از حکمرانی کد</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. بلاکچین فقط پول نیست؛ یک زیرساخت است</strong></p>
+<p>کتاب، بلاکچین را ابزاری همه‌منظوره می‌داند، شبیه خود اینترنت: شبکه‌ای که روی آن می‌شود پرداخت، قرارداد، ابزار مالی و تبادل داده ساخت، بدون اینکه یک مرکز آن را اداره کند.</p>
+<p>دو فصل اول کتاب همین را برای خواننده‌ی غیرفنی توضیح می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> برای فهمیدن بحث حقوقی، اول باید فهمید این فناوری دقیقاً چه چیزی را ممکن می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson01.html" style="color:#57D9C7">بلاکچین چیست؟</a> و <a href="lesson27.html" style="color:#57D9C7">چه کسی بلاکچین را اداره می‌کند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. کد می‌تواند کار قاعده را بکند</strong></p>
+<p>در دنیای معمول، قاعده را می‌نویسند و بعد کسی بر اجرایش نظارت می‌کند. روی بلاکچین، قاعده و اجرا یکی می‌شود: برنامه همان کاری را می‌کند که برایش نوشته شده، بی‌توقف و بی‌استثنا.</p>
+<p>نویسندگان این را ادامه‌ی ایده‌ای قدیمی‌تر در حقوق اینترنت می‌دانند: معماری یک سیستم هم مثل قانون رفتار آدم‌ها را شکل می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی کد اجرا می‌کند، سؤال مهم این می‌شود که چه کسی کد را نوشته و با چه فرضی.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. شمشیر دولبه</strong></p>
+<p>همان ویژگی‌هایی که بلاکچین را مفید می‌کند، نگرانی هم می‌سازد. شبکه‌ای که کسی نمی‌تواند خاموشش کند، برای ثبت مطمئن خوب است و برای کسی که می‌خواهد از قانون دور بماند هم.</p>
+<p>کتاب می‌گوید با حذف واسطه‌ها، توان نهادها برای نظارت بر بانکداری، تجارت و اجرای قانون ضعیف می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری بی‌طرف است؛ اما پیامدهایش بی‌طرف نیست و باید هر دو طرف را دید.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. پول بدون واسطه، قانون با واسطه</strong></p>
+<p>قواعد مالی امروز روی واسطه‌ها بنا شده است: بانک مشتری را می‌شناسد و گزارش می‌دهد. شبکه‌ی پرداخت غیرمتمرکز این واسطه را کنار می‌گذارد.</p>
+<p>به گفته‌ی کتاب، همین‌جاست که فناوری بارها با قوانین موجود برخورد می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> هر جا واسطه حذف شود، وظیفه‌هایی که واسطه انجام می‌داد هم بی‌صاحب می‌ماند، مگر اینکه کسی دوباره به آن‌ها فکر کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson14.html" style="color:#57D9C7">وقتی کارت می‌کشیم، پول چطور جابه‌جا می‌شود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. قرارداد هوشمند همیشه قرارداد حقوقی نیست</strong></p>
+<p>کتاب این دو را از هم جدا می‌کند. قرارداد هوشمند برنامه‌ای است که شرط‌ها را خودکار اجرا می‌کند؛ قرارداد حقوقی توافقی است که دادگاه آن را می‌شناسد.</p>
+<p>یک مثال از نقدهای کتاب: بیمه‌ای که پس از زلزله، با گرفتن داده از یک منبع بیرونی، خودش خسارت را می‌پردازد. سریع و ارزان است؛ اما اگر داده غلط باشد یا شرط مبهم، کد جایی برای «انصاف» و «حسن نیت» ندارد.</p>
+<p><strong>نکته‌ی درس:</strong> خودکار بودن اجرا، جای روشن بودن توافق را نمی‌گیرد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson28.html" style="color:#57D9C7">اتریوم و قرارداد هوشمند</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. توکن و اوراق بهادار</strong></p>
+<p>با چند خط کد می‌شود توکنی ساخت که مثل سهم یا ورقه‌ی بدهی رفتار کند و آن را مستقیم به مردم سراسر جهان فروخت.</p>
+<p>نویسندگان هشدار می‌دهند که این کار می‌تواند قواعد حمایت از سرمایه‌گذار را دور بزند؛ به تعبیر یکی از نقدها، شبیه همان کاری که اینترنت با حق نشر کرد.</p>
+<p><strong>نکته‌ی درس:</strong> نام تازه، ماهیت اقتصادی را عوض نمی‌کند؛ باید دید توکن در عمل چه حقی می‌دهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson29.html" style="color:#57D9C7">کوین و توکن چه فرقی دارند؟</a> و <a href="lesson05.html" style="color:#57D9C7">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. دفتری که پاک نمی‌شود</strong></p>
+<p>بخش سوم کتاب درباره‌ی ثبت اطلاعات است: سند، مدرک، گواهی. دفتری که نمی‌شود پنهانی دست‌کاری‌اش کرد، برای اعتماد عمومی ارزش دارد.</p>
+<p>اما همین ماندگاری یک روی دیگر هم دارد: محتوای غیرقانونی یا ناقض حق دیگران هم روی چنین سیستمی ماندگار می‌شود. کتاب نقش این راه‌حل‌ها را در ثبت رسمی محدودتر از تبلیغات رایج می‌بیند.</p>
+<p><strong>نکته‌ی درس:</strong> «پاک‌نشدنی» هم مزیت است و هم مسئولیت.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. سازمانی که مدیرش کد است</strong></p>
+<p>کتاب به سازمان‌های خودگردان غیرمتمرکز می‌پردازد: گروه‌هایی که قواعد تصمیم‌گیری و تقسیم پولشان را قرارداد هوشمند اجرا می‌کند.</p>
+<p>پرسش‌های حقوقی‌اش ساده اما سخت‌اند: این سازمان شخصیت حقوقی دارد؟ اگر کد اشتباه داشت و پول از دست رفت، چه کسی مسئول است؟ نمونه‌های واقعیِ همان سال‌ها نشان داد این پرسش‌ها نظری نیست.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از پیوستن به هر ساختار تازه، بپرسیم اگر خراب شد، قاعده‌ی جبران چیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. وقتی اشیا هم قرارداد دارند</strong></p>
+<p>فصل دهم درباره‌ی دستگاه‌های متصل است. اگر قفل، خودرو یا دستگاه خانگی به قرارداد هوشمند وصل شود، سازنده می‌تواند با کد تعیین کند مالک با وسیله‌ی خودش چه کاری بتواند بکند.</p>
+<p>نقدها این را هشدار کتاب می‌دانند: مالکیت می‌تواند آرام‌آرام به «اجازه‌ی استفاده» تبدیل شود.</p>
+<p><strong>نکته‌ی درس:</strong> در دنیای دیجیتال، «مالِ من است» را شرایط استفاده تعریف می‌کند؛ ارزش دارد که آن را بخوانیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. قانون هنوز راه ورود دارد</strong></p>
+<p>بخش پایانی می‌گوید بلاکچین بیرون از دسترس قانون نیست. نویسندگان چهار راه را برمی‌شمارند که از حقوق اینترنت وام گرفته‌اند: قانون، بازار، هنجار اجتماعی و خودِ معماری فنی.</p>
+<p>در عمل یعنی نقطه‌هایی که هنوز آدم و شرکت پشتشان است: واسطه‌هایی که مردم از راه آن‌ها وارد شبکه می‌شوند، کسانی که شبکه را سرپا نگه می‌دارند، و حتی حضور خود دولت در بازار. جمع‌بندی‌شان این است که جهان به‌تمامی به دست کد اداره نخواهد شد.</p>
+<p><strong>نکته‌ی درس:</strong> غیرمتمرکز بودن شبکه به معنای بی‌قانون بودن کاربر نیست.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson17.html" style="color:#57D9C7">چطور پول دیجیتالمان را از دست ندهیم؟</a></p>
+<h3><span class="check-number">4.</span> کد و قانون در کنار هم</h3>
+<div class="tw"><table><tr><th>موضوع</th><th>قاعده‌ی حقوقی</th><th>قاعده‌ی کد</th></tr><tr><td>چه کسی اجرا می‌کند</td><td>دادگاه و نهاد ناظر</td><td>خود برنامه، خودکار</td></tr><tr><td>زمان اجرا</td><td>پس از اختلاف، با تأخیر</td><td>همان لحظه</td></tr><tr><td>انعطاف</td><td>تفسیر، انصاف، استثنا</td><td>فقط همان که نوشته شده</td></tr><tr><td>خطا</td><td>قابل تجدیدنظر</td><td>سخت برمی‌گردد</td></tr><tr><td>مرز</td><td>محدود به یک کشور</td><td>بدون مرز</td></tr></table></div>
+<p style="color:#9fb6b9">این جدول جمع‌بندی دیتومان از مقایسه‌ای است که در سراسر کتاب دنبال می‌شود، نه جدولی از خود کتاب.</p>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
+<p>اولین برداشت ما برای هر کاربر رمزارز است: شبکه غیرمتمرکز است، اما بیشتر ما از راه یک واسطه واردش می‌شویم؛ صرافی، کیف پول، اپلیکیشن. قواعد همان واسطه و کشور محل فعالیتش در عمل بر دارایی ما اثر دارد. دانستن این، بخشی از مراقبت از پس‌انداز است.</p>
+<p>دوم، برای برنامه‌نویس: نوشتن قرارداد هوشمند یعنی نوشتن قاعده برای پول دیگران. مهارت فنی کنار کمی سواد حقوقی، ترکیبی است که در بازار کار جهانی کم پیدا می‌شود و خریدار دارد.</p>
+<p>سوم، برای کارآفرین: هر طرحی که توکن، سازمان خودگردان یا قرارداد خودکار دارد، یک پرسش حقوقی هم دارد. طرح خوب این پرسش را از روز اول می‌بیند، نه پس از اولین اختلاف.</p>
+<p>و چهارم، برای حقوق‌دان و دانشجوی حقوق: این حوزه هنوز جوان است. کسی که امروز هر دو زبان را یاد بگیرد، زبان کد و زبان قانون، در سال‌های پیش رو حرف برای گفتن دارد.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>فاصله‌ی قانون و فناوری حل نمی‌شود:</strong> جوزف ساویریموتو در مجله‌ی SCRIPTed کتاب را پژوهشی قوی می‌داند، اما می‌گوید مشکل عقب ماندن قانون از فناوری را حل نمی‌کند و به «نظم بدون قانون» هم با تردید نگاه می‌کند</li>
+</ul>
+<ul>
+<li><strong>ارزش‌هایی که در کد نمی‌گنجد:</strong> همین منتقد هشدار می‌دهد بعضی ارزش‌های حقوقی را نمی‌شود به‌سادگی به کد تبدیل کرد، و کتاب به پرسش‌های سیاسی و فکری پشت این فناوری کامل نمی‌پردازد</li>
+</ul>
+<ul>
+<li><strong>فشردگی بخش سازمان‌ها:</strong> به نظر او فصل‌های مربوط به سازمان‌ها بیش از اندازه فشرده است</li>
+</ul>
+<ul>
+<li><strong>کمبود رویه‌ی قضایی:</strong> نقد مجله‌ی فورچون یادآوری می‌کند که کتاب پرونده‌ی قضایی کمی دارد، چون در زمان نوشتنش اختلاف‌های بلاکچینی تازه داشت به دادگاه می‌رسید</li>
+</ul>
+<ul>
+<li><strong>تاریخ کتاب:</strong> کتاب در ۲۰۱۸ نوشته شده، پیش از رشد بعدی امور مالی غیرمتمرکز و پیش از قواعد تازه‌ای که چند کشور و منطقه برای رمزارز نوشته‌اند. چارچوب فکری‌اش هنوز به کار می‌آید؛ جزئیات قانونی را باید با منابع روز سنجید. چاپ ۲۰۱۹ جلد نرمِ همان متن است، نه ویراست تازه</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل را مبنا نگذاشته‌ایم؛ این صفحه بر معرفی ناشر، فهرست فصل‌ها و نقدهای منتشرشده تکیه دارد</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>برنامه‌نویس و طراح محصولی که روی قرارداد هوشمند یا توکن کار می‌کند</li>
+</ul>
+<ul>
+<li>دانشجو و پژوهشگر حقوق که می‌خواهد وارد حوزه‌ی فناوری شود</li>
+</ul>
+<ul>
+<li>کاربر جدی رمزارز که می‌خواهد بداند «غیرمتمرکز» در عمل تا کجا معنا دارد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب نه بلاکچین را معجزه می‌داند و نه تهدید. می‌گوید کد می‌تواند قاعده را اجرا کند، اما نمی‌تواند جای داوری انسانی را کامل بگیرد؛ و قانون هم، هرچند دیرتر، راه خودش را پیدا می‌کند. برای ما یعنی: هم فناوری را یاد بگیریم و هم قاعده‌هایش را.</p>
+<p><strong>پرسش پایانی:</strong> اگر یک قرارداد هوشمند به ضرر تو اجرا شود و کد دقیقاً همان کاری را کرده باشد که نوشته شده، به نظرت چه کسی باید پاسخ‌گو باشد؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson28.html">اتریوم و قرارداد هوشمند: برنامه‌ای که خودش اجرا می‌شود</a></li><li><a href="lesson27.html">چه کسی بلاکچین را اداره می‌کند؟</a></li><li><a href="lesson29.html">کوین و توکن چه فرقی دارند؟</a></li><li><a href="book-the-brussels-effect.html">خلاصه کتاب «اثر بروکسل»</a></li><li><a href="book-the-code-of-capital.html">خلاصه کتاب «رمز سرمایه»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://lawcat.berkeley.edu/record/1201783" target="_blank" rel="noopener">Berkeley Law Library: Blockchain and the Law, the rule of code (record, summary and contents)</a></li><li><a href="https://www.wildy.com/isbn/9780674241596/blockchain-and-the-law-the-rule-of-code-paperback-harvard-university-press" target="_blank" rel="noopener">Wildy &amp; Sons: paperback edition, Harvard University Press (contents and description)</a></li><li><a href="https://script-ed.org/?p=3748" target="_blank" rel="noopener">Joseph Savirimuthu: book review, SCRIPTed 16(1), 2019</a></li><li><a href="https://fortune.com/crypto/2018/05/10/blockchain-law" target="_blank" rel="noopener">Fortune: The Law of Blockchain, Beyond Government Control? (2018)</a></li><li><a href="https://www.repository.cam.ac.uk/handle/1810/303345" target="_blank" rel="noopener">Ann Sofie Cloots: book review, Cambridge Law Journal (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۱ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Blockchain and the Law: The Rule of Code</td></tr><tr><td>Authors</td><td>Primavera De Filippi, researcher at France's National Centre for Scientific Research and faculty associate at the Berkman Klein Center, Harvard Law School; Aaron Wright, professor at Cardozo School of Law in New York</td></tr><tr><td>Publisher</td><td>Harvard University Press</td></tr><tr><td>Published</td><td>2018; paperback September 2019</td></tr><tr><td>Length</td><td>312 pages in paperback; twelve chapters in five parts</td></tr><tr><td>Subject</td><td>What blockchain changes in contracts, money, organisations and record-keeping, and how law should meet it</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Blockchain creates a new kind of order in which rules are carried out by self-executing code; that order can both support the law and escape it, and in the authors' view it will not bear fruit without new rules and new legal thinking.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the table of contents, a library record and two published reviews (the law and technology journal SCRIPTed, and Fortune). The ten lessons, the examples and the Ditoman's view section are ours, not the authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Most blockchain books are written by engineers or investors. This one is by two legal scholars, and its question is different: when a program runs with no intermediary and no one's permission, where does the law stand?</p>
+<p>It has five parts: the technology; money, contracts and securities; recording and storing information; organisations and automation; and finally the ways to regulate.</p>
+<p>The authors coin a name for this new order: lex cryptographica, rules administered by self-executing smart contracts rather than by legislators and judges.</p>
+<p>We picked it because anyone who deals with crypto, smart contracts or tokens sooner or later meets the question: if something goes wrong, who answers for it?</p>
+<blockquote>This is a book about law and regulation. We keep the authors' argument, the critics' objections and Ditoman's view apart. This page is not legal advice.</blockquote>
+<h3><span class="check-number">3.</span> Ten lessons on the rule of code</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Blockchain is not only money; it is infrastructure</strong></p>
+<p>The book treats blockchain as a general-purpose tool, much like the internet itself: a network on which payments, contracts, financial instruments and data exchange can be built with no centre running it.</p>
+<p>The first two chapters explain this for the non-technical reader.</p>
+<p><strong>The takeaway:</strong> to follow the legal debate, first understand exactly what the technology makes possible.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson01.html" style="color:#57D9C7">What is blockchain?</a> and <a href="lesson27.html" style="color:#57D9C7">Who runs a blockchain?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Code can do the work of a rule</strong></p>
+<p>In the ordinary world a rule is written and then someone oversees its enforcement. On a blockchain, rule and enforcement become one: the program does what it was written to do, without pause and without exception.</p>
+<p>The authors see this as continuing an older idea in internet law: a system's architecture shapes behaviour just as law does.</p>
+<p><strong>The takeaway:</strong> when code enforces, the important question becomes who wrote the code, and on what assumptions.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. A double-edged sword</strong></p>
+<p>The features that make blockchain useful also raise concerns. A network no one can switch off is good for reliable records, and also for someone who wants to stay out of the law's reach.</p>
+<p>The book says that by removing intermediaries, the technology weakens institutions' ability to supervise banking, commerce and law enforcement.</p>
+<p><strong>The takeaway:</strong> technology is neutral; its consequences are not, and both sides need to be seen.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Money without intermediaries, law with them</strong></p>
+<p>Today's financial rules are built on intermediaries: the bank knows its customer and reports. A decentralised payment network sets that intermediary aside.</p>
+<p>According to the book, this is where the technology repeatedly collides with existing law.</p>
+<p><strong>The takeaway:</strong> wherever an intermediary is removed, the duties it performed are left without an owner, unless someone thinks about them again.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson14.html" style="color:#57D9C7">When you tap your card, how does the money move?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. A smart contract is not always a legal contract</strong></p>
+<p>The book keeps the two apart. A smart contract is a program that carries out conditions automatically; a legal contract is an agreement a court recognises.</p>
+<p>An example from the reviews: an insurance policy that, after an earthquake, takes data from an outside source and pays the claim by itself. Fast and cheap; but if the data is wrong or a term is vague, code has no room for fairness or good faith.</p>
+<p><strong>The takeaway:</strong> automatic execution does not replace a clear agreement.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson28.html" style="color:#57D9C7">Ethereum and smart contracts</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Tokens and securities</strong></p>
+<p>With a few lines of code one can create a token that behaves like a share or a bond and sell it directly to people around the world.</p>
+<p>The authors warn that this can sidestep investor-protection rules; as one review puts it, much as the internet did with copyright.</p>
+<p><strong>The takeaway:</strong> a new name does not change the economic substance; look at what right the token actually gives.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson29.html" style="color:#57D9C7">What is the difference between a coin and a token?</a> and <a href="lesson05.html" style="color:#57D9C7">How to check any token before you touch it</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. A ledger that cannot be erased</strong></p>
+<p>Part three is about records: deeds, certificates, credentials. A ledger that cannot be secretly altered has value for public trust.</p>
+<p>But permanence has another face: unlawful content, or content that infringes someone's rights, also stays on such a system. The book sees a more limited role for these solutions in official registries than the usual publicity suggests.</p>
+<p><strong>The takeaway:</strong> "cannot be erased" is both an advantage and a responsibility.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. An organisation managed by code</strong></p>
+<p>The book turns to decentralised autonomous organisations: groups whose rules for deciding and sharing money are carried out by smart contracts.</p>
+<p>The legal questions are simple to ask and hard to answer: does such an organisation have legal personality? If the code has a flaw and money is lost, who is liable? Real cases from those years showed the questions are not theoretical.</p>
+<p><strong>The takeaway:</strong> before joining any new structure, ask what the rule for redress is if it breaks.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. When things have contracts too</strong></p>
+<p>Chapter ten is about connected devices. If a lock, a car or a household appliance is tied to a smart contract, the maker can decide in code what the owner may do with their own property.</p>
+<p>Reviewers read this as one of the book's warnings: ownership can slowly turn into permission to use.</p>
+<p><strong>The takeaway:</strong> in the digital world, "it is mine" is defined by the terms of use; they are worth reading.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. Law still has a way in</strong></p>
+<p>The final part says blockchain is not beyond the law's reach. The authors list four routes, borrowed from internet law: law, markets, social norms and the technical architecture itself.</p>
+<p>In practice that means the points where people and companies still stand: the intermediaries through which the public enters the network, those who keep the network running, and even the state's own presence in the market. Their conclusion is that the world will not be run entirely by code.</p>
+<p><strong>The takeaway:</strong> a decentralised network does not mean a user outside the law.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson17.html" style="color:#57D9C7">How not to lose your digital money</a></p>
+<h3><span class="check-number">4.</span> Code and law side by side</h3>
+<div class="tw"><table><tr><th>Question</th><th>Legal rule</th><th>Code rule</th></tr><tr><td>Who enforces</td><td>Courts and regulators</td><td>The program itself, automatically</td></tr><tr><td>When</td><td>After a dispute, with delay</td><td>At that very moment</td></tr><tr><td>Flexibility</td><td>Interpretation, fairness, exceptions</td><td>Only what was written</td></tr><tr><td>Mistakes</td><td>Can be appealed</td><td>Hard to reverse</td></tr><tr><td>Borders</td><td>Limited to one country</td><td>Borderless</td></tr></table></div>
+<p style="color:#9fb6b9">This table is Ditoman's digest of a comparison that runs through the book, not a table from the book.</p>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
+<p>Our first takeaway is for every crypto user: the network is decentralised, but most of us enter it through an intermediary, an exchange, a wallet, an app. The rules of that intermediary, and of the country it works from, affect our assets in practice. Knowing this is part of looking after savings.</p>
+<p>Second, for programmers: writing a smart contract means writing rules for other people's money. Technical skill together with some legal literacy is a combination that is rare in the global job market and in demand.</p>
+<p>Third, for founders: every project with a token, an autonomous organisation or an automatic contract also has a legal question. A good project sees that question on day one, not after the first dispute.</p>
+<p>Fourth, for lawyers and law students: this field is still young. Whoever learns both languages today, the language of code and the language of law, will have something to say in the years ahead.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The gap between law and technology remains:</strong> Joseph Savirimuthu, in the journal SCRIPTed, calls the book strong research but says it does not resolve law's lag behind technology, and he is sceptical of "order without law"</li>
+</ul>
+<ul>
+<li><strong>Values that do not fit into code:</strong> the same reviewer warns that some legal values cannot easily be turned into code, and that the book does not fully take on the political and ideological questions behind the technology</li>
+</ul>
+<ul>
+<li><strong>Compressed treatment of organisations:</strong> he finds the chapters on organisations too condensed</li>
+</ul>
+<ul>
+<li><strong>Little case law:</strong> Fortune's review notes that the book contains few court cases, because blockchain disputes were only beginning to reach the courts when it was written</li>
+</ul>
+<ul>
+<li><strong>The book's date:</strong> it was written in 2018, before the later growth of decentralised finance and before the new crypto rules that several countries and regions have since written. Its frame of thought still holds; legal details should be checked against current sources. The 2019 printing is the paperback of the same text, not a new edition</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text; this page rests on the publisher's description, the table of contents and published reviews</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Programmers and product designers working on smart contracts or tokens</li>
+</ul>
+<ul>
+<li>Law students and researchers who want to move into technology</li>
+</ul>
+<ul>
+<li>Serious crypto users who want to know how far "decentralised" really goes in practice</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book treats blockchain neither as a miracle nor as a threat. It says code can enforce a rule but cannot fully take the place of human judgement, and that law, though later, finds its way. For us that means: learn the technology, and learn its rules too.</p>
+<p><strong>A closing question:</strong> if a smart contract runs against you and the code did exactly what was written, who do you think should answer for it?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson28.html">Ethereum and smart contracts: a program that runs by itself</a></li><li><a href="lesson27.html">Who runs a blockchain?</a></li><li><a href="lesson29.html">What is the difference between a coin and a token?</a></li><li><a href="book-the-brussels-effect.html">Book summary: The Brussels Effect</a></li><li><a href="book-the-code-of-capital.html">Book summary: The Code of Capital</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://lawcat.berkeley.edu/record/1201783" target="_blank" rel="noopener">Berkeley Law Library: Blockchain and the Law, the rule of code (record, summary and contents)</a></li><li><a href="https://www.wildy.com/isbn/9780674241596/blockchain-and-the-law-the-rule-of-code-paperback-harvard-university-press" target="_blank" rel="noopener">Wildy &amp; Sons: paperback edition, Harvard University Press (contents and description)</a></li><li><a href="https://script-ed.org/?p=3748" target="_blank" rel="noopener">Joseph Savirimuthu: book review, SCRIPTed 16(1), 2019</a></li><li><a href="https://fortune.com/crypto/2018/05/10/blockchain-law" target="_blank" rel="noopener">Fortune: The Law of Blockchain, Beyond Government Control? (2018)</a></li><li><a href="https://www.repository.cam.ac.uk/handle/1810/303345" target="_blank" rel="noopener">Ann Sofie Cloots: book review, Cambridge Law Journal (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
