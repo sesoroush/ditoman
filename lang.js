@@ -226,6 +226,38 @@
 
   var KEY = "ditoman-lang";
   var root = document.documentElement;
+  // First visit: open the page in the visitor's own language. The browser's language list decides
+  // (Persian anywhere in the list wins; any language we do not have gets English). It runs once per
+  // session and never for someone who has chosen a language, followed a ?lang= or Telegram link,
+  // come from a search result (the search engine already picked the language version), is moving
+  // inside the site, or is a crawler or link preview.
+  (function () {
+    try {
+      if (/[?&]lang=/.test(location.search) || location.protocol === "file:") return;
+      if (localStorage.getItem(KEY) || sessionStorage.getItem("ditoman-auto")) return;
+      var ua = navigator.userAgent || "", ref = document.referrer || "";
+      if (/bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp|telegram|pingdom|gtmetrix/i.test(ua)) return;
+      if (/(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(ref)) return;
+      if (/\/\/([a-z0-9-]+\.)*(google|bing|yandex|baidu|duckduckgo|yahoo|ecosia|startpage|brave)\.[a-z.]+\//i.test(ref)) return;
+      if (ref.indexOf(location.origin + "/") === 0) return;
+      sessionStorage.setItem("ditoman-auto", "1");
+      var have = ["fa", "en", "ar", "tr", "ru", "zh", "pt", "es", "fr", "de"];
+      var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (l) { return String(l).toLowerCase().split("-")[0]; });
+      var want = list.indexOf("fa") >= 0 ? "fa" : null;
+      for (var i = 0; !want && i < list.length; i++) if (have.indexOf(list[i]) >= 0) want = list[i];
+      if (!want) want = "en";
+      var here = String(root.getAttribute("lang") || "fa").toLowerCase().split("-")[0];
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      // a page that is not translated into that language yet opens in English
+      if (!alt && want !== "fa" && here !== "en") alt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+      if (!alt || !alt.href) return;
+      var target = alt.href.replace(/^https:\/\/ditoman\.com\//, location.origin + "/");
+      if (target.split("#")[0] === location.href.split("#")[0].split("?")[0]) return;
+      location.replace(target + location.hash);
+    } catch (e) {}
+  })();
   // Pages built for this switch carry data-lang on <html> and flip direction with it.
   // Older pages (lessons, stories) keep their own layout; only their text changes.
   var native = root.hasAttribute("data-lang") && !!document.querySelector('link[href*="site.css"]');
