@@ -169,3 +169,12 @@ Soroush asked for the library to keep growing by itself and for two posts a day.
   catalog's fields (crypto, fintech, economics, investing, development, political economy, technology and AI, behavioural
   economics and thinking, trade and entrepreneurship, the future of the world economy, law and economics). Keep the fields
   balanced: add to the fields that have fewest books first. Write the reason ("why") for each pick.
+
+## Target: 500 books (from 1 Dec 2026)
+
+Soroush asked for the library to reach at least 500 books, mostly the world's best-selling books of the last four or five
+years in our fields: finance and fintech, politics and geopolitics, macro and micro economics, development finance,
+financial engineering, crypto and blockchain, economy and science, philosophy, networks, programming, coding and web
+design, electronics and new technologies, investing, statistics, maths, physics and chemistry as they serve business,
+mining and the economy, culture and art and the economy. Fields added for this: programming, science, resources, culture.
+The daily finder adds 20 books a day until the catalog has 500, then stops itself.
