@@ -74,8 +74,39 @@ def h1_texts(src):
     return fa, en
 
 
-# Pages whose English description is written by hand (the first English paragraph is not a summary)
+# Hand-written titles and descriptions: scripts/meta.json, {"page.html": {"fa": {"title", "desc"}, "en": {...}}}
+try:
+    META = json.loads((ROOT / "scripts" / "meta.json").read_text(encoding="utf-8"))
+except FileNotFoundError:
+    META = {}
 EN_DESC = {"index.html": "Ditoman documents Iran's industry and technology: market data, fact checks and free finance and crypto lessons, in Persian and English. Home of the TMN token."}
+EN_DESC.update({k: v["en"]["desc"] for k, v in META.items() if v.get("en", {}).get("desc")})
+DESC_MAX = 160
+
+
+def trim(t, limit=DESC_MAX):
+    """Whole text if it fits; else cut at the last sentence end, else at a word, never inside one."""
+    t = " ".join(t.split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit + 1]
+    ends = [m.end() for m in re.finditer(r"[.!?؟](?=\s)", cut)]
+    if ends and ends[-1] >= 80:
+        return cut[:ends[-1]]
+    return cut[:limit].rsplit(" ", 1)[0].rstrip(",;:، ") + "…"
+
+
+def set_meta(s, title=None, desc=None):
+    if title:
+        s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(title, quote=False)}</title>", s, count=1, flags=re.S)
+        for pat in (r'(<meta property="og:title" content=")[^"]*(")', r'(<meta name="twitter:title" content=")[^"]*(")'):
+            s = re.sub(pat, lambda m: m.group(1) + html.escape(title) + m.group(2), s, count=1)
+    if desc:
+        for pat in (r'(<meta\s+name="description"\s+content=")[^"]*(")', r'(<meta property="og:description" content=")[^"]*(")', r'(<meta name="twitter:description" content=")[^"]*(")'):
+            s = re.sub(pat, lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
+    return s
+
+
 # Pages whose English twin carries only English text in the HTML itself (not swapped in by script)
 try:
     STATIC_EN = set(json.loads((ROOT / "scripts" / "static_en.json").read_text(encoding="utf-8")))
@@ -180,7 +211,7 @@ def en_description(src):
         if m:
             t = text(html.unescape(m.group(1)))
             if len(t) > 40 and not FA.search(t):
-                return t[:300].rsplit(" ", 1)[0] + ("…" if len(t) > 300 else "")
+                return trim(t)
     return ""
 
 
@@ -217,6 +248,7 @@ def put_hreflang(src, name):
 
 def make_en(src, name, names, static=True):
     old, _, en_title = titles(src, name)
+    en_title = META.get(name, {}).get("en", {}).get("title") or en_title
     s = src
     # language of the document
     s = re.sub(r"<html[^>]*>", '<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">', s, count=1)
@@ -256,8 +288,9 @@ def main():
     names = {p.name for p in pages}
     for p in pages:
         src = strip(p.read_text(encoding="utf-8"))
-        old, fa_title, _ = titles(src, p.name)
-        new = src
+        fa_meta = META.get(p.name, {}).get("fa", {})
+        new = set_meta(src, fa_meta.get("title"), fa_meta.get("desc"))
+        old, fa_title, _ = titles(new, p.name)
         if fa_title:
             new = re.sub(r"<title>.*?</title>", f"<title>{html.escape(fa_title, quote=False)}</title>", new, count=1, flags=re.S)
         new = put_hreflang(new, p.name)
