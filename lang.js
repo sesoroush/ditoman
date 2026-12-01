@@ -395,6 +395,7 @@
       n.setAttribute("aria-label", n.getAttribute(lang === "en" ? "data-en-label" : "data-fa-label"));
     });
     btn.setAttribute("aria-label", lang === "en" ? "Language" : "زبان");
+    paintBtn(root.getAttribute("data-site-lang") || (lang === "en" ? "en" : "fa"));
     menu.querySelectorAll(".lang-opt[data-code]").forEach(function (o) {
       o.setAttribute("aria-current", o.getAttribute("data-code") === (root.getAttribute("data-site-lang") || (lang === "en" ? "en" : "fa")) ? "true" : "false");
     });
@@ -420,14 +421,23 @@
     lcss.textContent =
       '.lang-wrap{position:relative;flex:none;display:inline-flex}' +
       'header .container.nav .lang-wrap{order:2;margin-inline-start:auto}' +
-      '.lang-wrap .lang-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;min-width:38px;height:38px;padding:0;margin:0}' +
-      '.lang-btn svg{width:20px;height:20px}' +
-      '.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:120;display:grid;grid-template-columns:repeat(3,auto);gap:10px;padding:12px;' +
+      '.lang-wrap .lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;height:38px;padding:0 10px 0 8px;margin:0;direction:ltr;' +
+      'font:700 .84rem Inter,"IRANYekanX Fa",IRANYekanX,system-ui,sans-serif;white-space:nowrap}' +
+      '.lang-btn .lang-flag{display:inline-flex;line-height:0}' +
+      '.lang-btn .lang-flag svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}' +
+      '.lang-btn .lang-chev{width:10px;height:10px;opacity:.8}' +
+      '.lang-btn .lang-code{display:none;letter-spacing:.04em}' +
+      '@media (max-width:640px){.lang-btn .lang-name{display:none}.lang-btn .lang-code{display:inline}.lang-wrap .lang-btn{gap:5px;padding:0 8px 0 7px}}' +
+      '@media (max-width:400px){.lang-btn .lang-code{display:none}}' +
+      '.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:120;display:grid;grid-template-columns:repeat(2,minmax(128px,1fr));gap:4px;padding:12px;' +
+      'width:max-content;max-width:calc(100vw - 20px);' +
       'background:#192b2e;border:1px solid rgba(87,217,199,.35);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
       '.lang-menu[hidden]{display:none}' +
-      '.lang-opt{display:block;padding:3px;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;line-height:0}' +
-      '.lang-opt svg{width:44px;height:29px;border-radius:5px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}' +
-      '.lang-opt[aria-current="true"]{border-color:#57d9c7}' +
+      '.lang-head{grid-column:1/-1;margin:0 4px 6px;color:#9db3b0;font:700 .78rem Inter,"IRANYekanX Fa",IRANYekanX,system-ui,sans-serif;letter-spacing:.04em;text-align:start}' +
+      '.lang-opt{display:flex;align-items:center;gap:9px;padding:7px 9px;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;line-height:1.2;' +
+      'color:#eef6f2;font:600 .9rem Inter,"IRANYekanX Fa",IRANYekanX,system-ui,sans-serif;text-align:start;white-space:nowrap}' +
+      '.lang-opt svg{flex:none;width:30px;height:20px;border-radius:4px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}' +
+      '.lang-opt[aria-current="true"]{border-color:#57d9c7;color:#57d9c7}' +
       '.lang-opt:not(.is-soon):hover{border-color:rgba(87,217,199,.6)}' +
       '.lang-opt.is-soon{opacity:.38;cursor:default}' +
       '.lang-opt:focus-visible{outline:2px solid #57d9c7;outline-offset:2px}';
@@ -440,10 +450,20 @@
   btn.className = "lang-btn";
   btn.setAttribute("aria-haspopup", "true");
   btn.setAttribute("aria-expanded", "false");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  function flagSvg(code) { return '<svg viewBox="' + (FLAG_BOX[code] || "0 0 36 24") + '" aria-hidden="true">' + FLAGS[code] + "</svg>"; }
+  // The button shows the flag and name of the language on screen, so it reads as "language" at a glance
+  function paintBtn(code) {
+    var l = LANGS.filter(function (x) { return x[0] === code; })[0] || LANGS[0];
+    btn.innerHTML = '<span class="lang-flag">' + flagSvg(l[0]) + '</span><span class="lang-name">' + l[1] + '</span><span class="lang-code">' + l[0].toUpperCase() + "</span>" +
+      '<svg class="lang-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
   var menu = document.createElement("div");
   menu.className = "lang-menu";
   menu.hidden = true;
+  var head = document.createElement("p");
+  head.className = "lang-head";
+  head.textContent = "Language · زبان";
+  menu.appendChild(head);
   LANGS.forEach(function (l) {
     var o = document.createElement("button");
     o.type = "button";
@@ -452,7 +472,7 @@
     o.setAttribute("title", l[1] + (l[3] ? "" : " · soon"));
     o.setAttribute("aria-label", l[1] + (l[3] ? "" : " (soon)"));
     if (!l[3]) o.setAttribute("aria-disabled", "true");
-    o.innerHTML = '<svg viewBox="' + (FLAG_BOX[l[0]] || "0 0 36 24") + '" aria-hidden="true"' + (l[0] === "fa" ? ' style="height:25px;margin-block:2px"' : "") + ">" + FLAGS[l[0]] + "</svg>";
+    o.innerHTML = flagSvg(l[0]) + "<span>" + l[1] + "</span>";
     menu.appendChild(o);
   });
   wrap.appendChild(btn);
@@ -490,6 +510,14 @@
     ev.stopPropagation();
     menu.hidden = !menu.hidden;
     btn.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    // keep the open menu inside the screen on narrow phones
+    menu.style.transform = "";
+    if (!menu.hidden) {
+      var r = menu.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0;
+      if (r.right > vw - 8) dx = vw - 8 - r.right;
+      if (r.left + dx < 8) dx = 8 - r.left;
+      if (dx) menu.style.transform = "translateX(" + Math.round(dx) + "px)";
+    }
   });
   menu.addEventListener("click", function (ev) {
     var o = ev.target.closest(".lang-opt");
