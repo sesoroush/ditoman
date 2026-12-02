@@ -71,6 +71,7 @@ def main():
         data = (ROOT / a).read_bytes()
         if a.endswith(".css"):       # pictures a stylesheet asks for by relative path stay on the live site
             data = re.sub(r'url\((?!["\']?(?:data:|https?:|/|\.\./))(["\']?)', r"url(\1../../", data.decode("utf-8")).encode("utf-8")
+        (out / a).parent.mkdir(parents=True, exist_ok=True)   # assets may sit in sub-folders (fonts/...)
         (out / a).write_bytes(data)
     for f in files:
         s = (ROOT / f).read_text(encoding="utf-8")

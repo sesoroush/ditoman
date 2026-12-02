@@ -36,11 +36,14 @@ DESKS = {
 
 # Option B (appendix A of the master document): light reading surface, lapis for Iran Navigator,
 # copper for Lights On, amber for Learn. Option A keeps the approved cover standard.
-THEME = "a"
+THEME = "o"   # "o" = Persian Obsidian, the direction chosen in the master document (appendix A, V5)
+O_COLORS = {"lights": "#239F40"}
 B_COLORS = {"lights": "#C44B27", "learn": "#E4B72C", "library": "#E4B72C"}
 
 
 def desk_color(key):
+    if THEME == "o":
+        return O_COLORS.get(key, DESKS[key]["color"])
     return B_COLORS.get(key, DESKS[key]["color"]) if THEME == "b" else DESKS[key]["color"]
 
 
@@ -533,6 +536,207 @@ def ab_strip():
             f'<a href="{b}"{" class=\"on\"" if cur == "b" else ""}>{t("گزینه‌ی ب · روشن", "Option B · light")}</a></div>')
 
 
+
+def tmn_band():
+    return f"""
+    <section class="fp-sec fo-tmn" id="tmn">
+      <div><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span>
+      <h2>{t("توکن TMN و وایت‌پیپر", "The TMN token and the whitepaper")}</h2>
+      <p>{t("قرارداد، واقعیت‌ها و افشای صادقانه", "Contract, facts and honest disclosure")}</p></div>
+      <div class="fo-tmn-a"><a href="tmn.html">{t("صفحه‌ی TMN", "TMN page")}</a>
+      <span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div>
+    </section>"""
+
+
+def footer_o():
+    """Six-column footer of section 35. Only pages that exist are linked; pages still waiting are marked."""
+    soon = lambda fa, en: f'<span class="fo-soon">{t(fa, en)}<em>{t("به‌زودی", "soon")}</em></span>'
+    link = lambda h, fa, en: f'<a href="{h}">{t(fa, en)}</a>'
+    ext = lambda h, fa, en: f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>'
+    cols = [
+        (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
+                              link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
+                              soon("ویدئو", "Video")]),
+        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("books.html", "کتابخانه", "Library"),
+                                link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌های زنده", "Live prices"),
+                                link("calendar.html", "تقویم بازار", "Market calendar")]),
+        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
+                                   soon("تبلیغات", "Advertising"), soon("همکاری", "Partnership")]),
+        (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
+                                      '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
+        (("اعتماد", "Trust"), [soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
+        (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
+                                   ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+                                   ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
+    ]
+    html_cols = "".join(f'<div class="fo-col"><h3>{t(*h)}</h3>{"".join(items)}</div>' for h, items in cols)
+    return f"""<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols">{html_cols}</div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>"""
+
+
+OBS = """
+@font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("fonts/poppins/Poppins-Medium.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("fonts/poppins/Poppins-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 700 900; font-display: swap; src: url("fonts/poppins/Poppins-Bold.woff") format("woff"); }
+
+/* ---------- Persian Obsidian ---------- */
+body[data-fp="o"] {
+  --ob: #090909; --paper: #F5EBE1; --line: #e2d5c5; --ink2: #5c5248; --saf: #FFD000; --grn: #239F40; --red: #C8102E;
+  --tq: #57D9C7; --lap: #192B78; --cop: #C44B27;
+  --en: "Poppins", "IRANYekanX Fa", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: var(--paper) !important; color: var(--ob);
+}
+/* header: black, flat menu, thin saffron line */
+body[data-fp="o"] header { background: var(--ob) !important; border-bottom: 2px solid var(--saf) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body[data-fp="o"] header::before { display: none !important; }
+body[data-fp="o"] header .brand .brand-en { font-family: "Marcellus", Georgia, serif !important; font-weight: 400 !important; font-size: 1.32rem; letter-spacing: 0.26em; color: #fff !important; }
+body[data-fp="o"] header .brand .brand-fa { color: #fff !important; font-weight: 800; }
+body[data-fp="o"] header .nav-links { border-top: 1px solid rgba(255,255,255,0.14) !important; gap: clamp(16px, 2.6vw, 36px) !important; height: 46px !important; }
+body[data-fp="o"] header .nav-links a { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; height: 46px !important; display: inline-flex !important; align-items: center;
+  color: #f1ece6 !important; -webkit-text-fill-color: currentColor !important; font-weight: 600 !important; font-size: 0.94rem !important; box-shadow: none !important; }
+body[data-fp="o"] header .nav-links a::before, body[data-fp="o"] header .nav-links a::after { display: none !important; content: none !important; }
+body[data-fp="o"] header .nav-links a:hover { color: var(--saf) !important; }
+body[data-fp="o"] header .nav-links a.active { color: var(--saf) !important; box-shadow: inset 0 -3px 0 var(--saf) !important; }
+body[data-fp="o"] header .search-btn, body[data-fp="o"] header .lang-btn, body[data-fp="o"] header .menu-btn { background: transparent !important; border-color: rgba(255,255,255,0.4) !important; color: #fff !important; }
+body[data-fp="o"] header .search-btn:hover, body[data-fp="o"] header .lang-btn:hover { border-color: var(--saf) !important; color: var(--saf) !important; }
+body[data-fp="o"] header .menu-bars i { background: #fff !important; }
+/* market strip: white, growth and fall keep their own colours */
+body[data-fp="o"] .tk { background: #fff; border-bottom: 1px solid var(--line); color: var(--ob); }
+body[data-fp="o"] .tk::before { background: linear-gradient(to right, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk::after { background: linear-gradient(to left, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk-item { color: var(--ob) !important; }
+body[data-fp="o"] .tk-item:hover { background: var(--paper); }
+body[data-fp="o"] .tk-item .tk-l, body[data-fp="o"] .tk-item small { color: var(--ink2); }
+body[data-fp="o"] .tk-item i.up { color: #0f7a3d; } body[data-fp="o"] .tk-item i.dn { color: var(--red); }
+body[data-fp="o"] .tk-head { color: var(--ob) !important; } body[data-fp="o"] .tk-all { color: var(--lap) !important; }
+/* page */
+body[data-fp="o"] .fp { color: var(--ob); padding-top: 28px; }
+body[data-fp="o"] .fp-meta { color: var(--ink2); }
+body[data-fp="o"] .fp-pill { border-radius: 2px; font-size: 0.72rem; padding: 2px 9px; }
+body[data-fp="o"] .fp-kicker { display: inline-block; align-self: flex-start; background: var(--saf); color: var(--ob); padding: 3px 12px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0; }
+/* lead */
+body[data-fp="o"] .fp-lead { gap: 34px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero { background: #fff; color: var(--ob) !important; border: 1px solid var(--line); border-radius: 4px; box-shadow: none; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero:hover { transform: none; box-shadow: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-hero-img { background: #fff; order: 0; }
+body[data-fp="o"] .fp-hero-body { padding: 34px 32px; gap: 14px; }
+body[data-fp="o"] .fp-hero-t { font-size: clamp(1.8rem, 3.1vw, 2.75rem); font-weight: 900; line-height: 1.42; }
+body[data-fp="o"] .fp-dek { color: #3b332c; font-size: 1.02rem; }
+body[data-fp="o"] .fp-cta { background: var(--saf); color: var(--ob); border-radius: 3px; padding: 10px 20px; }
+body[data-fp="o"] .fp-picks { background: none; border: 0; border-top: 3px solid var(--ob); border-radius: 0; padding: 14px 0 0; gap: 0; }
+body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
+body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+/* tools */
+body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
+body[data-fp="o"] .fp-tool:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-tool:hover { transform: none; box-shadow: inset 0 -3px 0 var(--saf); }
+body[data-fp="o"] .fp-tool svg { color: var(--ob); } body[data-fp="o"] .fp-tool small { color: var(--ink2); }
+/* section heads */
+body[data-fp="o"] .fp-sec { margin-top: 54px; }
+body[data-fp="o"] .fp-head { border-top: 3px solid var(--ob); padding-top: 12px; margin-bottom: 18px; }
+body[data-fp="o"] .fp-head h2 { font-size: 1.7rem; }
+body[data-fp="o"] .fp-head h2::before { width: 12px; height: 12px; border-radius: 0; background: var(--dk, var(--saf)); }
+body[data-fp="o"] .fp-more { color: var(--ob) !important; border-bottom: 2px solid var(--saf); padding-bottom: 2px; }
+body[data-fp="o"] .fp-more:hover { color: var(--lap) !important; }
+/* cards */
+body[data-fp="o"] .fp-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-card:hover { transform: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-arrow { background: var(--ob); border-color: var(--ob); color: #fff; }
+body[data-fp="o"] .fp-arrow:hover { background: var(--saf); border-color: var(--saf); color: var(--ob); }
+body[data-fp="o"] .fp-desk { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--dk); border-radius: 4px; padding: 22px 26px 26px; }
+body[data-fp="o"] .fp-desk .fp-head { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-desk .fp-row:first-child { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-nums { gap: 0; border-block: 1px solid var(--line); }
+body[data-fp="o"] .fp-num { background: none; color: var(--ob); border-radius: 0; border-inline-start: 1px solid var(--line); padding: 14px 18px; }
+body[data-fp="o"] .fp-num:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-num b { font-size: 1.6rem; } body[data-fp="o"] .fp-num-l, body[data-fp="o"] .fp-num-u { color: var(--ink2); }
+body[data-fp="o"] .fp-chg.up { color: #0f7a3d; } body[data-fp="o"] .fp-chg.dn { color: var(--red); }
+body[data-fp="o"] .fp-stamp { color: var(--ink2); } body[data-fp="o"] .fp-stamp a { color: var(--lap) !important; }
+/* Iran Navigator: light with lapis; the company block carries copper (industry) */
+body[data-fp="o"] .fp-nav { background: #fff; color: var(--ob); border: 1px solid var(--line); border-top: 4px solid var(--lap); border-radius: 4px; padding: 30px; }
+body[data-fp="o"] .fp-nav .fp-kicker { background: var(--lap); color: #fff; letter-spacing: 0.18em; font-size: 0.72rem; }
+body[data-fp="o"] .fp-nav h2 { color: var(--lap); font-size: clamp(1.7rem, 3vw, 2.4rem); }
+body[data-fp="o"] .fp-nav p { color: #3b332c; }
+body[data-fp="o"] .fp-find { border: 1px solid var(--lap); border-radius: 4px; padding: 4px; }
+body[data-fp="o"] .fp-find button { background: var(--lap); border-radius: 3px; }
+body[data-fp="o"] .fp-comp { background: var(--paper); color: var(--ob) !important; border-radius: 4px; border-inline-start: 5px solid var(--cop); }
+body[data-fp="o"] .fp-comp:hover { transform: none; background: #efe2d5; }
+body[data-fp="o"] .fp-comp small { color: var(--cop); } body[data-fp="o"] .fp-comp-b > span { color: var(--ink2); }
+body[data-fp="o"] .fp-comp img { border-radius: 3px; background: #fff; }
+body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
+body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
+body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
+body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
+body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
+body[data-fp="o"] .hub-hero p { color: #3b332c; }
+/* follow block above the footer */
+body[data-fp="o"] .jb-inline { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 4px !important; box-shadow: none !important; max-width: 1140px; }
+body[data-fp="o"] .jb-inline p { color: var(--ob) !important; } body[data-fp="o"] .jb-inline p small { color: var(--ink2) !important; }
+body[data-fp="o"] .jb-inline .ch { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ob) !important; border-radius: 4px !important; }
+/* TMN: black and turquoise */
+.fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
+.fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
+.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; } .fo-tmn p { color: #c9c2ba; }
+.fo-tmn-a { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .fo-tmn-a a { display: inline-block; }
+.fo-tmn-a a { border: 1px solid #57D9C7; color: #57D9C7 !important; padding: 9px 18px; border-radius: 3px; font-weight: 700; }
+.fo-tmn-a a:hover { background: #57D9C7; color: #090909 !important; }
+/* footer */
+footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
+footer.fo::before { display: none; }
+.fo-in { max-width: 1180px; margin: 0 auto; padding: 38px 20px 30px; }
+.fo-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+.fo-brand { font-family: "Marcellus", Georgia, serif !important; font-size: 1.7rem; letter-spacing: 0.26em; color: #fff; direction: ltr; }
+.fo-tag { color: #57D9C7; font-size: 0.86rem; letter-spacing: 0.08em; direction: ltr; }
+.fo-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 20px; padding: 26px 0; }
+.fo-col h3 { color: #fff; font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #FFD000; display: inline-block; }
+.fo-col a, .fo-soon { display: block; color: #cfc8c0 !important; font-size: 0.9rem; padding: 4px 0; }
+.fo-col a:hover { color: #FFD000 !important; }
+.fo-soon { color: #8b837a !important; display: flex; align-items: center; gap: 8px; } .fo-wp { display: block; } .fo-tmn-a .fo-wp { display: inline-block; }
+.fo-base, .fo-tag, .fo-brand { font-family: "Poppins", sans-serif; unicode-bidi: isolate; } .fo-brand { font-family: "Marcellus", Georgia, serif; }
+.fo-soon em { font-style: normal; font-size: 0.68rem; border: 1px solid #5d564e; border-radius: 2px; padding: 0 5px; color: #a39a90; }
+.fo-base { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; font-size: 0.8rem; color: #8b837a; direction: ltr; text-align: center; }
+/* English headlines in Marcellus, interface in Poppins */
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t .i-en, html[data-lang="en"] body[data-fp="o"] .fp-head h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-nav h2 .i-en, html[data-lang="en"] body[data-fp="o"] .hub-hero h1 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-picks-h .i-en, html[data-lang="en"] body[data-fp="o"] .fo-tmn h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t .i-en { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t { line-height: 1.14; font-size: clamp(2rem, 3.4vw, 3rem); }
+html[data-lang="en"] body[data-fp="o"] .fp-head h2 { font-size: 1.9rem; }
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-height: 1.22; }
+@media (max-width: 960px) {
+  body[data-fp="o"] header .brand .brand-en { font-size: 1.02rem; letter-spacing: 0.2em; }
+  body[data-fp="o"] header .brand img { width: 32px !important; height: 32px !important; }
+  body[data-fp="o"] header .nav, body[data-fp="o"] header .container.nav { padding-top: 6px !important; row-gap: 4px !important; }
+  body[data-fp="o"] header .nav > .nav-links { padding: 0 2px !important; gap: 22px !important; height: 40px !important; }
+  body[data-fp="o"] header .nav-links a { height: 40px !important; font-size: 0.9rem !important; }
+  body[data-fp="o"] .fp { padding-top: 16px; }
+  body[data-fp="o"] .fp-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body[data-fp="o"] .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  body[data-fp="o"] .fp-hero-body { padding: 20px 18px 24px; }
+  body[data-fp="o"] .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-fp="o"] .fp-tool:nth-child(3) { border-inline-start: 0; }
+  body[data-fp="o"] .fp-tool:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-num:nth-child(3) { border-inline-start: 0; } body[data-fp="o"] .fp-num:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-desk, body[data-fp="o"] .fp-nav { padding: 18px 16px; }
+  .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fo-tmn { padding: 20px 18px; }
+}
+@media (max-width: 420px) { body[data-fp="o"] .fp-num { padding: 12px 10px; } body[data-fp="o"] .fp-num b { font-size: 1.22rem; } }
+"""
+
 def shell(name, title_fa, title_en, desc_fa, body, active=None):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
     d = (ROOT / "posts.html").read_text(encoding="utf-8")
@@ -543,12 +747,12 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
     hd = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "", hd, flags=re.S)
     hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
     hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
-    hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
+    hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
     hd += f'<meta name="robots" content="noindex, nofollow" />\n<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n'
     header = re.search(r"<header>.*?</header>", d, re.S).group(0)
     links = "\n".join(f'        <a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in MENU)
     header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + links + m.group(2), header, count=1, flags=re.S)
-    footer = re.search(r"<footer>.*?</footer>", d, re.S).group(0)
+    footer = footer_o() if THEME == "o" else re.search(r"<footer>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
     body_open = re.search(r"<body[^>]*>", d).group(0).replace(">", f' data-fp="{THEME}">', 1)
     return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
@@ -557,8 +761,9 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = [x for x in feed if x["k"] == "story"]
-    body = (ab_strip() + lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
-            + desk_band("technology", feed, 6) + desk_band("lights", feed, 6) + learn_library(items))
+    body = (("" if THEME == "o" else ab_strip()) + lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
+            + desk_band("technology", feed, 6) + desk_band("lights", feed, 6) + learn_library(items)
+            + (tmn_band() if THEME == "o" else ""))
     return shell("front-b.html" if THEME == "b" else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
@@ -581,12 +786,8 @@ def hub(key, items):
 
 
 def main():
-    global THEME
     items = load()
     pages = {"front.html": front(items)}
-    THEME = "b"
-    pages["front-b.html"] = front(items)
-    THEME = "a"
     en_titles = {"front.html": "Ditoman: economy, technology and opportunity, made simple",
                  "front-b.html": "Ditoman: economy, technology and opportunity, made simple"}
     for k in ("markets", "technology", "lights"):
