@@ -12,14 +12,14 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "20261121c"
+VERSION = "20261202b"
 EARLY = ('<script>try{if(localStorage.getItem("ditoman-lang")==="en")'
          'document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>')
 TAG = f'<script src="lang.js?v={VERSION}" defer></script>'
 
-MENU = [("learn.html", "Learn"), ("iran.html", "Iran"), ("companies.html", "Companies"),
-        ("prices.html", "Prices"), ("calendar.html", "Calendar"), ("tmn.html", "TMN"),
-        ("index.html#whitepapers", "Whitepaper"), ("posts.html", "Posts")]
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_menu import MENU  # one definition of the site menu
 
 
 def menu(active):
@@ -38,7 +38,9 @@ def fix(path):
         s = s.replace("</body>", f"{TAG}\n</body>", 1)
     # Older pages: same menu as the rest of the site (no Home / Roadmap / Navigator items)
     if "site.css" not in s and '<nav class="nav-links">' in s:
-        active = "learn.html" if path.name.startswith("lesson") else ("tmn.html" if path.name == "tmn.html" else "posts.html")
+        n = path.name
+        active = ("learn.html" if n.startswith("lesson") else "tmn.html" if n == "tmn.html"
+                  else "books.html" if n.startswith(("books.", "book-")) else "posts.html")
         s = re.sub(r'<nav class="nav-links">.*?</nav>', lambda m: menu(active), s, count=1, flags=re.S)
     if s != orig:
         path.write_text(s, encoding="utf-8")

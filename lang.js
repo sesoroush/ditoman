@@ -11,10 +11,15 @@
 (function () {
   var DICT = {
     // navigation and menu
-    "Learn": "آموزش", "Iran": "ایران", "Navigator": "راهنمای مجوزها", "Prices": "قیمت‌ها",
+    "Learn": "آموزش", "Iran": "ایران", "Iran Navigator": "ایران نویگیتر", "Library": "کتابخانه", "Navigator": "راهنمای مجوزها", "Prices": "قیمت‌ها",
     "Calendar": "تقویم", "Whitepaper": "وایت‌پیپر", "Posts": "یادداشت‌ها", "Companies": "شرکت‌ها",
     "Start learning": "شروع یادگیری", "Menu": "منو", "Telegram": "تلگرام", "Instagram": "اینستاگرام",
     "Short bilingual lessons with quizzes": "درس‌های کوتاه دوزبانه با آزمونک",
+    "Iran in data, in 12 pillars": "ایران در آینه‌ی داده، در ۱۲ ستون",
+    "Records of Iranian companies, with sources": "شناسنامه‌ی شرکت‌های ایرانی، با منبع",
+    "Book summaries: economics, technology, history": "خلاصه‌ی کتاب: اقتصاد، فناوری، تاریخ",
+    "The plan and the token, in two languages": "طرح و توکن، به دو زبان",
+    "What is the Bitcoin halving?": "هاوینگ بیت‌کوین چیست؟",
     "Industry, energy, transport, mines, tech, tourism": "صنعت، انرژی، حمل‌ونقل، معدن، فناوری، گردشگری",
     "Who licenses what, in Iran": "کدام نهاد در ایران چه مجوزی می‌دهد",
     "What if your money had an expiry date?": "اگر پولت تاریخ انقضا داشت؟",

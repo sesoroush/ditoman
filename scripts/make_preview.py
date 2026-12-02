@@ -1,6 +1,7 @@
 """Copy finished pages into preview/<name>/ so they can be reviewed before going live.
 
     python3 scripts/make_preview.py iran-navigator iran.html iran.en.html iran.tr.html ...
+    python3 scripts/make_preview.py menu-v2 index.html books.html --assets theme.css lang.js
 
 Each copy gets a noindex tag, no canonical, hreflang links that stay inside the preview,
 and relative links rewritten: links to other pages of the same preview stay local, every other
@@ -58,10 +59,16 @@ def nav_icons():
 
 def main():
     name, files = sys.argv[1], sys.argv[2:]
+    assets = []
+    if "--assets" in files:          # changed stylesheets and scripts: copied as they are and used from the preview folder
+        i = files.index("--assets")
+        files, assets = files[:i], files[i + 1:]
     icons = nav_icons()
     out = ROOT / "preview" / name
     out.mkdir(parents=True, exist_ok=True)
-    names = set(files)
+    names = set(files) | set(assets)
+    for a in assets:
+        (out / a).write_bytes((ROOT / a).read_bytes())
     for f in files:
         s = (ROOT / f).read_text(encoding="utf-8")
         s = re.sub(r'\s*<link rel="canonical"[^>]*>', "", s)
