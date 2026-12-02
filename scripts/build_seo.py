@@ -99,6 +99,39 @@ def page_lang(name):
     return m.group(1) if m else "fa"
 
 
+LANGS_RE = r"\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html$"
+
+
+def base_of(name):
+    return re.sub(LANGS_RE, ".html", name)
+
+
+def book_catalog():
+    try:
+        books = json.loads((ROOT / "data" / "books" / "catalog.json").read_text(encoding="utf-8"))["books"]
+    except (FileNotFoundError, ValueError, KeyError):
+        return {}
+    return {b["slug"] + ".html": b for b in books if b.get("slug")}
+
+
+BOOKS = book_catalog()
+
+
+def book_entity(b, lang):
+    book = {"@type": "Book", "name": b.get("en") or b.get("fa"),
+            "author": {"@type": "Person", "name": b.get("authors_en") or b.get("authors_fa")}}
+    if lang == "fa" and b.get("fa"):
+        book["alternateName"] = b["fa"]
+    if b.get("year"):
+        book["datePublished"] = str(b["year"])
+    isbn = b.get("isbn")
+    if isinstance(isbn, list) and isbn:
+        book["isbn"] = isbn[0]
+    elif isinstance(isbn, str) and isbn:
+        book["isbn"] = isbn
+    return book
+
+
 def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
@@ -109,16 +142,31 @@ def graph_for(name, title, desc, image, text):
                 "inLanguage": home_lang.group(1) if home_lang else "fa",
                 "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#organization"}}
         return [ORG, SITE, page]
-    is_lesson = re.fullmatch(r"lesson\d+\.html", name)
-    if is_lesson or name in ARTICLES:
+    base = base_of(name)
+    is_lesson = re.fullmatch(r"lesson\d+\.html", base)
+    if base == "books.html":
+        items = [{"@type": "ListItem", "position": i + 1, "url": BASE + (slug if name == base else slug[:-5] + name[len(base) - 5:])}
+                 for i, slug in enumerate(sorted(BOOKS, key=lambda k: BOOKS[k].get("n", 0)))
+                 if (ROOT / slug).exists() and (name == base or (ROOT / (slug[:-5] + name[len(base) - 5:])).exists())]
+        page = {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
+                "inLanguage": page_lang(name), "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG,
+                "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}
+        return [page, crumbs(home, (short, name))]
+    if is_lesson or base in ARTICLES:
         short = re.sub(r"^(Ditoman Learn\s*\|\s*)?(Lesson \d+\s*\|\s*)?", "", short)
         art = {"@type": "Article", "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
                "description": desc, "image": BASE + image, "inLanguage": page_lang(name),
                "author": {"@id": BASE + "#organization"}, "publisher": ORG}
-        published = first_date(name)
+        published = first_date(base) or first_date(name)
         if published:
             art["datePublished"] = published
-        trail = [home, ("Learn", "learn.html"), (short, name)] if is_lesson else [home, (short, name)]
+            modified = human_date(name)
+            if modified and modified > published:
+                art["dateModified"] = modified
+        if base in BOOKS:
+            art["about"] = book_entity(BOOKS[base], page_lang(name))
+        trail = ([home, ("Learn", "learn.html"), (short, name)] if is_lesson
+                 else [home, ("Books", "books.html"), (short, name)] if base in BOOKS else [home, (short, name)])
         return [art, crumbs(*trail)]
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": page_lang(name),
             "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG}
@@ -138,7 +186,7 @@ def process(path):
     title = find(r"<title>(.*?)</title>", bare)
     desc = find(r'<meta\s+name="description"\s+content="(.*?)"', bare)
     url = BASE + ("" if name == "index.html" else name)
-    is_article = name in ARTICLES or re.fullmatch(r"lesson\d+\.html", name)
+    is_article = base_of(name) in ARTICLES or re.fullmatch(r"lesson\d+\.html", base_of(name))
     existing_img = find(r'property="og:image"\s+content="(.*?)"', bare).replace(BASE, "")
     image = hero_image(bare) if is_article else (existing_img or "og-image.jpg")
     e = lambda s: html.escape(s, quote=True)
@@ -176,10 +224,34 @@ def sitemap(pages):
         add(p.name, BASE + ("" if p.name == "index.html" else p.name))
     for pdf in PDFS:
         add(pdf, BASE + pdf)
+    news_sitemap(pages)
     body = "\n".join(rows)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n", encoding="utf-8")
+
+
+def news_sitemap(pages):
+    """Google News sitemap: news articles (not books or lessons) first published in the last two days."""
+    since = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    rows = []
+    for p in pages:
+        base = base_of(p.name)
+        if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
+            continue
+        published = first_date(p.name)
+        if not published or published < since:
+            continue
+        title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
+        loc = BASE + p.name
+        rows.append(f"  <url><loc>{loc}</loc><news:news><news:publication><news:name>Ditoman</news:name>"
+                    f"<news:language>{page_lang(p.name)}</news:language></news:publication>"
+                    f"<news:publication_date>{published}</news:publication_date>"
+                    f"<news:title>{html.escape(title, quote=False)}</news:title></news:news></url>")
+    (ROOT / "news-sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "\n".join(rows) + ("\n" if rows else "") + "</urlset>\n", encoding="utf-8")
 
 
 def main():
