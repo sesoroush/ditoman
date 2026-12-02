@@ -178,3 +178,11 @@ financial engineering, crypto and blockchain, economy and science, philosophy, n
 design, electronics and new technologies, investing, statistics, maths, physics and chemistry as they serve business,
 mining and the economy, culture and art and the economy. Fields added for this: programming, science, resources, culture.
 The daily finder adds 20 books a day until the catalog has 500, then stops itself.
+
+## Water, deserts and clean energy (from 2 Dec 2026)
+
+Soroush asked for 50 to 100 books on water, desert use, the environment, renewable and green energy and the energy of the
+future, mixed into the daily additions (not added in one block). Two fields were added for them: water («آب، کویر و
+محیط زیست») and clean-energy («انرژی‌های نو، سبز و آینده»). Each daily run of the finder includes four books for each of
+these two fields until each has 50; the overall target is now 600 books. The book of the day already never repeats the
+field of the previous post, so these books come up in turn with the others.
