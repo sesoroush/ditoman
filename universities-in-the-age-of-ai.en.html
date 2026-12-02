@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>The Future of Universities in the Age of AI | Ditoman</title>
+<meta name="description" content="Two randomised trials, two opposite results, and why the difference was not in the technology" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/universities-in-the-age-of-ai.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/universities-in-the-age-of-ai.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/universities-in-the-age-of-ai.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/universities-in-the-age-of-ai.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="The Future of Universities in the Age of AI | Ditoman" />
+<meta property="og:description" content="Two randomised trials, two opposite results, and why the difference was not in the technology" />
+<meta property="og:url" content="https://ditoman.com/universities-in-the-age-of-ai.en.html" />
+<meta property="og:image" content="https://ditoman.com/social/universities-in-the-age-of-ai/en-card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/universities-in-the-age-of-ai.en.html#article",
+   "mainEntityOfPage": "https://ditoman.com/universities-in-the-age-of-ai.en.html",
+   "headline": "The Future of Universities in the Age of AI",
+   "description": "Two randomised trials, two opposite results, and why the difference was not in the technology",
+   "image": "https://ditoman.com/social/universities-in-the-age-of-ai/en-card.webp",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The Future of Universities in the Age of AI",
+     "item": "https://ditoman.com/universities-in-the-age-of-ai.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/universities-in-the-age-of-ai/en-card.webp" srcset="social/universities-in-the-age-of-ai/en-card.webp 900w, social/universities-in-the-age-of-ai/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="The Future of Universities in the Age of AI" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Technology · Education</span></div>
+
+<h1 lang="en">The Future of Universities in the Age of AI</h1>
+
+<p class="subtitle" lang="en">Two randomised trials, two opposite results, and why the difference was not in the technology</p>
+<div class="stats">
+<div class="stat"><b lang="en">2 of 102</b><span lang="en">notable 2025 models built in academia</span></div>
+<div class="stat"><b lang="en">94%</b><span lang="en">of UK students use AI for assessed work</span></div>
+<div class="stat"><b lang="en">4.5 vs 3.5</b><span lang="en">median scores in the Harvard trial: AI and class</span></div>
+<div class="stat"><b lang="en">74%</b><span lang="en">of Maryland requests asked for the answer, not a critique</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>Two randomised trials at two American universities, on the same thing: an AI tutor. At Harvard, the students who used it scored higher and spent less time doing it. At Maryland, the students offered one scored lower and disengaged from the course. This is a Ditoman special report on why the results diverged so sharply, what actually decides the outcome, and what role is left for the university.</blockquote>
+<h3>At a glance</h3>
+<ul>
+<li>17 November 2026: Fei-Fei Li told Semafor that universities and the public sector are not keeping up with AI because they are "priced out"</li>
+</ul>
+<ul>
+<li>Of the 102 notable AI models of 2025, exactly 2 came from academia alone</li>
+</ul>
+<ul>
+<li>95% of UK students use AI, and 94% use it for assessed work</li>
+</ul>
+<ul>
+<li>Yet only 42% think AI-generated content would earn a good grade in their subject</li>
+</ul>
+<ul>
+<li>The Harvard trial: a median score of 4.5 with the AI tutor against 3.5 in class, in less time</li>
+</ul>
+<ul>
+<li>The Maryland trial: grades down 0.37 standard deviations, engagement down 0.90</li>
+</ul>
+<ul>
+<li>The decisive difference: at Maryland 74% of requests were "give me the answer" and under 1% were "critique my attempt"</li>
+</ul>
+<h3><span class="check-number">1.</span> A warning from someone who built AI</h3>
+<p>Fei-Fei Li is called the godmother of AI. She is a professor at Stanford, a founding co-director of Stanford HAI and a co-founder of World Labs. She also built ImageNet, the dataset that made the deep-learning revolution possible.</p>
+<p>On 17 November 2026, speaking to Andrew Edgecliffe-Johnson of Semafor, she said something worth quoting directly:</p>
+<p>"If you're talking about the pace of change of AI, I don't think universities and public sectors are keeping up because we're priced out."</p>
+<p>She added that it "would become one of the biggest failures of our time" if society does not "resource the public sector in a serious way."</p>
+<p>What gives the remark its weight is where she stands. Li is in the university and in the industry. This is not an outsider's complaint; it is the diagnosis of someone who sees both sides from inside.</p>
+<p>Three specific pressures sit behind it: the cost of high-end GPUs, proprietary datasets held by large companies, and salaries that pull researchers out of academic labs.</p>
+<h3><span class="check-number">2.</span> The number that shows the position without mercy</h3>
+<p>Stanford's AI Index 2026, drawing on Epoch AI's dataset, counted the notable models of 2025:</p>
+<div class="tw"><table><tr><th>Developed by</th><th>Count</th><th>Share</th></tr><tr><td>Industry</td><td>93 models</td><td>91.18%</td></tr><tr><td>Industry-academia collaboration</td><td>5 models</td><td>4.90%</td></tr><tr><td>Academia</td><td>2 models</td><td>1.96%</td></tr><tr><td>Other</td><td>2 models</td><td>1.96%</td></tr><tr><td>Total</td><td>102 models</td><td>100%</td></tr></table></div>
+<p>Look at that third row. Of a hundred and two notable models in the world, two came out of universities.</p>
+<p>Put one more figure beside it: global AI chip computing capacity rose from 0.05 million H100-equivalents in early 2022 to 17.07 million by the end of 2025. Three hundred times in four years.</p>
+<p>A university cannot race that curve. This is not a management failure; it is a balance-sheet fact.</p>
+<h3><span class="check-number">3.</span> Students did not wait for universities to decide</h3>
+<p>In March 2026 the Higher Education Policy Institute published a report based on a Savanta survey of 1,054 full-time UK undergraduates, with fieldwork in December 2025:</p>
+<div class="tw"><table><tr><th>Finding</th><th>Share</th></tr><tr><td>Use AI in at least one way</td><td>95%</td></tr><tr><td>Use it to help with assessed work</td><td>94%</td></tr><tr><td>Consider AI skills essential to thrive</td><td>68%</td></tr><tr><td>Say their institution's assessment has changed significantly</td><td>65%</td></tr><tr><td>Say it has made their student experience better</td><td>49%</td></tr><tr><td>Say their institution provides AI tools</td><td>38%</td></tr><tr><td>Think their institution should provide them</td><td>50%</td></tr></table></div>
+<p>First point: that 38% was 23% the year before. Universities are moving, but more slowly than their students.</p>
+<p>Second, and more interesting: only 42% of students think AI-generated content would earn a good grade in their subject. In arts and humanities it is 25%.</p>
+<p>So students themselves know the tool is not enough. 94% use it and most do not trust its quality. That contradiction is a more accurate picture of reality than either easy narrative, "mass cheating" or "educational revolution".</p>
+<h4>And one finding that deserves to be taken seriously</h4>
+<p>The report cites a case study in which medical students who used AI without feedback were the most confident and the least skilled.</p>
+<p>That is the most dangerous combination in education: the feeling of knowing, without knowing.</p>
+<h4>Unequal access</h4>
+<p>The report shows that students from higher social grades use some tools more, and that a third of students arrived with no prior experience of these tools at school.</p>
+<p>For Iran the point lands directly: if the good tool only reaches whoever can pay for the subscription, this technology does not narrow the educational gap. It widens it.</p>
+<h3><span class="check-number">4.</span> Two trials, two opposite results: the heart of this report</h3>
+<p>Now to the core of it.</p>
+<h4>The Harvard trial</h4>
+<p>Gregory Kestin and colleagues published a randomised crossover trial in Scientific Reports in June 2025. 194 students in an introductory physics course, with each group experiencing both conditions in consecutive weeks.</p>
+<div class="tw"><table><tr><th>Measure</th><th>AI tutor</th><th>Active-learning class</th></tr><tr><td>Median post-test score</td><td>4.5</td><td>3.5</td></tr><tr><td>Median pre-test score</td><td>2.75</td><td>2.75</td></tr><tr><td>Median time on task</td><td>49 minutes</td><td>about 60 minutes</td></tr></table></div>
+<p>The effect size was 0.63 standard deviations by linear regression and 0.73 to 1.3 by quantile regression. The authors say this understates the real effect because the test had a ceiling.</p>
+<p>And 70% of the AI group spent under an hour. They learned more, and faster.</p>
+<h4>The Maryland trial</h4>
+<p>In 2026 a team led by Jing Liu at the University of Maryland published results from a trial run in autumn 2025 across 2,379 students and 30 instructors in several disciplines.</p>
+<div class="tw"><table><tr><th>Measure</th><th>Result</th></tr><tr><td>Final grade</td><td>about 4 percentage points lower, or 0.37 standard deviations</td></tr><tr><td>Engagement with the learning platform</td><td>0.90 standard deviations lower</td></tr><tr><td>Take-up of the tool</td><td>only about 15%</td></tr></table></div>
+<h4>Why did the results diverge so sharply?</h4>
+<p>This is where the real analysis starts, and the answer is in the data itself.</p>
+<p>At Maryland, about 74% of student requests to the tool were "give me an answer or an explanation". Fewer than 1% asked for feedback on their own attempt.</p>
+<p>At Harvard, the AI tutor was built specifically for that course, with step-by-step answers written in advance by the instructors, and designed to guide rather than hand over solutions. Building it took several months.</p>
+<p>So the difference is not "AI is good or bad". The difference is this:</p>
+<div class="tw"><table><tr><th>Factor</th><th>Harvard</th><th>Maryland</th></tr><tr><td>Tool design</td><td>bespoke, instructor-guided</td><td>a general tool offered to students</td></tr><tr><td>Default behaviour</td><td>step-by-step guidance</td><td>answering</td></tr><tr><td>Place in the course</td><td>part of a designed assignment</td><td>an optional extra alongside the course</td></tr><tr><td>Result</td><td>more learning in less time</td><td>lower grades and engagement</td></tr></table></div>
+<p>The lesson of the two trials together, in one sentence: the tool's default setting decides the learning outcome. If the default is "give the answer", the student gets an answer and learns nothing. If it is "ask questions and guide", the student practises.</p>
+<p>And that is a design point, not a moral one. It cannot be fixed with advice; it has to be built into the tool.</p>
+<h3><span class="check-number">5.</span> So why go to university at all?</h3>
+<p>To answer that, the university's functions have to be separated. They are not equally exposed:</p>
+<div class="tw"><table><tr><th>Function</th><th>Position against AI</th></tr><tr><td>Transmitting theoretical knowledge</td><td>most substitutable; becomes cheaper and more personalised</td></tr><tr><td>Practice and problem-solving</td><td>can improve, if the tool guides rather than answers</td></tr><tr><td>Laboratory and clinical experience</td><td>least substitutable; needs real equipment and real patients</td></tr><tr><td>Certifying ability</td><td>under severe pressure; the old methods no longer measure anything</td></tr><tr><td>Professional network and relationships</td><td>effectively irreplaceable</td></tr><tr><td>Scientific judgment: which question is worth asking</td><td>irreplaceable, and rising in value</td></tr><tr><td>Frontier AI research</td><td>the most damaged; that 2 out of 102</td></tr></table></div>
+<p>A medical student has to see real patients. A civil engineer has to feel how concrete behaves. An architecture student has to defend a design in front of a critic.</p>
+<p>What is under pressure is the one-way lecture in a hall of a hundred, not the university.</p>
+<h3><span class="check-number">6.</span> The future of exams and theses</h3>
+<p>A few years ago, handing in a twenty-page paper demonstrated an ability to research and write. Today, producing twenty pages of text proves nothing at all.</p>
+<div class="tw"><table><tr><th>Traditional method</th><th>Complementary method</th></tr><tr><td>Written paper</td><td>oral defence of that paper</td></tr><tr><td>Homework</td><td>explaining the route to the answer</td></tr><tr><td>Memorising formulas</td><td>applying them to a real problem</td></tr><tr><td>Thesis</td><td>defending the method and the data's validity</td></tr><tr><td>Theory exam</td><td>theory combined with practical</td></tr></table></div>
+<p>The University of Sydney has adopted a model worth attention: two-lane assessment. In some work, students use the tools as a professional would in a real workplace. In the rest, they have to demonstrate their own ability under controlled conditions.</p>
+<p>That way the university neither fights the technology nor hands education over to it.</p>
+<h3><span class="check-number">7.</span> How should a student actually study now?</h3>
+<p>The biggest mistake is confusing the speed of finishing work with the speed of learning.</p>
+<p>The Maryland data shows exactly this: 74% of requests were "give the answer", and the result was lower grades.</p>
+<p>Our practical suggestion is that instead of "solve this problem", ask for these:</p>
+<ul>
+<li>Question me like a tutor until I reach the answer myself, and do not tell me the answer</li>
+</ul>
+<ul>
+<li>Where is the flaw in my reasoning? Do not give the correct answer, only say where I went wrong</li>
+</ul>
+<ul>
+<li>What is the strongest objection to this argument of mine?</li>
+</ul>
+<ul>
+<li>Build ten exam questions from this chapter and do not give me the key</li>
+</ul>
+<ul>
+<li>Give me a credible source for this claim and say which part of it is disputed</li>
+</ul>
+<p>The difference between those two kinds of request is the difference between the Harvard and Maryland results.</p>
+<p>And one simple habit both studies support: after each use, close the tool and solve the same problem from scratch yourself. If you cannot, you did not learn it. You watched it.</p>
+<h3><span class="check-number">8.</span> The economics: is the tuition still justified?</h3>
+<p>If the theoretical part of teaching becomes cheap, the student inevitably asks what the money is buying.</p>
+<p>A hypothetical four-year calculation:</p>
+<div class="tw"><table><tr><th>Item</th><th>Hypothetical amount</th></tr><tr><td>Tuition and living costs, four years</td><td>€108,000</td></tr><tr><td>Income forgone over the same four years</td><td>€72,000</td></tr><tr><td>Total resources committed</td><td>€180,000</td></tr></table></div>
+<p>These figures are hypothetical and illustrative. They exclude the return on the degree, income earned while studying, tax, and living costs in the no-study case, so this is not a net estimate of the economic cost of university.</p>
+<p>But it points the right way: the real cost of university is not the tuition; it is tuition plus time. And time is the only thing that cannot be bought again.</p>
+<p>The university's answer to that question cannot be "the prestige of the degree". It has to be something AI does not provide: the laboratory, the supervisor, the network, and a credible certification of ability.</p>
+<h3><span class="check-number">9.</span> What happens if research moves to the companies?</h3>
+<p>This part is more philosophical but has the most economic consequence.</p>
+<p>Universities have long pursued questions with no immediate commercial return: a rare disease, a local environmental problem, a critique of the technology itself.</p>
+<p>A company has to think about revenue and its business model too. That is not a flaw in companies; it is the definition of one.</p>
+<p>But if the advanced tools of research sit only with the private sector, two things shrink: research without a market, and independent evaluation of the technology itself. The very institution meant to judge what these systems do becomes dependent on those systems.</p>
+<p>The remedies under discussion: shared public compute infrastructure, multi-institution consortia, and tougher terms in collaboration agreements. In the US that debate runs through the National AI Research Resource.</p>
+<p>This is the same question we followed in <a href="calculating-empires-technology-power.en.html" style="color:#57D9C7">500 Years of Technology, Wealth and Power</a>: the central question about any technology is who owns it, not what it does. And in <a href="book-atlas-of-ai.en.html" style="color:#57D9C7">Atlas of AI</a>, Kate Crawford makes exactly this concentration of power her subject.</p>
+<h3><span class="check-number">10.</span> Which fields change most?</h3>
+<div class="tw"><table><tr><th>Field</th><th>Direction of change</th></tr><tr><td>Programming</td><td>from writing code to architecture, security and judging code</td></tr><tr><td>Economics and finance</td><td>from calculation to scenario-building and validating data</td></tr><tr><td>Law</td><td>from document search to argument and verification</td></tr><tr><td>Medicine</td><td>from memorising to interpreting clinical data under supervision</td></tr><tr><td>Architecture</td><td>from drafting to conceptual design and defending it</td></tr><tr><td>Philosophy and the humanities</td><td>rising in value, not falling</td></tr></table></div>
+<p>That last row runs against the common assumption and has a clear reason. When building technology becomes cheap, deciding what ought to be built becomes expensive. And that is the work of philosophy, ethics and the humanities.</p>
+<p>These are analyses of likely directions, not firm predictions about fields or jobs disappearing.</p>
+<h3><span class="check-number">11.</span> Iran's universities: where something can actually be done</h3>
+<p>For Iran, copying Stanford's path is neither possible nor necessary. Building a frontier model needs chips, power and capital that are not available, and that reality should be said plainly rather than worked around.</p>
+<p>But several things are both possible and effective:</p>
+<ul>
+<li>Shared compute infrastructure across several universities and industry, instead of every university trying to own its own</li>
+</ul>
+<ul>
+<li>AI literacy across all fields, not only computer engineering, since the UK data shows the humanities are the weakest group here</li>
+</ul>
+<ul>
+<li>Shifting assessment towards oral defence and explaining the route to an answer; this is almost free and has the largest immediate effect</li>
+</ul>
+<ul>
+<li>Producing high-quality Persian-language digital teaching material, where there is no serious global competitor</li>
+</ul>
+<ul>
+<li>Equitable access to tools, because otherwise the class gap in education widens</li>
+</ul>
+<ul>
+<li>Drawing on Iranian academics abroad, in practice the largest unused asset in Iranian higher education</li>
+</ul>
+<p>And one point for families: choosing a field on the social prestige of the degree, in a period when the meaning of a degree is itself changing, is the most expensive mistake available. On how changes like this reach the labour market and household income, we wrote at length in <a href="household-economy.en.html" style="color:#57D9C7">The Economy Starts at the Kitchen Table</a>.</p>
+<h3>Ditoman's view</h3>
+<p>Three things from this file.</p>
+<p>First, and above all: two randomised trials of one technology produced opposite results. Anyone who shows you one of them and not the other is selling a narrative, not evidence. And the difference did not lie in the technology. It lay in the design and the default.</p>
+<p>Second, about the university. It is not disappearing, but the part of it that only transmitted information is becoming very cheap. What stays expensive and valuable are the things that always were, and which we never took seriously enough: the laboratory, a real supervisor, and the ability to tell whether someone actually knows something.</p>
+<p>Third, and most worrying. When 2 of the world's 102 notable models come from universities, the institution meant to judge this technology independently becomes dependent on it. That is not only a problem for universities; it is a question about who is left to be the impartial observer.</p>
+<p>And a last word for students. Do not forget that finding from the UK report: medical students who used AI without feedback were the most confident and the least skilled.</p>
+<p>Feeling that you know something is not the same as knowing it. And this tool is very good at producing the first feeling.</p>
+<h3>Editorial note</h3>
+<p>The Fei-Fei Li quotes come from her interview with Semafor on 17 November 2026.</p>
+<p>The notable-model figures come from the research and development chapter of Stanford's AI Index 2026, based on Epoch AI data.</p>
+<p>The UK student figures come from HEPI Report 199, supported by Kortext, March 2026, with a sample of 1,054 full-time undergraduates and fieldwork conducted by Savanta in December 2025. These figures are for the UK, not all students worldwide.</p>
+<p>The Harvard results come from Kestin et al. in Scientific Reports, 3 June 2025: a randomised crossover trial in one introductory physics course with a bespoke AI tutor. The authors themselves say the result should not be generalised to all fields, all tools, or higher-order thinking.</p>
+<p>The Maryland results come from research led by Jing Liu at the University of Maryland's CEDSI, run in autumn 2025. It has been released as a working paper and its peer-review status is not stated.</p>
+<p>The table of university functions, the table of fields, the four-year cost calculation and the list of suggestions for Iran are Ditoman's analytical frame.</p>
+<p>The cover image is a conceptual illustration.</p>
+<p>This is economic and educational analysis, not academic or investment advice.</p>
+<h3>Read more</h3><ul><li><a href="calculating-empires-technology-power.en.html">500 Years of Technology, Wealth and Power</a></li><li><a href="book-atlas-of-ai.en.html">Book Summary: Atlas of AI</a></li><li><a href="ai-infrastructure.en.html">Who Is the Next Nvidia?</a></li><li><a href="learn.en.html">Learn with Ditoman</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://casrai.org/news/feifeili-universities-priced-out-ai" target="_blank" rel="noopener">Semafor interview with Fei-Fei Li, 17 November 2026, as reported</a></li><li><a href="https://itprotoday.com/artificial-intelligence/silicon-valley-pricing-academics-out-ai-research" target="_blank" rel="noopener">ITPro Today: Silicon Valley is pricing academics out of AI research</a></li><li><a href="https://ground.news/article/universities-are-woefully-under-resourced-for-ai-research-theyre-fighting-to-change-that" target="_blank" rel="noopener">Universities are woefully under-resourced for AI research, and are fighting to change that</a></li><li><a href="https://hai.stanford.edu/news/universities-must-reclaim-ai-research-for-the-public-good" target="_blank" rel="noopener">Stanford HAI: Universities must reclaim AI research for the public good</a></li><li><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">Stanford AI Index 2026, Chapter 1: Research and Development (PDF)</a></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Stanford AI Index 2026: the full report</a></li><li><a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf" target="_blank" rel="noopener">HEPI Report 199: Student Generative AI Survey 2026 (PDF)</a></li><li><a href="https://edcentral.uk/ednews/higher-education/39872-new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026" target="_blank" rel="noopener">EdCentral: new HEPI and Kortext Student Generative AI Survey 2026</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin et al., Scientific Reports: AI tutoring outperforms in-class active learning (3 June 2025)</a></li><li><a href="https://edsi.umd.edu/news/students-offered-ai-tutor-got-lower-grades-and-disengaged-course-materials-university-maryland" target="_blank" rel="noopener">University of Maryland: students offered an AI tutor got lower grades and disengaged</a></li><li><a href="https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial" target="_blank" rel="noopener">IZA: the effects of course-integrated AI tutoring on student performance and engagement</a></li><li><a href="https://www.brookings.edu/articles/how-universities-are-affected-by-ai-moving-knowledge-outside-their-walls/" target="_blank" rel="noopener">Brookings: how universities are affected by AI moving knowledge outside their walls</a></li><li><a href="https://hai.stanford.edu/sites/default/files/2024-12/HAI-issue-brief-expanding-academia-role-public-sector.pdf" target="_blank" rel="noopener">Stanford HAI: expanding academia’s role in the public sector (issue brief, PDF)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. The student figures are for the UK, not worldwide. The Harvard result comes from one course with a bespoke tool and its authors reject generalising it. The Maryland study is a working paper whose peer-review status is not stated. This is not academic or investment advice.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer" href="oldest-cities.en.html"><span class="sn-t"><small><span lang="en">Newer story</span></small><b><span lang="en">Ten Cities That Never Went Dark</span></b></span></a><a class="sn sn-older" href="household-economy.en.html"><span class="sn-t"><small><span lang="en">Older story</span></small><b><span lang="en">What Does the Economy Mean?</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
