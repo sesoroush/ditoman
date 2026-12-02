@@ -5,7 +5,13 @@ name: Post to Telegram
 #   optional first line:  image: some-image.png   (a file on ditoman.com, shown as a large preview)
 #   or:                   images: a.png, b.png, c.png   (sent together as an album, text follows)
 #                    or:  video-first: https://...  (the link's video preview shown above the text)
-#   everything after it:  the message text (plain text, up to 4096 characters)
+#   everything after it:  the message text
+#
+# Length: Telegram allows 4096 UTF-16 units per message. A post longer than that
+# is split at paragraph boundaries across at most MAX_PARTS messages (2 by
+# default, so about 8192). A post that still will not fit FAILS BEFORE SENDING,
+# so no image is ever left in the channel without its text. Set max_parts on a
+# manual run, or the TELEGRAM_MAX_PARTS repo variable, to change that.
 #
 # Required repo secret:   TELEGRAM_BOT_TOKEN
 # Optional repo variable: TELEGRAM_CHAT_ID  (defaults to @Ditoman_tm)
@@ -25,6 +31,10 @@ on:
         required: true
       delete:
         description: "Optional: message ids to delete first (comma separated), e.g. a post whose video failed"
+        required: false
+        default: ""
+      max_parts:
+        description: "Optional: how many text messages one post may use (default 2)"
         required: false
         default: ""
 
@@ -61,6 +71,9 @@ jobs:
             echo "TELEGRAM_BOT_TOKEN secret is missing or not a valid bot token." >&2
             exit 1
           fi
+          # How many text messages one post may use. 1 = always a single message.
+          MAX_PARTS="${{ github.event.inputs.max_parts || vars.TELEGRAM_MAX_PARTS || '2' }}"
+          echo "Each post may use up to $MAX_PARTS text message(s) of 4096 UTF-16 units."
           DEL="${{ github.event.inputs.delete }}"
           for id in $(echo "$DEL" | tr ',' ' '); do
             curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/deleteMessage" -d "chat_id=$CHAT_ID" -d "message_id=$id" | jq '{ok, description}'
@@ -109,6 +122,27 @@ jobs:
             conv="$(python3 scripts/tg_bold.py /tmp/post.txt)"
             text="$(printf '%s' "$conv" | jq -r .text)"
             ents="$(printf '%s' "$conv" | jq -c .entities)"
+            # Telegram caps one message at 4096 UTF-16 units. Work out the parts
+            # BEFORE anything is sent, so an over-long post never leaves a photo
+            # sitting in the channel with no text under it.
+            printf '%s' "$conv" > /tmp/post.json
+            if ! parts="$(python3 scripts/tg_split.py /tmp/post.json --limit 4096 --max-parts "$MAX_PARTS")"; then
+              echo "Nothing was sent for $f." >&2
+              exit 1
+            fi
+            nparts="$(printf '%s' "$parts" | jq '.parts | length')"
+            echo "Text fits in $nparts message(s) of at most 4096."
+            # Send the text as the parts worked out above, in order.
+            send_text() { # $1 = extra jq object merged into every payload
+              extra="${1:-{\}}"
+              i=0
+              while [ "$i" -lt "$nparts" ]; do
+                payload="$(printf '%s' "$parts" | jq -c --arg c "$CHAT_ID" --argjson i "$i" --argjson x "$extra" \
+                  '.parts[$i] | {chat_id:$c, text:.text, entities:.entities} + $x')"
+                send sendMessage -H 'Content-Type: application/json' -d "$payload"
+                i=$((i+1))
+              done
+            }
             send() { # $1 = API method, rest = curl args
               m="$1"; shift
               resp="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/$m" "$@")"
@@ -120,8 +154,7 @@ jobs:
               video="$(pick_video "$video")"
               echo "Video preview from: $video"
               # Video preview above the text.
-              payload="$(jq -n --arg c "$CHAT_ID" --arg t "$text" --arg u "$video" --argjson e "$ents" '{chat_id:$c, text:$t, entities:$e, link_preview_options:{url:$u, prefer_large_media:true, show_above_text:true}}')"
-              send sendMessage -H 'Content-Type: application/json' -d "$payload"
+              send_text "$(jq -nc --arg u "$video" '{link_preview_options:{url:$u, prefer_large_media:true, show_above_text:true}}')"
             elif [ -n "$images" ]; then
               # Album: several photos sent together (comma-separated list), then the text under them.
               args=(); media="[]"; i=0
@@ -139,22 +172,19 @@ jobs:
                 echo "$resp" | jq -e '.ok' > /dev/null || exit 1
               }
               send_album
-              payload="$(jq -n --arg c "$CHAT_ID" --arg t "$text" --argjson e "$ents" '{chat_id:$c, text:$t, entities:$e, link_preview_options:{is_disabled:true}}')"
-              send sendMessage -H 'Content-Type: application/json' -d "$payload"
+              send_text '{"link_preview_options":{"is_disabled":true}}'
             elif [ -n "$image" ]; then
               # Upload the image itself as a real photo (tap to open/save), straight from the repo.
               [ -f "$image" ] || { echo "Missing image $image" >&2; exit 1; }
               if [ "$(LC_ALL=C.UTF-8 printf '%s' "$text" | LC_ALL=C.UTF-8 wc -m)" -le 1000 ]; then
                 send sendPhoto --form-string "chat_id=$CHAT_ID" -F "photo=@$image" --form-string "caption=$text" --form-string "caption_entities=$ents"
               else
-                # Too long for a photo caption: photo first, then the full text right under it.
+                # Too long for a photo caption: photo first, then the text right under it.
                 send sendPhoto --form-string "chat_id=$CHAT_ID" -F "photo=@$image"
-                payload="$(jq -n --arg c "$CHAT_ID" --arg t "$text" --argjson e "$ents" '{chat_id:$c, text:$t, entities:$e, link_preview_options:{is_disabled:true}}')"
-                send sendMessage -H 'Content-Type: application/json' -d "$payload"
+                send_text '{"link_preview_options":{"is_disabled":true}}'
               fi
             else
-              payload="$(jq -n --arg c "$CHAT_ID" --arg t "$text" --argjson e "$ents" '{chat_id:$c, text:$t, entities:$e}')"
-              send sendMessage -H 'Content-Type: application/json' -d "$payload"
+              send_text
             fi
           done < files.txt
 
