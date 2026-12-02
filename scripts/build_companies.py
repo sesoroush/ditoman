@@ -403,6 +403,74 @@ KB_NOTE = {
 }
 
 
+START_CSS = """.k-start { position: relative; overflow: hidden; margin: 0 0 56px; padding: 32px 28px 28px; border: 1px solid rgba(87, 217, 199, 0.28); border-radius: 24px; background: #192B2E; }
+.k-start::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #57D9C7, #FFAD00); }
+.k-start h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: #F2F0E9; margin-top: 12px; }
+.k-start > p { color: rgba(242, 240, 233, 0.72); max-width: 46em; margin-top: 10px; line-height: 1.85; }
+.k-start-kicker { display: inline-block; font-size: 0.85rem; font-weight: 800; }
+.k-start > .k-start-kicker { padding: 4px 12px; border-radius: 999px; background: #FFAD00; color: #101F22; }
+.k-start-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 24px; align-items: stretch; }
+.k-start-main { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #F2F0E9; color: #101F22; border: 1px solid #F2F0E9; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: transform .15s, box-shadow .15s; }
+.k-start-main:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
+.k-start-main .k-start-kicker { color: #0B6C5D; }
+.k-start-main h3 { font-size: 1.4rem; font-weight: 800; line-height: 1.5; color: #101F22; }
+.k-start-main p { line-height: 1.85; color: #33474A; }
+.k-start-main .k-go { margin-top: auto; align-self: flex-start; padding: 10px 20px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; text-decoration: none !important; transition: background .15s, color .15s; }
+.k-start-main:hover .k-go { background: #FFAD00; color: #101F22; }
+.k-steps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; }
+.k-steps a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; border-radius: 14px; background: #101F22; color: #F2F0E9; border: 1px solid rgba(242, 240, 233, 0.12); transition: border-color .15s, transform .15s; }
+.k-steps a:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.k-steps b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #57D9C7; color: #101F22; font-weight: 800; }
+.k-steps span.k-step-t { font-weight: 700; line-height: 1.6; }
+.k-steps small { display: block; font-weight: 400; font-size: 0.82rem; color: rgba(242, 240, 233, 0.62); }
+.k-steps .k-opt b { background: transparent; color: #FFAD00; border: 1.5px dashed #FFAD00; }
+.k-steps .k-opt small { color: #FFAD00; }
+@media (max-width: 860px) { .k-start { padding: 26px 16px 18px; } .k-start-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .k-steps { grid-template-columns: 1fr; } }
+"""
+
+START = {
+    "kicker": {"fa": "پیش از فهرست شرکت‌ها", "en": "Before the company list"},
+    "title": {"fa": "شروع کسب‌وکار در ایران: ثبت شرکت و مجوزها", "en": "Starting a business in Iran: registration and licences"},
+    "intro": {
+        "fa": "اگر می‌خواهید خودتان شرکتی ثبت کنید یا کسب‌وکاری راه بیندازید، مسیر رسمی این است: چه نهادی چه مجوزی می‌دهد، از کجا باید شروع کرد و هر مرحله در کدام سامانه انجام می‌شود.",
+        "en": "If you want to register a company or start a business yourself, this is the official route: which body grants which licence, where to begin, and which portal handles each step.",
+    },
+    "card_kicker": {"fa": "راهنمای کامل", "en": "The full guide"},
+    "card_title": {"fa": "ایران نویگیتر: از ثبت شرکت تا مجوز هر رشته", "en": "Iran Navigator: from company registration to each sector's licence"},
+    "card_text": {
+        "fa": "نقشه‌ی وزارتخانه‌ها، سازمان‌ها و مجوزها در سه خط: هفت ایستگاه ورود، شش شاخه‌ی تخصصی و نهادهای عرضی؛ با نشانی سامانه‌ی رسمی هر مرحله.",
+        "en": "The map of ministries, organisations and permits in three lines: seven entry stations, six sector branches and the cross-cutting bodies, with the official portal for each step.",
+    },
+    "card_go": {"fa": "راهنما را باز کنید", "en": "Open the guide"},
+    "steps": [
+        ("s1", {"fa": "کد فراگیر اتباع خارجی", "en": "Foreign national code"}, {"fa": "فقط اشخاص خارجی", "en": "foreign persons only"}),
+        ("s2", {"fa": "ثبت شرکت", "en": "Company registration"}, {"fa": "اداره کل ثبت شرکت‌ها", "en": "Companies Registration Office"}),
+        ("s3", {"fa": "پرونده‌ی مالیاتی و کد اقتصادی", "en": "Tax file and economic code"}, {"fa": "سازمان امور مالیاتی", "en": "National Tax Administration"}),
+        ("s4", {"fa": "تأمین اجتماعی و پروانه‌ی کار", "en": "Social security and work permits"}, {"fa": "سازمان تأمین اجتماعی", "en": "Social Security Organisation"}),
+        ("s5", {"fa": "کارت بازرگانی", "en": "Trade card"}, {"fa": "برای واردات و صادرات", "en": "for import and export"}),
+        ("s6", {"fa": "مجوز سرمایه‌گذاری خارجی (فیپا)", "en": "Foreign investment licence (FIPPA)"}, {"fa": "اختیاری", "en": "optional"}),
+        ("s7", {"fa": "مجوز تخصصی رشته", "en": "Sector licence"}, {"fa": "درگاه ملی مجوزها", "en": "National Permits Portal"}),
+    ],
+}
+
+_FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def start_block():
+    """Starting a business: the Iran Navigator guide, as a sub-section of Companies."""
+    steps = "".join(
+        f'<li{' class="k-opt"' if sid in ("s1", "s6") else ""}><a href="navigator.html#{sid}"><b>{t({"fa": str(n).translate(_FA_DIGITS), "en": str(n)})}</b>'
+        f'<span class="k-step-t">{t(title)}<small>{t(sub)}</small></span></a></li>'
+        for n, (sid, title, sub) in enumerate(START["steps"], 1))
+    return (f'<section class="k-start" id="start"><span class="k-start-kicker">{t(START["kicker"])}</span>'
+            f'<h2>{t(START["title"])}</h2><p>{t(START["intro"])}</p>'
+            f'<div class="k-start-grid"><a class="k-start-main" href="navigator.html">'
+            f'<span class="k-start-kicker">{t(START["card_kicker"])}</span><h3>{t(START["card_title"])}</h3>'
+            f'<p>{t(START["card_text"])}</p><span class="k-go">{t(START["card_go"])}</span></a>'
+            f'<ol class="k-steps">{steps}</ol></div></section>')
+
+
 def directory(companies):
     sectors = {}
     for c in companies:
@@ -434,11 +502,13 @@ def directory(companies):
       <p>{t(intro)}</p>
       <p class="k-how">{t(how)}</p>
     </div>
+    {start_block()}
     {"".join(blocks)}
   </main>"""
     draft = all(c["status"] == "draft" for c in companies)
-    return page("Iranian Companies | شرکت‌های ایرانی | Ditoman", intro["en"], "companies.html", body,
-                "draft" if draft else None)
+    out = page("Iranian Companies | شرکت‌های ایرانی | Ditoman", intro["en"], "companies.html", body,
+               "draft" if draft else None)
+    return out.replace("</style>", START_CSS + "</style>", 1)
 
 
 HOME_KB = ["cinnagen-pharma", "cafebazaar", "digikala", "snapp", "parse-semiconductor", "sina-robotics"]
