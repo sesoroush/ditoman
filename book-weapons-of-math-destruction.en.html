@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book summary: Weapons of Math Destruction, ten lessons on the algorithms that decide for us | Ditoman</title>
+<meta name="description" content="Cathy O&#x27;Neil&#x27;s book on the models that shape loans, jobs, insurance and even court sentences: when a mathematical model helps, and when it makes inequality…" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-weapons-of-math-destruction.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-weapons-of-math-destruction.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-weapons-of-math-destruction.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-weapons-of-math-destruction.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book summary: Weapons of Math Destruction, ten lessons on the algorithms that decide for us | Ditoman" />
+<meta property="og:description" content="Cathy O&#x27;Neil&#x27;s book on the models that shape loans, jobs, insurance and even court sentences: when a mathematical model helps, and when it makes inequality…" />
+<meta property="og:url" content="https://ditoman.com/book-weapons-of-math-destruction.en.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-weapons-of-math-destruction/en-card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-weapons-of-math-destruction.en.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-weapons-of-math-destruction.en.html",
+   "headline": "Book summary: Weapons of Math Destruction, ten lessons on the algorithms that decide for us",
+   "description": "Cathy O'Neil's book on the models that shape loans, jobs, insurance and even court sentences: when a mathematical model helps, and when it makes inequality…",
+   "image": "https://ditoman.com/social/book-weapons-of-math-destruction/en-card.webp",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-02",
+   "about": {
+    "@type": "Book",
+    "name": "Weapons of Math Destruction",
+    "author": {
+     "@type": "Person",
+     "name": "Cathy O'Neil"
+    },
+    "datePublished": "2016",
+    "isbn": "9780553418835"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Book summary: Weapons of Math Destruction, ten lessons on the algorithms that decide for us",
+     "item": "https://ditoman.com/book-weapons-of-math-destruction.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.en.html">Learn</a>
+<a href="iran.en.html">Iran</a>
+<a href="companies.en.html">Companies</a>
+<a href="prices.en.html">Prices</a>
+<a href="calendar.en.html">Calendar</a>
+<a href="tmn.en.html">TMN</a>
+<a href="index.en.html#whitepapers">Whitepaper</a>
+<a href="posts.en.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/book-weapons-of-math-destruction/en-card.webp" srcset="social/book-weapons-of-math-destruction/en-card.webp 900w, social/book-weapons-of-math-destruction/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Weapons of Math Destruction" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span></div>
+
+<h1 lang="en">Book summary: Weapons of Math Destruction, ten lessons on the algorithms that decide for us</h1>
+
+<p class="subtitle" lang="en">Cathy O'Neil's book on the models that shape loans, jobs, insurance and even court sentences: when a mathematical model helps, and when it makes inequality worse.</p>
+<div class="stats">
+<div class="stat"><b lang="en">2016</b><span lang="en">published</span></div>
+<div class="stat"><b lang="en">272 pages</b><span lang="en">length</span></div>
+<div class="stat"><b lang="en">10 lessons</b><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="en">11 min</b><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy</td></tr><tr><td>Author</td><td>Cathy O'Neil; Harvard PhD in mathematics, former Barnard College professor and former hedge-fund analyst</td></tr><tr><td>Publisher</td><td>Crown in the US; Allen Lane and Penguin in the UK</td></tr><tr><td>Published</td><td>September 2016; paperback 2017</td></tr><tr><td>Length</td><td>272 pages</td></tr><tr><td>Subject</td><td>Mathematical models that make decisions about people, and that nobody can hold to account when they are wrong</td></tr></table></div>
+<p><strong>The idea in one line:</strong> An algorithm is not neutral; it carries its maker's choices, and when it is hidden, large-scale and harmful it makes inequality worse.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record and several published reviews. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Cathy O'Neil is a mathematician. She taught at a university, moved to a Wall Street hedge fund and left after the 2008 financial crisis. She then worked as a data scientist in technology companies and later founded a firm that audits algorithms.</p>
+<p>The book grew out of that path. It is written by someone who has built models and seen up close how they work.</p>
+<p>The title plays on "weapons of mass destruction". The author uses it for a class of models that, in her account, hurt large numbers of people while nobody can see inside them.</p>
+<p>The book won the Euler Book Prize and was longlisted for the US National Book Award.</p>
+<p>We picked it because, with AI now everywhere, its question is more pressing than it was in 2016: when a number decides about us, who built that number, and on what assumptions?</p>
+<h3><span class="check-number">3.</span> Ten lessons on the algorithms that decide for us</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main themes, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. A model is a simplification, and a simplification is a choice</strong></p>
+<p>A mathematical model is a scaled-down version of reality. Like a city map, it leaves things out, and somebody decided what stays in.</p>
+<p>So every model has two ingredients: the data its maker thought mattered, and a definition of success. Both are human choices, not laws of nature.</p>
+<p><strong>The takeaway:</strong> before trusting any number, ask what it counted and what it left out.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-how-to-lie-with-statistics.en.html" style="color:#57D9C7">Book summary: How to Lie with Statistics</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Three signs of a dangerous model</strong></p>
+<p>As reviewers describe it, O'Neil identifies harmful models by three signs: opacity, scale and damage.</p>
+<p>Opacity means the person being judged does not know why. Scale means one formula is applied to millions. Damage means its errors wreck real lives.</p>
+<p><strong>The takeaway:</strong> not all models are bad. The worry starts when these three signs appear together.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Feedback loops: a prediction that makes itself true</strong></p>
+<p>A good model learns from its mistakes. A bad one takes its own results as proof that it was right.</p>
+<p>The book's example is crime prediction. If a model sends more police to a neighbourhood, more crime is recorded there, and the model concludes it was correct. The book raises the same concern about scores that estimate the risk of reoffending in courts.</p>
+<p><strong>The takeaway:</strong> a model that is never checked against reality outside itself repeats and enlarges its errors.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-thinking-in-systems.en.html" style="color:#57D9C7">Book summary: Thinking in Systems</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. When a distant signal stands in for the person</strong></p>
+<p>A model often lacks the thing it really wants to know, so it reaches for a stand-in.</p>
+<p>One case the book examines is the use of credit history in hiring: someone who once fell behind on a payment is turned down for a job too, and unemployment then makes their finances worse.</p>
+<p><strong>The takeaway:</strong> a stand-in is cheap, but it judges a person by their group, not by their own behaviour.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Rankings change behaviour</strong></p>
+<p>The book uses US university rankings as its example. Once a league table became the measure of success, universities worked on climbing the table rather than on getting better.</p>
+<p>The pattern is not limited to universities. Wherever a number becomes the goal, people learn to improve the number, not the work.</p>
+<p><strong>The takeaway:</strong> an indicator we reward stops showing what it was meant to show.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Targeted advertising finds the vulnerable</strong></p>
+<p>The same technology that shows us the shoes we wanted can also find someone in financial trouble.</p>
+<p>The book describes online advertising by some for-profit colleges that sought out anxious, low-income people and left them with heavy student debt.</p>
+<p><strong>The takeaway:</strong> when an offer reaches us exactly at a moment of worry, it may not be chance. Pause.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson19.en.html" style="color:#57D9C7">Buy today, pay tomorrow: opportunity or debt trap?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Algorithms at work</strong></p>
+<p>The book looks at three places in working life: automated screening of job applicants, shift scheduling in shops, and scoring teachers by their pupils' test results.</p>
+<p>In all three, efficiency rises for the employer. But the person who is rejected, whose shift changes at the last minute or who gets a bad score often knows neither the reason nor any route of appeal.</p>
+<p><strong>The takeaway:</strong> measuring work is necessary, provided the person measured knows the yardstick and can correct an error.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Credit and insurance: pricing people</strong></p>
+<p>Credit scores and insurance rates are among the oldest uses of models. The book says the danger begins when data unrelated to the individual's own behaviour enters the calculation.</p>
+<p>The outcome can be that lower-income people pay more for loans and insurance, which makes it harder still to get out of difficulty.</p>
+<p><strong>The takeaway:</strong> good credit is an asset. Knowing what builds it is part of financial literacy.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson24.en.html" style="color:#57D9C7">How is bank interest calculated?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. The targeted citizen</strong></p>
+<p>The book's final chapter reaches civic life: social networks and political messages tailored separately to each group.</p>
+<p>The author's concern is that when everyone sees a different version of a message, a shared conversation becomes harder. That is the author's argument; researchers still debate how large this effect really is.</p>
+<p><strong>The takeaway:</strong> what appears on our screen was arranged for us. Reading a few different sources is the simplest exercise.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Models can be built better</strong></p>
+<p>The book does not end in despair. The author's proposals, as reviews report them, are independent audits of algorithms, an ethical pledge for data scientists similar to the doctors' oath, regulation for high-impact models, and giving people access to their own data.</p>
+<p><strong>The takeaway:</strong> mathematics is not the problem. A model with the right goal, real feedback and a route of appeal can be fairer than people's personal judgement.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<h3><span class="check-number">4.</span> The areas the book examines, in one table</h3>
+<div class="tw"><table><tr><th>Area</th><th>What the model does</th><th>The book's concern</th></tr><tr><td>Universities</td><td>Ranks institutions</td><td>Gaming the indicator instead of real improvement</td></tr><tr><td>Online advertising</td><td>Finds the right audience</td><td>Targeting vulnerable people</td></tr><tr><td>Police and courts</td><td>Predicts crime and reoffending risk</td><td>Feedback loops</td></tr><tr><td>Hiring</td><td>Screens applicants automatically</td><td>Rejection without a clear reason</td></tr><tr><td>The workplace</td><td>Schedules and evaluates</td><td>Unpredictable lives, unexplained scores</td></tr><tr><td>Credit</td><td>Credit scoring</td><td>Data unrelated to the person's behaviour</td></tr><tr><td>Insurance</td><td>Sets rates</td><td>Higher prices for those on low incomes</td></tr><tr><td>Civic life</td><td>Targeted political messages</td><td>A weaker shared conversation</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>The book's examples are American, but its subject no longer has borders. Credit scoring, buy-now-pay-later, online loans and automated CV screening have reached our lives too, and grow every year.</p>
+<p>For each of us, the first takeaway is a simple habit: wherever a number decides about us, ask what data it is built from and where it can be corrected if it is wrong.</p>
+<p>For anyone building skills, the book carries good news. The market does not only need people who build models; it also needs people who can test a model, find its errors and explain it in plain words. Data literacy is a skill that serves every job.</p>
+<p>For businesses the lesson is clear as well. A start-up that lends, sells insurance or recruits is ahead if it builds three things into its model from day one: a clear goal, constant checking against real outcomes, and a way for customers to appeal. That is where customer trust is made.</p>
+<p>And one point on saving: an offer that arrives exactly when we are worried and asks us to hurry deserves a night's thought more than any other.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>A book with a clear stance:</strong> Kent Anderson's review calls it opinionated. It goes mostly to cases of harm and says less about models that have worked well</li>
+</ul>
+<ul>
+<li><strong>Algorithms or data?</strong> In the discussion around that review, one objection is that the book's real subject is "big algorithm" rather than "big data", so the subtitle is imprecise</li>
+</ul>
+<ul>
+<li><strong>The remedies are general:</strong> according to Publishers Weekly, the book offers several reasonable suggestions but no single easy fix</li>
+</ul>
+<ul>
+<li><strong>The examples are American:</strong> US university rankings, credit scores and the US justice system are the setting, and not every detail transfers to other countries</li>
+</ul>
+<ul>
+<li><strong>Written before the generative-AI wave:</strong> the book dates from 2016. Its core message, asking about the goal, the data and the route of appeal, still applies; but today's language models and the new AI laws are not in it. We found no revised edition</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description and published reviews, not every chapter. The details of each case are in the book itself</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to know how loans, insurance and hiring are decided by numbers today</li>
+</ul>
+<ul>
+<li>Students and practitioners in data and AI who want to build fairer models</li>
+</ul>
+<ul>
+<li>Managers and founders whose business uses automated scoring</li>
+</ul>
+<ul>
+<li>Teachers, journalists and policymakers who work with rankings and indicators</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not tell us to fear mathematics. It tells us to ask of a model what we ask of any decision-maker: be clear, admit errors and leave a route of appeal. We will follow together where this question goes in the age of AI.</p>
+<p><strong>A closing question:</strong> when did a number or a score last decide something about you, and did you know what it was made of?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="lesson19.en.html">Buy today, pay tomorrow: opportunity or debt trap?</a></li><li><a href="book-the-black-box-society.en.html">Book summary: The Black Box Society</a></li><li><a href="book-how-to-lie-with-statistics.en.html">Book summary: How to Lie with Statistics</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.penguin.co.uk/books/304513/weapons-of-math-destruction-by-oneil-cathy/9780141985411" target="_blank" rel="noopener">Penguin: Weapons of Math Destruction (publisher page, UK paperback)</a></li><li><a href="https://www.publishersweekly.com/9780553418811" target="_blank" rel="noopener">Publishers Weekly: review and US edition details (Crown, 272 pages)</a></li><li><a href="https://kirkusreviews.com/book-reviews/cathy-oneil/weapons-of-math-destruction/print" target="_blank" rel="noopener">Kirkus Reviews: Weapons of Math Destruction (publication date and review)</a></li><li><a href="https://www.scientificamerican.com/blog/roots-of-unity/review-weapons-of-math-destruction/" target="_blank" rel="noopener">Scientific American, Roots of Unity: review of the book</a></li><li><a href="https://scholarlykitchen.sspnet.org/2016/09/14/book-review-the-traps-of-big-data-revealed-in-weapons-of-math-destruction-by-cathy-oneil/" target="_blank" rel="noopener">The Scholarly Kitchen: book review by Kent Anderson (2016)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
