@@ -18,7 +18,7 @@ OUT = ROOT / "data" / "seo" / "gsc"
 SITE = "https://ditoman.com/"
 API = "https://searchconsole.googleapis.com"
 KEY_PAGES = ["", "books.html", "learn.html", "companies.html", "iran.html", "prices.html", "posts.html",
-             "about.html", "learn-earn.html", "tmn.html", "lesson26.html", "en.html"]
+             "learn-earn.html", "tmn.html", "lesson26.html", "index.en.html", "books.en.html", "learn.en.html"]
 
 def session():
     info = json.loads(os.environ["GSC_SERVICE_ACCOUNT"])
