@@ -299,7 +299,7 @@ def t(obj, tag="span"):
 def chrome(active="iran.html"):
     page = (ROOT / "posts.html").read_text(encoding="utf-8")
     header = re.search(r"<header>.*?</header>", page, re.S).group(0)
-    footer = re.search(r"<footer>.*?</footer>", page, re.S).group(0)
+    footer = re.search(r"<footer[^>]*>.*?</footer>", page, re.S).group(0)
     header = header.replace('<a href="posts.html" class="active">', '<a href="posts.html">')
     header = header.replace(f'<a href="{active}">', f'<a href="{active}" class="active">', 1)
     return header, footer

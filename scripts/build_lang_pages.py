@@ -175,9 +175,9 @@ def main():
             f = ROOT / f"{name}.{lang}.html"
             # A few new strings (e.g. today's headlines on the homepage) stay in English until
             # translated; only a page that is largely untranslated is held back.
+            # A page that is largely untranslated is held back; an edition that already exists is kept as it is
+            # (deleting it would break its links and search listing).
             if len(left.get(name, [])) > MAX_MISSING and "--force" not in sys.argv:
-                if f.exists():
-                    f.unlink()
                 continue
             f.write_text(hl.put(out, name), encoding="utf-8")
             done += 1
