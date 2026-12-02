@@ -113,8 +113,23 @@ def load():
     return out
 
 
+PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
+KIND = {"archive": ("عکس آرشیوی", "Archive photo"), "related": ("تصویر مرتبط", "Related image")}
+
+
+def photo_of(x):
+    return PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
+
+
 def cover(x, cls="", eager=False):
     load_attr = "" if eager else ' loading="lazy"'
+    ph = photo_of(x)
+    if ph:   # the text-free editorial photo; the designed cover stays for social media
+        w, h = ph["sizes"]["800"]
+        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="(max-width: 960px) 100vw, 640px"'
+        badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
+        return (f'<img class="i-fa ph {cls}" lang="fa" {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
+                f'<img class="i-en ph {cls}" lang="en" {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
     en = x.get("ie") or x["i"]
     return (f'<img class="i-fa {cls}" lang="fa" src="{esc(x["i"])}" alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
             f'<img class="i-en {cls}" lang="en" src="{esc(en)}" alt="{esc(x["t"])}" width="900" height="900"{load_attr} />')
@@ -149,7 +164,7 @@ def lead(items):
     return f"""
     <section class="fp-lead" aria-label="Lead">
       <a class="fp-hero" href="{esc(main['u'])}">
-        <span class="fp-hero-img">{cover(main, eager=True)}</span>
+        <span class="fp-hero-img">{cover(main, eager=True)}{credit(main)}</span>
         <span class="fp-hero-body">
           <span class="fp-kicker">{t("گزارش منتخب امروز", "Today's lead")}</span>
           {pill(main)}
@@ -163,6 +178,18 @@ def lead(items):
         {''.join(row(x) for x in picks)}
       </div>
     </section>"""
+
+
+def keep(s):
+    return f'<span translate="no"><!--i18n:keep-->{esc(s)}<!--/i18n:keep--></span>'
+
+
+def credit(x):
+    ph = photo_of(x)
+    if not ph:
+        return ""
+    return (f'<span class="fp-credit"><span>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</span>'
+            f'<span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}<span>{t("مجوز:", "Licence:")}</span>{keep(ph["licence"])}</span></span>')
 
 
 def dek(x, lang):
@@ -603,7 +630,7 @@ def footer_o():
                                    soon("تبلیغات", "Advertising"), soon("همکاری", "Partnership")]),
         (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
                                       '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
-        (("اعتماد", "Trust"), [soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
+        (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"), soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
         (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
                                    ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
                                    ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
@@ -772,6 +799,25 @@ html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] bo
   .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
   body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
 }
+
+/* editorial photos: never cropped; the frame follows the photo */
+.fp img.ph { height: auto !important; aspect-ratio: auto !important; object-fit: contain !important; }
+.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
+.fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
+.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
+body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
+.fp-credit { display: flex; flex-direction: column; gap: 2px; padding: 9px 14px 11px; font-size: 0.76rem; line-height: 1.7; color: #5c5248; border-top: 1px solid #e2d5c5; }
+.fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
+body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-grid { align-items: start; }
+/* photo credits page */
+.pc { display: grid; gap: 14px; margin-top: 24px; }
+.pc-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; padding: 14px; align-items: start; }
+.pc-img img { border-radius: 3px; }
+.pc-title { font-weight: 800; font-size: 1.08rem; color: #090909 !important; } .pc-body p { color: #3b332c; margin: 6px 0 10px; line-height: 1.9; }
+.pc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.pc dt { font-size: 0.72rem; color: #7d7268; } .pc dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: #090909; overflow-wrap: anywhere; }
+.pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* TMN: black and turquoise */
 .fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
 .fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
@@ -856,6 +902,35 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
     return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
 
 
+def credits_page(items):
+    by_slug = {x["u"][:-5]: x for x in items}
+    kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related")}
+    rows = []
+    for slug, ph in PHOTOS.items():
+        x = by_slug.get(slug)
+        if not x:
+            continue
+        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph["licence_url"] else keep(ph["licence"])
+        rows.append(
+            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
+            f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
+            f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
+            f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
+            f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
+            f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
+            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
+            f'<div><dt>{t("منبع", "Source")}</dt><dd><a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{keep("Wikimedia Commons")}</a></dd></div>'
+            f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{t("۲ دسامبر ۲۰۲۶", "2 Dec 2026")}</dd></div></dl></div></div>')
+    body = f"""
+    <section class="hub-hero" style="--dk:#090909">
+      <h1>{t("منابع تصاویر", "Photo credits")}</h1>
+      <p>{t("هر گزارش دو تصویر دارد: کاور طراحی‌شده برای شبکه‌های اجتماعی و یک عکس بدون نوشته برای سایت. این صفحه منبع، صاحب اثر و مجوز هر عکس را نشان می‌دهد. «واقعی» یعنی عکس خودِ موضوع گزارش، «آرشیوی» یعنی عکس واقعی ولی قدیمی‌تر از همان موضوع، و «مرتبط» یعنی عکسی واقعی که فقط موضوع را نشان می‌دهد.",
+              "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
+    </section>
+    <section class="pc">{''.join(rows)}</section>"""
+    return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body)
+
+
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = [x for x in feed if x["k"] == "story"]
@@ -893,6 +968,8 @@ def main():
     for k in ("markets", "technology", "lights"):
         pages[DESKS[k]["href"]] = hub(k, items)
         en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
+    pages["photo-credits.html"] = credits_page(items)
+    en_titles["photo-credits.html"] = "Photo credits | Ditoman"
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
