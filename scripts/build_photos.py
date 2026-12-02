@@ -54,6 +54,12 @@ PICKS = {
 }
 
 
+# where the subject sits, for frames that cannot show the whole photo (cards); the photo file itself is never cut
+FOCUS = {"warren-buffett-value-of-patience": "50% 22%", "arash-ferdowsi-dropbox-cloud-storage": "50% 22%",
+         "calculating-empires-technology-power": "50% 45%", "ai-drug-design-tencent-nature": "50% 62%",
+         "cobra-effect-when-solutions-become-the-problem": "50% 40%"}
+
+
 def main():
     out = {}
     for slug, (base, kind, year, fa, en) in PICKS.items():
@@ -76,6 +82,7 @@ def main():
             "title": title.replace("File:", "").strip(), "source": page.strip(), "author": author.strip() or "unknown",
             "licence": licence.strip(), "licence_url": LICENCE_URL.get(licence.strip(), ""),
             "caption": {"fa": fa, "en": en}, "original": f"assets/brand-src/photos/{src.name}",
+            "focus": FOCUS.get(slug),
         }
     (ROOT / "data" / "photos.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     kb = sum(p.stat().st_size for p in (ROOT / "photos").rglob("*.webp")) // 1024
