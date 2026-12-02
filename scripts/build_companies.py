@@ -437,7 +437,7 @@ START = {
         "en": "If you want to register a company or start a business yourself, this is the official route: which body grants which licence, where to begin, and which portal handles each step.",
     },
     "card_kicker": {"fa": "راهنمای کامل", "en": "The full guide"},
-    "card_title": {"fa": "ایران نویگیتر: از ثبت شرکت تا مجوز هر رشته", "en": "Iran Navigator: from company registration to each sector's licence"},
+    "card_title": {"fa": "راهنمای مجوزها: از ثبت شرکت تا مجوز هر رشته", "en": "Licence guide: from company registration to each sector's licence"},
     "card_text": {
         "fa": "نقشه‌ی وزارتخانه‌ها، سازمان‌ها و مجوزها در سه خط: هفت ایستگاه ورود، شش شاخه‌ی تخصصی و نهادهای عرضی؛ با نشانی سامانه‌ی رسمی هر مرحله.",
         "en": "The map of ministries, organisations and permits in three lines: seven entry stations, six sector branches and the cross-cutting bodies, with the official portal for each step.",

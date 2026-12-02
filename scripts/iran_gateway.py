@@ -1,0 +1,353 @@
+"""Iran Navigator gateway: the sections at the top of iran.html (stage 1).
+
+Data lives in data/iran/navigator.json: four groups, twelve pillars with a licensed photo each,
+the "Iran at a glance" indicators (value, unit, year, source), and the latest updates.
+Texts are Persian and English here; the other eight languages come from the site's usual
+dictionaries (data/i18n/src). Names of photographers and licences sit inside
+<!--i18n:keep--> markers so the page builders leave them as they are.
+"""
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAV = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
+_FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+UI = {
+    "kicker": {"fa": "IRAN NAVIGATOR", "en": "IRAN NAVIGATOR"},
+    "jump_glance": {"fa": "ایران در یک نگاه", "en": "Iran at a glance"},
+    "jump_pillars": {"fa": "۱۲ ستون", "en": "The 12 pillars"},
+    "jump_bank": {"fa": "بانک شرکت‌ها", "en": "Company database"},
+    "jump_search": {"fa": "جست‌وجو", "en": "Search"},
+    "glance_title": {"fa": "ایران در یک نگاه", "en": "Iran at a glance"},
+    "glance_lead": {"fa": "هر عدد سال و منبع دارد. جایی که منابع با هم فرق دارند، هر دو عدد آمده است.",
+                    "en": "Every number carries its year and source. Where sources differ, both figures are shown."},
+    "source": {"fa": "منبع", "en": "Source"},
+    "map_title": {"fa": "نقشه‌ی استان‌های ایران", "en": "Map of Iran's provinces"},
+    "map_text": {"fa": "نقشه‌ی ۳۱ استان با لایه‌های اطلاعاتی در حال ساخت است. تا آن زمان، پراکندگی جمعیت را در گزارش زیر ببینید.",
+                 "en": "A map of the 31 provinces with data layers is being built. Until then, see how the population is spread in the report below."},
+    "map_layers": {"fa": "لایه‌های آینده", "en": "Layers to come"},
+    "map_link": {"fa": "نقشه‌ی جمعیت ایران", "en": "Iran's population map"},
+    "soon": {"fa": "به‌زودی", "en": "Coming soon"},
+    "pillars_title": {"fa": "۱۲ ستون شناخت ایران", "en": "The 12 pillars of understanding Iran"},
+    "pillars_lead": {"fa": "چهار گروه، دوازده ستون. ستون‌هایی که صفحه‌ی کامل دارند باز می‌شوند؛ بقیه فعلاً به گزارش مرتبط می‌روند.",
+                     "en": "Four groups, twelve pillars. Pillars with a full page open directly; the others lead to a related report for now."},
+    "enter": {"fa": "ورود به ستون", "en": "Open the pillar"},
+    "related": {"fa": "گزارش مرتبط", "en": "Related report"},
+    "photo": {"fa": "عکس", "en": "Photo"},
+    "compare_title": {"fa": "ایران در مقایسه با جهان", "en": "Iran compared with the world"},
+    "compare_text": {"fa": "مقایسه‌ی شاخص‌های ایران با کشورهای منطقه و جهان با آماده شدن داده‌ها اضافه می‌شود. اولین نمونه: برق ایران در کنار ۱۵ همسایه.",
+                     "en": "Comparisons of Iran with its region and the world will be added as the data is prepared. A first example: Iran's electricity next to 15 neighbours."},
+    "compare_link": {"fa": "صد سال برق در ایران", "en": "A century of electricity in Iran"},
+    "updates_title": {"fa": "آخرین به‌روزرسانی‌ها", "en": "Latest updates"},
+    "pillar": {"fa": "ستون", "en": "Pillar"},
+    "search_title": {"fa": "جست‌وجو در ایران نویگیتر", "en": "Search Iran Navigator"},
+    "search_ph": {"fa": "نام شرکت، صنعت یا موضوع", "en": "Company, industry or topic"},
+    "search_btn": {"fa": "جست‌وجو", "en": "Search"},
+    "search_filters": {"fa": "فیلترهای آینده", "en": "Filters to come"},
+    "f_province": {"fa": "استان", "en": "Province"},
+    "f_industry": {"fa": "صنعت", "en": "Industry"},
+    "f_infra": {"fa": "نوع زیرساخت", "en": "Type of infrastructure"},
+    "f_year": {"fa": "سال", "en": "Year"},
+    "bank_title": {"fa": "بانک شرکت‌ها", "en": "Company database"},
+    "bank_text": {"fa": "فهرست ۷۷۳ شرکت بورس و فرابورس، نقشه‌ی ارزش بازار و ۱۸۰ شرکت خصوصی بزرگ فعلاً به فارسی و انگلیسی در دسترس است.",
+                  "en": "The list of 773 listed companies, the market value map and the 180 largest private companies are available in English and Persian for now."},
+    "bank_en": {"fa": "نسخه‌ی انگلیسی", "en": "English version"},
+    "bank_fa": {"fa": "نسخه‌ی فارسی", "en": "Persian version"},
+}
+
+CSS = """
+.ng-hero { padding: 30px 0 8px; }
+.ng-kicker { display: inline-block; font: 800 0.86rem var(--en); letter-spacing: 0.22em; color: var(--mint); direction: ltr; }
+.ng-hero h1 { font: 800 clamp(2.8rem, 9vw, 6rem)/1 var(--en); letter-spacing: -0.04em; color: #F2F0E9; margin-top: 10px; }
+body[data-lang="fa"] .ng-hero h1 { font: 400 clamp(3rem, 10vw, 6.4rem)/1.2 var(--fa-display); letter-spacing: 0; }
+.ng-tagline { font-size: clamp(1.25rem, 2.8vw, 1.8rem); font-weight: 800; color: #FFAD00; margin-top: 10px; line-height: 1.5; }
+.ng-sub { color: #F2F0E9; font-size: clamp(1.02rem, 2vw, 1.2rem); margin-top: 6px; line-height: 1.7; }
+.ng-intro { color: var(--muted); max-width: 46em; margin-top: 16px; line-height: 1.95; font-size: 1.05rem; }
+body[data-lang="en"] .ng-intro { line-height: 1.7; }
+.ng-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ng-jump a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 700; font-size: 0.92rem; color: #F2F0E9; }
+.ng-jump a:hover { border-color: var(--mint); color: var(--mint); }
+.ng-ribbon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
+.ng-ribbon a { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border-bottom: 3px solid var(--g); }
+.ng-ribbon img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.ng-ribbon a:hover img { transform: scale(1.08); }
+.ng-ribbon b { position: absolute; inset-inline-start: 5px; top: 4px; font: 800 0.72rem var(--en); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); direction: ltr; }
+.ng-sec { margin-top: 64px; }
+.ng-sec > h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.25; font-weight: 800; color: #F2F0E9; }
+.ng-sec > .ng-lead { color: var(--muted); max-width: 46em; margin-top: 8px; line-height: 1.85; }
+.ng-glance { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 22px; }
+.ng-stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border-radius: 18px; background: #192B2E; border: 1px solid var(--line); border-top: 3px solid var(--g); }
+.ng-stat-l { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.ng-stat-v { font: 800 clamp(1.6rem, 3vw, 2rem)/1.2 var(--en); color: #F2F0E9; direction: ltr; }
+body[data-lang="fa"] .ng-stat-v { font-family: var(--fa); text-align: right; }
+.ng-stat-u { color: #F2F0E9; font-size: 0.92rem; font-weight: 700; }
+.ng-stat-n { color: var(--muted); font-size: 0.8rem; line-height: 1.6; margin-top: auto; padding-top: 8px; }
+.ng-stat-n b { font-weight: 400; }
+.ng-src::before { content: " · "; }
+.ng-src::after { content: ": "; }
+.ng-stat-n a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+a.ng-stat-go { color: var(--g); font-weight: 700; font-size: 0.82rem; }
+.ng-band { margin-top: 22px; padding: 22px; border-radius: 22px; border: 1px dashed var(--line-strong); background: rgba(25, 43, 46, 0.55); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: center; }
+.ng-band p { color: var(--muted); line-height: 1.85; }
+.ng-band .ng-go { display: inline-block; margin-top: 12px; padding: 9px 18px; border-radius: 999px; background: #F2F0E9; color: #101F22; font-weight: 800; }
+.ng-band .ng-go:hover { background: #FFAD00; }
+.ng-pill { display: inline-block; padding: 3px 11px; border-radius: 999px; background: #FFAD00; color: #101F22; font-weight: 800; font-size: 0.78rem; }
+.ng-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.ng-chips span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.ng-chips-k { color: #F2F0E9; font-weight: 700; font-size: 0.9rem; }
+.ng-mapart { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #101F22; }
+.ng-mapart svg { display: block; }
+[translate="no"] { font-family: var(--en); direction: ltr; unicode-bidi: isolate; }
+.ng-group { margin-top: 34px; }
+.ng-group > h3 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; color: var(--g); }
+.ng-group > h3::before { content: ""; width: 26px; height: 4px; border-radius: 2px; background: var(--g); flex: none; }
+.ng-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.ng-card { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #192B2E; border: 1px solid var(--line); border-top: 4px solid var(--g); scroll-margin-top: 90px; transition: transform .15s, border-color .15s; }
+.ng-card:hover { transform: translateY(-3px); border-color: var(--g); }
+.ng-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #101F22; }
+.ng-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.ng-card:hover .ng-photo img { transform: scale(1.04); }
+.ng-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 31, 34, 0) 55%, rgba(16, 31, 34, 0.72)); pointer-events: none; }
+.ng-num { position: absolute; z-index: 1; inset-inline-start: 14px; bottom: 8px; font: 800 2.6rem/1 var(--en); color: #F2F0E9; direction: ltr; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); }
+body[data-lang="fa"] .ng-num { font-family: var(--fa); }
+.ng-photo .ng-pill { position: absolute; z-index: 1; inset-inline-end: 12px; top: 12px; }
+.ng-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 14px; flex: 1; }
+.ng-body h3 { font-size: 1.3rem; line-height: 1.45; font-weight: 800; color: #F2F0E9; }
+.ng-body h3 a:hover { color: var(--g); }
+.ng-body p { color: var(--muted); line-height: 1.8; font-size: 0.98rem; }
+.ng-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ng-links a { padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 0.86rem; border: 1px solid var(--line-strong); color: #F2F0E9; }
+.ng-links a:hover { border-color: var(--g); color: var(--g); }
+.ng-links a.ng-main { background: var(--g); border-color: var(--g); color: #101F22; }
+.ng-links a.ng-main:hover { background: #F2F0E9; border-color: #F2F0E9; color: #101F22; }
+.ng-credit { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 0.76rem; line-height: 1.6; }
+.ng-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.ng-updates { list-style: none; margin-top: 18px; border-top: 1px solid var(--line); }
+.ng-updates li { border-bottom: 1px solid var(--line); }
+.ng-updates a { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 14px 4px; }
+.ng-updates a:hover b { color: var(--mint); }
+.ng-updates time { color: var(--muted); font-size: 0.88rem; }
+.ng-updates b { font-weight: 700; line-height: 1.6; }
+.ng-updates .ng-tag { color: var(--g); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.ng-search { display: flex; gap: 10px; margin-top: 18px; max-width: 640px; }
+.ng-search input { flex: 1; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: #192B2E; color: #F2F0E9; font: inherit; }
+.ng-search input:focus { outline: 2px solid var(--mint); outline-offset: 1px; }
+.ng-search button { padding: 13px 24px; border-radius: 999px; border: 0; background: var(--mint); color: #04261f; font: inherit; font-weight: 800; cursor: pointer; }
+.ng-alt[hidden] { display: none; }
+@media (max-width: 900px) {
+  .ng-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-band { grid-template-columns: 1fr; }
+  .ng-ribbon { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ng-cards { grid-template-columns: 1fr; }
+  .ng-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ng-stat { padding: 14px 12px 12px; }
+  .ng-updates a { grid-template-columns: 1fr; gap: 2px; }
+  .ng-search { flex-direction: column; }
+  .ng-sec { margin-top: 48px; }
+}
+"""
+
+
+def _map_art():
+    """A neutral placeholder: a grid of dots in the four group colours, no text."""
+    import random
+    rnd = random.Random(31)
+    cols = [g["color"] for g in NAV["groups"]]
+    dots = []
+    for y in range(9):
+        for x in range(15):
+            on = rnd.random() < 0.42
+            c = rnd.choice(cols) if on else "#2a4347"
+            r = 9 if on else 5
+            dots.append(f'<circle cx="{40 + x * 52}" cy="{40 + y * 52}" r="{r}" fill="{c}" fill-opacity="{0.9 if on else 0.6}"/>')
+    return f'<svg viewBox="0 0 808 496" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="808" height="496" fill="#101F22"/>{"".join(dots)}</svg>'
+
+
+MAP_ART = _map_art()
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def t(obj, tag="span"):
+    return f'<{tag} class="i-fa" lang="fa">{e(obj["fa"])}</{tag}><{tag} class="i-en" lang="en">{e(obj["en"])}</{tag}>'
+
+
+def num(n):
+    s = f"{n:02d}"
+    return {"fa": s.translate(_FA), "en": s}
+
+
+def keep(s):
+    return f"<!--i18n:keep-->{s}<!--/i18n:keep-->"
+
+
+def group_of(p):
+    return next(g for g in NAV["groups"] if g["id"] == p["group"])
+
+
+def pillar(n):
+    return next(p for p in NAV["pillars"] if p["n"] == n)
+
+
+def target(p):
+    """Where the card leads: the pillar's own page, or its first related report while the page is not built."""
+    return p.get("href") or p["related"][0]["href"]
+
+
+def img(p, small=True):
+    n = f'{p["n"]:02d}'
+    attrs = (f'src="iran/pillars/{n}-s.webp" srcset="iran/pillars/{n}-s.webp 640w, iran/pillars/{n}.webp 1200w" '
+             f'sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" width="640" height="480" loading="lazy"')
+    s = p["photo"]["subject"]
+    return f'<img class="i-fa" lang="fa" {attrs} alt="{e(s["fa"])}" /><img class="i-en" lang="en" {attrs} alt="{e(s["en"])}" />'
+
+
+def hero():
+    ribbon = "".join(
+        f'<a href="#p{p["n"]:02d}" style="--g:{group_of(p)["color"]}" aria-label="{e(p["name"]["en"])}">'
+        f'<img src="iran/pillars/{p["n"]:02d}-s.webp" width="160" height="160" alt="" loading="lazy" /><b>{p["n"]:02d}</b></a>'
+        for p in NAV["pillars"])
+    jumps = "".join(f'<a href="#{i}">{t(UI[k])}</a>' for i, k in
+                    (("glance", "jump_glance"), ("pillars", "jump_pillars"), ("top100", "jump_bank"), ("search", "jump_search")))
+    return f'''<section class="ng-hero">
+      <span class="ng-kicker" translate="no">{keep("IRAN NAVIGATOR")}</span>
+      <h1>{t(NAV["title"])}</h1>
+      <p class="ng-tagline">{t(NAV["tagline"])}</p>
+      <p class="ng-sub">{t(NAV["subtitle"])}</p>
+      <p class="ng-intro">{t(NAV["intro"])}</p>
+      <nav class="ng-jump" aria-label="Sections">{jumps}</nav>
+      <div class="ng-ribbon">{ribbon}</div>
+    </section>'''
+
+
+def t_keep_en(obj):
+    """Bilingual pair whose English side is a name that stays as it is in every language."""
+    fa = keep(e(obj["fa"])) if obj["fa"] == obj["en"] else e(obj["fa"])
+    return f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en" translate="no">{keep(e(obj["en"]))}</span>'
+
+
+def glance():
+    cards = []
+    for g in NAV["glance"]:
+        color = group_of(pillar(g["pillar"]))["color"]
+        unit = ""
+        if g["unit"]["en"]:
+            unit = f'<span class="ng-stat-u">{t_keep_en(g["unit"]) if g.get("keep_unit") else t(g["unit"])}</span>'
+        name = t_keep_en(g["source"]) if g.get("keep_source") else t(g["source"])
+        go = ""
+        if g.get("href"):
+            go = f' <a class="ng-stat-go" href="{e(g["href"])}">{t({"fa": "بیشتر ←", "en": "More →"})}</a>'
+        link = f'<b>{name}</b>' if g["url"].startswith("#") else f'<a href="{e(g["url"])}" target="_blank" rel="noopener">{name}</a>'
+        cards.append(
+            f'<div class="ng-stat" style="--g:{color}"><span class="ng-stat-l">{t(g["label"])}</span>'
+            f'<span class="ng-stat-v">{t(g["value"])}</span>{unit}'
+            f'<span class="ng-stat-n"><span>{t(g["note"])}</span><span class="ng-src">{t(UI["source"])}</span>{link}{go}</span></div>')
+    return f'''<section class="ng-sec" id="glance">
+      <h2>{t(UI["glance_title"])}</h2>
+      <p class="ng-lead">{t(UI["glance_lead"])}</p>
+      <div class="ng-glance">{"".join(cards)}</div>
+    </section>'''
+
+
+def map_band():
+    layers = "".join(f"<span>{t(x)}</span>" for x in NAV["map_layers"])
+    return f'''<section class="ng-sec" id="map">
+      <h2>{t(UI["map_title"])} <span class="ng-pill">{t(UI["soon"])}</span></h2>
+      <div class="ng-band">
+        <div class="ng-mapart" aria-hidden="true">{MAP_ART}</div>
+        <div><p>{t(UI["map_text"])}</p>
+          <p class="ng-chips-k" style="margin-top:14px">{t(UI["map_layers"])}</p>
+          <div class="ng-chips">{layers}</div>
+          <a class="ng-go" href="iran-population-map.html">{t(UI["map_link"])}</a></div>
+      </div>
+    </section>'''
+
+
+def card(p):
+    g = group_of(p)
+    main = target(p)
+    soon = "" if p.get("href") else f'<span class="ng-pill">{t(UI["soon"])}</span>'
+    links = []
+    if p.get("href"):
+        links.append(f'<a class="ng-main" href="{e(p["href"])}">{t(UI["enter"])}</a>')
+    for r in p["related"]:
+        links.append(f'<a href="{e(r["href"])}">{t(r["name"])}</a>')
+    ph = p["photo"]
+    credit = (f'<span>{t(ph["subject"])}</span><span class="ng-src">{t(UI["photo"])}</span><span translate="no">'
+              + keep(f'<a href="{e(ph["url"])}" target="_blank" rel="noopener">{e(ph["author"])}</a>, {e(ph["licence"])}') + "</span>")
+    return (f'<article class="ng-card" id="p{p["n"]:02d}" style="--g:{g["color"]}">'
+            f'<a class="ng-photo" href="{e(main)}" tabindex="-1" aria-hidden="true">{img(p)}'
+            f'<span class="ng-num">{t(num(p["n"]))}</span>{soon}</a>'
+            f'<div class="ng-body"><h3><a href="{e(main)}">{t(p["name"])}</a></h3><p>{t(p["desc"])}</p>'
+            f'<div class="ng-links">{"".join(links)}</div><small class="ng-credit">{credit}</small></div></article>')
+
+
+def pillars():
+    groups = []
+    for g in NAV["groups"]:
+        cards = "".join(card(p) for p in NAV["pillars"] if p["group"] == g["id"])
+        groups.append(f'<div class="ng-group" style="--g:{g["color"]}"><h3>{t(g["name"])}</h3><div class="ng-cards">{cards}</div></div>')
+    return f'''<section class="ng-sec" id="pillars">
+      <h2>{t(UI["pillars_title"])}</h2>
+      <p class="ng-lead">{t(UI["pillars_lead"])}</p>
+      {"".join(groups)}
+    </section>'''
+
+
+def compare():
+    return f'''<section class="ng-sec" id="compare">
+      <h2>{t(UI["compare_title"])} <span class="ng-pill">{t(UI["soon"])}</span></h2>
+      <div class="ng-band" style="grid-template-columns:1fr"><div><p>{t(UI["compare_text"])}</p>
+        <a class="ng-go" href="iran-electricity-century.html">{t(UI["compare_link"])}</a></div></div>
+    </section>'''
+
+
+def updates():
+    rows = []
+    for u in NAV["updates"]:
+        p = pillar(u["pillar"])
+        rows.append(f'<li><a href="{e(u["href"])}" style="--g:{group_of(p)["color"]}"><time>{t(u["date"])}</time>'
+                    f'<b>{t(u["name"])}</b><span class="ng-tag"><span>{t(UI["pillar"])}</span> <span>{t(num(p["n"]))}</span></span></a></li>')
+    return f'''<section class="ng-sec" id="updates">
+      <h2>{t(UI["updates_title"])}</h2>
+      <ul class="ng-updates">{"".join(rows)}</ul>
+    </section>'''
+
+
+def search():
+    chips = "".join(f"<span>{t(UI[k])}</span>" for k in ("f_province", "f_industry", "f_infra", "f_year"))
+    return f'''<section class="ng-sec" id="search">
+      <h2>{t(UI["search_title"])}</h2>
+      <form class="ng-search" method="get" action="" role="search">
+        <input type="search" name="q" data-fa="{e(UI["search_ph"]["fa"])}" data-en="{e(UI["search_ph"]["en"])}" placeholder="{e(UI["search_ph"]["fa"])}" aria-label="{e(UI["search_btn"]["en"])}" />
+        <button type="submit">{t(UI["search_btn"])}</button>
+      </form>
+      <p class="ng-chips-k" style="margin-top:18px">{t(UI["search_filters"])} <span class="ng-pill">{t(UI["soon"])}</span></p>
+      <div class="ng-chips">{chips}</div>
+    </section>'''
+
+
+def bank_alt():
+    """Shown only in the eight other languages, where the heavy company tables are left out."""
+    return f'''<section class="ng-sec ng-alt" id="bank" hidden>
+      <h2>{t(UI["bank_title"])}</h2>
+      <div class="ng-band" style="grid-template-columns:1fr"><div><p>{t(UI["bank_text"])}</p>
+        <a class="ng-go" href="./iran.en.html#top100">{t(UI["bank_en"])}</a>
+        <a class="ng-go" href="./iran.html#top100" style="margin-inline-start:8px">{t(UI["bank_fa"])}</a></div></div>
+    </section>'''
+
+
+def top():
+    return "\n    ".join((hero(), glance(), map_band(), pillars(), compare(), updates(), search()))
+
+
+def pillar_for_branch(slug):
+    """The pillar that an existing branch page belongs to."""
+    href = f"iran-{slug}.html"
+    return next((p for p in NAV["pillars"] if p.get("href") == href), None)

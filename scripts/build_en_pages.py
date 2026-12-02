@@ -280,6 +280,8 @@ def make_en(src, name, names, static=True):
     # internal links to the English twins
     def link(m):
         attr, target, rest = m.group(1), m.group(2), m.group(3)
+        if target == "" and rest.startswith("#"):
+            return m.group(0)  # a link to a section of the same page stays on the page
         if target in ("./", "/", ""):
             return f'{attr}"index.en.html{rest}"'
         if target in names:

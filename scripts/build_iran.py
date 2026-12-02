@@ -13,7 +13,10 @@ Companies are filed under a branch by the "branch" (and optional "sub") field in
 """
 import html, json, pathlib, re
 
+import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import iran_gateway as G
 DATA = json.loads((ROOT / "data" / "iran" / "branches.json").read_text(encoding="utf-8"))
 COMPANIES = ROOT / "data" / "companies"
 TOP = json.loads((ROOT / "data" / "iran" / "listed.json").read_text(encoding="utf-8"))
@@ -96,6 +99,9 @@ body[data-lang="fa"] .ir-sec > h2 { letter-spacing: 0; }
 .ir-figure svg, .ir-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ir-figure::after { content: ""; position: absolute; inset: 12px; border: 1px solid var(--ir); opacity: 0.5; border-radius: 20px; pointer-events: none; }
 .ir-figure figcaption { position: absolute; bottom: 20px; inset-inline-start: 22px; padding: 4px 12px; border-radius: 999px; background: rgba(4, 9, 12, 0.72); color: #eaf6f5; font-size: 0.8rem; }
+.ir-pillar { display: inline-block; margin-top: 22px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--g); color: var(--g); font-weight: 800; font-size: 0.9rem; }
+.ir-pillar:hover { background: var(--g); color: #101F22; }
+.ir-pillar + .ir-title { margin-top: 12px; }
 .ir-title { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
 .ir-title h1 { font: 800 clamp(2.6rem, 7vw, 4.8rem)/1 var(--en); letter-spacing: -0.035em; color: #eef6f2; }
 body[data-lang="fa"] .ir-title h1 { font: 400 clamp(2.8rem, 8vw, 5rem)/1.2 var(--fa-display); letter-spacing: 0; }
@@ -245,13 +251,13 @@ body[data-lang="fa"] .ir-co h3 { font: 400 2rem/1.3 var(--fa-display); }
 """
 
 UI = {
-    "section": DATA["section"]["name"],
+    "section": G.NAV["title"],
     "enter": {"fa": "ورود", "en": "Enter"},
     "art": {"fa": "تصویرسازی · عکس واقعی به‌زودی", "en": "Illustration · real photo coming"},
     "authority": {"fa": "مرجع مجوز", "en": "Licensing authority"},
     "association": {"fa": "تشکل", "en": "Association"},
     "isic": {"fa": "طبقه‌بندی رسمی فعالیت‌ها", "en": "ISIC classification"},
-    "guide": {"fa": "راهنمای مجوزها در ایران نویگیتر ←", "en": "Licensing guide in Iran Navigator →"},
+    "guide": {"fa": "راهنمای مجوزها ←", "en": "Licence guide →"},
     "subs": {"fa": "زیرشاخه‌ها", "en": "Sub-branches"},
     "subs_lead": {"fa": "هر زیرشاخه با مرجع مجوز و کد رسمی رشته‌ی فعالیتش؛ همان کدی که روی پروانه‌ی بهره‌برداری و در آمار رسمی ثبت می‌شود.", "en": "Each sub-branch with its licensing authority and ISIC code: the same code that appears on an operating licence and in official statistics."},
     "companies": {"fa": "شرکت‌های این شاخه", "en": "Companies in this branch"},
@@ -656,10 +662,14 @@ def branch_page(b, companies):
       <p class="ir-lf-none" hidden>{t(UI["lf_none"])}</p>
     </section>
     <script>{LEADER_JS}</script>''' if leaders else "")
-    crumb = f'<a href="iran.html">{t(UI["section"])}</a> <span aria-hidden="true">›</span> {t(b["name"])}'
+    pl = G.pillar_for_branch(b["slug"])
+    plabel = {"fa": f'ستون {G.num(pl["n"])["fa"]} · {pl["name"]["fa"]}', "en": f'Pillar {G.num(pl["n"])["en"]} · {pl["name"]["en"]}'}
+    sep = '<span class="i-fa" lang="fa" aria-hidden="true">›</span><span class="i-en" lang="en" aria-hidden="true">›</span>'
+    crumb = f'<a href="iran.html">{t(UI["section"])}</a> {sep} <a href="iran.html#p{pl["n"]:02d}">{t(plabel)}</a>'
     body = f"""  <main class="k-main wrap" style="--ir:{e(b["accent"])}">
     {toggle(crumb)}
     <figure class="ir-figure">{art}{caption}</figure>
+    <a class="ir-pillar" href="iran.html#p{pl["n"]:02d}" style="--g:{G.group_of(pl)["color"]}">{t(plabel)}</a>
     <div class="ir-title">
       <h1>{t(b["name"])}</h1>
       <span class="ir-tagline">{t(b["tag"])}</span>
@@ -687,7 +697,7 @@ def branch_page(b, companies):
 
     <div class="ir-notice"><span>{t(UI["notice"])}</span><span>{t(UI["reviewed"])}</span></div>
   </main>"""
-    title = f'{b["name"]["en"]} | {b["name"]["fa"]} | What Iran Has | Ditoman'
+    title = f'{b["name"]["en"]} | {b["name"]["fa"]} | Iran Navigator | Ditoman'
     return page(title, b["intro"]["en"], f'iran-{b["slug"]}.html', body)
 
 
@@ -842,21 +852,25 @@ def private_section(branches):
 
 def hub_page(branches):
     s = DATA["section"]
-    feats = "".join(feature_card(f, "hub") for f in s.get("features", []))
-    cards = feats + "".join(card(b, "hub") for b in branches)
     body = f"""  <main class="k-main wrap">
     {toggle(t(UI["section"]))}
-    <section class="ir-hero">
-      <h1>{t(s["name"])}</h1>
-      <p>{t(s["lead"])}</p>
-    </section>
-    <div class="ir-grid">{cards}</div>
-    <p class="ir-note">{t(s["method"])} <a href="companies.html">{t(UI["all"])}</a></p>
+    {G.top()}
+    <!--full:start-->
     {top_section(branches)}
     {private_section(branches)}
+    <!--full:end-->
+    {G.bank_alt()}
+    <p class="ir-note">{t(s["method"])} <a href="companies.html">{t(UI["all"])}</a></p>
     <div class="ir-notice"><span>{t(UI["notice"])}</span><span>{t(UI["reviewed"])}</span></div>
-  </main>"""
-    return page("What Iran Has | ایران چه دارد | Ditoman", s["lead"]["en"], "iran.html", body)
+  </main>
+<script>
+(function () {{
+  var i = document.querySelector(".ng-search input"); if (!i) return;
+  function set() {{ i.placeholder = i.getAttribute(document.body.getAttribute("data-lang") === "en" ? "data-en" : "data-fa"); }}
+  set(); new MutationObserver(set).observe(document.body, {{ attributes: true, attributeFilter: ["data-lang"] }});
+}})();
+</script>"""
+    return page("Iran Navigator | ایران نویگیتر | Ditoman", G.NAV["intro"]["en"], "iran.html", body, G.CSS)
 
 
 def homepage(branches):
