@@ -728,7 +728,7 @@ def footer_o():
         (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
                                       '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
         (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"),
-                               soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
+                               link("about.html", "درباره‌ی دیتومان", "About Ditoman"), link("editorial.html", "خط‌مشی تحریریه", "Editorial policy"), link("contact.html", "تماس", "Contact")]),
         (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
                                    ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
                                    ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
