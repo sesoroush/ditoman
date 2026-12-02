@@ -1,0 +1,167 @@
+"""One header, one menu, one footer and one skin for every page that is not built by build_front / build_articles.
+
+Run from the repo root:  python3 scripts/build_chrome.py
+Safe to run again. The page generators call it through lang_unify, and the site workflow runs it first.
+
+For every Persian base page without data-fp (the front page, topic pages and rebuilt reports carry that mark):
+  - body gets data-sk="a" (older report / lesson / book template) or data-sk="s" (site.css pages),
+  - the top menu becomes the seven-item menu of build_front.MENU,
+  - the footer becomes the six-column footer of build_front.footer_o,
+  - theme.css is loaded with the current version.
+The skin itself (Persian Obsidian: black header and footer, cream page, white cards) is written into theme.css
+between the two markers below. It is put together from the header, market strip and footer rules of build_front,
+the report frame of build_articles, and scripts/skin.css for everything else. English twins and the other
+languages are made from these pages by the usual builders.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_front as F  # noqa: E402
+F.LIVE = True
+import build_articles as A  # noqa: E402
+
+VERSION = "20261202s"
+START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
+LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
+BOOST = "body[data-sk]:not(#_)"
+
+
+# ---------- css ----------
+def blocks(css):
+    """Top-level rules of a stylesheet as (prelude, body) pairs; @media bodies are returned whole."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += css[k] == "{"
+            depth -= css[k] == "}"
+            k += 1
+        pre = re.sub(r"/\*.*?\*/", "", css[i:j], flags=re.S).strip()
+        out.append((pre, css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def port(css):
+    """Rules of the new look that also apply to older pages, with their selectors moved to body[data-sk]."""
+    keep = []
+    for pre, body in blocks(css):
+        if pre.startswith("@media"):
+            inner = port(body)
+            if inner:
+                keep.append(f"{pre} {{\n{inner}\n}}")
+            continue
+        if pre.startswith("@"):
+            continue
+        sels = [s.strip() for s in pre.split(",")]
+        new = []
+        for s in sels:
+            if "[data-fp][data-fp][data-fp]" in s:            # header
+                new.append(s.replace('body[data-fp="o"][data-fp][data-fp][data-fp]', BOOST))
+            elif re.search(r'body\[data-fp="o"\] \.tk', s):   # market strip
+                new.append(s.replace('body[data-fp="o"]', "body[data-sk]"))
+            elif re.match(r"(footer\.fo|\.fo-)", s):          # footer
+                new.append(s)
+        if new:
+            keep.append(f"{', '.join(new)} {{{body}}}")
+    return "\n".join(keep)
+
+
+def port_article(css):
+    """The report frame for pages of the older template (data-sk="a")."""
+    keep = []
+    for pre, body in blocks(css):
+        if pre.startswith("@media"):
+            inner = port_article(body)
+            if inner:
+                keep.append(f"{pre} {{\n{inner}\n}}")
+            continue
+        sels = [s.strip() for s in pre.split(",")]
+        new = [s.replace('body[data-fp="o"]', 'body[data-sk="a"]') for s in sels
+               if 'body[data-fp="o"]' in s and "[data-fp][data-fp][data-fp]" not in s]
+        if new:
+            keep.append(f"{', '.join(new)} {{{body}}}")
+    return "\n".join(keep)
+
+
+def skin():
+    fonts = "\n".join(f"@font-face {{{b}}}" for p, b in blocks(F.OBS) if p == "@font-face")
+    own = (ROOT / "scripts" / "skin.css").read_text(encoding="utf-8")
+    return "\n".join([START, fonts, port(F.OBS), port(A.ART), port_article(A.ART), own, END])
+
+
+def write_skin():
+    path = ROOT / "theme.css"
+    css = path.read_text(encoding="utf-8")
+    css = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", css, flags=re.S).rstrip() + "\n\n" + skin() + "\n"
+    path.write_text(css, encoding="utf-8")
+
+
+# ---------- pages ----------
+def desks():
+    try:
+        return {x["u"]: x["desk"] for x in F.load()}
+    except Exception:
+        return {}
+
+
+def active_for(name, html, desk):
+    stem = name[:-5]
+    if name == "posts.html":
+        return "posts"
+    if name == "learn.html" or name == "learn-earn.html" or re.match(r"lesson\d+\.html$", name):
+        return "learn"
+    if name == "books.html" or name.startswith("book-"):
+        return "books"
+    if name in ("iran.html", "companies.html", "navigator.html") or name.startswith("iran-") \
+            or (ROOT / "data" / "companies" / (stem + ".json")).exists() or 'href="iran.html" class="active"' in html:
+        return "iran"
+    if name in ("prices.html", "calendar.html", "press.html"):
+        return "markets"
+    d = desk.get(name)
+    return {"markets": "markets", "technology": "technology", "lights": "lights", "learn": "learn", "library": "books"}.get(d)
+
+
+def fix(path, desk):
+    s = path.read_text(encoding="utf-8")
+    if "<body" not in s or "<header>" not in s:
+        return False
+    orig = s
+    framed = 'data-fp="o"' in s   # front page, topic pages and rebuilt reports: only the header is brought up to date
+    if framed:
+        m = re.search(r'<nav class="nav-links"[^>]*>.*?</nav>', s, re.S)
+        cur = re.search(r'<a href="([^"]+)" class="active"', m.group(0)) if m else None
+        act = next((k for h, fa, en, k in F.MENU if cur and h == cur.group(1)), None)
+    else:
+        kind = "a" if re.search(r'<header>\s*<div class="container nav">', s) else "s"
+        if "data-sk=" not in s:
+            s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-sk="{kind}">', s, count=1)
+        act = active_for(path.name, orig, desk)
+        s = re.sub(r"<footer(?: class=\"fo\")?>.*?</footer>", lambda m: F.footer_o(), s, count=1, flags=re.S)
+        s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)
+    s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), act), s, count=1, flags=re.S)
+    if "menu.js" not in s:
+        s = s.replace("</body>", '<script src="menu.js?v=20261107" defer></script>\n</body>', 1)
+    if s != orig:
+        path.write_text(s, encoding="utf-8")
+        return True
+    return False
+
+
+def main():
+    write_skin()
+    desk = desks()
+    pages = [p for p in sorted(ROOT.glob("*.html")) if not LANG.search(p.name)]
+    n = sum(fix(p, desk) for p in pages)
+    print(f"skin written to theme.css; header, menu and footer set on {n} of {len(pages)} pages")
+
+
+if __name__ == "__main__":
+    main()

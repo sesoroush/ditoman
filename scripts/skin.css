@@ -1,0 +1,203 @@
+/* ---------- Persian Obsidian for every older page (body[data-sk]) ----------
+   Source file: scripts/skin.css. scripts/build_chrome.py copies it into theme.css.
+   Black header and footer, cream page, white cards, saffron for buttons and marks, lapis for links. */
+html { background: #F5EBE1; }
+body[data-sk] {
+  --ob: #090909; --paper: #F5EBE1; --ink2: #5c5248; --saf: #FFD000; --grn: #239F40; --red: #C8102E;
+  --tq: #57D9C7; --lap: #192B78; --cop: #C44B27;
+  --bg: #F5EBE1; --surface: #ffffff; --surface-2: #fbf6ef; --line: #e2d5c5; --line-strong: rgba(9, 9, 9, 0.3);
+  --text: #090909; --muted: #5c5248; --mint: #192B78; --green: #239F40; --cyan: #192B78; --violet: #C44B27;
+  --yellow: #FFD000; --spectrum: linear-gradient(100deg, #FFD000 0%, #FFD000 100%);
+  --cream: #ffffff; --ink: #090909; --ink-muted: #5c5248; --radius: 4px;
+  --en: "Poppins", "IRANYekanX Fa", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: #F5EBE1 !important; color: #090909;
+}
+body[data-sk]::before, body[data-sk]::after { display: none !important; }
+body[data-sk] ::selection { background: #FFD000; color: #090909; }
+/* one language of a pair in the menu and footer, before the language script runs */
+html:not([data-lang="en"]) body[data-sk] header .i-fa + .i-en, html:not([data-lang="en"]) body[data-sk] footer.fo .i-fa + .i-en { display: none; }
+html[data-lang="en"] body[data-sk] header .i-fa, html[data-lang="en"] body[data-sk] footer.fo .i-fa { display: none; }
+body[data-sk]:not(#_) header { position: sticky; top: 0; z-index: 60; }
+body[data-sk]:not(#_) header .nav-cta { display: none !important; }
+body[data-sk]:not(#_) header .wrap.nav { max-width: 1180px; }
+
+/* ---------- language pairs in the shared header and footer (every page) ---------- */
+html:not([data-lang="en"]) header .i-fa + .i-en, html:not([data-lang="en"]) footer.fo .i-fa + .i-en { display: none !important; }
+html[data-lang="en"] header .i-fa, html[data-lang="en"] footer.fo .i-fa { display: none !important; }
+
+/* ---------- menu button and full-screen menu (every page) ---------- */
+header .menu-btn { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0 !important; border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important; background: transparent !important; color: #fff !important; cursor: pointer; }
+header .menu-btn .menu-word { display: none; }
+header .menu-bars { position: relative; width: 18px; height: 12px; }
+header .menu-bars i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: #fff !important; transition: transform 0.22s ease, top 0.22s ease; }
+header .menu-bars i:first-child { top: 1px; } header .menu-bars i:last-child { top: 9px; }
+header .menu-btn[aria-expanded="true"] { border-color: #FFD000 !important; }
+header .menu-btn[aria-expanded="true"] .menu-bars i:first-child { top: 5px; transform: rotate(45deg); }
+header .menu-btn[aria-expanded="true"] .menu-bars i:last-child { top: 5px; transform: rotate(-45deg); }
+header .container.nav > .nav-right { display: none; }
+@media (max-width: 960px) {
+  header .menu-btn { display: inline-flex; }
+  header .container.nav > .nav-right { display: flex; order: 3; }
+}
+header .menu-panel.mp { position: absolute; top: 100%; left: 0; right: 0; bottom: auto; z-index: 80; height: calc(100vh - 56px); height: calc(100dvh - 56px);
+  overflow-y: auto; overscroll-behavior: contain; background: #090909 !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-top: 2px solid #FFD000; padding: 22px 0 160px; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease; color: #fff; }
+header .menu-panel.mp.show { opacity: 1; transform: none; }
+header .menu-panel.mp[hidden] { display: none; }
+header .mp .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; padding: 0; }
+header .mp .mp-h { color: #FFD000; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin: 18px 0 10px; }
+header .mp .mp-h:first-child { margin-top: 0; }
+header .mp .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+header .mp .menu-tile { display: flex !important; align-items: center; gap: 12px; padding: 14px 14px !important; border-radius: 4px !important; border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #151515 !important; color: #fff !important; font-weight: 700; transform: none !important; box-shadow: none !important; text-decoration: none; }
+header .mp .menu-tile:hover, header .mp .menu-tile:focus-visible { border-color: #FFD000 !important; color: #FFD000 !important; }
+header .mp .mt-icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; color: #FFD000; background: none !important; border: 0 !important; border-radius: 0 !important; }
+header .mp .mt-icon svg { width: 24px; height: 24px; }
+header .mp .mt-l { font-size: 0.98rem; line-height: 1.4; }
+header .mp .mp-wp { display: contents; }
+header .mp .mp-ch { display: flex; flex-wrap: wrap; gap: 8px; }
+header .mp .mp-ch a { padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; color: #fff !important; font-weight: 600; font-size: 0.9rem; }
+header .mp .mp-ch a:hover { border-color: #FFD000; color: #FFD000 !important; }
+@media (max-width: 700px) { header .mp .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } header .mp .menu-tile { padding: 12px !important; gap: 10px; } }
+body.menu-open { overflow: hidden; }
+
+/* ---------- shared fixes for the older templates (body[data-sk]) ---------- */
+/* the accent (--mint) is lapis on these pages: anything that used it as a fill gets white text */
+body[data-sk] .k-toggle button[aria-pressed="true"], body[data-sk] .k-tag.independent, body[data-sk] .ng-search button, body[data-sk] .wtabs .wtab.on,
+body[data-sk] .lang-button.active, body[data-sk] .ls-btn, body[data-sk] .f-bale, body[data-sk] .phase.done .dot { color: #fff !important; }
+body[data-sk] .ng-search button { background: #090909 !important; }
+/* gradient text becomes plain ink */
+body[data-sk] .spectrum, body[data-sk] .paper.current .v, body[data-sk] .supply-num, body[data-sk] .paper-main .v {
+  background: none !important; -webkit-text-fill-color: #090909 !important; color: #090909 !important; }
+body[data-sk] h1, body[data-sk] h2 { color: #090909; }
+body[data-sk] .btn-primary, body[data-sk] .cta { background: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .page-hero, body[data-sk] .hero { background-color: transparent; }
+
+/* ---------- Iran Navigator hub (ng-*) and branches (ir-*): white cards, lapis accents ---------- */
+body[data-sk] .ng-hero h1, body[data-sk] .ng-sub, body[data-sk] .ng-sec > h2, body[data-sk] .ng-chips-k, body[data-sk] .ng-rib-cap, body[data-sk] .ng-body h3,
+body[data-sk] .ng-stat-v, body[data-sk] .ng-stat-u, body[data-sk] .ng-jump a, body[data-sk] .ng-links a,
+body[data-sk] .ir-hero h1, body[data-sk] .ir-title h1, body[data-sk] .ir-leaders b, body[data-sk] .ir-v { color: #090909 !important; }
+body[data-sk] .ng-tagline, body[data-sk] .ng-tag, body[data-sk] .ng-tag *, body[data-sk] .ng-group h3, body[data-sk] .ng-group h3 *,
+body[data-sk] .ir-tagline, body[data-sk] .ir-tagline *, body[data-sk] a.ir-pillar, body[data-sk] a.ir-pillar *, body[data-sk] .ir-subs .ir-isic { color: #192B78 !important; }
+body[data-sk] .ng-card, body[data-sk] .ng-stat, body[data-sk] .ng-ribbon a, body[data-sk] .ng-band, body[data-sk] .ir-subs li, body[data-sk] .ir-leaders li,
+body[data-sk] .ir-top-wrap, body[data-sk] .ir-lf, body[data-sk] .ir-official > div, body[data-sk] .ir-co, body[data-sk] .nv-b, body[data-sk] .nv-line, body[data-sk] .nv-step,
+body[data-sk] .k-card, body[data-sk] .k-europe, body[data-sk] .k-logo {
+  background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; box-shadow: none !important; }
+body[data-sk] .ng-card { border-top: 4px solid var(--g, #192B78) !important; }
+body[data-sk] .ng-stat { border-top: 3px solid #192B78 !important; }
+body[data-sk] .ng-band { border-style: dashed !important; border-color: #c9b9a6 !important; }
+body[data-sk] .ng-photo, body[data-sk] .ng-mapart { background: #efe4d6 !important; border-radius: 0 !important; }
+body[data-sk] .ng-band .ng-go, body[data-sk] .ng-links a.ng-main:hover { background: #090909 !important; border-color: #090909 !important; color: #fff !important; }
+body[data-sk] .ng-links a { border-color: #c9b9a6 !important; }
+body[data-sk] .ng-links a.ng-main { background: #FFD000 !important; border-color: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .ng-pill, body[data-sk] .k-start > .k-start-kicker { background: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .ng-search input { background: #fff !important; color: #090909 !important; border-color: #c9b9a6 !important; }
+body[data-sk] .ng-jump a { border-color: #c9b9a6 !important; }
+body[data-sk] .ng-jump a:hover { border-color: #090909 !important; }
+body[data-sk] .ir-v.min { color: #3b332c !important; }
+body[data-sk] .ir-tags > span { background: #F5EBE1 !important; color: #3b332c !important; }
+body[data-sk] .ir-bar { background: #efe4d6 !important; }
+body[data-sk] .ir-top th { background: #F5EBE1 !important; color: #3b332c !important; }
+body[data-sk] .ir-map-legend button { background: #fff !important; color: #090909 !important; border-color: #c9b9a6 !important; }
+body[data-sk] .ir-chip { color: #090909; }
+body[data-sk] .ir-chip[aria-pressed="true"] { background: #090909 !important; border-color: #090909 !important; color: #fff !important; }
+body[data-sk] .ir-rank, body[data-sk] .ir-rank * { color: #C44B27 !important; }
+body[data-sk] .ir-pillar:hover { color: #090909 !important; }
+body[data-sk] .ir-map { background: #090909 !important; }
+body[data-sk] .ir-sheet { color: #f1ece6; }
+
+/* ---------- company bank and company records (k-*) ---------- */
+body[data-sk] .k-dhero h1, body[data-sk] .k-num, body[data-sk] .k-markets, body[data-sk] .nv-hero h1 { color: #090909 !important; }
+body[data-sk] .k-start { background: #090909 !important; border-color: rgba(255, 255, 255, 0.14) !important; border-radius: 4px !important; }
+body[data-sk] .k-start h2 { color: #fff !important; }
+body[data-sk] .k-start-main { background: #fff !important; border-color: #fff !important; border-radius: 4px !important; }
+body[data-sk] .k-start-main .k-start-kicker { color: #192B78 !important; }
+body[data-sk] .k-start-main .k-go { background: #090909 !important; color: #fff !important; }
+body[data-sk] .k-start-main:hover .k-go { background: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .k-steps a { background: #151515 !important; border-radius: 4px !important; }
+body[data-sk] .k-steps b { background: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .k-portrait { background: #192B78 !important; color: #fff !important; }
+body[data-sk] .k-time li::before { background: #090909 !important; }
+body[data-sk] .k-shot, body[data-sk] .k-card { border-radius: 4px !important; }
+body[data-sk] .ng-rib-cap b, body[data-sk] .ng-rib-cap b *, body[data-sk] .ng-stat-go, body[data-sk] .ng-stat-go *, body[data-sk] .ir-official dd b { color: #192B78 !important; }
+body[data-sk] .nv-path > span { background: #F5EBE1 !important; color: #090909 !important; border-color: #e2d5c5 !important; }
+body[data-sk] .nv-path > span * { color: #090909 !important; }
+
+/* ---------- older report, lesson and book template (data-sk="a"): parts the report frame does not cover ---------- */
+body[data-sk="a"] .meta-box, body[data-sk="a"] .card, body[data-sk="a"] .self-check, body[data-sk="a"] .quiz-item, body[data-sk="a"] .objective,
+body[data-sk="a"] .concept, body[data-sk="a"] .quote-box, body[data-sk="a"] .lesson-header, body[data-sk="a"] .meta-grid > div {
+  background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; box-shadow: none !important; color: #1d1a17; }
+body[data-sk="a"] .quote-box { border-inline-start: 6px solid #FFD000 !important; }
+body[data-sk="a"] .meta-box span, body[data-sk="a"] .concept h3, body[data-sk="a"] .objective h4 { color: #192B78 !important; }
+body[data-sk="a"] .meta-box strong, body[data-sk="a"] .card h3, body[data-sk="a"] .quiz-item h3, body[data-sk="a"] .section h2, body[data-sk="a"] .section-title,
+body[data-sk="a"] .quote-box p, body[data-sk="a"] h1, body[data-sk="a"] h2 { color: #090909 !important; }
+body[data-sk="a"] .self-check p, body[data-sk="a"] .objective p, body[data-sk="a"] .card p, body[data-sk="a"] .card li, body[data-sk="a"] .quiz-item p { color: #3b332c !important; }
+body[data-sk="a"] .answer { color: #0f7a3d !important; }
+body[data-sk="a"] .badge, body[data-sk="a"] .lesson-badge { background: #090909 !important; color: #fff !important; border: 0 !important; border-radius: 2px !important; }
+body[data-sk="a"] .card a, body[data-sk="a"] .sources a, body[data-sk="a"] .instagram-box a, body[data-sk="a"] .objective a, body[data-sk="a"] main li > a:not([class]) {
+  color: #192B78 !important; text-decoration: underline; text-decoration-color: rgba(25, 43, 120, 0.4); text-underline-offset: 3px; }
+body[data-sk="a"] .lesson-content strong, body[data-sk="a"] .lesson-content b { color: #090909 !important; }
+body[data-sk="a"] .stat b, body[data-sk="a"] .tw th, body[data-sk="a"] .timeline li strong { color: #090909 !important; }
+body[data-sk="a"] .tw tr.me td { background: #fff7cc !important; color: #090909 !important; }
+body[data-sk="a"] blockquote { border-color: #FFD000 !important; background: #F5EBE1 !important; color: #090909; }
+body[data-sk="a"] .button { background: #fff !important; color: #090909 !important; border: 1px solid #090909 !important; border-radius: 3px !important; }
+body[data-sk="a"] .cta { border-radius: 3px !important; }
+body[data-sk="a"] .container { position: relative; }
+
+/* ---------- prices, learn-and-earn, token pages ---------- */
+body[data-sk] .le-amount { color: #090909 !important; }
+body[data-sk] .stat, body[data-sk] .lv, body[data-sk] .live { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; box-shadow: none !important; }
+body[data-sk] .stat span, body[data-sk] .stat span *, body[data-sk] .lv .k, body[data-sk] .live-note, body[data-sk] .live-note *, body[data-sk] .live-time { color: #5c5248 !important; }
+body[data-sk] .stat strong, body[data-sk] .stat strong *, body[data-sk] .lv .v { color: #090909 !important; }
+body[data-sk] .stat.free { border-top: 3px solid #239F40 !important; } body[data-sk] .stat.off { border-top: 3px solid #192B78 !important; } body[data-sk] .stat.gap { border-top: 3px solid #C44B27 !important; }
+body[data-sk] .lv .c.up, body[data-sk] .readout b.up, body[data-sk] .up { color: #0f7a3d !important; }
+body[data-sk] .lv .c.dn, body[data-sk] .readout b.dn, body[data-sk] .dn { color: #C8102E !important; }
+body[data-sk] .readout b { color: #090909; }
+body[data-sk] .seg button[aria-pressed="true"] { background: #090909 !important; color: #fff !important; }
+body[data-sk] .wtab.on { background: #090909 !important; border-color: #090909 !important; color: #fff !important; }
+body[data-sk] .contract { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; }
+body[data-sk] .contract code { color: #090909 !important; }
+body[data-sk] .copy-btn { background: #090909 !important; color: #fff !important; border-color: #090909 !important; border-radius: 3px !important; }
+body[data-sk] .copy-btn * { color: #fff !important; }
+body[data-sk] .btn-wallet, body[data-sk] .btn-ghost { border-color: #090909 !important; color: #090909 !important; background: #fff !important; }
+body[data-sk] .btn-wallet *, body[data-sk] .btn-ghost * { color: #090909 !important; }
+body[data-sk] .tmn-guide-cta { background: #fff !important; border: 2px solid #FFD000 !important; border-radius: 4px !important; }
+body[data-sk] .tmn-guide-cta .g-kick, body[data-sk] .tmn-guide-cta .g-kick * { color: #192B78 !important; }
+body[data-sk] .tmn-guide-cta p, body[data-sk] .tmn-guide-cta p * { color: #3b332c !important; }
+body[data-sk] .tmn-guide-cta .g-icon, body[data-sk] .wallet-link .g-icon { background: #FFD000 !important; color: #090909 !important; border-radius: 4px !important; }
+body[data-sk] .wallet-link i { color: #090909 !important; }
+body[data-sk] .g-steps li, body[data-sk] .three li, body[data-sk] .checklist li { background: #fff !important; border-color: #e2d5c5 !important; color: #090909; }
+body[data-sk] .g-steps li::before, body[data-sk] .three li::before { background: #FFD000 !important; color: #090909 !important; }
+body[data-sk] .panel, body[data-sk] .readguide { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; }
+body[data-sk] .panel.warn { border-inline-start: 6px solid #C8102E !important; }
+body[data-sk] .readguide h3 [lang="fa"] { color: #192B78 !important; }
+body[data-sk] .scr .abtn { background: #090909 !important; color: #fff !important; }
+body[data-sk] .lv .v small { color: #5c5248 !important; }
+body[data-sk="a"] .persian-box, body[data-sk="a"] .english-box, body[data-sk="a"] .quiz-box { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; }
+body[data-sk="a"] .concept p, body[data-sk="a"] .quiz-box ul, body[data-sk="a"] .quiz-box li, body[data-sk="a"] .persian-box p, body[data-sk="a"] .english-box p { color: #1d1a17 !important; }
+
+/* the neon logo only ever sits on black */
+body[data-sk] .page-hero::before { display: none !important; }
+@media (min-width: 960px) {
+  body[data-sk] .page-hero::after { background: #090909 url("img/neon-logo.webp") center / 74% no-repeat !important; border-radius: 50%; opacity: 1 !important;
+    width: min(240px, 22vw) !important; box-shadow: 0 0 0 6px #F5EBE1, 0 0 0 8px #090909; }
+}
+body[data-sk] .quote-block blockquote { background: #fff !important; border: 1px solid #e2d5c5 !important; border-inline-start: 6px solid #FFD000 !important; border-radius: 4px !important; }
+
+/* phones and tablets, older report/lesson/book header: the same row as every other page (name at the start, buttons at the end, sections below) */
+@media (max-width: 960px) {
+  body:not(#_) header .container.nav { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "brand gap search lang menu" "links links links links links";
+    align-items: center; column-gap: 8px !important; row-gap: 10px !important; direction: rtl; padding-top: 10px !important; }
+  html[data-lang="en"] body:not(#_) header .container.nav { direction: ltr; }
+  body:not(#_) header .container.nav > .brand { grid-area: brand; justify-self: start; order: 0; margin: 0 !important; }
+  body:not(#_) header .container.nav > .search-btn { grid-area: search; order: 0; margin: 0 !important; }
+  body:not(#_) header .container.nav > .lang-wrap { grid-area: lang; order: 0; margin: 0 !important; }
+  body:not(#_) header .container.nav > .nav-right { grid-area: menu; order: 0; }
+  body:not(#_) header .container.nav > .nav-links { grid-area: links; order: 0; min-width: 0; }
+}
+@media (max-width: 960px) {
+  body:not(#_) header .container.nav .nav-right { display: flex; gap: 8px; align-items: center; }
+  body:not(#_) header .container.nav .nav-right .menu-btn { order: 9; }
+  body:not(#_) header .container.nav .search-btn, body:not(#_) header .container.nav .lang-btn { width: 42px; height: 42px; }
+}

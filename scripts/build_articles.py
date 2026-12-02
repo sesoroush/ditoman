@@ -103,7 +103,13 @@ def pristine(name):
     cur = (ROOT / name).read_text(encoding="utf-8")
     if 'data-fp="o"' not in cur:
         return cur
-    return subprocess.run(["git", "show", f"{PRISTINE}:{name}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    # the newest committed version without the frame (reports published after PRISTINE are found the same way)
+    shas = subprocess.run(["git", "log", "--format=%H", "--", name], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    for sha in shas + [PRISTINE]:
+        old = subprocess.run(["git", "show", f"{sha}:{name}"], cwd=ROOT, capture_output=True, text=True).stdout
+        if old and 'data-fp="o"' not in old:
+            return old
+    raise SystemExit(f"no unframed version of {name} in the history")
 
 
 def figure(ph):
@@ -121,13 +127,14 @@ def figure(ph):
 
 def build(x, items):
     name = x["u"]
-    s = pristine(name)
+    s = re.sub(r'\s*data-sk="\w"', "", pristine(name), count=1)
     color = F.desk_color(x["desk"])
     s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-fp="o" style="--dk:{color};--dki:{F.ink(color)}">', s, count=1)
     s = s.replace("</head>", ("" if F.LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{F.CSS}{F.OBS}{ART}</style>\n</head>', 1)
     active = {"markets": "markets", "technology": "technology", "lights": "lights", "learn": "learn", "library": "books", "check": "posts"}[x["desk"]]
-    links = "\n".join(f'<a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in F.MENU)
-    s = re.sub(r'(<nav class="nav-links"[^>]*>).*?(</nav>)', lambda m: m.group(1) + "\n" + links + "\n" + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), active), s, count=1, flags=re.S)
+    if "menu.js" not in s:
+        s = s.replace("</body>", '<script src="menu.js?v=20261107" defer></script>\n</body>', 1)
     ph = F.PHOTOS.get(name[:-5])
     if ph:   # the photo replaces the cover at the top of the page; the cover file stays for social media and link previews
         s = re.sub(r'<div class="hero-image">.*?</div>', lambda m: figure(ph), s, count=1, flags=re.S)
@@ -139,7 +146,7 @@ def build(x, items):
     related = (f'<section class="fp ar-related"><div class="fp-head"><h2>{t("گزارش‌های مرتبط", "Related reports")}</h2>'
                f'<a class="fp-more" href="{d["href"]}">{t("همه", "See all")}<i aria-hidden="true"></i></a></div>'
                f'<div class="fp-three">{"".join(F.card(y) for y in rel)}</div></section>') if rel else ""
-    s = re.sub(r"<footer>.*?</footer>", lambda m: related + "\n" + F.footer_o(), s, count=1, flags=re.S)
+    s = re.sub(r"<footer(?: class=\"fo\")?>.*?</footer>", lambda m: related + "\n" + F.footer_o(), s, count=1, flags=re.S)
     return s
 
 

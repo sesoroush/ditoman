@@ -63,7 +63,19 @@ MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "
         ("books.html", "کتابخانه", "Library", "books")]
 
 
+# reports whose free-text category does not say which section they belong to (reviewed 2 Dec 2026)
+DESK_FIX = {
+    "artex-ai-cyberattacks-2026.html": "technology", "ai-jobs-wrong-question.html": "technology",
+    "ai-small-business.html": "technology", "ai-tickets.html": "technology", "iran-online-media-2026.html": "technology",
+    "news-readers.html": "technology", "geothermal-energy.html": "technology", "project-faro.html": "markets",
+    "kids-ai-money.html": "learn", "household-economy.html": "learn", "oldest-cities.html": "learn",
+}
+HUBS = {"learn.html", "index.html", "classic.html", "posts.html", "markets.html", "technology.html", "lights-on.html", "books.html", "iran.html"}
+
+
 def desk_of(x):
+    if x["u"] in DESK_FIX:
+        return DESK_FIX[x["u"]]
     ce = (x.get("ce") or "").lower()
     if x["k"] == "lesson":
         return "learn"
@@ -73,11 +85,9 @@ def desk_of(x):
         return "check"
     if any(w in ce for w in ("lights on", "opportunity", "achievement", "agritech")) or ce == "iran":
         return "lights"
-    if any(w in ce for w in ("tech", "cyber", "ai &")):
+    if any(w in ce for w in ("tech", "cyber", "ai &", "ai and", "media")):
         return "technology"
-    if any(w in ce for w in ("market", "econom", "metal", "bank", "energy", "population", "report", "money")):
-        return "markets"
-    if "learn" in ce:
+    if any(w in ce for w in ("literacy", "history", "learn")):
         return "learn"
     return "markets"
 
@@ -99,15 +109,37 @@ def day(d):
     return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
 
 
+_FIRST = {}
+
+
+def first_added(name):
+    """Day a page was first committed (the workflow checks out the full history)."""
+    if not _FIRST:
+        import subprocess
+        try:
+            out = subprocess.run(["git", "log", "--diff-filter=A", "--name-only", "--format=@%as", "--", "*.html"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=120).stdout
+        except Exception:
+            out = ""
+        day = None
+        for line in out.splitlines():
+            if line.startswith("@"):
+                day = line[1:]
+            elif line.strip():
+                _FIRST[line.strip()] = day   # log runs newest first, so the oldest add wins
+        _FIRST.setdefault("", "")
+    return _FIRST.get(name)
+
+
 def load():
     items = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
     out = []
     for x in items:
-        if x["k"] not in ("story", "lesson") or not x.get("i"):
+        if x["k"] not in ("story", "lesson") or not x.get("i") or x["u"] in HUBS:
             continue
         src = (ROOT / x["u"]).read_text(encoding="utf-8")
         m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
-        x["date"] = m.group(1) if m else "2026-01-01"
+        x["date"] = m.group(1) if m else (first_added(x["u"]) or datetime.date.today().isoformat())
         x["desk"] = desk_of(x)
         out.append(x)
     out.sort(key=lambda x: x["date"], reverse=True)
@@ -371,6 +403,70 @@ def icon_css():
     return "\n".join(out)
 
 
+# ---------- one menu for the whole site (header links, full-screen menu, footer) ----------
+# build_chrome.py writes these into every other page; build_articles.py uses them for the rebuilt reports.
+TOOLS = [("companies.html", "بانک شرکت‌ها", "Company bank", "companies"), ("prices.html", "قیمت‌ها", "Prices", "prices"),
+         ("calendar.html", "تقویم بازار", "Market calendar", "calendar"), ("press.html", "مرور مطبوعات", "Press review", "press"),
+         ("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper")]
+PANEL_ICONS = {
+    "posts": "M5 4h14v16H5z M8 8h8M8 12h8M8 16h5", "markets": ICONS["markets"], "technology": ICONS["technology"],
+    "iran": "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8",
+    "lights": ICONS["lights"], "learn": "M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9",
+    "books": "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6",
+    "companies": "M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2", "prices": "M4 17l5-5 4 4 7-8M15 8h5v5",
+    "calendar": "M4 6h16v14H4z M4 10h16M8 3v5M16 3v5", "press": "M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7",
+    "tmn": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7", "whitepaper": "M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5",
+}
+
+
+def nav_links(active=None, pad="        "):
+    return "\n".join(f'{pad}<a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in MENU)
+
+
+def _svg(k):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{PANEL_ICONS[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def _tile(h, fa, en, k):
+    if h == "whitepaper":   # one PDF per language
+        return (f'<span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon">{_svg(k)}</span><span class="mt-l">{fa}</span></a>'
+                f'<a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon">{_svg(k)}</span><span class="mt-l">{en}</span></a></span>')
+    return f'<a class="menu-tile" href="{h}"><span class="mt-icon">{_svg(k)}</span><span class="mt-l">{t(fa, en)}</span></a>'
+
+
+def menu_panel():
+    """The full-screen menu (phones and tablets): the seven sections, the tools, the channels."""
+    ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
+          ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+          ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+    secs = "".join(_tile(*m) for m in MENU)
+    tools = "".join(_tile(*m) for m in TOOLS)
+    chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in ch)
+    return (f'<div class="menu-panel mp" id="menuPanel" hidden>\n      <div class="wrap">\n'
+            f'        <p class="mp-h">{t("بخش‌ها", "Sections")}</p>\n        <div class="menu-grid">{secs}</div>\n'
+            f'        <p class="mp-h">{t("ابزارها", "Tools")}</p>\n        <div class="menu-grid">{tools}</div>\n'
+            f'        <p class="mp-h">{t("کانال‌ها", "Channels")}</p>\n        <div class="mp-ch">{chans}</div>\n'
+            f'      </div>\n    </div>')
+
+
+MENU_BTN = ('<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">'
+            '<span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button>')
+
+
+def header_fix(header, active=None):
+    """Any page header -> the one site menu, full-screen menu and menu button."""
+    header = re.sub(r'<div class="nav-links">(.*?)</div>', r'<nav class="nav-links">\1</nav>', header, count=1, flags=re.S)
+    header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + nav_links(active) + m.group(2), header, count=1, flags=re.S)
+    header = re.sub(r'<a class="nav-cta"[^>]*>.*?</a>\s*', "", header, flags=re.S)
+    if 'id="menuBtn"' not in header:   # older report, lesson and book pages had no menu button
+        header = re.sub(r'(</nav>)(\s*</div>)', lambda m: m.group(1) + f'\n      <div class="nav-right">{MENU_BTN}</div>' + m.group(2), header, count=1)
+    if 'id="menuPanel"' in header:
+        header = re.sub(r'<div class="menu-panel[^"]*" id="menuPanel".*?(?=</header>)', lambda m: menu_panel() + "\n  ", header, count=1, flags=re.S)
+    else:
+        header = header.replace("</header>", "  " + menu_panel() + "\n  </header>", 1)
+    return header
+
+
 CSS = """
 .fp { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
 .fp a { color: inherit; text-decoration: none; }
@@ -625,14 +721,14 @@ def footer_o():
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
                               soon("ویدئو", "Video")]),
         (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("books.html", "کتابخانه", "Library"),
-                                link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌های زنده", "Live prices"),
+                                link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌ها", "Prices"),
                                 link("calendar.html", "تقویم بازار", "Market calendar")]),
         (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
                                    soon("تبلیغات", "Advertising"), soon("همکاری", "Partnership")]),
         (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
                                       '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
         (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"),
-                               link("classic.html#about", "درباره‌ی دیتومان", "About Ditoman") if LIVE else soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
+                               soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
         (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
                                    ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
                                    ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
@@ -902,12 +998,10 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
     hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
     hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
     hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n'
-    header = re.search(r"<header>.*?</header>", d, re.S).group(0)
-    links = "\n".join(f'        <a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in MENU)
-    header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + links + m.group(2), header, count=1, flags=re.S)
-    footer = footer_o() if THEME == "o" else re.search(r"<footer>.*?</footer>", d, re.S).group(0)
+    header = header_fix(re.search(r"<header>.*?</header>", d, re.S).group(0), active)
+    footer = footer_o() if THEME == "o" else re.search(r"<footer[^>]*>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
-    body_open = re.search(r"<body[^>]*>", d).group(0).replace(">", f' data-fp="{THEME}">', 1)
+    body_open = re.sub(r'\s*data-sk="\w"', "", re.search(r"<body[^>]*>", d).group(0)).replace(">", f' data-fp="{THEME}">', 1)
     note = ("<!-- This page is generated by scripts/build_front.py --live (run automatically after scripts/build_search.py). "
             "Do not edit it by hand. New reports are added to the stories section of classic.html, which the tools read. -->\n")
     hd = hd.replace("<head>", "<head>\n" + note, 1) if LIVE else hd

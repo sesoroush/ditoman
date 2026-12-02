@@ -213,7 +213,7 @@ def main():
     src = " · ".join(f'<a href="{e(x["u"])}" target="_blank" rel="noopener">{e(x["t"])}</a>' for x in DATA["sources"])
     body = f'''  <main class="wrap">
     <section class="un-hero">
-      <p style="margin:0"><a href="iran-tourism.html">{t({"fa": "ایران چه دارد › گردشگری و فرهنگ", "en": "What Iran Has › Tourism & culture"})}</a></p>
+      <p style="margin:0"><a href="iran-tourism.html">{t({"fa": "ایران نویگیتر › گردشگری و فرهنگ", "en": "Iran Navigator › Tourism & culture"})}</a></p>
       <h1>{t({"fa": "۳۰ اثر ایران در فهرست میراث جهانی یونسکو", "en": "Iran's 30 UNESCO World Heritage Sites"})}</h1>
       <p>{t({"fa": "از تخت جمشید در ۱۹۷۹ تا قلعه‌ی الموت در ۲۰۲۶؛ همه‌ی آثار ایران در فهرست میراث جهانی، به ترتیب سال ثبت، با عکس و خلاصه‌ای کوتاه. چند تا از آن‌ها را حتی بسیاری از خود ما هم نمی‌شناسیم.", "en": "From Persepolis in 1979 to Alamut in 2026: every Iranian site on the World Heritage List, in order of inscription, with photos and a short note. Some of them are little known even inside Iran."})}</p>
       <div class="un-stats">{stats_html}</div>
