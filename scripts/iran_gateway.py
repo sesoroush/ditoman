@@ -69,11 +69,16 @@ body[data-lang="en"] .ng-intro { line-height: 1.7; }
 .ng-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .ng-jump a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 700; font-size: 0.92rem; color: #F2F0E9; }
 .ng-jump a:hover { border-color: var(--mint); color: var(--mint); }
-.ng-ribbon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
-.ng-ribbon a { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border-bottom: 3px solid var(--g); }
-.ng-ribbon img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
-.ng-ribbon a:hover img { transform: scale(1.08); }
-.ng-ribbon b { position: absolute; inset-inline-start: 5px; top: 4px; font: 800 0.72rem var(--en); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); direction: ltr; }
+.ng-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.ng-ribbon a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #192B2E; border: 1px solid var(--line); border-bottom: 3px solid var(--g); transition: transform .15s, border-color .15s; }
+.ng-ribbon a:hover { transform: translateY(-2px); border-color: var(--g); }
+.ng-rib-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.ng-rib-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.ng-ribbon a:hover img { transform: scale(1.06); }
+.ng-rib-cap { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px 10px; font-weight: 800; font-size: 0.98rem; line-height: 1.5; color: #F2F0E9; }
+.ng-rib-cap > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.ng-rib-cap b { color: var(--g); font: 800 0.95rem var(--en); direction: ltr; flex: none; }
+body[data-lang="fa"] .ng-rib-cap b { font-family: var(--fa); }
 .ng-sec { margin-top: 64px; }
 .ng-sec > h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.25; font-weight: 800; color: #F2F0E9; }
 .ng-sec > .ng-lead { color: var(--muted); max-width: 46em; margin-top: 8px; line-height: 1.85; }
@@ -139,7 +144,8 @@ body[data-lang="fa"] .ng-num { font-family: var(--fa); }
 @media (max-width: 900px) {
   .ng-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ng-band { grid-template-columns: 1fr; }
-  .ng-ribbon { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ng-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ng-rib-cap { flex-direction: column; gap: 0; padding: 7px 9px 8px; font-size: 0.84rem; }
 }
 @media (max-width: 600px) {
   .ng-cards { grid-template-columns: 1fr; }
@@ -210,8 +216,9 @@ def img(p, small=True):
 
 def hero():
     ribbon = "".join(
-        f'<a href="#p{p["n"]:02d}" style="--g:{group_of(p)["color"]}" aria-label="{e(p["name"]["en"])}">'
-        f'<img src="iran/pillars/{p["n"]:02d}-s.webp" width="160" height="160" alt="" loading="lazy" /><b>{p["n"]:02d}</b></a>'
+        f'<a href="#p{p["n"]:02d}" style="--g:{group_of(p)["color"]}">'
+        f'<span class="ng-rib-img"><img src="iran/pillars/{p["n"]:02d}-s.webp" width="640" height="480" alt="" loading="lazy" /></span>'
+        f'<span class="ng-rib-cap"><b>{t(num(p["n"]))}</b><span>{t(p["name"])}</span></span></a>'
         for p in NAV["pillars"])
     jumps = "".join(f'<a href="#{i}">{t(UI[k])}</a>' for i, k in
                     (("glance", "jump_glance"), ("pillars", "jump_pillars"), ("top100", "jump_bank"), ("search", "jump_search")))

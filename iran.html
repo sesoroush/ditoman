@@ -210,11 +210,16 @@ body[data-lang="en"] .ng-intro { line-height: 1.7; }
 .ng-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .ng-jump a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 700; font-size: 0.92rem; color: #F2F0E9; }
 .ng-jump a:hover { border-color: var(--mint); color: var(--mint); }
-.ng-ribbon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
-.ng-ribbon a { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; border-bottom: 3px solid var(--g); }
-.ng-ribbon img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
-.ng-ribbon a:hover img { transform: scale(1.08); }
-.ng-ribbon b { position: absolute; inset-inline-start: 5px; top: 4px; font: 800 0.72rem var(--en); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); direction: ltr; }
+.ng-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.ng-ribbon a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #192B2E; border: 1px solid var(--line); border-bottom: 3px solid var(--g); transition: transform .15s, border-color .15s; }
+.ng-ribbon a:hover { transform: translateY(-2px); border-color: var(--g); }
+.ng-rib-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.ng-rib-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.ng-ribbon a:hover img { transform: scale(1.06); }
+.ng-rib-cap { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px 10px; font-weight: 800; font-size: 0.98rem; line-height: 1.5; color: #F2F0E9; }
+.ng-rib-cap > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.ng-rib-cap b { color: var(--g); font: 800 0.95rem var(--en); direction: ltr; flex: none; }
+body[data-lang="fa"] .ng-rib-cap b { font-family: var(--fa); }
 .ng-sec { margin-top: 64px; }
 .ng-sec > h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.25; font-weight: 800; color: #F2F0E9; }
 .ng-sec > .ng-lead { color: var(--muted); max-width: 46em; margin-top: 8px; line-height: 1.85; }
@@ -280,7 +285,8 @@ body[data-lang="fa"] .ng-num { font-family: var(--fa); }
 @media (max-width: 900px) {
   .ng-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ng-band { grid-template-columns: 1fr; }
-  .ng-ribbon { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ng-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ng-rib-cap { flex-direction: column; gap: 0; padding: 7px 9px 8px; font-size: 0.84rem; }
 }
 @media (max-width: 600px) {
   .ng-cards { grid-template-columns: 1fr; }
@@ -305,70 +311,6 @@ body[data-lang="fa"] .ng-num { font-family: var(--fa); }
   <link rel="alternate" hreflang="de" href="https://ditoman.com/iran.de.html" />
   <link rel="alternate" hreflang="x-default" href="https://ditoman.com/iran.html" />
   <!-- hreflang:end -->
-<!-- seo:start -->
-<meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebPage",
-   "@id": "https://ditoman.com/iran.html#page",
-   "url": "https://ditoman.com/iran.html",
-   "name": "ایران نویگیتر: اطلس داده‌محور ایران در ۱۲ ستون | دیتومان",
-   "description": "ایران را با داده‌ها بشناسیم: جغرافیا، جمعیت، منابع، زیرساخت‌ها، اقتصاد، صنعت و فناوری ایران در ۱۲ ستون، با سال و منبع برای هر عدد.",
-   "inLanguage": "fa",
-   "isPartOf": {
-    "@id": "https://ditoman.com/#website"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://ditoman.com/#organization",
-    "name": "Ditoman",
-    "alternateName": [
-     "دیتومان",
-     "DiToman",
-     "Ditoman TMN"
-    ],
-    "url": "https://ditoman.com/",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://ditoman.com/tmn-logo-512.png",
-     "width": 512,
-     "height": 512
-    },
-    "foundingDate": "2022",
-    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
-    "sameAs": [
-     "https://www.instagram.com/ditoman.tmn/",
-     "https://t.me/Ditoman_tm",
-     "https://ble.ir/Ditoman",
-     "https://eitaa.com/DiToman",
-     "https://rubika.ir/DiToman"
-    ]
-   }
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Ditoman",
-     "item": "https://ditoman.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "ایران نویگیتر: اطلس داده‌محور ایران در ۱۲ ستون | دیتومان",
-     "item": "https://ditoman.com/iran.html"
-    }
-   ]
-  }
- ]
-}
-</script>
-<!-- seo:end -->
 </head>
 <body data-lang="fa">
 
@@ -463,7 +405,7 @@ body[data-lang="fa"] .ng-num { font-family: var(--fa); }
       <p class="ng-sub"><span class="i-fa" lang="fa">اطلس جامع منابع، زیرساخت‌ها و توانمندی‌های ایران</span><span class="i-en" lang="en">Iran in data: resources, infrastructure, economy and capabilities</span></p>
       <p class="ng-intro"><span class="i-fa" lang="fa">ایران نویگیتر مجموعه‌ای چندزبانه از اطلاعات مستند درباره‌ی جغرافیا، جمعیت، منابع طبیعی، زیرساخت‌ها، اقتصاد و توانمندی‌های ایران است. در این بخش می‌توانیم اطلاعات پراکنده را کنار هم ببینیم، روندهای تاریخی را دنبال کنیم و جایگاه ایران را با کشورهای دیگر مقایسه کنیم.</span><span class="i-en" lang="en">Iran Navigator is a multilingual collection of documented information about Iran&#x27;s geography, population, natural resources, infrastructure, economy and capabilities. Here scattered information sits side by side, historical trends can be followed, and Iran&#x27;s position can be compared with other countries.</span></p>
       <nav class="ng-jump" aria-label="Sections"><a href="#glance"><span class="i-fa" lang="fa">ایران در یک نگاه</span><span class="i-en" lang="en">Iran at a glance</span></a><a href="#pillars"><span class="i-fa" lang="fa">۱۲ ستون</span><span class="i-en" lang="en">The 12 pillars</span></a><a href="#top100"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company database</span></a><a href="#search"><span class="i-fa" lang="fa">جست‌وجو</span><span class="i-en" lang="en">Search</span></a></nav>
-      <div class="ng-ribbon"><a href="#p01" style="--g:#57D9C7" aria-label="Geography and environment"><img src="iran/pillars/01-s.webp" width="160" height="160" alt="" loading="lazy" /><b>01</b></a><a href="#p02" style="--g:#57D9C7" aria-label="Population and human capital"><img src="iran/pillars/02-s.webp" width="160" height="160" alt="" loading="lazy" /><b>02</b></a><a href="#p03" style="--g:#57D9C7" aria-label="Natural resources and mining"><img src="iran/pillars/03-s.webp" width="160" height="160" alt="" loading="lazy" /><b>03</b></a><a href="#p04" style="--g:#4DA3FF" aria-label="Energy and water"><img src="iran/pillars/04-s.webp" width="160" height="160" alt="" loading="lazy" /><b>04</b></a><a href="#p05" style="--g:#4DA3FF" aria-label="Transport and logistics"><img src="iran/pillars/05-s.webp" width="160" height="160" alt="" loading="lazy" /><b>05</b></a><a href="#p06" style="--g:#4DA3FF" aria-label="Cities and housing"><img src="iran/pillars/06-s.webp" width="160" height="160" alt="" loading="lazy" /><b>06</b></a><a href="#p07" style="--g:#FFAD00" aria-label="Economy and trade"><img src="iran/pillars/07-s.webp" width="160" height="160" alt="" loading="lazy" /><b>07</b></a><a href="#p08" style="--g:#FFAD00" aria-label="Money and finance"><img src="iran/pillars/08-s.webp" width="160" height="160" alt="" loading="lazy" /><b>08</b></a><a href="#p09" style="--g:#FFAD00" aria-label="Industry and business"><img src="iran/pillars/09-s.webp" width="160" height="160" alt="" loading="lazy" /><b>09</b></a><a href="#p10" style="--g:#A98BFF" aria-label="Agriculture and food"><img src="iran/pillars/10-s.webp" width="160" height="160" alt="" loading="lazy" /><b>10</b></a><a href="#p11" style="--g:#A98BFF" aria-label="Technology and innovation"><img src="iran/pillars/11-s.webp" width="160" height="160" alt="" loading="lazy" /><b>11</b></a><a href="#p12" style="--g:#A98BFF" aria-label="Culture and tourism"><img src="iran/pillars/12-s.webp" width="160" height="160" alt="" loading="lazy" /><b>12</b></a></div>
+      <div class="ng-ribbon"><a href="#p01" style="--g:#57D9C7"><span class="ng-rib-img"><img src="iran/pillars/01-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۱</span><span class="i-en" lang="en">01</span></b><span><span class="i-fa" lang="fa">سرزمین و محیط‌زیست</span><span class="i-en" lang="en">Geography and environment</span></span></span></a><a href="#p02" style="--g:#57D9C7"><span class="ng-rib-img"><img src="iran/pillars/02-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۲</span><span class="i-en" lang="en">02</span></b><span><span class="i-fa" lang="fa">جمعیت و سرمایه انسانی</span><span class="i-en" lang="en">Population and human capital</span></span></span></a><a href="#p03" style="--g:#57D9C7"><span class="ng-rib-img"><img src="iran/pillars/03-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۳</span><span class="i-en" lang="en">03</span></b><span><span class="i-fa" lang="fa">منابع طبیعی و معادن</span><span class="i-en" lang="en">Natural resources and mining</span></span></span></a><a href="#p04" style="--g:#4DA3FF"><span class="ng-rib-img"><img src="iran/pillars/04-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۴</span><span class="i-en" lang="en">04</span></b><span><span class="i-fa" lang="fa">انرژی و آب</span><span class="i-en" lang="en">Energy and water</span></span></span></a><a href="#p05" style="--g:#4DA3FF"><span class="ng-rib-img"><img src="iran/pillars/05-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۵</span><span class="i-en" lang="en">05</span></b><span><span class="i-fa" lang="fa">حمل‌ونقل و لجستیک</span><span class="i-en" lang="en">Transport and logistics</span></span></span></a><a href="#p06" style="--g:#4DA3FF"><span class="ng-rib-img"><img src="iran/pillars/06-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۶</span><span class="i-en" lang="en">06</span></b><span><span class="i-fa" lang="fa">شهرها و مسکن</span><span class="i-en" lang="en">Cities and housing</span></span></span></a><a href="#p07" style="--g:#FFAD00"><span class="ng-rib-img"><img src="iran/pillars/07-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۷</span><span class="i-en" lang="en">07</span></b><span><span class="i-fa" lang="fa">اقتصاد و تجارت</span><span class="i-en" lang="en">Economy and trade</span></span></span></a><a href="#p08" style="--g:#FFAD00"><span class="ng-rib-img"><img src="iran/pillars/08-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۸</span><span class="i-en" lang="en">08</span></b><span><span class="i-fa" lang="fa">پول و نظام مالی</span><span class="i-en" lang="en">Money and finance</span></span></span></a><a href="#p09" style="--g:#FFAD00"><span class="ng-rib-img"><img src="iran/pillars/09-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۰۹</span><span class="i-en" lang="en">09</span></b><span><span class="i-fa" lang="fa">صنعت و کسب‌وکار</span><span class="i-en" lang="en">Industry and business</span></span></span></a><a href="#p10" style="--g:#A98BFF"><span class="ng-rib-img"><img src="iran/pillars/10-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۱۰</span><span class="i-en" lang="en">10</span></b><span><span class="i-fa" lang="fa">کشاورزی و غذا</span><span class="i-en" lang="en">Agriculture and food</span></span></span></a><a href="#p11" style="--g:#A98BFF"><span class="ng-rib-img"><img src="iran/pillars/11-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۱۱</span><span class="i-en" lang="en">11</span></b><span><span class="i-fa" lang="fa">فناوری و نوآوری</span><span class="i-en" lang="en">Technology and innovation</span></span></span></a><a href="#p12" style="--g:#A98BFF"><span class="ng-rib-img"><img src="iran/pillars/12-s.webp" width="640" height="480" alt="" loading="lazy" /></span><span class="ng-rib-cap"><b><span class="i-fa" lang="fa">۱۲</span><span class="i-en" lang="en">12</span></b><span><span class="i-fa" lang="fa">فرهنگ و گردشگری</span><span class="i-en" lang="en">Culture and tourism</span></span></span></a></div>
     </section>
     <section class="ng-sec" id="glance">
       <h2><span class="i-fa" lang="fa">ایران در یک نگاه</span><span class="i-en" lang="en">Iran at a glance</span></h2>
