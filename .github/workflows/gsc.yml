@@ -1,0 +1,37 @@
+name: Search Console data
+
+# Daily read-only snapshot of Google Search Console for ditoman.com (scripts/seo/gsc_fetch.py).
+# Needs the repository secret GSC_SERVICE_ACCOUNT (JSON key of a Restricted, read-only user).
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Search Console data
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 scripts/seo/gsc_fetch.py
+      - name: Commit result
+        run: |
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          git add data/seo/gsc || true
+          git commit -m "Search Console data $(date -u +%F)" || { echo "no change"; exit 0; }
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
