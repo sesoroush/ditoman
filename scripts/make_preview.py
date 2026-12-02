@@ -68,7 +68,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     names = set(files) | set(assets)
     for a in assets:
-        (out / a).write_bytes((ROOT / a).read_bytes())
+        data = (ROOT / a).read_bytes()
+        if a.endswith(".css"):       # pictures a stylesheet asks for by relative path stay on the live site
+            data = re.sub(r'url\((?!["\']?(?:data:|https?:|/|\.\./))(["\']?)', r"url(\1../../", data.decode("utf-8")).encode("utf-8")
+        (out / a).write_bytes(data)
     for f in files:
         s = (ROOT / f).read_text(encoding="utf-8")
         s = re.sub(r'\s*<link rel="canonical"[^>]*>', "", s)
