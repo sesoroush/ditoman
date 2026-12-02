@@ -874,7 +874,7 @@ def hub_page(branches):
 
 
 def homepage(branches):
-    path = ROOT / "index.html"
+    path = ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")
     page_html = path.read_text(encoding="utf-8")
     feats = "".join("\n          " + feature_card(f, "home") for f in DATA["section"].get("features", []))
     cards = feats + "".join("\n          " + card(b, "home") for b in branches)

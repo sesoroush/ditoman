@@ -59,7 +59,7 @@ def esc(s):
 
 def stories():
     """Homepage stories, newest first: href, English title, Persian title, Persian thumb, English thumb."""
-    s = (ROOT / "index.html").read_text(encoding="utf-8")
+    s = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
     a = s.index('id="stories"')
     sec = s[a:s.index("</section>", a)]
     out = []
@@ -127,7 +127,7 @@ def lesson_titles(n):
 
 
 def home_lessons():
-    page = ROOT / "index.html"
+    page = ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")
     src = page.read_text(encoding="utf-8")
     if HL_START not in src:
         return 0

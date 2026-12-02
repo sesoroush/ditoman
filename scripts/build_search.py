@@ -98,7 +98,7 @@ def linked_from(page):
 
 
 def main():
-    index_src = (ROOT / "index.html").read_text(encoding="utf-8")
+    index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
     sec = index_src[index_src.index('id="stories"'):]
     sec = sec[:sec.index("</section>")]
     stories = story_cards(sec)
@@ -174,3 +174,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # the front page and the topic pages are drawn from this index, so they are refreshed right after it
+    import subprocess, sys
+    front = ROOT / "scripts" / "build_front.py"
+    if front.exists() and (ROOT / "classic.html").exists():
+        subprocess.run([sys.executable, str(front), "--live"], check=False)

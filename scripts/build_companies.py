@@ -516,7 +516,7 @@ HOME_KB = ["cinnagen-pharma", "cafebazaar", "digikala", "snapp", "parse-semicond
 
 def homepage(companies):
     """Update the homepage block. Both languages show together, like the rest of the homepage."""
-    path = ROOT / "index.html"
+    path = ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")
     page_html = path.read_text(encoding="utf-8")
     kb = [c for c in companies if c["sector"]["id"] == "knowledge"]
     other = [c for c in companies if c["sector"]["id"] != "knowledge"]

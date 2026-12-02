@@ -1,0 +1,1022 @@
+"""Front page v3 and topic hubs (proposal, preview only).
+
+    python3 scripts/build_front.py
+
+Writes front.html, markets.html, technology.html, lights-on.html and their English twins.
+Nothing here touches index.html or the live menu. Every block is filled from data the site already has:
+search-index.json (stories, covers), each page's own publication date, market/latest.json,
+data/iran/navigator.json (the 12 pillars) and data/companies (company records).
+"""
+import datetime
+import html
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+FA_MONTH = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
+EN_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# one desk = one colour, the same six colours as the cover standard
+DESKS = {
+    "markets": {"fa": "اقتصاد و بازار", "en": "Economy & Markets", "color": "#2F6BFF", "href": "markets.html",
+                "sub": {"fa": "بازارها، اقتصاد ایران و جهان، و ابزارهای روزانه", "en": "Markets, the economy of Iran and the world, and the daily tools"}},
+    "technology": {"fa": "علم و فناوری", "en": "Science & Technology", "color": "#7B4DFF", "href": "technology.html",
+                   "sub": {"fa": "هوش مصنوعی، انرژی، امنیت و فناوری‌هایی که فردا را می‌سازند", "en": "AI, energy, security and the technologies that shape tomorrow"}},
+    "lights": {"fa": "چراغ روشن", "en": "Lights On", "color": "#1FA463", "href": "lights-on.html",
+               "sub": {"fa": "دستاوردها و فرصت‌ها؛ کسانی که چراغ کار و تولید را روشن نگه داشته‌اند", "en": "Achievements and opportunities: the people who keep work and production going"}},
+    "learn": {"fa": "آموزش", "en": "Learn", "color": "#0B8F88", "href": "learn.html"},
+    "library": {"fa": "کتابخانه", "en": "Library", "color": "#0B8F88", "href": "books.html"},
+    "check": {"fa": "راستی‌آزمایی", "en": "News check", "color": "#F5A100", "href": "posts.html"},
+}
+
+# Option B (appendix A of the master document): light reading surface, lapis for Iran Navigator,
+# copper for Lights On, amber for Learn. Option A keeps the approved cover standard.
+LIVE = "--live" in sys.argv   # the public site: no noindex, no proposed video band, the front page is index.html
+THEME = "o"   # "o" = Persian Obsidian, the direction chosen in the master document (appendix A, V5)
+O_COLORS = {"lights": "#239F40"}
+B_COLORS = {"lights": "#C44B27", "learn": "#E4B72C", "library": "#E4B72C"}
+
+
+def desk_color(key):
+    if THEME == "o":
+        return O_COLORS.get(key, DESKS[key]["color"])
+    return B_COLORS.get(key, DESKS[key]["color"]) if THEME == "b" else DESKS[key]["color"]
+
+
+def ink(color):
+    """White or dark label text, whichever reads better on the colour (WCAG contrast)."""
+    h = color.lstrip("#")
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+    lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    return "#fff" if (1.05) / (lum + 0.05) >= 3 else "#101F22"
+
+
+MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
+        ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
+        ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
+        ("books.html", "کتابخانه", "Library", "books")]
+
+
+def desk_of(x):
+    ce = (x.get("ce") or "").lower()
+    if x["k"] == "lesson":
+        return "learn"
+    if "book" in ce:
+        return "library"
+    if "check" in ce:
+        return "check"
+    if any(w in ce for w in ("lights on", "opportunity", "achievement", "agritech")) or ce == "iran":
+        return "lights"
+    if any(w in ce for w in ("tech", "cyber", "ai &")):
+        return "technology"
+    if any(w in ce for w in ("market", "econom", "metal", "bank", "energy", "population", "report", "money")):
+        return "markets"
+    if "learn" in ce:
+        return "learn"
+    return "markets"
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def t(fa, en):
+    return f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en">{en}</span>'
+
+
+def fa_num(s):
+    return str(s).translate(FA_DIG)
+
+
+def day(d):
+    y, m, dd = (int(p) for p in d.split("-"))
+    return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
+
+
+def load():
+    items = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
+    out = []
+    for x in items:
+        if x["k"] not in ("story", "lesson") or not x.get("i"):
+            continue
+        src = (ROOT / x["u"]).read_text(encoding="utf-8")
+        m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
+        x["date"] = m.group(1) if m else "2026-01-01"
+        x["desk"] = desk_of(x)
+        out.append(x)
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
+
+
+PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
+KIND = {"archive": ("عکس آرشیوی", "Archive photo"), "related": ("تصویر مرتبط", "Related image")}
+
+
+def photo_of(x):
+    return PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
+
+
+def cover(x, cls="", eager=False):
+    load_attr = "" if eager else ' loading="lazy"'
+    ph = photo_of(x)
+    if ph:   # the text-free editorial photo; the designed cover stays for social media
+        w, h = ph["sizes"]["800"]
+        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="(max-width: 960px) 100vw, 640px"'
+        badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
+        pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
+        return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
+                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
+    en = x.get("ie") or x["i"]
+    return (f'<img class="i-fa {cls}" lang="fa" src="{esc(x["i"])}" alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" src="{esc(en)}" alt="{esc(x["t"])}" width="900" height="900"{load_attr} />')
+
+
+def pill(x):
+    d = DESKS[x["desk"]]
+    c = desk_color(x["desk"])
+    return f'<span class="fp-pill" style="--dk:{c};color:{ink(c)}">{t(d["fa"], d["en"])}</span>'
+
+
+def card(x, kind="std"):
+    return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
+            f'<span class="fp-img">{cover(x)}</span>'
+            f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
+            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+
+
+def row(x):
+    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x)}</span>'
+            f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
+            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+
+
+def head(title_fa, title_en, more=None):
+    link = f'<a class="fp-more" href="{more}">{t("همه", "See all")}<i aria-hidden="true"></i></a>' if more else ""
+    return f'<div class="fp-head"><h2>{t(title_fa, title_en)}</h2>{link}</div>'
+
+
+def lead(items):
+    main, picks = items[0], items[1:4]
+    return f"""
+    <section class="fp-lead" aria-label="Lead">
+      <a class="fp-hero" href="{esc(main['u'])}">
+        <span class="fp-hero-img">{cover(main, eager=True)}{credit(main)}</span>
+        <span class="fp-hero-body">
+          <span class="fp-kicker">{t("گزارش منتخب امروز", "Today's lead")}</span>
+          {pill(main)}
+          <b class="fp-hero-t">{t(esc(main['f']), esc(main['t']))}</b>
+          <span class="fp-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
+          <span class="fp-cta">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span>
+        </span>
+      </a>
+      <div class="fp-picks">
+        <span class="fp-picks-h">{t("سه انتخاب تحریریه", "Three editors' picks")}</span>
+        {''.join(row(x) for x in picks)}
+      </div>
+    </section>"""
+
+
+def keep(s):
+    return f'<span translate="no"><!--i18n:keep-->{esc(s)}<!--/i18n:keep--></span>'
+
+
+def credit(x):
+    ph = photo_of(x)
+    if not ph:
+        return ""
+    return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
+
+
+def dek(x, lang):
+    """A short standfirst. The index keeps one description per page (Persian); English pages have their own."""
+    if lang == "fa":
+        return (x.get("d") or "").split(". Ditoman")[0][:170]
+    p = ROOT / x["u"].replace(".html", ".en.html")
+    if p.exists():
+        m = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8"))
+        if m:
+            return html.unescape(m.group(1))[:170]
+    return ""
+
+
+def tools():
+    items = [("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
+             ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای امروز", "Today's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
+             ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
+             ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
+    cells = "".join(
+        f'<a class="fp-tool" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}" fill="none" stroke="currentColor" '
+        f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{t(fa, en)}</b><small>{t(sfa, sen)}</small></span></a>'
+        for h, fa, en, sfa, sen, p in items)
+    return f'<nav class="fp-tools" aria-label="Tools">{cells}</nav>'
+
+
+def latest(items):
+    cards = "".join(card(x, "slide") for x in items[4:14])
+    return f"""
+    <section class="fp-sec" id="latest">
+      {head("تازه‌ها", "Latest", "posts.html")}
+      <div class="fp-swipe" data-swipe>
+        <button class="fp-arrow fp-prev" type="button" aria-label="Previous"></button>
+        <div class="fp-track">{cards}</div>
+        <button class="fp-arrow fp-next" type="button" aria-label="Next"></button>
+      </div>
+    </section>"""
+
+
+def market_numbers():
+    m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))
+    ir, gl = m["iran"], m["global"]
+
+    def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
+        up = chg >= 0
+        arrow = "▲" if up else "▼"
+        return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
+                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>'
+                f'<span class="fp-chg {"up" if up else "dn"}">{arrow} {t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")}</span></div>')
+
+    def toman(v):
+        return fa_num(f"{v:,.0f}"), f"{v:,.0f}"
+    cells = []
+    for key, fa, en in (("usd", "دلار", "US dollar"), ("cny", "یوان چین", "Chinese yuan")):
+        f, e = toman(ir[key]["value_toman"])
+        cells.append(cell(fa, en, f, e, ir[key]["chg"], "تومان", "toman"))
+    g = ir["gold18_gram"]["value_toman"] / 1e6
+    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"]["chg"], "میلیون تومان", "M toman"))
+    b = gl["btc"]["value"]
+    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"]["chg"], "دلار", "USD"))
+    ts = datetime.datetime.fromisoformat(m["fetched_utc"])
+    stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
+    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
+    return (f'<div class="fp-nums">{"".join(cells)}</div>'
+            f'<p class="fp-stamp"><span>{t("آخرین به‌روزرسانی: " + stamp_fa, "Last updated: " + stamp_en)}</span>'
+            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>')
+
+
+def headline(x):
+    return (f'<a class="fp-hl" href="{esc(x["u"])}"><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
+            f'<span class="fp-meta">{day(x["date"])}</span></a>')
+
+
+def desk_band(key, items, n=4, numbers=False, layout="split"):
+    d = DESKS[key]
+    mine = [x for x in items if x["desk"] == key][:n]
+    if not mine:
+        return ""
+    first, rest = mine[0], mine[1:]
+    extra = market_numbers() if numbers else ""
+    if layout == "grid3":      # three equal picture cards, then three plain headlines
+        return f"""
+    <section class="fp-sec fp-desk fp-l-grid3" style="--dk:{desk_color(key)}" id="{key}">
+      {head(d['fa'], d['en'], d['href'])}
+      <div class="fp-three">{''.join(card(x) for x in mine[:3])}</div>
+      <div class="fp-hls">{''.join(headline(x) for x in mine[3:6])}</div>
+    </section>"""
+    if layout == "feature":    # one wide story across the page, then four small cards
+        return f"""
+    <section class="fp-sec fp-l-feature" style="--dk:{desk_color(key)}" id="{key}">
+      {head(d['fa'], d['en'], d['href'])}
+      <a class="fp-wide" href="{esc(first['u'])}">
+        <span class="fp-wide-img">{cover(first)}</span>
+        <span class="fp-wide-body">{pill(first)}<b class="fp-wide-t">{t(esc(first['f']), esc(first['t']))}</b>
+        <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>
+        <span class="fp-cta fp-cta-g">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span></span>
+      </a>
+      <div class="fp-four">{''.join(card(x) for x in rest[:4])}</div>
+    </section>"""
+    return f"""
+    <section class="fp-sec fp-desk" style="--dk:{desk_color(key)}" id="{key}">
+      {head(d['fa'], d['en'], d['href'])}
+      {extra}
+      <div class="fp-split">{card(first, 'big')}<div class="fp-list">{''.join(row(x) for x in rest)}</div></div>
+    </section>"""
+
+
+def navigator():
+    nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
+    colors = {g["id"]: g["color"] for g in nav["groups"]}
+    cells = "".join(
+        f'<a class="fp-pil" href="{p.get("href") or "iran.html#pillars"}" style="--gc:{colors[p["group"]]}">'
+        f'<img src="iran/pillars/{p["n"]:02d}-s.webp" alt="" loading="lazy" width="480" height="320" />'
+        f'<span class="fp-pil-n">{t(fa_num(f"{p["n"]:02d}"), f"{p["n"]:02d}")}</span>'
+        f'<b>{t(esc(p["name"]["fa"]), esc(p["name"]["en"]))}</b></a>' for p in nav["pillars"])
+    comps = []
+    for f in sorted((ROOT / "data" / "companies").glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("status") == "published" and (ROOT / "companies" / c["slug"] / "cover.webp").exists():
+            comps.append(c)
+    pick = comps[datetime.date.today().toordinal() % len(comps)]
+    return f"""
+    <section class="fp-sec fp-nav" id="navigator">
+      <div class="fp-nav-top">
+        <div>
+          <span class="fp-kicker" translate="no"><!--i18n:keep-->IRAN NAVIGATOR<!--/i18n:keep--></span>
+          <h2>{t("ایران را با داده بشناسیم", "Know Iran through data")}</h2>
+          <p>{t("دوازده ستون، از سرزمین و جمعیت تا صنعت و فناوری؛ هر عدد با سال و منبع.", "Twelve pillars, from land and people to industry and technology. Every number has a year and a source.")}</p>
+          <form class="fp-find" action="companies.html" method="get" role="search">
+            <input type="search" name="q" data-fa="نام شرکت، صنعت یا محصول" data-en="Company, industry or product" placeholder="نام شرکت، صنعت یا محصول" />
+            <button type="submit">{t("جست‌وجو", "Search")}</button>
+          </form>
+        </div>
+        <a class="fp-comp" href="{pick['slug']}.html">
+          <img src="companies/{pick['slug']}/cover.webp" alt="" loading="lazy" />
+          <span class="fp-comp-b"><small>{t("شرکت امروز", "Company of the day")}</small>
+          <b>{t(esc(pick['name']['fa']), esc(pick['name']['en']))}</b>
+          <span>{t(esc(pick['tagline']['fa'][:110]), esc(pick['tagline']['en'][:110]))}</span></span>
+        </a>
+      </div>
+      <div class="fp-pils">{cells}</div>
+      <a class="fp-more fp-more-c" href="iran.html">{t("ورود به ایران نویگیتر", "Open Iran Navigator")}<i aria-hidden="true"></i></a>
+    </section>"""
+
+
+def learn_library(items):
+    lesson = next(x for x in items if x["k"] == "lesson")
+    book = next(x for x in items if x["desk"] == "library")
+
+    def box(x, lab_fa, lab_en, more, more_fa, more_en):
+        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{cover(x)}</span>'
+                f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
+                f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
+    return f"""
+    <section class="fp-sec fp-learn" id="learn">
+      {head("یادگیری امروز", "Today's learning")}
+      <div class="fp-duos">
+        {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
+        {box(book, "کتاب امروز", "Book of the day", "books.html", "همه‌ی کتاب‌ها", "The whole library")}
+      </div>
+    </section>"""
+
+
+ICONS = {
+    "markets": "M4 19h16M7 16v-5M12 16V7M17 16v-8",
+    "technology": "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z",
+    "lights": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z",
+}
+
+
+def icon_css():
+    out = []
+    for k, d in ICONS.items():
+        svg = (f"%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' "
+               f"stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='{d}'/%3E%3C/svg%3E")
+        href = {"markets": "markets", "technology": "technology", "lights": "lights-on"}[k]
+        out.append(f'.nav-links a[href^="{href}"]::before {{ -webkit-mask-image: url("data:image/svg+xml,{svg}"); mask-image: url("data:image/svg+xml,{svg}"); }}')
+    return "\n".join(out)
+
+
+CSS = """
+.fp { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+.fp a { color: inherit; text-decoration: none; }
+.fp img { display: block; width: 100%; height: auto; }
+.fp-pill { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dk); color: #fff; font-size: 0.74rem; font-weight: 700; line-height: 1.6; }
+.fp-kicker { display: block; color: #57D9C7; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.fp-meta { color: #8fa3a3; font-size: 0.78rem; }
+.fp-t { font-weight: 800; line-height: 1.55; overflow-wrap: anywhere; }
+html[data-lang="en"] .fp-t { line-height: 1.3; }
+
+/* lead */
+.fp-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.fp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: #F2F0E9; color: #101F22 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.fp-hero:hover { transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+.fp-hero-img { order: 2; background: #e6e2d6; }
+.fp-hero-img img { height: 100%; object-fit: contain; }
+.fp-hero-body { display: flex; flex-direction: column; gap: 12px; padding: 30px 28px; justify-content: center; }
+.fp-hero .fp-kicker { color: #0B8F88; }
+.fp-hero-t { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.01em; }
+html[data-lang="en"] .fp-hero-t { line-height: 1.18; }
+.fp-dek { color: #3d4d4f; font-size: 0.98rem; line-height: 1.9; }
+html[data-lang="en"] .fp-dek { line-height: 1.6; }
+.fp-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; font-size: 0.9rem; }
+.fp-cta i, .fp-more i { width: 7px; height: 7px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(-45deg); }
+html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
+.fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
+.fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row:hover { background: rgba(87,217,199,0.08); }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+.fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* tools */
+.fp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.fp-tool { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; background: #192B2E; border: 1px solid rgba(87,217,199,0.2); transition: border-color 0.2s ease, transform 0.2s ease; }
+.fp-tool:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.fp-tool svg { flex: none; width: 26px; height: 26px; color: #57D9C7; }
+.fp-tool b { display: block; font-size: 0.95rem; }
+.fp-tool small { display: block; color: #8fa3a3; font-size: 0.76rem; margin-top: 2px; }
+
+/* sections */
+.fp-sec { margin-top: 46px; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.fp-head h2 { font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.fp-head h2::before { content: ""; width: 26px; height: 5px; border-radius: 3px; background: var(--dk, #57D9C7); }
+.fp-more { display: inline-flex; align-items: center; gap: 8px; color: #57D9C7 !important; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.fp-more:hover { color: #fff !important; }
+
+/* cards */
+.fp-card { display: flex; flex-direction: column; background: #192B2E; border: 1px solid rgba(242,240,233,0.08); border-radius: 18px; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
+.fp-card:hover { transform: translateY(-3px); border-color: rgba(87,217,199,0.5); }
+.fp-card .fp-body { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px 15px; }
+.fp-card .fp-t { font-size: 0.98rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-big .fp-t { font-size: 1.2rem; -webkit-line-clamp: 4; }
+
+/* swipe row */
+.fp-swipe { position: relative; }
+.fp-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.fp-track::-webkit-scrollbar { display: none; }
+.fp-slide { flex: 0 0 232px; scroll-snap-align: start; }
+.fp-arrow { position: absolute; top: 38%; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(87,217,199,0.5); background: rgba(16,31,34,0.92); color: #57D9C7; cursor: pointer; display: grid; place-items: center; }
+.fp-arrow::before { content: ""; width: 9px; height: 9px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+.fp-prev { inset-inline-start: -14px; } .fp-next { inset-inline-end: -14px; }
+html[data-lang="fa"] .fp-prev::before, html[data-lang="en"] .fp-next::before { transform: rotate(135deg); margin-inline-start: -3px; }
+html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { transform: rotate(-45deg); margin-inline-start: 3px; }
+.fp-arrow:hover { background: #57D9C7; color: #101F22; }
+
+/* desk bands */
+.fp-desk { padding: 24px; border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--dk) 16%, #14262a), #14262a 62%); border: 1px solid color-mix(in srgb, var(--dk) 34%, transparent); }
+.fp-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.fp-list { display: flex; flex-direction: column; gap: 6px; }
+.fp-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fp-num { background: #F2F0E9; color: #101F22; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.fp-num-l { font-size: 0.8rem; color: #4a5a5c; font-weight: 700; }
+.fp-num b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fp-num-u { font-size: 0.72rem; color: #6a7879; }
+.fp-chg { font-size: 0.8rem; font-weight: 800; } .fp-chg.up { color: #12804b; } .fp-chg.dn { color: #c52b2e; }
+.fp-stamp { color: #8fa3a3; font-size: 0.78rem; margin: 10px 2px 18px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fp-stamp a { color: #57D9C7 !important; font-weight: 700; }
+
+/* Iran Navigator band */
+.fp-nav { background: #F2F0E9; color: #101F22; border-radius: 26px; padding: 28px; }
+.fp-nav-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.fp-nav .fp-kicker { color: #0B8F88; letter-spacing: 0.16em; }
+.fp-nav h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; margin: 6px 0 8px; }
+.fp-nav p { color: #3d4d4f; line-height: 1.9; }
+.fp-find { display: flex; gap: 8px; margin-top: 16px; background: #fff; border: 2px solid #101F22; border-radius: 999px; padding: 5px; }
+.fp-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 14px; font: inherit; color: #101F22; }
+.fp-find button { border: 0; border-radius: 999px; background: #101F22; color: #F2F0E9; font: inherit; font-weight: 800; padding: 8px 20px; cursor: pointer; }
+.fp-comp { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; background: #101F22; color: #F2F0E9 !important; border-radius: 18px; padding: 12px; transition: transform 0.2s ease; }
+.fp-comp:hover { transform: translateY(-3px); }
+.fp-comp img { border-radius: 12px; aspect-ratio: 1; object-fit: contain; background: #F2F0E9; }
+.fp-comp-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fp-comp small { color: #FFAD00; font-weight: 800; } .fp-comp b { font-size: 1.15rem; } .fp-comp-b > span { color: #b9c6c4; font-size: 0.84rem; line-height: 1.7; }
+.fp-pils { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+.fp-pil { position: relative; border-radius: 14px; overflow: hidden; background: #101F22; color: #fff !important; border-bottom: 4px solid var(--gc); transition: transform 0.2s ease; }
+.fp-pil:hover { transform: translateY(-3px); }
+.fp-pil img { aspect-ratio: 3 / 2; object-fit: cover; opacity: 0.9; }
+.fp-pil b { display: block; padding: 8px 10px 10px; font-size: 0.82rem; line-height: 1.6; }
+.fp-pil-n { position: absolute; top: 8px; inset-inline-start: 8px; background: var(--gc); color: #101F22; font-weight: 900; font-size: 0.72rem; border-radius: 999px; padding: 1px 8px; }
+.fp-more-c { color: #0B6F6A !important; }
+.fp-more-c:hover { color: #101F22 !important; }
+
+/* learn and library */
+.fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
+.fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
+.fp-duo-main .fp-t { font-size: 1.1rem; }
+.fp-duo .fp-more { align-self: flex-end; }
+
+/* hub pages */
+.hub-hero { border-radius: 24px; padding: 30px 28px; background: linear-gradient(140deg, color-mix(in srgb, var(--dk) 38%, #101F22), #14262a 70%); border: 1px solid color-mix(in srgb, var(--dk) 45%, transparent); }
+.hub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; }
+.hub-hero p { color: #c9d4d2; margin-top: 8px; line-height: 1.9; }
+.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+
+/* preview switch */
+.fp-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; font-size: 0.82rem; color: #8fa3a3; }
+.fp-ab a { padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(87,217,199,0.4); color: #57D9C7 !important; font-weight: 700; }
+.fp-ab a.on { background: #FFAD00; border-color: #FFAD00; color: #101F22 !important; }
+
+/* ---------- Option B: light reading surface with dark modules ---------- */
+body[data-fp="b"] { background: #F2F0E9 !important; color: #151819; }
+body[data-fp="b"] header { background: #101F22 !important; }
+body[data-fp="b"] footer { background: #101F22; color: #c9d4d2; }
+body[data-fp="b"] .fp { color: #151819; }
+body[data-fp="b"] .fp-ab { color: #5d6b6c; }
+body[data-fp="b"] .fp-ab a { border-color: #101F22; color: #101F22 !important; }
+body[data-fp="b"] .fp-kicker { color: #0B6F6A; }
+body[data-fp="b"] .fp-meta { color: #6a7879; }
+body[data-fp="b"] .fp-hero { background: #151819; color: #F2F0E9 !important; }
+body[data-fp="b"] .fp-hero .fp-kicker { color: #57D9C7; }
+body[data-fp="b"] .fp-hero-img { background: #0e1011; }
+body[data-fp="b"] .fp-dek { color: #c4cccb; }
+body[data-fp="b"] .fp-cta { background: #57D9C7; color: #101F22; }
+body[data-fp="b"] .fp-picks { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-picks-h { color: #C44B27; }
+body[data-fp="b"] .fp-row:hover { background: rgba(16,31,34,0.05); }
+body[data-fp="b"] .fp-tool { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-tool:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-tool svg { color: #0B8F88; }
+body[data-fp="b"] .fp-tool small { color: #6a7879; }
+body[data-fp="b"] .fp-more { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-more:hover { color: #101F22 !important; }
+body[data-fp="b"] .fp-card { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-card:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-arrow { background: #fff; border-color: #101F22; color: #101F22; }
+body[data-fp="b"] .fp-arrow:hover { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-desk { background: color-mix(in srgb, var(--dk) 7%, #fff); border-color: color-mix(in srgb, var(--dk) 30%, #fff); }
+body[data-fp="b"] .fp-num { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-num-l, body[data-fp="b"] .fp-num-u { color: #a9b8b6; }
+body[data-fp="b"] .fp-chg.up { color: #4fd08a; } body[data-fp="b"] .fp-chg.dn { color: #ff7b7d; }
+body[data-fp="b"] .fp-stamp { color: #6a7879; }
+body[data-fp="b"] .fp-stamp a { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-nav { background: #fff; border: 1px solid #dedacd; border-top: 6px solid #263B91; }
+body[data-fp="b"] .fp-nav .fp-kicker, body[data-fp="b"] .fp-nav h2 { color: #263B91; }
+body[data-fp="b"] .fp-find { border-color: #263B91; }
+body[data-fp="b"] .fp-find button, body[data-fp="b"] .fp-comp { background: #263B91; }
+body[data-fp="b"] .fp-comp small { color: #FFD27A; }
+body[data-fp="b"] .fp-more-c { color: #263B91 !important; }
+body[data-fp="b"] .fp-duo { background: #fff; border-color: #dedacd; }
+
+@media (max-width: 960px) {
+  .fp { padding: 16px 16px 50px; }
+  .fp-lead { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero-img { order: 0; }
+  .fp-hero-body { padding: 20px 18px 22px; }
+  .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: minmax(0, 1fr); }
+  .fp-find input { width: 0; }
+  .fp-find button { padding: 8px 14px; }
+  .fp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-pils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-desk, .fp-nav { padding: 18px 16px; border-radius: 20px; }
+  .fp-arrow { display: none; }
+  .fp-slide { flex-basis: 70vw; max-width: 260px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fp-duo-main { grid-template-columns: 110px minmax(0, 1fr); }
+  .fp-list .fp-row:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) { .fp-nav { padding: 16px 12px; } .fp-pil b { font-size: 0.76rem; padding: 6px 7px 8px; overflow-wrap: anywhere; } .fp-num b { font-size: 1.15rem; } .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
+"""
+
+JS = """
+<script>
+(function () {
+  document.querySelectorAll("[data-swipe]").forEach(function (box) {
+    var track = box.querySelector(".fp-track");
+    function go(dir) {
+      var rtl = getComputedStyle(track).direction === "rtl";
+      track.scrollBy({ left: (rtl ? -1 : 1) * dir * track.clientWidth * 0.8, behavior: "smooth" });
+    }
+    box.querySelector(".fp-prev").addEventListener("click", function () { go(-1); });
+    box.querySelector(".fp-next").addEventListener("click", function () { go(1); });
+  });
+  var i = document.querySelector(".fp-find input");
+  if (i) {
+    var set = function () { i.placeholder = i.getAttribute((document.documentElement.getAttribute("data-lang") || document.body.getAttribute("data-lang")) === "en" ? "data-en" : "data-fa"); };
+    set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  }
+})();
+</script>"""
+
+
+def ab_strip():
+    """Preview only: jump between the two visual options (same content)."""
+    a, b = ("front.html", "front-b.html")
+    cur = THEME
+    return (f'<div class="fp-ab" translate="no"><span>{t("پیش‌نمایش: دو گزینه با محتوای یکسان", "Preview: two options, same content")}</span>'
+            f'<a href="{a}"{" class=\"on\"" if cur == "a" else ""}>{t("گزینه‌ی الف · تیره", "Option A · dark")}</a>'
+            f'<a href="{b}"{" class=\"on\"" if cur == "b" else ""}>{t("گزینه‌ی ب · روشن", "Option B · light")}</a></div>')
+
+
+
+def video_band(items):
+    """Preview only: where video would sit. No video exists yet, so the tiles are marked as a proposed placement."""
+    picks = [x for x in items if x["k"] == "story"][4:7]
+    tiles = "".join(
+        f'<a class="fv-tile" href="{esc(x["u"])}"><span class="fv-img">{cover(x)}<i class="fv-play" aria-hidden="true"></i></span>'
+        f'<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></a>' for x in picks)
+    return f"""
+    <section class="fp-sec fv" id="video">
+      <div class="fv-head"><h2>{t("ویدئو", "Video")}</h2>
+      <span class="fv-tag">{t("پیشنهادی · در حال توسعه", "Proposed · in development")}</span></div>
+      <p class="fv-note">{t("این بخش جایگاه ویدئوهای دیتومان را نشان می‌دهد. هنوز ویدئویی منتشر نشده و کاشی‌های زیر به گزارش مکتوب می‌روند.", "This band shows where Ditoman video would sit. No video has been published yet; the tiles below open the written reports.")}</p>
+      <div class="fv-grid">{tiles}</div>
+    </section>"""
+
+
+def tmn_band():
+    return f"""
+    <section class="fp-sec fo-tmn" id="tmn">
+      <div><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span>
+      <h2>{t("توکن TMN و وایت‌پیپر", "The TMN token and the whitepaper")}</h2>
+      <p>{t("قرارداد، واقعیت‌ها و افشای صادقانه", "Contract, facts and honest disclosure")}</p></div>
+      <div class="fo-tmn-a"><a href="tmn.html">{t("صفحه‌ی TMN", "TMN page")}</a>
+      <span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div>
+    </section>"""
+
+
+def footer_o():
+    """Six-column footer of section 35. Only pages that exist are linked; pages still waiting are marked."""
+    soon = lambda fa, en: f'<span class="fo-soon">{t(fa, en)}<em>{t("به‌زودی", "soon")}</em></span>'
+    link = lambda h, fa, en: f'<a href="{h}">{t(fa, en)}</a>'
+    ext = lambda h, fa, en: f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>'
+    cols = [
+        (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
+                              link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
+                              soon("ویدئو", "Video")]),
+        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("books.html", "کتابخانه", "Library"),
+                                link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌های زنده", "Live prices"),
+                                link("calendar.html", "تقویم بازار", "Market calendar")]),
+        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
+                                   soon("تبلیغات", "Advertising"), soon("همکاری", "Partnership")]),
+        (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
+                                      '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
+        (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"),
+                               link("classic.html#about", "درباره‌ی دیتومان", "About Ditoman") if LIVE else soon("درباره‌ی دیتومان", "About Ditoman"), soon("خط‌مشی تحریریه", "Editorial policy"), soon("تماس", "Contact")]),
+        (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
+                                   ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+                                   ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
+    ]
+    html_cols = "".join(f'<div class="fo-col"><h3>{t(*h)}</h3>{"".join(items)}</div>' for h, items in cols)
+    return f"""<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols">{html_cols}</div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>"""
+
+
+OBS = """
+@font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("fonts/poppins/Poppins-Medium.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("fonts/poppins/Poppins-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 700 900; font-display: swap; src: url("fonts/poppins/Poppins-Bold.woff") format("woff"); }
+
+/* ---------- Persian Obsidian ---------- */
+body[data-fp="o"] {
+  --ob: #090909; --paper: #F5EBE1; --line: #e2d5c5; --ink2: #5c5248; --saf: #FFD000; --grn: #239F40; --red: #C8102E;
+  --tq: #57D9C7; --lap: #192B78; --cop: #C44B27;
+  --en: "Poppins", "IRANYekanX Fa", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: var(--paper) !important; color: var(--ob);
+}
+/* header: black, flat menu, thin saffron line */
+body[data-fp="o"][data-fp][data-fp][data-fp] header { background: var(--ob) !important; border-bottom: 2px solid var(--saf) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header::before { display: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-family: "Marcellus", Georgia, serif !important; font-weight: 400 !important; font-size: 1.8rem; letter-spacing: 0.24em; color: #fff !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { color: #fff !important; font-weight: 800; font-size: 1.5rem; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { width: 48px !important; height: 48px !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { height: 78px; gap: 14px; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links { border-top: 1px solid rgba(255,255,255,0.14) !important; gap: clamp(16px, 2.6vw, 36px) !important; height: 46px !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; height: 46px !important; display: inline-flex !important; align-items: center;
+  color: #f1ece6 !important; -webkit-text-fill-color: currentColor !important; font-weight: 600 !important; font-size: 0.94rem !important; box-shadow: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a::before, body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a::after { display: none !important; content: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a:hover { color: var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a.active { color: var(--saf) !important; box-shadow: inset 0 -3px 0 var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .search-btn, body[data-fp="o"][data-fp][data-fp][data-fp] header .lang-btn, body[data-fp="o"][data-fp][data-fp][data-fp] header .menu-btn { background: transparent !important; border-color: rgba(255,255,255,0.4) !important; color: #fff !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .search-btn:hover, body[data-fp="o"][data-fp][data-fp][data-fp] header .lang-btn:hover { border-color: var(--saf) !important; color: var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .menu-bars i { background: #fff !important; }
+/* market strip: white, growth and fall keep their own colours */
+body[data-fp="o"] .tk { background: #fff; border-bottom: 1px solid var(--line); color: var(--ob); }
+body[data-fp="o"] .tk::before { background: linear-gradient(to right, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk::after { background: linear-gradient(to left, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk-item { color: var(--ob) !important; }
+body[data-fp="o"] .tk-item:hover { background: var(--paper); }
+body[data-fp="o"] .tk-item .tk-l, body[data-fp="o"] .tk-item small { color: var(--ink2); }
+body[data-fp="o"] .tk-item i.up { color: #0f7a3d; } body[data-fp="o"] .tk-item i.dn { color: var(--red); }
+body[data-fp="o"] .tk-head { color: var(--ob) !important; } body[data-fp="o"] .tk-all { color: var(--lap) !important; }
+/* page */
+body[data-fp="o"] .fp { color: var(--ob); padding-top: 28px; }
+body[data-fp="o"] .fp-meta { color: var(--ink2); }
+body[data-fp="o"] .fp-pill { border-radius: 2px; font-size: 0.72rem; padding: 2px 9px; }
+body[data-fp="o"] .fp-kicker { display: inline-block; align-self: flex-start; background: var(--saf); color: var(--ob); padding: 3px 12px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0; }
+/* lead */
+body[data-fp="o"] .fp-lead { gap: 34px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero { background: #fff; color: var(--ob) !important; border: 1px solid var(--line); border-radius: 4px; box-shadow: none; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero:hover { transform: none; box-shadow: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-hero-img { background: #fff; order: 0; }
+body[data-fp="o"] .fp-hero-body { padding: 34px 32px; gap: 14px; }
+body[data-fp="o"] .fp-hero-t { font-size: clamp(1.8rem, 3.1vw, 2.75rem); font-weight: 900; line-height: 1.42; }
+body[data-fp="o"] .fp-dek { color: #3b332c; font-size: 1.02rem; }
+body[data-fp="o"] .fp-cta { background: var(--saf); color: var(--ob); border-radius: 3px; padding: 10px 20px; }
+body[data-fp="o"] .fp-picks { background: none; border: 0; border-top: 3px solid var(--ob); border-radius: 0; padding: 14px 0 0; gap: 0; }
+body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
+body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+/* tools */
+body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
+body[data-fp="o"] .fp-tool:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-tool:hover { transform: none; box-shadow: inset 0 -3px 0 var(--saf); }
+body[data-fp="o"] .fp-tool svg { color: var(--ob); } body[data-fp="o"] .fp-tool small { color: var(--ink2); }
+/* section heads */
+body[data-fp="o"] .fp-sec { margin-top: 54px; }
+body[data-fp="o"] .fp-head { border-top: 3px solid var(--ob); padding-top: 12px; margin-bottom: 18px; }
+body[data-fp="o"] .fp-head h2 { font-size: 1.7rem; }
+body[data-fp="o"] .fp-head h2::before { width: 12px; height: 12px; border-radius: 0; background: var(--dk, var(--saf)); }
+body[data-fp="o"] .fp-more { color: var(--ob) !important; border-bottom: 2px solid var(--saf); padding-bottom: 2px; }
+body[data-fp="o"] .fp-more:hover { color: var(--lap) !important; }
+/* cards */
+body[data-fp="o"] .fp-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-card:hover { transform: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-arrow { background: var(--ob); border-color: var(--ob); color: #fff; }
+body[data-fp="o"] .fp-arrow:hover { background: var(--saf); border-color: var(--saf); color: var(--ob); }
+body[data-fp="o"] .fp-desk { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--dk); border-radius: 4px; padding: 22px 26px 26px; }
+body[data-fp="o"] .fp-desk .fp-head { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-desk .fp-row:first-child { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-nums { gap: 0; border-block: 1px solid var(--line); }
+body[data-fp="o"] .fp-num { background: none; color: var(--ob); border-radius: 0; border-inline-start: 1px solid var(--line); padding: 14px 18px; }
+body[data-fp="o"] .fp-num:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-num b { font-size: 1.6rem; } body[data-fp="o"] .fp-num-l, body[data-fp="o"] .fp-num-u { color: var(--ink2); }
+body[data-fp="o"] .fp-chg.up { color: #0f7a3d; } body[data-fp="o"] .fp-chg.dn { color: var(--red); }
+body[data-fp="o"] .fp-stamp { color: var(--ink2); } body[data-fp="o"] .fp-stamp a { color: var(--lap) !important; }
+/* Iran Navigator: light with lapis; the company block carries copper (industry) */
+body[data-fp="o"] .fp-nav { background: #fff; color: var(--ob); border: 1px solid var(--line); border-top: 4px solid var(--lap); border-radius: 4px; padding: 30px; }
+body[data-fp="o"] .fp-nav .fp-kicker { background: var(--lap); color: #fff; letter-spacing: 0.18em; font-size: 0.72rem; }
+body[data-fp="o"] .fp-nav h2 { color: var(--lap); font-size: clamp(1.7rem, 3vw, 2.4rem); }
+body[data-fp="o"] .fp-nav p { color: #3b332c; }
+body[data-fp="o"] .fp-find { border: 1px solid var(--lap); border-radius: 4px; padding: 4px; }
+body[data-fp="o"] .fp-find button { background: var(--lap); border-radius: 3px; }
+body[data-fp="o"] .fp-comp { background: var(--paper); color: var(--ob) !important; border-radius: 4px; border-inline-start: 5px solid var(--cop); }
+body[data-fp="o"] .fp-comp:hover { transform: none; background: #efe2d5; }
+body[data-fp="o"] .fp-comp small { color: var(--cop); } body[data-fp="o"] .fp-comp-b > span { color: var(--ink2); }
+body[data-fp="o"] .fp-comp img { border-radius: 3px; background: #fff; }
+body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
+body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
+body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
+body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
+body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
+body[data-fp="o"] .hub-hero p { color: #3b332c; }
+/* follow block above the footer */
+body[data-fp="o"] .jb-inline { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 4px !important; box-shadow: none !important; max-width: 1140px; }
+body[data-fp="o"] .jb-inline p { color: var(--ob) !important; } body[data-fp="o"] .jb-inline p small { color: var(--ink2) !important; }
+body[data-fp="o"] .jb-inline .ch { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ob) !important; border-radius: 4px !important; }
+
+/* more saffron and green in lines, numbers and buttons */
+body[data-fp="o"] .fp-hero-body { border-inline-start: 6px solid var(--saf); }
+body[data-fp="o"] .fp-picks { counter-reset: pick; }
+body[data-fp="o"] .fp-picks .fp-row { position: relative; counter-increment: pick; }
+body[data-fp="o"] .fp-picks .fp-thumb { position: relative; display: block; }
+body[data-fp="o"] .fp-picks .fp-thumb::after { content: counter(pick, persian); position: absolute; top: 0; inset-inline-start: 0; min-width: 26px; height: 26px; display: grid; place-items: center; background: var(--saf); color: var(--ob); font-weight: 900; font-size: 0.9rem; }
+html[data-lang="en"] body[data-fp="o"] .fp-picks .fp-thumb::after { content: counter(pick); }
+body[data-fp="o"] .fp-tool svg { color: var(--grn); }
+body[data-fp="o"] .fp-cta-g { background: var(--grn); color: #fff; }
+body[data-fp="o"] .fp-arrow:hover { background: var(--saf); }
+/* layout: three columns (technology) */
+.fp-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.fp-hls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; margin-top: 20px; border-top: 1px solid var(--line, #e2d5c5); }
+.fp-hl { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 2px; border-top: 3px solid var(--dk); margin-top: -1px; }
+.fp-hl .fp-t { font-size: 1rem; } .fp-hl:hover .fp-t { text-decoration: underline; text-decoration-color: var(--dk); text-underline-offset: 5px; }
+/* layout: one wide story (Lights On) */
+.fp-wide { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); background: #fff; border: 1px solid var(--line, #e2d5c5); border-radius: 4px; overflow: hidden; }
+.fp-wide:hover { border-color: #090909; }
+.fp-wide-body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 34px 36px; border-inline-start: 6px solid var(--dk); background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--dk) 7%, #fff)); }
+.fp-wide-t { font-size: clamp(1.6rem, 2.9vw, 2.5rem); font-weight: 900; line-height: 1.45; }
+html[data-lang="en"] .fp-wide-t { line-height: 1.16; }
+html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] body[data-fp="o"] .fv h2 .i-en { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+.fp-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+/* video: black, cinematic, marked as proposed */
+.fv { background: #090909; color: #fff; border-radius: 4px; padding: 30px 30px 34px; border-top: 4px solid #FFD000; }
+.fv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.fv h2 { font-size: 1.9rem; font-weight: 900; }
+.fv-tag { border: 1px solid #FFD000; color: #FFD000; font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 2px; }
+.fv-note { color: #b9b1a8; font-size: 0.9rem; margin: 8px 0 22px; max-width: 70ch; line-height: 1.9; }
+.fv-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; align-items: start; }
+.fv-tile { display: flex; flex-direction: column; gap: 10px; color: #fff !important; }
+.fv-img { position: relative; display: block; border-radius: 3px; overflow: hidden; }
+.fv-img img { opacity: 0.82; transition: opacity 0.2s ease; } .fv-tile:hover .fv-img img { opacity: 1; }
+.fv-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: #FFD000; display: grid; place-items: center; }
+.fv-play::before { content: ""; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #090909; margin-left: 5px; }
+.fv-tile .fp-t { font-size: 1.02rem; }
+@media (max-width: 960px) {
+  .fp-three, .fp-hls { grid-template-columns: minmax(0, 1fr); } .fp-three { gap: 14px; }
+  .fp-wide { grid-template-columns: minmax(0, 1fr); } .fp-wide-body { padding: 20px 18px 24px; border-inline-start-width: 5px; }
+  .fp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fv { padding: 22px 16px 24px; } .fv-grid { grid-template-columns: minmax(0, 1fr); } .fv-tile:nth-child(n+2) { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
+  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
+}
+
+/* one frame for every news card (3:2). A photo fills the frame around its focus point; a designed cover is shown whole.
+   The lead photo and the photo on the article page are never cropped. */
+.fp-card .fp-img, .fv-img, .fp-wide-img { aspect-ratio: 3 / 2; overflow: hidden; background: #efe4d6; }
+.fp-card .fp-img img, .fv-img img, .fp-wide-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.fp-card .fp-img img.ph, .fv-img img.ph, .fp-wide-img img.ph { object-fit: cover; object-position: 50% 35%; }
+.fp-thumb img.ph { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.fp-hero-img img.ph { height: auto !important; object-fit: contain; }
+body[data-fp="o"] .fp-three .fp-card .fp-img { aspect-ratio: auto; } body[data-fp="o"] .fp-wide-img { aspect-ratio: auto; min-height: 100%; }
+.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
+.fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
+.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
+body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
+.fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
+.fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
+body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-grid { align-items: start; }
+/* photo credits page */
+.pc { display: grid; gap: 14px; margin-top: 24px; }
+.pc-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; padding: 14px; align-items: start; }
+.pc-img img { border-radius: 3px; }
+.pc-title { font-weight: 800; font-size: 1.08rem; color: #090909 !important; } .pc-body p { color: #3b332c; margin: 6px 0 10px; line-height: 1.9; }
+.pc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.pc dt { font-size: 0.72rem; color: #7d7268; } .pc dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: #090909; overflow-wrap: anywhere; }
+.pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* TMN: black and turquoise */
+.fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
+.fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
+.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; } .fo-tmn p { color: #c9c2ba; }
+.fo-tmn-a { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .fo-tmn-a a { display: inline-block; }
+.fo-tmn-a a { border: 1px solid #57D9C7; color: #57D9C7 !important; padding: 9px 18px; border-radius: 3px; font-weight: 700; }
+.fo-tmn-a a:hover { background: #57D9C7; color: #090909 !important; }
+/* footer */
+footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
+footer.fo::before { display: none; }
+.fo-in { max-width: 1180px; margin: 0 auto; padding: 38px 20px 30px; }
+.fo-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+.fo-brand { font-family: "Marcellus", Georgia, serif !important; font-size: 1.7rem; letter-spacing: 0.26em; color: #fff; direction: ltr; }
+.fo-tag { color: #57D9C7; font-size: 0.86rem; letter-spacing: 0.08em; direction: ltr; }
+.fo-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 20px; padding: 26px 0; }
+.fo-col h3 { color: #fff; font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #FFD000; display: inline-block; }
+.fo-col a, .fo-soon { display: block; color: #cfc8c0 !important; font-size: 0.9rem; padding: 4px 0; }
+.fo-col a:hover { color: #FFD000 !important; }
+.fo-soon { color: #8b837a !important; display: flex; align-items: center; gap: 8px; } .fo-wp { display: block; } .fo-tmn-a .fo-wp { display: inline-block; }
+.fo-base, .fo-tag, .fo-brand { font-family: "Poppins", sans-serif; unicode-bidi: isolate; } .fo-brand { font-family: "Marcellus", Georgia, serif; }
+.fo-soon em { font-style: normal; font-size: 0.68rem; border: 1px solid #5d564e; border-radius: 2px; padding: 0 5px; color: #a39a90; }
+.fp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fo-base { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; font-size: 0.8rem; color: #8b837a; direction: ltr; text-align: center; }
+/* English headlines in Marcellus, interface in Poppins */
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t .i-en, html[data-lang="en"] body[data-fp="o"] .fp-head h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-nav h2 .i-en, html[data-lang="en"] body[data-fp="o"] .hub-hero h1 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-picks-h .i-en, html[data-lang="en"] body[data-fp="o"] .fo-tmn h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t .i-en { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t { line-height: 1.14; font-size: clamp(2rem, 3.4vw, 3rem); }
+html[data-lang="en"] body[data-fp="o"] .fp-head h2 { font-size: 1.9rem; }
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-height: 1.22; }
+@media (max-width: 960px) {
+  /* phones: the logo with the two names stacked beside it, so the larger name still fits on one line with the buttons */
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { display: grid; grid-template-columns: auto auto; grid-template-areas: "logo en" "logo fa"; column-gap: 10px; row-gap: 0; align-items: center; height: auto; direction: ltr; margin: 0 !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { grid-area: logo; width: 40px !important; height: 40px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { grid-area: en; font-size: 1.38rem; letter-spacing: 0.18em; line-height: 1.15; align-self: end; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { grid-area: fa; font-size: 0.86rem; line-height: 1.3; text-align: left; align-self: start; opacity: 0.9; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { display: block !important; }
+  html[data-lang-lock="en"] body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { grid-template-areas: "logo en"; }
+  html[data-lang-lock="en"] body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { align-self: center; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav, body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav { padding-top: 6px !important; row-gap: 4px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav > .nav-links { padding: 0 2px !important; gap: 22px !important; height: 40px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a { height: 40px !important; font-size: 0.9rem !important; }
+  body[data-fp="o"] .fp { padding-top: 16px; }
+  body[data-fp="o"] .fp-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body[data-fp="o"] .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  body[data-fp="o"] .fp-hero-body { padding: 20px 18px 24px; }
+  body[data-fp="o"] .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-fp="o"] .fp-tool:nth-child(3) { border-inline-start: 0; }
+  body[data-fp="o"] .fp-tool:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-num:nth-child(3) { border-inline-start: 0; } body[data-fp="o"] .fp-num:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-desk, body[data-fp="o"] .fp-nav { padding: 18px 16px; }
+  .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fo-tmn { padding: 20px 18px; }
+}
+@media (max-width: 380px) {
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-size: 1.1rem; letter-spacing: 0.12em; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { font-size: 0.76rem; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { width: 34px !important; height: 34px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { column-gap: 8px; }
+}
+@media (max-width: 420px) { body[data-fp="o"] .fp-num { padding: 12px 10px; } body[data-fp="o"] .fp-num b { font-size: 1.22rem; } }
+"""
+
+def shell(name, title_fa, title_en, desc_fa, body, active=None):
+    """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
+    d = (ROOT / "posts.html").read_text(encoding="utf-8")
+    hd = d[:d.index("</head>")]
+    hd = re.sub(r"<title>.*?</title>", f"<title>{title_fa}</title>", hd, flags=re.S)
+    hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc_fa)}"', hd)
+    hd = re.sub(r"<!-- hreflang:start -->.*?<!-- hreflang:end -->", "", hd, flags=re.S)
+    hd = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "", hd, flags=re.S)
+    hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
+    hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
+    hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
+    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n'
+    header = re.search(r"<header>.*?</header>", d, re.S).group(0)
+    links = "\n".join(f'        <a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in MENU)
+    header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + links + m.group(2), header, count=1, flags=re.S)
+    footer = footer_o() if THEME == "o" else re.search(r"<footer>.*?</footer>", d, re.S).group(0)
+    tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
+    body_open = re.search(r"<body[^>]*>", d).group(0).replace(">", f' data-fp="{THEME}">', 1)
+    note = ("<!-- This page is generated by scripts/build_front.py --live (run automatically after scripts/build_search.py). "
+            "Do not edit it by hand. New reports are added to the stories section of classic.html, which the tools read. -->\n")
+    hd = hd.replace("<head>", "<head>\n" + note, 1) if LIVE else hd
+    return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
+
+
+def credits_page(items):
+    by_slug = {x["u"][:-5]: x for x in items}
+    kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related")}
+    rows = []
+    for slug, ph in PHOTOS.items():
+        x = by_slug.get(slug)
+        if not x:
+            continue
+        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph["licence_url"] else keep(ph["licence"])
+        rows.append(
+            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
+            f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
+            f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
+            f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
+            f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
+            f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
+            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
+            f'<div><dt>{t("منبع", "Source")}</dt><dd><a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{keep("Wikimedia Commons")}</a></dd></div>'
+            f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{t("۲ دسامبر ۲۰۲۶", "2 Dec 2026")}</dd></div></dl></div></div>')
+    body = f"""
+    <section class="hub-hero" style="--dk:#090909">
+      <h1>{t("منابع تصاویر", "Photo credits")}</h1>
+      <p>{t("هر گزارش دو تصویر دارد: کاور طراحی‌شده برای شبکه‌های اجتماعی و یک عکس بدون نوشته برای سایت. این صفحه منبع، صاحب اثر و مجوز هر عکس را نشان می‌دهد. «واقعی» یعنی عکس خودِ موضوع گزارش، «آرشیوی» یعنی عکس واقعی ولی قدیمی‌تر از همان موضوع، و «مرتبط» یعنی عکسی واقعی که فقط موضوع را نشان می‌دهد.",
+              "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
+    </section>
+    <section class="pc">{''.join(rows)}</section>"""
+    return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body)
+
+
+def front(items):
+    feed = [x for x in items if x["desk"] not in ("library",)]
+    lead_pool = [x for x in feed if x["k"] == "story"]
+    h1 = f'<h1 class="fp-sr">{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده", "Ditoman: economy, technology and opportunity in Iran and the world, made simple")}</h1>'
+    body = (h1 + ("" if THEME == "o" else ab_strip()) + lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
+            + desk_band("technology", feed, 6, layout="grid3" if THEME == "o" else "split")
+            + (video_band(feed) if THEME == "o" and not LIVE else "")
+            + desk_band("lights", feed, 6 if THEME != "o" else 5, layout="feature" if THEME == "o" else "split") + learn_library(items)
+            + (tmn_band() if THEME == "o" else ""))
+    return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
+                 "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
+                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
+
+
+def hub(key, items):
+    d = DESKS[key]
+    mine = [x for x in items if x["desk"] == key]
+    extra = ""
+    if key == "markets":
+        extra = tools() + f'<section class="fp-sec fp-desk" style="--dk:{d["color"]}">{market_numbers()}</section>'
+    grid = "".join(card(x) for x in mine)
+    body = f"""
+    <section class="hub-hero" style="--dk:{d['color']}">
+      <h1>{t(d['fa'], d['en'])}</h1>
+      <p>{t(d['sub']['fa'], d['sub']['en'])}</p>
+    </section>{extra}
+    <section class="hub-grid">{grid}</section>"""
+    return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"]["fa"], body, active=key)
+
+
+def keep_classic():
+    """Before the front page replaces it, the earlier homepage is kept whole at classic.html (not indexed),
+    so its sections (about, story, token, roadmap, questions, whitepaper) stay reachable."""
+    target = ROOT / "classic.html"
+    old = (ROOT / "index.html").read_text(encoding="utf-8")
+    if target.exists() or 'data-fp="o"' in old:
+        return
+    old = re.sub(r'\s*<meta name="robots"[^>]*>', "", old)
+    old = old.replace("<head>", '<head>\n  <meta name="robots" content="noindex, follow" />', 1)
+    target.write_text(old, encoding="utf-8")
+
+
+def main():
+    items = load()
+    home = "index.html" if LIVE else "front.html"
+    if LIVE:
+        keep_classic()
+    pages = {home: front(items)}
+    en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
+    for k in ("markets", "technology", "lights"):
+        pages[DESKS[k]["href"]] = hub(k, items)
+        en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
+    pages["photo-credits.html"] = credits_page(items)
+    en_titles["photo-credits.html"] = "Photo credits | Ditoman"
+    import build_en_pages as E
+    names = {p.name for p in ROOT.glob("*.html")} | set(pages)
+    for name, src in pages.items():
+        if LIVE:
+            src = E.put_hreflang(src, name)
+        (ROOT / name).write_text(src, encoding="utf-8")
+        en = E.make_en(src, name, names)
+        en = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_titles[name], quote=False)}</title>", en, count=1, flags=re.S)
+        (ROOT / name.replace(".html", ".en.html")).write_text(en, encoding="utf-8")
+    if LIVE:   # canonical, social tags and structured data, exactly as the SEO tool writes them for every page
+        import build_seo
+        sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
+        import hl
+        for name in pages:
+            for f in (ROOT / name, ROOT / name.replace(".html", ".en.html")):
+                f.write_text(hl.put(f.read_text(encoding="utf-8"), f.name), encoding="utf-8")   # every language this page exists in
+                build_seo.process(f)
+    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
+    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
+
+
+if __name__ == "__main__":
+    main()

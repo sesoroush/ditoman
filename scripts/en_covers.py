@@ -33,7 +33,7 @@ def clean(s):
 
 
 def index_cards():
-    s = (ROOT / "index.html").read_text(encoding="utf-8")
+    s = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
     a = s.index('id="stories"')
     sec = s[a:s.index("</section>", a)]
     out = {}
