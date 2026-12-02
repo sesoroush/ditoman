@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Atlas of AI | خلاصه کتاب اطلس هوش مصنوعی | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Atlas of AI نوشته‌ی کیت کرافورد (۲۰۲۱): معدن، انرژی، کار انسانی، داده، طبقه‌بندی و قدرت؛ ده درس درباره‌ی اقتصاد واقعی هوش مصنوعی. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-atlas-of-ai.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-atlas-of-ai.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-atlas-of-ai.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-atlas-of-ai.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book Summary: Atlas of AI | خلاصه کتاب اطلس هوش مصنوعی | Ditoman" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از Atlas of AI نوشته‌ی کیت کرافورد (۲۰۲۱): معدن، انرژی، کار انسانی، داده، طبقه‌بندی و قدرت؛ ده درس درباره‌ی اقتصاد واقعی هوش مصنوعی. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-atlas-of-ai.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-atlas-of-ai/card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-atlas-of-ai.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-atlas-of-ai.html",
+   "headline": "Book Summary: Atlas of AI | خلاصه کتاب اطلس هوش مصنوعی",
+   "description": "خلاصه و تحلیل دیتومان از Atlas of AI نوشته‌ی کیت کرافورد (۲۰۲۱): معدن، انرژی، کار انسانی، داده، طبقه‌بندی و قدرت؛ ده درس درباره‌ی اقتصاد واقعی هوش مصنوعی. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-atlas-of-ai/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Book Summary: Atlas of AI | خلاصه کتاب اطلس هوش مصنوعی",
+     "item": "https://ditoman.com/book-atlas-of-ai.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-atlas-of-ai/card.webp" srcset="social/book-atlas-of-ai/card.webp 900w, social/book-atlas-of-ai/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Atlas of AI" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-atlas-of-ai/en-card.webp" srcset="social/book-atlas-of-ai/en-card.webp 900w, social/book-atlas-of-ai/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Atlas of AI" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «اطلس هوش مصنوعی»؛ ده درس درباره‌ی هزینه‌ی واقعی هوش مصنوعی</h1>
+<h1 lang="en">Book summary: Atlas of AI, ten lessons on what artificial intelligence really costs</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کیت کرافورد هوش مصنوعی را از معدن لیتیوم تا مرکز داده دنبال می‌کند و نشان می‌دهد پشت هر پاسخِ به‌ظاهر رایگان، زمین، انرژی، کار انسانی و داده‌ی کسی ایستاده است.</p>
+<p class="subtitle" lang="en">Kate Crawford follows AI from the lithium mine to the data centre, showing that behind every seemingly free answer stand land, energy, human labour and somebody's data.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۲۱</b><b lang="en">2021</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۶ لایه</b><b lang="en">6 layers</b><span lang="fa">از معدن تا قدرت</span><span lang="en">from the mine to power</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence</td></tr><tr><td>ترجمه‌ی عنوان</td><td>اطلس هوش مصنوعی؛ قدرت، سیاست و هزینه‌های سیاره‌ای هوش مصنوعی</td></tr><tr><td>نویسنده</td><td>کیت کرافورد، پژوهشگر پیامدهای اجتماعی هوش مصنوعی</td></tr><tr><td>ناشر</td><td>انتشارات دانشگاه ییل</td></tr><tr><td>انتشار</td><td>آوریل ۲۰۲۱</td></tr><tr><td>موضوع</td><td>هوش مصنوعی به‌عنوان یک صنعت مادی: معدن، انرژی، کار انسانی، داده و قدرت</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> هوش مصنوعی نه مصنوعی است و نه هوشمند؛ یک صنعت استخراجی است که از زمین، انرژی، کار انسانی و داده‌ی مردم تغذیه می‌کند، و هزینه‌هایش فقط چون نامرئی‌اند به نظر صفر می‌رسند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر (انتشارات دانشگاه ییل)، سخنرانی‌ها و گفت‌وگوهای منتشرشده‌ی نویسنده و چند نقد جدی بر کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>کیت کرافورد استاد پژوهشی دانشگاه کالیفرنیای جنوبی و پژوهشگر ارشد مایکروسافت ریسرچ است. او را بیشتر به‌عنوان کسی می‌شناسند که به جای بحث درباره‌ی «آیا هوش مصنوعی آگاه می‌شود؟»، می‌پرسد «این سیستم از چه ساخته شده و چه کسی هزینه‌اش را می‌دهد؟»</p>
+<p>کرافورد همراه ولادان یولر سازنده‌ی اثر Calculating Empires هم هست؛ همان نقشه‌ی ۲۴ متری که در نوامبر ۲۰۲۶ جایزه‌ی طلای لومن را گرفت. کتاب و آن اثر دو شکل از یک پروژه‌ی فکری‌اند.</p>
+<p>سراغ این کتاب رفتیم چون در گفت‌وگوی روزمره درباره‌ی هوش مصنوعی، تقریباً همیشه یک طرف ماجرا غایب است: هزینه. نه هزینه‌ی اشتراک ماهانه، بلکه هزینه‌ی واقعیِ ساختن و نگه داشتن این سیستم‌ها.</p>
+<p>برای کسی که می‌خواهد اقتصاد این صنعت را بفهمد، این کتاب از هر گزارش بازاری مفیدتر است، چون زنجیره‌ی تأمین را نشان می‌دهد نه قیمت سهم را.</p>
+<h3><span class="check-number">3.</span> ده درس درباره‌ی هزینه‌ی واقعی هوش مصنوعی</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی استدلال اصلی کتاب است، نه نقل مستقیم از آن. این بخش استدلال نویسنده را گزارش می‌کند؛ نقدها و نگاه دیتومان در بخش‌های جداگانه آمده است.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. هوش مصنوعی از خاک شروع می‌شود</strong></p>
+<p>کتاب با یک سفر میدانی شروع می‌شود: معدن. لیتیوم، کبالت، نیکل، عناصر کمیاب خاکی.</p>
+<p>استدلال کرافورد این است که هر لایه‌ی این صنعت در نهایت به استخراج مواد از زمین می‌رسد. گوشی، باتری، سرور و تراشه همه از همان‌جا می‌آیند.</p>
+<p><strong>نکته‌ی درس:</strong> هوش مصنوعی «ابری» نیست. ابر، ساختمان است؛ و ساختمان از فلز ساخته می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. محاسبه یعنی انرژی</strong></p>
+<p>مرکز داده برق می‌خورد و گرما تولید می‌کند. خنک کردنش هم دوباره برق و گاهی آب می‌خواهد.</p>
+<p>کرافورد می‌گوید وقتی هزینه‌ی انرژیِ آموزش و اجرای مدل‌ها را حساب کنیم، تصویر «محاسبات ارزان» به هم می‌ریزد. انرژی ارزان نیست؛ فقط در صورت‌حساب کاربر دیده نمی‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> برای کشوری که شبکه‌ی برقش تحت فشار است، این درس صرفاً فلسفی نیست. انتخاب میان مرکز داده و صنعت دیگر، یک انتخاب انرژی است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. پشت هر مدل، کار انسانی نامرئی است</strong></p>
+<p>مدل‌ها خودشان یاد نمی‌گیرند. کسی باید داده را برچسب بزند، خروجی را ارزیابی کند و محتوای آسیب‌زا را فیلتر کند.</p>
+<p>بخش بزرگی از این کار با دستمزد پایین و در کشورهایی انجام می‌شود که در روایت رسمیِ این صنعت نامی از آن‌ها نیست.</p>
+<p><strong>نکته‌ی درس:</strong> «خودکار» معمولاً یعنی کارِ کسی جای دیگری انجام می‌شود، نه اینکه کاری انجام نمی‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. داده، منبع طبیعی نیست</strong></p>
+<p>در این صنعت رسم شده که داده را مثل نفت ببینند: چیزی که «آنجاست» و باید استخراج شود.</p>
+<p>کرافورد این استعاره را رد می‌کند. داده، رفتار آدم‌هاست؛ عکس، صدا، متن و حرکت کسانی که معمولاً نمی‌دانستند قرار است ماده‌ی خام شوند.</p>
+<p><strong>نکته‌ی درس:</strong> تفاوت میان «پیدا کردن» و «برداشتن» تفاوت کوچکی نیست؛ همان تفاوتِ اکتشاف و تصاحب است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. طبقه‌بندی یک عمل سیاسی است</strong></p>
+<p>هر سیستم هوش مصنوعی باید جهان را دسته‌بندی کند: این چهره، آن شیء، این احساس.</p>
+<p>کرافورد نشان می‌دهد دسته‌بندی هیچ‌وقت خنثی نیست. انتخاب دسته‌ها یعنی انتخاب اینکه چه چیزی دیده شود و چه چیزی نادیده بماند، و آن انتخاب را گروه کوچکی انجام می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> خطای یک مدل همیشه خطای فنی نیست؛ گاهی خطای فهرستِ دسته‌هاست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. ادعای تشخیص احساس، پایه‌ی علمی محکمی ندارد</strong></p>
+<p>یکی از تندترین بخش‌های کتاب درباره‌ی سیستم‌هایی است که ادعا می‌کنند از چهره، احساس یا صداقت آدم را می‌خوانند.</p>
+<p>استدلال کرافورد این است که این ادعا بر فرض‌های قدیمی و مورد مناقشه‌ای بنا شده و با این حال در استخدام، بیمه و امنیت فروخته می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از خرید هر سامانه‌ای، بپرسید ادعایش بر کدام پژوهش ایستاده و آن پژوهش چقدر محل اختلاف است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. دولت و صنعت جدا نیستند</strong></p>
+<p>کرافورد ریشه‌ی بسیاری از این فناوری‌ها را در بودجه‌ها و نیازهای نظامی و امنیتی دنبال می‌کند.</p>
+<p>به نظر او مرز میان کاربرد تجاری و کاربرد حکومتی در عمل باریک است و ابزارها به‌راحتی از یک طرف به طرف دیگر می‌روند.</p>
+<p><strong>نکته‌ی درس:</strong> یک ابزار با کاربرد دوگانه، فقط به نیت سازنده‌اش محدود نمی‌ماند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. تمرکز قدرت، مسئله‌ی اصلی است</strong></p>
+<p>ساختن مدل بزرگ نیازمند سرمایه، تراشه، انرژی و داده‌ای است که فقط تعداد کمی شرکت دارند.</p>
+<p>نتیجه این است که تصمیم درباره‌ی مسیر این فناوری در دست همان تعداد کم می‌ماند، حتی وقتی اثرش جهانی است.</p>
+<p><strong>نکته‌ی درس:</strong> پرسش «چه کسی مالک است؟» در این صنعت مهم‌تر از پرسش «چه چیزی ممکن است؟»</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. استعاره‌ها ما را گمراه می‌کنند</strong></p>
+<p>«یادگیری»، «شبکه‌ی عصبی»، «هوش»، «ابر». کرافورد می‌گوید این واژه‌ها سیستم را شبیه موجود زنده یا پدیده‌ی طبیعی نشان می‌دهند، در حالی که یک زیرساخت صنعتی است.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی کسی می‌گوید «الگوریتم تصمیم گرفت»، بپرسید دقیقاً چه کسی آن الگوریتم را ساخت و چه کسی آن را به کار گرفت.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. اطلس، یعنی نقشه، نه پیش‌بینی</strong></p>
+<p>عنوان کتاب تصادفی نیست. اطلس مجموعه‌ای از نقشه‌هاست، و نقشه برای جهت‌یابی است نه برای پیشگویی.</p>
+<p>کرافورد پیش‌بینی نمی‌کند که هوش مصنوعی ما را نجات می‌دهد یا نابود می‌کند. می‌گوید اول باید بدانیم کجا ایستاده‌ایم.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از اینکه بپرسید این فناوری کجا می‌رود، بپرسید از کجا آمده است.</p>
+<h3><span class="check-number">4.</span> نقدهایی که به کتاب وارد شده</h3>
+<p>این کتاب بی‌منتقد نیست و صادقانه‌تر است که نقدها را هم بگوییم.</p>
+<p>نخست، برخی منتقدان می‌گویند کتاب بیشتر نقد است تا راه‌حل؛ مسئله را خوب می‌شکافد اما کمتر می‌گوید چه باید کرد.</p>
+<p>دوم، گروهی معتقدند تمرکز بر هزینه‌ها باعث می‌شود منافع واقعی این فناوری در پزشکی، ترجمه، دسترس‌پذیری و پژوهش کم‌رنگ شود.</p>
+<p>سوم، بعضی ارقام و مثال‌های کتاب مربوط به سال‌های پیش از انتشار است و این صنعت از ۲۰۲۱ تا امروز خیلی تغییر کرده؛ هم در مقیاس و هم در بازده انرژی.</p>
+<h3><span class="check-number">5.</span> نگاه دیتومان</h3>
+<p>ارزش این کتاب برای ما در یک چیز است: زنجیره.</p>
+<p>ما معمولاً هوش مصنوعی را از نقطه‌ی مصرف می‌بینیم؛ یک جعبه‌ی متن که جواب می‌دهد. کرافورد همان جعبه را باز می‌کند و شش لایه زیرش نشان می‌دهد: معدن، انرژی، کار، داده، طبقه‌بندی و قدرت.</p>
+<p>برای کسی که دنبال فرصت اقتصادی است، این نگاه عملی‌تر از هر فهرست سهام است. چون فرصت، معمولاً در لایه‌های میانی زنجیره است، نه در محصول نهایی. برق، خنک‌کننده، تجهیزات، آموزش، و خدمات تخصصی، همه حلقه‌هایی‌اند که رقابت در آن‌ها به اندازه‌ی ساختن مدل پایه سنگین نیست.</p>
+<p>یک نکته‌ی محلی هم هست. وقتی لایه‌ی انرژی را جدی بگیریم، معلوم می‌شود مرکز داده برای کشوری با شبکه‌ی برق تحت فشار، یک تصمیم ساده نیست. این را در گزارش یک قرن برق در ایران مفصل بررسی کرده‌ایم.</p>
+<p>و در نهایت، درس روش‌شناختیِ کتاب از محتوایش هم ارزشمندتر است: وقتی چیزی رایگان یا خودکار به نظر می‌رسد، هزینه‌اش حذف نشده؛ فقط جابه‌جا شده. پیدا کردن اینکه کجا رفته، همان کاری است که یک تحلیلگر خوب انجام می‌دهد.</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="calculating-empires-technology-power.html">۵۰۰ سال فناوری، ثروت و قدرت روی یک دیوار</a></li><li><a href="book-power-and-progress.html">خلاصه کتاب «قدرت و پیشرفت»</a></li><li><a href="book-the-age-of-surveillance-capitalism.html">خلاصه کتاب «عصر سرمایه‌داری نظارتی»</a></li><li><a href="ai-infrastructure.html">انویدیای بعدی کدام است؟</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://yalebooks.yale.edu/book/9780300264630/atlas-of-ai/" target="_blank" rel="noopener">Yale University Press: Atlas of AI (publisher page)</a></li><li><a href="https://katecrawford.net/atlas" target="_blank" rel="noopener">Kate Crawford: Atlas of AI (author's page)</a></li><li><a href="https://anatomyof.ai/" target="_blank" rel="noopener">Anatomy of an AI System, Crawford and Joler</a></li><li><a href="https://calculatingempires.net/info" target="_blank" rel="noopener">Calculating Empires: official project page</a></li><li><a href="https://www.nature.com/articles/d41586-021-01170-0" target="_blank" rel="noopener">Nature: review of Atlas of AI</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۱ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Detail</th><th>Description</th></tr><tr><td>Title</td><td>Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence</td></tr><tr><td>Author</td><td>Kate Crawford, researcher on the social consequences of AI</td></tr><tr><td>Publisher</td><td>Yale University Press</td></tr><tr><td>Published</td><td>April 2021</td></tr><tr><td>Subject</td><td>AI as a material industry: mining, energy, human labour, data and power</td></tr></table></div>
+<p><strong>The core idea in one sentence:</strong> AI is neither artificial nor intelligent; it is an extractive industry that feeds on land, energy, human labour and other people's data, and its costs look like zero only because they are invisible.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description (Yale University Press), the author's published talks and interviews, and several serious reviews. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it up</h3>
+<p>Kate Crawford is a research professor at the University of Southern California and a senior principal researcher at Microsoft Research. She is best known for refusing the usual question, "will AI become conscious?", and asking instead: what is this system made of, and who pays for it?</p>
+<p>With Vladan Joler, Crawford also made Calculating Empires, the 24-metre map that won the Lumen Prize Gold in November 2026. The book and that work are two forms of one intellectual project.</p>
+<p>We picked it up because one side of the AI conversation is almost always missing: cost. Not the monthly subscription, but the real cost of building and running these systems.</p>
+<p>For anyone trying to understand the economics of this industry, the book is more useful than a market report, because it shows the supply chain rather than the share price.</p>
+<h3><span class="check-number">3.</span> Ten lessons on what AI really costs</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's central argument, not direct quotation. This section reports the author's argument; criticisms and Ditoman's own view are in separate sections.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. AI starts in the ground</strong></p>
+<p>The book opens with a field trip to a mine: lithium, cobalt, nickel, rare earth elements.</p>
+<p>Crawford's argument is that every layer of this industry eventually reaches down to material pulled out of the earth. The phone, the battery, the server and the chip all come from there.</p>
+<p><strong>The point:</strong> AI is not in a cloud. The cloud is a building, and buildings are made of metal.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Computation means energy</strong></p>
+<p>A data centre draws power and produces heat. Cooling it draws more power, and sometimes water.</p>
+<p>Crawford argues that once you count the energy cost of training and running models, the picture of "cheap computation" falls apart. Energy is not cheap; it simply does not appear on the user's bill.</p>
+<p><strong>The point:</strong> for a country whose electricity grid is under strain this is not a philosophical lesson. Choosing a data centre over another industry is an energy choice.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Invisible human labour sits behind every model</strong></p>
+<p>Models do not teach themselves. Somebody labels the data, rates the output and filters the harmful material.</p>
+<p>Much of that work is low paid and done in countries that do not appear in the industry's official story.</p>
+<p><strong>The point:</strong> "automated" usually means someone else's work happens somewhere else, not that no work happens.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Data is not a natural resource</strong></p>
+<p>The industry habitually treats data like oil: something that is simply there, waiting to be extracted.</p>
+<p>Crawford rejects the metaphor. Data is people's behaviour: the photos, voices, texts and movements of people who mostly did not know they were becoming raw material.</p>
+<p><strong>The point:</strong> the difference between finding and taking is not a small one. It is the difference between discovery and appropriation.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Classification is a political act</strong></p>
+<p>Every AI system has to sort the world into categories: this face, that object, this emotion.</p>
+<p>Crawford shows that classification is never neutral. Choosing the categories means choosing what gets seen and what stays invisible, and a small group makes that choice.</p>
+<p><strong>The point:</strong> a model's error is not always technical. Sometimes the error is in the list of categories.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Emotion detection rests on contested science</strong></p>
+<p>One of the book's sharpest sections concerns systems that claim to read emotion, or honesty, from a face.</p>
+<p>Crawford argues the claim is built on old and disputed assumptions, and is nonetheless sold into hiring, insurance and security.</p>
+<p><strong>The point:</strong> before buying any such system, ask which research it stands on and how contested that research is.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. The state and the industry are not separate</strong></p>
+<p>Crawford traces many of these technologies back to military and security budgets and requirements.</p>
+<p>In her account, the line between commercial and governmental use is thin in practice, and tools cross it easily in both directions.</p>
+<p><strong>The point:</strong> a dual-use tool does not stay inside its maker's intentions.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Concentration of power is the real issue</strong></p>
+<p>Building a large model requires capital, chips, energy and data that only a handful of companies hold.</p>
+<p>The result is that decisions about where this technology goes stay with that handful, even when the effects are global.</p>
+<p><strong>The point:</strong> in this industry, "who owns it?" matters more than "what is possible?"</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. The metaphors mislead us</strong></p>
+<p>"Learning", "neural network", "intelligence", "cloud". Crawford argues these words make the system look like a living thing or a natural phenomenon, when it is industrial infrastructure.</p>
+<p><strong>The point:</strong> when someone says "the algorithm decided", ask exactly who built that algorithm and who deployed it.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. An atlas is a map, not a prophecy</strong></p>
+<p>The title is not accidental. An atlas is a set of maps, and maps are for orientation, not prediction.</p>
+<p>Crawford does not forecast that AI will save us or destroy us. She argues that first we need to know where we are standing.</p>
+<p><strong>The point:</strong> before asking where this technology is going, ask where it came from.</p>
+<h3><span class="check-number">4.</span> The criticisms the book has drawn</h3>
+<p>The book is not above criticism and it is more honest to name those too.</p>
+<p>First, some reviewers say it is stronger as critique than as remedy: it opens the problem well but says less about what to do.</p>
+<p>Second, some argue that the focus on costs leaves the genuine benefits, in medicine, translation, accessibility and research, underweighted.</p>
+<p>Third, some figures and examples predate publication, and the industry has changed a great deal since 2021, both in scale and in energy efficiency.</p>
+<h3><span class="check-number">5.</span> Ditoman's view</h3>
+<p>The value of this book, for us, is one word: chain.</p>
+<p>We usually see AI from the point of consumption: a text box that answers. Crawford opens that box and shows six layers underneath it: mining, energy, labour, data, classification and power.</p>
+<p>For anyone looking for economic opportunity, that view is more practical than any stock list, because opportunity usually sits in the middle of the chain rather than in the final product. Power, cooling, equipment, training and specialist services are all links where the competition is lighter than it is in building a frontier model.</p>
+<p>There is a local point too. Take the energy layer seriously and it becomes clear that a data centre is not a simple decision for a country whose grid is already strained. We went through this at length in our report on a century of <a class="xl" href="iran-electricity-century.en.html">electricity in Iran</a>.</p>
+<p>And in the end the book's methodological lesson is worth more than its content: when something looks free or automatic, the cost has not been removed. It has been moved. Finding where it went is exactly what a good analyst does.</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="calculating-empires-technology-power.html">500 years of technology, wealth and power on one wall</a></li><li><a href="book-power-and-progress.html">Book summary: Power and Progress</a></li><li><a href="book-the-age-of-surveillance-capitalism.html">Book summary: The Age of Surveillance Capitalism</a></li><li><a href="ai-infrastructure.html">Who is the next Nvidia?</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://yalebooks.yale.edu/book/9780300264630/atlas-of-ai/" target="_blank" rel="noopener">Yale University Press: Atlas of AI (publisher page)</a></li><li><a href="https://katecrawford.net/atlas" target="_blank" rel="noopener">Kate Crawford: Atlas of AI (author's page)</a></li><li><a href="https://anatomyof.ai/" target="_blank" rel="noopener">Anatomy of an AI System, Crawford and Joler</a></li><li><a href="https://calculatingempires.net/info" target="_blank" rel="noopener">Calculating Empires: official project page</a></li><li><a href="https://www.nature.com/articles/d41586-021-01170-0" target="_blank" rel="noopener">Nature: review of Atlas of AI</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
