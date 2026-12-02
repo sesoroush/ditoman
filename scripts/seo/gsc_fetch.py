@@ -1,4 +1,4 @@
-"""Fetch Google Search Console data for ditoman.com into data/seo/gsc/.
+"""Fetch Google Search Console and Google Analytics 4 data for ditoman.com into data/seo/gsc/.
 
 Runs in .github/workflows/gsc.yml with a read-only service account whose JSON key is the
 repository secret GSC_SERVICE_ACCOUNT. The service account is added in Search Console as a
@@ -23,7 +23,8 @@ KEY_PAGES = ["", "books.html", "learn.html", "companies.html", "iran.html", "pri
 def session():
     info = json.loads(os.environ["GSC_SERVICE_ACCOUNT"])
     cred = service_account.Credentials.from_service_account_info(
-        info, scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+        info, scopes=["https://www.googleapis.com/auth/webmasters.readonly",
+                      "https://www.googleapis.com/auth/analytics.readonly"])
     cred.refresh(Request())
     s = requests.Session(); s.headers["Authorization"] = "Bearer " + cred.token
     return s
@@ -34,6 +35,40 @@ def query(s, start, end, dims, limit=250):
     r.raise_for_status()
     return [{**dict(zip(dims, row.get("keys", []))), "clicks": row["clicks"], "impressions": row["impressions"],
              "ctr": round(row["ctr"], 4), "position": round(row["position"], 1)} for row in r.json().get("rows", [])]
+
+GA_PROPERTY = "566780350"  # Google Analytics 4, property ditoman.com (tag G-WD13ZZBQL6, added 2 Dec 2026)
+
+
+def ga_report(s, dims, metrics, days=28, limit=100, order=None):
+    body = {"dateRanges": [{"startDate": f"{days}daysAgo", "endDate": "today"}],
+            "dimensions": [{"name": d} for d in dims], "metrics": [{"name": m} for m in metrics], "limit": limit}
+    if order:
+        body["orderBys"] = [{"metric": {"metricName": order}, "desc": True}]
+    r = s.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{GA_PROPERTY}:runReport", json=body)
+    if r.status_code != 200:
+        return {"error": r.status_code, "message": r.text[:300]}
+    rows = []
+    for row in r.json().get("rows", []):
+        rec = {d: v["value"] for d, v in zip(dims, row.get("dimensionValues", []))}
+        for m, v in zip(metrics, row.get("metricValues", [])):
+            rec[m] = float(v["value"]) if "." in v["value"] else int(v["value"])
+        rows.append(rec)
+    return rows
+
+
+def analytics(s):
+    m = ["activeUsers", "sessions", "screenPageViews", "averageSessionDuration", "engagementRate"]
+    return {
+        "property": GA_PROPERTY,
+        "totals_28d": ga_report(s, [], m),
+        "by_date_28d": ga_report(s, ["date"], ["activeUsers", "sessions", "screenPageViews"], limit=40),
+        "pages_28d": ga_report(s, ["pagePath"], ["screenPageViews", "activeUsers", "averageSessionDuration"], limit=100, order="screenPageViews"),
+        "sources_28d": ga_report(s, ["sessionSourceMedium"], ["sessions", "activeUsers"], limit=50, order="sessions"),
+        "countries_28d": ga_report(s, ["country"], ["activeUsers", "sessions"], limit=40, order="activeUsers"),
+        "devices_28d": ga_report(s, ["deviceCategory"], ["activeUsers", "sessions"], limit=10),
+        "languages_28d": ga_report(s, ["language"], ["activeUsers"], limit=20, order="activeUsers"),
+    }
+
 
 def main():
     if not os.environ.get("GSC_SERVICE_ACCOUNT"):
@@ -68,11 +103,18 @@ def main():
         time.sleep(0.3)
     snap["inspection"] = insp
     OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        ga = analytics(s)
+    except Exception as e:  # Analytics is optional; never lose the Search Console snapshot
+        ga = {"error": str(e)[:300]}
+    (OUT / "analytics.json").write_text(json.dumps({"fetched": snap["fetched"], **ga}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "latest.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     hp = OUT / "history.json"
     hist = json.loads(hp.read_text()) if hp.exists() else []
     hist = [h for h in hist if h["date"] != end] + [{"date": end, **{k: snap["totals_28d"].get(k) for k in ("clicks", "impressions", "ctr", "position")},
-            "indexed_key_pages": sum(1 for i in insp if i.get("verdict") == "PASS"), "inspected": len(insp)}]
+            "indexed_key_pages": sum(1 for i in insp if i.get("verdict") == "PASS"), "inspected": len(insp),
+            **({"ga_users_28d": ga["totals_28d"][0].get("activeUsers"), "ga_views_28d": ga["totals_28d"][0].get("screenPageViews")}
+               if isinstance(ga.get("totals_28d"), list) and ga["totals_28d"] else {})}]
     hp.write_text(json.dumps(hist[-400:], ensure_ascii=False, indent=0), encoding="utf-8")
     print("ok", snap["totals_28d"], len(snap["queries_28d"]), "queries", len(insp), "inspected")
 
