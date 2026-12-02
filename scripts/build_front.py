@@ -1,0 +1,525 @@
+"""Front page v3 and topic hubs (proposal, preview only).
+
+    python3 scripts/build_front.py
+
+Writes front.html, markets.html, technology.html, lights-on.html and their English twins.
+Nothing here touches index.html or the live menu. Every block is filled from data the site already has:
+search-index.json (stories, covers), each page's own publication date, market/latest.json,
+data/iran/navigator.json (the 12 pillars) and data/companies (company records).
+"""
+import datetime
+import html
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+FA_MONTH = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
+EN_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# one desk = one colour, the same six colours as the cover standard
+DESKS = {
+    "markets": {"fa": "اقتصاد و بازار", "en": "Economy & Markets", "color": "#2F6BFF", "href": "markets.html",
+                "sub": {"fa": "بازارها، اقتصاد ایران و جهان، و ابزارهای روزانه", "en": "Markets, the economy of Iran and the world, and the daily tools"}},
+    "technology": {"fa": "علم و فناوری", "en": "Science & Technology", "color": "#7B4DFF", "href": "technology.html",
+                   "sub": {"fa": "هوش مصنوعی، انرژی، امنیت و فناوری‌هایی که فردا را می‌سازند", "en": "AI, energy, security and the technologies that shape tomorrow"}},
+    "lights": {"fa": "چراغ روشن", "en": "Lights On", "color": "#1FA463", "href": "lights-on.html",
+               "sub": {"fa": "دستاوردها و فرصت‌ها؛ کسانی که چراغ کار و تولید را روشن نگه داشته‌اند", "en": "Achievements and opportunities: the people who keep work and production going"}},
+    "learn": {"fa": "آموزش", "en": "Learn", "color": "#0B8F88", "href": "learn.html"},
+    "library": {"fa": "کتابخانه", "en": "Library", "color": "#0B8F88", "href": "books.html"},
+    "check": {"fa": "راستی‌آزمایی", "en": "News check", "color": "#F5A100", "href": "posts.html"},
+}
+
+MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
+        ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
+        ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
+        ("books.html", "کتابخانه", "Library", "books")]
+
+
+def desk_of(x):
+    ce = (x.get("ce") or "").lower()
+    if x["k"] == "lesson":
+        return "learn"
+    if "book" in ce:
+        return "library"
+    if "check" in ce:
+        return "check"
+    if any(w in ce for w in ("lights on", "opportunity", "achievement", "agritech")) or ce == "iran":
+        return "lights"
+    if any(w in ce for w in ("tech", "cyber", "ai &")):
+        return "technology"
+    if any(w in ce for w in ("market", "econom", "metal", "bank", "energy", "population", "report", "money")):
+        return "markets"
+    if "learn" in ce:
+        return "learn"
+    return "markets"
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def t(fa, en):
+    return f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en">{en}</span>'
+
+
+def fa_num(s):
+    return str(s).translate(FA_DIG)
+
+
+def day(d):
+    y, m, dd = (int(p) for p in d.split("-"))
+    return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
+
+
+def load():
+    items = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
+    out = []
+    for x in items:
+        if x["k"] not in ("story", "lesson") or not x.get("i"):
+            continue
+        src = (ROOT / x["u"]).read_text(encoding="utf-8")
+        m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
+        x["date"] = m.group(1) if m else "2026-01-01"
+        x["desk"] = desk_of(x)
+        out.append(x)
+    out.sort(key=lambda x: x["date"], reverse=True)
+    return out
+
+
+def cover(x, cls="", eager=False):
+    load_attr = "" if eager else ' loading="lazy"'
+    en = x.get("ie") or x["i"]
+    return (f'<img class="i-fa {cls}" lang="fa" src="{esc(x["i"])}" alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" src="{esc(en)}" alt="{esc(x["t"])}" width="900" height="900"{load_attr} />')
+
+
+def pill(x):
+    d = DESKS[x["desk"]]
+    return f'<span class="fp-pill" style="--dk:{d["color"]}">{t(d["fa"], d["en"])}</span>'
+
+
+def card(x, kind="std"):
+    return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
+            f'<span class="fp-img">{cover(x)}</span>'
+            f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
+            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+
+
+def row(x):
+    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x)}</span>'
+            f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
+            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+
+
+def head(title_fa, title_en, more=None):
+    link = f'<a class="fp-more" href="{more}">{t("همه", "See all")}<i aria-hidden="true"></i></a>' if more else ""
+    return f'<div class="fp-head"><h2>{t(title_fa, title_en)}</h2>{link}</div>'
+
+
+def lead(items):
+    main, picks = items[0], items[1:4]
+    return f"""
+    <section class="fp-lead" aria-label="Lead">
+      <a class="fp-hero" href="{esc(main['u'])}">
+        <span class="fp-hero-img">{cover(main, eager=True)}</span>
+        <span class="fp-hero-body">
+          <span class="fp-kicker">{t("گزارش منتخب امروز", "Today's lead")}</span>
+          {pill(main)}
+          <b class="fp-hero-t">{t(esc(main['f']), esc(main['t']))}</b>
+          <span class="fp-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
+          <span class="fp-cta">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span>
+        </span>
+      </a>
+      <div class="fp-picks">
+        <span class="fp-picks-h">{t("سه انتخاب تحریریه", "Three editors' picks")}</span>
+        {''.join(row(x) for x in picks)}
+      </div>
+    </section>"""
+
+
+def dek(x, lang):
+    """A short standfirst. The index keeps one description per page (Persian); English pages have their own."""
+    if lang == "fa":
+        return (x.get("d") or "").split(". Ditoman")[0][:170]
+    p = ROOT / x["u"].replace(".html", ".en.html")
+    if p.exists():
+        m = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8"))
+        if m:
+            return html.unescape(m.group(1))[:170]
+    return ""
+
+
+def tools():
+    items = [("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
+             ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای امروز", "Today's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
+             ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
+             ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
+    cells = "".join(
+        f'<a class="fp-tool" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}" fill="none" stroke="currentColor" '
+        f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{t(fa, en)}</b><small>{t(sfa, sen)}</small></span></a>'
+        for h, fa, en, sfa, sen, p in items)
+    return f'<nav class="fp-tools" aria-label="Tools">{cells}</nav>'
+
+
+def latest(items):
+    cards = "".join(card(x, "slide") for x in items[4:14])
+    return f"""
+    <section class="fp-sec" id="latest">
+      {head("تازه‌ها", "Latest", "posts.html")}
+      <div class="fp-swipe" data-swipe>
+        <button class="fp-arrow fp-prev" type="button" aria-label="Previous"></button>
+        <div class="fp-track">{cards}</div>
+        <button class="fp-arrow fp-next" type="button" aria-label="Next"></button>
+      </div>
+    </section>"""
+
+
+def market_numbers():
+    m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))
+    ir, gl = m["iran"], m["global"]
+
+    def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
+        up = chg >= 0
+        arrow = "▲" if up else "▼"
+        return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
+                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>'
+                f'<span class="fp-chg {"up" if up else "dn"}">{arrow} {t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")}</span></div>')
+
+    def toman(v):
+        return fa_num(f"{v:,.0f}"), f"{v:,.0f}"
+    cells = []
+    for key, fa, en in (("usd", "دلار", "US dollar"), ("cny", "یوان چین", "Chinese yuan")):
+        f, e = toman(ir[key]["value_toman"])
+        cells.append(cell(fa, en, f, e, ir[key]["chg"], "تومان", "toman"))
+    g = ir["gold18_gram"]["value_toman"] / 1e6
+    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"]["chg"], "میلیون تومان", "M toman"))
+    b = gl["btc"]["value"]
+    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"]["chg"], "دلار", "USD"))
+    ts = datetime.datetime.fromisoformat(m["fetched_utc"])
+    stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
+    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
+    return (f'<div class="fp-nums">{"".join(cells)}</div>'
+            f'<p class="fp-stamp"><span>{t("آخرین به‌روزرسانی: " + stamp_fa, "Last updated: " + stamp_en)}</span>'
+            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>')
+
+
+def desk_band(key, items, n=4, numbers=False):
+    d = DESKS[key]
+    mine = [x for x in items if x["desk"] == key][:n]
+    if not mine:
+        return ""
+    first, rest = mine[0], mine[1:]
+    extra = market_numbers() if numbers else ""
+    return f"""
+    <section class="fp-sec fp-desk" style="--dk:{d['color']}" id="{key}">
+      {head(d['fa'], d['en'], d['href'])}
+      {extra}
+      <div class="fp-split">{card(first, 'big')}<div class="fp-list">{''.join(row(x) for x in rest)}</div></div>
+    </section>"""
+
+
+def navigator():
+    nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
+    colors = {g["id"]: g["color"] for g in nav["groups"]}
+    cells = "".join(
+        f'<a class="fp-pil" href="{p.get("href") or "iran.html#pillars"}" style="--gc:{colors[p["group"]]}">'
+        f'<img src="iran/pillars/{p["n"]:02d}-s.webp" alt="" loading="lazy" width="480" height="320" />'
+        f'<span class="fp-pil-n">{t(fa_num(f"{p["n"]:02d}"), f"{p["n"]:02d}")}</span>'
+        f'<b>{t(esc(p["name"]["fa"]), esc(p["name"]["en"]))}</b></a>' for p in nav["pillars"])
+    comps = []
+    for f in sorted((ROOT / "data" / "companies").glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("status") == "published" and (ROOT / "companies" / c["slug"] / "cover.webp").exists():
+            comps.append(c)
+    pick = comps[datetime.date.today().toordinal() % len(comps)]
+    return f"""
+    <section class="fp-sec fp-nav" id="navigator">
+      <div class="fp-nav-top">
+        <div>
+          <span class="fp-kicker" translate="no"><!--i18n:keep-->IRAN NAVIGATOR<!--/i18n:keep--></span>
+          <h2>{t("ایران را با داده بشناسیم", "Know Iran through data")}</h2>
+          <p>{t("دوازده ستون، از سرزمین و جمعیت تا صنعت و فناوری؛ هر عدد با سال و منبع.", "Twelve pillars, from land and people to industry and technology. Every number has a year and a source.")}</p>
+          <form class="fp-find" action="companies.html" method="get" role="search">
+            <input type="search" name="q" data-fa="نام شرکت، صنعت یا محصول" data-en="Company, industry or product" placeholder="نام شرکت، صنعت یا محصول" />
+            <button type="submit">{t("جست‌وجو", "Search")}</button>
+          </form>
+        </div>
+        <a class="fp-comp" href="{pick['slug']}.html">
+          <img src="companies/{pick['slug']}/cover.webp" alt="" loading="lazy" />
+          <span class="fp-comp-b"><small>{t("شرکت امروز", "Company of the day")}</small>
+          <b>{t(esc(pick['name']['fa']), esc(pick['name']['en']))}</b>
+          <span>{t(esc(pick['tagline']['fa'][:110]), esc(pick['tagline']['en'][:110]))}</span></span>
+        </a>
+      </div>
+      <div class="fp-pils">{cells}</div>
+      <a class="fp-more fp-more-c" href="iran.html">{t("ورود به ایران نویگیتر", "Open Iran Navigator")}<i aria-hidden="true"></i></a>
+    </section>"""
+
+
+def learn_library(items):
+    lesson = next(x for x in items if x["k"] == "lesson")
+    book = next(x for x in items if x["desk"] == "library")
+
+    def box(x, lab_fa, lab_en, more, more_fa, more_en):
+        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{cover(x)}</span>'
+                f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
+                f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
+    return f"""
+    <section class="fp-sec fp-learn" id="learn">
+      {head("یادگیری امروز", "Today's learning")}
+      <div class="fp-duos">
+        {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
+        {box(book, "کتاب امروز", "Book of the day", "books.html", "همه‌ی کتاب‌ها", "The whole library")}
+      </div>
+    </section>"""
+
+
+ICONS = {
+    "markets": "M4 19h16M7 16v-5M12 16V7M17 16v-8",
+    "technology": "M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z",
+    "lights": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z",
+}
+
+
+def icon_css():
+    out = []
+    for k, d in ICONS.items():
+        svg = (f"%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' "
+               f"stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='{d}'/%3E%3C/svg%3E")
+        href = {"markets": "markets", "technology": "technology", "lights": "lights-on"}[k]
+        out.append(f'.nav-links a[href^="{href}"]::before {{ -webkit-mask-image: url("data:image/svg+xml,{svg}"); mask-image: url("data:image/svg+xml,{svg}"); }}')
+    return "\n".join(out)
+
+
+CSS = """
+.fp { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+.fp a { color: inherit; text-decoration: none; }
+.fp img { display: block; width: 100%; height: auto; }
+.fp-pill { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dk); color: #fff; font-size: 0.74rem; font-weight: 700; line-height: 1.6; }
+.fp-kicker { display: block; color: #57D9C7; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.fp-meta { color: #8fa3a3; font-size: 0.78rem; }
+.fp-t { font-weight: 800; line-height: 1.55; }
+html[data-lang="en"] .fp-t { line-height: 1.3; }
+
+/* lead */
+.fp-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.fp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: #F2F0E9; color: #101F22 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.fp-hero:hover { transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+.fp-hero-img { order: 2; background: #e6e2d6; }
+.fp-hero-img img { height: 100%; object-fit: contain; }
+.fp-hero-body { display: flex; flex-direction: column; gap: 12px; padding: 30px 28px; justify-content: center; }
+.fp-hero .fp-kicker { color: #0B8F88; }
+.fp-hero-t { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.01em; }
+html[data-lang="en"] .fp-hero-t { line-height: 1.18; }
+.fp-dek { color: #3d4d4f; font-size: 0.98rem; line-height: 1.9; }
+html[data-lang="en"] .fp-dek { line-height: 1.6; }
+.fp-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; font-size: 0.9rem; }
+.fp-cta i, .fp-more i { width: 7px; height: 7px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(-45deg); }
+html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
+.fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
+.fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row:hover { background: rgba(87,217,199,0.08); }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+.fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* tools */
+.fp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.fp-tool { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; background: #192B2E; border: 1px solid rgba(87,217,199,0.2); transition: border-color 0.2s ease, transform 0.2s ease; }
+.fp-tool:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.fp-tool svg { flex: none; width: 26px; height: 26px; color: #57D9C7; }
+.fp-tool b { display: block; font-size: 0.95rem; }
+.fp-tool small { display: block; color: #8fa3a3; font-size: 0.76rem; margin-top: 2px; }
+
+/* sections */
+.fp-sec { margin-top: 46px; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.fp-head h2 { font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.fp-head h2::before { content: ""; width: 26px; height: 5px; border-radius: 3px; background: var(--dk, #57D9C7); }
+.fp-more { display: inline-flex; align-items: center; gap: 8px; color: #57D9C7 !important; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.fp-more:hover { color: #fff !important; }
+
+/* cards */
+.fp-card { display: flex; flex-direction: column; background: #192B2E; border: 1px solid rgba(242,240,233,0.08); border-radius: 18px; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
+.fp-card:hover { transform: translateY(-3px); border-color: rgba(87,217,199,0.5); }
+.fp-card .fp-body { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px 15px; }
+.fp-card .fp-t { font-size: 0.98rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-big .fp-t { font-size: 1.2rem; -webkit-line-clamp: 4; }
+
+/* swipe row */
+.fp-swipe { position: relative; }
+.fp-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.fp-track::-webkit-scrollbar { display: none; }
+.fp-slide { flex: 0 0 232px; scroll-snap-align: start; }
+.fp-arrow { position: absolute; top: 38%; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(87,217,199,0.5); background: rgba(16,31,34,0.92); color: #57D9C7; cursor: pointer; display: grid; place-items: center; }
+.fp-arrow::before { content: ""; width: 9px; height: 9px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+.fp-prev { inset-inline-start: -14px; } .fp-next { inset-inline-end: -14px; }
+html[data-lang="fa"] .fp-prev::before, html[data-lang="en"] .fp-next::before { transform: rotate(135deg); margin-inline-start: -3px; }
+html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { transform: rotate(-45deg); margin-inline-start: 3px; }
+.fp-arrow:hover { background: #57D9C7; color: #101F22; }
+
+/* desk bands */
+.fp-desk { padding: 24px; border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--dk) 16%, #14262a), #14262a 62%); border: 1px solid color-mix(in srgb, var(--dk) 34%, transparent); }
+.fp-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.fp-list { display: flex; flex-direction: column; gap: 6px; }
+.fp-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fp-num { background: #F2F0E9; color: #101F22; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.fp-num-l { font-size: 0.8rem; color: #4a5a5c; font-weight: 700; }
+.fp-num b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fp-num-u { font-size: 0.72rem; color: #6a7879; }
+.fp-chg { font-size: 0.8rem; font-weight: 800; } .fp-chg.up { color: #12804b; } .fp-chg.dn { color: #c52b2e; }
+.fp-stamp { color: #8fa3a3; font-size: 0.78rem; margin: 10px 2px 18px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fp-stamp a { color: #57D9C7 !important; font-weight: 700; }
+
+/* Iran Navigator band */
+.fp-nav { background: #F2F0E9; color: #101F22; border-radius: 26px; padding: 28px; }
+.fp-nav-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.fp-nav .fp-kicker { color: #0B8F88; letter-spacing: 0.16em; }
+.fp-nav h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; margin: 6px 0 8px; }
+.fp-nav p { color: #3d4d4f; line-height: 1.9; }
+.fp-find { display: flex; gap: 8px; margin-top: 16px; background: #fff; border: 2px solid #101F22; border-radius: 999px; padding: 5px; }
+.fp-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 14px; font: inherit; color: #101F22; }
+.fp-find button { border: 0; border-radius: 999px; background: #101F22; color: #F2F0E9; font: inherit; font-weight: 800; padding: 8px 20px; cursor: pointer; }
+.fp-comp { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; background: #101F22; color: #F2F0E9 !important; border-radius: 18px; padding: 12px; transition: transform 0.2s ease; }
+.fp-comp:hover { transform: translateY(-3px); }
+.fp-comp img { border-radius: 12px; aspect-ratio: 1; object-fit: contain; background: #F2F0E9; }
+.fp-comp-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fp-comp small { color: #FFAD00; font-weight: 800; } .fp-comp b { font-size: 1.15rem; } .fp-comp-b > span { color: #b9c6c4; font-size: 0.84rem; line-height: 1.7; }
+.fp-pils { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+.fp-pil { position: relative; border-radius: 14px; overflow: hidden; background: #101F22; color: #fff !important; border-bottom: 4px solid var(--gc); transition: transform 0.2s ease; }
+.fp-pil:hover { transform: translateY(-3px); }
+.fp-pil img { aspect-ratio: 3 / 2; object-fit: cover; opacity: 0.9; }
+.fp-pil b { display: block; padding: 8px 10px 10px; font-size: 0.82rem; line-height: 1.6; }
+.fp-pil-n { position: absolute; top: 8px; inset-inline-start: 8px; background: var(--gc); color: #101F22; font-weight: 900; font-size: 0.72rem; border-radius: 999px; padding: 1px 8px; }
+.fp-more-c { color: #0B6F6A !important; }
+.fp-more-c:hover { color: #101F22 !important; }
+
+/* learn and library */
+.fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
+.fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
+.fp-duo-main .fp-t { font-size: 1.1rem; }
+.fp-duo .fp-more { align-self: flex-end; }
+
+/* hub pages */
+.hub-hero { border-radius: 24px; padding: 30px 28px; background: linear-gradient(140deg, color-mix(in srgb, var(--dk) 38%, #101F22), #14262a 70%); border: 1px solid color-mix(in srgb, var(--dk) 45%, transparent); }
+.hub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; }
+.hub-hero p { color: #c9d4d2; margin-top: 8px; line-height: 1.9; }
+.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+
+@media (max-width: 960px) {
+  .fp { padding: 16px 16px 50px; }
+  .fp-lead { grid-template-columns: 1fr; }
+  .fp-hero { grid-template-columns: 1fr; }
+  .fp-hero-img { order: 0; }
+  .fp-hero-body { padding: 20px 18px 22px; }
+  .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: 1fr; }
+  .fp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-pils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-desk, .fp-nav { padding: 18px 16px; border-radius: 20px; }
+  .fp-arrow { display: none; }
+  .fp-slide { flex-basis: 70vw; max-width: 260px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fp-duo-main { grid-template-columns: 110px minmax(0, 1fr); }
+  .fp-list .fp-row:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) { .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
+"""
+
+JS = """
+<script>
+(function () {
+  document.querySelectorAll("[data-swipe]").forEach(function (box) {
+    var track = box.querySelector(".fp-track");
+    function go(dir) {
+      var rtl = getComputedStyle(track).direction === "rtl";
+      track.scrollBy({ left: (rtl ? -1 : 1) * dir * track.clientWidth * 0.8, behavior: "smooth" });
+    }
+    box.querySelector(".fp-prev").addEventListener("click", function () { go(-1); });
+    box.querySelector(".fp-next").addEventListener("click", function () { go(1); });
+  });
+  var i = document.querySelector(".fp-find input");
+  if (i) {
+    var set = function () { i.placeholder = i.getAttribute((document.documentElement.getAttribute("data-lang") || document.body.getAttribute("data-lang")) === "en" ? "data-en" : "data-fa"); };
+    set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  }
+})();
+</script>"""
+
+
+def shell(name, title_fa, title_en, desc_fa, body, active=None):
+    """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
+    d = (ROOT / "posts.html").read_text(encoding="utf-8")
+    hd = d[:d.index("</head>")]
+    hd = re.sub(r"<title>.*?</title>", f"<title>{title_fa}</title>", hd, flags=re.S)
+    hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc_fa)}"', hd)
+    hd = re.sub(r"<!-- hreflang:start -->.*?<!-- hreflang:end -->", "", hd, flags=re.S)
+    hd = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "", hd, flags=re.S)
+    hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
+    hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
+    hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
+    hd += f'<meta name="robots" content="noindex, nofollow" />\n<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n'
+    header = re.search(r"<header>.*?</header>", d, re.S).group(0)
+    links = "\n".join(f'        <a href="{h}"{" class=\"active\"" if k == active else ""}>{t(fa, en)}</a>' for h, fa, en, k in MENU)
+    header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + links + m.group(2), header, count=1, flags=re.S)
+    footer = re.search(r"<footer>.*?</footer>", d, re.S).group(0)
+    tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
+    body_open = re.search(r"<body[^>]*>", d).group(0)
+    return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
+
+
+def front(items):
+    feed = [x for x in items if x["desk"] not in ("library",)]
+    lead_pool = [x for x in feed if x["k"] == "story"]
+    body = (lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
+            + desk_band("technology", feed, 6) + desk_band("lights", feed, 6) + learn_library(items))
+    return shell("front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
+                 "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
+                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
+
+
+def hub(key, items):
+    d = DESKS[key]
+    mine = [x for x in items if x["desk"] == key]
+    extra = ""
+    if key == "markets":
+        extra = tools() + f'<section class="fp-sec fp-desk" style="--dk:{d["color"]}">{market_numbers()}</section>'
+    grid = "".join(card(x) for x in mine)
+    body = f"""
+    <section class="hub-hero" style="--dk:{d['color']}">
+      <h1>{t(d['fa'], d['en'])}</h1>
+      <p>{t(d['sub']['fa'], d['sub']['en'])}</p>
+    </section>{extra}
+    <section class="hub-grid">{grid}</section>"""
+    return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"]["fa"], body, active=key)
+
+
+def main():
+    items = load()
+    pages = {"front.html": front(items)}
+    en_titles = {"front.html": "Ditoman: economy, technology and opportunity, made simple"}
+    for k in ("markets", "technology", "lights"):
+        pages[DESKS[k]["href"]] = hub(k, items)
+        en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
+    import build_en_pages as E
+    names = {p.name for p in ROOT.glob("*.html")} | set(pages)
+    for name, src in pages.items():
+        (ROOT / name).write_text(src, encoding="utf-8")
+        en = E.make_en(src, name, names)
+        en = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_titles[name], quote=False)}</title>", en, count=1, flags=re.S)
+        (ROOT / name.replace(".html", ".en.html")).write_text(en, encoding="utf-8")
+    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
+    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
+
+
+if __name__ == "__main__":
+    main()
