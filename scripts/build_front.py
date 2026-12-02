@@ -34,6 +34,25 @@ DESKS = {
     "check": {"fa": "راستی‌آزمایی", "en": "News check", "color": "#F5A100", "href": "posts.html"},
 }
 
+# Option B (appendix A of the master document): light reading surface, lapis for Iran Navigator,
+# copper for Lights On, amber for Learn. Option A keeps the approved cover standard.
+THEME = "a"
+B_COLORS = {"lights": "#C44B27", "learn": "#E4B72C", "library": "#E4B72C"}
+
+
+def desk_color(key):
+    return B_COLORS.get(key, DESKS[key]["color"]) if THEME == "b" else DESKS[key]["color"]
+
+
+def ink(color):
+    """White or dark label text, whichever reads better on the colour (WCAG contrast)."""
+    h = color.lstrip("#")
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+    lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    return "#fff" if (1.05) / (lum + 0.05) >= 3 else "#101F22"
+
+
 MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
         ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
         ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
@@ -100,7 +119,8 @@ def cover(x, cls="", eager=False):
 
 def pill(x):
     d = DESKS[x["desk"]]
-    return f'<span class="fp-pill" style="--dk:{d["color"]}">{t(d["fa"], d["en"])}</span>'
+    c = desk_color(x["desk"])
+    return f'<span class="fp-pill" style="--dk:{c};color:{ink(c)}">{t(d["fa"], d["en"])}</span>'
 
 
 def card(x, kind="std"):
@@ -216,7 +236,7 @@ def desk_band(key, items, n=4, numbers=False):
     first, rest = mine[0], mine[1:]
     extra = market_numbers() if numbers else ""
     return f"""
-    <section class="fp-sec fp-desk" style="--dk:{d['color']}" id="{key}">
+    <section class="fp-sec fp-desk" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       {extra}
       <div class="fp-split">{card(first, 'big')}<div class="fp-list">{''.join(row(x) for x in rest)}</div></div>
@@ -303,7 +323,7 @@ CSS = """
 .fp-pill { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dk); color: #fff; font-size: 0.74rem; font-weight: 700; line-height: 1.6; }
 .fp-kicker { display: block; color: #57D9C7; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
 .fp-meta { color: #8fa3a3; font-size: 0.78rem; }
-.fp-t { font-weight: 800; line-height: 1.55; }
+.fp-t { font-weight: 800; line-height: 1.55; overflow-wrap: anywhere; }
 html[data-lang="en"] .fp-t { line-height: 1.3; }
 
 /* lead */
@@ -415,14 +435,62 @@ html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { t
 .hub-hero p { color: #c9d4d2; margin-top: 8px; line-height: 1.9; }
 .hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 
+/* preview switch */
+.fp-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; font-size: 0.82rem; color: #8fa3a3; }
+.fp-ab a { padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(87,217,199,0.4); color: #57D9C7 !important; font-weight: 700; }
+.fp-ab a.on { background: #FFAD00; border-color: #FFAD00; color: #101F22 !important; }
+
+/* ---------- Option B: light reading surface with dark modules ---------- */
+body[data-fp="b"] { background: #F2F0E9 !important; color: #151819; }
+body[data-fp="b"] header { background: #101F22 !important; }
+body[data-fp="b"] footer { background: #101F22; color: #c9d4d2; }
+body[data-fp="b"] .fp { color: #151819; }
+body[data-fp="b"] .fp-ab { color: #5d6b6c; }
+body[data-fp="b"] .fp-ab a { border-color: #101F22; color: #101F22 !important; }
+body[data-fp="b"] .fp-kicker { color: #0B6F6A; }
+body[data-fp="b"] .fp-meta { color: #6a7879; }
+body[data-fp="b"] .fp-hero { background: #151819; color: #F2F0E9 !important; }
+body[data-fp="b"] .fp-hero .fp-kicker { color: #57D9C7; }
+body[data-fp="b"] .fp-hero-img { background: #0e1011; }
+body[data-fp="b"] .fp-dek { color: #c4cccb; }
+body[data-fp="b"] .fp-cta { background: #57D9C7; color: #101F22; }
+body[data-fp="b"] .fp-picks { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-picks-h { color: #C44B27; }
+body[data-fp="b"] .fp-row:hover { background: rgba(16,31,34,0.05); }
+body[data-fp="b"] .fp-tool { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-tool:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-tool svg { color: #0B8F88; }
+body[data-fp="b"] .fp-tool small { color: #6a7879; }
+body[data-fp="b"] .fp-more { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-more:hover { color: #101F22 !important; }
+body[data-fp="b"] .fp-card { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-card:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-arrow { background: #fff; border-color: #101F22; color: #101F22; }
+body[data-fp="b"] .fp-arrow:hover { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-desk { background: color-mix(in srgb, var(--dk) 7%, #fff); border-color: color-mix(in srgb, var(--dk) 30%, #fff); }
+body[data-fp="b"] .fp-num { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-num-l, body[data-fp="b"] .fp-num-u { color: #a9b8b6; }
+body[data-fp="b"] .fp-chg.up { color: #4fd08a; } body[data-fp="b"] .fp-chg.dn { color: #ff7b7d; }
+body[data-fp="b"] .fp-stamp { color: #6a7879; }
+body[data-fp="b"] .fp-stamp a { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-nav { background: #fff; border: 1px solid #dedacd; border-top: 6px solid #263B91; }
+body[data-fp="b"] .fp-nav .fp-kicker, body[data-fp="b"] .fp-nav h2 { color: #263B91; }
+body[data-fp="b"] .fp-find { border-color: #263B91; }
+body[data-fp="b"] .fp-find button, body[data-fp="b"] .fp-comp { background: #263B91; }
+body[data-fp="b"] .fp-comp small { color: #FFD27A; }
+body[data-fp="b"] .fp-more-c { color: #263B91 !important; }
+body[data-fp="b"] .fp-duo { background: #fff; border-color: #dedacd; }
+
 @media (max-width: 960px) {
   .fp { padding: 16px 16px 50px; }
-  .fp-lead { grid-template-columns: 1fr; }
-  .fp-hero { grid-template-columns: 1fr; }
+  .fp-lead { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero { grid-template-columns: minmax(0, 1fr); }
   .fp-hero-img { order: 0; }
   .fp-hero-body { padding: 20px 18px 22px; }
   .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: 1fr; }
+  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: minmax(0, 1fr); }
+  .fp-find input { width: 0; }
+  .fp-find button { padding: 8px 14px; }
   .fp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fp-pils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fp-desk, .fp-nav { padding: 18px 16px; border-radius: 20px; }
@@ -432,7 +500,7 @@ html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { t
   .fp-duo-main { grid-template-columns: 110px minmax(0, 1fr); }
   .fp-list .fp-row:nth-child(n+4) { display: none; }
 }
-@media (max-width: 420px) { .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
+@media (max-width: 420px) { .fp-nav { padding: 16px 12px; } .fp-pil b { font-size: 0.76rem; padding: 6px 7px 8px; overflow-wrap: anywhere; } .fp-num b { font-size: 1.15rem; } .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
 """
 
 JS = """
@@ -456,6 +524,15 @@ JS = """
 </script>"""
 
 
+def ab_strip():
+    """Preview only: jump between the two visual options (same content)."""
+    a, b = ("front.html", "front-b.html")
+    cur = THEME
+    return (f'<div class="fp-ab" translate="no"><span>{t("پیش‌نمایش: دو گزینه با محتوای یکسان", "Preview: two options, same content")}</span>'
+            f'<a href="{a}"{" class=\"on\"" if cur == "a" else ""}>{t("گزینه‌ی الف · تیره", "Option A · dark")}</a>'
+            f'<a href="{b}"{" class=\"on\"" if cur == "b" else ""}>{t("گزینه‌ی ب · روشن", "Option B · light")}</a></div>')
+
+
 def shell(name, title_fa, title_en, desc_fa, body, active=None):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
     d = (ROOT / "posts.html").read_text(encoding="utf-8")
@@ -473,16 +550,16 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
     header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + links + m.group(2), header, count=1, flags=re.S)
     footer = re.search(r"<footer>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
-    body_open = re.search(r"<body[^>]*>", d).group(0)
+    body_open = re.search(r"<body[^>]*>", d).group(0).replace(">", f' data-fp="{THEME}">', 1)
     return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
 
 
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = [x for x in feed if x["k"] == "story"]
-    body = (lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
+    body = (ab_strip() + lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
             + desk_band("technology", feed, 6) + desk_band("lights", feed, 6) + learn_library(items))
-    return shell("front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
+    return shell("front-b.html" if THEME == "b" else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
 
@@ -504,9 +581,14 @@ def hub(key, items):
 
 
 def main():
+    global THEME
     items = load()
     pages = {"front.html": front(items)}
-    en_titles = {"front.html": "Ditoman: economy, technology and opportunity, made simple"}
+    THEME = "b"
+    pages["front-b.html"] = front(items)
+    THEME = "a"
+    en_titles = {"front.html": "Ditoman: economy, technology and opportunity, made simple",
+                 "front-b.html": "Ditoman: economy, technology and opportunity, made simple"}
     for k in ("markets", "technology", "lights"):
         pages[DESKS[k]["href"]] = hub(k, items)
         en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"

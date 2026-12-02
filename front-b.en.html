@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+  <title>Ditoman: economy, technology and opportunity, made simple</title>
+  <meta name="description" content="دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده." />
+  <link rel="icon" href="tmn-logo-256.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ditoman" />
+  <meta property="og:image" content="https://ditoman.com/og-image.jpg" />
+  <meta name="theme-color" content="#04090c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="site.css?v=20261113" />
+  <style>
+    .feed { display: grid; gap: 22px; max-width: 760px; }
+    .post { border: 1px solid var(--line); border-radius: 26px; background: var(--surface); overflow: hidden;  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .post:hover { transform: translateY(-3px); border-color: rgba(127,245,222,.45); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    .post-text strong { color: var(--mint); font-weight: 800; }
+    .post .open { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--spectrum); color: #04090c; font-weight: 700; font-size: .95rem; }
+    .post .open:hover, .post .open:focus-visible { filter: brightness(1.08); outline: none; }
+    .post .more { cursor: pointer; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--mint); font: inherit; font-weight: 600; font-size: .95rem; }
+    .post .more:hover { background: rgba(127,245,222,.1); }
+    .post img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
+    .post-body { padding: 24px 26px 22px; }
+    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .post-meta .fa-date { font-family: var(--fa); }
+    .post-text p { white-space: pre-line; line-height: 1.95; margin-bottom: 14px; font-size: 1.04rem; unicode-bidi: plaintext; }
+    .post-text p[dir="rtl"] { font-family: var(--fa); text-align: right; }
+    .post-text p:first-child { font-weight: 800; font-size: 1.25rem; }
+    .post-text a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+    .post-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .more { font: 700 0.92rem var(--en); color: var(--mint); background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+    .post.collapsed .post-text { max-height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+    .empty { color: var(--muted); }
+    @media (max-width: 600px) { .post-body { padding: 20px 18px; } }
+  </style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <style>
+.fp { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+.fp a { color: inherit; text-decoration: none; }
+.fp img { display: block; width: 100%; height: auto; }
+.fp-pill { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dk); color: #fff; font-size: 0.74rem; font-weight: 700; line-height: 1.6; }
+.fp-kicker { display: block; color: #57D9C7; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.fp-meta { color: #8fa3a3; font-size: 0.78rem; }
+.fp-t { font-weight: 800; line-height: 1.55; overflow-wrap: anywhere; }
+html[data-lang="en"] .fp-t { line-height: 1.3; }
+
+/* lead */
+.fp-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.fp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: #F2F0E9; color: #101F22 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.fp-hero:hover { transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+.fp-hero-img { order: 2; background: #e6e2d6; }
+.fp-hero-img img { height: 100%; object-fit: contain; }
+.fp-hero-body { display: flex; flex-direction: column; gap: 12px; padding: 30px 28px; justify-content: center; }
+.fp-hero .fp-kicker { color: #0B8F88; }
+.fp-hero-t { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.01em; }
+html[data-lang="en"] .fp-hero-t { line-height: 1.18; }
+.fp-dek { color: #3d4d4f; font-size: 0.98rem; line-height: 1.9; }
+html[data-lang="en"] .fp-dek { line-height: 1.6; }
+.fp-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; font-size: 0.9rem; }
+.fp-cta i, .fp-more i { width: 7px; height: 7px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(-45deg); }
+html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
+.fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
+.fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row:hover { background: rgba(87,217,199,0.08); }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+.fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* tools */
+.fp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.fp-tool { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; background: #192B2E; border: 1px solid rgba(87,217,199,0.2); transition: border-color 0.2s ease, transform 0.2s ease; }
+.fp-tool:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.fp-tool svg { flex: none; width: 26px; height: 26px; color: #57D9C7; }
+.fp-tool b { display: block; font-size: 0.95rem; }
+.fp-tool small { display: block; color: #8fa3a3; font-size: 0.76rem; margin-top: 2px; }
+
+/* sections */
+.fp-sec { margin-top: 46px; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.fp-head h2 { font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.fp-head h2::before { content: ""; width: 26px; height: 5px; border-radius: 3px; background: var(--dk, #57D9C7); }
+.fp-more { display: inline-flex; align-items: center; gap: 8px; color: #57D9C7 !important; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.fp-more:hover { color: #fff !important; }
+
+/* cards */
+.fp-card { display: flex; flex-direction: column; background: #192B2E; border: 1px solid rgba(242,240,233,0.08); border-radius: 18px; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
+.fp-card:hover { transform: translateY(-3px); border-color: rgba(87,217,199,0.5); }
+.fp-card .fp-body { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px 15px; }
+.fp-card .fp-t { font-size: 0.98rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-big .fp-t { font-size: 1.2rem; -webkit-line-clamp: 4; }
+
+/* swipe row */
+.fp-swipe { position: relative; }
+.fp-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.fp-track::-webkit-scrollbar { display: none; }
+.fp-slide { flex: 0 0 232px; scroll-snap-align: start; }
+.fp-arrow { position: absolute; top: 38%; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(87,217,199,0.5); background: rgba(16,31,34,0.92); color: #57D9C7; cursor: pointer; display: grid; place-items: center; }
+.fp-arrow::before { content: ""; width: 9px; height: 9px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+.fp-prev { inset-inline-start: -14px; } .fp-next { inset-inline-end: -14px; }
+html[data-lang="fa"] .fp-prev::before, html[data-lang="en"] .fp-next::before { transform: rotate(135deg); margin-inline-start: -3px; }
+html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { transform: rotate(-45deg); margin-inline-start: 3px; }
+.fp-arrow:hover { background: #57D9C7; color: #101F22; }
+
+/* desk bands */
+.fp-desk { padding: 24px; border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--dk) 16%, #14262a), #14262a 62%); border: 1px solid color-mix(in srgb, var(--dk) 34%, transparent); }
+.fp-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.fp-list { display: flex; flex-direction: column; gap: 6px; }
+.fp-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fp-num { background: #F2F0E9; color: #101F22; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.fp-num-l { font-size: 0.8rem; color: #4a5a5c; font-weight: 700; }
+.fp-num b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fp-num-u { font-size: 0.72rem; color: #6a7879; }
+.fp-chg { font-size: 0.8rem; font-weight: 800; } .fp-chg.up { color: #12804b; } .fp-chg.dn { color: #c52b2e; }
+.fp-stamp { color: #8fa3a3; font-size: 0.78rem; margin: 10px 2px 18px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fp-stamp a { color: #57D9C7 !important; font-weight: 700; }
+
+/* Iran Navigator band */
+.fp-nav { background: #F2F0E9; color: #101F22; border-radius: 26px; padding: 28px; }
+.fp-nav-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.fp-nav .fp-kicker { color: #0B8F88; letter-spacing: 0.16em; }
+.fp-nav h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; margin: 6px 0 8px; }
+.fp-nav p { color: #3d4d4f; line-height: 1.9; }
+.fp-find { display: flex; gap: 8px; margin-top: 16px; background: #fff; border: 2px solid #101F22; border-radius: 999px; padding: 5px; }
+.fp-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 14px; font: inherit; color: #101F22; }
+.fp-find button { border: 0; border-radius: 999px; background: #101F22; color: #F2F0E9; font: inherit; font-weight: 800; padding: 8px 20px; cursor: pointer; }
+.fp-comp { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; background: #101F22; color: #F2F0E9 !important; border-radius: 18px; padding: 12px; transition: transform 0.2s ease; }
+.fp-comp:hover { transform: translateY(-3px); }
+.fp-comp img { border-radius: 12px; aspect-ratio: 1; object-fit: contain; background: #F2F0E9; }
+.fp-comp-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fp-comp small { color: #FFAD00; font-weight: 800; } .fp-comp b { font-size: 1.15rem; } .fp-comp-b > span { color: #b9c6c4; font-size: 0.84rem; line-height: 1.7; }
+.fp-pils { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+.fp-pil { position: relative; border-radius: 14px; overflow: hidden; background: #101F22; color: #fff !important; border-bottom: 4px solid var(--gc); transition: transform 0.2s ease; }
+.fp-pil:hover { transform: translateY(-3px); }
+.fp-pil img { aspect-ratio: 3 / 2; object-fit: cover; opacity: 0.9; }
+.fp-pil b { display: block; padding: 8px 10px 10px; font-size: 0.82rem; line-height: 1.6; }
+.fp-pil-n { position: absolute; top: 8px; inset-inline-start: 8px; background: var(--gc); color: #101F22; font-weight: 900; font-size: 0.72rem; border-radius: 999px; padding: 1px 8px; }
+.fp-more-c { color: #0B6F6A !important; }
+.fp-more-c:hover { color: #101F22 !important; }
+
+/* learn and library */
+.fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
+.fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
+.fp-duo-main .fp-t { font-size: 1.1rem; }
+.fp-duo .fp-more { align-self: flex-end; }
+
+/* hub pages */
+.hub-hero { border-radius: 24px; padding: 30px 28px; background: linear-gradient(140deg, color-mix(in srgb, var(--dk) 38%, #101F22), #14262a 70%); border: 1px solid color-mix(in srgb, var(--dk) 45%, transparent); }
+.hub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; }
+.hub-hero p { color: #c9d4d2; margin-top: 8px; line-height: 1.9; }
+.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+
+/* preview switch */
+.fp-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; font-size: 0.82rem; color: #8fa3a3; }
+.fp-ab a { padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(87,217,199,0.4); color: #57D9C7 !important; font-weight: 700; }
+.fp-ab a.on { background: #FFAD00; border-color: #FFAD00; color: #101F22 !important; }
+
+/* ---------- Option B: light reading surface with dark modules ---------- */
+body[data-fp="b"] { background: #F2F0E9 !important; color: #151819; }
+body[data-fp="b"] header { background: #101F22 !important; }
+body[data-fp="b"] footer { background: #101F22; color: #c9d4d2; }
+body[data-fp="b"] .fp { color: #151819; }
+body[data-fp="b"] .fp-ab { color: #5d6b6c; }
+body[data-fp="b"] .fp-ab a { border-color: #101F22; color: #101F22 !important; }
+body[data-fp="b"] .fp-kicker { color: #0B6F6A; }
+body[data-fp="b"] .fp-meta { color: #6a7879; }
+body[data-fp="b"] .fp-hero { background: #151819; color: #F2F0E9 !important; }
+body[data-fp="b"] .fp-hero .fp-kicker { color: #57D9C7; }
+body[data-fp="b"] .fp-hero-img { background: #0e1011; }
+body[data-fp="b"] .fp-dek { color: #c4cccb; }
+body[data-fp="b"] .fp-cta { background: #57D9C7; color: #101F22; }
+body[data-fp="b"] .fp-picks { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-picks-h { color: #C44B27; }
+body[data-fp="b"] .fp-row:hover { background: rgba(16,31,34,0.05); }
+body[data-fp="b"] .fp-tool { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-tool:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-tool svg { color: #0B8F88; }
+body[data-fp="b"] .fp-tool small { color: #6a7879; }
+body[data-fp="b"] .fp-more { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-more:hover { color: #101F22 !important; }
+body[data-fp="b"] .fp-card { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-card:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-arrow { background: #fff; border-color: #101F22; color: #101F22; }
+body[data-fp="b"] .fp-arrow:hover { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-desk { background: color-mix(in srgb, var(--dk) 7%, #fff); border-color: color-mix(in srgb, var(--dk) 30%, #fff); }
+body[data-fp="b"] .fp-num { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-num-l, body[data-fp="b"] .fp-num-u { color: #a9b8b6; }
+body[data-fp="b"] .fp-chg.up { color: #4fd08a; } body[data-fp="b"] .fp-chg.dn { color: #ff7b7d; }
+body[data-fp="b"] .fp-stamp { color: #6a7879; }
+body[data-fp="b"] .fp-stamp a { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-nav { background: #fff; border: 1px solid #dedacd; border-top: 6px solid #263B91; }
+body[data-fp="b"] .fp-nav .fp-kicker, body[data-fp="b"] .fp-nav h2 { color: #263B91; }
+body[data-fp="b"] .fp-find { border-color: #263B91; }
+body[data-fp="b"] .fp-find button, body[data-fp="b"] .fp-comp { background: #263B91; }
+body[data-fp="b"] .fp-comp small { color: #FFD27A; }
+body[data-fp="b"] .fp-more-c { color: #263B91 !important; }
+body[data-fp="b"] .fp-duo { background: #fff; border-color: #dedacd; }
+
+@media (max-width: 960px) {
+  .fp { padding: 16px 16px 50px; }
+  .fp-lead { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero-img { order: 0; }
+  .fp-hero-body { padding: 20px 18px 22px; }
+  .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: minmax(0, 1fr); }
+  .fp-find input { width: 0; }
+  .fp-find button { padding: 8px 14px; }
+  .fp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-pils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-desk, .fp-nav { padding: 18px 16px; border-radius: 20px; }
+  .fp-arrow { display: none; }
+  .fp-slide { flex-basis: 70vw; max-width: 260px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fp-duo-main { grid-template-columns: 110px minmax(0, 1fr); }
+  .fp-list .fp-row:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) { .fp-nav { padding: 16px 12px; } .fp-pil b { font-size: 0.76rem; padding: 6px 7px 8px; overflow-wrap: anywhere; } .fp-num b { font-size: 1.15rem; } .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
+</style>
+  <link rel="stylesheet" href="theme.css?v=20261202a" />
+  
+
+<meta name="robots" content="noindex, nofollow" />
+<style>.nav-links a[href^="markets"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M7 16v-5M12 16V7M17 16v-8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M7 16v-5M12 16V7M17 16v-8'/%3E%3C/svg%3E"); }
+.nav-links a[href^="technology"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z'/%3E%3C/svg%3E"); }
+.nav-links a[href^="lights-on"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }</style>
+<meta name="x-title-en" content="Ditoman: economy, technology and opportunity in Iran and the world, made simple" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/front-b.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/front-b.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/front-b.html" />
+  <!-- hreflang:end -->
+</head>
+<body data-fp="b">
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.en.html" aria-label="Ditoman">
+        <span class="brand-en">DITOMAN</span>
+        <img src="tmn-logo-256.png" alt="" />
+        <span class="brand-fa" dir="rtl">دیتومان</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="posts.en.html"><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.en.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.en.html"><span class="i-en" lang="en">Learn</span></a>
+        <a href="books.en.html"><span class="i-en" lang="en">Library</span></a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-cta" href="learn.en.html">Start learning</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-word">Menu</span>
+        </button>
+      </div>
+    </div>
+    <div class="menu-panel" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="menu-kicker">Jump to </p>
+        <div class="menu-grid">
+          <a class="menu-tile" href="learn.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="mt-en">Lessons</span>
+            
+            <span class="mt-desc">Short bilingual lessons with quizzes</span>
+          </a>
+          <a class="menu-tile" href="iran.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="mt-en">Iran Navigator</span>
+            
+            <span class="mt-desc">Iran in data, in 12 pillars</span>
+          </a>
+          <a class="menu-tile" href="companies.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mt-en">Companies</span>
+            
+            <span class="mt-desc">Records of Iranian companies, with sources</span>
+          </a>
+          <a class="menu-tile" href="books.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mt-en">Library</span>
+            
+            <span class="mt-desc">Book summaries: economics, technology, history</span>
+          </a>
+          <a class="menu-tile" href="lesson30.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mt-en">Newest lesson</span>
+            
+            <span class="mt-desc">What is the Bitcoin halving?</span>
+          </a>
+          <a class="menu-tile" href="tmn.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z M8 9h8 M12 9v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+            <span class="mt-en">TMN token</span>
+            
+            <span class="mt-desc">Contract, facts and honest disclosure</span>
+          </a>
+          <a class="menu-tile" href="posts.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="mt-en">Posts</span>
+            
+            <span class="mt-desc">Every channel post, on the web</span>
+          </a>
+          <a class="menu-tile" href="index.en.html#whitepapers">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mt-en">Whitepaper</span>
+            
+            <span class="mt-desc">The plan and the token, in two languages</span>
+          </a>
+          <a class="menu-tile" href="calendar.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="mt-en">Market calendar</span>
+            
+            <span class="mt-desc">What moves markets, every day</span>
+          </a>
+          <a class="menu-tile" href="prices.en.html">
+            <span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg></span>
+            <span class="mt-en">Daily prices</span>
+            
+            <span class="mt-desc">Dollar, gold and every daily report</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="fp"><div class="fp-ab" translate="no"><span><span class="i-en" lang="en">Preview: two options, same content</span></span><a href="front.en.html"><span class="i-en" lang="en">Option A · dark</span></a><a href="front-b.en.html" class="on"><span class="i-en" lang="en">Option B · light</span></a></div>
+    <section class="fp-lead" aria-label="Lead">
+      <a class="fp-hero" href="warren-buffett-value-of-patience.en.html">
+        <span class="fp-hero-img"><img class="i-en " lang="en" src="social/warren-buffett-value-of-patience/en-card.webp" alt="Warren Buffett: The Value of Patience" width="900" height="900" /></span>
+        <span class="fp-hero-body">
+          <span class="fp-kicker"><span class="i-en" lang="en">Today's lead</span></span>
+          <span class="fp-pill" style="--dk:#E4B72C;color:#101F22"><span class="i-en" lang="en">Learn</span></span>
+          <b class="fp-hero-t"><span class="i-en" lang="en">Warren Buffett: The Value of Patience</span></b>
+          <span class="fp-dek"><span class="i-en" lang="en">Warren Buffett has died at 96. His life, investing method, mistakes, giving and seven lessons for everyday life, with a reading list and sources.</span></span>
+          <span class="fp-cta"><span class="i-en" lang="en">Read</span><i aria-hidden="true"></i></span>
+        </span>
+      </a>
+      <div class="fp-picks">
+        <span class="fp-picks-h"><span class="i-en" lang="en">Three editors' picks</span></span>
+        <a class="fp-row" href="water-from-desert-air-iran.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/water-from-desert-air-iran/en-card.webp" alt="Turning desert air into water" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">Turning desert air into water</span></b><span class="fp-meta"><span class="i-en" lang="en">2 Dec</span></span></span></a><a class="fp-row" href="calculating-empires-technology-power.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/calculating-empires-technology-power/en-card.webp" alt="500 years of technology, wealth and power" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">500 years of technology, wealth and power</span></b><span class="fp-meta"><span class="i-en" lang="en">2 Dec</span></span></span></a><a class="fp-row" href="saxo-outrageous-predictions-2027.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/saxo-outrageous-predictions-2027/en-card.webp" alt="Eight outrageous predictions for 2027" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">Eight outrageous predictions for 2027</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a>
+      </div>
+    </section><nav class="fp-tools" aria-label="Tools"><a class="fp-tool" href="prices.en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="i-en" lang="en">Live prices</span></b><small><span class="i-en" lang="en">Dollar, gold, coin, bitcoin</span></small></span></a><a class="fp-tool" href="calendar.en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="i-en" lang="en">Market calendar</span></b><small><span class="i-en" lang="en">Today's events</span></small></span></a><a class="fp-tool" href="companies.en.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="i-en" lang="en">Company bank</span></b><small><span class="i-en" lang="en">Records of Iranian companies</span></small></span></a><a class="fp-tool" href="iran.en.html#glance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b><span class="i-en" lang="en">Iran at a glance</span></b><small><span class="i-en" lang="en">Ten sourced indicators</span></small></span></a></nav>
+    <section class="fp-sec" id="latest">
+      <div class="fp-head"><h2><span class="i-en" lang="en">Latest</span></h2><a class="fp-more" href="posts.en.html"><span class="i-en" lang="en">See all</span><i aria-hidden="true"></i></a></div>
+      <div class="fp-swipe" data-swipe>
+        <button class="fp-arrow fp-prev" type="button" aria-label="Previous"></button>
+        <div class="fp-track"><a class="fp-card fp-slide" href="ford-cologne-end-of-car-production.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/ford-cologne-end-of-car-production/en-card.webp" alt="The end of a century of carmaking" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">The end of a century of carmaking</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-card fp-slide" href="south-korea-trillion-dollar-exports.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/south-korea-trillion-dollar-exports/en-card.webp" alt="From wigs to chips: South Korea&#x27;s first trillion" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">From wigs to chips: South Korea&#x27;s first trillion</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-card fp-slide" href="ai-drug-design-tencent-nature.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/ai-drug-design-tencent-nature/en-card.webp" alt="When AI designs the drug" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">When AI designs the drug</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-card fp-slide" href="iran-natural-white-hydrogen-fuel-of-the-future.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/iran-natural-white-hydrogen-fuel-of-the-future/en-card.webp" alt="Is Iran sitting on the fuel of the future?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">Is Iran sitting on the fuel of the future?</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="uk-housing-affordability-25-year-low.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/uk-housing-affordability-25-year-low/en-card.webp" alt="UK Housing: a new era of affordability?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">UK Housing: a new era of affordability?</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="forbes-30-under-30-hall-of-shame.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/forbes-30-under-30-hall-of-shame/en-card.webp" alt="From Forbes 30 Under 30 to Criminal Court: when fame outruns trust" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#F5A100;color:#101F22"><span class="i-en" lang="en">News check</span></span><b class="fp-t"><span class="i-en" lang="en">From Forbes 30 Under 30 to Criminal Court: when fame outruns trust</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="spain-election-2026-economy-immigration-iran.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/spain-election-2026-economy-immigration-iran/en-card.webp" alt="Spain after the election: economy, immigration and Iranians" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">Spain after the election: economy, immigration and Iranians</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="cobra-effect-when-solutions-become-the-problem.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/cobra-effect-when-solutions-become-the-problem/en-card.webp" alt="The Cobra Effect: when solutions make the problem bigger" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#E4B72C;color:#101F22"><span class="i-en" lang="en">Learn</span></span><b class="fp-t"><span class="i-en" lang="en">The Cobra Effect: when solutions make the problem bigger</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="china-factory-slowdown-iran-prices.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/china-factory-slowdown-iran-prices/en-card.webp" alt="China’s factory slowdown and the global price chain" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">China’s factory slowdown and the global price chain</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-card fp-slide" href="tesla-emag-german-engineering-robots.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/tesla-emag-german-engineering-robots/en-card.webp" alt="Tesla turns to German engineering" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">Tesla turns to German engineering</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a></div>
+        <button class="fp-arrow fp-next" type="button" aria-label="Next"></button>
+      </div>
+    </section>
+    <section class="fp-sec fp-desk" style="--dk:#2F6BFF" id="markets">
+      <div class="fp-head"><h2><span class="i-en" lang="en">Economy & Markets</span></h2><a class="fp-more" href="markets.en.html"><span class="i-en" lang="en">See all</span><i aria-hidden="true"></i></a></div>
+      <div class="fp-nums"><div class="fp-num"><span class="fp-num-l"><span class="i-en" lang="en">US dollar</span></span><b><span class="i-en" lang="en">297,485</span></b><span class="fp-num-u"><span class="i-en" lang="en">toman</span></span><span class="fp-chg up">▲ <span class="i-en" lang="en">0.84%</span></span></div><div class="fp-num"><span class="fp-num-l"><span class="i-en" lang="en">Chinese yuan</span></span><b><span class="i-en" lang="en">44,800</span></b><span class="fp-num-u"><span class="i-en" lang="en">toman</span></span><span class="fp-chg up">▲ <span class="i-en" lang="en">0.90%</span></span></div><div class="fp-num"><span class="fp-num-l"><span class="i-en" lang="en">18K gold, gram</span></span><b><span class="i-en" lang="en">26.24</span></b><span class="fp-num-u"><span class="i-en" lang="en">M toman</span></span><span class="fp-chg up">▲ <span class="i-en" lang="en">1.67%</span></span></div><div class="fp-num"><span class="fp-num-l"><span class="i-en" lang="en">Bitcoin</span></span><b><span class="i-en" lang="en">59,371</span></b><span class="fp-num-u"><span class="i-en" lang="en">USD</span></span><span class="fp-chg dn">▼ <span class="i-en" lang="en">0.42%</span></span></div></div><p class="fp-stamp"><span><span class="i-en" lang="en">Last updated: 2 Dec, 14:27 UTC</span></span><a href="prices.en.html"><span class="i-en" lang="en">All prices</span></a></p>
+      <div class="fp-split"><a class="fp-card fp-big" href="saxo-outrageous-predictions-2027.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/saxo-outrageous-predictions-2027/en-card.webp" alt="Eight outrageous predictions for 2027" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">Eight outrageous predictions for 2027</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><div class="fp-list"><a class="fp-row" href="ford-cologne-end-of-car-production.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/ford-cologne-end-of-car-production/en-card.webp" alt="The end of a century of carmaking" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">The end of a century of carmaking</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-row" href="south-korea-trillion-dollar-exports.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/south-korea-trillion-dollar-exports/en-card.webp" alt="From wigs to chips: South Korea&#x27;s first trillion" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">From wigs to chips: South Korea&#x27;s first trillion</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-row" href="uk-housing-affordability-25-year-low.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/uk-housing-affordability-25-year-low/en-card.webp" alt="UK Housing: a new era of affordability?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">UK Housing: a new era of affordability?</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-row" href="spain-election-2026-economy-immigration-iran.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/spain-election-2026-economy-immigration-iran/en-card.webp" alt="Spain after the election: economy, immigration and Iranians" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">Spain after the election: economy, immigration and Iranians</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-row" href="china-factory-slowdown-iran-prices.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/china-factory-slowdown-iran-prices/en-card.webp" alt="China’s factory slowdown and the global price chain" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-en" lang="en">China’s factory slowdown and the global price chain</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a></div></div>
+    </section>
+    <section class="fp-sec fp-nav" id="navigator">
+      <div class="fp-nav-top">
+        <div>
+          <span class="fp-kicker" translate="no"><!--i18n:keep-->IRAN NAVIGATOR<!--/i18n:keep--></span>
+          <h2><span class="i-en" lang="en">Know Iran through data</span></h2>
+          <p><span class="i-en" lang="en">Twelve pillars, from land and people to industry and technology. Every number has a year and a source.</span></p>
+          <form class="fp-find" action="companies.html" method="get" role="search">
+            <input type="search" name="q" data-fa="نام شرکت، صنعت یا محصول" data-en="Company, industry or product" placeholder="نام شرکت، صنعت یا محصول" />
+            <button type="submit"><span class="i-en" lang="en">Search</span></button>
+          </form>
+        </div>
+        <a class="fp-comp" href="aryasasol.en.html">
+          <img src="companies/aryasasol/cover.webp" alt="" loading="lazy" />
+          <span class="fp-comp-b"><small><span class="i-en" lang="en">Company of the day</span></small>
+          <b><span class="i-en" lang="en">Arya Sasol Polymer</span></b>
+          <span><span class="i-en" lang="en">One of Iran&#x27;s largest ethylene and polyethylene makers, in Asaluyeh, exporting over 70% of output</span></span></span>
+        </a>
+      </div>
+      <div class="fp-pils"><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#57D9C7"><img src="iran/pillars/01-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">01</span></span><b><span class="i-en" lang="en">Geography and environment</span></b></a><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#57D9C7"><img src="iran/pillars/02-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">02</span></span><b><span class="i-en" lang="en">Population and human capital</span></b></a><a class="fp-pil" href="iran-resources.en.html" style="--gc:#57D9C7"><img src="iran/pillars/03-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">03</span></span><b><span class="i-en" lang="en">Natural resources and mining</span></b></a><a class="fp-pil" href="iran-energy.en.html" style="--gc:#4DA3FF"><img src="iran/pillars/04-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">04</span></span><b><span class="i-en" lang="en">Energy and water</span></b></a><a class="fp-pil" href="iran-transport.en.html" style="--gc:#4DA3FF"><img src="iran/pillars/05-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">05</span></span><b><span class="i-en" lang="en">Transport and logistics</span></b></a><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#4DA3FF"><img src="iran/pillars/06-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">06</span></span><b><span class="i-en" lang="en">Cities and housing</span></b></a><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#FFAD00"><img src="iran/pillars/07-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">07</span></span><b><span class="i-en" lang="en">Economy and trade</span></b></a><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#FFAD00"><img src="iran/pillars/08-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">08</span></span><b><span class="i-en" lang="en">Money and finance</span></b></a><a class="fp-pil" href="iran-industry.en.html" style="--gc:#FFAD00"><img src="iran/pillars/09-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">09</span></span><b><span class="i-en" lang="en">Industry and business</span></b></a><a class="fp-pil" href="iran.en.html#pillars" style="--gc:#A98BFF"><img src="iran/pillars/10-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">10</span></span><b><span class="i-en" lang="en">Agriculture and food</span></b></a><a class="fp-pil" href="iran-technology.en.html" style="--gc:#A98BFF"><img src="iran/pillars/11-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">11</span></span><b><span class="i-en" lang="en">Technology and innovation</span></b></a><a class="fp-pil" href="iran-tourism.en.html" style="--gc:#A98BFF"><img src="iran/pillars/12-s.webp" alt="" loading="lazy" width="480" height="320" /><span class="fp-pil-n"><span class="i-en" lang="en">12</span></span><b><span class="i-en" lang="en">Culture and tourism</span></b></a></div>
+      <a class="fp-more fp-more-c" href="iran.en.html"><span class="i-en" lang="en">Open Iran Navigator</span><i aria-hidden="true"></i></a>
+    </section>
+    <section class="fp-sec fp-desk" style="--dk:#7B4DFF" id="technology">
+      <div class="fp-head"><h2><span class="i-en" lang="en">Science & Technology</span></h2><a class="fp-more" href="technology.en.html"><span class="i-en" lang="en">See all</span><i aria-hidden="true"></i></a></div>
+      
+      <div class="fp-split"><a class="fp-card fp-big" href="calculating-empires-technology-power.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/calculating-empires-technology-power/en-card.webp" alt="500 years of technology, wealth and power" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">500 years of technology, wealth and power</span></b><span class="fp-meta"><span class="i-en" lang="en">2 Dec</span></span></span></a><div class="fp-list"><a class="fp-row" href="ai-drug-design-tencent-nature.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/ai-drug-design-tencent-nature/en-card.webp" alt="When AI designs the drug" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">When AI designs the drug</span></b><span class="fp-meta"><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-row" href="tesla-emag-german-engineering-robots.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/tesla-emag-german-engineering-robots/en-card.webp" alt="Tesla turns to German engineering" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">Tesla turns to German engineering</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-row" href="internet-down-digital-resilience.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/internet-down-digital-resilience/en-card.webp" alt="What if the internet goes down?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">What if the internet goes down?</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-row" href="sand-battery-finland-iran.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/sand-battery-finland-iran/en-card.webp" alt="A battery made of stone: how Finland heats a town with sand" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">A battery made of stone: how Finland heats a town with sand</span></b><span class="fp-meta"><span class="i-en" lang="en">29 Nov</span></span></span></a><a class="fp-row" href="brain-computer-interface-mental-privacy.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/brain-computer-interface-mental-privacy/en-card.webp" alt="The Last Frontier of Privacy" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-en" lang="en">The Last Frontier of Privacy</span></b><span class="fp-meta"><span class="i-en" lang="en">26 Nov</span></span></span></a></div></div>
+    </section>
+    <section class="fp-sec fp-desk" style="--dk:#C44B27" id="lights">
+      <div class="fp-head"><h2><span class="i-en" lang="en">Lights On</span></h2><a class="fp-more" href="lights-on.en.html"><span class="i-en" lang="en">See all</span><i aria-hidden="true"></i></a></div>
+      
+      <div class="fp-split"><a class="fp-card fp-big" href="water-from-desert-air-iran.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/water-from-desert-air-iran/en-card.webp" alt="Turning desert air into water" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">Turning desert air into water</span></b><span class="fp-meta"><span class="i-en" lang="en">2 Dec</span></span></span></a><div class="fp-list"><a class="fp-row" href="iran-natural-white-hydrogen-fuel-of-the-future.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/iran-natural-white-hydrogen-fuel-of-the-future/en-card.webp" alt="Is Iran sitting on the fuel of the future?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">Is Iran sitting on the fuel of the future?</span></b><span class="fp-meta"><span class="i-en" lang="en">30 Nov</span></span></span></a><a class="fp-row" href="europe-birth-rate-iran-young-population.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/europe-birth-rate-iran-young-population/en-card.webp" alt="A young population: Iran’s great advantage" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">A young population: Iran’s great advantage</span></b><span class="fp-meta"><span class="i-en" lang="en">29 Nov</span></span></span></a><a class="fp-row" href="global-electricity-demand-2050-iran.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/global-electricity-demand-2050-iran/en-card.webp" alt="The world needs 81% more electricity by 2050" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">The world needs 81% more electricity by 2050</span></b><span class="fp-meta"><span class="i-en" lang="en">29 Nov</span></span></span></a><a class="fp-row" href="us-europe-lessons-iran-prosperity.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/us-europe-lessons-iran-prosperity/en-card.webp" alt="Lessons from the US and Europe for Iran" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">Lessons from the US and Europe for Iran</span></b><span class="fp-meta"><span class="i-en" lang="en">28 Nov</span></span></span></a><a class="fp-row" href="arash-ferdowsi-dropbox-cloud-storage.en.html"><span class="fp-thumb"><img class="i-en " lang="en" src="social/arash-ferdowsi-dropbox-cloud-storage/en-card.webp" alt="The Iranian Behind Dropbox" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#C44B27;color:#fff"><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-en" lang="en">The Iranian Behind Dropbox</span></b><span class="fp-meta"><span class="i-en" lang="en">26 Nov</span></span></span></a></div></div>
+    </section>
+    <section class="fp-sec fp-learn" id="learn">
+      <div class="fp-head"><h2><span class="i-en" lang="en">Today's learning</span></h2></div>
+      <div class="fp-duos">
+        <div class="fp-duo"><a class="fp-duo-main" href="lesson22.en.html"><span class="fp-img"><img class="i-en " lang="en" src="lesson22-cover-en.jpg" alt="Where Does My Monthly Money Go?" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-kicker"><span class="i-en" lang="en">Lesson of the day</span></span><b class="fp-t"><span class="i-en" lang="en">Where Does My Monthly Money Go?</span></b></span></a><a class="fp-more" href="learn.en.html"><span class="i-en" lang="en">The learning path</span><i aria-hidden="true"></i></a></div>
+        <div class="fp-duo"><a class="fp-duo-main" href="book-blue-ocean-strategy.en.html"><span class="fp-img"><img class="i-en " lang="en" src="social/book-blue-ocean-strategy/en-card.webp" alt="Blue Ocean Strategy: Ten Lessons" width="900" height="900" loading="lazy" /></span><span class="fp-body"><span class="fp-kicker"><span class="i-en" lang="en">Book of the day</span></span><b class="fp-t"><span class="i-en" lang="en">Blue Ocean Strategy: Ten Lessons</span></b></span></a><a class="fp-more" href="books.en.html"><span class="i-en" lang="en">The whole library</span><i aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Ditoman • Learn. Connect. Evolve. • Est. 2022</span>
+      <nav aria-label="Footer">
+        <a href="index.en.html">Home</a>
+        <a href="iran.en.html">Iran</a>
+        <a href="tmn.en.html">TMN</a>
+        <a href="prices.en.html">Prices</a>
+        <a href="calendar.en.html">Calendar</a>
+        <a href="posts.en.html">Posts</a>
+        <a href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a>
+        <a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  document.querySelectorAll("[data-swipe]").forEach(function (box) {
+    var track = box.querySelector(".fp-track");
+    function go(dir) {
+      var rtl = getComputedStyle(track).direction === "rtl";
+      track.scrollBy({ left: (rtl ? -1 : 1) * dir * track.clientWidth * 0.8, behavior: "smooth" });
+    }
+    box.querySelector(".fp-prev").addEventListener("click", function () { go(-1); });
+    box.querySelector(".fp-next").addEventListener("click", function () { go(1); });
+  });
+  var i = document.querySelector(".fp-find input");
+  if (i) {
+    var set = function () { i.placeholder = i.getAttribute((document.documentElement.getAttribute("data-lang") || document.body.getAttribute("data-lang")) === "en" ? "data-en" : "data-fa"); };
+    set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+  }
+})();
+</script>
+<script src="menu.js?v=20261107" defer></script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261202b" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
