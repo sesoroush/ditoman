@@ -27,6 +27,7 @@ import hl  # noqa: E402
 BASE = "https://ditoman.com/"
 # posts, calendar and press are filled every day from Persian feeds; they get Arabic when the feeds do
 AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
+AR_PAGES += ["iran.html"]
 AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 FA = re.compile(r"[؀-ۿ]")
 HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
@@ -39,6 +40,15 @@ D = {}
 for f in sorted((ROOT / "data" / "i18n" / "src").glob("ar-*.json")):
     D.update(json.loads(f.read_text(encoding="utf-8")))
 missing = {}
+
+
+def build_lang_pages_light(s):
+    """Same rule as build_lang_pages.light(): leave the heavy data blocks out, show the short card."""
+    if "<!--full:start-->" not in s:
+        return s
+    s = re.sub(r"<!--full:start-->.*?<!--full:end-->", "", s, flags=re.S)
+    s = s.replace('href="#top100"', 'href="#bank"')  # the tables are gone; point to the short card instead
+    return re.sub(r'(<section class="ng-sec ng-alt"[^>]*?) hidden>', r"\1>", s)
 
 
 def norm(s):
@@ -111,6 +121,7 @@ def make_ar(src, name):
     s = re.sub(r'<meta property="og:url" content="[^"]*"', f'<meta property="og:url" content="{own}"', s, count=1)
     s = re.sub(r'<meta property="og:locale" content="[^"]*"', '<meta property="og:locale" content="ar_AR"', s, count=1)
     s = put_hreflang(s, name)
+    s = build_lang_pages_light(s)
     s = translate_body(s, name)
 
     def link(m):

@@ -40,6 +40,16 @@ METAS = r"(?:name|property)=\"(?:description|og:title|og:description|twitter:tit
 CSS = '<link rel="stylesheet" href="i18n.css?v=20261121a" />'
 
 
+def light(s):
+    """Heavy data blocks (<!--full:start--> ... <!--full:end-->) stay in Persian and English only;
+    the other languages get the short card kept hidden next to them (class "ng-alt")."""
+    if "<!--full:start-->" not in s:
+        return s
+    s = re.sub(r"<!--full:start-->.*?<!--full:end-->", "", s, flags=re.S)
+    s = s.replace('href="#top100"', 'href="#bank"')  # the tables are gone; point to the short card instead
+    return re.sub(r'(<section class="ng-sec ng-alt"[^>]*?) hidden>', r"\1>", s)
+
+
 def norm(s):
     return " ".join(html.unescape(s).split())
 
@@ -84,7 +94,7 @@ def run(lang, names):
         return None
 
     def translate_body(s, name):
-        parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", s, flags=re.S | re.I)
+        parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<!--i18n:keep-->.*?<!--/i18n:keep-->)", s, flags=re.S | re.I)
         for i in range(0, len(parts), 2):
             seg = parts[i]
 
@@ -116,6 +126,7 @@ def run(lang, names):
             s = re.sub(r'<meta property="og:locale" content="[^"]*"', f'<meta property="og:locale" content="{LOCALE[lang]}"', s, count=1)
         else:
             s = s.replace('<meta property="og:type"', f'<meta property="og:locale" content="{LOCALE[lang]}" />\n  <meta property="og:type"', 1)
+        s = light(s)
         s = translate_body(s, name)
 
         def link(m):
