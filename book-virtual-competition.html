@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Virtual Competition | خلاصه کتاب رقابت مجازی | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Virtual Competition نوشته‌ی ازراچی و استاک (۲۰۱۶): تبانی الگوریتمی، تبعیض رفتاری، قیمت‌گذاری شخصی، ابرپلتفرم‌ها و قانون رقابت در ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-virtual-competition.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-virtual-competition.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-virtual-competition.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-virtual-competition/card.webp" srcset="social/book-virtual-competition/card.webp 900w, social/book-virtual-competition/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Virtual Competition" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-virtual-competition/en-card.webp" srcset="social/book-virtual-competition/en-card.webp 900w, social/book-virtual-competition/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Virtual Competition" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «رقابت مجازی»؛ ده درس از بازار الگوریتمی</h1>
+<h1 lang="en">Book summary: Virtual Competition, ten lessons on the algorithm-driven market</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">آریل ازراچی و موریس استاک نشان می‌دهند پشت ظاهر پررقابت خرید آنلاین چه خطرهایی هست: تبانی الگوریتم‌ها، قیمت‌گذاری شخصی و قدرت ابرپلتفرم‌ها؛ و قانون رقابت با آن چه می‌تواند بکند.</p>
+<p class="subtitle" lang="en">Ariel Ezrachi and Maurice Stucke show what risks sit behind the competitive look of online shopping: colluding algorithms, personalised pricing and the power of super-platforms, and what competition law can do about them.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۶</b><b lang="en">2016</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۱۹ فصل</b><b lang="en">19 chapters</b><span lang="fa">در پنج بخش</span><span lang="en">in five parts</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Virtual Competition: The Promise and Perils of the Algorithm-Driven Economy</td></tr><tr><td>ترجمه‌ی عنوان</td><td>رقابت مجازی؛ وعده‌ها و خطرهای اقتصادی که الگوریتم آن را می‌گرداند</td></tr><tr><td>نویسندگان</td><td>آریل ازراچی، استاد حقوق رقابت دانشگاه آکسفورد؛ موریس استاک، استاد دانشکده‌ی حقوق دانشگاه تنسی و وکیل پیشین بخش ضدانحصار وزارت دادگستری آمریکا</td></tr><tr><td>ناشر</td><td>Harvard University Press</td></tr><tr><td>انتشار</td><td>نوامبر ۲۰۱۶</td></tr><tr><td>حجم</td><td>نوزده فصل در پنج بخش؛ ۳۵۶ صفحه به روایت فهرست کتابخانه‌ای، که حدود صد صفحه‌ی آن یادداشت و منبع است</td></tr><tr><td>موضوع</td><td>الگوریتم‌های قیمت‌گذاری، داده‌ی بزرگ و پلتفرم‌های بزرگ چه بر سر رقابت و جیب مصرف‌کننده می‌آورند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> به نظر نویسندگان، بازار آنلاین از بیرون پررقابت‌تر از همیشه به نظر می‌رسد، اما الگوریتم و داده می‌توانند در پشت صحنه همان رقابت را کم کنند؛ بدون اینکه کسی با کسی قرار گذاشته باشد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست فصل‌ها، سابقه‌ی کتابخانه‌ای و سه نقد منتشرشده (نشریه‌ی Econ Focus بانک فدرال ریچموند، تایمز هایر اجوکیشن و Complete Review) است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>خرید آنلاین یک وعده‌ی بزرگ داشت: همه‌ی فروشنده‌ها یک کلیک با هم فاصله دارند، قیمت‌ها جلوی چشم است و خریدار برنده می‌شود.</p>
+<p>دو استاد حقوق رقابت، یکی در آکسفورد و یکی در تنسی، این وعده را انکار نمی‌کنند. حرفشان این است که کنار این فایده‌ها، سه خطر کمتر دیده شده است: تبانی الگوریتمی، تبعیض رفتاری و قدرت ابرپلتفرم‌ها.</p>
+<p>کتاب پنج بخش دارد: صحنه‌ی بازی؛ چهار سناریوی تبانی؛ تبعیض رفتاری؛ «دوست‌دشمن‌ها»؛ و در پایان، اینکه قانون چه می‌تواند بکند.</p>
+<p>سراغش رفتیم چون تاکسی اینترنتی، فروشگاه آنلاین و اپلیکیشن مقایسه‌ی قیمت بخشی از زندگی روزمره‌ی ما هم شده است. هر کسی که آنلاین می‌خرد یا می‌فروشد، با قیمتی سروکار دارد که یک برنامه آن را تعیین کرده است.</p>
+<blockquote>این کتاب درباره‌ی قانون رقابت و قدرت شرکت‌هاست. استدلال نویسندگان، نقد منتقدان و نگاه دیتومان را جدا از هم آورده‌ایم. این صفحه مشاوره‌ی حقوقی نیست.</blockquote>
+<h3><span class="check-number">3.</span> ده درس از بازار الگوریتمی</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. وعده واقعی است</strong></p>
+<p>کتاب از فایده‌ها شروع می‌کند. اینترنت انتخاب را بیشتر، جست‌وجو را ارزان‌تر و ورود فروشنده‌ی تازه را ساده‌تر کرده است.</p>
+<p>نویسندگان این‌ها را قبول دارند. پرسششان این است که آیا این فایده‌ها خودبه‌خود می‌ماند، یا شرطی دارد.</p>
+<p><strong>نکته‌ی درس:</strong> دیدن خطر به معنای انکار فایده نیست؛ هر دو را باید با هم دید.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. پشت نمای رقابت</strong></p>
+<p>آنچه ما می‌بینیم یک صفحه‌ی پر از گزینه است. آنچه نمی‌بینیم این است که چه کسی ترتیب گزینه‌ها را چیده و قیمت هر کدام را چه برنامه‌ای، با چه داده‌ای، گذاشته است.</p>
+<p>کتاب می‌گوید داده‌ی بزرگ و ابزارهای تحلیل آن، واقعیت اقتصادی تازه‌ای ساخته‌اند که قانون رقابتِ «سبک‌دست» سال‌های اخیر برایش آماده نبود.</p>
+<p><strong>نکته‌ی درس:</strong> تعداد گزینه‌ها روی صفحه، به‌تنهایی نشانه‌ی رقابت نیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. سناریوی اول: الگوریتم به‌عنوان پیام‌رسان</strong></p>
+<p>ساده‌ترین حالت این است که آدم‌ها خودشان تصمیم به تبانی می‌گیرند و برنامه فقط آن را اجرا می‌کند. به تعبیر یکی از نقدها، این همان توافق پنهانیِ اتاق هتل است که دیجیتال شده.</p>
+<p>از نظر قانون، این مورد روشن است: توافق وجود دارد و ابزارش فرقی نمی‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری تازه، کار غیرقانونی قدیمی را قانونی نمی‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. سناریوی دوم: محور و پره</strong></p>
+<p>در این حالت رقیبان با هم حرف نمی‌زنند؛ همه از یک الگوریتم مشترک استفاده می‌کنند. آن الگوریتم «محور» است و فروشنده‌ها «پره‌ها».</p>
+<p>مثال کتاب تاکسی اینترنتی است: راننده‌ها رقیب هم‌اند، اما قیمت را یک برنامه برای همه تعیین می‌کند و در ساعت شلوغی آن را بالا می‌برد، با قاعده‌ای که از بیرون دیده نمی‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی قیمت همه را یک برنامه می‌گذارد، باید پرسید رقابت کجا مانده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. سناریوی سوم: عامل قابل پیش‌بینی</strong></p>
+<p>اینجا هر شرکت الگوریتم خودش را دارد و کسی با کسی توافق نکرده است. اما هر برنامه قیمت رقیبان را لحظه‌به‌لحظه می‌بیند و فوری واکنش نشان می‌دهد.</p>
+<p>نتیجه این است که ارزان کردن دیگر سودی ندارد، چون رقیب در چند ثانیه همان کار را می‌کند. قیمت‌ها بدون هیچ قراری بالا می‌ماند.</p>
+<p>نکته‌ی غیرمنتظره‌ی کتاب همین‌جاست: شفافیت قیمت، که همیشه به نفع خریدار دانسته می‌شد، می‌تواند به ابزار هماهنگی فروشنده‌ها تبدیل شود.</p>
+<p><strong>نکته‌ی درس:</strong> برای اینکه قیمت‌ها با هم بالا بماند، همیشه لازم نیست کسی با کسی حرف بزند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. سناریوی چهارم: چشم دیجیتال</strong></p>
+<p>دورترین سناریو، ماشینی است که خودش یاد می‌گیرد. الگوریتمی با یادگیری ماشین و دسترسی به انبوه داده، تصویری تقریباً کامل از بازار دارد و خودش به این نتیجه می‌رسد که رقابت نکردن سودآورتر است.</p>
+<p>به گفته‌ی نقدها، نویسندگان این را شکلی تازه و بادوام‌تر از تبانی می‌دانند. دشواری حقوقی‌اش روشن است: نه توافقی هست و نه قصدی که بشود ثابتش کرد.</p>
+<p><strong>نکته‌ی درس:</strong> قانونی که دنبال «قصد» می‌گردد، در برابر ماشینی که قصد ندارد دست‌خالی می‌ماند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. تبعیض رفتاری: قیمتِ مخصوص تو</strong></p>
+<p>بخش سوم کتاب درباره‌ی قیمت‌گذاری شخصی است. فروشنده‌ی آنلاین از سابقه‌ی خرید و رفتار ما در وب می‌تواند حدس بزند هر کس حاضر است چقدر بپردازد.</p>
+<p>نویسندگان قبول دارند که تفاوت قیمت گاهی کارآمد است؛ قیمت بلیت هواپیما همیشه با زمان خرید فرق می‌کرده است. نگرانی‌شان ترکیب آن با سوگیری‌های ذهنی ماست: سایتی که برای بعضی کاربران هتل‌های گران‌تر را بالاتر نشان می‌دهد، یا فروشنده‌ای که مقایسه را عمداً سخت می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی فروشنده ما را بهتر از خودمان می‌شناسد، تخفیف و تله شبیه هم می‌شوند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-nudge.html" style="color:#57D9C7">خلاصه کتاب «تلنگر»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. دوست‌دشمن‌ها و ابرپلتفرم‌ها</strong></p>
+<p>«دوست‌دشمن» یعنی شرکتی که هم‌زمان هم شریک است و هم رقیب. اپلیکیشن تاکسی اینترنتی برای رسیدن به مشتری به سیستم‌عامل گوشی نیاز دارد؛ و صاحب همان سیستم‌عامل می‌تواند فردا رقیبش شود.</p>
+<p>کتاب به شرکت‌هایی که این بسترهای کلیدی را در دست دارند «ابرپلتفرم» می‌گوید. به نظر نویسندگان، آن‌ها تعیین می‌کنند چه کسی به خریدار دسترسی داشته باشد و چه سهمی از ارزش را بردارد.</p>
+<p><strong>نکته‌ی درس:</strong> کسی که روی زمین دیگری می‌سازد، باید بداند صاحب زمین چه برنامه‌ای دارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. دستیار شخصی، دروازه‌بان بعدی</strong></p>
+<p>آخرین فصل این بخش به دستیارهای دیجیتال می‌پردازد؛ برنامه‌هایی که به‌جای ما جست‌وجو و خرید می‌کنند.</p>
+<p>اگر خرید را به یک دستیار بسپاریم، دیگر خودمان گزینه‌ها را نمی‌بینیم. آن‌وقت این پرسش مهم می‌شود که دستیار برای چه کسی کار می‌کند: برای ما، یا برای پلتفرمی که آن را ساخته است؟</p>
+<p><strong>نکته‌ی درس:</strong> هر قدر انتخاب را بیشتر واگذار کنیم، باید از واسطه بیشتر بپرسیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. قانون چه می‌تواند بکند؟</strong></p>
+<p>بخش پایانی دو فصل دارد: «تنظیم بکنیم یا نکنیم» و «جعبه‌ابزار اجرا».</p>
+<p>به گفته‌ی نقدها، نویسندگان در این بخش محتاط‌اند. در حریم خصوصی و شرایط استفاده‌ی یک‌طرفه دخالت را لازم می‌دانند، اما هدف اصلی‌شان بالا بردن آگاهی و باز کردن بحث سیاستی است، نه دادن یک نسخه‌ی قطعی.</p>
+<p><strong>نکته‌ی درس:</strong> قدم اول این است که نهاد ناظر بفهمد بازار تازه چطور کار می‌کند؛ ابزار بعد از آن می‌آید.</p>
+<h3><span class="check-number">4.</span> چهار سناریوی تبانی در یک جدول</h3>
+<div class="tw"><table><tr><th>سناریو</th><th>چه اتفاقی می‌افتد</th><th>نقش آدم‌ها</th><th>دشواری برای قانون</th></tr><tr><td>پیام‌رسان</td><td>الگوریتم توافق آدم‌ها را اجرا می‌کند</td><td>توافق آگاهانه</td><td>کم؛ توافق وجود دارد</td></tr><tr><td>محور و پره</td><td>رقیبان از یک الگوریتم مشترک قیمت می‌گیرند</td><td>انتخاب یک ابزار مشترک</td><td>متوسط</td></tr><tr><td>عامل قابل پیش‌بینی</td><td>الگوریتم‌های جدا، واکنش فوری به هم</td><td>هر کس برنامه‌ی خودش را می‌نویسد</td><td>زیاد؛ توافقی در کار نیست</td></tr><tr><td>چشم دیجیتال</td><td>ماشینِ یادگیرنده خودش به هماهنگی می‌رسد</td><td>تقریباً هیچ</td><td>بسیار زیاد؛ نه توافق، نه قصد</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان. درباره‌ی اینکه دولت‌ها با شرکت‌های بزرگ فناوری چه باید بکنند، دیتومان موضعی نمی‌گیرد.</blockquote>
+<p>اولین درس برای خریدار است. قیمتی که روی صفحه می‌بینیم لزوماً قیمتی نیست که همه می‌بینند. چند عادت ساده کمک می‌کند: پیش از خرید بزرگ از دو سه جا قیمت بگیریم، یک بار هم بدون ورود به حساب نگاه کنیم، و به اولین گزینه‌ی فهرست بیش از بقیه اعتماد نکنیم.</p>
+<p>درس دوم برای فروشنده‌ی آنلاین است. فروشگاهی که همه‌ی فروشش روی یک بازارگاه یا یک اپلیکیشن است، با یک «دوست‌دشمن» کار می‌کند. داشتن کانال مستقیم، فهرست مشتریان خودمان و بیش از یک بستر فروش، قدرت چانه‌زنی می‌سازد.</p>
+<p>درس سوم یک مهارت است. قیمت‌گذاری پویا، تحلیل داده و فهم قواعد پلتفرم‌ها امروز در فروشگاه آنلاین، تاکسی اینترنتی، سفر و بیمه کاربرد دارد. کسی که این‌ها را بلد باشد، هم می‌تواند بسازد و هم می‌تواند مراقب باشد.</p>
+<p>درس چهارم برای بودجه‌ی ماهانه است. اشتراک‌ها، خریدهای با یک کلیک و پیشنهادهای «فقط برای شما» همان جایی است که تبعیض رفتاری کار می‌کند. نوشتن خرج‌ها ساده‌ترین دفاع است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a> و <a href="book-the-black-box-society.html" style="color:#57D9C7">خلاصه کتاب «جامعه‌ی جعبه‌سیاه»</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>ادعا با عددها نمی‌خواند:</strong> دیوید پرایس در نشریه‌ی Econ Focus بانک فدرال ریچموند کتاب را خوش‌خوان و پرتحقیق می‌داند، اما می‌گوید قدرت بازاری که کتاب توصیف می‌کند با رفتار واقعی شرکت‌های بزرگ آنلاین جور درنمی‌آید؛ به گفته‌ی او حاشیه‌ی سود خالص آمازون از وال‌مارت کمتر بوده است. او بخشی از هشدارها را گمانه‌زنی می‌داند که راهی برای آزمودنش پیشنهاد نشده</li>
+</ul>
+<ul>
+<li><strong>چه کسی قرار است عمل کند؟</strong> جولیا پاولز در تایمز هایر اجوکیشن تشخیص کتاب را قوی می‌داند، اما می‌پرسد اراده و قدرت لازم برای اقدام کجاست، و برنامه‌ی اجرایی کتاب را محدود می‌بیند</li>
+</ul>
+<ul>
+<li><strong>راه‌حل‌ها محتاطانه است:</strong> در Complete Review آمده که نویسندگان در بحث دخالت با احتیاط قدم برمی‌دارند. برتون مالکیل هم در وال‌استریت ژورنال، به نقل همان سایت، بحث‌برانگیزترین بخش کتاب را همین پرسش دانسته که دخالت دولت تا کجا درست است</li>
+</ul>
+<ul>
+<li><strong>چه چیزی کهنه شده است:</strong> کتاب در ۲۰۱۶ نوشته شده است. از آن زمان بحث تبانی الگوریتمی وارد دستور کار نهادهای رقابت شده و دستیارهای هوش مصنوعی بسیار جلوتر از آن چیزی رفته‌اند که کتاب تصویر می‌کند. بخش دستیار شخصی امروز بیش از زمان انتشار به کار می‌آید، اما مثال‌هایش قدیمی است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما معرفی ناشر، فهرست فصل‌ها و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه تک‌تک صفحه‌های کتاب را. منابع درباره‌ی شمار صفحه‌های چاپ کاغذی یکسان نیستند و ما رقم فهرست کتابخانه‌ای را آورده‌ایم</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>خریدار آنلاینی که می‌خواهد بداند قیمت جلوی چشمش از کجا می‌آید</li>
+</ul>
+<ul>
+<li>فروشنده و صاحب کسب‌وکاری که روی بازارگاه‌ها و پلتفرم‌ها می‌فروشد</li>
+</ul>
+<ul>
+<li>دانشجو و پژوهشگر حقوق رقابت، اقتصاد صنعتی و اقتصاد دیجیتال</li>
+</ul>
+<ul>
+<li>برنامه‌نویس و تحلیل‌گری که سیستم قیمت‌گذاری می‌سازد</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب نمی‌گوید خرید آنلاین بد است. می‌گوید رقابت چیزی نیست که خودبه‌خود بماند؛ باید آن را دید و از آن مراقبت کرد. بعضی هشدارهایش هنوز گمانه است و منتقدان هم همین را گفته‌اند؛ اما چهار سناریوی آن، نقشه‌ی خوبی برای فکر کردن به بازاری است که قیمتش را ماشین می‌گذارد.</p>
+<p><strong>پرسش پایانی:</strong> آخرین باری که قیمت یک کالا یا سفر میان دو بار نگاه کردن عوض شد، به نظرت چه چیزی آن را عوض کرده بود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="lesson22.html">پول ماهانه‌ام کجا می‌رود؟</a></li><li><a href="book-the-black-box-society.html">خلاصه کتاب «جامعه‌ی جعبه‌سیاه»</a></li><li><a href="book-the-curse-of-bigness.html">خلاصه کتاب «نفرین بزرگی»</a></li><li><a href="book-nudge.html">خلاصه کتاب «تلنگر»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.degruyterbrill.com/document/doi/10.4159/9780674973336/html" target="_blank" rel="noopener">Harvard University Press / De Gruyter: Virtual Competition (description and table of contents)</a></li><li><a href="https://lib.ecu.edu/catalog-preview/catalog/5189985" target="_blank" rel="noopener">East Carolina University Libraries: Virtual Competition (record and contents)</a></li><li><a href="https://www.richmondfed.org/-/media/richmondfedorg/publications/research/econ_focus/2016/q3-4/book_review.pdf" target="_blank" rel="noopener">David A. Price: The Web Taketh Away, Econ Focus, Federal Reserve Bank of Richmond (2016)</a></li><li><a href="https://www.timeshighereducation.com/books/review-virtual-competition-promise-and-perils-algorithm-driven-economy-ariel-ezrachi-and-maurice-e-stucke-harvard-university-press" target="_blank" rel="noopener">Julia Powles: review, Times Higher Education (2017)</a></li><li><a href="https://www.complete-review.com/reviews/economic/ezrachi_stucke.htm" target="_blank" rel="noopener">M.A. Orthofer: Virtual Competition, the Complete Review (2016)</a></li><li><a href="https://cyber.harvard.edu/events/luncheons/2017/03/Stucke" target="_blank" rel="noopener">Berkman Klein Center, Harvard: Maurice Stucke on Virtual Competition (2017)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۱ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Virtual Competition: The Promise and Perils of the Algorithm-Driven Economy</td></tr><tr><td>Authors</td><td>Ariel Ezrachi, professor of competition law at the University of Oxford; Maurice E. Stucke, professor at the University of Tennessee College of Law and a former trial attorney in the US Department of Justice Antitrust Division</td></tr><tr><td>Publisher</td><td>Harvard University Press</td></tr><tr><td>Published</td><td>November 2016</td></tr><tr><td>Length</td><td>Nineteen chapters in five parts; 356 pages according to the library record, about a hundred of them notes and sources</td></tr><tr><td>Subject</td><td>What pricing algorithms, big data and large platforms do to competition and to consumers' wallets</td></tr></table></div>
+<p><strong>The idea in one line:</strong> in the authors' view the online market looks more competitive than ever from outside, while algorithms and data can reduce that competition behind the scenes, without anyone having agreed anything with anyone.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the table of contents, a library record and three published reviews (the Richmond Fed's Econ Focus, Times Higher Education and the Complete Review). The ten lessons, the examples and the Ditoman's view section are ours, not the authors'.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Online shopping came with a big promise: every seller is one click away, prices are in plain view and the buyer wins.</p>
+<p>Two professors of competition law, one at Oxford and one in Tennessee, do not deny that promise. Their point is that alongside the benefits, three dangers have had less attention: algorithmic collusion, behavioural discrimination and the power of super-platforms.</p>
+<p>The book has five parts: setting the scene; four collusion scenarios; behavioural discrimination; "frenemies"; and finally what the law can do.</p>
+<p>We picked it because ride-hailing, online shops and price-comparison apps are part of our daily lives too. Anyone who buys or sells online deals with a price that a program has set.</p>
+<blockquote>This book is about competition law and corporate power. We keep the authors' argument, the critics and Ditoman's view apart. This page is not legal advice.</blockquote>
+<h3><span class="check-number">3.</span> Ten lessons on the algorithm-driven market</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. The promise is real</strong></p>
+<p>The book starts with the benefits. The internet has widened choice, made searching cheaper and made it easier for a new seller to enter.</p>
+<p>The authors accept all of that. Their question is whether these benefits last by themselves or depend on a condition.</p>
+<p><strong>The takeaway:</strong> seeing a danger does not mean denying a benefit; the two have to be looked at together.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Behind the façade of competition</strong></p>
+<p>What we see is a page full of options. What we do not see is who ordered them and which program, using which data, set each price.</p>
+<p>The book says big data and the tools that analyse it have created a new economic reality that the light-touch competition enforcement of recent years was not ready for.</p>
+<p><strong>The takeaway:</strong> the number of options on a screen is not, by itself, a sign of competition.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Scenario one: the algorithm as messenger</strong></p>
+<p>The simplest case is that people decide to collude and the program merely carries it out. As one review puts it, this is the secret hotel-room agreement gone digital.</p>
+<p>For the law this case is clear: there is an agreement, and the tool makes no difference.</p>
+<p><strong>The takeaway:</strong> a new technology does not make an old illegal act legal.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Scenario two: hub and spoke</strong></p>
+<p>Here competitors do not talk to each other; they all use one shared algorithm. The algorithm is the hub and the sellers are the spokes.</p>
+<p>The book's example is ride-hailing: drivers compete with one another, yet one program sets the price for all of them and raises it at busy times, by a rule that cannot be seen from outside.</p>
+<p><strong>The takeaway:</strong> when one program sets everyone's price, it is fair to ask where the competition went.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Scenario three: the predictable agent</strong></p>
+<p>Here each firm has its own algorithm and nobody has agreed anything. But each program watches rivals' prices moment by moment and reacts at once.</p>
+<p>The result is that cutting a price no longer pays, because the rival matches it within seconds. Prices stay high with no arrangement at all.</p>
+<p>This is where the book's unexpected point lies: price transparency, long assumed to favour buyers, can become a tool for sellers to coordinate.</p>
+<p><strong>The takeaway:</strong> for prices to stay high together, nobody always needs to speak to anybody.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Scenario four: the digital eye</strong></p>
+<p>The furthest scenario is a machine that learns by itself. An algorithm with machine learning and access to masses of data has an almost complete view of the market and works out for itself that not competing is more profitable.</p>
+<p>According to reviewers, the authors see this as a new and more durable form of collusion. The legal difficulty is plain: there is neither an agreement nor an intention that could be proved.</p>
+<p><strong>The takeaway:</strong> a law that looks for intent has little to hold on to when the machine has none.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. Behavioural discrimination: a price just for you</strong></p>
+<p>Part three is about personalised pricing. From our buying history and web behaviour an online seller can estimate how much each person is willing to pay.</p>
+<p>The authors accept that different prices can be efficient; airfares have always varied with the booking date. Their worry is the combination with our mental biases: a site that ranks pricier hotels higher for some users, or a seller that makes comparison hard on purpose.</p>
+<p><strong>The takeaway:</strong> when the seller knows us better than we know ourselves, a discount and a trap start to look alike.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-nudge.html" style="color:#57D9C7">Book summary: Nudge</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Frenemies and super-platforms</strong></p>
+<p>A frenemy is a company that is partner and rival at once. A ride-hailing app needs the phone's operating system to reach customers, and the owner of that operating system could become its competitor tomorrow.</p>
+<p>The book calls the firms that control these key platforms super-platforms. In the authors' view they decide who gets access to the buyer and what share of the value each takes.</p>
+<p><strong>The takeaway:</strong> whoever builds on someone else's land should know what the landowner is planning.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. The personal assistant, the next gatekeeper</strong></p>
+<p>The last chapter of that part looks at digital assistants, programs that search and buy on our behalf.</p>
+<p>If we hand shopping to an assistant, we no longer see the options ourselves. Then the question that matters is whom the assistant works for: us, or the platform that built it?</p>
+<p><strong>The takeaway:</strong> the more choosing we delegate, the more we should ask of the intermediary.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. What can the law do?</strong></p>
+<p>The final part has two chapters: whether to regulate, and the enforcement toolbox.</p>
+<p>According to reviewers, the authors are cautious here. They see intervention as needed on privacy and one-sided terms of use, while their main aim is to raise awareness and open a policy debate rather than hand over a fixed prescription.</p>
+<p><strong>The takeaway:</strong> the first step is for the watchdog to understand how the new market works; the tools come after that.</p>
+<h3><span class="check-number">4.</span> The four collusion scenarios in one table</h3>
+<div class="tw"><table><tr><th>Scenario</th><th>What happens</th><th>People's role</th><th>Difficulty for the law</th></tr><tr><td>Messenger</td><td>The algorithm carries out a human agreement</td><td>A knowing agreement</td><td>Low; an agreement exists</td></tr><tr><td>Hub and spoke</td><td>Rivals take prices from one shared algorithm</td><td>Choosing a common tool</td><td>Medium</td></tr><tr><td>Predictable agent</td><td>Separate algorithms react instantly to each other</td><td>Each writes its own program</td><td>High; there is no agreement</td></tr><tr><td>Digital eye</td><td>A learning machine arrives at coordination by itself</td><td>Almost none</td><td>Very high; no agreement, no intent</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the authors' view. On what governments should do about large technology companies, Ditoman takes no position.</blockquote>
+<p>The first lesson is for buyers. The price on our screen is not necessarily the price everyone sees. A few simple habits help: before a large purchase check two or three places, look once without being signed in, and do not trust the first item in a list more than the rest.</p>
+<p>The second is for online sellers. A shop whose sales all run through one marketplace or one app is working with a frenemy. A direct channel, our own customer list and more than one place to sell build bargaining power.</p>
+<p>The third is a skill. Dynamic pricing, data analysis and understanding platform rules are used today in online retail, ride-hailing, travel and insurance. Someone who knows them can both build and stay alert.</p>
+<p>The fourth is for the monthly budget. Subscriptions, one-click purchases and "only for you" offers are exactly where behavioural discrimination operates. Writing down what we spend is the simplest defence.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.html" style="color:#57D9C7">Where does my monthly money go?</a> and <a href="book-the-black-box-society.html" style="color:#57D9C7">Book summary: The Black Box Society</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The claim does not match the numbers:</strong> David A. Price, in the Richmond Fed's Econ Focus, finds the book highly readable and carefully researched but says the market power it describes does not fit how the big online firms actually behave; he notes that Amazon's net profit margin has been lower than Walmart's. He regards some of the warnings as speculative, with no way offered to test them</li>
+</ul>
+<ul>
+<li><strong>Who is going to act?</strong> Julia Powles, in Times Higher Education, finds the diagnosis strong but asks where the will and power to act would come from, and sees the book's enforcement agenda as limited</li>
+</ul>
+<ul>
+<li><strong>Cautious remedies:</strong> the Complete Review notes that the authors tread carefully on intervention. Burton Malkiel, in the Wall Street Journal as quoted by that site, called the question of how far government should intervene the most controversial issue the book raises</li>
+</ul>
+<ul>
+<li><strong>What is dated:</strong> the book was written in 2016. Since then algorithmic collusion has entered the agenda of competition authorities, and AI assistants have gone far beyond what the book pictures. The personal-assistant chapter is more relevant now than when it appeared, though its examples are old</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description, the table of contents and published reviews, not every page of the book. Sources differ on the print page count, and we give the library record's figure</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Online shoppers who want to know where the price in front of them comes from</li>
+</ul>
+<ul>
+<li>Sellers and business owners who sell through marketplaces and platforms</li>
+</ul>
+<ul>
+<li>Students and researchers in competition law, industrial economics and the digital economy</li>
+</ul>
+<ul>
+<li>Developers and analysts who build pricing systems</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not say online shopping is bad. It says competition is not something that stays by itself; it has to be seen and looked after. Some of its warnings are still conjecture, as critics have said; its four scenarios are a good map for thinking about a market whose prices are set by machines.</p>
+<p><strong>A closing question:</strong> the last time the price of a product or a trip changed between two looks, what do you think changed it?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="lesson22.html">Where does my monthly money go?</a></li><li><a href="book-the-black-box-society.html">Book summary: The Black Box Society</a></li><li><a href="book-the-curse-of-bigness.html">Book summary: The Curse of Bigness</a></li><li><a href="book-nudge.html">Book summary: Nudge</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.degruyterbrill.com/document/doi/10.4159/9780674973336/html" target="_blank" rel="noopener">Harvard University Press / De Gruyter: Virtual Competition (description and table of contents)</a></li><li><a href="https://lib.ecu.edu/catalog-preview/catalog/5189985" target="_blank" rel="noopener">East Carolina University Libraries: Virtual Competition (record and contents)</a></li><li><a href="https://www.richmondfed.org/-/media/richmondfedorg/publications/research/econ_focus/2016/q3-4/book_review.pdf" target="_blank" rel="noopener">David A. Price: The Web Taketh Away, Econ Focus, Federal Reserve Bank of Richmond (2016)</a></li><li><a href="https://www.timeshighereducation.com/books/review-virtual-competition-promise-and-perils-algorithm-driven-economy-ariel-ezrachi-and-maurice-e-stucke-harvard-university-press" target="_blank" rel="noopener">Julia Powles: review, Times Higher Education (2017)</a></li><li><a href="https://www.complete-review.com/reviews/economic/ezrachi_stucke.htm" target="_blank" rel="noopener">M.A. Orthofer: Virtual Competition, the Complete Review (2016)</a></li><li><a href="https://cyber.harvard.edu/events/luncheons/2017/03/Stucke" target="_blank" rel="noopener">Berkman Klein Center, Harvard: Maurice Stucke on Virtual Competition (2017)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
