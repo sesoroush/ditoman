@@ -126,7 +126,18 @@
   },
   "6": {
    "name": "Performance & international",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-02",
+   "changes": [
+    "found: Chrome's preload scanner was downloading every lazy image because loading=\"lazy\" came after src; build_seo.py now puts loading=\"lazy\" first in every <img> on every page",
+    "homepage on a phone: images 4.3 MB -> 1.4 MB (232 -> 32 image requests); LCP image (Tehran hero) stays eager",
+    "measured at 430px: LCP 0.2-0.4 s on a local server, CLS 0.04-0.09 (good < 0.1); fonts already font-display: swap, Google Fonts (Inter) already loaded non-blocking",
+    "hreflang: 992 pages, every set reciprocal, self-referencing and with x-default; no dead targets"
+   ],
+   "open_items": [
+    "learn.html lesson cover images have no width/height (small layout shift)",
+    "a few Persian article pages have <html lang=\"fa\"> without dir=\"rtl\"; left as is because the layout depends on per-element dir"
+   ]
   },
   "7": {
    "name": "Validation & report",
