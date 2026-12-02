@@ -247,7 +247,7 @@
     }
     var fd = function (s) { return String(s).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); };
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-    function linkify(s) { return s.replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + "</a>"; }); }
+    function linkify(s) { var A = '" target="_blank" rel="noopener noreferrer">'; return s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)/g, function (m, t, u, b) { if (u) return '<a href="' + u + A + t + "</a>"; var tail = ""; while (/[).,،؛:!?»"\]]$/.test(b)) { tail = b.slice(-1) + tail; b = b.slice(0, -1); } return '<a href="' + b + A + b + "</a>" + tail; }); }
     var isFa = function (s) { return /[\u0600-\u06FF]/.test(s.slice(0, 40)); };
     // 900px copies of story covers (scripts/make_thumbs.py) instead of the 1-3 MB originals
     function small(u) { return String(u).replace(/^(social\/[^\/]+\/)(post|1-cover|ig1)\.webp$/, "$1card.webp"); }
