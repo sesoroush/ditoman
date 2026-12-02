@@ -141,7 +141,24 @@
   },
   "7": {
    "name": "Validation & report",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-02",
+   "changes": [
+    "scripts/seo/check.py added to seo.yml: every build prints warnings for pages missing a title, description, canonical or H1, an English part in a Persian title, Persian in an English title, or <img> without alt",
+    "build_seo.py: commits whose message starts with 'SEO' no longer count as content edits (dateModified and sitemap lastmod stay honest); news sitemap uses the original article's publish date",
+    "checked on main after CI: Persian titles live, Book schema and real dates present, loading=lazy first, news-sitemap.xml generated"
+   ],
+   "final_audit": {
+    "titles_over_65": "360 -> about 196",
+    "dup_desc_pages": "180 -> 12 (pre-existing Spanish pages holding Portuguese text)",
+    "broken_internal_targets": "30 -> preview/ only (blocked in robots.txt)",
+    "search_console_404": "13 -> fixed, validation running"
+   },
+   "next": [
+    "Search Console Pages report updates in 1-3 weeks; watch data/seo/gsc/history.json",
+    "Spanish translation file holds ~200 Portuguese strings (ford-cologne, south-korea and others)",
+    "request indexing by hand only for a few key new pages"
+   ]
   }
  },
  "gsc_access": "Read-only service account ditoman-seo-reader (Restricted user in Search Console). Workflow gsc.yml fetches daily at 05:17 UTC into data/seo/gsc/latest.json and history.json. Request indexing still needs Soroush (API cannot)."

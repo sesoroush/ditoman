@@ -53,7 +53,9 @@ def first_date(path):
 
 def human_date(*paths):
     """Last edit by a person, ignoring the robot's own commits."""
-    return git("log", "-1", "--format=%cs", "--perl-regexp", "--author=^(?!ditoman-bot)", "--", *paths)
+    # SEO-only commits (titles, schema, image attributes) are not content edits either
+    return git("log", "-1", "--format=%cs", "--perl-regexp", "--author=^(?!ditoman-bot)",
+               "--invert-grep", "--grep=^SEO", "--", *paths)
 
 
 def any_date(*paths):
@@ -251,7 +253,7 @@ def news_sitemap(pages):
         base = base_of(p.name)
         if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
             continue
-        published = first_date(p.name)
+        published = first_date(base) or first_date(p.name)
         if not published or published < since:
             continue
         title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
