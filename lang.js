@@ -445,8 +445,10 @@
   menu.className = "lang-menu";
   menu.hidden = true;
   LANGS.forEach(function (l) {
-    var o = document.createElement("button");
-    o.type = "button";
+    // a real link for every live language (search engines follow it; the click is still handled below)
+    var altl = l[3] && document.querySelector('link[rel="alternate"][hreflang="' + l[0] + '"]');
+    var o = document.createElement(altl ? "a" : "button");
+    if (altl) { o.href = altl.getAttribute("href"); o.setAttribute("hreflang", l[0]); } else o.type = "button";
     o.className = "lang-opt" + (l[3] ? "" : " is-soon");
     o.setAttribute("data-code", l[0]);
     o.setAttribute("title", l[1] + (l[3] ? "" : " · soon"));
@@ -494,6 +496,7 @@
   menu.addEventListener("click", function (ev) {
     var o = ev.target.closest(".lang-opt");
     if (!o || o.classList.contains("is-soon")) return;
+    ev.preventDefault();
     closeMenu();
     var to = o.getAttribute("data-code");
     var cur = root.getAttribute("data-site-lang") || root.getAttribute("data-lang");
