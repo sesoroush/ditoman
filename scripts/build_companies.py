@@ -403,23 +403,29 @@ KB_NOTE = {
 }
 
 
-START_CSS = """.k-start { margin: 0 0 56px; padding: 28px; border: 1px solid var(--line-strong); border-radius: 24px; background: var(--surface); }
-.k-start h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: #eef6f2; }
-.k-start > p { color: var(--muted); max-width: 46em; margin-top: 10px; line-height: 1.85; }
-.k-start-kicker { display: inline-block; font-size: 0.85rem; font-weight: 700; color: var(--mint); margin-bottom: 8px; }
-.k-start-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 22px; align-items: stretch; }
-.k-start-main { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: rgba(87, 217, 199, 0.08); border: 1px solid rgba(87, 217, 199, 0.35); transition: transform .15s, border-color .15s; }
-.k-start-main:hover { transform: translateY(-2px); border-color: rgba(87, 217, 199, 0.7); }
-.k-start-main h3 { font-size: 1.35rem; font-weight: 800; line-height: 1.5; color: #eef6f2; }
-.k-start-main p { line-height: 1.85; color: var(--muted); }
-.k-start-main .k-go { margin-top: auto; }
+START_CSS = """.k-start { position: relative; overflow: hidden; margin: 0 0 56px; padding: 32px 28px 28px; border: 1px solid rgba(87, 217, 199, 0.28); border-radius: 24px; background: #192B2E; }
+.k-start::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #57D9C7, #FFAD00); }
+.k-start h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: #F2F0E9; margin-top: 12px; }
+.k-start > p { color: rgba(242, 240, 233, 0.72); max-width: 46em; margin-top: 10px; line-height: 1.85; }
+.k-start-kicker { display: inline-block; font-size: 0.85rem; font-weight: 800; }
+.k-start > .k-start-kicker { padding: 4px 12px; border-radius: 999px; background: #FFAD00; color: #101F22; }
+.k-start-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-top: 24px; align-items: stretch; }
+.k-start-main { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: #F2F0E9; color: #101F22; border: 1px solid #F2F0E9; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: transform .15s, box-shadow .15s; }
+.k-start-main:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
+.k-start-main .k-start-kicker { color: #0B6C5D; }
+.k-start-main h3 { font-size: 1.4rem; font-weight: 800; line-height: 1.5; color: #101F22; }
+.k-start-main p { line-height: 1.85; color: #33474A; }
+.k-start-main .k-go { margin-top: auto; align-self: flex-start; padding: 10px 20px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; text-decoration: none !important; transition: background .15s, color .15s; }
+.k-start-main:hover .k-go { background: #FFAD00; color: #101F22; }
 .k-steps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; }
-.k-steps a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); transition: border-color .15s; }
-.k-steps a:hover { border-color: rgba(87, 217, 199, 0.55); }
-.k-steps b { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(87, 217, 199, 0.14); color: var(--mint); font-weight: 800; }
+.k-steps a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; border-radius: 14px; background: #101F22; color: #F2F0E9; border: 1px solid rgba(242, 240, 233, 0.12); transition: border-color .15s, transform .15s; }
+.k-steps a:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.k-steps b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #57D9C7; color: #101F22; font-weight: 800; }
 .k-steps span.k-step-t { font-weight: 700; line-height: 1.6; }
-.k-steps small { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); }
-@media (max-width: 860px) { .k-start { padding: 20px 16px; } .k-start-grid { grid-template-columns: 1fr; } }
+.k-steps small { display: block; font-weight: 400; font-size: 0.82rem; color: rgba(242, 240, 233, 0.62); }
+.k-steps .k-opt b { background: transparent; color: #FFAD00; border: 1.5px dashed #FFAD00; }
+.k-steps .k-opt small { color: #FFAD00; }
+@media (max-width: 860px) { .k-start { padding: 26px 16px 18px; } .k-start-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .k-steps { grid-template-columns: 1fr; } }
 """
 
@@ -454,7 +460,7 @@ _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 def start_block():
     """Starting a business: the Iran Navigator guide, as a sub-section of Companies."""
     steps = "".join(
-        f'<li><a href="navigator.html#{sid}"><b>{t({"fa": str(n).translate(_FA_DIGITS), "en": str(n)})}</b>'
+        f'<li{' class="k-opt"' if sid in ("s1", "s6") else ""}><a href="navigator.html#{sid}"><b>{t({"fa": str(n).translate(_FA_DIGITS), "en": str(n)})}</b>'
         f'<span class="k-step-t">{t(title)}<small>{t(sub)}</small></span></a></li>'
         for n, (sid, title, sub) in enumerate(START["steps"], 1))
     return (f'<section class="k-start" id="start"><span class="k-start-kicker">{t(START["kicker"])}</span>'
