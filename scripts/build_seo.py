@@ -66,7 +66,11 @@ def find(pattern, text):
 
 
 def clean(title):
-    return re.sub(r"\s*\|\s*(Ditoman Learn|Ditoman|Iranian Companies)\s*$", "", title).strip()
+    pat = r"\s*\|\s*(Ditoman Learn|Ditoman|Iranian Companies|آموزش دیتومان|دیتومان|شرکت‌های ایرانی)\s*$"
+    prev = None
+    while prev != title:
+        prev, title = title, re.sub(pat, "", title).strip()
+    return title
 
 
 def crumbs(*items):

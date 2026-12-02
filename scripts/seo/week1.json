@@ -66,7 +66,34 @@
   },
   "3": {
    "name": "On-page",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-02",
+   "changes": [
+    "build_en_pages.py: Persian pages get Persian-only titles (English segments and the Latin brand dropped, ' | دیتومان' added) and a Persian description taken from the page when the old one was English or mixed",
+    "company pages (data/companies): '<name>: معرفی، آمار و تاریخچه | دیتومان' and '<name>: Company Profile, Facts and History | Ditoman', description from the company tagline",
+    "homepage title: «دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده» / 'Ditoman: Economy, Tech and Opportunity, in Plain Language', translated into ar, tr, ru, zh, pt, es, fr, de",
+    "English twins keep their existing English title/description when the Persian page has none, so translated pages keep matching",
+    "build_seo.py: Persian brand suffixes stripped from schema headlines; world-in-five-frames English description fixed"
+   ],
+   "numbers": {
+    "titles_over_65": [
+     360,
+     196
+    ],
+    "dup_desc_pages": [
+     180,
+     12
+    ],
+    "dup_titles": [
+     4,
+     4
+    ]
+   },
+   "not_done": {
+    "double_h1": "kept: the second H1 is the other-language heading of bilingual pages, hidden by the language switch; Google accepts several H1s and changing the tag risks the design",
+    "alt_text": "the 1,943 empty alts are logos, 72px story thumbnails next to their link text, gallery thumbnails and wallet icons: decorative, so alt=\"\" is correct; main content images already have alt"
+   },
+   "found_issue": "data/i18n/src/es-articles.json holds about 200 Portuguese strings (ford-cologne, south-korea and other pages show Portuguese on the Spanish page)"
   },
   "4": {
    "name": "Structured data",

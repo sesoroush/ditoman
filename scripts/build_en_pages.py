@@ -96,6 +96,65 @@ def trim(t, limit=DESC_MAX):
     return cut[:limit].rsplit(" ", 1)[0].rstrip(",;:، ") + "…"
 
 
+# ---- SEO (2 Dec 2026): Persian pages get Persian-only titles and Persian descriptions ----
+FA_BRAND = "دیتومان"
+FA_CATS = {"iranian companies": "شرکت‌های ایرانی", "ditoman learn": "", "ditoman": ""}
+
+
+def company_meta():
+    """Titles that tell a searcher why to click: '<name>: profile, figures and history'."""
+    out = {}
+    for f in (ROOT / "data" / "companies").glob("*.json"):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        n = c.get("name") or {}
+        if c.get("status", "published") != "published" or not n.get("fa"):
+            continue
+        tag = c.get("tagline") or {}
+        out[f.stem + ".html"] = {
+            "fa": {"title": f"{n['fa']}: معرفی، آمار و تاریخچه | {FA_BRAND}", "desc": trim(tag.get("fa", "")) if tag.get("fa") else ""},
+            "en": {"title": f"{n.get('en') or n['fa']}: Company Profile, Facts and History | Ditoman", "desc": trim(tag.get("en", "")) if tag.get("en") else ""},
+        }
+    return out
+
+
+def fa_only_title(old):
+    """'Chip War | خلاصه کتاب جنگ تراشه‌ها | Ditoman' -> 'خلاصه کتاب جنگ تراشه‌ها | دیتومان'."""
+    out = []
+    for seg in (x.strip() for x in old.split("|")):
+        if not seg:
+            continue
+        inner = re.search(r"\(([^)]*[؀-ۿ][^)]*)\)", seg)
+        if inner and not FA.search(re.sub(r"\([^)]*\)", "", seg)):
+            seg = inner.group(1).strip()
+        if not FA.search(seg):
+            seg = FA_CATS.get(seg.lower(), None)
+            if not seg:
+                continue
+        if seg not in out:
+            out.append(seg)
+    if not out:
+        return old
+    if not any(FA_BRAND in x for x in out):
+        out.append(FA_BRAND)
+    return " | ".join(out)
+
+
+def fa_description(src, current):
+    """Keep a Persian description; replace an English or mostly-English one with the page's Persian lede."""
+    if len(FA.findall(current)) >= len(re.findall(r"[A-Za-z]", current)) and len(current) >= 50:
+        return None
+    for pat in (r'<p class="subtitle"[^>]*lang="fa"[^>]*>(.*?)</p>', r'<p[^>]*lang="fa"[^>]*>(.*?)</p>',
+                r'class="hero-lede"[^>]*>(.*?)</p>', r'<span[^>]*lang="fa"[^>]*>(.*?)</span>', r"<p[^>]*>(.*?)</p>"):
+        for m in re.finditer(pat, src, re.S):
+            t = text(m.group(1))
+            if len(t) > 50 and len(FA.findall(t)) > 3 * len(re.findall(r"[A-Za-z]", t)):
+                return trim(t)
+    return None
+
+
 def set_meta(s, title=None, desc=None):
     if title:
         s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(title, quote=False)}</title>", s, count=1, flags=re.S)
@@ -258,12 +317,28 @@ def put_hreflang(src, name):
 
 def make_en(src, name, names, static=True):
     old, _, en_title = titles(src, name)
+    if not any(not FA.search(x) and "ditoman" not in x.lower() for x in old.split("|") if x.strip()):
+        # the Persian title is Persian-only (SEO, 2 Dec 2026): keep the English title the twin already has,
+        # so the translated pages (keyed by the English text) keep matching
+        twin = ROOT / en_name(name)
+        if twin.exists():
+            m = re.search(r"<title>(.*?)</title>", twin.read_text(encoding="utf-8"), re.S)
+            if m and not FA.search(m.group(1)):
+                en_title = html.unescape(m.group(1).strip())
     en_title = META.get(name, {}).get("en", {}).get("title") or en_title
     s = src
     # language of the document
     s = re.sub(r"<html[^>]*>", '<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">', s, count=1)
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_title, quote=False)}</title>", s, count=1, flags=re.S)
     desc = EN_DESC.get(name) or en_description(src)
+    if not desc:
+        # the Persian page now carries a Persian description: keep the English one the twin already has
+        twin = ROOT / en_name(name)
+        cur = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', src)
+        if cur and FA.search(cur.group(1)) and twin.exists():
+            m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', twin.read_text(encoding="utf-8"))
+            if m and not FA.search(m.group(1)):
+                desc = html.unescape(m.group(1))
     if desc:
         s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
         s = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
@@ -294,6 +369,10 @@ def make_en(src, name, names, static=True):
 
 
 def main():
+    for k, v in company_meta().items():  # hand-written scripts/meta.json wins
+        META.setdefault(k, v)
+        if v["en"]["desc"]:
+            EN_DESC.setdefault(k, v["en"]["desc"])
     pages = sorted(p for p in ROOT.glob("*.html") if not p.name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")) and p.name not in SKIP)
     names = {p.name for p in pages}
     for p in pages:
@@ -303,6 +382,10 @@ def main():
         old, fa_title, _ = titles(new, p.name)
         if fa_title:
             new = re.sub(r"<title>.*?</title>", f"<title>{html.escape(fa_title, quote=False)}</title>", new, count=1, flags=re.S)
+        old, _, _ = titles(new, p.name)
+        cur = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', new)
+        fa_desc = fa_description(new, html.unescape(cur.group(1)) if cur else "")
+        new = set_meta(new, fa_only_title(old), fa_desc)
         new = put_hreflang(new, p.name)
         if new != src:
             p.write_text(new, encoding="utf-8")
