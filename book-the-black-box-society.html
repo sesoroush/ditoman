@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: The Black Box Society | خلاصه کتاب جامعه‌ی جعبه‌سیاه | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از The Black Box Society نوشته‌ی فرانک پاسکواله (۲۰۱۵): امتیاز اعتباری، دلال داده، جست‌وجو، الگوریتم‌های مالی و پاسخ‌گویی در ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-black-box-society.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-black-box-society.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-black-box-society.html" />
+  <!-- hreflang:end -->
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+<a href="learn.html">Learn</a>
+<a href="iran.html">Iran</a>
+<a href="companies.html">Companies</a>
+<a href="prices.html">Prices</a>
+<a href="calendar.html">Calendar</a>
+<a href="tmn.html">TMN</a>
+<a href="index.html#whitepapers">Whitepaper</a>
+<a href="posts.html" class="active">Posts</a>
+</nav>
+</div>
+</header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-black-box-society/card.webp" srcset="social/book-the-black-box-society/card.webp 900w, social/book-the-black-box-society/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Black Box Society" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-black-box-society/en-card.webp" srcset="social/book-the-black-box-society/en-card.webp 900w, social/book-the-black-box-society/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Black Box Society" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «جامعه‌ی جعبه‌سیاه»؛ ده درس از الگوریتم‌های پنهان</h1>
+<h1 lang="en">Book summary: The Black Box Society, ten lessons on hidden algorithms</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">فرانک پاسکواله توضیح می‌دهد چطور الگوریتم‌های پنهان در اعتبارسنجی، جست‌وجو و بازار مالی درباره‌ی ما تصمیم می‌گیرند، و چرا به نظر او شفافیت فقط قدم اول است.</p>
+<p class="subtitle" lang="en">Frank Pasquale explains how hidden algorithms in credit scoring, search and finance make decisions about us, and why, in his view, transparency is only the first step.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۵</b><b lang="en">2015</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۶ فصل</b><b lang="en">6 chapters</b><span lang="fa">در سه حوزه</span><span lang="en">across three fields</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Black Box Society: The Secret Algorithms That Control Money and Information</td></tr><tr><td>ترجمه‌ی عنوان</td><td>جامعه‌ی جعبه‌سیاه؛ الگوریتم‌های پنهانی که پول و اطلاعات را در دست دارند</td></tr><tr><td>نویسنده</td><td>فرانک پاسکواله، استاد حقوق؛ هنگام انتشار کتاب در دانشگاه مریلند</td></tr><tr><td>ناشر</td><td>Harvard University Press</td></tr><tr><td>انتشار</td><td>۲۰۱۵</td></tr><tr><td>حجم</td><td>۳۲۰ صفحه در چاپ کاغذی؛ شش فصل</td></tr><tr><td>موضوع</td><td>الگوریتم‌های پنهان در سه حوزه‌ی اعتبار و شهرت، جست‌وجو و بازار مالی، و راه‌های پاسخ‌گو کردن آن‌ها</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> به نظر نویسنده، شرکت‌های بزرگ فناوری و مالی هر روز بیشتر درباره‌ی ما می‌دانند و ما هر روز کمتر درباره‌ی شیوه‌ی تصمیم‌گیری آن‌ها؛ و این عدم‌توازن را باید با قاعده و نظارت جبران کرد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست فصل‌ها، سابقه‌ی کتابخانه‌ای و نقدهای منتشرشده (نیو ریپابلیک و تایمز هایر اجوکیشن) است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>وقتی برای وام درخواست می‌دهیم، یک عدد درباره‌ی ما تصمیم می‌گیرد. وقتی چیزی را جست‌وجو می‌کنیم، یک رتبه‌بندی تعیین می‌کند چه ببینیم. وقتی بازار مالی تکان می‌خورد، پشت بسیاری از معامله‌ها یک مدل ریاضی است.</p>
+<p>فرانک پاسکواله، استاد حقوق، در این کتاب می‌پرسد: این عددها و رتبه‌ها و مدل‌ها را چه کسی می‌سازد، با چه داده‌ای، و چه کسی بر آن‌ها نظارت دارد؟</p>
+<p>کتاب شش فصل دارد: یک مقدمه، سه فصل درباره‌ی سه حوزه (شهرت دیجیتال، جست‌وجو، مالی) و دو فصل درباره‌ی راه‌حل.</p>
+<p>سراغش رفتیم چون امتیازدهی خودکار دیگر فقط ماجرای آمریکا نیست. اعتبارسنجی، وام خرد آنلاین و پیشنهادهای شخصی‌شده به زندگی روزمره‌ی ما هم رسیده است.</p>
+<blockquote>این کتاب درباره‌ی قانون، قدرت شرکت‌ها و تنظیم‌گری است. استدلال نویسنده، نقد منتقدان و نگاه دیتومان را جدا از هم آورده‌ایم. این صفحه مشاوره‌ی حقوقی نیست.</blockquote>
+<h3><span class="check-number">3.</span> ده درس از الگوریتم‌های پنهان</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. جعبه‌سیاه دو معنا دارد</strong></p>
+<p>«جعبه‌سیاه» هم نام دستگاهی است که همه‌چیز را ضبط می‌کند، مثل جعبه‌سیاه هواپیما، و هم نام سیستمی که ورودی و خروجی‌اش را می‌بینیم ولی درونش را نه.</p>
+<p>پاسکواله می‌گوید ما هم‌زمان با هر دو معنا زندگی می‌کنیم: رفتارمان مدام ثبت می‌شود، و نمی‌دانیم با آنچه ثبت شده چه می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> مسئله فقط جمع شدن داده نیست؛ مسئله این است که نمی‌بینیم از آن چه نتیجه‌ای می‌گیرند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. آینه‌ی یک‌طرفه</strong></p>
+<p>تصویر مرکزی کتاب یک آینه‌ی یک‌طرفه است. یک طرف شیشه، شرکت‌ها جزئیات زندگی ما را می‌بینند. طرف دیگر، ما فقط تصویر خودمان را می‌بینیم.</p>
+<p>به نظر نویسنده، قانون در آمریکا در این سال‌ها از حریم خصوصی آدم‌ها کمتر و از راز تجاری شرکت‌ها بیشتر محافظت کرده است.</p>
+<p><strong>نکته‌ی درس:</strong> وقتی دانستن فقط یک‌طرفه باشد، قدرت چانه‌زنی هم یک‌طرفه می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. داده‌ی فراری</strong></p>
+<p>داده‌ای که برای یک کار داده‌ایم، سر جایش نمی‌ماند. کتاب نام این را «داده‌ی فراری» گذاشته است: اطلاعات از جایی که ثبت شده بیرون می‌رود، دست‌به‌دست می‌شود و به پرونده‌هایی می‌چسبد که از وجودشان خبر نداریم.</p>
+<p>بازیگر اصلی این بازار «دلال‌های داده» هستند؛ شرکت‌هایی که از تکه‌های پراکنده درباره‌ی آدم‌ها نتیجه‌گیری می‌کنند و به گفته‌ی کتاب، قانون کمتر جلوی کارشان را گرفته است.</p>
+<p><strong>نکته‌ی درس:</strong> هر فرمی که پر می‌کنیم، ممکن است خواننده‌هایی داشته باشد که هرگز نمی‌شناسیم.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson13.html" style="color:#57D9C7">پول من کجاست؟ از حساب بانکی تا کیف پول دیجیتال</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. امتیاز، از وام تا همه‌جا</strong></p>
+<p>امتیاز اعتباری برای یک کار ساخته شد: سنجیدن احتمال بازپرداخت وام. کتاب نشان می‌دهد که همین روش به حوزه‌های دیگر هم راه پیدا کرده است: استخدام، بازاریابی، سلامت و حتی کار پلیس.</p>
+<p>مشکل از نگاه نویسنده این است که فرد معمولاً نمی‌داند امتیازش از چه چیزهایی ساخته شده و اگر اشتباه باشد، چطور باید آن را درست کند.</p>
+<p><strong>نکته‌ی درس:</strong> عددی که درباره‌ی ما تصمیم می‌گیرد، باید قابل دیدن و قابل اعتراض باشد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson19.html" style="color:#57D9C7">خرید امروز، پرداخت فردا؛ فرصت یا تله‌ی بدهی؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. ماشین هم می‌تواند تبعیض را تکرار کند</strong></p>
+<p>یکی از مثال‌هایی که درباره‌ی کتاب نقل می‌شود، پژوهش لاتانیا سوئینی در سال ۲۰۱۲ است: آگهی‌هایی که به «سابقه‌ی بازداشت» اشاره می‌کردند، برای نام‌هایی که بیشتر میان آمریکایی‌های آفریقایی‌تبار رایج است، بیشتر نمایش داده می‌شدند.</p>
+<p>کسی این را عمداً برنامه‌ریزی نکرده بود. سیستم از رفتار گذشته‌ی کاربران یاد گرفته و همان الگو را بزرگ‌تر کرده بود.</p>
+<p><strong>نکته‌ی درس:</strong> الگوریتم از گذشته یاد می‌گیرد؛ اگر گذشته ناعادلانه باشد، خروجی هم بی‌طرف نخواهد بود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. نتیجه‌ی جست‌وجو، یک انتخاب است</strong></p>
+<p>فصل سوم درباره‌ی موتورهای جست‌وجو و شبکه‌های اجتماعی است. رتبه‌بندی نتیجه‌ها برای ما بدیهی به نظر می‌رسد، اما پشت آن ده‌ها تصمیم است که بیرون از شرکت کسی جزئیاتش را نمی‌داند.</p>
+<p>کتاب اعتماد به این پلتفرم‌ها را از چهار زاویه می‌سنجد: شفافیت، رقابت، جبران برای کسانی که محتوا می‌سازند، و کنترل کاربر. یکی از مثال‌هایش بحث سال ۲۰۱۱ بر سر فهرست موضوع‌های داغ توییتر است، که نشان داد حتی «داغ بودن» هم یک تعریف فنی دارد که شرکت آن را می‌نویسد.</p>
+<p><strong>نکته‌ی درس:</strong> برای یک کسب‌وکار، دیده شدن در نتیجه‌ی اول یا دهم گاهی فرق میان ماندن و رفتن است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. الگوریتم‌های مالی و بحران ۲۰۰۸</strong></p>
+<p>فصل چهارم به وال‌استریت می‌رسد. به روایت پاسکواله، بحران ۲۰۰۸ نشان داد که داده‌ی بد، مدل‌های بیش‌ازحد مطمئن و ساختارهای پیچیده‌ی شرکتی می‌توانند با هم یک اقتصاد را زمین بزنند.</p>
+<p>مدل‌های رتبه‌بندی، اوراقِ ساخته‌شده از وام‌های مسکن را امن نشان داده بودند. کمتر کسی بیرون از آن بنگاه‌ها می‌توانست فرض‌های این مدل‌ها را ببیند و بسنجد.</p>
+<p><strong>نکته‌ی درس:</strong> مدلی که نمی‌شود درونش را دید، ریسک را از بین نمی‌برد؛ فقط آن را از چشم پنهان می‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson10.html" style="color:#57D9C7">چرا قیمت یک‌دفعه می‌ریزد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. سه راهِ پنهان ماندن</strong></p>
+<p>یکی از منتقدان دانشگاهی کتاب، استدلال آن را این‌طور خلاصه کرده است: پنهان‌کاری سه شکل دارد. پنهان‌کاری واقعی، مثل قفل و رمز. پنهان‌کاری قانونی، مثل راز تجاری و قرارداد محرمانگی. و پیچیده‌سازی عمدی، یعنی چیزی را آن‌قدر درهم کنیم که کسی از آن سر درنیاورد.</p>
+<p>سومی از همه رایج‌تر است. متنی که همه می‌توانند بخوانند ولی کسی نمی‌فهمد، عملاً پنهان است.</p>
+<p><strong>نکته‌ی درس:</strong> «منتشر شده است» با «قابل فهم است» یکی نیست.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. شفافیت فقط قدم اول است</strong></p>
+<p>دو فصل آخر کتاب درباره‌ی راه‌حل است. پاسکواله می‌گوید دانستن کافی نیست؛ بعد از دانستن باید بتوان اصلاح کرد.</p>
+<p>پیشنهادهایش در همین جهت است: حق دیدن و تصحیح داده‌ی خود در اعتبارسنجی، جست‌وجو و مالی؛ ثبت دائمی و قابل بازرسیِ کارهایی که سیستم‌ها می‌کنند؛ و ناظرانی با بودجه و توان کافی که بتوانند درون جعبه را ببینند.</p>
+<p><strong>نکته‌ی درس:</strong> شفافیتی که به پاسخ‌گویی نرسد، فقط اطلاعات بیشتری است که کسی وقت خواندنش را ندارد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. جامعه‌ی فهم‌پذیر</strong></p>
+<p>کتاب با یک هدف تمام می‌شود: جامعه‌ای که در آن تصمیم‌های مهمِ مهم‌ترین شرکت‌ها منصفانه، بدون تبعیض و قابل نقد باشد.</p>
+<p>نویسنده کارایی سیستم‌های خودکار را انکار نمی‌کند. اما می‌گوید بعضی تصمیم‌ها ارزش کند شدن دارند و باید در آن‌ها دوباره یک انسان مسئول وجود داشته باشد.</p>
+<p><strong>نکته‌ی درس:</strong> سرعت خوب است؛ اما در تصمیمی که زندگی کسی را عوض می‌کند، باید کسی باشد که بشود از او پرسید چرا.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<h3><span class="check-number">4.</span> سه جعبه‌سیاه کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>حوزه</th><th>چه چیزی پنهان است</th><th>پیامد برای مردم</th><th>پیشنهاد نویسنده</th></tr><tr><td>شهرت و اعتبار</td><td>داده‌های ورودی و روش امتیازدهی</td><td>رد وام یا شغل بدون توضیح</td><td>حق دیدن و تصحیح داده</td></tr><tr><td>جست‌وجو و پلتفرم</td><td>معیار رتبه‌بندی و نمایش</td><td>دیده شدن یا نشدن کسب‌وکار و خبر</td><td>نظارت بر انصاف رتبه‌بندی</td></tr><tr><td>بازار مالی</td><td>مدل‌های ریسک و ساختار ابزارها</td><td>ریسکی که به کل اقتصاد می‌رسد</td><td>ثبت قابل بازرسی و ناظر قوی‌تر</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده. درباره‌ی اینکه دولت‌ها تا کجا باید شرکت‌ها را تنظیم کنند، دیتومان موضعی نمی‌گیرد.</blockquote>
+<p>اولین درس، یک عادت ساده است: پرسیدن. وقتی اپلیکیشنی وام یا خرید قسطی پیشنهاد می‌دهد، می‌شود پرسید این سقف را بر چه اساسی تعیین کرده‌اند و اگر اشتباه باشد، کجا باید اعتراض کرد.</p>
+<p>درس دوم برای کسب‌وکارهاست. فروشگاهی که همه‌ی مشتری‌هایش از یک پلتفرم یا یک موتور جست‌وجو می‌آیند، سرنوشتش را به قاعده‌ای سپرده که نمی‌بیند. داشتن چند راه ارتباط مستقیم با مشتری، نوعی بیمه است.</p>
+<p>درس سوم برای کسانی است که خودشان سیستم می‌سازند: برنامه‌نویس، تحلیل‌گر داده، مدیر محصول. سیستمی که بتواند توضیح بدهد چرا این تصمیم را گرفته، اعتماد بیشتری می‌سازد؛ و اعتماد در بلندمدت سرمایه است.</p>
+<p>درس چهارم یک مهارت است. فهمیدن اینکه یک مدل امتیازدهی چطور کار می‌کند، دیگر فقط کار متخصص نیست. کسی که این را بلد باشد، در بانک، فین‌تک، بیمه و بازاریابی جای کار دارد.</p>
+<p>و یک نکته برای اهل کریپتو: دفترکل عمومی بلاکچین نوعی پاسخ به همین نگرانی است، چون تراکنش‌ها را همه می‌توانند ببینند. اما دیدن با فهمیدن یکی نیست؛ قرارداد هوشمندی که کدش را نمی‌توانیم بخوانیم، برای ما هنوز جعبه‌سیاه است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson05.html" style="color:#57D9C7">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>راه‌حل‌ها کم‌جان‌تر از تشخیص‌اند:</strong> مالکوم هریس در نیو ریپابلیک نوشت که پیشنهادهای اصلاحی کتاب نیمه‌کاره به نظر می‌رسد و در نهایت، برای مشکل همکاری دولت و شرکت‌ها، باز به همکاری دولت و شرکت‌ها تکیه می‌کند</li>
+</ul>
+<ul>
+<li><strong>پیشنهادهای مشخص کم است:</strong> در فهرست نقدهای دانشگاهی، سوفیا رانچورداس (مجله‌ی اروپایی تنظیم ریسک) می‌گوید خواننده‌ای که دنبال توصیه‌ی دقیق تنظیم‌گری باشد، جای خالی آن را حس می‌کند</li>
+</ul>
+<ul>
+<li><strong>تشخیص مسئله‌ی تبعیض:</strong> آنوپام چندر در نقدی در مجله‌ی حقوق میشیگان می‌گوید تمرکز بر «جعبه‌سیاه» ممکن است ریشه‌ی تبعیض را اشتباه نشان بدهد؛ به نظر او مشکل اصلی داده‌هایی است که از دنیای واقعی می‌آید، نه پنهان بودن کد</li>
+</ul>
+<ul>
+<li><strong>لحن تیره:</strong> پل برنال در تایمز هایر اجوکیشن کتاب را ستوده، اما آن را به تیرگی خودِ جعبه‌های سیاه توصیف کرده است. خواننده باید بداند که کتاب بیشتر از خطرها می‌گوید تا از فایده‌ها</li>
+</ul>
+<ul>
+<li><strong>چه چیزی کهنه شده است:</strong> کتاب در ۲۰۱۵ نوشته شده و مثال‌هایش بیشتر آمریکایی است. از آن زمان قانون‌های تازه‌ای درباره‌ی داده و هوش مصنوعی، به‌ویژه در اروپا، تصویب شده و مدل‌های زبانی بزرگ هم آمده‌اند که در کتاب نیستند. پرسش اصلی کتاب اما هنوز تازه است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما معرفی ناشر، فهرست فصل‌ها و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه تک‌تک صفحه‌های کتاب را. بعضی نقدهای دانشگاهی را هم از روی فهرست و چکیده‌ی آن‌ها آورده‌ایم</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که می‌خواهد بداند امتیاز اعتباری و پیشنهادهای شخصی‌شده از کجا می‌آید</li>
+</ul>
+<ul>
+<li>دانشجو و پژوهشگر حقوق، اقتصاد دیجیتال و سیاست‌گذاری فناوری</li>
+</ul>
+<ul>
+<li>برنامه‌نویس، تحلیل‌گر داده و مدیر محصولی که سیستم تصمیم‌گیر می‌سازد</li>
+</ul>
+<ul>
+<li>صاحب کسب‌وکاری که فروشش به رتبه‌بندی یک پلتفرم وابسته است</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب نمی‌گوید الگوریتم بد است. می‌گوید تصمیمی که بر زندگی آدم‌ها اثر می‌گذارد، باید قابل دیدن، قابل فهم و قابل اعتراض باشد. با راه‌حل‌هایش می‌شود موافق یا مخالف بود؛ اما پرسشش را هر کسی که با پول و داده سروکار دارد باید بلد باشد.</p>
+<p><strong>پرسش پایانی:</strong> آخرین باری که یک سیستم خودکار درباره‌ی تو تصمیمی گرفت، مثل سقف وام یا پیشنهاد قیمت، می‌دانستی بر چه اساسی بود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="lesson19.html">خرید امروز، پرداخت فردا؛ فرصت یا تله‌ی بدهی؟</a></li><li><a href="lesson13.html">پول من کجاست؟ از حساب بانکی تا کیف پول دیجیتال</a></li><li><a href="book-blockchain-and-the-law.html">خلاصه کتاب «بلاکچین و قانون»</a></li><li><a href="book-prediction-machines.html">خلاصه کتاب «ماشین‌های پیش‌بینی»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://lawcat.berkeley.edu/record/1263423" target="_blank" rel="noopener">Berkeley Law Library: The Black Box Society (record, summary and contents)</a></li><li><a href="https://www.degruyterbrill.com/document/doi/10.4159/harvard.9780674736061/html" target="_blank" rel="noopener">Harvard University Press / De Gruyter: The Black Box Society (description and table of contents)</a></li><li><a href="https://newrepublic.com/article/120987/pasquales-black-box-challenges-digital-sphere-run-algorithms" target="_blank" rel="noopener">Malcolm Harris: The Moral Hazard of Big Data, The New Republic (2015)</a></li><li><a href="https://timeshighereducation.com/node/127072" target="_blank" rel="noopener">Paul Bernal: review, Times Higher Education (2015)</a></li><li><a href="https://www.nature.com/articles/517435a" target="_blank" rel="noopener">Steven Aftergood: Big data, Stealth control, Nature 517 (2015)</a></li><li><a href="https://en.wikipedia.org/wiki/The_Black_Box_Society" target="_blank" rel="noopener">Wikipedia: The Black Box Society (chapter outline and list of academic reviews)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۱ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Black Box Society: The Secret Algorithms That Control Money and Information</td></tr><tr><td>Author</td><td>Frank Pasquale, professor of law; at the University of Maryland when the book came out</td></tr><tr><td>Publisher</td><td>Harvard University Press</td></tr><tr><td>Published</td><td>2015</td></tr><tr><td>Length</td><td>320 pages in print; six chapters</td></tr><tr><td>Subject</td><td>Hidden algorithms in three fields, reputation and credit, search, and finance, and ways to make them accountable</td></tr></table></div>
+<p><strong>The idea in one line:</strong> in the author's view, large technology and finance firms know more about us every day while we know less about how they decide; that imbalance has to be corrected with rules and oversight.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the table of contents, a library record and published reviews (The New Republic and Times Higher Education). The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>When we apply for a loan, a number decides about us. When we search for something, a ranking decides what we see. When financial markets move, a mathematical model sits behind many of the trades.</p>
+<p>Frank Pasquale, a law professor, asks who builds these numbers, rankings and models, with what data, and who oversees them.</p>
+<p>The book has six chapters: an introduction, three chapters on three fields (digital reputation, search, finance) and two on remedies.</p>
+<p>We picked it because automated scoring is no longer only an American story. Credit scoring, small online loans and personalised offers have reached our daily lives too.</p>
+<blockquote>This book is about law, corporate power and regulation. We keep the author's argument, the critics and Ditoman's view apart. This page is not legal advice.</blockquote>
+<h3><span class="check-number">3.</span> Ten lessons on hidden algorithms</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. A black box has two meanings</strong></p>
+<p>A black box is a device that records everything, like the one on an aircraft, and also a system whose inputs and outputs we see while its inside stays hidden.</p>
+<p>Pasquale says we live with both at once: our behaviour is recorded all the time, and we do not know what is done with the record.</p>
+<p><strong>The takeaway:</strong> the issue is not only that data piles up; it is that we cannot see what is concluded from it.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. The one-way mirror</strong></p>
+<p>The book's central image is a one-way mirror. On one side, firms see the details of our lives. On the other, we see only our own reflection.</p>
+<p>In the author's view, American law in these years has protected people's privacy less and companies' trade secrets more.</p>
+<p><strong>The takeaway:</strong> when knowledge runs one way, bargaining power runs one way too.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Runaway data</strong></p>
+<p>Data we hand over for one purpose does not stay put. The book calls this runaway data: information leaves the place where it was recorded, changes hands and attaches itself to files we do not know exist.</p>
+<p>The main players in that market are data brokers, firms that draw conclusions about people from scattered pieces and that, according to the book, the law has done little to restrain.</p>
+<p><strong>The takeaway:</strong> every form we fill in may have readers we will never meet.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson13.html" style="color:#57D9C7">Where is my money? From bank account to digital wallet</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Scores, from loans to everywhere</strong></p>
+<p>The credit score was built for one job: estimating whether a loan will be repaid. The book shows the same method moving into other areas: hiring, marketing, health and even policing.</p>
+<p>The problem, as the author sees it, is that people usually do not know what their score is made of or how to correct it when it is wrong.</p>
+<p><strong>The takeaway:</strong> a number that decides about us should be open to inspection and to challenge.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson19.html" style="color:#57D9C7">Buy today, pay tomorrow: opportunity or debt trap?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. A machine can repeat discrimination</strong></p>
+<p>One example cited in accounts of the book is Latanya Sweeney's 2012 study: ads hinting at an arrest record appeared more often for names more common among African Americans.</p>
+<p>Nobody programmed that on purpose. The system learned from users' past behaviour and amplified the pattern.</p>
+<p><strong>The takeaway:</strong> an algorithm learns from the past; if the past was unfair, the output will not be neutral.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. A search result is a choice</strong></p>
+<p>Chapter three covers search engines and social networks. A ranking looks natural to us, yet behind it are dozens of decisions whose details nobody outside the company knows.</p>
+<p>The book tests trust in these platforms from four angles: transparency, competition, compensation for those who create content, and user control. One of its examples is the 2011 argument over Twitter's trending topics, which showed that even "trending" has a technical definition written by the company.</p>
+<p><strong>The takeaway:</strong> for a business, appearing first or tenth can be the difference between staying and closing.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. Finance's algorithms and the 2008 crisis</strong></p>
+<p>Chapter four turns to Wall Street. In Pasquale's telling, the 2008 crisis showed that bad data, overconfident models and complicated corporate structures can together bring an economy down.</p>
+<p>Rating models had presented securities built from home loans as safe. Few people outside those firms could see and test the assumptions inside the models.</p>
+<p><strong>The takeaway:</strong> a model nobody can look into does not remove risk; it only moves it out of sight.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson10.html" style="color:#57D9C7">Why do prices suddenly crash?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Three ways to stay hidden</strong></p>
+<p>One academic reviewer summed up the book's argument this way: secrecy comes in three forms. Real secrecy, such as locks and passwords. Legal secrecy, such as trade secrets and confidentiality agreements. And deliberate obfuscation, making something so tangled that nobody can follow it.</p>
+<p>The third is the most common. A text everyone may read and nobody understands is, in practice, hidden.</p>
+<p><strong>The takeaway:</strong> "it has been published" is not the same as "it can be understood".</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Transparency is only the first step</strong></p>
+<p>The last two chapters are about remedies. Pasquale argues that knowing is not enough; after knowing, there must be a way to correct.</p>
+<p>His proposals point that way: a right to see and correct one's own data in credit, search and finance; permanent, auditable records of what systems do; and regulators with the budget and skill to look inside the box.</p>
+<p><strong>The takeaway:</strong> transparency that does not lead to accountability is just more information nobody has time to read.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. An intelligible society</strong></p>
+<p>The book ends with a goal: a society in which the key decisions of the most important firms are fair, non-discriminatory and open to criticism.</p>
+<p>The author does not deny that automated systems are efficient. He argues that some decisions are worth slowing down and should again have a responsible human in them.</p>
+<p><strong>The takeaway:</strong> speed is good; but for a decision that changes someone's life there should be somebody who can be asked why.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<h3><span class="check-number">4.</span> The book's three black boxes in one table</h3>
+<div class="tw"><table><tr><th>Field</th><th>What is hidden</th><th>What it means for people</th><th>The author's proposal</th></tr><tr><td>Reputation and credit</td><td>Input data and scoring method</td><td>A loan or job refused with no explanation</td><td>A right to see and correct data</td></tr><tr><td>Search and platforms</td><td>Ranking and display criteria</td><td>Whether a business or a story is seen</td><td>Oversight of ranking fairness</td></tr><tr><td>Finance</td><td>Risk models and product structures</td><td>Risk that reaches the whole economy</td><td>Auditable records and stronger regulators</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view. On how far governments should regulate companies, Ditoman takes no position.</blockquote>
+<p>The first lesson is a simple habit: asking. When an app offers a loan or an instalment plan, we can ask how the limit was set and where to object if it is wrong.</p>
+<p>The second is for businesses. A shop whose customers all arrive through one platform or one search engine has handed its future to a rule it cannot see. Having several direct lines to customers is a kind of insurance.</p>
+<p>The third is for people who build systems themselves: developers, data analysts, product managers. A system that can explain why it decided as it did earns more trust, and trust is capital in the long run.</p>
+<p>The fourth is a skill. Understanding how a scoring model works is no longer a specialist's job only. Whoever has it will find work in banking, fintech, insurance and marketing.</p>
+<p>And one point for people in crypto: a public blockchain ledger is one answer to this same worry, because anyone can see the transactions. But seeing is not understanding; a smart contract whose code we cannot read is still a black box to us.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson05.html" style="color:#57D9C7">How to check any token before you touch it</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>The remedies are weaker than the diagnosis:</strong> Malcolm Harris wrote in The New Republic that the book's reforms feel half-hearted and that, for the problem of state and corporate cooperation, it ends up relying on more of the same</li>
+</ul>
+<ul>
+<li><strong>Few specific proposals:</strong> in the list of academic reviews, Sofia Ranchordás (European Journal of Risk Regulation) says readers looking for precise regulatory recommendations will miss them</li>
+</ul>
+<ul>
+<li><strong>Diagnosing discrimination:</strong> Anupam Chander, in a Michigan Law Review essay, argues that the focus on the black box can misdiagnose discrimination; in his view the main problem is data that comes from the real world, not hidden code</li>
+</ul>
+<ul>
+<li><strong>A dark tone:</strong> Paul Bernal praised the book in Times Higher Education while describing it as being as dark as the black boxes themselves. Readers should know it says more about dangers than benefits</li>
+</ul>
+<ul>
+<li><strong>What is dated:</strong> the book was written in 2015 and its examples are mostly American. Since then new laws on data and artificial intelligence have been passed, especially in Europe, and large language models have arrived; none of that is in the book. Its central question is still current</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's description, the table of contents and published reviews, not every page of the book. Some academic reviews we know only from their listing and abstract</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to know where credit scores and personalised offers come from</li>
+</ul>
+<ul>
+<li>Students and researchers in law, the digital economy and technology policy</li>
+</ul>
+<ul>
+<li>Developers, data analysts and product managers who build decision systems</li>
+</ul>
+<ul>
+<li>Business owners whose sales depend on a platform's ranking</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not say algorithms are bad. It says a decision that affects people's lives should be visible, understandable and open to challenge. One may agree or disagree with its remedies; its question is one that everyone who deals with money and data should know how to ask.</p>
+<p><strong>A closing question:</strong> the last time an automated system decided something about you, a loan limit or a price offer, did you know what it was based on?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="lesson19.html">Buy today, pay tomorrow: opportunity or debt trap?</a></li><li><a href="lesson13.html">Where is my money? From bank account to digital wallet</a></li><li><a href="book-blockchain-and-the-law.html">Book summary: Blockchain and the Law</a></li><li><a href="book-prediction-machines.html">Book summary: Prediction Machines</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://lawcat.berkeley.edu/record/1263423" target="_blank" rel="noopener">Berkeley Law Library: The Black Box Society (record, summary and contents)</a></li><li><a href="https://www.degruyterbrill.com/document/doi/10.4159/harvard.9780674736061/html" target="_blank" rel="noopener">Harvard University Press / De Gruyter: The Black Box Society (description and table of contents)</a></li><li><a href="https://newrepublic.com/article/120987/pasquales-black-box-challenges-digital-sphere-run-algorithms" target="_blank" rel="noopener">Malcolm Harris: The Moral Hazard of Big Data, The New Republic (2015)</a></li><li><a href="https://timeshighereducation.com/node/127072" target="_blank" rel="noopener">Paul Bernal: review, Times Higher Education (2015)</a></li><li><a href="https://www.nature.com/articles/517435a" target="_blank" rel="noopener">Steven Aftergood: Big data, Stealth control, Nature 517 (2015)</a></li><li><a href="https://en.wikipedia.org/wiki/The_Black_Box_Society" target="_blank" rel="noopener">Wikipedia: The Black Box Society (chapter outline and list of academic reviews)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 2 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer>
+<div class="container">
+<span lang="en">Ditoman • Built on structure, driven by discovery.</span><span lang="fa" dir="rtl">دیتومان • بنا شده بر ساختار، پیش‌رونده با کشف.</span>
+</div>
+</footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+</body>
+</html>
