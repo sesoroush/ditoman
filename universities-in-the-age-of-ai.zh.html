@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>人工智能时代大学的未来 | Ditoman</title>
+<meta name="description" content="两项随机试验，两个相反的结果，差别为何不在技术本身" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/universities-in-the-age-of-ai.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/universities-in-the-age-of-ai.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/universities-in-the-age-of-ai.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/universities-in-the-age-of-ai.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/universities-in-the-age-of-ai.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/universities-in-the-age-of-ai.ru.html" />
+  <link rel="alternate" hreflang="pt" href="https://ditoman.com/universities-in-the-age-of-ai.pt.html" />
+  <link rel="alternate" hreflang="es" href="https://ditoman.com/universities-in-the-age-of-ai.es.html" />
+  <link rel="alternate" hreflang="fr" href="https://ditoman.com/universities-in-the-age-of-ai.fr.html" />
+  <link rel="alternate" hreflang="de" href="https://ditoman.com/universities-in-the-age-of-ai.de.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/universities-in-the-age-of-ai.html" />
+  <!-- hreflang:end -->
+<style>
+.fp { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+.fp a { color: inherit; text-decoration: none; }
+.fp img { display: block; width: 100%; height: auto; }
+.fp-pill { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dk); color: #fff; font-size: 0.74rem; font-weight: 700; line-height: 1.6; }
+.fp-kicker { display: block; color: #57D9C7; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.fp-meta { color: #8fa3a3; font-size: 0.78rem; }
+.fp-t { font-weight: 800; line-height: 1.55; overflow-wrap: anywhere; }
+html[data-lang="en"] .fp-t { line-height: 1.3; }
+
+/* lead */
+.fp-lead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.fp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: #F2F0E9; color: #101F22 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.fp-hero:hover { transform: translateY(-3px); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+.fp-hero-img { order: 2; background: #e6e2d6; }
+.fp-hero-img img { height: 100%; object-fit: contain; }
+.fp-hero-body { display: flex; flex-direction: column; gap: 12px; padding: 30px 28px; justify-content: center; }
+.fp-hero .fp-kicker { color: #0B8F88; }
+.fp-hero-t { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 900; line-height: 1.5; letter-spacing: -0.01em; }
+html[data-lang="en"] .fp-hero-t { line-height: 1.18; }
+.fp-dek { color: #3d4d4f; font-size: 0.98rem; line-height: 1.9; }
+html[data-lang="en"] .fp-dek { line-height: 1.6; }
+.fp-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: #101F22; color: #F2F0E9; font-weight: 800; font-size: 0.9rem; }
+.fp-cta i, .fp-more i { width: 7px; height: 7px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(-45deg); }
+html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
+.fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
+.fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row:hover { background: rgba(87,217,199,0.08); }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+.fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* tools */
+.fp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.fp-tool { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; background: #192B2E; border: 1px solid rgba(87,217,199,0.2); transition: border-color 0.2s ease, transform 0.2s ease; }
+.fp-tool:hover { border-color: #57D9C7; transform: translateY(-2px); }
+.fp-tool svg { flex: none; width: 26px; height: 26px; color: #57D9C7; }
+.fp-tool b { display: block; font-size: 0.95rem; }
+.fp-tool small { display: block; color: #8fa3a3; font-size: 0.76rem; margin-top: 2px; }
+
+/* sections */
+.fp-sec { margin-top: 46px; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.fp-head h2 { font-size: 1.45rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.fp-head h2::before { content: ""; width: 26px; height: 5px; border-radius: 3px; background: var(--dk, #57D9C7); }
+.fp-more { display: inline-flex; align-items: center; gap: 8px; color: #57D9C7 !important; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.fp-more:hover { color: #fff !important; }
+
+/* cards */
+.fp-card { display: flex; flex-direction: column; background: #192B2E; border: 1px solid rgba(242,240,233,0.08); border-radius: 18px; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
+.fp-card:hover { transform: translateY(-3px); border-color: rgba(87,217,199,0.5); }
+.fp-card .fp-body { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px 15px; }
+.fp-card .fp-t { font-size: 0.98rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-big .fp-t { font-size: 1.2rem; -webkit-line-clamp: 4; }
+
+/* swipe row */
+.fp-swipe { position: relative; }
+.fp-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.fp-track::-webkit-scrollbar { display: none; }
+.fp-slide { flex: 0 0 232px; scroll-snap-align: start; }
+.fp-arrow { position: absolute; top: 38%; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(87,217,199,0.5); background: rgba(16,31,34,0.92); color: #57D9C7; cursor: pointer; display: grid; place-items: center; }
+.fp-arrow::before { content: ""; width: 9px; height: 9px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+.fp-prev { inset-inline-start: -14px; } .fp-next { inset-inline-end: -14px; }
+html[data-lang="fa"] .fp-prev::before, html[data-lang="en"] .fp-next::before { transform: rotate(135deg); margin-inline-start: -3px; }
+html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { transform: rotate(-45deg); margin-inline-start: 3px; }
+.fp-arrow:hover { background: #57D9C7; color: #101F22; }
+
+/* desk bands */
+.fp-desk { padding: 24px; border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--dk) 16%, #14262a), #14262a 62%); border: 1px solid color-mix(in srgb, var(--dk) 34%, transparent); }
+.fp-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.fp-list { display: flex; flex-direction: column; gap: 6px; }
+.fp-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fp-num { background: #F2F0E9; color: #101F22; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.fp-num-l { font-size: 0.8rem; color: #4a5a5c; font-weight: 700; }
+.fp-num b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.fp-num-u { font-size: 0.72rem; color: #6a7879; }
+.fp-chg { font-size: 0.8rem; font-weight: 800; } .fp-chg.up { color: #12804b; } .fp-chg.dn { color: #c52b2e; }
+.fp-stamp { color: #8fa3a3; font-size: 0.78rem; margin: 10px 2px 18px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fp-stamp a { color: #57D9C7 !important; font-weight: 700; }
+
+/* Iran Navigator band */
+.fp-nav { background: #F2F0E9; color: #101F22; border-radius: 26px; padding: 28px; }
+.fp-nav-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.fp-nav .fp-kicker { color: #0B8F88; letter-spacing: 0.16em; }
+.fp-nav h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; margin: 6px 0 8px; }
+.fp-nav p { color: #3d4d4f; line-height: 1.9; }
+.fp-find { display: flex; gap: 8px; margin-top: 16px; background: #fff; border: 2px solid #101F22; border-radius: 999px; padding: 5px; }
+.fp-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 8px 14px; font: inherit; color: #101F22; }
+.fp-find button { border: 0; border-radius: 999px; background: #101F22; color: #F2F0E9; font: inherit; font-weight: 800; padding: 8px 20px; cursor: pointer; }
+.fp-comp { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; background: #101F22; color: #F2F0E9 !important; border-radius: 18px; padding: 12px; transition: transform 0.2s ease; }
+.fp-comp:hover { transform: translateY(-3px); }
+.fp-comp img { border-radius: 12px; aspect-ratio: 1; object-fit: contain; background: #F2F0E9; }
+.fp-comp-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fp-comp small { color: #FFAD00; font-weight: 800; } .fp-comp b { font-size: 1.15rem; } .fp-comp-b > span { color: #b9c6c4; font-size: 0.84rem; line-height: 1.7; }
+.fp-pils { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+.fp-pil { position: relative; border-radius: 14px; overflow: hidden; background: #101F22; color: #fff !important; border-bottom: 4px solid var(--gc); transition: transform 0.2s ease; }
+.fp-pil:hover { transform: translateY(-3px); }
+.fp-pil img { aspect-ratio: 3 / 2; object-fit: cover; opacity: 0.9; }
+.fp-pil b { display: block; padding: 8px 10px 10px; font-size: 0.82rem; line-height: 1.6; }
+.fp-pil-n { position: absolute; top: 8px; inset-inline-start: 8px; background: var(--gc); color: #101F22; font-weight: 900; font-size: 0.72rem; border-radius: 999px; padding: 1px 8px; }
+.fp-more-c { color: #0B6F6A !important; }
+.fp-more-c:hover { color: #101F22 !important; }
+
+/* learn and library */
+.fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
+.fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
+.fp-duo-main .fp-t { font-size: 1.1rem; }
+.fp-duo .fp-more { align-self: flex-end; }
+
+/* hub pages */
+.hub-hero { border-radius: 24px; padding: 30px 28px; background: linear-gradient(140deg, color-mix(in srgb, var(--dk) 38%, #101F22), #14262a 70%); border: 1px solid color-mix(in srgb, var(--dk) 45%, transparent); }
+.hub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; }
+.hub-hero p { color: #c9d4d2; margin-top: 8px; line-height: 1.9; }
+.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+
+/* preview switch */
+.fp-ab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; font-size: 0.82rem; color: #8fa3a3; }
+.fp-ab a { padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(87,217,199,0.4); color: #57D9C7 !important; font-weight: 700; }
+.fp-ab a.on { background: #FFAD00; border-color: #FFAD00; color: #101F22 !important; }
+
+/* ---------- Option B: light reading surface with dark modules ---------- */
+body[data-fp="b"] { background: #F2F0E9 !important; color: #151819; }
+body[data-fp="b"] header { background: #101F22 !important; }
+body[data-fp="b"] footer { background: #101F22; color: #c9d4d2; }
+body[data-fp="b"] .fp { color: #151819; }
+body[data-fp="b"] .fp-ab { color: #5d6b6c; }
+body[data-fp="b"] .fp-ab a { border-color: #101F22; color: #101F22 !important; }
+body[data-fp="b"] .fp-kicker { color: #0B6F6A; }
+body[data-fp="b"] .fp-meta { color: #6a7879; }
+body[data-fp="b"] .fp-hero { background: #151819; color: #F2F0E9 !important; }
+body[data-fp="b"] .fp-hero .fp-kicker { color: #57D9C7; }
+body[data-fp="b"] .fp-hero-img { background: #0e1011; }
+body[data-fp="b"] .fp-dek { color: #c4cccb; }
+body[data-fp="b"] .fp-cta { background: #57D9C7; color: #101F22; }
+body[data-fp="b"] .fp-picks { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-picks-h { color: #C44B27; }
+body[data-fp="b"] .fp-row:hover { background: rgba(16,31,34,0.05); }
+body[data-fp="b"] .fp-tool { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-tool:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-tool svg { color: #0B8F88; }
+body[data-fp="b"] .fp-tool small { color: #6a7879; }
+body[data-fp="b"] .fp-more { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-more:hover { color: #101F22 !important; }
+body[data-fp="b"] .fp-card { background: #fff; border-color: #dedacd; }
+body[data-fp="b"] .fp-card:hover { border-color: #101F22; }
+body[data-fp="b"] .fp-arrow { background: #fff; border-color: #101F22; color: #101F22; }
+body[data-fp="b"] .fp-arrow:hover { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-desk { background: color-mix(in srgb, var(--dk) 7%, #fff); border-color: color-mix(in srgb, var(--dk) 30%, #fff); }
+body[data-fp="b"] .fp-num { background: #101F22; color: #F2F0E9; }
+body[data-fp="b"] .fp-num-l, body[data-fp="b"] .fp-num-u { color: #a9b8b6; }
+body[data-fp="b"] .fp-chg.up { color: #4fd08a; } body[data-fp="b"] .fp-chg.dn { color: #ff7b7d; }
+body[data-fp="b"] .fp-stamp { color: #6a7879; }
+body[data-fp="b"] .fp-stamp a { color: #0B6F6A !important; }
+body[data-fp="b"] .fp-nav { background: #fff; border: 1px solid #dedacd; border-top: 6px solid #263B91; }
+body[data-fp="b"] .fp-nav .fp-kicker, body[data-fp="b"] .fp-nav h2 { color: #263B91; }
+body[data-fp="b"] .fp-find { border-color: #263B91; }
+body[data-fp="b"] .fp-find button, body[data-fp="b"] .fp-comp { background: #263B91; }
+body[data-fp="b"] .fp-comp small { color: #FFD27A; }
+body[data-fp="b"] .fp-more-c { color: #263B91 !important; }
+body[data-fp="b"] .fp-duo { background: #fff; border-color: #dedacd; }
+
+@media (max-width: 960px) {
+  .fp { padding: 16px 16px 50px; }
+  .fp-lead { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  .fp-hero-img { order: 0; }
+  .fp-hero-body { padding: 20px 18px 22px; }
+  .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-split, .fp-nav-top, .fp-duos { grid-template-columns: minmax(0, 1fr); }
+  .fp-find input { width: 0; }
+  .fp-find button { padding: 8px 14px; }
+  .fp-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-pils { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-desk, .fp-nav { padding: 18px 16px; border-radius: 20px; }
+  .fp-arrow { display: none; }
+  .fp-slide { flex-basis: 70vw; max-width: 260px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fp-duo-main { grid-template-columns: 110px minmax(0, 1fr); }
+  .fp-list .fp-row:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) { .fp-nav { padding: 16px 12px; } .fp-pil b { font-size: 0.76rem; padding: 6px 7px 8px; overflow-wrap: anywhere; } .fp-num b { font-size: 1.15rem; } .fp-tool small { display: none; } .fp-tool { padding: 11px 12px; } .fp-comp { grid-template-columns: 92px minmax(0, 1fr); } }
+
+@font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("fonts/poppins/Poppins-Medium.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("fonts/poppins/Poppins-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 700 900; font-display: swap; src: url("fonts/poppins/Poppins-Bold.woff") format("woff"); }
+
+/* ---------- Persian Obsidian ---------- */
+body[data-fp="o"] {
+  --ob: #090909; --paper: #F5EBE1; --line: #e2d5c5; --ink2: #5c5248; --saf: #FFD000; --grn: #239F40; --red: #C8102E;
+  --tq: #57D9C7; --lap: #192B78; --cop: #C44B27;
+  --en: "Poppins", "IRANYekanX Fa", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: var(--paper) !important; color: var(--ob);
+}
+/* header: black, flat menu, thin saffron line */
+body[data-fp="o"][data-fp][data-fp][data-fp] header { background: var(--ob) !important; border-bottom: 2px solid var(--saf) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header::before { display: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-family: "Marcellus", Georgia, serif !important; font-weight: 400 !important; font-size: 1.8rem; letter-spacing: 0.24em; color: #fff !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { color: #fff !important; font-weight: 800; font-size: 1.5rem; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { width: 48px !important; height: 48px !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { height: 78px; gap: 14px; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links { border-top: 1px solid rgba(255,255,255,0.14) !important; gap: clamp(16px, 2.6vw, 36px) !important; height: 46px !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; height: 46px !important; display: inline-flex !important; align-items: center;
+  color: #f1ece6 !important; -webkit-text-fill-color: currentColor !important; font-weight: 600 !important; font-size: 0.94rem !important; box-shadow: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a::before, body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a::after { display: none !important; content: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a:hover { color: var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a.active { color: var(--saf) !important; box-shadow: inset 0 -3px 0 var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .search-btn, body[data-fp="o"][data-fp][data-fp][data-fp] header .lang-btn, body[data-fp="o"][data-fp][data-fp][data-fp] header .menu-btn { background: transparent !important; border-color: rgba(255,255,255,0.4) !important; color: #fff !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .search-btn:hover, body[data-fp="o"][data-fp][data-fp][data-fp] header .lang-btn:hover { border-color: var(--saf) !important; color: var(--saf) !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .menu-bars i { background: #fff !important; }
+/* market strip: white, growth and fall keep their own colours */
+body[data-fp="o"] .tk { background: #fff; border-bottom: 1px solid var(--line); color: var(--ob); }
+body[data-fp="o"] .tk::before { background: linear-gradient(to right, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk::after { background: linear-gradient(to left, #fff, rgba(255,255,255,0)); }
+body[data-fp="o"] .tk-item { color: var(--ob) !important; }
+body[data-fp="o"] .tk-item:hover { background: var(--paper); }
+body[data-fp="o"] .tk-item .tk-l, body[data-fp="o"] .tk-item small { color: var(--ink2); }
+body[data-fp="o"] .tk-item i.up { color: #0f7a3d; } body[data-fp="o"] .tk-item i.dn { color: var(--red); }
+body[data-fp="o"] .tk-head { color: var(--ob) !important; } body[data-fp="o"] .tk-all { color: var(--lap) !important; }
+/* page */
+body[data-fp="o"] .fp { color: var(--ob); padding-top: 28px; }
+body[data-fp="o"] .fp-meta { color: var(--ink2); }
+body[data-fp="o"] .fp-pill { border-radius: 2px; font-size: 0.72rem; padding: 2px 9px; }
+body[data-fp="o"] .fp-kicker { display: inline-block; align-self: flex-start; background: var(--saf); color: var(--ob); padding: 3px 12px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0; }
+/* lead */
+body[data-fp="o"] .fp-lead { gap: 34px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero { background: #fff; color: var(--ob) !important; border: 1px solid var(--line); border-radius: 4px; box-shadow: none; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+body[data-fp="o"] .fp-hero:hover { transform: none; box-shadow: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-hero-img { background: #fff; order: 0; }
+body[data-fp="o"] .fp-hero-body { padding: 34px 32px; gap: 14px; }
+body[data-fp="o"] .fp-hero-t { font-size: clamp(1.8rem, 3.1vw, 2.75rem); font-weight: 900; line-height: 1.42; }
+body[data-fp="o"] .fp-dek { color: #3b332c; font-size: 1.02rem; }
+body[data-fp="o"] .fp-cta { background: var(--saf); color: var(--ob); border-radius: 3px; padding: 10px 20px; }
+body[data-fp="o"] .fp-picks { background: none; border: 0; border-top: 3px solid var(--ob); border-radius: 0; padding: 14px 0 0; gap: 0; }
+body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
+body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+/* tools */
+body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
+body[data-fp="o"] .fp-tool:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-tool:hover { transform: none; box-shadow: inset 0 -3px 0 var(--saf); }
+body[data-fp="o"] .fp-tool svg { color: var(--ob); } body[data-fp="o"] .fp-tool small { color: var(--ink2); }
+/* section heads */
+body[data-fp="o"] .fp-sec { margin-top: 54px; }
+body[data-fp="o"] .fp-head { border-top: 3px solid var(--ob); padding-top: 12px; margin-bottom: 18px; }
+body[data-fp="o"] .fp-head h2 { font-size: 1.7rem; }
+body[data-fp="o"] .fp-head h2::before { width: 12px; height: 12px; border-radius: 0; background: var(--dk, var(--saf)); }
+body[data-fp="o"] .fp-more { color: var(--ob) !important; border-bottom: 2px solid var(--saf); padding-bottom: 2px; }
+body[data-fp="o"] .fp-more:hover { color: var(--lap) !important; }
+/* cards */
+body[data-fp="o"] .fp-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-card:hover { transform: none; border-color: var(--ob); }
+body[data-fp="o"] .fp-arrow { background: var(--ob); border-color: var(--ob); color: #fff; }
+body[data-fp="o"] .fp-arrow:hover { background: var(--saf); border-color: var(--saf); color: var(--ob); }
+body[data-fp="o"] .fp-desk { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--dk); border-radius: 4px; padding: 22px 26px 26px; }
+body[data-fp="o"] .fp-desk .fp-head { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-desk .fp-row:first-child { border-top: 0; padding-top: 0; }
+body[data-fp="o"] .fp-nums { gap: 0; border-block: 1px solid var(--line); }
+body[data-fp="o"] .fp-num { background: none; color: var(--ob); border-radius: 0; border-inline-start: 1px solid var(--line); padding: 14px 18px; }
+body[data-fp="o"] .fp-num:first-child { border-inline-start: 0; }
+body[data-fp="o"] .fp-num b { font-size: 1.6rem; } body[data-fp="o"] .fp-num-l, body[data-fp="o"] .fp-num-u { color: var(--ink2); }
+body[data-fp="o"] .fp-chg.up { color: #0f7a3d; } body[data-fp="o"] .fp-chg.dn { color: var(--red); }
+body[data-fp="o"] .fp-stamp { color: var(--ink2); } body[data-fp="o"] .fp-stamp a { color: var(--lap) !important; }
+/* Iran Navigator: light with lapis; the company block carries copper (industry) */
+body[data-fp="o"] .fp-nav { background: #fff; color: var(--ob); border: 1px solid var(--line); border-top: 4px solid var(--lap); border-radius: 4px; padding: 30px; }
+body[data-fp="o"] .fp-nav .fp-kicker { background: var(--lap); color: #fff; letter-spacing: 0.18em; font-size: 0.72rem; }
+body[data-fp="o"] .fp-nav h2 { color: var(--lap); font-size: clamp(1.7rem, 3vw, 2.4rem); }
+body[data-fp="o"] .fp-nav p { color: #3b332c; }
+body[data-fp="o"] .fp-find { border: 1px solid var(--lap); border-radius: 4px; padding: 4px; }
+body[data-fp="o"] .fp-find button { background: var(--lap); border-radius: 3px; }
+body[data-fp="o"] .fp-comp { background: var(--paper); color: var(--ob) !important; border-radius: 4px; border-inline-start: 5px solid var(--cop); }
+body[data-fp="o"] .fp-comp:hover { transform: none; background: #efe2d5; }
+body[data-fp="o"] .fp-comp small { color: var(--cop); } body[data-fp="o"] .fp-comp-b > span { color: var(--ink2); }
+body[data-fp="o"] .fp-comp img { border-radius: 3px; background: #fff; }
+body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
+body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
+body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
+body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
+body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
+body[data-fp="o"] .hub-hero p { color: #3b332c; }
+/* follow block above the footer */
+body[data-fp="o"] .jb-inline { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 4px !important; box-shadow: none !important; max-width: 1140px; }
+body[data-fp="o"] .jb-inline p { color: var(--ob) !important; } body[data-fp="o"] .jb-inline p small { color: var(--ink2) !important; }
+body[data-fp="o"] .jb-inline .ch { background: var(--paper) !important; border-color: var(--line) !important; color: var(--ob) !important; border-radius: 4px !important; }
+
+/* more saffron and green in lines, numbers and buttons */
+body[data-fp="o"] .fp-hero-body { border-inline-start: 6px solid var(--saf); }
+body[data-fp="o"] .fp-picks { counter-reset: pick; }
+body[data-fp="o"] .fp-picks .fp-row { position: relative; counter-increment: pick; }
+body[data-fp="o"] .fp-picks .fp-thumb { position: relative; display: block; }
+body[data-fp="o"] .fp-picks .fp-thumb::after { content: counter(pick, persian); position: absolute; top: 0; inset-inline-start: 0; min-width: 26px; height: 26px; display: grid; place-items: center; background: var(--saf); color: var(--ob); font-weight: 900; font-size: 0.9rem; }
+html[data-lang="en"] body[data-fp="o"] .fp-picks .fp-thumb::after { content: counter(pick); }
+body[data-fp="o"] .fp-tool svg { color: var(--grn); }
+body[data-fp="o"] .fp-cta-g { background: var(--grn); color: #fff; }
+body[data-fp="o"] .fp-arrow:hover { background: var(--saf); }
+/* layout: three columns (technology) */
+.fp-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.fp-hls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; margin-top: 20px; border-top: 1px solid var(--line, #e2d5c5); }
+.fp-hl { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 2px; border-top: 3px solid var(--dk); margin-top: -1px; }
+.fp-hl .fp-t { font-size: 1rem; } .fp-hl:hover .fp-t { text-decoration: underline; text-decoration-color: var(--dk); text-underline-offset: 5px; }
+/* layout: one wide story (Lights On) */
+.fp-wide { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); background: #fff; border: 1px solid var(--line, #e2d5c5); border-radius: 4px; overflow: hidden; }
+.fp-wide:hover { border-color: #090909; }
+.fp-wide-body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 34px 36px; border-inline-start: 6px solid var(--dk); background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--dk) 7%, #fff)); }
+.fp-wide-t { font-size: clamp(1.6rem, 2.9vw, 2.5rem); font-weight: 900; line-height: 1.45; }
+html[data-lang="en"] .fp-wide-t { line-height: 1.16; }
+html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] body[data-fp="o"] .fv h2 .i-en { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+.fp-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+/* video: black, cinematic, marked as proposed */
+.fv { background: #090909; color: #fff; border-radius: 4px; padding: 30px 30px 34px; border-top: 4px solid #FFD000; }
+.fv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.fv h2 { font-size: 1.9rem; font-weight: 900; }
+.fv-tag { border: 1px solid #FFD000; color: #FFD000; font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 2px; }
+.fv-note { color: #b9b1a8; font-size: 0.9rem; margin: 8px 0 22px; max-width: 70ch; line-height: 1.9; }
+.fv-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 18px; align-items: start; }
+.fv-tile { display: flex; flex-direction: column; gap: 10px; color: #fff !important; }
+.fv-img { position: relative; display: block; border-radius: 3px; overflow: hidden; }
+.fv-img img { opacity: 0.82; transition: opacity 0.2s ease; } .fv-tile:hover .fv-img img { opacity: 1; }
+.fv-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: #FFD000; display: grid; place-items: center; }
+.fv-play::before { content: ""; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #090909; margin-left: 5px; }
+.fv-tile .fp-t { font-size: 1.02rem; }
+@media (max-width: 960px) {
+  .fp-three, .fp-hls { grid-template-columns: minmax(0, 1fr); } .fp-three { gap: 14px; }
+  .fp-wide { grid-template-columns: minmax(0, 1fr); } .fp-wide-body { padding: 20px 18px 24px; border-inline-start-width: 5px; }
+  .fp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fv { padding: 22px 16px 24px; } .fv-grid { grid-template-columns: minmax(0, 1fr); } .fv-tile:nth-child(n+2) { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
+  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
+}
+
+/* one frame for every news card (3:2). A photo fills the frame around its focus point; a designed cover is shown whole.
+   The lead photo and the photo on the article page are never cropped. */
+.fp-card .fp-img, .fv-img, .fp-wide-img { aspect-ratio: 3 / 2; overflow: hidden; background: #efe4d6; }
+.fp-card .fp-img img, .fv-img img, .fp-wide-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.fp-card .fp-img img.ph, .fv-img img.ph, .fp-wide-img img.ph { object-fit: cover; object-position: 50% 35%; }
+.fp-thumb img.ph { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.fp-hero-img img.ph { height: auto !important; object-fit: contain; }
+body[data-fp="o"] .fp-three .fp-card .fp-img { aspect-ratio: auto; } body[data-fp="o"] .fp-wide-img { aspect-ratio: auto; min-height: 100%; }
+.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
+.fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
+.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
+body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
+.fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
+.fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
+body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-grid { align-items: start; }
+/* photo credits page */
+.pc { display: grid; gap: 14px; margin-top: 24px; }
+.pc-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; padding: 14px; align-items: start; }
+.pc-img img { border-radius: 3px; }
+.pc-title { font-weight: 800; font-size: 1.08rem; color: #090909 !important; } .pc-body p { color: #3b332c; margin: 6px 0 10px; line-height: 1.9; }
+.pc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.pc dt { font-size: 0.72rem; color: #7d7268; } .pc dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: #090909; overflow-wrap: anywhere; }
+.pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* TMN: black and turquoise */
+.fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
+.fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
+.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; } .fo-tmn p { color: #c9c2ba; }
+.fo-tmn-a { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .fo-tmn-a a { display: inline-block; }
+.fo-tmn-a a { border: 1px solid #57D9C7; color: #57D9C7 !important; padding: 9px 18px; border-radius: 3px; font-weight: 700; }
+.fo-tmn-a a:hover { background: #57D9C7; color: #090909 !important; }
+/* footer */
+footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
+footer.fo::before { display: none; }
+.fo-in { max-width: 1180px; margin: 0 auto; padding: 38px 20px 30px; }
+.fo-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+.fo-brand { font-family: "Marcellus", Georgia, serif !important; font-size: 1.7rem; letter-spacing: 0.26em; color: #fff; direction: ltr; }
+.fo-tag { color: #57D9C7; font-size: 0.86rem; letter-spacing: 0.08em; direction: ltr; }
+.fo-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 20px; padding: 26px 0; }
+.fo-col h3 { color: #fff; font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #FFD000; display: inline-block; }
+.fo-col a, .fo-soon { display: block; color: #cfc8c0 !important; font-size: 0.9rem; padding: 4px 0; }
+.fo-col a:hover { color: #FFD000 !important; }
+.fo-soon { color: #8b837a !important; display: flex; align-items: center; gap: 8px; } .fo-wp { display: block; } .fo-tmn-a .fo-wp { display: inline-block; }
+.fo-base, .fo-tag, .fo-brand { font-family: "Poppins", sans-serif; unicode-bidi: isolate; } .fo-brand { font-family: "Marcellus", Georgia, serif; }
+.fo-soon em { font-style: normal; font-size: 0.68rem; border: 1px solid #5d564e; border-radius: 2px; padding: 0 5px; color: #a39a90; }
+.fp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fo-base { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; font-size: 0.8rem; color: #8b837a; direction: ltr; text-align: center; }
+/* English headlines in Marcellus, interface in Poppins */
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t .i-en, html[data-lang="en"] body[data-fp="o"] .fp-head h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-nav h2 .i-en, html[data-lang="en"] body[data-fp="o"] .hub-hero h1 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-picks-h .i-en, html[data-lang="en"] body[data-fp="o"] .fo-tmn h2 .i-en,
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t .i-en { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+html[data-lang="en"] body[data-fp="o"] .fp-hero-t { line-height: 1.14; font-size: clamp(2rem, 3.4vw, 3rem); }
+html[data-lang="en"] body[data-fp="o"] .fp-head h2 { font-size: 1.9rem; }
+html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-height: 1.22; }
+@media (max-width: 960px) {
+  /* phones: the logo with the two names stacked beside it, so the larger name still fits on one line with the buttons */
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { display: grid; grid-template-columns: auto auto; grid-template-areas: "logo en" "logo fa"; column-gap: 10px; row-gap: 0; align-items: center; height: auto; direction: ltr; margin: 0 !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { grid-area: logo; width: 40px !important; height: 40px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { grid-area: en; font-size: 1.38rem; letter-spacing: 0.18em; line-height: 1.15; align-self: end; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { grid-area: fa; font-size: 0.86rem; line-height: 1.3; text-align: left; align-self: start; opacity: 0.9; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { display: block !important; }
+  html[data-lang-lock="en"] body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { grid-template-areas: "logo en"; }
+  html[data-lang-lock="en"] body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { align-self: center; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav, body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav { padding-top: 6px !important; row-gap: 4px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav > .nav-links { padding: 0 2px !important; gap: 22px !important; height: 40px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav-links a { height: 40px !important; font-size: 0.9rem !important; }
+  body[data-fp="o"] .fp { padding-top: 16px; }
+  body[data-fp="o"] .fp-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body[data-fp="o"] .fp-hero { grid-template-columns: minmax(0, 1fr); }
+  body[data-fp="o"] .fp-hero-body { padding: 20px 18px 24px; }
+  body[data-fp="o"] .fp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-fp="o"] .fp-tool:nth-child(3) { border-inline-start: 0; }
+  body[data-fp="o"] .fp-tool:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-num:nth-child(3) { border-inline-start: 0; } body[data-fp="o"] .fp-num:nth-child(n+3) { border-top: 1px solid var(--line); }
+  body[data-fp="o"] .fp-desk, body[data-fp="o"] .fp-nav { padding: 18px 16px; }
+  .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fo-tmn { padding: 20px 18px; }
+}
+@media (max-width: 380px) {
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-size: 1.1rem; letter-spacing: 0.12em; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-fa { font-size: 0.76rem; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .brand img { width: 34px !important; height: 34px !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { column-gap: 8px; }
+}
+@media (max-width: 420px) { body[data-fp="o"] .fp-num { padding: 12px 10px; } body[data-fp="o"] .fp-num b { font-size: 1.22rem; } }
+
+/* ---------- report page ---------- */
+body[data-fp="o"] { --bg: #F5EBE1; --text: #090909; --muted: #5c5248; --yellow: #FFD000; }
+body[data-fp="o"] main { --mint: #192B78; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav { max-width: 1180px; }
+@media (min-width: 961px) {
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav { display: grid !important; grid-template-columns: 1fr auto 1fr; grid-template-areas: "side brand tools" "links links links"; align-items: center; column-gap: 16px; row-gap: 0; padding: 0 !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav > .brand { grid-area: brand; justify-self: center; margin: 0 !important; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav > .search-btn { grid-area: tools; justify-self: end; margin-inline-end: 48px; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav > .lang-wrap { grid-area: tools; justify-self: end; }
+  body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav > .nav-links { grid-area: links; justify-content: center; flex-wrap: nowrap !important; white-space: nowrap; min-width: 0; }
+  html[data-lang="fa"] body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav { direction: rtl; }
+}
+@media (max-width: 960px) { body[data-fp="o"][data-fp][data-fp][data-fp] header .container.nav > .nav-links { flex-wrap: nowrap !important; } }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .logo-text { text-shadow: none !important; }
+body[data-fp="o"][data-fp][data-fp][data-fp] header .brand-logo { box-shadow: none !important; background: none !important; padding: 0 !important; }
+body[data-fp="o"] main { color: #090909; }
+body[data-fp="o"] .hero { padding: 38px 0 8px; }
+body[data-fp="o"] .hero .container, body[data-fp="o"] main > .section > .container { max-width: 860px; }
+body[data-fp="o"] .hero .container { display: flex; flex-direction: column; }
+body[data-fp="o"] .hero .lesson-badge { order: 1; align-self: flex-start; background: var(--dk, #090909) !important; color: var(--dki, #fff) !important; border: 0 !important; border-radius: 2px;
+  padding: 3px 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0; text-transform: none; margin-bottom: 16px; }
+body[data-fp="o"] .hero h1 { order: 2; color: #090909 !important; font-size: clamp(2rem, 4.8vw, 3.5rem); font-weight: 900; line-height: 1.42; margin-bottom: 14px; }
+body[data-fp="o"] .hero h1[lang="en"] { font-family: "Marcellus", Georgia, serif !important; font-weight: 400; line-height: 1.12; letter-spacing: 0; }
+body[data-fp="o"] .hero .subtitle { order: 3; color: #3b332c !important; font-size: 1.22rem; line-height: 1.95; max-width: none; margin-bottom: 18px; }
+body[data-fp="o"] .hero .subtitle[lang="en"] { line-height: 1.6; }
+.ar-by { order: 4; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; border-block: 1px solid #e2d5c5; padding: 10px 0; color: #5c5248; font-size: 0.86rem; }
+.ar-by b { color: #090909; } .ar-by i { width: 22px; height: 3px; background: #FFD000; }
+body[data-fp="o"] .hero .hero-image, .ar-photo { order: 5; margin: 24px 0 0 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; overflow: hidden; }
+.ar-photo { position: relative; } .ar-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.ar-photo figcaption { display: flex; flex-direction: column; gap: 3px; padding: 10px 2px 0; font-size: 0.84rem; line-height: 1.8; color: #3b332c; }
+.ar-credit { display: flex; flex-wrap: wrap; gap: 2px 14px; color: #6f655b; font-size: 0.78rem; }
+.ar-credit a { color: #192B78 !important; text-decoration: underline; }
+.ar-credit [translate="no"], .ar-by [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.ar-kind { position: absolute; top: 10px; inset-inline-end: 10px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 2px; }
+body[data-fp="o"] .hero .stats { order: 6; gap: 0 !important; margin: 30px 0 6px !important; border-block: 1px solid #e2d5c5; }
+body[data-fp="o"] .hero .stat { background: none !important; border: 0 !important; border-radius: 0 !important; border-inline-start: 1px solid #e2d5c5 !important; padding: 16px 18px !important; }
+body[data-fp="o"] .hero .stat:first-child { border-inline-start: 0 !important; }
+body[data-fp="o"] .hero .stat b { color: #090909 !important; font-size: 1.9rem; margin-bottom: 6px; } body[data-fp="o"] .hero .stat span { color: #5c5248 !important; font-size: 0.86rem; line-height: 1.7; }
+body[data-fp="o"] main > .section { padding: 26px 0; }
+body[data-fp="o"] .language-toggle { gap: 0; margin-bottom: 18px; }
+body[data-fp="o"] .lang-button { background: #fff !important; color: #090909 !important; border: 1px solid #090909 !important; border-radius: 0 !important; padding: 7px 18px; font-weight: 600; box-shadow: none !important; }
+body[data-fp="o"] .lang-button.active { background: #090909 !important; color: #fff !important; }
+body[data-fp="o"] .lesson-content { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; padding: 38px 42px; box-shadow: none !important; }
+body[data-fp="o"] .lesson-content p, body[data-fp="o"] .lesson-content li, body[data-fp="o"] .lesson-content ul { color: #1d1a17 !important; }
+body[data-fp="o"] .lesson-content.fa p, body[data-fp="o"] .lesson-content.fa li { font-size: 1.13rem; line-height: 2.15; }
+body[data-fp="o"] .lesson-content.en p, body[data-fp="o"] .lesson-content.en li { font-size: 1.06rem; line-height: 1.8; }
+body[data-fp="o"] .lesson-content h3 { color: #090909 !important; font-size: 1.55rem; margin-top: 44px; padding-top: 16px; border-top: 3px solid #090909; line-height: 1.6; }
+body[data-fp="o"] .lesson-content.en h3 { font-family: "Marcellus", Georgia, serif !important; font-weight: 400; font-size: 1.8rem; line-height: 1.25; }
+body[data-fp="o"] .lesson-content > h3:first-child, body[data-fp="o"] .lesson-content > blockquote:first-child + h3 { margin-top: 26px; }
+body[data-fp="o"] .lesson-content blockquote { background: #F5EBE1 !important; border: 0 !important; border-inline-start: 6px solid #FFD000 !important; border-radius: 0 !important; padding: 20px 24px; margin: 0 0 26px; color: #090909; font-weight: 700; font-size: 1.16rem; line-height: 2.1; }
+body[data-fp="o"] .lesson-content.en blockquote { line-height: 1.7; }
+body[data-fp="o"] .check-number { background: #FFD000; color: #090909 !important; padding: 0 9px; margin-inline-end: 8px; font-weight: 900; }
+body[data-fp="o"] .lesson-content a { color: #192B78 !important; text-decoration: underline; text-decoration-color: rgba(25,43,120,0.4); text-underline-offset: 4px; }
+body[data-fp="o"] .lesson-content a:hover { text-decoration-color: #192B78; }
+body[data-fp="o"] .note { background: #F5EBE1 !important; border: 0 !important; border-inline-start: 5px solid #192B78 !important; border-radius: 0 !important; }
+body[data-fp="o"] .tw th, body[data-fp="o"] .tw td { color: #1d1a17 !important; border-bottom: 1px solid #e2d5c5 !important; }
+body[data-fp="o"] .tw th { color: #090909 !important; border-bottom: 2px solid #090909 !important; } body[data-fp="o"] .tw tr.me td { background: #fff7cc !important; color: #090909 !important; }
+body[data-fp="o"] .timeline { border-inline-start-color: #FFD000 !important; } body[data-fp="o"] .timeline li { color: #1d1a17 !important; } body[data-fp="o"] .timeline li strong { color: #090909 !important; }
+body[data-fp="o"] .sources li { font-size: 0.92rem !important; line-height: 1.9 !important; }
+body[data-fp="o"] .section-title { color: #090909 !important; }
+body[data-fp="o"] .instagram-box { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; }
+body[data-fp="o"] .instagram-box p { color: #3b332c !important; }
+body[data-fp="o"] .cta, body[data-fp="o"] .button { border-radius: 3px !important; box-shadow: none !important; }
+body[data-fp="o"] .cta { background: #FFD000 !important; color: #090909 !important; } body[data-fp="o"] .button { background: #fff !important; color: #090909 !important; border: 1px solid #090909 !important; }
+body[data-fp="o"] .story-nav a, body[data-fp="o"] .sn { background: #fff !important; border: 1px solid #e2d5c5 !important; border-radius: 4px !important; color: #090909 !important; }
+body[data-fp="o"] .sn small { color: #5c5248 !important; } body[data-fp="o"] .sn b { color: #090909 !important; }
+.ar-related { padding-top: 10px !important; } .ar-related .fp-three { align-items: start; }
+@media (max-width: 700px) {
+  body[data-fp="o"] .lesson-content { padding: 22px 18px; }
+  body[data-fp="o"] .hero .stat:nth-child(3) { border-inline-start: 0 !important; } body[data-fp="o"] .hero .stat:nth-child(n+3) { border-top: 1px solid #e2d5c5 !important; }
+  body[data-fp="o"] .hero .stat b { font-size: 1.5rem; }
+}
+</style>
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/universities-in-the-age-of-ai.zh.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="人工智能时代大学的未来 | Ditoman" />
+<meta property="og:description" content="两项随机试验，两个相反的结果，差别为何不在技术本身" />
+<meta property="og:url" content="https://ditoman.com/universities-in-the-age-of-ai.zh.html" />
+<meta property="og:image" content="https://ditoman.com/social/universities-in-the-age-of-ai/card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/universities-in-the-age-of-ai.zh.html#article",
+   "mainEntityOfPage": "https://ditoman.com/universities-in-the-age-of-ai.zh.html",
+   "headline": "人工智能时代大学的未来",
+   "description": "两项随机试验，两个相反的结果，差别为何不在技术本身",
+   "image": "https://ditoman.com/social/universities-in-the-age-of-ai/card.webp",
+   "inLanguage": "zh",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-02"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "人工智能时代大学的未来",
+     "item": "https://ditoman.com/universities-in-the-age-of-ai.zh.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-fp="o" style="--dk:#7B4DFF;--dki:#fff">
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">最新</span></a>
+        <a href="markets.en.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">经济与市场</span></a>
+        <a href="technology.en.html" class="active"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></a>
+        <a href="iran.zh.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.zh.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">学习</span></a>
+        <a href="books.en.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">图书馆</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="打开菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">栏目</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">最新</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">经济与市场</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></span></a><a class="menu-tile" href="iran.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">学习</span></span></a><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">图书馆</span></span></a></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">ابزارها</span><span class="i-en" lang="en">工具</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">企业库</span></span></a><a class="menu-tile" href="prices.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">价格</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">市场日历</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">报刊摘要</span></span></a><a class="menu-tile" href="tmn.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN 代币</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">白皮书</span></a></span></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">频道</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/universities-in-the-age-of-ai/card.webp" srcset="social/universities-in-the-age-of-ai/card.webp 900w, social/universities-in-the-age-of-ai/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="人工智能时代大学的未来" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/universities-in-the-age-of-ai/en-card.webp" srcset="social/universities-in-the-age-of-ai/en-card.webp 900w, social/universities-in-the-age-of-ai/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="人工智能时代大学的未来" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">科技 · 教育</span><span lang="fa">فناوری · آموزش</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">دانشگاه در عصر هوش مصنوعی</h1>
+<h1 lang="en">人工智能时代大学的未来</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">دو آزمایش تصادفی، دو نتیجه‌ی متضاد؛ و اینکه چرا تفاوت در خودِ فناوری نبود</p>
+<p class="subtitle" lang="en">两项随机试验，两个相反的结果，差别为何不在技术本身</p>
+<div class="ar-by"><i aria-hidden="true"></i><b><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></b><span><span class="i-fa" lang="fa">۲ دسامبر</span><span class="i-en" lang="en">12月2日</span> <span class="i-fa" lang="fa">۲۰۲۶</span><span class="i-en" lang="en">2026</span></span><a href="technology.en.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></a></div>
+<div class="stats">
+<div class="stat"><b lang="fa">۲ از ۱۰۲</b><b lang="en">102个中占2个</b><span lang="fa">مدل شاخص ۲۰۲۵ که در دانشگاه ساخته شد</span><span lang="en">2025年学术界打造的重要模型</span></div>
+<div class="stat"><b lang="fa">۹۴٪</b><b lang="en">94%</b><span lang="fa">دانشجویان بریتانیایی که در کارهای نمره‌دار از هوش مصنوعی کمک می‌گیرند</span><span lang="en">英国学生在评估作业中使用AI的比例</span></div>
+<div class="stat"><b lang="fa">۴٫۵ و ۳٫۵</b><b lang="en">4.5对3.5</b><span lang="fa">میانه‌ی نمره در آزمایش هاروارد؛ هوش مصنوعی و کلاس</span><span lang="en">哈佛试验的中位数得分：AI与课堂</span></div>
+<div class="stat"><b lang="fa">۷۴٪</b><b lang="en">74%</b><span lang="fa">درخواست‌هایی که در مریلند «جواب بده» بود، نه «نقدم کن»</span><span lang="en">马里兰大学的请求是索要答案，而不是请求批评指正</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">中文</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>دو آزمایش تصادفی‌سازی‌شده در دو دانشگاه آمریکایی، درباره‌ی یک چیز: معلم خصوصی هوش مصنوعی. در هاروارد، دانشجویانی که با آن درس خواندند نمره‌ی بهتری گرفتند و وقت کمتری هم گذاشتند. در مریلند، دانشجویانی که به آن دسترسی داشتند نمره‌ی پایین‌تری گرفتند و از کلاس فاصله گرفتند. این گزارش ویژه‌ی دیتومان درباره‌ی این است که چرا نتیجه‌ها این‌قدر متفاوت بود، چه چیزی واقعاً تعیین‌کننده است، و دانشگاه در این میان چه نقشی باقی می‌ماند.</blockquote>
+<h3>در یک نگاه</h3>
+<ul>
+<li>۱۷ نوامبر ۲۰۲۶: فی‌فی لی به سمافور گفت دانشگاه‌ها و بخش عمومی از سرعت تحول هوش مصنوعی عقب می‌مانند، چون «از بازار قیمتی بیرون رانده شده‌اند»</li>
+</ul>
+<ul>
+<li>از ۱۰۲ مدل شاخص هوش مصنوعی سال ۲۰۲۵، تنها ۲ مدل تماماً در دانشگاه ساخته شد</li>
+</ul>
+<ul>
+<li>۹۵ درصد دانشجویان بریتانیایی از هوش مصنوعی استفاده می‌کنند و ۹۴ درصد در کارهای نمره‌دار</li>
+</ul>
+<ul>
+<li>ولی فقط ۴۲ درصدشان فکر می‌کنند متن تولیدشده با هوش مصنوعی در رشته‌شان نمره‌ی خوبی می‌گیرد</li>
+</ul>
+<ul>
+<li>آزمایش هاروارد: میانه‌ی نمره ۴٫۵ با معلم هوش مصنوعی در برابر ۳٫۵ در کلاس، با وقت کمتر</li>
+</ul>
+<ul>
+<li>آزمایش مریلند: افت ۰٫۳۷ انحراف معیار در نمره و ۰٫۹۰ انحراف معیار در مشارکت</li>
+</ul>
+<ul>
+<li>تفاوت کلیدی: در مریلند ۷۴ درصد درخواست‌ها «جواب را بده» بود و کمتر از ۱ درصد «کار من را نقد کن»</li>
+</ul>
+<h3><span class="check-number">۱.</span> هشدار کسی که خودش هوش مصنوعی را ساخت</h3>
+<p>فی‌فی لی را «مادرخوانده‌ی هوش مصنوعی» می‌نامند. او استاد دانشگاه استنفورد، از بنیان‌گذاران مؤسسه‌ی Stanford HAI و هم‌بنیان‌گذار شرکت World Labs است. سازنده‌ی ImageNet هم بود؛ همان مجموعه‌داده‌ای که انقلاب یادگیری عمیق را ممکن کرد.</p>
+<p>در ۱۷ نوامبر ۲۰۲۶، در گفت‌وگو با اندرو اجکلیف-جانسون از سمافور، جمله‌ای گفت که ارزش نقل مستقیم دارد:</p>
+<p>«اگر درباره‌ی سرعت تغییر هوش مصنوعی حرف می‌زنیم، فکر نمی‌کنم دانشگاه‌ها و بخش عمومی همگام باشند، چون از بازار قیمتی بیرون رانده شده‌ایم.»</p>
+<p>و افزود اگر جامعه «بخش عمومی را به‌طور جدی تأمین منابع نکند»، این «یکی از بزرگ‌ترین شکست‌های زمانه‌ی ما خواهد شد.»</p>
+<p>اهمیت این حرف در موقعیت گوینده است. لی هم در دانشگاه است و هم در صنعت. این شکایت یک بیرونی نیست؛ تشخیص کسی است که هر دو طرف را از داخل می‌بیند.</p>
+<p>سه فشار مشخص پشت این حرف است: هزینه‌ی پردازنده‌های رده‌بالا، مجموعه‌داده‌های انحصاری در اختیار شرکت‌های بزرگ، و حقوق‌هایی که پژوهشگر را از آزمایشگاه دانشگاهی بیرون می‌کشد.</p>
+<h3><span class="check-number">۲.</span> عددی که وضعیت را بی‌رحمانه نشان می‌دهد</h3>
+<p>گزارش AI Index 2026 دانشگاه استنفورد، بر پایه‌ی داده‌های Epoch AI، مدل‌های شاخص سال ۲۰۲۵ را شمرده است:</p>
+<div class="tw"><table><tr><th>سازنده</th><th>تعداد</th><th>سهم</th></tr><tr><td>صنعت</td><td>۹۳ مدل</td><td>۹۱٫۱۸٪</td></tr><tr><td>همکاری صنعت و دانشگاه</td><td>۵ مدل</td><td>۴٫۹۰٪</td></tr><tr><td>دانشگاه</td><td>۲ مدل</td><td>۱٫۹۶٪</td></tr><tr><td>سایر</td><td>۲ مدل</td><td>۱٫۹۶٪</td></tr><tr><td>مجموع</td><td>۱۰۲ مدل</td><td>۱۰۰٪</td></tr></table></div>
+<p>به آن سطر سوم دقت کنید. از صد و دو مدل شاخص دنیا، دو تا در دانشگاه ساخته شد.</p>
+<p>یک عدد دیگر هم کنارش بگذارید: ظرفیت پردازشی تراشه‌های هوش مصنوعی در جهان از ۰٫۰۵ میلیون واحد معادل H100 در ابتدای ۲۰۲۲، به ۱۷٫۰۷ میلیون در پایان ۲۰۲۵ رسیده است. سیصد برابر در چهار سال.</p>
+<p>دانشگاه نمی‌تواند با این منحنی مسابقه بدهد. این یک شکست مدیریتی نیست؛ یک واقعیت ترازنامه‌ای است.</p>
+<h3><span class="check-number">۳.</span> دانشجویان منتظر تصمیم دانشگاه نمانده‌اند</h3>
+<p>مؤسسه‌ی سیاست‌گذاری آموزش عالی بریتانیا در مارس ۲۰۲۶ گزارشی منتشر کرد بر پایه‌ی نظرسنجی ساوانتا از ۱٬۰۵۴ دانشجوی تمام‌وقت کارشناسی، با کار میدانی دسامبر ۲۰۲۵:</p>
+<div class="tw"><table><tr><th>یافته</th><th>درصد</th></tr><tr><td>از هوش مصنوعی دست‌کم به یک شکل استفاده می‌کنند</td><td>۹۵٪</td></tr><tr><td>برای کارهای نمره‌دار از آن کمک می‌گیرند</td><td>۹۴٪</td></tr><tr><td>مهارت هوش مصنوعی را برای موفقیت ضروری می‌دانند</td><td>۶۸٪</td></tr><tr><td>می‌گویند شیوه‌ی ارزیابی دانشگاهشان محسوس تغییر کرده</td><td>۶۵٪</td></tr><tr><td>می‌گویند تجربه‌ی دانشجویی‌شان بهتر شده</td><td>۴۹٪</td></tr><tr><td>دانشگاهشان ابزار هوش مصنوعی در اختیارشان می‌گذارد</td><td>۳۸٪</td></tr><tr><td>معتقدند دانشگاه باید این ابزار را فراهم کند</td><td>۵۰٪</td></tr></table></div>
+<p>نکته‌ی اول: عدد ۳۸ درصد، سال قبلش ۲۳ درصد بود. یعنی دانشگاه‌ها دارند حرکت می‌کنند، ولی از دانشجو کندتر.</p>
+<p>نکته‌ی دوم، و جالب‌تر: فقط ۴۲ درصد دانشجویان فکر می‌کنند متنی که هوش مصنوعی تولید کند در رشته‌ی آن‌ها نمره‌ی خوبی می‌گیرد. در علوم انسانی و هنر این رقم ۲۵ درصد است.</p>
+<p>یعنی خود دانشجویان هم می‌دانند این ابزار کافی نیست. ۹۴ درصد ازش استفاده می‌کنند و اکثریتشان به کیفیتش اعتماد ندارند. این تناقض، تصویر دقیق‌تری از واقعیت است تا هر دو روایت ساده‌ی «تقلب همه‌گیر» یا «انقلاب آموزشی».</p>
+<h4>و یک یافته که باید جدی گرفته شود</h4>
+<p>گزارش به مطالعه‌ی موردی‌ای اشاره می‌کند که در آن دانشجویان پزشکی‌ای که بدون بازخورد از هوش مصنوعی استفاده کرده بودند، بیشترین اعتماد به نفس و کمترین مهارت را داشتند.</p>
+<p>این خطرناک‌ترین ترکیب ممکن در آموزش است: احساس دانستن، بدون دانستن.</p>
+<h4>نابرابری دسترسی</h4>
+<p>گزارش نشان می‌دهد دانشجویان طبقات اقتصادی بالاتر بیشتر از برخی ابزارها استفاده می‌کنند، و یک‌سوم دانشجویان هیچ تجربه‌ی قبلی کار با این ابزارها در مدرسه نداشته‌اند.</p>
+<p>برای ایران این نکته مستقیماً مهم است: اگر ابزار خوب فقط به دست کسی برسد که می‌تواند اشتراکش را بخرد، این فناوری شکاف آموزشی را کم نمی‌کند؛ زیادش می‌کند.</p>
+<h3><span class="check-number">۴.</span> دو آزمایش، دو نتیجه‌ی متضاد؛ مهم‌ترین بخش این گزارش</h3>
+<p>حالا به قلب ماجرا می‌رسیم.</p>
+<h4>آزمایش هاروارد</h4>
+<p>گرگوری کستین و همکارانش در ژوئن ۲۰۲۵ در Scientific Reports نتیجه‌ی یک کارآزمایی تصادفی متقاطع را منتشر کردند. ۱۹۴ دانشجوی درس فیزیک مقدماتی، هر گروه در دو هفته‌ی متوالی هر دو شیوه را تجربه کرد.</p>
+<div class="tw"><table><tr><th>سنجه</th><th>معلم هوش مصنوعی</th><th>کلاس یادگیری فعال</th></tr><tr><td>میانه‌ی نمره‌ی پس‌آزمون</td><td>۴٫۵</td><td>۳٫۵</td></tr><tr><td>میانه‌ی نمره‌ی پیش‌آزمون</td><td>۲٫۷۵</td><td>۲٫۷۵</td></tr><tr><td>میانه‌ی زمان صرف‌شده</td><td>۴۹ دقیقه</td><td>حدود ۶۰ دقیقه</td></tr></table></div>
+<p>اندازه‌ی اثر در رگرسیون خطی ۰٫۶۳ انحراف معیار بود و در رگرسیون چندکی بین ۰٫۷۳ تا ۱٫۳. نویسندگان می‌گویند این رقم اثر واقعی را کمتر از واقع نشان می‌دهد، چون آزمون سقف داشت.</p>
+<p>و ۷۰ درصد گروه هوش مصنوعی کمتر از یک ساعت وقت گذاشتند. یعنی هم بیشتر یاد گرفتند، هم سریع‌تر.</p>
+<h4>آزمایش مریلند</h4>
+<p>در ۲۰۲۶، گروهی به سرپرستی جینگ لیو در دانشگاه مریلند نتیجه‌ی آزمایشی را منتشر کردند که پاییز ۲۰۲۵ روی ۲٬۳۷۹ دانشجو و ۳۰ استاد در رشته‌های مختلف انجام شده بود.</p>
+<div class="tw"><table><tr><th>سنجه</th><th>نتیجه</th></tr><tr><td>نمره‌ی نهایی</td><td>حدود ۴ واحد درصد پایین‌تر، معادل ۰٫۳۷ انحراف معیار</td></tr><tr><td>مشارکت در سامانه‌ی آموزشی</td><td>۰٫۹۰ انحراف معیار پایین‌تر</td></tr><tr><td>نرخ استفاده از ابزار</td><td>فقط حدود ۱۵ درصد</td></tr></table></div>
+<h4>چرا نتیجه‌ها این‌قدر فرق کرد؟</h4>
+<p>اینجاست که تحلیل واقعی شروع می‌شود، و پاسخ در خود داده‌ها هست.</p>
+<p>در مریلند، حدود ۷۴ درصد درخواست‌های دانشجویان از ابزار، «جواب یا توضیح بده» بود. کمتر از ۱ درصد خواسته بودند تلاش خودشان نقد شود.</p>
+<p>در هاروارد، معلم هوش مصنوعی اختصاصاً برای آن درس ساخته شده بود، با پاسخ‌های گام‌به‌گامِ از پیش نوشته‌شده‌ی استادان، و طوری طراحی شده بود که راهنمایی کند نه اینکه جواب تحویل بدهد. ساختنش چند ماه طول کشیده بود.</p>
+<p>پس تفاوت، «هوش مصنوعی خوب است یا بد» نیست. تفاوت این است:</p>
+<div class="tw"><table><tr><th>عامل</th><th>هاروارد</th><th>مریلند</th></tr><tr><td>طراحی ابزار</td><td>اختصاصی، با راهبری استاد</td><td>ابزار عمومی در اختیار دانشجو</td></tr><tr><td>حالت پیش‌فرض</td><td>راهنمایی گام‌به‌گام</td><td>پاسخ‌دهی</td></tr><tr><td>جایگاه در درس</td><td>بخشی از تکلیف طراحی‌شده</td><td>گزینه‌ی اختیاری کنار درس</td></tr><tr><td>نتیجه</td><td>یادگیری بیشتر در زمان کمتر</td><td>نمره و مشارکت پایین‌تر</td></tr></table></div>
+<p>درس این دو آزمایش کنار هم، در یک جمله: حالت پیش‌فرضِ ابزار، سرنوشت یادگیری را تعیین می‌کند. اگر پیش‌فرض «جواب بده» باشد، دانشجو جواب می‌گیرد و یاد نمی‌گیرد. اگر «بپرس و راهنمایی کن» باشد، تمرین می‌کند.</p>
+<p>و این یک نکته‌ی طراحی است، نه یک نکته‌ی اخلاقی. نمی‌شود با نصیحت حلش کرد؛ باید در خود ابزار ساخته شود.</p>
+<h3><span class="check-number">۵.</span> پس چرا اصلاً به دانشگاه می‌رویم؟</h3>
+<p>برای پاسخ، باید کارکردهای دانشگاه را از هم جدا کرد. همه‌شان به یک اندازه در معرض نیستند:</p>
+<div class="tw"><table><tr><th>کارکرد</th><th>وضعیت در برابر هوش مصنوعی</th></tr><tr><td>انتقال دانش نظری</td><td>بیشترین جایگزینی؛ ارزان‌تر و شخصی‌سازی‌شده‌تر می‌شود</td></tr><tr><td>تمرین و حل مسئله</td><td>می‌تواند بهتر شود، اگر ابزار راهنما باشد نه پاسخ‌دهنده</td></tr><tr><td>تجربه‌ی آزمایشگاهی و بالینی</td><td>کمترین جایگزینی؛ به بدن، دستگاه و بیمار واقعی نیاز دارد</td></tr><tr><td>اعتبارسنجی توانایی</td><td>فشار شدید؛ روش‌های قدیمی دیگر چیزی را نمی‌سنجند</td></tr><tr><td>شبکه‌ی حرفه‌ای و روابط</td><td>عملاً جایگزین‌ناپذیر</td></tr><tr><td>قضاوت علمی: کدام سؤال ارزش دارد</td><td>جایگزین‌ناپذیر؛ و ارزشش بالا می‌رود</td></tr><tr><td>پژوهش مرزی در هوش مصنوعی</td><td>بیشترین آسیب؛ همان عدد ۲ از ۱۰۲</td></tr></table></div>
+<p>دانشجوی پزشکی باید بیمار واقعی ببیند. مهندس عمران باید رفتار بتن را لمس کند. دانشجوی معماری باید طرحش را جلوی منتقد دفاع کند.</p>
+<p>آنچه زیر فشار است، سخنرانی یک‌طرفه در سالن صدنفره است، نه دانشگاه.</p>
+<h3><span class="check-number">۶.</span> آینده‌ی امتحان و پایان‌نامه</h3>
+<p>تا چند سال پیش، تحویل یک مقاله‌ی بیست‌صفحه‌ای نشانه‌ی توانایی تحقیق و نگارش بود. امروز تولید بیست صفحه متن، دیگر هیچ چیزی را اثبات نمی‌کند.</p>
+<div class="tw"><table><tr><th>روش سنتی</th><th>روش مکمل</th></tr><tr><td>مقاله‌ی کتبی</td><td>دفاع شفاهی از همان مقاله</td></tr><tr><td>تکلیف خانگی</td><td>توضیح مسیر رسیدن به پاسخ</td></tr><tr><td>حفظ فرمول</td><td>کاربرد فرمول در مسئله‌ی واقعی</td></tr><tr><td>پایان‌نامه</td><td>دفاع از روش و اعتبار داده</td></tr><tr><td>آزمون نظری</td><td>ترکیب نظری و عملی</td></tr></table></div>
+<p>دانشگاه سیدنی مدل جالبی را اجرا کرده که ارزش توجه دارد: ارزیابی دومسیره. در بخشی از فعالیت‌ها، دانشجو مثل یک متخصص در محیط کار واقعی از ابزار استفاده می‌کند. در بخش دیگر، باید توانایی خودش را در شرایط کنترل‌شده ثابت کند.</p>
+<p>به این ترتیب دانشگاه نه با فناوری می‌جنگد، نه آموزش را کامل به آن واگذار می‌کند.</p>
+<h3><span class="check-number">۷.</span> دانشجو در این عصر چطور باید درس بخواند؟</h3>
+<p>بزرگ‌ترین اشتباه، اشتباه گرفتن سرعت انجام تکلیف با سرعت یادگیری است.</p>
+<p>داده‌ی مریلند دقیقاً همین را نشان می‌دهد: ۷۴ درصد درخواست‌ها «جواب بده» بود، و نتیجه افت نمره شد.</p>
+<p>پیشنهاد عملی ما این است که به جای «این مسئله را حل کن»، این‌ها را بخواهید:</p>
+<ul>
+<li>مثل یک استاد از من سؤال بپرس تا خودم به جواب برسم، و جواب را نگو</li>
+</ul>
+<ul>
+<li>اشتباهِ استدلال من کجاست؟ خودِ جواب درست را نگو، فقط بگو کجا اشتباه کردم</li>
+</ul>
+<ul>
+<li>قوی‌ترین نقد به این استدلال من چیست؟</li>
+</ul>
+<ul>
+<li>از این فصل ده سؤال امتحانی بساز و کلید را نده</li>
+</ul>
+<ul>
+<li>منبع معتبر این ادعا را بده و بگو کدام بخشش مورد اختلاف است</li>
+</ul>
+<p>تفاوت این دو دسته درخواست، همان تفاوت نمره‌ی هاروارد و مریلند است.</p>
+<p>و یک تمرین ساده که هر دو پژوهش تأییدش می‌کنند: بعد از هر بار استفاده، ابزار را ببندید و همان مسئله را از صفر خودتان حل کنید. اگر نتوانستید، یاد نگرفته‌اید؛ فقط تماشا کرده‌اید.</p>
+<h3><span class="check-number">۸.</span> اقتصاد دانشگاه؛ آیا شهریه هنوز توجیه دارد؟</h3>
+<p>اگر بخش نظریِ آموزش ارزان شود، دانشجو ناگزیر می‌پرسد بابت چه چیزی پول می‌دهد.</p>
+<p>یک حساب فرضی برای چهار سال تحصیل:</p>
+<div class="tw"><table><tr><th>مورد</th><th>مبلغ فرضی</th></tr><tr><td>شهریه و هزینه‌ی زندگی، چهار سال</td><td>۱۰۸٬۰۰۰ یورو</td></tr><tr><td>درآمد ازدست‌رفته در همان چهار سال</td><td>۷۲٬۰۰۰ یورو</td></tr><tr><td>مجموع منابع درگیر</td><td>۱۸۰٬۰۰۰ یورو</td></tr></table></div>
+<p>این ارقام فرضی و آموزشی‌اند. بازده مدرک، درآمد حین تحصیل، مالیات و هزینه‌ی زندگی در حالت عدم تحصیل در آن لحاظ نشده، پس برآورد خالص هزینه‌ی اقتصادی دانشگاه نیست.</p>
+<p>ولی جهت درست را نشان می‌دهد: هزینه‌ی واقعی دانشگاه، شهریه نیست؛ شهریه به‌علاوه‌ی زمان است. و زمان، تنها چیزی است که نمی‌شود دوباره خرید.</p>
+<p>پاسخ دانشگاه به این پرسش نمی‌تواند «اعتبار مدرک» باشد. باید چیزی باشد که هوش مصنوعی نمی‌دهد: آزمایشگاه، استاد راهنما، شبکه، و گواهیِ قابل اعتماد توانایی.</p>
+<h3><span class="check-number">۹.</span> اگر پژوهش به دست شرکت‌ها بیفتد چه می‌شود؟</h3>
+<p>این بخش فلسفی‌تر است ولی اقتصادی‌ترین پیامد را دارد.</p>
+<p>دانشگاه از دیرباز سراغ پرسش‌هایی می‌رفت که سود تجاری فوری ندارند: یک بیماری نادر، یک مسئله‌ی زیست‌محیطی محلی، نقدِ خودِ فناوری.</p>
+<p>شرکت باید به درآمد و مدل کسب‌وکارش هم فکر کند. این عیب شرکت نیست؛ تعریف شرکت است.</p>
+<p>ولی اگر ابزار پیشرفته‌ی پژوهش فقط دست بخش خصوصی باشد، دو چیز کم می‌شود: پژوهش بدون بازار، و ارزیابی مستقل از خودِ آن فناوری. یعنی همان نهادی که باید بگوید این سیستم‌ها چه می‌کنند، به خود آن سیستم‌ها وابسته می‌شود.</p>
+<p>راه‌حل‌هایی که مطرح است: زیرساخت پردازشی عمومی مشترک، کنسرسیوم چنددانشگاهی، و شرط‌های سخت‌گیرانه‌تر در قراردادهای همکاری. در آمریکا این بحث حول منبع ملی پژوهش هوش مصنوعی جریان دارد.</p>
+<p>این همان مسئله‌ای است که در <a href="calculating-empires-technology-power.en.html" style="color:#57D9C7">۵۰۰ سال فناوری، ثروت و قدرت</a> هم دنبالش کردیم: پرسش اصلی درباره‌ی هر فناوری این است که چه کسی مالک آن است، نه اینکه چه می‌کند. و در <a href="book-atlas-of-ai.en.html" style="color:#57D9C7">اطلس هوش مصنوعی</a> نوشته‌ی همان فی‌فی لی نیست، ولی کیت کرافورد دقیقاً همین تمرکز قدرت را موضوع کتابش کرده است.</p>
+<h3><span class="check-number">۱۰.</span> کدام رشته‌ها بیشتر عوض می‌شوند؟</h3>
+<div class="tw"><table><tr><th>رشته</th><th>جهت تغییر</th></tr><tr><td>برنامه‌نویسی</td><td>از نوشتن کد به معماری، امنیت و داوری کد</td></tr><tr><td>اقتصاد و مالی</td><td>از محاسبه به سناریوسازی و اعتبارسنجی داده</td></tr><tr><td>حقوق</td><td>از جست‌وجوی سند به استدلال و کنترل صحت</td></tr><tr><td>پزشکی</td><td>از حفظ به تفسیر داده‌ی بالینی زیر نظر متخصص</td></tr><tr><td>معماری</td><td>از ترسیم به طراحی مفهومی و دفاع از آن</td></tr><tr><td>فلسفه و علوم انسانی</td><td>ارزشش بالا می‌رود، نه پایین</td></tr></table></div>
+<p>آن سطر آخر بر خلاف تصور رایج است و دلیل روشنی دارد. وقتی ساختن فناوری ارزان می‌شود، تصمیم‌گیری درباره‌ی اینکه چه چیزی باید ساخته شود گران می‌شود. و آن، کار فلسفه، اخلاق و علوم انسانی است.</p>
+<p>این‌ها تحلیل مسیرهای محتمل است، نه پیش‌بینی قطعی حذف رشته یا شغل.</p>
+<h3><span class="check-number">۱۱.</span> دانشگاه‌های ایران؛ کجا می‌شود واقعاً کاری کرد</h3>
+<p>برای ایران، کپی کردن مسیر استنفورد نه ممکن است نه لازم. ساختن مدل مرزی به تراشه، برق و سرمایه‌ای نیاز دارد که در دسترس نیست، و این واقعیت را باید صریح گفت نه دور زد.</p>
+<p>ولی چند کار هست که هم ممکن است هم اثر دارد:</p>
+<ul>
+<li>زیرساخت پردازشی مشترک میان چند دانشگاه و صنعت، به‌جای تلاش هر دانشگاه برای داشتن مال خودش</li>
+</ul>
+<ul>
+<li>سواد هوش مصنوعی در همه‌ی رشته‌ها، نه فقط مهندسی کامپیوتر؛ چون داده‌ی بریتانیا نشان می‌دهد ضعیف‌ترین گروه در این زمینه، علوم انسانی است</li>
+</ul>
+<ul>
+<li>تغییر شیوه‌ی ارزیابی به سمت دفاع شفاهی و توضیح مسیر حل؛ این تقریباً رایگان است و بیشترین اثر فوری را دارد</li>
+</ul>
+<ul>
+<li>تولید منابع آموزشی دیجیتال باکیفیت به فارسی، جایی که رقیب جهانی جدی وجود ندارد</li>
+</ul>
+<ul>
+<li>دسترسی عادلانه به ابزار، چون در غیر این صورت شکاف طبقاتی آموزش بزرگ‌تر می‌شود</li>
+</ul>
+<ul>
+<li>استفاده از ظرفیت علمی ایرانیان خارج از کشور، که عملاً بزرگ‌ترین دارایی بلااستفاده‌ی آموزش عالی ایران است</li>
+</ul>
+<p>و برای خانواده‌ها یک نکته: انتخاب رشته بر اساس اعتبار اجتماعی مدرک، در دوره‌ای که خودِ معنای مدرک در حال تغییر است، گران‌ترین اشتباه ممکن است. درباره‌ی اینکه این تغییرها چطور به بازار کار و درآمد خانوار می‌رسد، در <a href="household-economy.en.html" style="color:#57D9C7">اقتصاد از سر سفره شروع می‌شود</a> مفصل نوشته‌ایم.</p>
+<h3>نگاه دیتومان</h3>
+<p>سه چیز از این پرونده برمی‌داریم.</p>
+<p>اول، و مهم‌تر از همه: دو آزمایش تصادفی روی یک فناوری، دو نتیجه‌ی متضاد دادند. هر کس یکی از این دو را نشان شما بدهد و دیگری را نه، دارد روایت می‌فروشد نه شواهد. و آن تفاوت، در خود فناوری نبود؛ در طراحی و در حالت پیش‌فرض بود.</p>
+<p>دوم، درباره‌ی دانشگاه. دانشگاه از بین نمی‌رود، ولی بخشی از آن که فقط اطلاعات منتقل می‌کرد، ارزانِ ارزان می‌شود. آنچه گران و باارزش می‌ماند چیزهایی است که همیشه هم گران بود و ما جدی نگرفتیم: آزمایشگاه، استاد راهنمای واقعی، و توانایی سنجیدن اینکه کسی واقعاً چیزی بلد است یا نه.</p>
+<p>سوم، و نگران‌کننده‌تر از همه. وقتی از ۱۰۲ مدل شاخص دنیا فقط ۲ تا در دانشگاه ساخته می‌شود، نهادی که قرار بود مستقل درباره‌ی این فناوری قضاوت کند، به خودِ آن فناوری وابسته می‌شود. این فقط مسئله‌ی دانشگاه نیست؛ مسئله‌ی این است که چه کسی قرار است ناظرِ بی‌طرف باشد.</p>
+<p>و یک حرف آخر برای دانشجو. آن یافته‌ی گزارش بریتانیا را فراموش نکنید: دانشجویان پزشکی‌ای که بدون بازخورد از هوش مصنوعی استفاده کرده بودند، بیشترین اعتماد به نفس و کمترین مهارت را داشتند.</p>
+<p>احساس بلد بودن، با بلد بودن یکی نیست. و این ابزار در ساختنِ احساس اول خیلی خوب است.</p>
+<h3>یادداشت تحریریه</h3>
+<p>نقل‌قول‌های فی‌فی لی از گفت‌وگوی او با سمافور در ۱۷ نوامبر ۲۰۲۶ است.</p>
+<p>ارقام مدل‌های شاخص از فصل پژوهش و توسعه‌ی گزارش AI Index 2026 دانشگاه استنفورد، بر پایه‌ی داده‌های Epoch AI است.</p>
+<p>ارقام دانشجویان بریتانیا از گزارش شماره ۱۹۹ مؤسسه‌ی HEPI با حمایت Kortext، مارس ۲۰۲۶، با نمونه‌ی ۱٬۰۵۴ دانشجوی تمام‌وقت کارشناسی و کار میدانی دسامبر ۲۰۲۵ توسط ساوانتا است. این آمار مربوط به بریتانیاست، نه همه‌ی دانشجویان جهان.</p>
+<p>نتایج هاروارد از مقاله‌ی کستین و همکاران در Scientific Reports، ۳ ژوئن ۲۰۲۵ است؛ یک کارآزمایی تصادفی متقاطع در یک درس فیزیک مقدماتی با معلم هوش مصنوعیِ اختصاصی. خود نویسندگان می‌گویند نتیجه را نباید به همه‌ی رشته‌ها، همه‌ی ابزارها و سطوح بالاتر تفکر تعمیم داد.</p>
+<p>نتایج مریلند از پژوهش به سرپرستی جینگ لیو در مرکز CEDSI دانشگاه مریلند است که پاییز ۲۰۲۵ اجرا شد. این مطالعه در قالب مقاله‌ی کاری منتشر شده و وضعیت داوری همتا برایش مشخص نشده است.</p>
+<p>جدول کارکردهای دانشگاه، جدول رشته‌ها، محاسبه‌ی هزینه‌ی چهار سال و فهرست پیشنهادها برای ایران، چارچوب تحلیلی دیتومان است.</p>
+<p>تصویر کاور تصویرسازی مفهومی است.</p>
+<p>این مطلب تحلیل اقتصادی و آموزشی است، نه مشاوره‌ی تحصیلی یا سرمایه‌گذاری.</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="calculating-empires-technology-power.en.html">۵۰۰ سال فناوری، ثروت و قدرت</a></li><li><a href="book-atlas-of-ai.en.html">خلاصه کتاب اطلس هوش مصنوعی</a></li><li><a href="ai-infrastructure.en.html">انویدیای بعدی کدام است؟</a></li><li><a href="learn.zh.html">آموزش دیتومان</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://casrai.org/news/feifeili-universities-priced-out-ai" target="_blank" rel="noopener">Semafor对李飞飞的访谈，2026年11月17日，据报道</a></li><li><a href="https://itprotoday.com/artificial-intelligence/silicon-valley-pricing-academics-out-ai-research" target="_blank" rel="noopener">ITPro Today：硅谷正把学者挤出AI研究</a></li><li><a href="https://ground.news/article/universities-are-woefully-under-resourced-for-ai-research-theyre-fighting-to-change-that" target="_blank" rel="noopener">大学在AI研究上资源严重不足，并正努力改变这一局面</a></li><li><a href="https://hai.stanford.edu/news/universities-must-reclaim-ai-research-for-the-public-good" target="_blank" rel="noopener">斯坦福HAI：大学必须为公共利益夺回AI研究</a></li><li><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">斯坦福2026年AI指数，第1章：研究与开发（PDF）</a></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">斯坦福2026年AI指数：完整报告</a></li><li><a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf" target="_blank" rel="noopener">HEPI第199号报告：2026年学生生成式AI调查（PDF）</a></li><li><a href="https://edcentral.uk/ednews/higher-education/39872-new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026" target="_blank" rel="noopener">EdCentral：HEPI与Kortext发布2026年学生生成式AI新调查</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin等，《科学报告》：AI辅导优于课堂主动学习（2025年6月3日）</a></li><li><a href="https://edsi.umd.edu/news/students-offered-ai-tutor-got-lower-grades-and-disengaged-course-materials-university-maryland" target="_blank" rel="noopener">马里兰大学：获得AI导师的学生成绩更低且投入度下降</a></li><li><a href="https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial" target="_blank" rel="noopener">IZA：课程嵌入式AI辅导对学生成绩和投入度的影响</a></li><li><a href="https://www.brookings.edu/articles/how-universities-are-affected-by-ai-moving-knowledge-outside-their-walls/" target="_blank" rel="noopener">布鲁金斯学会：AI将知识移出校园围墙，大学如何受到影响</a></li><li><a href="https://hai.stanford.edu/sites/default/files/2024-12/HAI-issue-brief-expanding-academia-role-public-sector.pdf" target="_blank" rel="noopener">斯坦福HAI：扩大学术界在公共部门中的作用（政策简报，PDF）</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۱ آذر ۱۴۰۵. آمار دانشجویان مربوط به بریتانیاست، نه همه‌ی جهان. نتیجه‌ی هاروارد از یک درس و یک ابزار اختصاصی است و خود نویسندگان تعمیم آن را رد می‌کنند. پژوهش مریلند مقاله‌ی کاری است و وضعیت داوری همتایش اعلام نشده. این مطلب مشاوره‌ی تحصیلی یا سرمایه‌گذاری نیست.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>两所美国大学开展了两项随机试验，对象是同一件事：AI导师。在哈佛，使用它的学生得分更高，花的时间更少。在马里兰，获得它的学生得分更低，对课程也投入不足。这是Ditoman的一份专题报告，探讨结果为何如此悬殊、究竟什么决定了成败，以及大学还剩下什么角色。</blockquote>
+<h3>一览</h3>
+<ul>
+<li>2026年11月17日：李飞飞对Semafor表示，大学和公共部门之所以跟不上AI，是因为它们被“挤出去了”</li>
+</ul>
+<ul>
+<li>在2025年的102个重要AI模型中，仅由学术界独立完成的恰好只有2个</li>
+</ul>
+<ul>
+<li>95%的英国学生使用AI，94%用于评估作业</li>
+</ul>
+<ul>
+<li>然而只有42%的学生认为AI生成的内容在其专业中能拿到好成绩</li>
+</ul>
+<ul>
+<li>哈佛试验：使用AI导师的中位数得分为4.5，课堂教学为3.5，且用时更短</li>
+</ul>
+<ul>
+<li>马里兰试验：成绩下降0.37个标准差，投入度下降0.90</li>
+</ul>
+<ul>
+<li>决定性的差别：在马里兰，74%的请求是“直接给我答案”，而“点评我的尝试”不到1%</li>
+</ul>
+<h3><span class="check-number">1.</span> 来自一位AI缔造者的警告</h3>
+<p>李飞飞被称为“AI教母”。她是斯坦福大学教授、斯坦福HAI的联合创始主任，也是World Labs的联合创始人。她还打造了ImageNet，正是这个数据集使深度学习革命成为可能。</p>
+<p>2026年11月17日，她在接受Semafor的安德鲁·埃奇克利夫-约翰逊（Andrew Edgecliffe-Johnson）采访时说了一番值得直接引用的话：</p>
+<p>“如果你谈的是AI的变化速度，我认为大学和公共部门跟不上，因为我们被挤出去了。”</p>
+<p>她还补充说，如果社会不“认真地为公共部门配置资源”，这“将成为我们这个时代最大的失败之一”。</p>
+<p>这番话之所以分量重，在于她所处的位置。李飞飞既在大学，也在产业。这不是局外人的抱怨，而是一个从内部看清两边的人所作的诊断。</p>
+<p>其背后有三种具体的压力：高端GPU的成本、被大公司把持的专有数据集，以及把研究者从学术实验室吸走的薪酬。</p>
+<h3><span class="check-number">2.</span> 毫不留情地揭示处境的数字</h3>
+<p>斯坦福2026年AI指数借助Epoch AI的数据集，统计了2025年的重要模型：</p>
+<div class="tw"><table><tr><th>研发方</th><th>数量</th><th>占比</th></tr><tr><td>行业</td><td>93个模型</td><td>91.18%</td></tr><tr><td>产学合作</td><td>5个模型</td><td>4.90%</td></tr><tr><td>学术界</td><td>2个模型</td><td>1.96%</td></tr><tr><td>其他</td><td>2个模型</td><td>1.96%</td></tr><tr><td>合计</td><td>102个模型</td><td>100%</td></tr></table></div>
+<p>看看第三行。全球102个重要模型中，来自大学的有两个。</p>
+<p>再放一个数字在旁边：全球AI芯片算力从2022年初的0.05百万H100等效，增长到2025年底的17.07百万。四年里增长了三百倍。</p>
+<p>大学跟不上这条曲线。这不是管理上的失败，而是资产负债表上的事实。</p>
+<h3><span class="check-number">3.</span> 学生并没有等大学做决定</h3>
+<p>2026年3月，高等教育政策研究所发布了一份报告，基于Savanta对1,054名英国全日制本科生的调查，实地调研于2025年12月进行：</p>
+<div class="tw"><table><tr><th>发现</th><th>占比</th></tr><tr><td>以至少一种方式使用AI</td><td>95%</td></tr><tr><td>用AI辅助评估作业</td><td>94%</td></tr><tr><td>认为AI技能对立足至关重要</td><td>68%</td></tr><tr><td>表示所在院校的考核方式已发生重大变化</td><td>65%</td></tr><tr><td>表示AI改善了他们的学生体验</td><td>49%</td></tr><tr><td>表示所在院校提供AI工具</td><td>38%</td></tr><tr><td>认为所在院校应当提供AI工具</td><td>50%</td></tr></table></div>
+<p>第一点：那个38%，上一年是23%。大学在行动，但比学生慢。</p>
+<p>第二点，更有意思：只有42%的学生认为AI生成的内容在其专业中能拿到好成绩。在文科和人文学科，这一比例是25%。</p>
+<p>可见学生自己也明白，光有这个工具还不够。94%的人在用，而大多数人并不信任它的质量。这种矛盾，比“集体作弊”或“教育革命”这两种轻松的叙事，更准确地反映了现实。</p>
+<h4>还有一项值得认真对待的发现</h4>
+<p>报告引用了一项案例研究：在没有反馈的情况下使用AI的医学生，信心最足，技能却最差。</p>
+<p>这是教育中最危险的组合：自以为懂了，实际上并不懂。</p>
+<h4>不平等的使用机会</h4>
+<p>报告显示，较高社会阶层的学生更多地使用某些工具，并且有三分之一的学生入学时在中学阶段从未接触过这些工具。</p>
+<p>对伊朗而言,这一点直击要害:如果好工具只触达付得起订阅费的人,这项技术不会缩小教育差距,反而会扩大它。</p>
+<h3><span class="check-number">4.</span> 两项试验,两个相反的结果:本报告的核心</h3>
+<p>现在进入核心部分。</p>
+<h4>哈佛试验</h4>
+<p>Gregory Kestin 及其同事于 2025 年 6 月在《Scientific Reports》上发表了一项随机交叉试验。194 名学生修读物理入门课程,每组在连续两周内分别体验两种条件。</p>
+<div class="tw"><table><tr><th>指标</th><th>AI 导师</th><th>主动学习课堂</th></tr><tr><td>测试后中位数得分</td><td>4.5</td><td>3.5</td></tr><tr><td>测试前中位数得分</td><td>2.75</td><td>2.75</td></tr><tr><td>任务用时中位数</td><td>49 分钟</td><td>约 60 分钟</td></tr></table></div>
+<p>线性回归的效应量为 0.63 个标准差,分位数回归为 0.73 至 1.3。作者指出,由于测试存在天花板效应,这低估了真实效果。</p>
+<p>AI 组中有 70% 的学生用时不到一小时。他们学得更多,也更快。</p>
+<h4>马里兰试验</h4>
+<p>2026 年,马里兰大学 Jing Liu 领导的团队发布了 2025 年秋季开展的一项试验的结果,涉及多个学科的 2,379 名学生和 30 位教师。</p>
+<div class="tw"><table><tr><th>指标</th><th>结果</th></tr><tr><td>期末成绩</td><td>低约 4 个百分点,即 0.37 个标准差</td></tr><tr><td>对学习平台的投入度</td><td>低 0.90 个标准差</td></tr><tr><td>工具使用率</td><td>仅约 15%</td></tr></table></div>
+<h4>为什么结果分化如此之大?</h4>
+<p>真正的分析从这里开始,答案就在数据本身。</p>
+<p>在马里兰,学生向工具提出的请求中约有 74% 是“给我一个答案或解释”。只有不到 1% 是请求对自己的尝试给出反馈。</p>
+<p>在哈佛,AI 导师是专门为该课程打造的,逐步解答由教师预先写好,设计目标是引导而非直接给出解法。开发它花了几个月时间。</p>
+<p>所以差别不在于“AI 是好是坏”。差别在于:</p>
+<div class="tw"><table><tr><th>因素</th><th>哈佛</th><th>马里兰</th></tr><tr><td>工具设计</td><td>定制,由教师引导</td><td>提供给学生的通用工具</td></tr><tr><td>默认行为</td><td>逐步引导</td><td>直接作答</td></tr><tr><td>在课程中的位置</td><td>精心设计的作业的一部分</td><td>课程之外的可选附加项</td></tr><tr><td>结果</td><td>用更少时间学到更多</td><td>成绩和投入度更低</td></tr></table></div>
+<p>两项试验合在一起的教训,一句话:工具的默认设置决定学习成果。如果默认是“给出答案”,学生得到了答案,却什么也没学到。如果默认是“提问并引导”,学生才是在练习。</p>
+<p>这是设计问题,而非道德问题。靠劝告无法解决,必须内置于工具之中。</p>
+<h3><span class="check-number">5.</span> 那么,为什么还要上大学?</h3>
+<p>要回答这个问题,必须把大学的各项功能区分开来。它们受到的冲击并不相同:</p>
+<div class="tw"><table><tr><th>功能</th><th>面对 AI 的处境</th></tr><tr><td>传授理论知识</td><td>最容易被替代;变得更便宜、更个性化</td></tr><tr><td>练习与解题</td><td>可以改善,前提是工具引导而非直接作答</td></tr><tr><td>实验室与临床经验</td><td>最难替代;需要真实的设备和真实的患者</td></tr><tr><td>能力认证</td><td>压力巨大;旧方法已无法衡量任何东西</td></tr><tr><td>专业人脉与关系</td><td>几乎无可替代</td></tr><tr><td>科学判断:哪个问题值得问</td><td>不可替代,且价值上升</td></tr><tr><td>前沿 AI 研究</td><td>受损最严重;102 个中只有 2 个</td></tr></table></div>
+<p>医学生必须面对真实的患者。土木工程师必须亲手感受混凝土的特性。建筑专业的学生必须在评审面前为设计辩护。</p>
+<p>受到压力的,是百人大教室里的单向授课,而不是大学本身。</p>
+<h3><span class="check-number">6.</span> 考试与论文的未来</h3>
+<p>几年前,交出一篇二十页的论文,能证明一个人具备研究和写作能力。今天,生成二十页文字什么也证明不了。</p>
+<div class="tw"><table><tr><th>传统方式</th><th>补充方式</th></tr><tr><td>书面论文</td><td>对该论文的口头答辩</td></tr><tr><td>家庭作业</td><td>解释得出答案的路径</td></tr><tr><td>背诵公式</td><td>将公式应用于真实问题</td></tr><tr><td>论文</td><td>为方法和数据的有效性辩护</td></tr><tr><td>理论考试</td><td>理论与实践相结合</td></tr></table></div>
+<p>悉尼大学采用了一种值得关注的模式:双轨评估。在部分作业中,学生像专业人士在真实工作场所那样使用工具。在其余部分,他们必须在受控条件下展示自己的能力。</p>
+<p>这样,大学既不与技术对抗,也没有把教育拱手交给它。</p>
+<h3><span class="check-number">7.</span> 学生现在究竟该怎么学?</h3>
+<p>最大的错误,是把完成作业的速度与学习的速度混为一谈。</p>
+<p>马里兰的数据恰恰说明了这一点:74% 的请求是“给出答案”,结果是成绩更低。</p>
+<p>我们的实用建议是,不要说“解这道题”,而是这样要求:</p>
+<ul>
+<li>像导师一样向我提问,直到我自己得出答案,不要告诉我答案</li>
+</ul>
+<ul>
+<li>我的推理错在哪里?不要给出正确答案,只告诉我错在哪一步</li>
+</ul>
+<ul>
+<li>对我的这个论点,最有力的反驳是什么?</li>
+</ul>
+<ul>
+<li>根据这一章出十道考试题,不要给我答案</li>
+</ul>
+<ul>
+<li>为这个说法提供一个可靠的来源,并指出其中哪一部分有争议</li>
+</ul>
+<p>这两类请求之间的差别,就是哈佛与马里兰结果之间的差别。</p>
+<p>两项研究都支持一个简单的习惯:每次使用后,关掉工具,自己从头再解同一道题。如果解不出来,说明你没学会,只是看了一遍。</p>
+<h3><span class="check-number">8.</span> 经济账:学费还值得吗?</h3>
+<p>如果教学中的理论部分变得廉价,学生难免要问:这笔钱到底买到了什么。</p>
+<p>一个四年期的假设测算:</p>
+<div class="tw"><table><tr><th>项目</th><th>假设金额</th></tr><tr><td>学费和生活费,四年</td><td>€108,000</td></tr><tr><td>同样四年放弃的收入</td><td>€72,000</td></tr><tr><td>投入的资源总计</td><td>€180,000</td></tr></table></div>
+<p>这些数字为假设,仅作说明。它们不包括学位带来的回报、求学期间的收入、税费以及不上学情形下的生活费,因此并非大学经济成本的净额估算。</p>
+<p>但它指出了正确的方向:大学的真实成本不是学费,而是学费加时间。而时间是唯一无法再次购买的东西。</p>
+<p>大学对这个问题的回答,不能是“学位的声望”。它必须是 AI 无法提供的东西:实验室、导师、人脉,以及可信的能力认证。</p>
+<h3><span class="check-number">9.</span> 如果研究转移到企业,会怎样?</h3>
+<p>这一部分更偏哲学,但经济后果最大。</p>
+<p>大学长期探索没有即时商业回报的问题:一种罕见病、一个本地环境问题、对技术本身的批判。</p>
+<p>企业也必须考虑收入和商业模式。这不是企业的缺陷,而是企业的定义。</p>
+<p>但如果先进的研究工具只掌握在私营部门手中,两样东西就会萎缩:没有市场的研究,以及对技术本身的独立评估。本应评判这些系统作用的机构,反而依赖于这些系统。</p>
+<p>正在讨论的补救措施包括:共享的公共算力基础设施、多机构联盟,以及在合作协议中设定更严格的条款。在美国,这场辩论围绕国家 AI 研究资源(National AI Research Resource)展开。</p>
+<p>这与我们在下文中探讨的是同一个问题 <a href="calculating-empires-technology-power.en.html" style="color:#57D9C7">《科技、财富与权力的500年》</a>:关于任何技术的核心问题,是谁拥有它,而不是它做什么。而在 <a href="book-atlas-of-ai.en.html" style="color:#57D9C7">《AI地图集》</a>中,凯特·克劳福德(Kate Crawford)正是把这种权力集中作为主题。</p>
+<h3><span class="check-number">10.</span> 哪些领域变化最大?</h3>
+<div class="tw"><table><tr><th>领域</th><th>变化方向</th></tr><tr><td>编程</td><td>从写代码转向架构、安全和代码评判</td></tr><tr><td>经济与金融</td><td>从计算转向情景构建和数据验证</td></tr><tr><td>法律</td><td>从文件检索转向论证与核实</td></tr><tr><td>医学</td><td>从记忆转向在监督下解读临床数据</td></tr><tr><td>建筑</td><td>从制图转向概念设计及为其辩护</td></tr><tr><td>哲学与人文学科</td><td>价值上升,而非下降</td></tr></table></div>
+<p>最后一行与普遍看法相反,而且理由清楚。当建造技术变得廉价,决定该建造什么就变得昂贵。而这正是哲学、伦理学和人文学科的工作。</p>
+<p>这些是对可能走向的分析,而非关于某些领域或职业将消失的确定预测。</p>
+<h3><span class="check-number">11.</span> 伊朗的大学:真正可以做些什么</h3>
+<p>对伊朗而言,复制斯坦福的道路既不可能也不必要。建造前沿模型需要芯片、电力和资本,而这些都不具备,这一现实应当直说,而不是回避。</p>
+<p>但有几件事既可行又有效:</p>
+<ul>
+<li>多所大学与产业界共享算力基础设施,而不是每所大学都试图拥有自己的</li>
+</ul>
+<ul>
+<li>在所有学科普及 AI 素养,而不只是计算机工程,因为英国数据显示人文学科在这方面最薄弱</li>
+</ul>
+<ul>
+<li>把考核转向口头答辩和解释得出答案的路径;这几乎不花钱,却立竿见影</li>
+</ul>
+<ul>
+<li>制作高质量的波斯语数字教学材料,这方面没有认真的全球竞争者</li>
+</ul>
+<ul>
+<li>公平获取工具,否则教育中的阶层差距会扩大</li>
+</ul>
+<ul>
+<li>借力海外的伊朗学者,这实际上是伊朗高等教育中最大的未被利用的资产</li>
+</ul>
+<p>给家庭一点建议:在学位含义本身正在变化的时期,仅凭学位的社会声望来选择专业,是代价最高的错误。关于这类变化如何传导到劳动力市场和家庭收入,我们曾详细探讨过,见 <a href="household-economy.en.html" style="color:#57D9C7">《经济始于厨房餐桌》</a>.</p>
+<h3>Ditoman的观点</h3>
+<p>从这份档案中，我们得出三点。</p>
+<p>首先,也是最重要的:对同一项技术的两项随机试验得出了相反的结果。只给你看其中一项而不提另一项的人,卖的是叙事,而不是证据。而差别不在技术本身,在于设计和默认设置。</p>
+<p>其次,关于大学。它不会消失,但其中只负责传递信息的那一部分正变得极其廉价。依然昂贵且有价值的,是一直以来如此、我们却从未足够重视的东西:实验室、真正的导师,以及判断某人是否真懂的能力。</p>
+<p>第三,也最令人担忧。当全球 102 个重要模型中只有 2 个来自大学时,本应独立评判这项技术的机构,反而依赖于它。这不只是大学的问题,而是关于谁来充当中立观察者的问题。</p>
+<p>最后给学生一句话。别忘了英国报告中的那项发现:使用 AI 却没有得到反馈的医学生,信心最足,技能却最差。</p>
+<p>觉得自己知道,不等于真的知道。而这个工具,极善于制造前一种感觉。</p>
+<h3>编辑说明</h3>
+<p>李飞飞的引语来自她 2026 年 11 月 17 日接受 Semafor 的采访。</p>
+<p>重要模型的数据来自斯坦福 AI Index 2026 的研究与开发章节,依据 Epoch AI 的数据。</p>
+<p>英国学生的数据来自 HEPI 报告 199(Kortext 支持),2026 年 3 月,样本为 1,054 名全日制本科生,调研由 Savanta 于 2025 年 12 月进行。这些数据针对英国,并不代表全球所有学生。</p>
+<p>哈佛的结果来自 Kestin 等人 2025 年 6 月 3 日发表于《Scientific Reports》的研究:在一门物理入门课程中、使用定制 AI 导师的随机交叉试验。作者本人表示,该结果不应推广到所有学科、所有工具或高阶思维。</p>
+<p>马里兰的结果来自马里兰大学 CEDSI 的 Jing Liu 领导的研究,于 2025 年秋季开展。研究以工作论文形式发布,其同行评审状态未予说明。</p>
+<p>大学功能表、领域表、四年成本测算以及对伊朗的建议清单,均为 Ditoman 的分析框架。</p>
+<p>封面图为概念插图。</p>
+<p>这是经济与教育分析,不构成学术或投资建议。</p>
+<h3>延伸阅读</h3><ul><li><a href="calculating-empires-technology-power.en.html">《科技、财富与权力的500年》</a></li><li><a href="book-atlas-of-ai.en.html">图书摘要:Atlas of AI</a></li><li><a href="ai-infrastructure.en.html">《谁是下一个英伟达？》</a></li><li><a href="learn.zh.html">与 Ditoman 一起学习</a></li></ul>
+<h3>来源</h3><ul class="sources"><li><a href="https://casrai.org/news/feifeili-universities-priced-out-ai" target="_blank" rel="noopener">Semafor对李飞飞的访谈，2026年11月17日，据报道</a></li><li><a href="https://itprotoday.com/artificial-intelligence/silicon-valley-pricing-academics-out-ai-research" target="_blank" rel="noopener">ITPro Today：硅谷正把学者挤出AI研究</a></li><li><a href="https://ground.news/article/universities-are-woefully-under-resourced-for-ai-research-theyre-fighting-to-change-that" target="_blank" rel="noopener">大学在AI研究上资源严重不足，并正努力改变这一局面</a></li><li><a href="https://hai.stanford.edu/news/universities-must-reclaim-ai-research-for-the-public-good" target="_blank" rel="noopener">斯坦福HAI：大学必须为公共利益夺回AI研究</a></li><li><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">斯坦福2026年AI指数，第1章：研究与开发（PDF）</a></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">斯坦福2026年AI指数：完整报告</a></li><li><a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf" target="_blank" rel="noopener">HEPI第199号报告：2026年学生生成式AI调查（PDF）</a></li><li><a href="https://edcentral.uk/ednews/higher-education/39872-new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026" target="_blank" rel="noopener">EdCentral：HEPI与Kortext发布2026年学生生成式AI新调查</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin等，《科学报告》：AI辅导优于课堂主动学习（2025年6月3日）</a></li><li><a href="https://edsi.umd.edu/news/students-offered-ai-tutor-got-lower-grades-and-disengaged-course-materials-university-maryland" target="_blank" rel="noopener">马里兰大学：获得AI导师的学生成绩更低且投入度下降</a></li><li><a href="https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial" target="_blank" rel="noopener">IZA：课程嵌入式AI辅导对学生成绩和投入度的影响</a></li><li><a href="https://www.brookings.edu/articles/how-universities-are-affected-by-ai-moving-knowledge-outside-their-walls/" target="_blank" rel="noopener">布鲁金斯学会：AI将知识移出校园围墙，大学如何受到影响</a></li><li><a href="https://hai.stanford.edu/sites/default/files/2024-12/HAI-issue-brief-expanding-academia-role-public-sector.pdf" target="_blank" rel="noopener">斯坦福HAI：扩大学术界在公共部门中的作用（政策简报，PDF）</a></li></ul><p style="color:#9fb6b9;margin-top:10px">最后审阅于 2026 年 12 月 2 日。学生数据针对英国,而非全球。哈佛的结果来自一门课程和一个定制工具,其作者不赞成推广。马里兰的研究是工作论文,其同行评审状态未予说明。本文不构成学术或投资建议。</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">关注我们</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">在 Telegram 加入</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">首页</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="文章"><a class="sn sn-newer" href="fusion-l-h-transition-solved.zh.html"><span class="sn-t"><small><span lang="fa">خبر جدیدتر</span><span lang="en">较新的文章</span></small><b><span lang="fa" dir="rtl">معمای ۴۴ ساله‌ی همجوشی حل شد</span><span lang="en">困扰 44 年的聚变之谜被解开</span></b></span></a><a class="sn sn-older" href="water-from-desert-air-iran.zh.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">较早的文章</span></small><b><span lang="fa" dir="rtl">استخراج آب از هوای کویر</span><span lang="en">沙漠空气变水</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<section class="fp ar-related"><div class="fp-head"><h2><span class="i-fa" lang="fa">گزارش‌های مرتبط</span><span class="i-en" lang="en">相关报告</span></h2><a class="fp-more" href="technology.en.html"><span class="i-fa" lang="fa">همه</span><span class="i-en" lang="en">查看全部</span><i aria-hidden="true"></i></a></div><div class="fp-three"><a class="fp-card fp-std" href="fusion-l-h-transition-solved.zh.html"><span class="fp-img"><img loading="lazy" class="i-fa " lang="fa" src="social/fusion-l-h-transition-solved/card.webp" alt="معمای ۴۴ ساله‌ی همجوشی حل شد" width="900" height="900" /><img loading="lazy" class="i-en " lang="en" src="social/fusion-l-h-transition-solved/en-card.webp" alt="困扰 44 年的聚变之谜被解开" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></span><b class="fp-t"><span class="i-fa" lang="fa">معمای ۴۴ ساله‌ی همجوشی حل شد</span><span class="i-en" lang="en">困扰 44 年的聚变之谜被解开</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۲ دسامبر</span><span class="i-en" lang="en">12月2日</span></span></span></a><a class="fp-card fp-std" href="calculating-empires-technology-power.en.html"><span class="fp-img"><img loading="lazy" class="i-fa ph " lang="fa" style="object-position:50% 45%" src="photos/calculating-empires-technology-power/photo-800.webp" srcset="photos/calculating-empires-technology-power/photo-800.webp 800w, photos/calculating-empires-technology-power/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="دستگاه چاپ گوتنبرگ در موزه‌ی گوتنبرگ، ماینتس" width="800" height="1067" /><img loading="lazy" class="i-en ph " lang="en" style="object-position:50% 45%" src="photos/calculating-empires-technology-power/photo-800.webp" srcset="photos/calculating-empires-technology-power/photo-800.webp 800w, photos/calculating-empires-technology-power/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="美因茨古腾堡博物馆内的古腾堡印刷机" width="800" height="1067" /><span class="fp-kind"><span class="i-fa" lang="fa">تصویر مرتبط</span><span class="i-en" lang="en">相关图片</span></span></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></span><b class="fp-t"><span class="i-fa" lang="fa">۵۰۰ سال فناوری، ثروت و قدرت</span><span class="i-en" lang="en">技术、财富与权力的500年</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۲ دسامبر</span><span class="i-en" lang="en">12月2日</span></span></span></a><a class="fp-card fp-std" href="ai-drug-design-tencent-nature.en.html"><span class="fp-img"><img loading="lazy" class="i-fa ph " lang="fa" style="object-position:50% 62%" src="photos/ai-drug-design-tencent-nature/photo-800.webp" srcset="photos/ai-drug-design-tencent-nature/photo-800.webp 800w, photos/ai-drug-design-tencent-nature/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="آزمایشگاهی در دانشگاه شیمی و فناوری پراگ. تصویر مرتبط است و آزمایشگاه این پژوهش نیست" width="800" height="1067" /><img loading="lazy" class="i-en ph " lang="en" style="object-position:50% 62%" src="photos/ai-drug-design-tencent-nature/photo-800.webp" srcset="photos/ai-drug-design-tencent-nature/photo-800.webp 800w, photos/ai-drug-design-tencent-nature/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="布拉格化学工艺大学的一间实验室。此为相关图片，并非本研究中的实验室" width="800" height="1067" /><span class="fp-kind"><span class="i-fa" lang="fa">تصویر مرتبط</span><span class="i-en" lang="en">相关图片</span></span></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></span><b class="fp-t"><span class="i-fa" lang="fa">وقتی هوش مصنوعی دارو طراحی می‌کند</span><span class="i-en" lang="en">当人工智能设计药物</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۱ دسامبر</span><span class="i-en" lang="en">12月1日</span></span></span></a></div></section>
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">媒体</span></h3><a href="posts.en.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">最新</span></a><a href="markets.en.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">经济与市场</span></a><a href="technology.en.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">科学与技术</span></a><a href="lights-on.en.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><span class="fo-soon"><span class="i-fa" lang="fa">ویدئو</span><span class="i-en" lang="en">视频</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">即将推出</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">知识</span></h3><a href="learn.zh.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">学习</span></a><a href="books.en.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">图书馆</span></a><a href="iran.zh.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.zh.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">价格</span></a><a href="calendar.en.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">市场日历</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">商业</span></h3><a href="companies.en.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">企业库</span></a><a href="navigator.en.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">许可指南</span></a><span class="fo-soon"><span class="i-fa" lang="fa">تبلیغات</span><span class="i-en" lang="en">广告</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">即将推出</span></em></span><span class="fo-soon"><span class="i-fa" lang="fa">همکاری</span><span class="i-en" lang="en">合作</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">即将推出</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">参与</span></h3><a href="tmn.zh.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN 代币</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">白皮书</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">信任</span></h3><a href="photo-credits.en.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">图片来源</span></a><a href="about.en.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">关于 Ditoman</span></a><a href="editorial.en.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">编辑方针</span></a><a href="contact.en.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">联系我们</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">频道</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+<script src="menu.js?v=20261107" defer></script>
+<script src="i18n-zh.js?v=20261121a"></script>
+</body>
+</html>
