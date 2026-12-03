@@ -393,12 +393,20 @@ LEARN_START, LEARN_END = "<!-- guides:start -->", "<!-- guides:end -->"
 
 
 def learn_block():
-    """Two paths on learn.html: the existing lessons (unchanged) and the new guides."""
+    """Two paths on learn.html: the existing lessons (unchanged) and the guides. Until the guides are verified
+    (data/front.json "guides_public"), the second path leads to the published licence guide."""
+    pub = json.loads((ROOT / "data" / "front.json").read_text(encoding="utf-8")).get("guides_public") if (ROOT / "data" / "front.json").exists() else False
+    if pub:
+        GUIDES_PATH = (f'<a class="gd-path" href="guides.html"><b>{t("راهنمای زندگی و کسب‌وکار", "Life & business guides")}</b>'
+                       f'<span>{t("ملک، خودرو، چک، شکایت، مجوز، حوادث؛ قدم‌به‌قدم", "Property, cars, cheques, complaints, licences, emergencies; step by step")}</span></a>')
+    else:
+        GUIDES_PATH = (f'<a class="gd-path" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>'
+                       f'<span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>')
     return f"""{LEARN_START}
 <section class="gd-paths" aria-label="Learning paths">
   <div class="wrap">
     <a class="gd-path" href="#topics"><b>{t("سواد مالی و کریپتو", "Money and crypto literacy")}</b><span>{t("۳۰ درس کوتاه با آزمونک", "30 short lessons with quizzes")}</span></a>
-    <a class="gd-path" href="guides.html"><b>{t("راهنمای زندگی و کسب‌وکار", "Life & business guides")}</b><span>{t("ملک، خودرو، چک، شکایت، مجوز، حوادث؛ قدم‌به‌قدم", "Property, cars, cheques, complaints, licences, emergencies; step by step")}</span></a>
+    {GUIDES_PATH}
   </div>
 </section>
 <style>.gd-paths{{padding:0 0 30px}}.gd-paths .wrap{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}.gd-path{{display:block;padding:16px 18px;background:#fff;border:1px solid #e2d5c5;border-radius:6px;color:#090909!important;text-decoration:none}}

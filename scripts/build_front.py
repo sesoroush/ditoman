@@ -62,6 +62,10 @@ MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "
         ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
         ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
         ("guides.html", "راهنماها", "Guides", "guides")]
+_FRONT0 = json.loads((ROOT / "data" / "front.json").read_text(encoding="utf-8")) if (ROOT / "data" / "front.json").exists() else {}
+GUIDES_PUBLIC = bool(_FRONT0.get("guides_public"))
+if not GUIDES_PUBLIC:   # until the guides are verified, the menu leads to the published licence guide
+    MENU[-1] = ("navigator.html", "راهنماها", "Guides", "guides")
 # the rest of the site, in the "all sections" menu (stage B, 3 Dec 2026): (href, fa, en, icon key); href None = not open yet
 MORE = [
     (("بخش‌های دیگر", "More sections"), [("books.html", "کتابخانه", "Library", "books"),
@@ -71,7 +75,7 @@ MORE = [
                                       ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
                                       ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper")]),
     (("یادگیری", "Learning"), [("learn-earn.html", "یاد بگیر، توکن بگیر", "Learn and earn", "tmn"),
-                               ("guides-emergency.html", "اتفاقی افتاده؟", "Something happened?", "calendar")]),
+                               ("guides-emergency.html" if GUIDES_PUBLIC else None, "اتفاقی افتاده؟", "Something happened?", "calendar")]),
     (("دیتومان", "Ditoman"), [("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper"),
                               ("about.html", "درباره‌ی دیتومان", "About", "posts"), ("editorial.html", "خط‌مشی تحریریه", "Editorial policy", "press"),
                               ("contact.html", "تماس", "Contact", "posts")]),
@@ -208,23 +212,40 @@ def head(title_fa, title_en, more=None):
     return f'<div class="fp-head"><h2>{t(title_fa, title_en)}</h2>{link}</div>'
 
 
+FRONT = json.loads((ROOT / "data" / "front.json").read_text(encoding="utf-8")) if (ROOT / "data" / "front.json").exists() else {}
+
+
+def lead_items(pool):
+    """The lead: the newest story with a text-free editorial photo (its headline is then shown once), else the newest
+    story; then the three newest others as editors' picks. Stories in data/front.json "not_lead" are left out of both."""
+    ok = [x for x in pool if x["u"] not in set(FRONT.get("not_lead", []))]
+    main = next((x for x in ok[:8] if photo_of(x)), ok[0])
+    return [main] + [x for x in ok if x is not main][:3]
+
+
 def lead(items):
+    """Lead story and editors' picks, in the manner of Reuters / FT: one horizontal photo, the headline once,
+    two or three lines of standfirst, the whole card clickable; picks as plain rows of equal height."""
     main, picks = items[0], items[1:4]
+    rows = "".join(
+        f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
+        f'<span class="fp-meta">{day(x["date"])}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x)}</span></a>'
+        for x in picks)
     return f"""
-    <section class="fp-lead" aria-label="Lead">
-      <a class="fp-hero" href="{esc(main['u'])}">
-        <span class="fp-hero-img">{cover(main, eager=True)}{credit(main)}</span>
-        <span class="fp-hero-body">
-          <span class="fp-kicker">{t("گزارش منتخب امروز", "Today's lead")}</span>
+    <section class="ld" aria-label="Lead">
+      <a class="ld-main" href="{esc(main['u'])}">
+        <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True)}{credit(main)}</span>
+        <span class="ld-body">
+          <span class="ld-kick">{t("گزارش منتخب", "Lead report")}</span>
           {pill(main)}
-          <b class="fp-hero-t">{t(esc(main['f']), esc(main['t']))}</b>
-          <span class="fp-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
-          <span class="fp-cta">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span>
+          <b class="ld-t">{t(esc(main['f']), esc(main['t']))}</b>
+          <span class="ld-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
+          <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
       </a>
-      <div class="fp-picks">
-        <span class="fp-picks-h">{t("سه انتخاب تحریریه", "Three editors' picks")}</span>
-        {''.join(row(x) for x in picks)}
+      <div class="ld-picks">
+        <span class="ld-h">{t("انتخاب تحریریه", "Editors' picks")}</span>
+        {rows}
       </div>
     </section>"""
 
@@ -265,7 +286,7 @@ def tools():
 
 
 def latest(items):
-    cards = "".join(card(x, "slide") for x in items[4:14])
+    cards = "".join(card(x, "slide") for x in items[:10])   # the caller leaves out what the lead already shows
     return f"""
     <section class="fp-sec" id="latest">
       {head("تازه‌ها", "Latest", "posts.html")}
@@ -459,13 +480,12 @@ def menu_panel():
           ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
 
     def tile(h, fa, en, k):
-        if h is None:   # planned section: shown, not linked
-            return (f'<span class="menu-tile mt-soon" aria-disabled="true"><span class="mt-icon">{_svg(k)}</span>'
-                    f'<span class="mt-l">{t(fa, en)}</span><em>{t("به‌زودی", "soon")}</em></span>')
+        if h is None:   # planned section (arts and culture, sports and health...): kept in MORE, not shown until it has pages
+            return ""
         return _tile(h, fa, en, k)
     cols = [(("بخش‌ها", "Sections"), list(MENU))] + MORE
     html_cols = "".join(f'<section class="mp-col"><p class="mp-h">{t(*h)}</p><div class="menu-grid">{"".join(tile(*m) for m in items)}</div></section>'
-                        for h, items in cols)
+                        for h, items in cols if any(m[0] for m in items))
     chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in ch)
     return (f'<div class="menu-panel mp" id="menuPanel" hidden>\n      <div class="wrap">\n'
             f'        <div class="mp-cols">{html_cols}</div>\n'
@@ -747,7 +767,7 @@ def footer_o():
                               link("automotive.html", "خودرو", "Cars"),
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
                               soon("ویدئو", "Video")]),
-        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("guides.html", "راهنماها", "Guides"), link("books.html", "کتابخانه", "Library"),
+        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn")] + ([link("guides.html", "راهنماها", "Guides")] if GUIDES_PUBLIC else []) + [link("books.html", "کتابخانه", "Library"),
                                 link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌ها", "Prices"),
                                 link("calendar.html", "تقویم بازار", "Market calendar")]),
         (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
@@ -1014,20 +1034,24 @@ html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-
 
 /* ---------- stage B (3 Dec 2026): banner, quick paths, cost of living, guides, cars; quieter section heads ---------- */
 .fp-banner { position: relative; height: clamp(150px, 19vw, 230px); border-radius: 4px; overflow: hidden; background: #0b1416; margin-bottom: 16px; }
-.fp-banner img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 58%; }
-.fp-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,9,9,0.05) 0%, rgba(9,9,9,0.15) 40%, rgba(9,9,9,0.72) 100%); }
-html[data-lang="en"] .fp-banner::after { background: linear-gradient(270deg, rgba(9,9,9,0.05) 0%, rgba(9,9,9,0.15) 40%, rgba(9,9,9,0.72) 100%); }
+.fp-banner img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 45%; }
+.fp-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,9,9,0.1) 0%, rgba(9,9,9,0.3) 40%, rgba(9,9,9,0.8) 100%); }
+html[data-lang="en"] .fp-banner::after { background: linear-gradient(270deg, rgba(9,9,9,0.1) 0%, rgba(9,9,9,0.3) 40%, rgba(9,9,9,0.8) 100%); }
 .fp-banner-in { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 clamp(18px, 4vw, 44px); max-width: 640px; color: #fff; }
 .fp-banner h1 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 2.15rem); font-weight: 800; line-height: 1.5; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
 html[data-lang="en"] .fp-banner h1 { line-height: 1.2; }
 .fp-banner h1 em { font-style: normal; color: #FFD000; }
-.fp-banner p { margin: 0; font: 500 0.92rem "Poppins", sans-serif; letter-spacing: 0.04em; color: #57D9C7; direction: ltr; text-align: start; }
+.fp-banner .fp-motto { margin: 0; align-self: flex-start; font: 600 0.95rem "Poppins", sans-serif; letter-spacing: 0.06em; color: #fff; direction: ltr;
+  background: rgba(9,9,9,0.62); border-inline-start: 3px solid #FFD000; padding: 4px 12px; }
+.fp-banner-cr { position: absolute; z-index: 2; bottom: 6px; inset-inline-end: 10px; font-size: 0.68rem; color: rgba(255,255,255,0.85) !important; background: rgba(9,9,9,0.45); padding: 1px 8px; border-radius: 2px; text-decoration: none; }
+.fp-banner-cr:hover { color: #FFD000 !important; }
 .fp-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 26px; }
 .fp-q { display: flex; align-items: center; gap: 10px; padding: 14px 14px; color: var(--ob) !important; text-decoration: none; border-inline-start: 1px solid var(--line); min-width: 0; }
 .fp-q:first-child { border-inline-start: 0; }
 .fp-q:hover b { color: #8a6d00; }
-.fp-q-i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #F5EBE1; color: var(--ob); }
-.fp-q-i svg { width: 19px; height: 19px; }
+.fp-q-i { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #090909; color: #FFD000; }
+.fp-q-i svg { width: 22px; height: 22px; stroke-width: 2; }
+.fp-q:hover .fp-q-i { background: #FFD000; color: #090909; }
 .fp-q b { display: block; font-size: 0.95rem; font-weight: 800; line-height: 1.4; }
 .fp-q small { display: block; font-size: 0.76rem; color: var(--ink2); line-height: 1.5; }
 body[data-fp="o"] .fp-head { border-top: 1px solid var(--line) !important; padding-top: 14px; }
@@ -1041,19 +1065,25 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 .gb-main { background: #fff; color: var(--ob) !important; border: 1px solid var(--line); }
 .gb-urgent b, .gb-main b { display: block; font-size: 1.02rem; font-weight: 800; }
 .gb-urgent span { color: #cfc8c0; font-size: 0.86rem; } .gb-main span { color: var(--ink2); font-size: 0.86rem; }
-.gb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.gb-chips a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ob) !important; font-size: 0.84rem; font-weight: 500; text-decoration: none; }
-.gb-chips a:hover { border-color: var(--ob); }
+.gb-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.gb-cat { display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: var(--ob) !important; text-decoration: none; border-top: 1px solid var(--line); min-width: 0; }
+.gb-cat:nth-child(-n+2) { border-top: 0; } .gb-cat:nth-child(even) { border-inline-start: 1px solid var(--line); }
+.gb-cat b { font-size: 0.92rem; font-weight: 700; } .gb-cat:hover b { color: #8a6d00; }
+.gb-ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #F5EBE1; color: #090909; }
+.gb-ic svg { width: 20px; height: 20px; }
+.gb-all, .gb-note { font-size: 0.86rem; } .gb-all { color: #192B78 !important; font-weight: 600; }
+.gb-note { margin: 0; color: var(--ink2); line-height: 1.8; }
 .fp-living { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px 16px; }
 .fp-living .fp-head { border-top: 0 !important; padding-top: 0; }
-.lv-real { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.lv-sub { margin: 4px 0 8px; font-size: 0.8rem; font-weight: 800; color: var(--ob); letter-spacing: 0.02em; }
+.lv-real { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #F5EBE1; border-radius: 4px; padding: 10px 12px; }
 .lv-c { display: flex; flex-direction: column; gap: 2px; padding-inline-end: 10px; }
 .lv-l { font-size: 0.8rem; color: var(--ink2); } .lv-c b { font-size: 1.25rem; font-weight: 900; color: var(--ob); } .lv-u { font-size: 0.74rem; color: var(--ink2); }
-.lv-goods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
-.lv-g { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 4px; border: 1px dashed #d9cbb9; border-radius: 4px; color: var(--ob); min-width: 0; }
-.lv-g svg { width: 26px; height: 26px; color: #8b837a; }
+.lv-goods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.lv-g { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 4px; color: var(--ob); min-width: 0; }
+.lv-g svg { width: 34px; height: 34px; color: #090909; }
 .lv-g b { font-size: 0.86rem; } .lv-g span { font-size: 0.68rem; line-height: 1.5; color: #8b837a; }
-.lv-note { margin: 10px 0 0; font-size: 0.76rem; color: var(--ink2); line-height: 1.8; }
+.lv-note { margin: 8px 0 14px; font-size: 0.74rem; color: var(--ink2); line-height: 1.8; }
 .au-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .au-links a { display: block; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 4px; color: var(--ob) !important; text-decoration: none; }
 .au-links a:hover { border-color: var(--ob); }
@@ -1076,6 +1106,47 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
   .lv-goods { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; }
   .lv-g span { font-size: 0.62rem; }
   .fp-banner-in { max-width: 100%; }
+}
+
+/* ---------- lead and editors' picks (final, 3 Dec 2026): one horizontal photo, the headline once, Reuters/FT proportions ---------- */
+.ld { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 28px; margin-bottom: 8px; }
+.ld-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
+.ld-main:hover { border-color: var(--ob); } .ld-main:hover .ld-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.ld-img { position: relative; display: block; aspect-ratio: 3 / 2; background: #F5EBE1; overflow: hidden; }
+.ld-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-img.is-ph img { object-fit: cover; }
+.ld-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
+.ld-kick { font-size: 0.74rem; font-weight: 800; color: #8a6d00; letter-spacing: 0.04em; }
+.ld-t { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 900; line-height: 1.5; }
+html[data-lang="en"] .ld-t { line-height: 1.22; }
+.ld-dek { font-size: 0.92rem; line-height: 1.85; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ld-more { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 600; color: #192B78; }
+.ld-more i { width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; transform: rotate(-45deg); }
+html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
+.ld-picks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ld-h { font-size: 0.8rem; font-weight: 800; color: var(--ob); padding: 10px 0 4px; }
+.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
+.ld-h + .ld-row { border-top: 0; }
+.ld-rt { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: flex-start; }
+.ld-rt b { font-size: 0.95rem; font-weight: 800; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ld-row:hover b { color: #8a6d00; }
+.ld-th { display: block; width: 84px; height: 64px; background: #F5EBE1; border-radius: 2px; overflow: hidden; }
+.ld-th img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-th.is-ph img { object-fit: cover; }
+.ld .fp-credit { position: absolute; bottom: 0; inset-inline-start: 0; }
+@media (max-width: 960px) {
+  .ld { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ld-main { grid-template-columns: minmax(0, 1fr); }
+  .ld-img { aspect-ratio: 16 / 9; }
+  .ld-body { padding: 14px 16px 16px; gap: 6px; }
+  .ld-t { font-size: 1.25rem; }
+  .ld-dek { -webkit-line-clamp: 2; font-size: 0.9rem; }
+  .ld-row { grid-template-columns: minmax(0, 1fr) 72px; padding: 8px 0; } .ld-th { width: 72px; height: 54px; }
+}
+/* wide screens: less empty space at the sides (homepage and section pages) */
+@media (min-width: 1440px) {
+  body[data-fp="o"] .fp { max-width: 1340px; }
+  body[data-fp="o"] header .container, body[data-fp="o"] header .wrap, body[data-fp="o"] footer.fo .fo-in { max-width: 1300px !important; }
 }
 """
 
@@ -1136,22 +1207,25 @@ AUTO_STORIES = ["iran-vehicles.html", "ford-cologne-end-of-car-production.html",
 
 
 def banner():
-    """A low identity banner: the Tehran / Alborz / Milad photo the founder supplied, the line he chose, the motto."""
+    """A low identity banner: a licensed photo of Tehran and the Alborz (Amir Pashaei, CC BY-SA 4.0, Wikimedia Commons),
+    the headline the founder chose, the motto, and the photo credit the licence asks for."""
     return f"""
     <section class="fp-banner" aria-label="Ditoman">
-      <img src="img/hero/tehran-art-1774.webp" srcset="img/hero/tehran-art-900.webp 900w, img/hero/tehran-art-1774.webp 1774w" sizes="100vw"
-           width="1774" height="887" alt="" fetchpriority="high" decoding="async" />
+      <img src="img/hero/tehran-1600.webp" srcset="img/hero/tehran-960.webp 960w, img/hero/tehran-1600.webp 1600w, img/hero/tehran-2400.webp 2400w" sizes="100vw"
+           width="1600" height="405" alt="" fetchpriority="high" decoding="async" />
       <div class="fp-banner-in">
         <h1>{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان <em>به زبان ساده</em>", "Ditoman: economy, technology and opportunity in Iran and the world, <em>made simple</em>")}</h1>
-        <p translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></p>
+        <p class="fp-motto" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></p>
       </div>
+      <a class="fp-banner-cr" href="https://commons.wikimedia.org/wiki/File:Tehran_in_a_clean_day.jpg" target="_blank" rel="noopener noreferrer">{t("عکس:", "Photo:")} <span translate="no"><!--i18n:keep-->Amir Pashaei, CC BY-SA 4.0<!--/i18n:keep--></span></a>
     </section>"""
 
 
 QUICK = [("posts.html", "جهان امروز", "The world today", "تازه‌های اقتصاد و فناوری", "Economy and technology news", "posts"),
          ("learn.html", "یادگیری", "Learning", "درس‌های پنج‌دقیقه‌ای و کتاب", "Five-minute lessons and books", "learn"),
          ("iran.html", "شناخت ایران", "Know Iran", "حوزه‌ها، شرکت‌ها و داده", "Areas, companies and data", "iran"),
-         ("guides.html", "راهنماهای کاربردی", "Practical guides", "کارهای زندگی و کسب‌وکار", "Everyday life and business", "guides"),
+         ("guides.html" if GUIDES_PUBLIC else "navigator.html", "راهنماهای کاربردی", "Practical guides",
+          "کارهای زندگی و کسب‌وکار" if GUIDES_PUBLIC else "ثبت شرکت و مجوزها", "Everyday life and business" if GUIDES_PUBLIC else "Starting a business, licences", "guides"),
          ("automotive.html", "خودرو", "Cars", "صنعت، بازار و حمل‌ونقل", "Industry, market and transport", "auto"),
          ("#living", "هزینه‌ی زندگی", "Cost of living", "ارز، طلا و کالاهای اساسی", "Currency, gold and staples", "prices")]
 
@@ -1162,15 +1236,16 @@ def quick():
     return f'<nav class="fp-quick" aria-label="دسترسی سریع" data-en-label="Quick access">{cells}</nav>'
 
 
-GOODS = [("گوشت", "Meat", "M5 12c0-4 3-7 7-7 3 0 7 2 7 6s-3 8-8 8c-3 0-6-3-6-7z M9 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
-         ("مرغ", "Chicken", "M14 4a4 4 0 0 1 3 6.6L12 16l-4 4-2-2 4-4-1-1a5 5 0 0 1 5-9z"),
-         ("چای", "Tea", "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 11h1.5a2.5 2.5 0 0 1 0 5H16 M9 3v3M12 3v3"),
-         ("برنج", "Rice", "M4 12h16a8 8 0 0 1-16 0z M8 9l1-3M12 9V5M16 9l-1-3"),
-         ("روغن", "Cooking oil", "M10 3h4v3l2 3v11H8V9l2-3z M8 13h8")]
+GOODS = [("گوشت قرمز", "Red meat", "M3.5 13.5c0-4.6 4.2-8.5 9.5-8.5 4.3 0 7.5 2.7 7.5 6.3 0 4.7-4.7 8.2-10.5 8.2-3.9 0-6.5-2.4-6.5-6z M7.6 13.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M14.2 8.4c1.8.5 3 1.8 3.3 3.4"),
+         ("مرغ", "Chicken", "M15.5 3.5a5 5 0 0 1 2 8.2l-4.3 4.3-1.4-1.4-3.6 3.6a1.8 1.8 0 1 1-2.6-2.6l-1-1a1.8 1.8 0 1 1 2.6-2.6l3.6-3.6-1.4-1.4 4.3-4.3a5 5 0 0 1 1.8-.2z"),
+         ("برنج", "Rice", "M3.5 11h17a8.5 8.5 0 0 1-17 0z M7 8.5l.8-1.6M10 7.5l.4-1.8M14 7.5l-.4-1.8M17 8.5l-.8-1.6 M6 20h12"),
+         ("چای", "Tea", "M6.5 8h9l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H9.2a1.5 1.5 0 0 1-1.5-1.3z M15.5 10.5h1.5a2 2 0 0 1 0 4h-1.9 M7 12h8 M9 3.5c0 1 1 1.2 1 2.2M12.5 3.5c0 1 1 1.2 1 2.2"),
+         ("روغن خوراکی", "Cooking oil", "M10 2.5h4v2.5l2.2 3.2V20a1.5 1.5 0 0 1-1.5 1.5H9.3A1.5 1.5 0 0 1 7.8 20V8.2L10 5z M7.8 12.5h8.4 M12 15.2c-1.1 1.5-1.1 2.8 0 3.3 1.1-.5 1.1-1.8 0-3.3z")]
 
 
 def living():
-    """Cost of living: the real figures the site already has, and the staples, which wait for a licensed source."""
+    """Cost of living: household staples on their own (they wait for an official or licensed source), and,
+    apart from them, the currency and gold figures the site already has."""
     m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))["iran"]
 
     def real(key, fa, en, div=1, unit_fa="تومان", unit_en="toman", fmt="{:,.0f}"):
@@ -1185,27 +1260,53 @@ def living():
     return f"""
     <section class="fp-sec fp-living" id="living">
       {head("هزینه‌ی زندگی", "Cost of living", "prices.html")}
-      <div class="lv-real">{reals}</div>
+      <p class="lv-sub">{t("کالاهای مصرفی خانوار", "Household staples")}</p>
       <div class="lv-goods">{goods}</div>
-      <p class="lv-note">{t("قیمت کالاهای اساسی فقط با منبع رسمی یا دارای مجوز، شهر، تاریخ و واحد منتشر می‌شود؛ تا آن زمان جای آن خالی می‌ماند.",
-                            "Staple prices will appear only with an official or licensed source, a city, a date and a unit; until then the space stays empty.")}</p>
+      <p class="lv-note">{t("قیمت کالاهای اساسی فقط با منبع رسمی یا دارای مجوز، شهر، تاریخ و واحد منتشر می‌شود.",
+                            "Staple prices will appear only with an official or licensed source, a city, a date and a unit.")}</p>
+      <p class="lv-sub">{t("ارز و طلا", "Currency and gold")}</p>
+      <div class="lv-real">{reals}</div>
     </section>"""
 
 
+GUIDE_ICONS = {"property": "M4 11 12 4l8 7M6 10v10h12V10 M10 20v-5h4v5", "vehicles": PANEL_ICONS["auto"],
+               "legal": "M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z M8 21h8",
+               "banking": "M3 9 12 4l9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18",
+               "business": PANEL_ICONS["companies"], "emergency": "M12 4 2.8 20h18.4z M12 10v4M12 17h.01"}
+
+
 def guides_band():
+    if not GUIDES_PUBLIC:
+        # until the guides are verified (claude/guides-status.md): only what is already published
+        return f"""
+    <section class="fp-sec fp-guides" id="guides">
+      {head("راهنماهای کاربردی", "Practical guides", "navigator.html")}
+      <div class="gb-in">
+        <a class="gb-main" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>
+          <span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>
+        <a class="gb-main" href="companies.html"><b>{t("بانک شرکت‌ها", "Company bank")}</b>
+          <span>{t("پرونده‌ی شرکت‌های ایرانی با منبع", "Records of Iranian companies, with sources")}</span></a>
+        <p class="gb-note">{t("راهنماهای زندگی روزمره، مسکن، خودرو و حقوق پس از اعتبارسنجی منابع رسمی منتشر می‌شوند.",
+                              "Guides to everyday life, housing, cars and rights are published once their official sources are verified.")}</p>
+      </div>
+    </section>"""
     cats = json.loads((ROOT / "data" / "guides" / "categories.json").read_text(encoding="utf-8"))
-    chips = "".join(f'<a href="guides-{c["slug"]}.html">{t(c["fa"], c["en"])}</a>' for c in cats if (ROOT / f'guides-{c["slug"]}.html').exists())
+    main = [c for c in cats if c["slug"] in GUIDE_ICONS and (ROOT / f'guides-{c["slug"]}.html').exists()][:6]
+    rows = "".join(f'<a class="gb-cat" href="guides-{c["slug"]}.html"><span class="gb-ic">{_svg_d(GUIDE_ICONS[c["slug"]])}</span><b>{t(c["fa"], c["en"])}</b></a>' for c in main)
     return f"""
     <section class="fp-sec fp-guides" id="guides">
       {head("راهنماهای کاربردی", "Practical guides", "guides.html")}
       <div class="gb-in">
         <a class="gb-urgent" href="guides-emergency.html"><b>{t("اتفاقی افتاده؛ چه کار کنم؟", "Something happened: what do I do?")}</b>
           <span>{t("تصادف، سرقت، کلاهبرداری و حادثه؛ قدم‌به‌قدم", "Accidents, theft, fraud and emergencies, step by step")}</span></a>
-        <a class="gb-main" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>
-          <span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>
-        <div class="gb-chips">{chips}</div>
+        <div class="gb-cats">{rows}</div>
+        <a class="gb-all" href="guides.html">{t("همه‌ی بخش‌های راهنما", "All guide sections")}<i aria-hidden="true"></i></a>
       </div>
     </section>"""
+
+
+def _svg_d(d):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def auto_band(items):
@@ -1255,10 +1356,10 @@ def automotive(items):
 
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
-    lead_pool = [x for x in feed if x["k"] == "story"]
+    lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    body = (banner() + quick() + lead(lead_pool) + latest(feed)
+    body = (banner() + quick() + lead(lead_pool) + latest(rest)
             + f'<div class="fp-pair">{guides_band()}{living()}</div>'
             + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
             + desk_band("lights", rest, 5, layout="feature")
