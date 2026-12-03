@@ -327,9 +327,9 @@ def page(title, desc, path, body, extra_css=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="fonts.css?v=1" />
-  <link rel="stylesheet" href="site.css?v=20261113" />
+  <link rel="stylesheet" href="site.css?v=20261203" />
   <style>{PAGE_CSS}{extra_css}</style>
-  <link rel="stylesheet" href="theme.css?v=20261126c" />
+  <link rel="stylesheet" href="theme.css?v=20261203a" />
 </head>
 <body data-lang="fa">
 
@@ -663,7 +663,7 @@ def branch_page(b, companies):
     </section>
     <script>{LEADER_JS}</script>''' if leaders else "")
     pl = G.pillar_for_branch(b["slug"])
-    plabel = {"fa": f'ستون {G.num(pl["n"])["fa"]} · {pl["name"]["fa"]}', "en": f'Pillar {G.num(pl["n"])["en"]} · {pl["name"]["en"]}'}
+    plabel = {"fa": pl["name"]["fa"], "en": pl["name"]["en"]}
     sep = '<span class="i-fa" lang="fa" aria-hidden="true">›</span><span class="i-en" lang="en" aria-hidden="true">›</span>'
     crumb = f'<a href="iran.html">{t(UI["section"])}</a> {sep} <a href="iran.html#p{pl["n"]:02d}">{t(plabel)}</a>'
     body = f"""  <main class="k-main wrap" style="--ir:{e(b["accent"])}">
@@ -755,7 +755,7 @@ def map_section(branches, only=None):
                   + (" The map shows the 240 largest; every company is in the list below." if len(items) > 240 else "")}
     return (f'<p class="ir-map-hint">{t(hint)}</p><div class="ir-map" role="group"></div>'
             f'<script type="application/json" id="ir-map-data">{data}</script>'
-            f'<script src="iran-map.js?v=4" defer></script>')
+            f'<script src="iran-map.js?v=5" defer></script>')
 
 
 TOP_JS = r"""

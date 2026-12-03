@@ -165,8 +165,8 @@ def graph_for(name, title, desc, image, text):
         if published:
             art["datePublished"] = published
             modified = human_date(name)
-            if modified and modified > published:
-                art["dateModified"] = modified
+            # dateModified is always given; when the page has not changed since it was published it equals datePublished
+            art["dateModified"] = modified if modified and modified > published else published
         if base in BOOKS:
             art["about"] = book_entity(BOOKS[base], page_lang(name))
         trail = ([home, ("Learn", "learn.html"), (short, name)] if is_lesson

@@ -134,6 +134,14 @@ def main():
             en_title = re.sub(r"\s*\|\s*Ditoman( Learn)?$", "", hand["en"]["title"])
         if hand.get("fa", {}).get("title"):
             fa_title = re.sub(r"\s*\|\s*(آموزش )?دیتومان$", "", hand["fa"]["title"])
+        twin = ROOT / (name[:-5] + ".en.html")
+        if FA.search(en_title) and twin.exists():
+            # Persian-only <title> (2 Dec 2026): the English title comes from the English twin
+            tt = re.search(r"<title>(.*?)</title>", twin.read_text(encoding="utf-8"), re.S)
+            if tt:
+                parts = [x.strip() for x in clean(tt.group(1)).split("|") if x.strip() and x.strip().lower() not in brand]
+                if parts and not FA.search(parts[0]):
+                    en_title = parts[0]
         desc = meta(src, "description") or meta(src, "og:description")
         image = meta(src, "og:image").replace("https://ditoman.com/", "")
 
@@ -142,7 +150,7 @@ def main():
             kind = "story"
         elif re.match(r"lesson\d+\.html$", name) or name == "learn.html":
             cat_fa, cat_en, kind = "آموزش", "Learn", "lesson"
-        elif "| Iranian Companies |" in src[:src.find("</title>")]:
+        elif "| Iranian Companies |" in src[:src.find("</title>")] or (ROOT / "data" / "companies" / (name[:-5] + ".json")).exists():
             cat_fa, cat_en, kind = "شرکت‌ها", "Companies", "company"
         elif name in iran_pages or name == "iran.html":
             cat_fa, cat_en, kind = "ایران چه دارد", "What Iran has", "iran"

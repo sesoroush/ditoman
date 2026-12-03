@@ -128,6 +128,10 @@ def run(lang, names):
             s = s.replace('<meta property="og:type"', f'<meta property="og:locale" content="{LOCALE[lang]}" />\n  <meta property="og:type"', 1)
         s = light(s)
         s = translate_body(s, name)
+        if f"{name}.html" in build_en_pages.STATIC_EN:
+            # translated text into the markup and the hidden Persian copy out, as on the English twin (3 Dec 2026):
+            # search engines see one language per page, and the page is lighter
+            s = build_en_pages.static_english(s)
 
         def link(m):
             t = m.group(2)
@@ -150,6 +154,12 @@ def run(lang, names):
     built = []
     for name in names:
         p = ROOT / f"{name}.en.html"
+        if name == "index":   # each language has its own edition home page (build_front.edition)
+            import build_front
+            every = {f.name for f in ROOT.glob("*.html")}
+            src = strip(build_en_pages.make_en(build_front.edition(lang), "index.html", every))
+            built.append((name, make(src, name)))
+            continue
         if not p.exists():
             continue
         src = strip(p.read_text(encoding="utf-8"))

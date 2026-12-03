@@ -5,7 +5,7 @@
 Writes front.html, markets.html, technology.html, lights-on.html and their English twins.
 Nothing here touches index.html or the live menu. Every block is filled from data the site already has:
 search-index.json (stories, covers), each page's own publication date, market/latest.json,
-data/iran/navigator.json (the 12 pillars) and data/companies (company records).
+data/iran/navigator.json (the Iran Navigator areas) and data/companies (company records).
 """
 import datetime
 import html
@@ -336,7 +336,6 @@ def navigator():
     cells = "".join(
         f'<a class="fp-pil" href="{p.get("href") or "iran.html#pillars"}" style="--gc:{colors[p["group"]]}">'
         f'<img src="iran/pillars/{p["n"]:02d}-s.webp" alt="" loading="lazy" width="480" height="320" />'
-        f'<span class="fp-pil-n">{t(fa_num(f"{p["n"]:02d}"), f"{p["n"]:02d}")}</span>'
         f'<b>{t(esc(p["name"]["fa"]), esc(p["name"]["en"]))}</b></a>' for p in nav["pillars"])
     comps = []
     for f in sorted((ROOT / "data" / "companies").glob("*.json")):
@@ -350,9 +349,9 @@ def navigator():
         <div>
           <span class="fp-kicker" translate="no"><!--i18n:keep-->IRAN NAVIGATOR<!--/i18n:keep--></span>
           <h2>{t("ایران را با داده بشناسیم", "Know Iran through data")}</h2>
-          <p>{t("دوازده ستون، از سرزمین و جمعیت تا صنعت و فناوری؛ هر عدد با سال و منبع.", "Twelve pillars, from land and people to industry and technology. Every number has a year and a source.")}</p>
+          <p>{t("از سرزمین و جمعیت تا صنعت و فناوری؛ هر عدد با سال و منبع.", "From land and people to industry and technology. Every number has a year and a source.")}</p>
           <form class="fp-find" action="companies.html" method="get" role="search">
-            <input type="search" name="q" data-fa="نام شرکت، صنعت یا محصول" data-en="Company, industry or product" placeholder="نام شرکت، صنعت یا محصول" />
+            <input type="search" name="q" data-fa="نام شرکت، صنعت یا محصول" data-en="Company, industry or product" placeholder="نام شرکت، صنعت یا محصول" aria-label="جست‌وجوی شرکت‌ها" data-en-label="Search companies" />
             <button type="submit">{t("جست‌وجو", "Search")}</button>
           </form>
         </div>
@@ -986,7 +985,7 @@ html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-
 @media (max-width: 420px) { body[data-fp="o"] .fp-num { padding: 12px 10px; } body[data-fp="o"] .fp-num b { font-size: 1.22rem; } }
 """
 
-def shell(name, title_fa, title_en, desc_fa, body, active=None):
+def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
     d = (ROOT / "posts.html").read_text(encoding="utf-8")
     hd = d[:d.index("</head>")]
@@ -997,7 +996,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None):
     hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
     hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
     hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
-    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n'
+    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n' + (f'<meta name="x-desc-en" content="{esc(desc_en)}" />\n' if desc_en else "")
     header = header_fix(re.search(r"<header>.*?</header>", d, re.S).group(0), active)
     footer = footer_o() if THEME == "o" else re.search(r"<footer[^>]*>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
@@ -1034,7 +1033,8 @@ def credits_page(items):
               "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
     </section>
     <section class="pc">{''.join(rows)}</section>"""
-    return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body)
+    return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body,
+                 desc_en="Source, author and licence of every photo used on Ditoman.")
 
 
 def front(items):
@@ -1064,7 +1064,7 @@ def hub(key, items):
       <p>{t(d['sub']['fa'], d['sub']['en'])}</p>
     </section>{extra}
     <section class="hub-grid">{grid}</section>"""
-    return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"]["fa"], body, active=key)
+    return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"]["fa"], body, active=key, desc_en=d["sub"]["en"])
 
 
 def keep_classic():
@@ -1077,6 +1077,93 @@ def keep_classic():
     old = re.sub(r'\s*<meta name="robots"[^>]*>', "", old)
     old = old.replace("<head>", '<head>\n  <meta name="robots" content="noindex, follow" />', 1)
     target.write_text(old, encoding="utf-8")
+
+
+# ---------- language editions (ar, zh, tr, ru, pt, es, fr, de): a home page built from what exists in that language ----------
+# The Persian/English front page lists ~40 reports, most of them only in Persian and English, so each other language gets
+# its own honest home page: the reports, lessons and tools that exist in it, and a clear way into the full English edition.
+# build_lang_pages.py and build_ar_pages.py call edition() for "index" and translate it like any other page.
+EDITION_REPORTS = ["fusion-l-h-transition-solved", "universities-in-the-age-of-ai", "water-from-desert-air-iran",
+                   "saxo-outrageous-predictions-2027", "south-korea-trillion-dollar-exports", "ford-cologne-end-of-car-production"]
+
+
+def _title_in(page):
+    s = (ROOT / page).read_text(encoding="utf-8")
+    m = re.search(r"<title>(.*?)</title>", s, re.S)   # the page's own language (its h1 may be bilingual)
+    words = re.sub(r"<[^>]+>", "", m.group(1)).split(" | ")[0]
+    return re.sub(r"\s+", " ", html.unescape(words)).strip()
+
+
+def edition(lang):
+    """Persian-shell source of index.<lang>.html; the language builders translate it."""
+    global LIVE
+    live, LIVE = LIVE, True
+    items = {x["u"]: x for x in load()}
+    cards = []
+    for n in EDITION_REPORTS:
+        page = f"{n}.{lang}.html"
+        if not (ROOT / page).exists() or f"{n}.html" not in items:
+            continue
+        x = items[f"{n}.html"]
+        ph = photo_of(x)
+        img = (f'<img src="{ph["file"]}-800.webp" alt="" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" loading="lazy" />' if ph
+               else f'<img src="{esc(x.get("ie") or x["i"])}" alt="" width="900" height="900" loading="lazy" />')
+        ttl = esc(_title_in(page))
+        cards.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img">{img}</span><span class="fp-body">{pill(x)}'
+                     f'<b class="fp-t" translate="no"><!--i18n:keep-->{ttl}<!--/i18n:keep--></b></span></a>')
+    full = "https://ditoman.com/index.en.html"
+    more = "".join(f'<a class="ed-link" href="https://ditoman.com/{h}">{t(fa, en)}</a>' for h, fa, en in [
+        ("markets.en.html", "اقتصاد و بازار", "Economy & Markets"), ("technology.en.html", "علم و فناوری", "Science & Technology"),
+        ("lights-on.en.html", "چراغ روشن", "Lights On"), ("books.en.html", "کتابخانه", "Library"), ("guides.en.html", "راهنمای زندگی و کسب‌وکار", "Life & business guides")])
+    tools = "".join(f'<a class="ed-tile" href="{h}"><b>{t(fa, en)}</b><span>{t(dfa, den)}</span></a>' for h, fa, en, dfa, den in [
+        ("iran.html", "ایران نویگیتر", "Iran Navigator", "ایران با داده", "Iran in data"),
+        ("learn.html", "آموزش", "Learn", "۳۰ درس پول و کریپتو", "30 lessons on money and crypto"),
+        ("prices.html", "قیمت‌ها", "Prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coins, bitcoin"),
+        ("tmn.html", "توکن TMN", "TMN token", "قرارداد، عرضه و افشای شفاف", "Contract, supply and open disclosure")])
+    body = f"""
+<main class="fp ed">
+  <section class="ed-hero">
+    <div class="wrap">
+      <h1>{t("اقتصاد، فناوری و ایران، به زبان ساده", "Economy, technology and Iran, explained")}</h1>
+      <p>{t("دیتومان رسانه و پلتفرم دانش ده‌زبانه است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", "Ditoman is a ten-language media and knowledge platform: how the world economy works, and where Iran stands in it.")}</p>
+      <p class="ed-note">{t("صفحه‌های زیر به زبان شما هم هست. کل سایت به فارسی و انگلیسی است.", "The pages below are available in your language. The full site is in Persian and English.")}</p>
+      <div class="ed-act"><a class="fp-cta" href="iran.html">{t("ایران نویگیتر", "Iran Navigator")}</a><a class="btn-ghost" href="{full}">{t("نسخه‌ی کامل انگلیسی", "Full English edition")}</a></div>
+    </div>
+  </section>
+  <section class="wrap ed-sec"><h2>{t("گزارش‌ها به زبان شما", "Reports in your language")}</h2><div class="ed-grid">{"".join(cards)}</div></section>
+  <section class="wrap ed-sec"><h2>{t("ابزارها", "Tools")}</h2><div class="ed-tiles">{tools}</div></section>
+  <section class="wrap ed-sec"><h2>{t("بیشتر به انگلیسی", "More in English")}</h2><div class="ed-more">{more}</div></section>
+</main>
+<style>
+.ed .wrap {{ width: min(1180px, 100% - 32px); margin-inline: auto; }}
+.ed-hero {{ padding: 44px 0 10px; }}
+.ed-hero h1 {{ font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.15; color: #090909; max-width: 22ch; }}
+html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit; font-weight: 800; line-height: 1.4; }}
+.ed-hero p {{ font-size: 1.12rem; line-height: 1.8; color: #3b332c; margin-top: 12px; max-width: 62ch; }}
+.ed-hero .ed-note {{ font-size: 0.95rem; color: #5c5248; }}
+.ed-act {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }}
+.ed-sec {{ margin-top: 40px; }}
+.ed-sec h2 {{ font-size: 1.4rem; font-weight: 600; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 16px; }}
+.ed-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }}
+.ed .fp-card {{ background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; }}
+.ed .fp-card .fp-img {{ aspect-ratio: 3 / 2; overflow: hidden; display: block; background: #efe4d6; }}
+.ed .fp-card .fp-img img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+.ed .fp-card .fp-t {{ color: #090909; font-weight: 600; line-height: 1.5; }}
+.ed-tiles {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }}
+.ed-tile {{ display: block; padding: 14px 2px; border-bottom: 1px solid #e2d5c5; color: #090909 !important; text-decoration: none; }}
+.ed-tile b {{ display: block; font-weight: 600; }} .ed-tile span {{ display: block; color: #5c5248; font-size: 0.9rem; }}
+.ed-tile:hover b {{ color: #192B78; }}
+.ed-more {{ display: flex; flex-wrap: wrap; gap: 8px 22px; }}
+.ed-link {{ color: #192B78 !important; text-decoration: underline; text-decoration-color: rgba(25, 43, 120, 0.35); text-underline-offset: 4px; padding: 6px 0; }}
+@media (max-width: 900px) {{ .ed-grid {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }} .ed-tiles {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }} }}
+@media (max-width: 560px) {{ .ed-grid, .ed-tiles {{ grid-template-columns: minmax(0, 1fr); }} }}
+</style>"""
+    out = shell("index.html", "دیتومان: اقتصاد، فناوری و ایران، به زبان ساده", "Ditoman: economy, technology and Iran, explained",
+                "دیتومان رسانه و پلتفرم دانش ده‌زبانه است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", body,
+                desc_en="Ditoman is a ten-language media and knowledge platform: how the world economy works, and where Iran stands in it.")
+    out = out.replace("</head>", '<link rel="canonical" href="https://ditoman.com/" />\n<meta property="og:url" content="https://ditoman.com/" />\n</head>', 1)
+    LIVE = live
+    return out
 
 
 def main():

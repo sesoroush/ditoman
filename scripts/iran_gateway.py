@@ -1,6 +1,6 @@
 """Iran Navigator gateway: the sections at the top of iran.html (stage 1).
 
-Data lives in data/iran/navigator.json: four groups, twelve pillars with a licensed photo each,
+Data lives in data/iran/navigator.json: areas in groups, each with a licensed photo (no numbers or fixed count on the page: 3 Dec 2026),
 the "Iran at a glance" indicators (value, unit, year, source), and the latest updates.
 Texts are Persian and English here; the other eight languages come from the site's usual
 dictionaries (data/i18n/src). Names of photographers and licences sit inside
@@ -17,7 +17,7 @@ _FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 UI = {
     "kicker": {"fa": "IRAN NAVIGATOR", "en": "IRAN NAVIGATOR"},
     "jump_glance": {"fa": "ایران در یک نگاه", "en": "Iran at a glance"},
-    "jump_pillars": {"fa": "۱۲ ستون", "en": "The 12 pillars"},
+    "jump_pillars": {"fa": "حوزه‌ها", "en": "Areas"},
     "jump_bank": {"fa": "بانک شرکت‌ها", "en": "Company database"},
     "jump_search": {"fa": "جست‌وجو", "en": "Search"},
     "glance_title": {"fa": "ایران در یک نگاه", "en": "Iran at a glance"},
@@ -30,10 +30,10 @@ UI = {
     "map_layers": {"fa": "لایه‌های آینده", "en": "Layers to come"},
     "map_link": {"fa": "نقشه‌ی جمعیت ایران", "en": "Iran's population map"},
     "soon": {"fa": "به‌زودی", "en": "Coming soon"},
-    "pillars_title": {"fa": "۱۲ ستون شناخت ایران", "en": "The 12 pillars of understanding Iran"},
-    "pillars_lead": {"fa": "چهار گروه، دوازده ستون. ستون‌هایی که صفحه‌ی کامل دارند باز می‌شوند؛ بقیه فعلاً به گزارش مرتبط می‌روند.",
-                     "en": "Four groups, twelve pillars. Pillars with a full page open directly; the others lead to a related report for now."},
-    "enter": {"fa": "ورود به ستون", "en": "Open the pillar"},
+    "pillars_title": {"fa": "حوزه‌های شناخت ایران", "en": "Areas for understanding Iran"},
+    "pillars_lead": {"fa": "حوزه‌ها بر اساس موضوع کنار هم آمده‌اند؛ ترتیبشان فقط برای پیدا کردن راحت‌تر است، نه رتبه‌بندی. حوزه‌هایی که صفحه‌ی کامل دارند باز می‌شوند؛ بقیه فعلاً به گزارش مرتبط می‌روند.",
+                     "en": "Areas are grouped by subject; the order is only there to make them easy to find, not a ranking. Areas with a full page open directly; the others lead to a related report for now."},
+    "enter": {"fa": "ورود به این حوزه", "en": "Open this area"},
     "related": {"fa": "گزارش مرتبط", "en": "Related report"},
     "photo": {"fa": "عکس", "en": "Photo"},
     "compare_title": {"fa": "ایران در مقایسه با جهان", "en": "Iran compared with the world"},
@@ -41,7 +41,7 @@ UI = {
                      "en": "Comparisons of Iran with its region and the world will be added as the data is prepared. A first example: Iran's electricity next to 15 neighbours."},
     "compare_link": {"fa": "صد سال برق در ایران", "en": "A century of electricity in Iran"},
     "updates_title": {"fa": "آخرین به‌روزرسانی‌ها", "en": "Latest updates"},
-    "pillar": {"fa": "ستون", "en": "Pillar"},
+    "pillar": {"fa": "حوزه", "en": "Area"},
     "search_title": {"fa": "جست‌وجو در ایران نویگیتر", "en": "Search Iran Navigator"},
     "search_ph": {"fa": "نام شرکت، صنعت یا موضوع", "en": "Company, industry or topic"},
     "search_btn": {"fa": "جست‌وجو", "en": "Search"},
@@ -115,8 +115,8 @@ a.ng-stat-go { color: var(--g); font-weight: 700; font-size: 0.82rem; }
 .ng-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
 .ng-card:hover .ng-photo img { transform: scale(1.04); }
 .ng-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 31, 34, 0) 55%, rgba(16, 31, 34, 0.72)); pointer-events: none; }
-.ng-num { position: absolute; z-index: 1; inset-inline-start: 14px; bottom: 8px; font: 800 2.6rem/1 var(--en); color: #F2F0E9; direction: ltr; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); }
-body[data-lang="fa"] .ng-num { font-family: var(--fa); }
+.ng-body h3 { display: flex; align-items: center; gap: 10px; }
+.ng-ic { width: 22px; height: 22px; flex: none; color: #192B78; }
 .ng-photo .ng-pill { position: absolute; z-index: 1; inset-inline-end: 12px; top: 12px; }
 .ng-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 14px; flex: 1; }
 .ng-body h3 { font-size: 1.3rem; line-height: 1.45; font-weight: 800; color: #F2F0E9; }
@@ -187,6 +187,19 @@ def t(obj, tag="span"):
 def num(n):
     s = f"{n:02d}"
     return {"fa": s.translate(_FA), "en": s}
+
+
+# one small line icon per area, same stroke and size for all (the order of areas is not a ranking)
+ICON = {1: "M3 18l5-9 4 6 3-4 6 7z M7 6a2 2 0 1 0 0.01 0", 2: "M8 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6z M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M17 11a2.5 2.5 0 1 0 0-5 M16 14c3 0 6 2.2 6 6",
+        3: "M4 20l4-10h8l4 10z M9 10l3-6 3 6", 4: "M13 2L4 14h7l-1 8 9-12h-7z", 5: "M3 17h18 M5 17V9h9l3 4v4 M8 20a2 2 0 1 0 0.01 0 M17 20a2 2 0 1 0 0.01 0",
+        6: "M3 21h18 M5 21V9l7-5 7 5v12 M10 21v-6h4v6", 7: "M4 20V10 M10 20V4 M16 20v-8 M22 20H2", 8: "M3 10l9-6 9 6 M5 10v8 M10 10v8 M14 10v8 M19 10v8 M3 21h18",
+        9: "M3 21V11l6 4V11l6 4V7l6 4v10z", 10: "M12 21V9 M12 9c0-4 3-6 7-6 0 4-3 6-7 6z M12 13c0-3-2-5-6-5 0 3 2 5 6 5z", 11: "M9 3h6v4H9z M5 7h14v14H5z M9 12h6 M9 16h6",
+        12: "M4 21V8l8-5 8 5v13 M9 21v-5a3 3 0 0 1 6 0v5"}
+
+
+def icon(n):
+    d = ICON.get(n, "M4 4h16v16H4z")
+    return f'<svg class="ng-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def keep(s):
@@ -290,8 +303,8 @@ def card(p):
               + keep(f'<a href="{e(ph["url"])}" target="_blank" rel="noopener">{e(ph["author"])}</a>, {e(ph["licence"])}') + "</span>")
     return (f'<article class="ng-card" id="p{p["n"]:02d}" style="--g:{g["color"]}">'
             f'<a class="ng-photo" href="{e(main)}" tabindex="-1" aria-hidden="true">{img(p)}'
-            f'<span class="ng-num">{t(num(p["n"]))}</span>{soon}</a>'
-            f'<div class="ng-body"><h3><a href="{e(main)}">{t(p["name"])}</a></h3><p>{t(p["desc"])}</p>'
+            f'{soon}</a>'
+            f'<div class="ng-body"><h3>{icon(p["n"])}<a href="{e(main)}">{t(p["name"])}</a></h3><p>{t(p["desc"])}</p>'
             f'<div class="ng-links">{"".join(links)}</div><small class="ng-credit">{credit}</small></div></article>')
 
 

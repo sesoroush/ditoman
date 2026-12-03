@@ -26,18 +26,19 @@ import hl  # noqa: E402
 
 BASE = "https://ditoman.com/"
 # posts, calendar and press are filled every day from Persian feeds; they get Arabic when the feeds do
-# index.html and three reports are left out until the strings of the new front and report pages are translated (2 Dec 2026);
-# their Arabic pages stay as they were.
-AR_PAGES = ["learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
+# index.ar.html is the Arabic edition home page made by build_front.edition("ar") (3 Dec 2026).
+AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
 AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
-# AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
+AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 FA = re.compile(r"[؀-ۿ]")
+# pages whose own scripts read the English markup keep it (same list as the English twins: scripts/static_en_skip.json)
+SKIP_DROP = set(json.loads((ROOT / "scripts" / "static_en_skip.json").read_text(encoding="utf-8")))
 HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 ATTRS = ("alt", "title", "aria-label", "placeholder", "data-fa", "data-fa-label", "data-kicker")
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n  '
         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />\n  '
-        '<link rel="stylesheet" href="ar.css?v=20261121a" />')
+        '<link rel="stylesheet" href="ar.css?v=20261203a" />')
 
 D = {}
 for f in sorted((ROOT / "data" / "i18n" / "src").glob("ar-*.json")):
@@ -84,7 +85,7 @@ def tr_text(m, where):
 
 def translate_body(s, name):
     # split off script/style blocks, translate text between tags elsewhere
-    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", s, flags=re.S | re.I)
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<!--i18n:keep-->.*?<!--/i18n:keep-->)", s, flags=re.S | re.I)
     for i in range(0, len(parts), 2):
         seg = parts[i]
         seg = re.sub(r"(?<=>)[^<>]+(?=<)", lambda m: tr_text(m, name), seg)
@@ -114,6 +115,54 @@ def put_hreflang(src, name):
     return hl.put(src, name)
 
 
+def drop_english(s):
+    """The hidden English copy out of an Arabic page (3 Dec 2026): elements marked lang="en" go, and #en-content
+    stays as an empty element because page scripts still look it up. Story-card category labels and the
+    language buttons stay. Search engines then see one language on the page."""
+    import build_en_pages as E
+    body0 = s.index("<body")
+    head, body = s[:body0], s[body0:]
+    keep = []
+    body = re.sub(r"<(script|style)\b.*?</\1>|<!--i18n:keep-->.*?<!--/i18n:keep-->",
+                  lambda m: keep.append(m.group(0)) or f"<!--ARKEEP{len(keep) - 1}-->", body, flags=re.S | re.I)
+    open_tag = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
+    out, pos = [], 0
+    while True:
+        m = None
+        for cand in open_tag.finditer(body, pos):
+            tg, at = cand.group(1).lower(), cand.group(2)
+            if tg in ("body", "html") or "lang-btn" in at or "co-cat" in at:
+                continue
+            if re.search(r'\blang="en"', at) or re.search(r'\bid="en-content"', at):
+                m = cand
+                break
+        if not m:
+            out.append(body[pos:])
+            break
+        tag, attrs = m.group(1), m.group(2)
+        out.append(body[pos:m.start()])
+        if tag.lower() in E.VOID or m.group(0).endswith("/>"):
+            pos = m.end()
+            continue
+        end = E._end_of(body, m.start(), tag)
+        if end < 0:
+            out.append(m.group(0))
+            pos = m.end()
+            continue
+        if re.search(r'\bid="en-content"', attrs):
+            out.append(m.group(0) + f"</{tag}>")
+        else:
+            # an empty, hidden element of the same kind stays in its place: sibling rules in the stylesheets
+            # (p + p spacing) and lang.js's pairing of an unlabelled element with the Persian line after it
+            # (which would otherwise hide the lesson cover) see the same structure as before
+            t = "div" if re.fullmatch(r"h[1-6]", tag.lower()) else tag
+            out.append(f'<{t} lang="en" hidden></{t}>')
+        pos = end
+    body = "".join(out)
+    body = re.sub(r"<!--ARKEEP(\d+)-->", lambda m: keep[int(m.group(1))], body)
+    return head + body
+
+
 def make_ar(src, name):
     s = src
     s = re.sub(r"<html[^>]*>", '<html lang="ar" dir="rtl" data-lang="fa" data-lang-lock="fa" data-site-lang="ar">', s, count=1)
@@ -126,6 +175,12 @@ def make_ar(src, name):
     s = put_hreflang(s, name)
     s = build_lang_pages_light(s)
     s = translate_body(s, name)
+    if name not in SKIP_DROP:
+        had_h1 = "<h1" in s
+        s = drop_english(s)
+        if had_h1 and "<h1" not in s:
+            # the page title was the (now removed) English line; its Arabic line becomes the H1 (styled in ar.css)
+            s = re.sub(r'<p class="hero-fa"([^>]*)>(.*?)</p>', r'<h1 class="hero-fa"\1>\2</h1>', s, count=1, flags=re.S)
 
     def link(m):
         target, rest = m.group(2), m.group(3) or ""
@@ -140,6 +195,9 @@ def make_ar(src, name):
         return f"social/{folder}/{new}.webp" if (ROOT / "social" / folder / f"{new}.webp").exists() else m.group(0)
     s = re.sub(r'social/([^/"\s]+)/(card|thumb|post)\.webp', cover, s)
     s = re.sub(r'(href=)"(\./?)"', lambda m: 'href="index.ar.html"', s)
+    # month names that page scripts write later (prices chart): Arabic spelling of the Iranian months
+    s = s.replace('["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"]',
+                  '["فروردين","أرديبهشت","خرداد","تير","مرداد","شهريور","مهر","آبان","آذر","دي","بهمن","إسفند"]')
     if "ar.css" not in s:
         s = s.replace("</head>", "  " + FONT + "\n</head>", 1)
     if 'src="ar.js' not in s:
@@ -150,7 +208,11 @@ def make_ar(src, name):
 def main():
     for name in AR_PAGES:
         p = ROOT / name
-        src = strip(p.read_text(encoding="utf-8"))
+        if name == "index.html":   # the Arabic edition home page (see build_front.edition)
+            import build_front
+            src = strip(build_front.edition("ar"))
+        else:
+            src = strip(p.read_text(encoding="utf-8"))
         (ROOT / ar_name(name)).write_text(make_ar(src, name), encoding="utf-8")
         for twin in (p, ROOT / (name[:-5] + ".en.html")):
             if twin.exists():

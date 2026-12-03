@@ -102,7 +102,7 @@
         var big = r.w > 120 && r.h > 76, mid = r.w > 54 && r.h > 34;
         t.style.cssText = "inset-inline-start:" + (r.x + gap / 2) + "px;top:" + (r.y + gap / 2) + "px;width:" + Math.max(r.w - gap, 1) + "px;height:" + Math.max(r.h - gap, 1) +
           "px;--k:" + (0.62 - Math.min(i, 12) * 0.035);
-        t.setAttribute("aria-label", c.fa + " · " + c.en);
+        t.setAttribute("aria-label", (document.documentElement.lang || "fa") === "fa" ? c.fa + " · " + c.en : c.en);
         t.innerHTML = mid ? "<b>" + both({ fa: c.sym, en: c.short }) + "</b>" + (big ? '<span class="nm">' + both({ fa: c.fa, en: c.en }) + '</span><span class="vl">' + both(c.val || D.pending) + "</span>" : "") : "";
         t.addEventListener("click", function () { open(c); });
         box.appendChild(t);

@@ -115,7 +115,10 @@ def company_meta():
         tag = c.get("tagline") or {}
         out[f.stem + ".html"] = {
             "fa": {"title": f"{n['fa']}: معرفی، آمار و تاریخچه | {FA_BRAND}", "desc": trim(tag.get("fa", "")) if tag.get("fa") else ""},
-            "en": {"title": f"{n.get('en') or n['fa']}: Company Profile, Facts and History | Ditoman", "desc": trim(tag.get("en", "")) if tag.get("en") else ""},
+            # a one-line tagline is too short for a search snippet; the English summary is used when it is (3 Dec 2026)
+            "en": {"title": f"{n.get('en') or n['fa']}: Company Profile, Facts and History | Ditoman",
+                   "desc": trim((c.get("summary") or {}).get("en", "")) if len(tag.get("en", "")) < 50 and (c.get("summary") or {}).get("en")
+                   else (trim(tag.get("en", "")) if tag.get("en") else "")},
         }
     return out
 
@@ -181,7 +184,8 @@ class _AllBut:
 
 
 STATIC_EN = _AllBut()
-ARIA_EN = {"دیتومان": "Ditoman", "بخش‌ها": "Sections"}
+ARIA_EN = {"دیتومان": "Ditoman", "بخش‌ها": "Sections", "نقل‌قول": "Quote", "Ditoman | دیتومان": "Ditoman",
+           "گزارش ویژه": "Featured report", "دسته‌ها": "Categories"}
 
 
 def _end_of(s, start, tag):
@@ -268,6 +272,10 @@ def static_english(s):
             return mm.group(0)
         v = ARIA_EN.get(v) or re.sub(r"\s*\|?\s*[؀-ۿ][؀-ۿ\s‌]*", "", v).strip() or "Ditoman"
         return mm.group(1) + html.escape(v) + '"'
+    # an element that carries its own English label (data-en-label) gets that one
+    body = re.sub(r'<[a-zA-Z0-9]+\b[^>]*\bdata-en-label="[^"]*"[^>]*>',
+                  lambda t: re.sub(r'aria-label="[^"]*"', lambda _: 'aria-label="' + re.search(r'data-en-label="([^"]*)"', t.group(0)).group(1) + '"', t.group(0), count=1),
+                  body)
     body = re.sub(r'(aria-label=")([^"]*)"', aria, body)
     body = re.sub(r"<!--KEEP(\d+)-->", lambda m: scripts[int(m.group(1))], body)
     return head + body
@@ -315,6 +323,38 @@ def put_hreflang(src, name):
     return src.replace("</head>", "  " + block + "\n</head>", 1)
 
 
+def english_labels(s):
+    """aria-labels on every English twin (3 Dec 2026): an element's own data-en-label, a known label,
+    or the Latin half of a two-language label ("فارسی · English", "English | فارسی").
+    Labels with no English form are left for lang.js, which swaps data-en-label at run time."""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", s, flags=re.S | re.I)
+
+    def tag(t):
+        own = re.search(r'data-en-label="([^"]*)"', t.group(0))
+
+        def lab(m):
+            v = html.unescape(m.group(1))
+            if not FA.search(v):
+                return m.group(0)
+            if own:
+                return f'aria-label="{own.group(1)}"'
+            if v in ARIA_EN:
+                return f'aria-label="{html.escape(ARIA_EN[v])}"'
+            halves = [h.strip() for h in re.split(r"\s[·|]\s", v)]
+            latin = [h for h in halves if h and not FA.search(h)]
+            if len(halves) > 1 and latin:
+                return f'aria-label="{html.escape(latin[0])}"'
+            return m.group(0)
+        return re.sub(r'aria-label="([^"]*)"', lab, t.group(0), count=1)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"<[a-zA-Z][a-zA-Z0-9]*\b[^>]*\baria-label=\"[^\"]*\"[^>]*>", tag, parts[i])
+        # images that carry their English description in data-en-alt
+        parts[i] = re.sub(r"<img\b[^>]*\bdata-en-alt=\"[^\"]*\"[^>]*>",
+                          lambda t: re.sub(r'\balt="[^"]*"', lambda _: 'alt="' + re.search(r'data-en-alt="([^"]*)"', t.group(0)).group(1) + '"', t.group(0), count=1),
+                          parts[i])
+    return "".join(parts)
+
+
 def make_en(src, name, names, static=True):
     old, _, en_title = titles(src, name)
     if not any(not FA.search(x) and "ditoman" not in x.lower() for x in old.split("|") if x.strip()):
@@ -330,7 +370,8 @@ def make_en(src, name, names, static=True):
     # language of the document
     s = re.sub(r"<html[^>]*>", '<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">', s, count=1)
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_title, quote=False)}</title>", s, count=1, flags=re.S)
-    desc = EN_DESC.get(name) or en_description(src)
+    xd = re.search(r'<meta name="x-desc-en" content="([^"]*)"', src)   # pages made by build_front.shell
+    desc = EN_DESC.get(name) or (html.unescape(xd.group(1)) if xd else "") or en_description(src)
     if not desc:
         # the Persian page now carries a Persian description: keep the English one the twin already has
         twin = ROOT / en_name(name)
@@ -348,6 +389,7 @@ def make_en(src, name, names, static=True):
     s = re.sub(r'<meta property="og:locale" content="[^"]*"', '<meta property="og:locale" content="en_US"', s, count=1)
     if static and name in STATIC_EN:
         s = static_english(s)
+    s = english_labels(s)
     own = BASE + en_name(name)
     s = re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{own}"', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*"', f'<meta property="og:url" content="{own}"', s, count=1)

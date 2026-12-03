@@ -111,7 +111,7 @@ a.gd-t:hover { color: #192B78 !important; }
 .gd-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; }
 .gd-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .gd-num { display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; background: #fff; border: 1px solid #e2d5c5; border-radius: 6px; color: #090909 !important; text-decoration: none; }
-.gd-num b { font: 600 1.25rem "Poppins", sans-serif; direction: ltr; } .gd-num span { font-size: 0.88rem; color: #3b332c; }
+.gd-num b { font: 600 1.25rem "Poppins", sans-serif; direction: ltr; } .gd-num span { font-size: 0.88rem; color: #3b332c; min-width: 0; overflow-wrap: anywhere; }
 .gd-num:hover { border-color: #090909; }
 .gd-fine { font-size: 0.82rem; color: #5c5248; margin-top: 8px; line-height: 1.8; }
 .gd-ag { list-style: none; padding: 0; margin: 0; }
@@ -236,7 +236,8 @@ def landing():
       <p class="gd-note">{DISCLAIMER}</p>
     </div>"""
     return F.shell("guides.html", "راهنمای زندگی و کسب‌وکار | دیتومان", "Practical Life & Business Guides | Ditoman",
-                   "راهنمای قدم‌به‌قدم کارهای مهم زندگی و کسب‌وکار در ایران: ملک، خودرو، چک، شکایت، ثبت شرکت، مجوز، بیمه، مالیات و مواجهه با حوادث.", CSS + body, active="learn")
+                   "راهنمای قدم‌به‌قدم کارهای مهم زندگی و کسب‌وکار در ایران: ملک، خودرو، چک، شکایت، ثبت شرکت، مجوز، بیمه، مالیات و مواجهه با حوادث.", CSS + body, active="learn",
+                   desc_en="Step-by-step guides to everyday life and business in Iran: property, cars, cheques, complaints, companies, licences, insurance, tax and emergencies.")
 
 
 def category(c):
@@ -264,7 +265,8 @@ def category(c):
       <p class="gd-note">{DISCLAIMER}</p>
     </div>"""
     return F.shell(pg(c), f'{c["fa"]} | راهنمای زندگی و کسب‌وکار | دیتومان', f'{c["en"]} | Life & Business Guides | Ditoman',
-                   f'{c["fa"]}: {c["desc"]["fa"]}؛ راهنمای قدم‌به‌قدم دیتومان.', CSS + body, active="learn")
+                   f'{c["fa"]}: {c["desc"]["fa"]}؛ راهنمای قدم‌به‌قدم دیتومان.', CSS + body, active="learn",
+                   desc_en=f'{c["en"]}: {c["desc"]["en"]}. Step-by-step guides from Ditoman.')
 
 
 CASES = [
@@ -333,7 +335,8 @@ def emergency():
       <button class="em-exit" type="button" onclick="location.replace('https://www.google.com/')">{t("خروج سریع", "Quick exit")}</button>
     </div>"""
     return F.shell("guides-emergency.html", "اتفاقی افتاده؛ چه کار کنم؟ | دیتومان", "Something happened: what do I do? | Ditoman",
-                   "اقدام‌های فوری و شماره‌های ضروری برای سرقت، تصادف، درگیری، تهدید، خسارت ملکی، کلاهبرداری و اختلاف کسب‌وکار در ایران.", CSS + body, active="learn")
+                   "اقدام‌های فوری و شماره‌های ضروری برای سرقت، تصادف، درگیری، تهدید، خسارت ملکی، کلاهبرداری و اختلاف کسب‌وکار در ایران.", CSS + body, active="learn",
+                   desc_en="First steps and emergency numbers in Iran for theft, accidents, assault, threats, property damage, fraud and business disputes.")
 
 
 def guide(slug):
@@ -383,7 +386,7 @@ def guide(slug):
       </div>
       <p class="gd-note">{DISCLAIMER}</p>
     </div>"""
-    return F.shell(f"{slug}.html", f'{g["title"]["fa"]} | دیتومان', f'{g["title"]["en"]} | Ditoman', g["short"]["fa"][:155], CSS + body, active="learn")
+    return F.shell(f"{slug}.html", f'{g["title"]["fa"]} | دیتومان', f'{g["title"]["en"]} | Ditoman', g["short"]["fa"][:155], CSS + body, active="learn", desc_en=g["short"]["en"][:155])
 
 
 LEARN_START, LEARN_END = "<!-- guides:start -->", "<!-- guides:end -->"
@@ -392,7 +395,7 @@ LEARN_START, LEARN_END = "<!-- guides:start -->", "<!-- guides:end -->"
 def learn_block():
     """Two paths on learn.html: the existing lessons (unchanged) and the new guides."""
     return f"""{LEARN_START}
-<section class="gd-paths" aria-label="paths">
+<section class="gd-paths" aria-label="Learning paths">
   <div class="wrap">
     <a class="gd-path" href="#topics"><b>{t("سواد مالی و کریپتو", "Money and crypto literacy")}</b><span>{t("۳۰ درس کوتاه با آزمونک", "30 short lessons with quizzes")}</span></a>
     <a class="gd-path" href="guides.html"><b>{t("راهنمای زندگی و کسب‌وکار", "Life & business guides")}</b><span>{t("ملک، خودرو، چک، شکایت، مجوز، حوادث؛ قدم‌به‌قدم", "Property, cars, cheques, complaints, licences, emergencies; step by step")}</span></a>

@@ -22,7 +22,9 @@ for p in sorted(ROOT.glob("*.html")):
         warn.append((p.name, "an English part in the Persian title: " + title))
     elif lang in ("en", "tr", "pt", "es", "fr", "de") and FA.search(title):
         warn.append((p.name, "Persian in the title: " + title))
-    if not re.search(r'<meta\s+name="description"\s+content="[^"]{30,}"', s):
+    dm = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s)
+    # Chinese characters carry about two Latin characters of meaning each, so they count double here
+    if not dm or len(dm.group(1)) + len(re.findall(r"[\u4e00-\u9fff]", dm.group(1))) < 30:
         warn.append((p.name, "no description (or shorter than 30 characters)"))
     if 'rel="canonical"' not in s:
         warn.append((p.name, "no canonical"))

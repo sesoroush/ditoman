@@ -24,7 +24,7 @@ import build_front as F  # noqa: E402
 F.LIVE = True
 import build_articles as A  # noqa: E402
 
-VERSION = "20261202s"
+VERSION = "20261203a"
 START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
 LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
 BOOST = "body[data-sk]:not(#_)"
@@ -145,8 +145,17 @@ def fix(path, desk):
             s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-sk="{kind}">', s, count=1)
         act = active_for(path.name, orig, desk)
         s = re.sub(r"<footer(?: class=\"fo\")?>.*?</footer>", lambda m: F.footer_o(), s, count=1, flags=re.S)
-        s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)
     s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), act), s, count=1, flags=re.S)
+    s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)   # every page fetches the current skin
+    # Every Persian page says it reads right to left (screen readers, search engines, the order of the
+    # footer columns and the start of the scrolling menu). English twins and other languages set their own.
+    # Checked 3 Dec 2026 on the older report/lesson/book template: text blocks keep their place; only the
+    # footer, the menu strip and the lesson stat boxes change, to the Persian reading order.
+    # an English page title followed by its Persian line (learn, prices, posts, calendar, press, world):
+    # mark it English in the markup, as lang.js does on load, so the first paint does not jump (CLS)
+    s = re.sub(r'<h1>((?:(?!</h1>).)*</h1>\s*<p class="hero-fa")', r'<h1 lang="en" class="lang-en">\1', s, flags=re.S)
+    if re.search(r'<html lang="fa">', s):
+        s = s.replace('<html lang="fa">', '<html lang="fa" dir="rtl">', 1)
     if "menu.js" not in s:
         s = s.replace("</body>", '<script src="menu.js?v=20261107" defer></script>\n</body>', 1)
     if s != orig:
