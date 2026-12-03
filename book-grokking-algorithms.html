@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Grokking Algorithms | خلاصه کتاب الگوریتم‌ها به زبان ساده | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Grokking Algorithms نوشته‌ی آدیتیا بهارگاوا (۲۰۱۶، ویرایش دوم ۲۰۲۴): جست‌وجوی دودویی، بازگشت، جدول هش، گراف و ده درس به زبان ساده. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-grokking-algorithms.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-grokking-algorithms.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-grokking-algorithms.html" />
+  <!-- hreflang:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-grokking-algorithms/card.webp" srcset="social/book-grokking-algorithms/card.webp 900w, social/book-grokking-algorithms/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Grokking Algorithms" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-grokking-algorithms/en-card.webp" srcset="social/book-grokking-algorithms/en-card.webp 900w, social/book-grokking-algorithms/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Grokking Algorithms" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «الگوریتم‌ها به زبان ساده»؛ ده درس برای حل گام‌به‌گام مسئله</h1>
+<h1 lang="en">Book summary: Grokking Algorithms, ten lessons for solving problems step by step</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">راهنمای مصور آدیتیا بهارگاوا برای برنامه‌نویسان و آدم‌های کنجکاو: جست‌وجوی دودویی، بازگشت، جدول هش، گراف، درخت و برنامه‌ریزی پویا؛ با زبان ساده و مثال روزمره.</p>
+<p class="subtitle" lang="en">Aditya Bhargava's illustrated guide for programmers and curious people: binary search, recursion, hash tables, graphs, trees and dynamic programming, in plain language with everyday examples.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۶</b><b lang="en">2016</b><span lang="fa">چاپ نخست</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">۲۰۲۴</b><b lang="en">2024</b><span lang="fa">ویرایش دوم، ۳۲۰ صفحه</span><span lang="en">second edition, 320 pages</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People</td></tr><tr><td>ترجمه‌ی عنوان</td><td>الگوریتم‌ها به زبان ساده؛ راهنمای مصور برای برنامه‌نویسان و دیگر آدم‌های کنجکاو</td></tr><tr><td>نویسنده</td><td>آدیتیا بهارگاوا، مهندس نرم‌افزار با پیشینه‌ی علوم کامپیوتر و هنرهای زیبا</td></tr><tr><td>ناشر</td><td>Manning</td></tr><tr><td>چاپ نخست</td><td>۲۰۱۶، ۲۵۶ صفحه</td></tr><tr><td>تازه‌ترین ویرایش</td><td>ویرایش دوم، ۲۰۲۴، ۳۲۰ صفحه، با پیش‌گفتار دنیل زینگارو</td></tr><tr><td>موضوع</td><td>الگوریتم‌های پایه‌ی برنامه‌نویسی، با بیش از ۴۰۰ تصویر و نمونه‌کد پایتون</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> الگوریتم چیز ترسناکی نیست؛ دستور کاری روشن برای حل یک مسئله است و با تصویر و مثال روزمره هر کسی می‌تواند آن را بفهمد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌ی ناشر برای هر دو ویرایش، فهرست کامل فصل‌ها و بخش‌های ویرایش دوم و سابقه‌ی کتاب‌فروشی‌هاست. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>بیشتر کتاب‌های الگوریتم با اثبات و فرمول شروع می‌شوند و خیلی‌ها همان فصل اول کتاب را می‌بندند. این کتاب راه دیگری رفته است: هر ایده را اول با نقاشی و یک مثال ساده نشان می‌دهد و بعد سراغ کد می‌رود.</p>
+<p>ناشر می‌گوید کتاب بیش از ۴۰۰ تصویر دارد و برای خواندنش ریاضی پیشرفته یا مهارت بالای برنامه‌نویسی لازم نیست. نمونه‌کدها به زبان پایتون است.</p>
+<p>ویرایش دوم در سال ۲۰۲۴ منتشر شد. دو فصل تازه درباره‌ی درخت‌ها دارد، کدها به پایتون ۳ به‌روز شده و پیوستی درباره‌ی مسئله‌های بسیار سخت به آن اضافه شده است.</p>
+<p>سراغش رفتیم چون فهمیدن الگوریتم فقط کار برنامه‌نویس نیست. موتور جست‌وجو، نقشه‌ی مسیریاب، پیشنهاد فیلم و حتی بلاکچین، همه روی همین چند ایده‌ی پایه ساخته شده‌اند.</p>
+<h3><span class="check-number">3.</span> ده درس برای حل گام‌به‌گام مسئله</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی فهرست و معرفی کتاب است، نه نقل مستقیم از آن. مثال‌ها از ماست.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. هر بار نصف کن</strong></p>
+<p>کتاب با جست‌وجوی دودویی شروع می‌شود. فرض کنیم در دفترچه‌ای مرتب، دنبال یک نام هستیم. می‌شود از صفحه‌ی اول یکی‌یکی جلو رفت. راه بهتر این است که وسط دفتر را باز کنیم و هر بار نیمه‌ای را که نام در آن نیست کنار بگذاریم.</p>
+<p>با این روش، در فهرستی با یک میلیارد نام، حدود ۳۰ گام کافی است.</p>
+<p><strong>نکته‌ی درس:</strong> شرطش مرتب بودن داده است. نظم، سرعت می‌آورد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. سرعت را با رشد بسنج، نه با ثانیه</strong></p>
+<p>دومین ایده‌ی فصل اول نماد O بزرگ است. این نماد نمی‌گوید یک برنامه چند ثانیه طول می‌کشد. می‌گوید وقتی داده ده برابر شود، کار چند برابر می‌شود.</p>
+<p>روشی که با داده‌ی کم خوب کار می‌کند، ممکن است با داده‌ی زیاد از کار بیفتد.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از انتخاب هر روش بپرسیم: اگر کار صد برابر بزرگ شد، باز هم جواب می‌دهد؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. داده را کجا و چطور بچینیم</strong></p>
+<p>کتاب آرایه و فهرست پیوندی را کنار هم می‌گذارد. آرایه مثل صندلی‌های شماره‌دار سینماست: رسیدن به هر صندلی فوری است، اما جا دادن یک نفر در وسط ردیف سخت است. فهرست پیوندی مثل گنج‌یابی است: هر برگه نشانی برگه‌ی بعد را دارد. اضافه کردن آسان است و پیدا کردن کُند.</p>
+<p><strong>نکته‌ی درس:</strong> ساختار بهترِ مطلق نداریم. باید دید کدام کار را بیشتر انجام می‌دهیم: خواندن یا اضافه کردن.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. مسئله‌ی بزرگ را به نسخه‌ی کوچکِ خودش بسپار</strong></p>
+<p>فصل بازگشت می‌گوید یک تابع می‌تواند خودش را صدا بزند؛ مثل باز کردن جعبه‌ای که درونش جعبه‌ی کوچک‌تری است. فقط دو چیز لازم است: حالتی که کار در آن تمام می‌شود و گامی که مسئله را کوچک‌تر می‌کند.</p>
+<p>فصل بعد همین ایده را به «تقسیم و حل» و مرتب‌سازی سریع می‌رساند.</p>
+<p><strong>نکته‌ی درس:</strong> اگر کاری زیادی بزرگ به نظر می‌آید، دنبال کوچک‌ترین نسخه‌ی آن بگردیم که بلدیم حلش کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. جدول هش؛ پیدا کردنِ بی‌جست‌وجو</strong></p>
+<p>جدول هش مثل دفتر قیمتی است که فروشنده از حفظ است: نام کالا را می‌گویی و قیمت را فوری می‌شنوی. تابع هش از روی نام، جای داده را حساب می‌کند.</p>
+<p>کتاب کاربردها، برخورد دو داده در یک خانه و اثر آن بر سرعت را هم توضیح می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> بخش بزرگی از سرعت نرم‌افزارهای امروز، از همین ایده‌ی ساده می‌آید.</p>
+<p style="color:#9fb6b9">در دیتومان: واژه‌ی «هش» در بلاکچین هم می‌آید، با کاربردی متفاوت: <a href="lesson01.html" style="color:#57D9C7">بلاکچین چیست؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. دنیا را شبکه ببین</strong></p>
+<p>گراف یعنی چند نقطه و خط‌هایی میان آن‌ها: دوستان و آشنایان، شهرها و جاده‌ها، حساب‌ها و تراکنش‌ها. جست‌وجوی سطح‌به‌سطح از نزدیک‌ترین همسایه‌ها شروع می‌کند و کوتاه‌ترین مسیر را از نظر تعداد گام پیدا می‌کند.</p>
+<p>وقتی خط‌ها وزن دارند، مثل زمان یا هزینه، کتاب سراغ الگوریتم دایکسترا می‌رود. ویرایش دوم درخت‌ها را هم اضافه کرده است؛ از جمله درخت‌های متوازن که پایگاه‌های داده با آن‌ها سریع می‌مانند.</p>
+<p><strong>نکته‌ی درس:</strong> خیلی از مسئله‌ها وقتی به شکل شبکه کشیده شوند، نیمه‌حل شده‌اند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson16.html" style="color:#57D9C7">آدرس، شبکه، کارمزد: یک تراکنش کریپتویی چطور کار می‌کند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. جوابِ خوب و سریع، گاهی بهتر از جوابِ کامل</strong></p>
+<p>الگوریتم حریصانه در هر گام بهترین انتخابِ همان لحظه را برمی‌دارد. همیشه به بهترین جواب نمی‌رسد، اما سریع است و اغلب به جواب خوبی می‌رسد.</p>
+<p>کتاب با چند مسئله‌ی معروف، مثل چیدن برنامه‌ی کلاس‌ها و پوشش دادن مجموعه‌ها، نشان می‌دهد کجا این روش کافی است.</p>
+<p><strong>نکته‌ی درس:</strong> در کار واقعی، جواب خوبِ امروز اغلب از جواب بی‌نقصی که هرگز نمی‌رسد باارزش‌تر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. جواب‌های کوچک را نگه دار</strong></p>
+<p>برنامه‌ریزی پویا مسئله را به زیرمسئله‌ها می‌شکند، جواب هر کدام را در یک جدول می‌نویسد و دوباره از آن استفاده می‌کند. مثال کتاب مسئله‌ی کوله‌پشتی است: با ظرفیت محدود، چه چیزهایی برداریم که بیشترین ارزش را داشته باشد؟</p>
+<p><strong>نکته‌ی درس:</strong> کاری را که یک بار حساب کرده‌ایم، دوباره حساب نکنیم. این در بودجه‌ی خانه هم درست است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson22.html" style="color:#57D9C7">پول ماهانه‌ام کجا می‌رود؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. بعضی مسئله‌ها واقعاً سخت‌اند</strong></p>
+<p>پیوست ویرایش دوم درباره‌ی مسئله‌هایی است که درستیِ یک جواب را می‌شود زود وارسی کرد، اما برای پیدا کردن بهترین جواب هنوز راه سریعی شناخته نشده است.</p>
+<p>شناختن این مسئله‌ها مهارت است. کسی که آن‌ها را بشناسد، وقتش را صرف جست‌وجوی جواب کامل نمی‌کند و سراغ تقریبِ خوب می‌رود.</p>
+<p><strong>نکته‌ی درس:</strong> دانستن اینکه کجا نباید دنبال کمال بود، نیمی از تجربه است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. از شباهت تا یادگیری ماشین</strong></p>
+<p>فصل «نزدیک‌ترین همسایه‌ها» با یک مثال ساده شروع می‌شود: این میوه پرتقال است یا گریپ‌فروت؟ به چند نمونه‌ی شبیه‌تر نگاه کن. همین ایده پایه‌ی سامانه‌های پیشنهاددهنده است و کتاب از آن پلی به یادگیری ماشین می‌زند.</p>
+<p>فصل آخر فهرستی از قدم‌های بعدی می‌دهد؛ از فیلتر بلوم تا تبادل کلید در ارتباط امن وب.</p>
+<p><strong>نکته‌ی درس:</strong> این کتاب در است، نه مقصد. بعد از آن، راه‌های زیادی باز می‌شود.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<h3><span class="check-number">4.</span> هر ایده به زبان روزمره</h3>
+<div class="tw"><table><tr><th>ایده</th><th>مثال روزمره</th><th>کجا به کار می‌آید</th></tr><tr><td>جست‌وجوی دودویی</td><td>باز کردن دفتر از وسط</td><td>جست‌وجو در داده‌ی مرتب</td></tr><tr><td>O بزرگ</td><td>اگر مهمان ده برابر شود، کار چند برابر می‌شود؟</td><td>مقایسه‌ی روش‌ها</td></tr><tr><td>بازگشت</td><td>جعبه در جعبه</td><td>شکستن مسئله‌ی بزرگ</td></tr><tr><td>جدول هش</td><td>دفتر قیمتِ از حفظ</td><td>پیدا کردن فوری</td></tr><tr><td>گراف</td><td>نقشه‌ی شهرها و جاده‌ها</td><td>مسیریابی و شبکه‌ها</td></tr><tr><td>حریصانه</td><td>بهترین انتخابِ همین لحظه</td><td>جواب سریع و قابل‌قبول</td></tr><tr><td>برنامه‌ریزی پویا</td><td>جدولِ جواب‌های قبلی</td><td>بهینه‌سازی با منابع محدود</td></tr><tr><td>نزدیک‌ترین همسایه</td><td>شبیه چه کسانی هستی؟</td><td>پیشنهاد و دسته‌بندی</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>اول، مهارت. برنامه‌نویسی از مهارت‌هایی است که بازار جهانی می‌خرد و از هر جای دنیا می‌شود با آن کار کرد. الگوریتم‌های پایه بخش ثابت این مهارت‌اند. ناشر هم کتاب را برای آمادگی مصاحبه‌های فنی معرفی می‌کند.</p>
+<p>دوم، طرز فکر. حتی اگر هیچ‌وقت کد ننویسیم، این پرسش‌ها به کار کسب‌وکار می‌آید: اگر مشتری ده برابر شود، روش امروز ما جواب می‌دهد؟ کدام کار را بارها از نو انجام می‌دهیم که می‌شد یک بار انجام داد و نگه داشت؟</p>
+<p>سوم، فهم دنیای دیجیتال. کیف پول، صرافی، بانکداری همراه و بلاکچین روی همین ساختارها کار می‌کنند. کسی که آن‌ها را بشناسد، با ابزارهای مالی تازه آگاهانه‌تر روبه‌رو می‌شود.</p>
+<p>و چهارم، شیوه‌ی یادگیری. کتاب نشان می‌دهد موضوع سخت را می‌شود با تصویر و مثال کوچک شروع کرد. این روش را برای هر مهارت تازه‌ای می‌توان به کار برد. با هم دنبال می‌کنیم.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>مقدمه است، نه مرجع:</strong> کتاب آگاهانه اثبات‌ها و ریاضی را کنار گذاشته است. برای درس دانشگاهی یا کار پژوهشی، بعد از آن یک کتاب درسی کامل لازم است</li>
+</ul>
+<ul>
+<li><strong>پوشش گزینشی:</strong> با ۳۲۰ صفحه، بسیاری از الگوریتم‌ها فقط در فصل «قدم بعدی» نام برده شده‌اند، نه اینکه آموزش داده شوند</li>
+</ul>
+<ul>
+<li><strong>فقط پایتون:</strong> نمونه‌کدها به یک زبان است. خواننده‌ای که با زبان دیگری کار می‌کند باید خودش آن‌ها را برگرداند</li>
+</ul>
+<ul>
+<li><strong>تفاوت دو ویرایش:</strong> چاپ ۲۰۱۶ فصل‌های درخت را ندارد و کدهایش قدیمی‌تر است. اگر انتخاب با ماست، ویرایش ۲۰۲۴ را بخوانیم</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> در منابعی که دیدیم فقط معرفی ناشر و ستایش‌های پشت جلد بود و نقد مستقل جدی پیدا نکردیم. نکته‌های بالا ارزیابی خود ما از فهرست و معرفی کتاب است. شمار «بیش از صد هزار خواننده» هم گفته‌ی ناشر درباره‌ی ویرایش اول است</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که تازه برنامه‌نویسی را شروع کرده و از کتاب‌های سنگین الگوریتم دلسرد شده است</li>
+</ul>
+<ul>
+<li>برنامه‌نویس خودآموخته‌ای که می‌خواهد پایه‌هایش را محکم کند یا برای مصاحبه‌ی فنی آماده شود</li>
+</ul>
+<ul>
+<li>مدیر، تحلیلگر یا آدم کنجکاوی که می‌خواهد بداند نرم‌افزارهای دوروبرش چطور فکر می‌کنند</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب نشان می‌دهد پشت نرم‌افزارهای بزرگ چند ایده‌ی ساده ایستاده است: نصف کردن، شکستن مسئله، نگه داشتن جواب و دیدن دنیا به شکل شبکه. یاد گرفتنشان استعداد ویژه نمی‌خواهد؛ حوصله و مثال خوب می‌خواهد.</p>
+<p><strong>پرسش پایانی:</strong> کدام کار تکراری در روز تو هست که اگر یک بار برایش «دستور کار» بنویسی، وقتت آزاد می‌شود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson01.html">بلاکچین چیست؟</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-computer-networking.html">خلاصه کتاب «شبکه‌های کامپیوتری»</a></li><li><a href="book-how-not-to-be-wrong.html">خلاصه کتاب «چگونه اشتباه نکنیم»</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People</td></tr><tr><td>Author</td><td>Aditya Y. Bhargava, a software engineer with a background in computer science and fine arts</td></tr><tr><td>Publisher</td><td>Manning</td></tr><tr><td>First edition</td><td>2016, 256 pages</td></tr><tr><td>Latest edition</td><td>Second edition, 2024, 320 pages, with a foreword by Daniel Zingaro</td></tr><tr><td>Subject</td><td>The basic algorithms of programming, with more than 400 illustrations and code samples in Python</td></tr></table></div>
+<p><strong>The idea in one line:</strong> An algorithm is nothing to fear; it is a clear set of steps for solving a problem, and with pictures and everyday examples anyone can understand it.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's pages for both editions, the full list of chapters and sections of the second edition and bookshop records. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Most algorithm books open with proofs and formulas, and many readers close them in chapter one. This book takes another road: it shows each idea first with a drawing and a simple example, and only then turns to code.</p>
+<p>The publisher says the book has more than 400 illustrations and needs no advanced maths or programming skill. The code samples are in Python.</p>
+<p>The second edition came out in 2024. It adds two chapters on trees, updates the code to Python 3 and adds an appendix on very hard problems.</p>
+<p>We picked it because understanding algorithms is not only a programmer's business. Search engines, route planners, film recommendations and even blockchains are built on the same few basic ideas.</p>
+<h3><span class="check-number">3.</span> Ten lessons for solving problems step by step</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's contents and description, not quotations from it. The examples are ours.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Halve it every time</strong></p>
+<p>The book starts with binary search. Suppose we are looking for a name in a sorted notebook. We could go page by page from the start. The better way is to open the middle and each time discard the half the name cannot be in.</p>
+<p>Done this way, a list of one billion names takes about 30 steps.</p>
+<p><strong>The takeaway:</strong> the condition is sorted data. Order buys speed.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Measure speed by growth, not seconds</strong></p>
+<p>The second idea of chapter one is Big O notation. It does not say how many seconds a program takes. It says how much more work there is when the data grows tenfold.</p>
+<p>A method that works well on little data may stop working on a lot.</p>
+<p><strong>The takeaway:</strong> before choosing any method, ask: if the job became a hundred times bigger, would this still work?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Where and how to keep the data</strong></p>
+<p>The book sets arrays beside linked lists. An array is like numbered cinema seats: reaching any seat is instant, but fitting one more person into the middle of a row is hard. A linked list is like a treasure hunt: each note holds the address of the next. Adding is easy and finding is slow.</p>
+<p><strong>The takeaway:</strong> no structure is best in absolute terms. It depends on what we do more often: reading or adding.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Hand the big problem to a smaller copy of itself</strong></p>
+<p>The chapter on recursion says a function can call itself, like opening a box that holds a smaller box. Only two things are needed: a case where the work ends, and a step that makes the problem smaller.</p>
+<p>The next chapter takes the same idea to divide and conquer, and to quicksort.</p>
+<p><strong>The takeaway:</strong> if a job looks too big, look for the smallest version of it that we already know how to solve.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Hash tables: finding without searching</strong></p>
+<p>A hash table is like the price list a shopkeeper knows by heart: you say the item and hear the price at once. A hash function works out from the name where the data lives.</p>
+<p>The book also explains the uses, what happens when two items land in the same slot, and how that affects speed.</p>
+<p><strong>The takeaway:</strong> much of the speed of today's software comes from this one simple idea.</p>
+<p style="color:#9fb6b9">On Ditoman: the word hash also appears in blockchains, with a different job: <a href="lesson01.html" style="color:#57D9C7">What is blockchain?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. See the world as a network</strong></p>
+<p>A graph is a set of points with lines between them: friends and acquaintances, cities and roads, accounts and transactions. Breadth-first search starts from the nearest neighbours and finds the shortest path by number of steps.</p>
+<p>When the lines carry weights, such as time or cost, the book turns to Dijkstra's algorithm. The second edition also adds trees, including the balanced trees that keep databases fast.</p>
+<p><strong>The takeaway:</strong> many problems are half solved once they are drawn as a network.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson16.html" style="color:#57D9C7">Address, network, fee: how a crypto transaction works</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. A good, fast answer sometimes beats a perfect one</strong></p>
+<p>A greedy algorithm takes the best choice available at each step. It does not always reach the best answer, but it is fast and often reaches a good one.</p>
+<p>With a few well-known problems, such as scheduling classes and covering sets, the book shows where that is enough.</p>
+<p><strong>The takeaway:</strong> in real work, a good answer today is often worth more than a flawless one that never arrives.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Keep the small answers</strong></p>
+<p>Dynamic programming breaks a problem into sub-problems, writes each answer in a table and reuses it. The book's example is the knapsack problem: with limited room, what should we take to carry the most value?</p>
+<p><strong>The takeaway:</strong> do not recalculate what has been calculated once. That holds for a household budget too.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson22.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Some problems really are hard</strong></p>
+<p>The second edition's appendix is about problems where an answer can be checked quickly, but no fast way of finding the best answer is known yet.</p>
+<p>Recognising them is a skill. Someone who knows them does not spend time hunting for the perfect answer and goes for a good approximation.</p>
+<p><strong>The takeaway:</strong> knowing where not to chase perfection is half of experience.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. From similarity to machine learning</strong></p>
+<p>The chapter on nearest neighbours starts with a simple example: is this fruit an orange or a grapefruit? Look at the few most similar samples. The same idea underlies recommendation systems, and the book uses it as a bridge to machine learning.</p>
+<p>The last chapter lists next steps, from Bloom filters to the key exchange behind secure web connections.</p>
+<p><strong>The takeaway:</strong> this book is a door, not a destination. Many roads open after it.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<h3><span class="check-number">4.</span> Each idea in everyday language</h3>
+<div class="tw"><table><tr><th>Idea</th><th>Everyday example</th><th>Where it is used</th></tr><tr><td>Binary search</td><td>Opening the notebook in the middle</td><td>Searching sorted data</td></tr><tr><td>Big O</td><td>If the guests grow tenfold, how much more work?</td><td>Comparing methods</td></tr><tr><td>Recursion</td><td>A box inside a box</td><td>Breaking up a big problem</td></tr><tr><td>Hash table</td><td>The price list known by heart</td><td>Instant lookup</td></tr><tr><td>Graph</td><td>A map of cities and roads</td><td>Routing and networks</td></tr><tr><td>Greedy</td><td>The best choice right now</td><td>A fast, acceptable answer</td></tr><tr><td>Dynamic programming</td><td>A table of earlier answers</td><td>Optimising with limited resources</td></tr><tr><td>Nearest neighbours</td><td>Who are you most like?</td><td>Recommending and classifying</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>First, skill. Programming is one of the skills the world market pays for, and it can be done from anywhere. The basic algorithms are a fixed part of that skill. The publisher also presents the book as preparation for technical interviews.</p>
+<p>Second, a way of thinking. Even if we never write code, these questions serve a business: if customers grow tenfold, will today's method hold? Which job do we redo again and again that could be done once and kept?</p>
+<p>Third, understanding the digital world. Wallets, exchanges, mobile banking and blockchains run on these same structures. Someone who knows them meets new financial tools with more awareness.</p>
+<p>Fourth, a way of learning. The book shows that a hard subject can be started with a picture and a small example. That method works for any new skill. We follow it together.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>An introduction, not a reference:</strong> the book deliberately leaves out proofs and maths. For a university course or research work, a full textbook is needed after it</li>
+</ul>
+<ul>
+<li><strong>Selective coverage:</strong> at 320 pages, many algorithms are only named in the where-to-go-next chapter rather than taught</li>
+</ul>
+<ul>
+<li><strong>Python only:</strong> the code samples are in one language. A reader working in another has to translate them</li>
+</ul>
+<ul>
+<li><strong>The two editions differ:</strong> the 2016 printing lacks the tree chapters and has older code. Where there is a choice, read the 2024 edition</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> the sources we saw held only the publisher's description and cover endorsements, and we found no serious independent critique. The points above are our own assessment of the contents and description. The figure of more than 100,000 readers is the publisher's statement about the first edition</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who has just started programming and was put off by the heavy algorithm books</li>
+</ul>
+<ul>
+<li>Self-taught programmers who want firmer foundations or are preparing for a technical interview</li>
+</ul>
+<ul>
+<li>Managers, analysts and curious people who want to know how the software around them thinks</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book shows that a few simple ideas stand behind big software: halving, breaking a problem up, keeping answers and seeing the world as a network. Learning them takes no special talent; it takes patience and good examples.</p>
+<p><strong>A closing question:</strong> which repeated task in your day would free your time if you wrote its set of steps once?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson01.html">What is blockchain?</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="book-computer-networking.html">Book summary: Computer Networking</a></li><li><a href="book-how-not-to-be-wrong.html">Book summary: How Not to Be Wrong</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261203a" defer></script>
+<script src="menu.js?v=20261203a" defer></script>
+<script src="share.js?v=20261203a" defer></script>
+</body>
+</html>
