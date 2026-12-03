@@ -55,6 +55,18 @@ body{width:1254px;height:1254px;overflow:hidden;position:relative;background:url
 .foot{left:0;right:0;bottom:0;height:92px;background:#121a1c;display:flex;align-items:center;justify-content:space-between;padding:0 52px}
 .foot .l{font-family:Brico,sans-serif;font-weight:700;font-size:26px;letter-spacing:.16em;color:#F2F0E9}
 .foot .r{font-family:PlayI,serif;font-style:italic;font-size:31px;color:#57D9C7}
+
+/* The backgrounds Soroush supplied on 3 December 2026 carry the Ditoman wordmark
+   in the middle of the page, with the Ditoman logo set inside it, so the generated
+   block sits underneath that wordmark and the old top-left lockup is dropped. */
+.logo,.wm,.div{display:none}
+.scrim{left:0;right:0;top:648px;height:420px;background:linear-gradient(180deg,rgba(250,236,214,0),rgba(250,236,214,.94) 11%%,rgba(250,236,214,.94) 82%%,rgba(250,236,214,0))}
+.head{top:702px;font-size:74px;line-height:1.18}
+.sub{top:794px;font-size:26px}
+.rule{top:840px}
+.en1{top:864px;font-size:50px}
+.en2{top:926px;font-size:24px;line-height:1.3}
+.date{top:988px;font-size:21px}
 """
 
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s%(xcss)s</style></head><body>%(extra)s
@@ -62,6 +74,7 @@ HTML = """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s%(xcss)
 <div class="abs wm"><div class="fa">دیتومان</div><div class="en">DITOMAN</div></div>
 <div class="abs div"></div>
 <div class="abs badge">مرور روز<svg viewBox="0 0 64 58" fill="none" stroke="#F3ECE0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8h44v38a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V18h4z"/><path d="M12 8v38"/><path d="M20 18h12v12H20zM38 18h12M38 25h12M20 37h30M20 44h30"/></svg></div>
+<div class="abs scrim"></div>
 <div class="abs head">%(head_fa)s</div>
 <div class="abs sub">%(sub_fa)s</div>
 <div class="abs rule" style="left:60px;width:536px"></div><div class="abs rule" style="left:672px;width:522px"></div>
@@ -88,7 +101,7 @@ KINDS = {
         en2="Key stories from today’s global media<br>in economy, industry, innovation, AI and trade",
         e_head="World Daily <b>Press</b> Summary", e_sub="Key stories from today’s global media",
         e_en1="ECONOMY · AI · TRADE", e_en2="industry and innovation, reviewed every day at 16:00 Tehran",
-        extra='<div class="abs mast"></div><svg class="abs globe" viewBox="0 0 200 200" fill="none" stroke="#2b2622" stroke-width="2.2"><circle cx="100" cy="100" r="92"/><ellipse cx="100" cy="100" rx="44" ry="92"/><ellipse cx="100" cy="100" rx="78" ry="92"/><path d="M100 8v184M8 100h184M20 55h160M20 145h160"/></svg>', xcss='.mast{left:0;right:0;top:118px;height:385px;backdrop-filter:blur(7px) sepia(.25);-webkit-mask:linear-gradient(180deg,transparent,#000 18%,#000 80%,transparent)}.globe{left:487px;top:180px;width:280px;height:280px;opacity:.55}', e_xcss='.head{font-size:88px}'),
+        extra='', xcss='', e_xcss=''),
 }
 
 
@@ -102,15 +115,16 @@ def dates(d):
 
 HTML_EN = """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s
 .wm{top:58px}.badge{font-family:Brico,sans-serif;font-weight:700;font-size:30px;letter-spacing:.12em;padding-right:122px}
-.head{font-family:Play,serif;font-weight:800;font-size:96px;line-height:1.15;direction:ltr;top:500px;letter-spacing:-.01em}
-.sub{font-family:PlayI,serif;font-style:italic;direction:ltr;font-size:33px;top:632px}
-.en1{font-family:Brico,sans-serif;font-weight:700;font-size:40px;letter-spacing:.16em;top:752px;color:#2b2622}
-.en2{top:816px;font-size:30px}
+.head{font-family:Play,serif;font-weight:800;font-size:66px;line-height:1.16;direction:ltr;top:702px;letter-spacing:-.01em}
+.sub{font-family:PlayI,serif;font-style:italic;direction:ltr;font-size:27px;top:800px}
+.en1{font-family:Brico,sans-serif;font-weight:700;font-size:31px;letter-spacing:.16em;top:872px;color:#2b2622}
+.en2{top:924px;font-size:24px}
 %(xcss)s%(e_xcss)s</style></head><body>%(extra)s
 <img class="abs logo" src="%(logo)s">
 <div class="abs wm"><div class="en">DITOMAN</div></div>
 <div class="abs div"></div>
 <div class="abs badge">DAILY REVIEW<svg viewBox="0 0 64 58" fill="none" stroke="#F3ECE0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8h44v38a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V18h4z"/><path d="M12 8v38"/><path d="M20 18h12v12H20zM38 18h12M38 25h12M20 37h30M20 44h30"/></svg></div>
+<div class="abs scrim"></div>
 <div class="abs head">%(e_head)s</div>
 <div class="abs sub">%(e_sub)s</div>
 <div class="abs rule" style="left:60px;width:536px"></div><div class="abs rule" style="left:672px;width:522px"></div>
