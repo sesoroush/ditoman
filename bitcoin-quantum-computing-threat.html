@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟ | دیتومان</title>
+<meta name="description" content="راستی‌آزمایی کامل تهدید کوانتومی بیت‌کوین: برآورد گوگل، نقشه‌ی راه IBM، داده‌ی گلس‌نود، BIP-360 و BIP-361، زمان‌بندی NIST، و اینکه خبر سوم دسامبر واقعاً درباره‌ی چه بود." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261202s" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/bitcoin-quantum-computing-threat.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/bitcoin-quantum-computing-threat.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/bitcoin-quantum-computing-threat.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/bitcoin-quantum-computing-threat.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟ | دیتومان" />
+<meta property="og:description" content="راستی‌آزمایی کامل تهدید کوانتومی بیت‌کوین: برآورد گوگل، نقشه‌ی راه IBM، داده‌ی گلس‌نود، BIP-360 و BIP-361، زمان‌بندی NIST، و اینکه خبر سوم دسامبر واقعاً درباره‌ی چه بود." />
+<meta property="og:url" content="https://ditoman.com/bitcoin-quantum-computing-threat.html" />
+<meta property="og:image" content="https://ditoman.com/social/bitcoin-quantum-computing-threat/card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/bitcoin-quantum-computing-threat.html#article",
+   "mainEntityOfPage": "https://ditoman.com/bitcoin-quantum-computing-threat.html",
+   "headline": "آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟",
+   "description": "راستی‌آزمایی کامل تهدید کوانتومی بیت‌کوین: برآورد گوگل، نقشه‌ی راه IBM، داده‌ی گلس‌نود، BIP-360 و BIP-361، زمان‌بندی NIST، و اینکه خبر سوم دسامبر واقعاً درباره‌ی چه بود.",
+   "image": "https://ditoman.com/social/bitcoin-quantum-computing-threat/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-03"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟",
+     "item": "https://ditoman.com/bitcoin-quantum-computing-threat.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">ابزارها</span><span class="i-en" lang="en">Tools</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/bitcoin-quantum-computing-threat/card.webp" srcset="social/bitcoin-quantum-computing-threat/card.webp 900w, social/bitcoin-quantum-computing-threat/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Can Quantum Computing Break Bitcoin?" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/bitcoin-quantum-computing-threat/en-card.webp" srcset="social/bitcoin-quantum-computing-threat/en-card.webp 900w, social/bitcoin-quantum-computing-threat/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Can Quantum Computing Break Bitcoin?" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Fact Check · Technology</span><span lang="fa">راستی‌آزمایی · فناوری</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟</h1>
+<h1 lang="en">Can Quantum Computing Break Bitcoin?</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">تهدید واقعی است؛ تاریخش آن نیست که می‌گویند، و خبر این هفته اصلاً درباره‌ی بیت‌کوین نبود</p>
+<p class="subtitle" lang="en">The threat is real. The timeline is not what you were told, and this week’s news was not about bitcoin at all</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۱۲۰۰ تا ۱۴۵۰</b><b lang="en">1,200–1,450</b><span lang="fa">کیوبیت منطقی لازم برای شکستن secp256k1، برآورد گوگل</span><span lang="en">logical qubits to break secp256k1, per Google</span></div>
+<div class="stat"><b lang="fa">۲۰۰ در ۲۰۲۹</b><b lang="en">200 by 2029</b><span lang="fa">کیوبیت منطقی در نقشه‌ی راه IBM؛ ۲۰۰۰ از ۲۰۳۳</span><span lang="en">logical qubits on IBM’s roadmap; 2,000 from 2033</span></div>
+<div class="stat"><b lang="fa">۳۰٫۲٪</b><b lang="en">30.2%</b><span lang="fa">عرضه‌ی بیت‌کوین با کلید عمومی آشکار، گلس‌نود</span><span lang="en">of bitcoin supply has an exposed public key, per Glassnode</span></div>
+<div class="stat"><b lang="fa">۲۰۳۰ و ۲۰۳۵</b><b lang="en">2030 & 2035</b><span lang="fa">سال منسوخ‌شدن و غیرمجازشدن ECDSA به اعلام NIST</span><span lang="en">NIST’s deprecation and disallowance dates for ECDSA</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>امروز، ۱۲ آذر ۱۴۰۵، <a class="xl" href="prices.html">قیمت بیت‌کوین</a> زیر ۵۶٬۵۰۰ دلار رفت و بخش بزرگی از رسانه‌ها یک علت برایش نوشتند: <a class="xl" href="quantum-race.html">کامپیوتر کوانتومی</a>. این گزارش راستی‌آزمایی نشان می‌دهد که آنچه واقعاً اتفاق افتاد چیز دیگری بود، و از قضا جالب‌تر: هشداری که بازار را ترساند درباره‌ی شکستن رمزنگاری <a class="xl" href="lesson03.html">بیت‌کوین</a> نبود، درباره‌ی یک ضعف نظری در سپرهای پساکوانتومی بود که قرار است جایگزین آن شوند. تهدید کوانتومی برای بیت‌کوین واقعی است. ولی نه این هفته، و نه به این شکل.</blockquote>
+<h3>در یک نگاه</h3>
+<ul>
+<li>تهدید نظری رایانش کوانتومی برای امضای دیجیتال بیت‌کوین واقعی و پذیرفته‌شده است</li>
+</ul>
+<ul>
+<li>هیچ کامپیوتر کوانتومی موجود، امروز، توان نزدیک‌شدن به آن را ندارد</li>
+</ul>
+<ul>
+<li>برآورد گوگل در مارس ۲۰۲۶: حدود ۱۲۰۰ تا ۱۴۵۰ کیوبیت منطقی و ۷۰ تا ۹۰ میلیون عملیات تافولی</li>
+</ul>
+<ul>
+<li>نقشه‌ی راه رسمی IBM: ۲۰۰ کیوبیت منطقی در ۲۰۲۹، و ۲۰۰۰ کیوبیت در ۲۰۳۳ به بعد</li>
+</ul>
+<ul>
+<li>گلس‌نود: ۶٫۰۴ میلیون بیت‌کوین، معادل ۳۰٫۲ درصد عرضه، کلید عمومی‌شان روی زنجیره دیده می‌شود</li>
+</ul>
+<ul>
+<li>NIST: امضای ECDSA پس از ۲۰۳۰ منسوخ و پس از ۲۰۳۵ غیرمجاز اعلام شده است</li>
+</ul>
+<ul>
+<li>آنچه بازار را امروز تکان داد: بیانیه‌ی NSA و CISA در ۲ دسامبر، که انگیزه‌اش هوش مصنوعی بود نه کوانتوم</li>
+</ul>
+<h3><span class="check-number">۱.</span> راستی‌آزمایی: امروز دقیقاً چه شد</h3>
+<p>سه اتفاق در سه روز پشت سر هم افتاد و در ذهن بازار به یک اتفاق تبدیل شد. جدا کردنشان کل ماجرا را عوض می‌کند.</p>
+<h4>یکم دسامبر: مقاله‌های آنتروپیک</h4>
+<p>شرکت آنتروپیک چهار مقاله‌ی نظری درباره‌ی رمزنگاری شبکه‌ای منتشر کرد. به گفته‌ی خودش، این نتایج با کمک مدل‌های منتشرنشده‌ی Claude به دست آمده‌اند.</p>
+<p>یکی از آن مقاله‌ها الگوریتمی کوانتومی برای بخشی از مسائل ریاضیِ پشت ML-KEM و ML-DSA ارائه می‌دهد. این الگوریتم از نظر مجانبی سریع‌تر از روش‌های شناخته‌شده است، اما سرعت بیشترش فقط در اندازه‌هایی ظاهر می‌شود که بسیار بزرگ‌تر از اندازه‌های واقعی امروزند. جمله‌ی خود آنتروپیک صریح است: برای اندازه‌کلیدهای دنیای واقعی، این روش به‌شدت کندتر از روش‌هایی است که همین حالا وجود دارند.</p>
+<p>نکته‌ی کلیدی که در ترجمه‌ی خبری گم شد: ML-KEM و ML-DSA استانداردهای پساکوانتومی‌اند. یعنی سپر، نه هدف. و نه بیت‌کوین و نه <a class="xl" href="lesson28.html">اتریوم</a> امروز از امضای شبکه‌ای استفاده نمی‌کنند.</p>
+<h4>دوم دسامبر: هشدار دولت آمریکا</h4>
+<p>NSA یک توصیه‌نامه‌ی امنیت سایبری منتشر کرد و همان روز، همراه با CISA و دفتر مدیر ملی سایبری، بیانیه‌ی مشترکی داد: مهاجرت به رمزنگاری پساکوانتومی باید فوراً تسریع شود.</p>
+<p>اما دلیلی که NSA آورد کوانتوم نبود. توصیه‌نامه به پیشرفت هوش مصنوعی اشاره می‌کند: مدل‌های پیشرو توانسته‌اند برخی مسائل ریاضی حل‌نشده را حل کنند، و شرکت‌های هوش مصنوعی یافته‌هایی را افشا کرده‌اند که بر برخی سامانه‌های رمزنگاری اثر می‌گذارد.</p>
+<p>بیانیه‌ی مشترک حتی صریح‌تر است: پیشرفت‌های اخیر هوش مصنوعی تهدیدی فوری و فراگیر برای رمزنگاری ایجاد نمی‌کنند، ولی سرعت این پیشرفت‌ها ایجاب می‌کند که همین حالا اقدام شود.</p>
+<p>در هیچ‌کدام از این دو سند نامی از بیت‌کوین یا رمزنگاری منحنی بیضوی نیامده است.</p>
+<h4>سوم دسامبر: واکنش بازار</h4>
+<p>بیت‌کوین در معاملات آسیا زیر ۵۶٬۵۰۰ دلار رفت.</p>
+<p>و اینجا باید دقیق بود، چون این همان نقطه‌ای است که تحلیل‌های سطحی ساخته می‌شوند. در همان گزارش‌هایی که از «ترس کوانتومی» نوشتند، این عوامل هم فهرست شده‌اند:</p>
+<ul>
+<li>بازار آتی حدود ۸ تا ۱۰ درصد احتمال برای افزایش نیم‌واحدی نرخ بهره‌ی فدرال رزرو در دسامبر قیمت‌گذاری کرده بود</li>
+</ul>
+<ul>
+<li>بازده اوراق ده‌ساله‌ی آمریکا از ۵ درصد عبور کرد</li>
+</ul>
+<ul>
+<li>دلار به بالاترین سطح از اوایل ۲۰۲۵ رسید</li>
+</ul>
+<ul>
+<li>اتریوم، ریپل، سولانا و دوج‌کوین هر کدام دست‌کم ۴ درصد افت کردند، بعضی بیشتر از بیت‌کوین</li>
+</ul>
+<p>وقتی کل بازار دارایی‌های پرریسک با هم می‌افتد و نرخ بهره و دلار هم‌زمان بالا می‌روند، نسبت دادن کل افت به یک خبر فنی، تحلیل نیست؛ روایت‌سازی است.</p>
+<p>هم‌زمانی یک خبر با یک افت قیمت، اثبات رابطه‌ی علّی نیست. این را دیتومان در هر گزارش بازاری تکرار می‌کند و اینجا هم استثنا نیست.</p>
+<h4>و آن تصویر منسوب به ایلان ماسک</h4>
+<p>در تصویری که در شبکه‌های اجتماعی بازنشر شد، جمله‌ی «بیت‌کوین شما فعلاً امن است» به ایلان ماسک نسبت داده شده است. ما اصل این پست را پیدا و تأیید نکردیم.</p>
+<p>اما نکته این است: حتی اگر این جمله واقعی باشد، سند چیزی نیست. نه زمان حمله را تعیین می‌کند، نه وقوع حمله را. یک جمله‌ی کوتاه از یک فرد مشهور، جایگزین یک مقاله‌ی داوری‌شده نمی‌شود.</p>
+<h3><span class="check-number">۲.</span> کامپیوتر کوانتومی چیست و چه چیزی نیست</h3>
+<p>کامپیوتر معمولی با بیت کار می‌کند: صفر یا یک. کامپیوتر کوانتومی با کیوبیت کار می‌کند و از برهم‌نهی، درهم‌تنیدگی و تداخل استفاده می‌کند.</p>
+<p>رایج‌ترین سوءتفاهم این است که کامپیوتر کوانتومی «سریع‌تر» است. نیست. در اکثر کارهای روزمره کندتر و بی‌فایده است. مزیتش فقط در دسته‌ی مشخصی از مسائل ریاضی ظاهر می‌شود، و خوشبختانه یا بدبختانه، یکی از آن دسته‌ها دقیقاً همان چیزی است که امضای دیجیتال بر آن بنا شده.</p>
+<p>دو الگوریتم مهم‌اند:</p>
+<ul>
+<li>الگوریتم شور، پیتر شور، ۱۹۹۴. مسئله‌ی تجزیه‌ی اعداد و لگاریتم گسسته را از «عملاً غیرممکن» به «ممکن» تبدیل می‌کند. این تهدید اصلی امضای دیجیتال است.</li>
+</ul>
+<ul>
+<li>الگوریتم گروور، لاو گروور، ۱۹۹۶. جست‌وجو در فضای نامرتب را ریشه‌ای سریع‌تر می‌کند. برای توابع هش اهمیت دارد، ولی اثرش بسیار ملایم‌تر است.</li>
+</ul>
+<p>تفاوت این دو را باید فهمید، چون کل ارزیابی ریسک بیت‌کوین روی همین تفاوت می‌چرخد. شور یک قفل را باز می‌کند. گروور فقط سرعت کلیدسازی آزمون‌وخطا را دو برابر می‌کند، و پاسخش هم ساده است: طول کلید را زیاد کن.</p>
+<h3><span class="check-number">۳.</span> بیت‌کوین دقیقاً کجا آسیب‌پذیر است</h3>
+<div class="tw"><table><tr><th>فناوری</th><th>وظیفه در شبکه</th><th>خطر کوانتومی</th></tr><tr><td>SHA-۲۵۶</td><td>استخراج و پیوند بلاک‌ها</td><td>مزیت ملایم گروور؛ تهدید جدی نیست</td></tr><tr><td>RIPEMD-۱۶۰</td><td>ساخت آدرس از کلید عمومی</td><td>لایه‌ی پنهان‌سازی کلید عمومی</td></tr><tr><td>ECDSA</td><td>امضای تراکنش</td><td>آسیب‌پذیر در برابر شور</td></tr><tr><td>Schnorr</td><td>امضای تراکنش‌های Taproot</td><td>آسیب‌پذیر در برابر شور</td></tr></table></div>
+<p>مسئله، استخراج نیست. مالکیت است.</p>
+<p>در بیت‌کوین، <a class="xl" href="lesson13.html">کلید خصوصی</a> امضا می‌سازد و کلید عمومی آن امضا را تأیید می‌کند. رابطه‌ی ریاضی میان این دو، لگاریتم گسسته روی منحنی بیضوی secp256k1 است: از کلید خصوصی به کلید عمومی رفتن آسان است، برگشتن عملاً ناممکن.</p>
+<p>الگوریتم شور دقیقاً همین برگشت را ممکن می‌کند.</p>
+<h4>و چرا آدرس‌ها یک لایه‌ی دفاعی اضافه دارند</h4>
+<p>در بیشتر انواع آدرس‌های بیت‌کوین، آنچه روی زنجیره دیده می‌شود کلید عمومی نیست، هشِ کلید عمومی است. تا وقتی شما از آن آدرس خرج نکرده‌اید، مهاجم کلید عمومی را ندارد و شور چیزی برای حمله ندارد.</p>
+<p>اما لحظه‌ای که خرج می‌کنید، کلید عمومی منتشر می‌شود.</p>
+<p>از اینجا دو نوع حمله زاده می‌شود که خلط کردنشان رایج‌ترین خطای تحلیلی این حوزه است:</p>
+<ul>
+<li>حمله‌ی در حالت سکون: کلید عمومی مدت‌هاست روی زنجیره پیداست و مهاجم ماه‌ها یا سال‌ها وقت دارد</li>
+</ul>
+<ul>
+<li>حمله‌ی هنگام خرج‌کردن: مهاجم باید در فاصله‌ی میان انتشار تراکنش و تأییدش، یعنی چند دقیقه، کلید را بشکند</li>
+</ul>
+<p>دومی به‌شدت سخت‌تر است و دقیقاً به همین دلیل، عدد «۹ دقیقه» که در تیتر خبرها می‌بینید اهمیت دارد، نه عدد کیوبیت.</p>
+<h3><span class="check-number">۴.</span> برآورد گوگل: عددهای واقعی</h3>
+<p>در ۳۰ مارس ۲۰۲۶ تیم Quantum AI گوگل سندی منتشر کرد با عنوان ایمن‌سازی رمزارزهای مبتنی بر منحنی بیضوی در برابر آسیب‌پذیری‌های کوانتومی. این سند مهم‌ترین مرجع عددی این بحث است.</p>
+<div class="tw"><table><tr><th>سنجه</th><th>برآورد</th></tr><tr><td>کیوبیت منطقی لازم برای secp256k1</td><td>حدود ۱۲۰۰ با ۹۰ میلیون عملیات تافولی، یا ۱۴۵۰ با ۷۰ میلیون</td></tr><tr><td>کیوبیت فیزیکی</td><td>کمتر از نیم میلیون، با تصحیح خطای کد سطحی و نرخ خطای ۰٫۰۰۱</td></tr><tr><td>زمان اجرا</td><td>۱۸ تا ۲۳ دقیقه در مدل واکنش‌محدود</td></tr><tr><td>با پیش‌محاسبه‌ی نیمه‌ی اول الگوریتم</td><td>حدود ۹ تا ۱۲ دقیقه از دیدن کلید عمومی تا بازیابی کلید خصوصی</td></tr></table></div>
+<p>آن تیتر «۹ دقیقه تا شکستن بیت‌کوین» از همین‌جا آمده. و ناقص نقل شده.</p>
+<p>نه دقیقه، زمان لازم برای کل حمله نیست. زمانی است که پس از پیش‌محاسبه‌ی بخش اول الگوریتم و روی ماشینی با کلاک سریعِ نسل اول، از لحظه‌ی دیده‌شدن کلید عمومی تا بازیابی کلید خصوصی می‌گذرد. پیش‌فرضش داشتن ماشینی است که وجود ندارد.</p>
+<h4>و سند خودش چه توصیه می‌کند</h4>
+<p>نکته‌ی مهم این است که گوگل این سند را برای ترساندن ننوشته. برای مهاجرت نوشته. توصیه‌هایش:</p>
+<ul>
+<li>مهاجرت کامل به رمزنگاری پساکوانتومی، که آن را مسیر نهایی می‌نامد</li>
+</ul>
+<ul>
+<li>حذف استفاده‌ی مجدد از آدرس و کمینه‌کردن افشای کلید عمومی</li>
+</ul>
+<ul>
+<li>حذف مسیرهای خرج‌کردنِ آسیب‌پذیر، با ارجاع مستقیم به BIP-360</li>
+</ul>
+<ul>
+<li>چرخش کلید برای کلیدهای <a class="xl" href="lesson27.html">اعتبارسنج</a> اتریوم و کلیدهای استیکینگ کاردانو</li>
+</ul>
+<ul>
+<li>در برابر حمله‌ی هنگام خرج: ممپول خصوصی، سازوکار تعهد و افشا، کارمزد بالا و چندامضایی</li>
+</ul>
+<p>و درباره‌ی دارایی‌های راکد، چارچوب‌هایی را که خودش «نجات دیجیتال» می‌نامد به‌عنوان گزینه‌ی سیاست‌گذاری مطرح می‌کند، نه راهکار فنی.</p>
+<h3><span class="check-number">۵.</span> تحلیل دیتومان: فاصله تا سخت‌افزار، به زبان نقشه‌ی راه</h3>
+<p>اینجا همان جایی است که بیشتر گزارش‌های فارسی متوقف می‌شوند. ما یک قدم جلوتر می‌رویم و دو عدد را کنار هم می‌گذاریم: چیزی که گوگل می‌گوید لازم است، و چیزی که IBM می‌گوید می‌سازد.</p>
+<p>نقشه‌ی راه رسمی IBM:</p>
+<div class="tw"><table><tr><th>سال</th><th>ماشین</th><th>ظرفیت اعلام‌شده</th></tr><tr><td>۲۰۲۶</td><td>Nighthawk</td><td>تا ۳۶۰ کیوبیت، ۷۵۰۰ گیت</td></tr><tr><td>۲۰۲۷</td><td>Nighthawk توسعه‌یافته</td><td>تا ۱۰۸۰ کیوبیت، ۱۰ هزار گیت</td></tr><tr><td>۲۰۲۹</td><td>Starling</td><td>۲۰۰ کیوبیت تصحیح‌خطاشده، ۱۰۰ میلیون گیت</td></tr><tr><td>۲۰۳۳ به بعد</td><td>Blue Jay</td><td>تا ۲۰۰۰ کیوبیت، یک میلیارد گیت</td></tr></table></div>
+<p>حالا مقایسه کنید. گوگل می‌گوید برای شکستن secp256k1 دو چیز هم‌زمان لازم است: حدود ۱۲۰۰ تا ۱۴۵۰ کیوبیت منطقی، و ۷۰ تا ۹۰ میلیون عملیات.</p>
+<ul>
+<li>Starling در ۲۰۲۹: بودجه‌ی عملیات کافی است، ۱۰۰ میلیون در برابر ۹۰ میلیون. ولی تعداد کیوبیت منطقی حدود شش تا هفت برابر کم است.</li>
+</ul>
+<ul>
+<li>Blue Jay در ۲۰۳۳ به بعد: هر دو شرط برآورده می‌شود، با فاصله.</li>
+</ul>
+<p>یعنی بر اساس اعلام عمومی خودِ IBM، نخستین ماشینی که هر دو آستانه را هم‌زمان رد می‌کند، در ۲۰۳۳ یا بعد از آن است.</p>
+<p>این یک پیش‌بینی نیست، یک مقایسه است. نقشه‌ی راه، هدف است نه قابلیت محقق‌شده، و IBM تنها بازیگر نیست. اما وقتی کسی می‌گوید بیت‌کوین «به‌زودی» شکسته می‌شود، سؤال درست این است: با کدام ماشین، و آن ماشین در کدام نقشه‌ی راه عمومی اعلام شده است؟</p>
+<h4>و چرا شمارش کیوبیت گمراه‌کننده است</h4>
+<p>کیوبیت فیزیکی ناپایدار است. برای ساختن یک کیوبیت منطقیِ قابل اتکا باید صدها یا هزاران کیوبیت فیزیکی را با تصحیح خطا به هم بست.</p>
+<p>پس وقتی خبری از «تراشه‌ی هزار کیوبیتی» می‌خوانید، آن عدد فیزیکی است و با عددی که گوگل گفته یک جنس نیست. افزون بر این، نرخ خطا، معماری، سرعت کلاک و عمق مدار هم به همان اندازه تعیین‌کننده‌اند.</p>
+<h3><span class="check-number">۶.</span> چه مقدار بیت‌کوین واقعاً در معرض است</h3>
+<p>گلس‌نود در ۲۰ مه ۲۰۲۶ گزارشی منتشر کرد که دقیق‌ترین پاسخ موجود به این پرسش است:</p>
+<div class="tw"><table><tr><th>دسته</th><th>مقدار</th><th>سهم عرضه</th></tr><tr><td>در معرض ساختاری</td><td>۱٫۹۲ میلیون BTC</td><td>۹٫۶ درصد</td></tr><tr><td>در معرض عملیاتی</td><td>۴٫۱۲ میلیون BTC</td><td>۲۰٫۶ درصد</td></tr><tr><td>مجموع در معرض</td><td>۶٫۰۴ میلیون BTC</td><td>۳۰٫۲ درصد</td></tr><tr><td>بدون افشای کلید در حالت سکون</td><td>۱۳٫۹۹ میلیون BTC</td><td>۶۹٫۸ درصد</td></tr></table></div>
+<p>تفاوت دو دسته مهم است:</p>
+<ul>
+<li>در معرض ساختاری یعنی نوع خروجی ذاتاً کلید عمومی را نشان می‌دهد: خروجی‌های اولیه‌ی P2PK، چندامضایی ساده و Taproot</li>
+</ul>
+<ul>
+<li>در معرض عملیاتی یعنی کلید به دلیل رفتار کاربر فاش شده: استفاده‌ی مجدد از آدرس، خرج‌کردن جزئی یا شیوه‌ی نگهداری</li>
+</ul>
+<p>و خود گلس‌نود یک قید صریح می‌گذارد که معمولاً حذف می‌شود: «امن» در آن گزارش یعنی «در حال حاضر در حالت سکون افشا نشده». این سنجه‌ی امنیت پساکوانتومی در همه‌ی مدل‌های حمله نیست.</p>
+<p>پس عدد ۳۰ درصد، میزان مواجهه‌ی بالقوه است، نه دارایی‌ای که در خطر فوری سرقت باشد. و هفتاد درصد باقی‌مانده هم مصونیت دائمی ندارند؛ فقط هنوز کلیدشان را نشان نداده‌اند.</p>
+<h3><span class="check-number">۷.</span> مسئله‌ی ساتوشی و بیت‌کوین‌های راکد</h3>
+<p>پایدارترین بخش مواجهه‌ی ساختاری، خروجی‌های P2PK دوران اولیه‌ی شبکه است.</p>
+<p>انتساب قطعی آن‌ها به <a class="xl" href="lesson04.html">ساتوشی ناکاموتو</a> مسلم نیست. اما نکته‌ی عملی مستقل از هویت مالک است: اگر صاحب این کلیدها در دسترس نباشد، نمی‌تواند داوطلبانه به ساختار امن‌تری مهاجرت کند.</p>
+<p>و اینجا شبکه با انتخابی روبه‌رو می‌شود که فنی نیست، حاکمیتی است:</p>
+<ul>
+<li>حفظ قواعد فعلی و پذیرفتن اینکه روزی این سکه‌ها قابل سرقت شوند</li>
+</ul>
+<ul>
+<li>محدود کردن یا باطل کردن انتقال از خروجی‌های آسیب‌پذیر، یعنی مصادره‌ی عملی دارایی کسی که شاید فقط کلیدش را گم کرده</li>
+</ul>
+<ul>
+<li>طراحی سازوکار اثبات مالکیت و مهاجرت، که از نظر فنی دشوارترین گزینه است</li>
+</ul>
+<p>در یک شبکه‌ی غیرمتمرکز، هیچ‌کدام از این سه را نمی‌توان با یک تصمیم اجرا کرد. این تفاوت بنیادی بیت‌کوین با یک بانک است: بانک می‌تواند یک شبه سامانه‌اش را به‌روز کند، بیت‌کوین باید هزاران مشارکت‌کننده‌ی مستقل را هم‌نظر کند.</p>
+<h3><span class="check-number">۸.</span> راه‌حل‌ها: چه کسی دارد چه کار می‌کند</h3>
+<h4>بیت‌کوین</h4>
+<p>دو پیشنهاد مشخص روی میز است و هیچ‌کدام تصویب یا فعال نشده.</p>
+<p>BIP-360 با عنوان Pay-to-Merkle-Root، معروف به P2MR. نویسندگان: هانتر بیست، ایتن هیلمن و ایزابل فاکسن دیوک. وضعیت: پیش‌نویس. نوع: تغییر اجماع از طریق نرم‌فورک.</p>
+<p>این پیشنهاد یک نوع خروجی تازه معرفی می‌کند که مانند Taproot کار می‌کند ولی مسیر خرج‌کردن با کلید را حذف می‌کند، تا خروجی فقط از طریق درخت اسکریپت خرج شود. هدفش کاهش مواجهه‌ی طولانی‌مدت کلید عمومی است. خودِ سند صریح می‌گوید که در برابر حمله‌ی کوتاه‌مدت هنگام خرج محافظت نمی‌کند و آن کار به امضای پساکوانتومی در پیشنهادی جداگانه نیاز دارد.</p>
+<p>BIP-361 با عنوان مهاجرت پساکوانتومی، از جمله با مشارکت جیمسون لاپ. وضعیت: پیش‌نویس، بدون زمان‌بندی فعال‌سازی.</p>
+<p>این یکی جدی‌تر و جنجالی‌تر است، چون مرحله‌بندی دارد:</p>
+<div class="tw"><table><tr><th>مرحله</th><th>زمان</th><th>اثر</th></tr><tr><td>الف</td><td>حدود ۳ سال پس از فعال‌سازی</td><td>ارسال وجه به آدرس‌های قدیمی مسدود می‌شود؛ خروج همچنان ممکن است</td></tr><tr><td>ب</td><td>حدود ۲ سال پس از مرحله‌ی الف</td><td>امضاهای قدیمی در سطح اجماع بی‌اعتبار می‌شوند</td></tr><tr><td>ج</td><td>هنوز در حال پژوهش</td><td>بازیابی محدود وجوه قفل‌شده با اثبات دانش صفر مبتنی بر عبارت بازیابی</td></tr></table></div>
+<p>یعنی بیت‌کوینی که مهاجرت نکند، عملاً برای همیشه غیرقابل خرج می‌شود. نویسندگان خودشان اشاره کرده‌اند که این کار عرضه‌ی مؤثر را هم کاهش می‌دهد.</p>
+<p>ترجمه‌ی ساده‌ی این بحث: جامعه‌ی بیت‌کوین باید بین «گذاشتن سکه‌های آسیب‌پذیر در معرض سرقت» و «فریز کردن دارایی مردم» یکی را انتخاب کند. هیچ گزینه‌ی سومِ بی‌هزینه‌ای وجود ندارد.</p>
+<h4>اتریوم</h4>
+<p>بنیاد اتریوم در ژانویه‌ی ۲۰۲۶ تیم اختصاصی امنیت پساکوانتومی تشکیل داد و نقشه‌ی راهی با نام Lean Ethereum تعریف کرد که هدفش بازسازی اجزای رمزنگاری پایه بر مبنای طراحی‌های مقاوم کوانتومی است.</p>
+<p>هدف زمانی: تکمیل زیرساخت پساکوانتومی هسته تا حدود ۲۰۲۹. خود صفحه‌ی رسمی تأکید می‌کند این‌ها نقاط عطف برنامه‌ریزی‌اند، نه تضمین.</p>
+<p>مسیر فنی‌اش جالب است، چون روی امضای مبتنی بر هش تکیه می‌کند، نه شبکه‌ای: leanXMSS برای جایگزینی BLS در اعتبارسنج‌ها، اثبات‌های STARK که ذاتاً مقاوم کوانتومی‌اند، و EIP-8141 برای انعطاف امضا در سطح حساب تا کاربران بتوانند زودتر مهاجرت کنند.</p>
+<p>و این انتخاب، در پرتو مقاله‌های اول دسامبر، تصادفی به نظر نمی‌رسد.</p>
+<h4>استانداردگذار</h4>
+<p>NIST در ۲۰۲۴ سه استاندارد پساکوانتومی را منتشر کرد:</p>
+<div class="tw"><table><tr><th>استاندارد</th><th>کاربرد</th></tr><tr><td>FIPS ۲۰۳، ML-KEM</td><td>تبادل کلید، نه امضای تراکنش</td></tr><tr><td>FIPS ۲۰۴، ML-DSA</td><td>امضای دیجیتال مبتنی بر شبکه</td></tr><tr><td>FIPS ۲۰۵، SLH-DSA</td><td>امضای دیجیتال مبتنی بر توابع هش</td></tr></table></div>
+<p>و مهم‌تر از خود استانداردها، سند NIST IR 8547 در اکتبر ۲۰۲۶ زمان‌بندی را قطعی کرد:</p>
+<ul>
+<li>ECDSA، EdDSA و RSA پس از ۲۰۳۰ منسوخ و پس از ۲۰۳۵ غیرمجاز</li>
+</ul>
+<ul>
+<li>همین زمان‌بندی برای تبادل کلید دیفی-هلمن و نسخه‌های منحنی بیضوی‌اش</li>
+</ul>
+<ul>
+<li>SHA-1 پس از ۲۰۳۰ در ماژول‌های تأییدشده غیرمجاز</li>
+</ul>
+<ul>
+<li>برای سامانه‌های پراهمیت دولت آمریکا، مهلت‌های سخت‌گیرانه‌تر: تبادل کلید تا پایان ۲۰۳۰ و امضای دیجیتال تا پایان ۲۰۳۱</li>
+</ul>
+<p>این عددها را خوب نگاه کنید، چون پاسخ عملی به پرسش زمان‌بندی همین‌جاست. نهاد استانداردگذار آمریکا عملاً گفته است که تا ۲۰۳۵ هیچ سامانه‌ی تحت نظارتش نباید به امضای منحنی بیضوی متکی باشد. این یعنی نهادهای جدی، صرف‌نظر از اینکه Q-Day کی باشد، ده سال برای مهاجرت وقت گذاشته‌اند.</p>
+<h3><span class="check-number">۹.</span> فقط بیت‌کوین نیست</h3>
+<p>این بخش معمولاً از گزارش‌های کریپتویی حذف می‌شود، در حالی که مهم‌ترین بخش ماجراست.</p>
+<p>امضای دیجیتال و تبادل کلید، زیربنای تقریباً هر چیزی است که امروز آنلاین انجام می‌دهید:</p>
+<ul>
+<li>بانکداری: احراز هویت، تراکنش‌های بین‌بانکی، کارت‌خوان</li>
+</ul>
+<ul>
+<li>ارتباطات: هر اتصال HTTPS، هر پیام‌رسان رمزگذاری‌شده</li>
+</ul>
+<ul>
+<li>پزشکی: محرمانگی پرونده‌های بیمار</li>
+</ul>
+<ul>
+<li>دولت‌ها: اسناد امضاشده، زیرساخت حیاتی</li>
+</ul>
+<ul>
+<li>تولید: اعتبارسنجی به‌روزرسانی نرم‌افزار و تجهیزات متصل</li>
+</ul>
+<p>و یک تهدید وجود دارد که فقط مخصوص داده‌های رمزگذاری‌شده است، نه بیت‌کوین: «حالا جمع کن، بعداً رمزگشایی کن». مهاجم می‌تواند امروز ترافیک رمزگذاری‌شده را ذخیره کند و ده سال بعد بازش کند. برای پرونده‌ی پزشکی یا سند دولتی، این یعنی ساعت از همین حالا در حال تیک‌خوردن است.</p>
+<p>جالب اینکه بیت‌کوین از این نوع حمله مصون است. تراکنش‌های بیت‌کوین رمزگذاری نشده‌اند، امضا شده‌اند. ذخیره‌کردن یک تراکنش عمومی امروز، فایده‌ای برای فردا ندارد.</p>
+<p>و یک تفاوت ساختاری: یک بانک می‌تواند برنامه‌ی مهاجرت داخلی تعریف و اجرا کند. تغییر قواعد بیت‌کوین نیازمند هماهنگی میان مشارکت‌کنندگان مستقلی است که هیچ‌کس بر آن‌ها اختیار ندارد. این هزینه‌ی غیرمتمرکز بودن است، و گاهی هزینه‌ی سنگینی است.</p>
+<h3><span class="check-number">۱۰.</span> فرصت اقتصادی، و جایی که ایران می‌تواند بایستد</h3>
+<p>وقتی NIST تاریخ ۲۰۳۰ و ۲۰۳۵ را اعلام می‌کند، یعنی یک بازار اجباری با تاریخ مشخص ساخته شده است. هر سازمانی که امروز امضای دیجیتال دارد، باید پیش از آن تاریخ جایگزینش کند.</p>
+<p>این بازار چند لایه دارد:</p>
+<ul>
+<li>حسابرسی رمزنگاری: فهرست‌برداری از اینکه یک سازمان کجاها از چه الگوریتمی استفاده می‌کند. ساده‌ترین و فوری‌ترین نیاز، و اغلب هیچ‌کس نمی‌داند جواب چیست</li>
+</ul>
+<ul>
+<li>بازطراحی زیرساخت بانکی و پرداخت</li>
+</ul>
+<ul>
+<li>طراحی کیف پول و ماژول امنیتی سخت‌افزاری سازگار</li>
+</ul>
+<ul>
+<li>کتابخانه‌های نرم‌افزاری و پیاده‌سازی امن استانداردهای جدید</li>
+</ul>
+<ul>
+<li>آموزش تخصصی، که در ایران تقریباً وجود ندارد</li>
+</ul>
+<p>نکته‌ی مهم برای ایران: هیچ‌کدام از این کارها به دسترسی مستقیم به سخت‌افزار کوانتومی نیاز ندارد. رمزنگاری پساکوانتومی روی همان کامپیوترهای معمولی اجرا می‌شود. سرمایه‌ی لازم، ریاضیات و مهندسی نرم‌افزار است، و این دقیقاً همان چیزی است که ایران کم ندارد.</p>
+<p>البته صادقانه بگوییم: استانداردها عمومی‌اند و هر کسی می‌تواند پیاده‌سازی کند، ولی فروش محصول امنیتی به بازار جهانی گواهی‌نامه و اعتماد می‌خواهد، و این همان جایی است که بیشتر دستاوردهای فنی ایرانی متوقف می‌شوند. بازار داخلی، با بانک‌ها و اپراتورها و سامانه‌های دولتی، به‌تنهایی به‌اندازه‌ی کافی بزرگ هست که ارزش شروع داشته باشد.</p>
+<p>این ظرفیت بالقوه است، نه ادعای اشتغال یا درآمد محقق‌شده.</p>
+<h3><span class="check-number">۱۱.</span> کاربر عادی امروز چه کند</h3>
+<p>کار زیادی لازم نیست، و دقیقاً به همین دلیل انجام دادنش ارزش دارد.</p>
+<ul>
+<li>عبارت بازیابی را محرمانه نگه دارید. امروز بیش از هر کامپیوتر کوانتومی، همین یک جمله دارایی مردم را از بین می‌برد</li>
+</ul>
+<ul>
+<li>از استفاده‌ی مجدد از آدرس پرهیز کنید. این تنها کاری است که همین امروز مواجهه‌ی شما را واقعاً کم می‌کند و به هیچ تغییری در شبکه نیاز ندارد</li>
+</ul>
+<ul>
+<li>نرم‌افزار کیف پول را از منبع رسمی به‌روز نگه دارید، تا وقتی استاندارد تازه فعال شد آماده باشید</li>
+</ul>
+<ul>
+<li>اطلاعیه‌های رسمی شبکه را دنبال کنید، نه تصویرهای بازنشرشده</li>
+</ul>
+<ul>
+<li>به ادعای «کیف پول صددرصد مقاوم کوانتومی» با تردید نگاه کنید. تا وقتی خود شبکه امضای پساکوانتومی نداشته باشد، کیف پول به‌تنهایی نمی‌تواند این را تضمین کند</li>
+</ul>
+<p>کیف پول سخت‌افزاری کلید شما را از بدافزار محافظت می‌کند، ولی مسئله‌ی الگوریتم امضای شبکه را حل نمی‌کند. این دو مسئله‌ی متفاوت‌اند.</p>
+<p>این بخش توصیه‌ی امنیتی است، نه سیگنال خرید یا فروش.</p>
+<h3><span class="check-number">۱۲.</span> شاخص‌هایی که باید دنبال کرد</h3>
+<p>اگر می‌خواهید بدانید ماجرا کِی جدی می‌شود، به این‌ها نگاه کنید، نه به تیتر خبرها:</p>
+<ul>
+<li>شمار کیوبیت منطقی، نه فیزیکی، در ماشین‌های واقعی</li>
+</ul>
+<ul>
+<li>پیشرفت تصحیح خطا و پایداری کیوبیت منطقی در عمل</li>
+</ul>
+<ul>
+<li>کاهش منابع لازم الگوریتم شور در مقاله‌های داوری‌شده</li>
+</ul>
+<ul>
+<li>آزمایش شکستن رمزنگاری در مقیاس واقعی، نه مقیاس <a class="xl" href="toys-kidults.html">اسباب‌بازی</a></li>
+</ul>
+<ul>
+<li>فعال شدن واقعی استانداردهای تازه در شبکه‌های <a class="xl" href="lesson01.html">بلاک‌چین</a>، نه صرفاً پیشنهادشان</li>
+</ul>
+<p>معرفی یک تراشه یا انتشار یک مقاله، به‌تنهایی به معنای رسیدن Q-Day نیست.</p>
+<h3><span class="check-number">۱۳.</span> راستی‌آزمایی: چه چیزی تأیید شده و چه چیزی نه</h3>
+<h4>آنچه از منابع اولیه تأیید کرده‌ایم</h4>
+<ul>
+<li>برآورد گوگل: ۱۲۰۰ تا ۱۴۵۰ کیوبیت منطقی و ۷۰ تا ۹۰ میلیون عملیات تافولی، از متن سند رسمی گوگل، ۳۰ مارس ۲۰۲۶</li>
+</ul>
+<ul>
+<li>نقشه‌ی راه IBM: Starling در ۲۰۲۹ با ۲۰۰ کیوبیت و ۱۰۰ میلیون گیت، Blue Jay در ۲۰۳۳ به بعد با ۲۰۰۰ کیوبیت و یک میلیارد گیت، از صفحه‌ی رسمی IBM</li>
+</ul>
+<ul>
+<li>داده‌ی گلس‌نود: ۶٫۰۴ میلیون BTC معادل ۳۰٫۲ درصد، از متن گزارش رسمی گلس‌نود، ۲۰ مه ۲۰۲۶</li>
+</ul>
+<ul>
+<li>BIP-360: عنوان Pay-to-Merkle-Root، وضعیت پیش‌نویس، از متن خود BIP</li>
+</ul>
+<ul>
+<li>زمان‌بندی NIST: منسوخ پس از ۲۰۳۰ و غیرمجاز پس از ۲۰۳۵، از متن NIST IR 8547، اکتبر ۲۰۲۶</li>
+</ul>
+<ul>
+<li>برنامه‌ی اتریوم: تیم پساکوانتومی از ژانویه‌ی ۲۰۲۶، هدف حدود ۲۰۲۹، از صفحه‌ی رسمی ethereum.org</li>
+</ul>
+<h4>آنچه نقل می‌کنیم و خودمان تأیید نکرده‌ایم</h4>
+<ul>
+<li>جمله‌ی منسوب به ایلان ماسک. اصل پست را پیدا نکردیم</li>
+</ul>
+<ul>
+<li>جزئیات مرحله‌بندی BIP-361. از گزارش رسانه‌ای نقل شده، نه از متن خود BIP</li>
+</ul>
+<ul>
+<li>ارقام لحظه‌ای قیمت و درصد افت، که به سرعت تغییر می‌کنند</li>
+</ul>
+<h4>آنچه هیچ‌کس نمی‌داند</h4>
+<ul>
+<li>تاریخ Q-Day</li>
+</ul>
+<ul>
+<li>اینکه آیا دولتی پنهانی به ماشینی جلوتر از نقشه‌های راه عمومی رسیده است</li>
+</ul>
+<ul>
+<li>اینکه جامعه‌ی بیت‌کوین کدام گزینه را برای سکه‌های آسیب‌پذیر انتخاب می‌کند</li>
+</ul>
+<p>هر کس عددی قطعی برای تاریخ Q-Day بدهد، چیزی می‌فروشد.</p>
+<h3>نتیجه‌گیری دیتومان</h3>
+<p>سه نکته.</p>
+<p>اول، درباره‌ی خبر امروز. ترس بازار از یک چیز بود و خبر درباره‌ی چیز دیگری. مقاله‌ای که دولت آمریکا را به واکنش واداشت، ضعفی نظری در سپرهای پساکوانتومی نشان داده بود، نه شکافی در بیت‌کوین. و بیت‌کوین اصلاً از آن سپرها استفاده نمی‌کند. این فاصله، میان آنچه رخ داد و آنچه مردم فهمیدند، خودش موضوع گزارش امروز ماست.</p>
+<p>دوم، درباره‌ی خود تهدید. واقعی است و باید جدی گرفته شود، ولی جنسش جنس فوریت نیست، جنس برنامه‌ریزی است. وقتی NIST تاریخ ۲۰۳۰ و ۲۰۳۵ می‌گذارد و IBM ماشین دو هزار کیوبیتی را برای ۲۰۳۳ به بعد اعلام می‌کند، شما با وضعیت اضطراری روبه‌رو نیستید؛ با یک پروژه‌ی ده‌ساله روبه‌رو هستید که اگر دیر شروع شود، به وضعیت اضطراری تبدیل می‌شود.</p>
+<p>سوم، و مهم‌تر از همه. بیت‌کوین در ۲۰۰۹ با بهترین رمزنگاری زمان خودش ساخته شد. همان علمی که امنیت نسل قبل را تهدید می‌کند، ابزار دفاع نسل بعد را هم می‌سازد. مسابقه‌ی واقعی میان کوانتوم و بیت‌کوین نیست؛ میان سرعت ساخت سخت‌افزار و سرعت تصمیم‌گیری انسان‌هاست.</p>
+<p>و تجربه نشان داده که معمولاً بخش دوم کندتر است.</p>
+<h3>یادداشت تحریریه</h3>
+<p>برآورد منابع لازم برای شکستن secp256k1 از سند رسمی Google Quantum AI با عنوان ایمن‌سازی رمزارزهای مبتنی بر منحنی بیضوی، مورخ ۳۰ مارس ۲۰۲۶، نقل شده است.</p>
+<p>نقشه‌ی راه و ارقام ماشین‌های Nighthawk، Starling و Blue Jay از صفحه‌ی رسمی نقشه‌ی راه کوانتومی IBM است. این‌ها اهداف اعلام‌شده‌اند و قابلیت محقق‌شده محسوب نمی‌شوند.</p>
+<p>مقایسه‌ی آستانه‌ی گوگل با ظرفیت نقشه‌ی راه IBM، و نتیجه‌گیری درباره‌ی ۲۰۳۳، تحلیل دیتومان است و در هیچ‌یک از آن دو سند نیامده.</p>
+<p>ارقام مواجهه از گزارش پژوهشی گلس‌نود، مورخ ۲۰ مه ۲۰۲۶، با حفظ تعریف خود آن گزارش از «در معرض در حالت سکون» نقل شده است.</p>
+<p>وضعیت و عنوان BIP-360 از متن خود BIP بررسی شده است. جزئیات مرحله‌بندی BIP-361 از گزارش رسانه‌ای نقل شده و با متن خود BIP تطبیق داده نشده است. هیچ‌کدام از این دو پیشنهاد تصویب یا فعال نشده‌اند.</p>
+<p>زمان‌بندی منسوخ‌سازی از NIST IR 8547، مورخ اکتبر ۲۰۲۶، و استانداردهای FIPS 203 و 204 و 205 از NIST نقل شده است.</p>
+<p>برنامه‌ی پساکوانتومی اتریوم از صفحه‌ی رسمی ethereum.org نقل شده است.</p>
+<p>رویدادهای اول تا سوم دسامبر ۲۰۲۶، شامل انتشار مقاله‌های آنتروپیک، بیانیه‌ی مشترک NSA و CISA و دفتر مدیر ملی سایبری، و واکنش بازار، از گزارش‌های رسانه‌ای معتبر نقل شده‌اند. ارقام لحظه‌ای قیمت به سرعت تغییر می‌کنند.</p>
+<p>جمله‌ی منسوب به ایلان ماسک تأیید نشده است.</p>
+<p>تصویر کاور تصویرسازی مفهومی است و عکس تجهیزات کوانتومی واقعی نیست.</p>
+<p>این گزارش و تحلیل است، نه مشاوره‌ی سرمایه‌گذاری.</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="fusion-l-h-transition-solved.html">معمای ۴۴ ساله‌ی همجوشی حل شد</a></li><li><a href="calculating-empires-technology-power.html">۵۰۰ سال فناوری، ثروت و قدرت</a></li><li><a href="saxo-outrageous-predictions-2027.html">پیش‌بینی‌های نامتعارف ۲۰۲۷</a></li><li><a href="learn.html">آموزش پول و کریپتو</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf" target="_blank" rel="noopener">Google Quantum AI: Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (30 March 2026)</a></li><li><a href="https://www.ibm.com/roadmaps/quantum.pdf" target="_blank" rel="noopener">IBM: نقشه‌ی راه رسمی کوانتومی (Nighthawk، Starling، Blue Jay)</a></li><li><a href="https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" target="_blank" rel="noopener">Glassnode Research: Measuring Bitcoin’s Quantum-Exposed Supply (20 May 2026)</a></li><li><a href="https://bips.dev/360/" target="_blank" rel="noopener">BIP-360: Pay-to-Merkle-Root (P2MR), متن رسمی پیشنهاد</a></li><li><a href="https://bitcoinmagazine.com/news/bitcoin-developers-propose-quantum-plan" target="_blank" rel="noopener">Bitcoin Magazine: پیشنهاد BIP-361 برای مهاجرت پساکوانتومی و فریز سکه‌های قدیمی</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li><li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST: پروژه‌ی رمزنگاری پساکوانتومی و استانداردهای FIPS 203، 204 و 205</a></li><li><a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener">Ethereum.org: نقشه‌ی راه مقاومت کوانتومی و برنامه‌ی Lean Ethereum</a></li><li><a href="https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095" target="_blank" rel="noopener">The Register: NSA pushes post-quantum cryptography, but quantum computers not the cause (2 December 2026)</a></li><li><a href="https://www.theblock.co/news/ecosystems/2026-12-01-a-complete-nothingburger-anthropic-releases-lattice-cryptography-research-says-findings-pose-no-practical-threat-today-448218" target="_blank" rel="noopener">The Block: Anthropic releases lattice cryptography research, says findings pose no practical threat today (1 December 2026)</a></li><li><a href="https://en.cryptonomist.ch/2026/12/03/bitcoin-price-decline-4/" target="_blank" rel="noopener">The Cryptonomist: Bitcoin price decline amid quantum risks and Fed hike bets (3 December 2026)</a></li><li><a href="https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning" target="_blank" rel="noopener">Al Jazeera: Tech giants urge shift to post-quantum encryption after US government warning</a></li><li><a href="https://www.coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins" target="_blank" rel="noopener">CoinDesk: Bitcoin’s quantum security challenge extends to bridges, custodians and millions of coins (22 November 2026)</a></li><li><a href="https://github.com/bitcoin/bips" target="_blank" rel="noopener">مخزن رسمی پیشنهادهای بهبود بیت‌کوین (BIPs)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. ارقام گوگل، IBM، گلس‌نود و NIST از اسناد اولیه بررسی شده‌اند. مقایسه‌ی آستانه‌ی گوگل با نقشه‌ی راه IBM و نتیجه‌گیری درباره‌ی ۲۰۳۳ تحلیل دیتومان است. جزئیات BIP-361 نقل رسانه‌ای و تأییدنشده است. جمله‌ی منسوب به ایلان ماسک تأیید نشده. این مطلب مشاوره‌ی سرمایه‌گذاری نیست.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>On 3 December 2026 bitcoin fell below $56,500 and most of the coverage gave it one cause: quantum computing. This fact check shows that what actually happened was something else, and something more interesting. The warning that spooked the market was not about breaking bitcoin's cryptography. It was about a theoretical weakness in the post-quantum defences meant to replace it, which bitcoin does not use. The quantum threat to bitcoin is real. But not this week, and not in this shape.</blockquote>
+<h3>At a glance</h3>
+<ul>
+<li>The theoretical quantum threat to bitcoin's digital signatures is real and widely accepted</li>
+</ul>
+<ul>
+<li>No <a class="xl" href="quantum-race.en.html">quantum computer</a> in existence today comes close to carrying it out</li>
+</ul>
+<ul>
+<li>Google's March 2026 estimate: about 1,200 to 1,450 logical qubits and 70 to 90 million Toffoli operations</li>
+</ul>
+<ul>
+<li>IBM's published roadmap: 200 logical qubits in 2029, and 2,000 from 2033 onwards</li>
+</ul>
+<ul>
+<li>Glassnode: 6.04 million BTC, 30.2% of supply, have their public key visible on chain</li>
+</ul>
+<ul>
+<li>NIST has set ECDSA to be deprecated after 2030 and disallowed after 2035</li>
+</ul>
+<ul>
+<li>What actually moved the market: a 2 December NSA and CISA statement whose stated trigger was AI, not quantum</li>
+</ul>
+<h3><span class="check-number">1.</span> Fact check: what actually happened this week</h3>
+<p>Three events landed in three days and merged in the market's mind into one. Separating them changes the whole story.</p>
+<h4>1 December: Anthropic's papers</h4>
+<p>Anthropic published four theoretical papers on lattice cryptography, saying the results were found with the help of unreleased Claude models.</p>
+<p>One of them presents a quantum algorithm for some of the mathematical problems behind ML-KEM and ML-DSA. It is asymptotically faster than known methods, but the speedup only appears at sizes far beyond anything in real use. Anthropic's own wording is blunt: for real-world key sizes, the method is still dramatically slower than the methods that already exist.</p>
+<p>The detail that got lost in translation: ML-KEM and ML-DSA are post-quantum standards. They are the shield, not the target. And neither bitcoin nor ethereum uses lattice signatures today.</p>
+<p>Reaction among cryptographers ranged from "very significant" as research to, in one exchange, "a complete nothingburger" as a practical threat. The Cryptography Incident Review Group said the attack falls far short of compromising the current NIST standards and recommended continuing the post-quantum transition.</p>
+<h4>2 December: the US government warning</h4>
+<p>The NSA published a cybersecurity advisory, and the same day issued a joint statement with CISA and the Office of the National Cyber Director: post-quantum migration should accelerate immediately.</p>
+<p>But the reason the NSA gave was not quantum hardware. The advisory points to AI: frontier models have solved some previously unsolved mathematical problems, and AI companies have disclosed findings that affect some cryptographic systems.</p>
+<p>The joint statement is more careful still. Recent AI advances do not present an immediate, widespread threat to cryptography, it says, but the pace of progress means action is needed now.</p>
+<p>Neither document mentions bitcoin or elliptic curve cryptography.</p>
+<h4>3 December: the market reaction</h4>
+<p><a class="xl" href="lesson03.en.html">Bitcoin</a> fell below $56,500 in Asian trading.</p>
+<p>And here is where shallow analysis gets made. The same reports that led with "quantum fear" also list these:</p>
+<ul>
+<li>Futures were pricing roughly 8 to 10% odds of a 50 basis point Fed hike in December</li>
+</ul>
+<ul>
+<li>The US ten-year Treasury yield rose above 5%</li>
+</ul>
+<ul>
+<li>The dollar reached its highest level since early 2025</li>
+</ul>
+<ul>
+<li>ETH, XRP, SOL and DOGE each lost at least 4%, several more than bitcoin</li>
+</ul>
+<p>When every risk asset falls together while rates and the dollar rise, attributing the whole move to one technical headline is not analysis. It is storytelling.</p>
+<p>A headline coinciding with a price fall is not proof of causation.</p>
+<h4>And the screenshot attributed to Elon Musk</h4>
+<p>A widely reshared image attributes the line "your bitcoin is safe, for now" to Elon Musk. We could not locate or verify the original post.</p>
+<p>But the point stands either way: even if the quote is genuine, it is not evidence. It establishes neither that an attack is coming nor when. A short remark from a famous person does not substitute for a peer-reviewed paper.</p>
+<h3><span class="check-number">2.</span> What a quantum computer is, and what it is not</h3>
+<p>A classical computer works with bits: zero or one. A quantum computer works with qubits and exploits superposition, entanglement and interference.</p>
+<p>The most common misconception is that a quantum computer is simply faster. It is not. For most everyday work it is slower and useless. Its advantage appears only for a specific class of mathematical problems, and one of those classes happens to be exactly what digital signatures are built on.</p>
+<p>Two algorithms matter:</p>
+<ul>
+<li>Shor's algorithm, Peter Shor, 1994. It turns integer factoring and the discrete logarithm from effectively impossible into feasible. This is the real threat to digital signatures.</li>
+</ul>
+<ul>
+<li>Grover's algorithm, Lov Grover, 1996. It gives a square-root speedup on unstructured search. It matters for hash functions, but its effect is far milder.</li>
+</ul>
+<p>The difference between the two carries the entire risk assessment. Shor opens a lock. Grover merely halves the effective strength of a hash, and the answer to Grover is simply to use longer outputs.</p>
+<h3><span class="check-number">3.</span> Where bitcoin is actually vulnerable</h3>
+<div class="tw"><table><tr><th>Technology</th><th>Role in the network</th><th>Quantum risk</th></tr><tr><td>SHA-256</td><td>Mining and block linkage</td><td>Mild Grover speedup; not a serious threat</td></tr><tr><td>RIPEMD-160</td><td>Deriving addresses from public keys</td><td>A layer that hides the public key</td></tr><tr><td>ECDSA</td><td>Transaction signatures</td><td>Vulnerable to Shor</td></tr><tr><td>Schnorr</td><td>Taproot transaction signatures</td><td>Vulnerable to Shor</td></tr></table></div>
+<p>The issue is not mining. It is ownership.</p>
+<p>In bitcoin, a <a class="xl" href="lesson13.en.html">private key</a> produces a signature and a public key verifies it. The mathematical relationship between them is the discrete logarithm on the secp256k1 elliptic curve: going from private to public is easy, going back is effectively impossible.</p>
+<p>Shor's algorithm makes exactly that reverse step possible.</p>
+<h4>Why addresses add a second line of defence</h4>
+<p>For most bitcoin address types, what appears on chain is not the public key but a hash of it. Until you spend from that address, an attacker has no public key and Shor has nothing to attack.</p>
+<p>The moment you spend, the public key is published.</p>
+<p>This produces two distinct attacks, and conflating them is the most common analytical error in this field:</p>
+<ul>
+<li>The at-rest attack: the public key has been visible for a long time and the attacker has months or years</li>
+</ul>
+<ul>
+<li>The on-spend attack: the attacker must break the key in the minutes between broadcast and confirmation</li>
+</ul>
+<p>The second is far harder, which is precisely why the "nine minutes" figure in the headlines matters more than any qubit count.</p>
+<h3><span class="check-number">4.</span> Google's estimate: the real numbers</h3>
+<p>On 30 March 2026, Google's Quantum AI team published a whitepaper, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities. It is the single most important numerical reference in this debate.</p>
+<div class="tw"><table><tr><th>Measure</th><th>Estimate</th></tr><tr><td>Logical qubits for secp256k1</td><td>about 1,200 with 90 million Toffoli gates, or 1,450 with 70 million</td></tr><tr><td>Physical qubits</td><td>fewer than half a million, with surface-code correction at 10⁻³ error rates</td></tr><tr><td>Runtime</td><td>18 to 23 minutes under a reaction-limited model</td></tr><tr><td>With the first half precomputed</td><td>roughly 9 to 12 minutes from seeing a public key to recovering the private key</td></tr></table></div>
+<p>That is where "nine minutes to break bitcoin" came from. And it was quoted incompletely.</p>
+<p>Nine minutes is not the time to run the attack. It is the time from public key to private key after precomputing the first half of the algorithm, on a first-generation fast-clock machine. It assumes hardware that does not exist.</p>
+<h4>What the paper actually recommends</h4>
+<p>Google did not write this to frighten anyone. It wrote it to push migration:</p>
+<ul>
+<li>Full migration to post-quantum cryptography, which it calls the ultimate path</li>
+</ul>
+<ul>
+<li>Eliminate public key reuse and minimise key exposure</li>
+</ul>
+<ul>
+<li>Remove vulnerable spending paths, citing BIP-360 directly</li>
+</ul>
+<ul>
+<li>Introduce key rotation for <a class="xl" href="lesson28.en.html">Ethereum</a> <a class="xl" href="lesson27.en.html">validator</a> keys and Cardano staking keys</li>
+</ul>
+<ul>
+<li>Against on-spend attacks: private mempools, commit-reveal schemes, high fees and multisignature scripts</li>
+</ul>
+<p>For dormant assets it raises what it calls "digital salvage" frameworks, explicitly as policy options rather than technical fixes.</p>
+<h3><span class="check-number">5.</span> Ditoman's analysis: the gap, measured in roadmaps</h3>
+<p>This is where most coverage stops. We take one step further and put two numbers side by side: what Google says is needed, and what IBM says it will build.</p>
+<p>IBM's published roadmap:</p>
+<div class="tw"><table><tr><th>Year</th><th>Machine</th><th>Stated capacity</th></tr><tr><td>2026</td><td>Nighthawk</td><td>up to 360 qubits, 7,500 gates</td></tr><tr><td>2027</td><td>Nighthawk, extended</td><td>up to 1,080 qubits, 10,000 gates</td></tr><tr><td>2029</td><td>Starling</td><td>200 error-corrected qubits, 100 million gates</td></tr><tr><td>2033+</td><td>Blue Jay</td><td>up to 2,000 qubits, 1 billion gates</td></tr></table></div>
+<p>Now compare. Google says breaking secp256k1 requires two things at once: roughly 1,200 to 1,450 logical qubits, and 70 to 90 million operations.</p>
+<ul>
+<li>Starling in 2029: the gate budget is sufficient, 100 million against 90 million. But the logical qubit count is six to seven times short.</li>
+</ul>
+<ul>
+<li>Blue Jay from 2033: both thresholds are cleared, with room to spare.</li>
+</ul>
+<p>So on IBM's own public figures, the first machine that clears both bars at once arrives in 2033 or later.</p>
+<p>This is a comparison, not a forecast. A roadmap is a target rather than a delivered capability, and IBM is not the only player. But when somebody says bitcoin will be broken "soon," the right question is: on which machine, and in which published roadmap does that machine appear?</p>
+<h4>Why qubit counts mislead</h4>
+<p>Physical qubits are unstable. Building one reliable logical qubit requires binding hundreds or thousands of physical ones together with error correction.</p>
+<p>So when you read about a thousand-qubit chip, that number is physical and is not the same quantity Google is talking about. Error rates, architecture, clock speed and circuit depth matter just as much.</p>
+<h3><span class="check-number">6.</span> How much bitcoin is actually exposed</h3>
+<p>Glassnode published the most precise answer available on 20 May 2026:</p>
+<div class="tw"><table><tr><th>Category</th><th>Amount</th><th>Share of supply</th></tr><tr><td>Structurally exposed</td><td>1.92M BTC</td><td>9.6%</td></tr><tr><td>Operationally exposed</td><td>4.12M BTC</td><td>20.6%</td></tr><tr><td>Total exposed</td><td>6.04M BTC</td><td>30.2%</td></tr><tr><td>No at-rest key exposure</td><td>13.99M BTC</td><td>69.8%</td></tr></table></div>
+<p>The distinction matters:</p>
+<ul>
+<li>Structural exposure means the output type reveals the public key by design: early P2PK outputs, bare multisig, and Taproot</li>
+</ul>
+<ul>
+<li>Operational exposure means a key was revealed through user behaviour: address reuse, partial spends, or custody practice</li>
+</ul>
+<p>And Glassnode attaches a caveat that usually gets dropped: "safe" in that report means "not currently exposed at rest." It is not a measure of post-quantum security under every attack model.</p>
+<p>So 30% is potential exposure, not assets at imminent risk of theft. And the other 70% are not permanently immune; they simply have not revealed a key yet.</p>
+<h3><span class="check-number">7.</span> Satoshi's coins and the governance problem</h3>
+<p>The most persistent structural exposure is the early P2PK outputs.</p>
+<p>Attributing them definitively to <a class="xl" href="lesson04.en.html">Satoshi Nakamoto</a> is not settled. But the practical point is independent of who owns them: if the holder is unreachable, they cannot voluntarily migrate to a safer structure.</p>
+<p>That leaves the network facing a choice that is not technical but constitutional:</p>
+<ul>
+<li>Keep the rules as they are, and accept that these coins may one day be stealable</li>
+</ul>
+<ul>
+<li>Restrict or invalidate spends from vulnerable outputs, which effectively confiscates the property of somebody who may simply have lost a key</li>
+</ul>
+<ul>
+<li>Design a proof-of-ownership and migration mechanism, the hardest option technically</li>
+</ul>
+<p>In a decentralised network none of the three can be imposed by decision. This is the structural difference between bitcoin and a bank: a bank can upgrade its systems overnight; bitcoin must persuade thousands of independent participants.</p>
+<h3><span class="check-number">8.</span> Who is building the fix</h3>
+<h4>Bitcoin</h4>
+<p>Two concrete proposals exist. Neither has been approved or activated.</p>
+<p>BIP-360, Pay-to-Merkle-Root (P2MR). Authors: Hunter Beast, Ethan Heilman, Isabel Foxen Duke. Status: Draft. Type: consensus change by soft fork.</p>
+<p>It introduces a new output type that works much like Taproot but removes the key path spend, so outputs can only be spent through a script tree. The goal is to cut long-term public key exposure. The document itself states plainly that it does not protect against short-exposure on-spend attacks, which would need post-quantum signatures in a separate future proposal.</p>
+<p>BIP-361, post-quantum migration, with Jameson Lopp among the authors. Status: Draft, with no activation timeline.</p>
+<p>This one is more consequential and more contested, because it is phased:</p>
+<div class="tw"><table><tr><th>Phase</th><th>Timing</th><th>Effect</th></tr><tr><td>A</td><td>about 3 years after activation</td><td>Sending funds to legacy address types is blocked; moving funds out is still possible</td></tr><tr><td>B</td><td>about 2 years after Phase A</td><td>Legacy signatures become invalid at the consensus level</td></tr><tr><td>C</td><td>still under research</td><td>Limited recovery of frozen funds via zero-knowledge proofs tied to seed phrases</td></tr></table></div>
+<p>Bitcoin that has not migrated would become permanently unspendable. The authors note this would also reduce effective supply.</p>
+<p>The plain-language version of this debate: the bitcoin community must choose between leaving vulnerable coins open to theft and freezing people's property. There is no costless third option.</p>
+<h4>Ethereum</h4>
+<p>The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026 and defined a roadmap called Lean Ethereum, aimed at rebuilding core cryptographic primitives around quantum-resistant designs.</p>
+<p>The target is to complete core post-quantum infrastructure by about 2029. The official page stresses these are planning milestones, not guarantees.</p>
+<p>The technical path is notable because it leans on hash-based rather than lattice-based cryptography: leanXMSS to replace BLS for validators, STARK proofs which are inherently quantum-resistant, and EIP-8141 for account-level signature agility so users can migrate early.</p>
+<p>In light of the 1 December papers, that choice does not look accidental.</p>
+<h4>The standards body</h4>
+<p>NIST published three post-quantum standards in 2024:</p>
+<div class="tw"><table><tr><th>Standard</th><th>Purpose</th></tr><tr><td>FIPS 203, ML-KEM</td><td>Key establishment, not transaction signing</td></tr><tr><td>FIPS 204, ML-DSA</td><td>Lattice-based digital signatures</td></tr><tr><td>FIPS 205, SLH-DSA</td><td>Hash-based digital signatures</td></tr></table></div>
+<p>More important than the standards themselves, NIST IR 8547 of October 2026 fixed the timetable:</p>
+<ul>
+<li>ECDSA, EdDSA and RSA deprecated after 2030 and disallowed after 2035</li>
+</ul>
+<ul>
+<li>The same schedule for Diffie-Hellman key establishment and its elliptic curve variants</li>
+</ul>
+<ul>
+<li>SHA-1 disallowed in validated modules after 2030</li>
+</ul>
+<ul>
+<li>For high-impact US federal systems, tighter deadlines: key establishment by the end of 2030 and digital signatures by the end of 2031</li>
+</ul>
+<p>Look closely at those dates, because the practical answer on timing is there. The US standards body has effectively said that by 2035 no system under its remit may rely on elliptic curve signatures. Serious institutions have given themselves a decade to migrate, whenever Q-Day arrives.</p>
+<h3><span class="check-number">9.</span> This is not only about bitcoin</h3>
+<p>This section is usually missing from crypto coverage, and it is the most consequential part.</p>
+<p>Digital signatures and key exchange underpin almost everything you do online:</p>
+<ul>
+<li>Banking: authentication, interbank transactions, card terminals</li>
+</ul>
+<ul>
+<li>Communications: every HTTPS connection, every encrypted messenger</li>
+</ul>
+<ul>
+<li>Healthcare: patient record confidentiality</li>
+</ul>
+<ul>
+<li>Government: signed documents, critical infrastructure</li>
+</ul>
+<ul>
+<li>Manufacturing: validating software updates and connected equipment</li>
+</ul>
+<p>And there is one threat specific to encrypted data rather than to bitcoin: harvest now, decrypt later. An attacker can store encrypted traffic today and open it in ten years. For a medical record or a state document, the clock is already running.</p>
+<p>Bitcoin, interestingly, is immune to that particular attack. Bitcoin transactions are not encrypted, they are signed. Storing a public transaction today buys an attacker nothing tomorrow.</p>
+<p>And a structural difference: a bank can define and execute an internal migration plan. Changing bitcoin's rules requires coordination among independent participants nobody has authority over. That is the cost of decentralisation, and here it is a heavy one.</p>
+<h3><span class="check-number">10.</span> The economic opportunity, and where Iran could stand</h3>
+<p>When NIST sets 2030 and 2035, it creates a mandatory market with a deadline. Every organisation using digital signatures today must replace them before that date.</p>
+<p>The market has layers:</p>
+<ul>
+<li>Cryptographic inventory and audit: mapping where an organisation uses which algorithm. The simplest and most urgent need, and most organisations have no idea what the answer is</li>
+</ul>
+<ul>
+<li>Redesigning banking and payments infrastructure</li>
+</ul>
+<ul>
+<li>Compatible wallet and hardware security module design</li>
+</ul>
+<ul>
+<li>Software libraries and secure implementations of the new standards</li>
+</ul>
+<ul>
+<li>Specialist training, which barely exists in Iran</li>
+</ul>
+<p>The point that matters for Iran: none of this requires direct access to quantum hardware. Post-quantum cryptography runs on ordinary computers. The capital required is mathematics and software engineering, which is not what Iran is short of.</p>
+<p>Said honestly: the standards are public and anyone can implement them, but selling security products into global markets requires certification and trust, and that is exactly where most Iranian technical achievements stall. The domestic market alone, with its banks, operators and government systems, is large enough to be worth starting on.</p>
+<p>This is potential capacity, not a claim of realised employment or revenue.</p>
+<h3><span class="check-number">11.</span> What an ordinary user should do today</h3>
+<p>Not much is required, which is precisely why it is worth doing.</p>
+<ul>
+<li>Keep your recovery phrase private. Today that one sentence destroys more holdings than any quantum computer</li>
+</ul>
+<ul>
+<li>Avoid address reuse. It is the only thing that genuinely reduces your exposure right now and needs no change to the network</li>
+</ul>
+<ul>
+<li>Keep wallet software updated from official sources, so you are ready when a new standard activates</li>
+</ul>
+<ul>
+<li>Follow official network announcements rather than reshared screenshots</li>
+</ul>
+<ul>
+<li>Treat any claim of a "100% quantum-resistant wallet" with scepticism. Until the network itself supports post-quantum signatures, a wallet cannot guarantee that</li>
+</ul>
+<p>A hardware wallet protects your key from malware. It does not solve the network's signature algorithm. These are two different problems.</p>
+<p>This is security guidance, not a buy or sell signal.</p>
+<h3><span class="check-number">12.</span> The indicators worth watching</h3>
+<p>If you want to know when this gets serious, watch these rather than headlines:</p>
+<ul>
+<li>Logical qubit counts, not physical, in real machines</li>
+</ul>
+<ul>
+<li>Progress in error correction and logical qubit stability in practice</li>
+</ul>
+<ul>
+<li>Reductions in Shor's resource requirements in peer-reviewed work</li>
+</ul>
+<ul>
+<li>Cryptographic breaks demonstrated at real scale, not toy scale</li>
+</ul>
+<ul>
+<li>New standards actually activating on <a class="xl" href="lesson01.en.html">blockchains</a>, not merely being proposed</li>
+</ul>
+<p>A chip launch or a published paper does not by itself mean Q-Day has arrived.</p>
+<h3><span class="check-number">13.</span> Verification: what is confirmed and what is not</h3>
+<h4>Confirmed from primary sources</h4>
+<ul>
+<li>Google's estimate of 1,200 to 1,450 logical qubits and 70 to 90 million Toffoli operations, from the official Google whitepaper of 30 March 2026</li>
+</ul>
+<ul>
+<li>IBM's roadmap: Starling in 2029 at 200 qubits and 100 million gates, Blue Jay from 2033 at 2,000 qubits and 1 billion gates, from IBM's official roadmap page</li>
+</ul>
+<ul>
+<li>Glassnode's figure of 6.04M BTC, 30.2%, from the official Glassnode research report of 20 May 2026</li>
+</ul>
+<ul>
+<li>BIP-360's title, Pay-to-Merkle-Root, and Draft status, from the BIP text itself</li>
+</ul>
+<ul>
+<li>NIST's timetable, deprecated after 2030 and disallowed after 2035, from NIST IR 8547, October 2026</li>
+</ul>
+<ul>
+<li>Ethereum's plan: post-quantum team from January 2026, target around 2029, from ethereum.org</li>
+</ul>
+<h4>Quoted but not independently verified</h4>
+<ul>
+<li>The line attributed to Elon Musk. We could not find the original post</li>
+</ul>
+<ul>
+<li>The phase details of BIP-361, taken from press reporting rather than the BIP text</li>
+</ul>
+<ul>
+<li>Live price figures and percentage moves, which change quickly</li>
+</ul>
+<h4>What nobody knows</h4>
+<ul>
+<li>The date of Q-Day</li>
+</ul>
+<ul>
+<li>Whether any state has privately reached hardware beyond the public roadmaps</li>
+</ul>
+<ul>
+<li>Which option the bitcoin community will choose for vulnerable coins</li>
+</ul>
+<p>Anyone giving a confident date for Q-Day is selling something.</p>
+<h3>Ditoman's view</h3>
+<p>Three points.</p>
+<p>First, on this week's news. The market feared one thing while the news was about another. The research that prompted the US government to act had shown a theoretical weakness in post-quantum shields, not a crack in bitcoin. And bitcoin does not use those shields. That gap, between what happened and what people understood, is the story.</p>
+<p>Second, on the threat itself. It is real and deserves to be taken seriously, but its character is planning, not emergency. When NIST sets 2030 and 2035 and IBM places a two-thousand-qubit machine at 2033 or later, you are not looking at a crisis. You are looking at a ten-year project that becomes a crisis only if it starts late.</p>
+<p>Third, and most important. Bitcoin was built in 2009 with the best cryptography of its time. The same science that threatens one generation's security builds the next generation's defence. The real race is not between quantum and bitcoin. It is between how fast hardware gets built and how fast humans make decisions.</p>
+<p>Experience suggests the second one is slower.</p>
+<h3>Editorial note</h3>
+<p>The resource estimates for breaking secp256k1 are quoted from the official Google Quantum AI whitepaper, Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities, dated 30 March 2026.</p>
+<p>The roadmap and the Nighthawk, Starling and Blue Jay figures come from IBM's official quantum roadmap page. These are stated targets and are not delivered capability.</p>
+<p>The comparison between Google's thresholds and IBM's roadmap capacity, and the conclusion about 2033, is Ditoman's own analysis and appears in neither document.</p>
+<p>The exposure figures come from Glassnode's research report of 20 May 2026, retaining that report's own definition of at-rest exposure.</p>
+<p>BIP-360's status and title were checked against the BIP text. BIP-361's phase details are quoted from press reporting and were not checked against the BIP text. Neither proposal has been approved or activated.</p>
+<p>The deprecation timetable comes from NIST IR 8547, October 2026, and the FIPS 203, 204 and 205 standards from NIST.</p>
+<p>Ethereum's post-quantum plan is quoted from ethereum.org.</p>
+<p>The events of 1 to 3 December 2026, including the Anthropic papers, the joint NSA, CISA and ONCD statement, and the market reaction, are quoted from press reporting. Live price figures change quickly.</p>
+<p>The line attributed to Elon Musk is unverified.</p>
+<p>The cover image is a conceptual illustration and not a photograph of real quantum hardware.</p>
+<p>This is a report and analysis, not investment advice.</p>
+<h3>Read more</h3><ul><li><a href="fusion-l-h-transition-solved.en.html">The 44-Year Fusion Mystery Is Solved</a></li><li><a href="calculating-empires-technology-power.en.html">500 Years of Technology, Wealth and Power</a></li><li><a href="saxo-outrageous-predictions-2027.en.html">Outrageous Predictions 2027</a></li><li><a href="learn.en.html">Learn Money and Crypto</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf" target="_blank" rel="noopener">Google Quantum AI: Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (30 March 2026)</a></li><li><a href="https://www.ibm.com/roadmaps/quantum.pdf" target="_blank" rel="noopener">IBM: نقشه‌ی راه رسمی کوانتومی (Nighthawk، Starling، Blue Jay)</a></li><li><a href="https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" target="_blank" rel="noopener">Glassnode Research: Measuring Bitcoin’s Quantum-Exposed Supply (20 May 2026)</a></li><li><a href="https://bips.dev/360/" target="_blank" rel="noopener">BIP-360: Pay-to-Merkle-Root (P2MR), متن رسمی پیشنهاد</a></li><li><a href="https://bitcoinmagazine.com/news/bitcoin-developers-propose-quantum-plan" target="_blank" rel="noopener">Bitcoin Magazine: پیشنهاد BIP-361 برای مهاجرت پساکوانتومی و فریز سکه‌های قدیمی</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener">NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)</a></li><li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST: پروژه‌ی رمزنگاری پساکوانتومی و استانداردهای FIPS 203، 204 و 205</a></li><li><a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener">Ethereum.org: نقشه‌ی راه مقاومت کوانتومی و برنامه‌ی Lean Ethereum</a></li><li><a href="https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095" target="_blank" rel="noopener">The Register: NSA pushes post-quantum cryptography, but quantum computers not the cause (2 December 2026)</a></li><li><a href="https://www.theblock.co/news/ecosystems/2026-12-01-a-complete-nothingburger-anthropic-releases-lattice-cryptography-research-says-findings-pose-no-practical-threat-today-448218" target="_blank" rel="noopener">The Block: Anthropic releases lattice cryptography research, says findings pose no practical threat today (1 December 2026)</a></li><li><a href="https://en.cryptonomist.ch/2026/12/03/bitcoin-price-decline-4/" target="_blank" rel="noopener">The Cryptonomist: Bitcoin price decline amid quantum risks and Fed hike bets (3 December 2026)</a></li><li><a href="https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning" target="_blank" rel="noopener">Al Jazeera: Tech giants urge shift to post-quantum encryption after US government warning</a></li><li><a href="https://www.coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins" target="_blank" rel="noopener">CoinDesk: Bitcoin’s quantum security challenge extends to bridges, custodians and millions of coins (22 November 2026)</a></li><li><a href="https://github.com/bitcoin/bips" target="_blank" rel="noopener">مخزن رسمی پیشنهادهای بهبود بیت‌کوین (BIPs)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. The Google, IBM, Glassnode and NIST figures were checked against primary documents. The comparison of Google’s thresholds with IBM’s roadmap, and the conclusion about 2033, is Ditoman’s own analysis. The BIP-361 phase details are quoted from press reporting and are unverified. The line attributed to Elon Musk is unverified. This is not investment advice.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer" href="book-the-price-of-time.html"><span class="sn-t"><small><span lang="fa">خبر جدیدتر</span><span lang="en">Newer story</span></small><b><span lang="fa" dir="rtl">خلاصه کتاب «قیمت زمان»؛ ده درس از تاریخ نرخ بهره</span><span lang="en">The Price of Time: Ten Lessons</span></b></span></a><a class="sn sn-older" href="sharif-heatbox-gas-stations.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">Older story</span></small><b><span lang="fa" dir="rtl">هیت‌باکس؛ کاهش هدررفت گاز</span><span lang="en">Heatbox: cutting gas waste</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><span class="fo-soon"><span class="i-fa" lang="fa">ویدئو</span><span class="i-en" lang="en">Video</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a><span class="fo-soon"><span class="i-fa" lang="fa">تبلیغات</span><span class="i-en" lang="en">Advertising</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span><span class="fo-soon"><span class="i-fa" lang="fa">همکاری</span><span class="i-en" lang="en">Partnership</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+<script src="menu.js?v=20261107" defer></script>
+</body>
+</html>

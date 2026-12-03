@@ -179,9 +179,11 @@ jobs:
               if [ "$(LC_ALL=C.UTF-8 printf '%s' "$text" | LC_ALL=C.UTF-8 wc -m)" -le 1000 ]; then
                 send sendPhoto --form-string "chat_id=$CHAT_ID" -F "photo=@$image" --form-string "caption=$text" --form-string "caption_entities=$ents"
               else
-                # Too long for a photo caption: photo first, then the text right under it.
-                send sendPhoto --form-string "chat_id=$CHAT_ID" -F "photo=@$image"
-                send_text '{"link_preview_options":{"is_disabled":true}}'
+                # Too long for a photo caption. A photo plus a separate text message
+                # reads as two posts in the channel, so instead send ONE message with
+                # the cover as a large preview above the text, the same way the
+                # video-first branch does. The image must already be live on the site.
+                send_text "$(jq -nc --arg u "https://ditoman.com/$image" '{link_preview_options:{url:$u, prefer_large_media:true, show_above_text:true}}')"
               fi
             else
               send_text
