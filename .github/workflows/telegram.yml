@@ -182,8 +182,29 @@ jobs:
                 # Too long for a photo caption. A photo plus a separate text message
                 # reads as two posts in the channel, so instead send ONE message with
                 # the cover as a large preview above the text, the same way the
-                # video-first branch does. The image must already be live on the site.
-                send_text "$(jq -nc --arg u "https://ditoman.com/$image" '{link_preview_options:{url:$u, prefer_large_media:true, show_above_text:true}}')"
+                # video-first branch does.
+                #
+                # Telegram fetches that preview from the public URL, so the image has to
+                # be live on the site first. When the image is committed in the same push
+                # that triggers this run, Pages has not deployed it yet, so wait for it.
+                url="https://ditoman.com/$image"
+                live=""
+                i=0
+                while [ "$i" -lt 40 ]; do
+                  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -I "$url" || true)"
+                  if [ "$code" = "200" ]; then live=1; echo "Cover is live after $((i*15))s: $url"; break; fi
+                  i=$((i+1)); sleep 15
+                done
+                if [ -n "$live" ]; then
+                  send_text "$(jq -nc --arg u "$url" '{link_preview_options:{url:$u, prefer_large_media:true, show_above_text:true}}')"
+                else
+                  # The cover never went live. Sending the text alone would put a post in
+                  # the channel with no image, so upload the photo itself and keep the
+                  # text with it; that is two messages, but never a post without its cover.
+                  echo "Cover never became reachable at $url after 10 minutes; falling back to a photo upload." >&2
+                  send sendPhoto --form-string "chat_id=$CHAT_ID" -F "photo=@$image"
+                  send_text '{"link_preview_options":{"is_disabled":true}}'
+                fi
               fi
             else
               send_text
