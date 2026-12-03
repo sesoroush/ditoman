@@ -139,7 +139,10 @@ _DIMS = {}
 def sized(s):
     """Cover images that already say style="width:100%;height:auto" get their real width and height, so the
     browser keeps their space before they load (layout shift on lessons and older reports, 3 Dec 2026)."""
-    from PIL import Image
+    try:
+        from PIL import Image
+    except ImportError:   # the site workflow has no Pillow; the sizes already written stay in the pages
+        return s
 
     def one(m):
         tag = m.group(0)
