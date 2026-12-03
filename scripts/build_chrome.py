@@ -23,8 +23,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 F.LIVE = True
 import build_articles as A  # noqa: E402
+import h1fix as H1  # noqa: E402
 
-VERSION = "20261203a"
+VERSION = "20261203b"
+JS_VERSION = "20261203a"
 START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
 LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
 BOOST = "body[data-sk]:not(#_)"
@@ -118,6 +120,8 @@ def active_for(name, html, desk):
         return "posts"
     if name == "learn.html" or name == "learn-earn.html" or re.match(r"lesson\d+\.html$", name):
         return "learn"
+    if name.startswith("guide"):
+        return "guides"
     if name == "books.html" or name.startswith("book-"):
         return "books"
     if name in ("iran.html", "companies.html", "navigator.html") or name.startswith("iran-") \
@@ -127,6 +131,34 @@ def active_for(name, html, desk):
         return "markets"
     d = desk.get(name)
     return {"markets": "markets", "technology": "technology", "lights": "lights", "learn": "learn", "library": "books"}.get(d)
+
+
+_DIMS = {}
+
+
+def sized(s):
+    """Cover images that already say style="width:100%;height:auto" get their real width and height, so the
+    browser keeps their space before they load (layout shift on lessons and older reports, 3 Dec 2026)."""
+    from PIL import Image
+
+    def one(m):
+        tag = m.group(0)
+        if "width=" in tag or "height:auto" not in tag.replace(" ", ""):
+            return tag
+        src = re.search(r'src="([^"?#]+)', tag)
+        if not src or src.group(1).startswith(("http:", "https:", "data:", "//")):
+            return tag
+        f = ROOT / src.group(1)
+        if f not in _DIMS:
+            try:
+                _DIMS[f] = Image.open(f).size
+            except Exception:
+                _DIMS[f] = None
+        if not _DIMS[f]:
+            return tag
+        w, h = _DIMS[f]
+        return tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+    return re.sub(r"<img\b[^>]*>", one, s)
 
 
 def fix(path, desk):
@@ -147,6 +179,7 @@ def fix(path, desk):
         s = re.sub(r"<footer(?: class=\"fo\")?>.*?</footer>", lambda m: F.footer_o(), s, count=1, flags=re.S)
     s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), act), s, count=1, flags=re.S)
     s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)   # every page fetches the current skin
+    s = re.sub(r"search\.js\?v=[\w.]+", f"search.js?v={JS_VERSION}", s)   # search.js loads ticker.js
     # Every Persian page says it reads right to left (screen readers, search engines, the order of the
     # footer columns and the start of the scrolling menu). English twins and other languages set their own.
     # Checked 3 Dec 2026 on the older report/lesson/book template: text blocks keep their place; only the
@@ -154,10 +187,20 @@ def fix(path, desk):
     # an English page title followed by its Persian line (learn, prices, posts, calendar, press, world):
     # mark it English in the markup, as lang.js does on load, so the first paint does not jump (CLS)
     s = re.sub(r'<h1>((?:(?!</h1>).)*</h1>\s*<p class="hero-fa")', r'<h1 lang="en" class="lang-en">\1', s, flags=re.S)
+    # one H1, in Persian: the English title of a bilingual page is kept, but not as an H1 (scripts/h1fix.py)
+    s = H1.promote_hero(H1.demote(s, "fa"))
+    s = sized(s)
+    # the price strip's place, kept under the header until ticker.js fills it (not on the prices page itself)
+    if path.name != "prices.html" and 'class="tk" data-ph' not in s:
+        s = s.replace("</header>", '</header>\n  <div class="tk" data-ph aria-hidden="true"></div>', 1)
     if re.search(r'<html lang="fa">', s):
         s = s.replace('<html lang="fa">', '<html lang="fa" dir="rtl">', 1)
     if "menu.js" not in s:
-        s = s.replace("</body>", '<script src="menu.js?v=20261107" defer></script>\n</body>', 1)
+        s = s.replace("</body>", f'<script src="menu.js?v={JS_VERSION}" defer></script>\n</body>', 1)
+    s = re.sub(r"menu\.js\?v=[\w.]+", f"menu.js?v={JS_VERSION}", s)
+    if "share.js" not in s:   # the share bar shows itself only on article pages (share.js)
+        s = s.replace("</body>", f'<script src="share.js?v={JS_VERSION}" defer></script>\n</body>', 1)
+    s = re.sub(r"share\.js\?v=[\w.]+", f"share.js?v={JS_VERSION}", s)
     if s != orig:
         path.write_text(s, encoding="utf-8")
         return True

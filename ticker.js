@@ -7,15 +7,19 @@
    Loaded by search.js. Styles are in theme.css (.tk). */
 (function () {
   var header = document.querySelector("header");
-  if (!header || document.querySelector(".tk")) return;
+  // pages reserve the strip's place under the header (<div class="tk" data-ph>), so nothing moves when it fills in
+  var ph = document.querySelector(".tk[data-ph]");
+  if (!header || (document.querySelector(".tk") && !ph)) return;
   var en = document.documentElement.getAttribute("data-lang-lock") === "en";
   var pricesUrl = en ? "prices.en.html" : "prices.html";
-  if (/(^|\/)prices(\.en)?\.html$/.test(location.pathname)) return; // the prices page already shows all of this
+  if (/(^|\/)prices(\.[a-z]{2})?\.html$/.test(location.pathname)) { if (ph) ph.remove(); return; } // the prices page already shows all of this
 
-  var bar = document.createElement("div");
+  var bar = ph || document.createElement("div");
   bar.className = "tk";
+  bar.removeAttribute("data-ph");
+  bar.removeAttribute("aria-hidden");
   bar.innerHTML = '<div class="tk-track" tabindex="0" aria-label="Prices"></div>';
-  header.parentNode.insertBefore(bar, header.nextSibling);
+  if (!ph) header.parentNode.insertBefore(bar, header.nextSibling);
   var track = bar.firstChild;
 
   var nf = function (v, d) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };

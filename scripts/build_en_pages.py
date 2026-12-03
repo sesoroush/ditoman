@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
+import h1fix as H1  # noqa: E402
 BASE = "https://ditoman.com/"
 SKIP = {"404.html"}
 FA = re.compile(r"[؀-ۿ]")
@@ -356,6 +357,7 @@ def english_labels(s):
 
 
 def make_en(src, name, names, static=True):
+    src = H1.unpromote_hero(H1.promote(src))   # the Persian page keeps only its Persian title as H1 (h1fix.py)
     old, _, en_title = titles(src, name)
     if not any(not FA.search(x) and "ditoman" not in x.lower() for x in old.split("|") if x.strip()):
         # the Persian title is Persian-only (SEO, 2 Dec 2026): keep the English title the twin already has,
@@ -390,6 +392,7 @@ def make_en(src, name, names, static=True):
     if static and name in STATIC_EN:
         s = static_english(s)
     s = english_labels(s)
+    s = H1.demote(s, "en")
     own = BASE + en_name(name)
     s = re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{own}"', s, count=1)
     s = re.sub(r'<meta property="og:url" content="[^"]*"', f'<meta property="og:url" content="{own}"', s, count=1)

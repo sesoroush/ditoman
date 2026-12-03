@@ -58,9 +58,24 @@ def ink(color):
 
 
 MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
+        ("automotive.html", "خودرو", "Cars", "auto"),
         ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
         ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
-        ("books.html", "کتابخانه", "Library", "books")]
+        ("guides.html", "راهنماها", "Guides", "guides")]
+# the rest of the site, in the "all sections" menu (stage B, 3 Dec 2026): (href, fa, en, icon key); href None = not open yet
+MORE = [
+    (("بخش‌های دیگر", "More sections"), [("books.html", "کتابخانه", "Library", "books"),
+                                        (None, "هنر و فرهنگ", "Arts & culture", "arts"),
+                                        (None, "ورزش و سلامت", "Sports & health", "health")]),
+    (("داده و ابزار", "Data & tools"), [("prices.html", "قیمت‌ها", "Prices", "prices"), ("calendar.html", "تقویم بازار", "Market calendar", "calendar"),
+                                      ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
+                                      ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper")]),
+    (("یادگیری", "Learning"), [("learn-earn.html", "یاد بگیر، توکن بگیر", "Learn and earn", "tmn"),
+                               ("guides-emergency.html", "اتفاقی افتاده؟", "Something happened?", "calendar")]),
+    (("دیتومان", "Ditoman"), [("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper"),
+                              ("about.html", "درباره‌ی دیتومان", "About", "posts"), ("editorial.html", "خط‌مشی تحریریه", "Editorial policy", "press"),
+                              ("contact.html", "تماس", "Contact", "posts")]),
+]
 
 
 # reports whose free-text category does not say which section they belong to (reviewed 2 Dec 2026)
@@ -415,6 +430,10 @@ PANEL_ICONS = {
     "companies": "M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2", "prices": "M4 17l5-5 4 4 7-8M15 8h5v5",
     "calendar": "M4 6h16v14H4z M4 10h16M8 3v5M16 3v5", "press": "M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7",
     "tmn": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7", "whitepaper": "M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5",
+    "auto": "M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01",
+    "guides": "M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z",
+    "arts": "M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01",
+    "health": "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17",
 }
 
 
@@ -434,22 +453,29 @@ def _tile(h, fa, en, k):
 
 
 def menu_panel():
-    """The full-screen menu (phones and tablets): the seven sections, the tools, the channels."""
+    """The "all sections" menu: a full-screen list on phones and tablets, a dropdown of columns on wider screens."""
     ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
           ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
           ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
-    secs = "".join(_tile(*m) for m in MENU)
-    tools = "".join(_tile(*m) for m in TOOLS)
+
+    def tile(h, fa, en, k):
+        if h is None:   # planned section: shown, not linked
+            return (f'<span class="menu-tile mt-soon" aria-disabled="true"><span class="mt-icon">{_svg(k)}</span>'
+                    f'<span class="mt-l">{t(fa, en)}</span><em>{t("به‌زودی", "soon")}</em></span>')
+        return _tile(h, fa, en, k)
+    cols = [(("بخش‌ها", "Sections"), list(MENU))] + MORE
+    html_cols = "".join(f'<section class="mp-col"><p class="mp-h">{t(*h)}</p><div class="menu-grid">{"".join(tile(*m) for m in items)}</div></section>'
+                        for h, items in cols)
     chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in ch)
     return (f'<div class="menu-panel mp" id="menuPanel" hidden>\n      <div class="wrap">\n'
-            f'        <p class="mp-h">{t("بخش‌ها", "Sections")}</p>\n        <div class="menu-grid">{secs}</div>\n'
-            f'        <p class="mp-h">{t("ابزارها", "Tools")}</p>\n        <div class="menu-grid">{tools}</div>\n'
+            f'        <div class="mp-cols">{html_cols}</div>\n'
             f'        <p class="mp-h">{t("کانال‌ها", "Channels")}</p>\n        <div class="mp-ch">{chans}</div>\n'
             f'      </div>\n    </div>')
 
 
 MENU_BTN = ('<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">'
-            '<span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button>')
+            '<span class="menu-bars" aria-hidden="true"><i></i><i></i></span>'
+            '<span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button>')
 
 
 def header_fix(header, active=None):
@@ -457,6 +483,7 @@ def header_fix(header, active=None):
     header = re.sub(r'<div class="nav-links">(.*?)</div>', r'<nav class="nav-links">\1</nav>', header, count=1, flags=re.S)
     header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + nav_links(active) + m.group(2), header, count=1, flags=re.S)
     header = re.sub(r'<a class="nav-cta"[^>]*>.*?</a>\s*', "", header, flags=re.S)
+    header = re.sub(r'<button class="menu-btn" id="menuBtn".*?</button>', lambda m: MENU_BTN, header, count=1, flags=re.S)
     if 'id="menuBtn"' not in header:   # older report, lesson and book pages had no menu button
         header = re.sub(r'(</nav>)(\s*</div>)', lambda m: m.group(1) + f'\n      <div class="nav-right">{MENU_BTN}</div>' + m.group(2), header, count=1)
     if 'id="menuPanel"' in header:
@@ -717,9 +744,10 @@ def footer_o():
     ext = lambda h, fa, en: f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>'
     cols = [
         (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
+                              link("automotive.html", "خودرو", "Cars"),
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
                               soon("ویدئو", "Video")]),
-        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("books.html", "کتابخانه", "Library"),
+        (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn"), link("guides.html", "راهنماها", "Guides"), link("books.html", "کتابخانه", "Library"),
                                 link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌ها", "Prices"),
                                 link("calendar.html", "تقویم بازار", "Market calendar")]),
         (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
@@ -983,6 +1011,72 @@ html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-
   body[data-fp="o"][data-fp][data-fp][data-fp] header .nav .brand { column-gap: 8px; }
 }
 @media (max-width: 420px) { body[data-fp="o"] .fp-num { padding: 12px 10px; } body[data-fp="o"] .fp-num b { font-size: 1.22rem; } }
+
+/* ---------- stage B (3 Dec 2026): banner, quick paths, cost of living, guides, cars; quieter section heads ---------- */
+.fp-banner { position: relative; height: clamp(150px, 19vw, 230px); border-radius: 4px; overflow: hidden; background: #0b1416; margin-bottom: 16px; }
+.fp-banner img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 58%; }
+.fp-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,9,9,0.05) 0%, rgba(9,9,9,0.15) 40%, rgba(9,9,9,0.72) 100%); }
+html[data-lang="en"] .fp-banner::after { background: linear-gradient(270deg, rgba(9,9,9,0.05) 0%, rgba(9,9,9,0.15) 40%, rgba(9,9,9,0.72) 100%); }
+.fp-banner-in { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 clamp(18px, 4vw, 44px); max-width: 640px; color: #fff; }
+.fp-banner h1 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 2.15rem); font-weight: 800; line-height: 1.5; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
+html[data-lang="en"] .fp-banner h1 { line-height: 1.2; }
+.fp-banner h1 em { font-style: normal; color: #FFD000; }
+.fp-banner p { margin: 0; font: 500 0.92rem "Poppins", sans-serif; letter-spacing: 0.04em; color: #57D9C7; direction: ltr; text-align: start; }
+.fp-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 26px; }
+.fp-q { display: flex; align-items: center; gap: 10px; padding: 14px 14px; color: var(--ob) !important; text-decoration: none; border-inline-start: 1px solid var(--line); min-width: 0; }
+.fp-q:first-child { border-inline-start: 0; }
+.fp-q:hover b { color: #8a6d00; }
+.fp-q-i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #F5EBE1; color: var(--ob); }
+.fp-q-i svg { width: 19px; height: 19px; }
+.fp-q b { display: block; font-size: 0.95rem; font-weight: 800; line-height: 1.4; }
+.fp-q small { display: block; font-size: 0.76rem; color: var(--ink2); line-height: 1.5; }
+body[data-fp="o"] .fp-head { border-top: 1px solid var(--line) !important; padding-top: 14px; }
+body[data-fp="o"] .fp-hero-body { border-inline-start: 0 !important; }
+body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
+.fp-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 54px; }
+.fp-pair > .fp-sec { margin-top: 0 !important; }
+.fp-guides .gb-in { display: grid; gap: 12px; }
+.gb-urgent, .gb-main { display: block; padding: 16px 18px; border-radius: 4px; text-decoration: none; }
+.gb-urgent { background: #090909; color: #fff !important; border-inline-start: 4px solid #C8102E; }
+.gb-main { background: #fff; color: var(--ob) !important; border: 1px solid var(--line); }
+.gb-urgent b, .gb-main b { display: block; font-size: 1.02rem; font-weight: 800; }
+.gb-urgent span { color: #cfc8c0; font-size: 0.86rem; } .gb-main span { color: var(--ink2); font-size: 0.86rem; }
+.gb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gb-chips a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ob) !important; font-size: 0.84rem; font-weight: 500; text-decoration: none; }
+.gb-chips a:hover { border-color: var(--ob); }
+.fp-living { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px 16px; }
+.fp-living .fp-head { border-top: 0 !important; padding-top: 0; }
+.lv-real { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.lv-c { display: flex; flex-direction: column; gap: 2px; padding-inline-end: 10px; }
+.lv-l { font-size: 0.8rem; color: var(--ink2); } .lv-c b { font-size: 1.25rem; font-weight: 900; color: var(--ob); } .lv-u { font-size: 0.74rem; color: var(--ink2); }
+.lv-goods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
+.lv-g { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 4px; border: 1px dashed #d9cbb9; border-radius: 4px; color: var(--ob); min-width: 0; }
+.lv-g svg { width: 26px; height: 26px; color: #8b837a; }
+.lv-g b { font-size: 0.86rem; } .lv-g span { font-size: 0.68rem; line-height: 1.5; color: #8b837a; }
+.lv-note { margin: 10px 0 0; font-size: 0.76rem; color: var(--ink2); line-height: 1.8; }
+.au-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.au-links a { display: block; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 4px; color: var(--ob) !important; text-decoration: none; }
+.au-links a:hover { border-color: var(--ob); }
+.au-links b { display: block; font-weight: 800; } .au-links span { font-size: 0.86rem; color: var(--ink2); }
+.au-plan ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.au-plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.au-plan li b { font-weight: 800; } .au-plan li span { grid-column: 1; font-size: 0.86rem; color: var(--ink2); }
+.au-plan li em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 0.72rem; color: #8b837a; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.au-note { font-size: 0.86rem; color: var(--ink2); margin: 0 0 6px; }
+@media (max-width: 960px) {
+  .fp-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-q:nth-child(4) { border-inline-start: 0; } .fp-q:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .fp-pair { grid-template-columns: minmax(0, 1fr); }
+  .au-links, .au-plan ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fp-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fp-q { padding: 12px 10px; gap: 8px; } .fp-q small { display: none; }
+  .fp-q:nth-child(odd) { border-inline-start: 0; } .fp-q:nth-child(4) { border-inline-start: 1px solid var(--line); } .fp-q:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .lv-goods { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; }
+  .lv-g span { font-size: 0.62rem; }
+  .fp-banner-in { max-width: 100%; }
+}
 """
 
 def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None):
@@ -1004,7 +1098,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None):
     note = ("<!-- This page is generated by scripts/build_front.py --live (run automatically after scripts/build_search.py). "
             "Do not edit it by hand. New reports are added to the stories section of classic.html, which the tools read. -->\n")
     hd = hd.replace("<head>", "<head>\n" + note, 1) if LIVE else hd
-    return f"{hd}</head>\n{body_open}\n\n  {header}\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
+    return f"{hd}</head>\n{body_open}\n\n  {header}\n  <div class=\"tk\" data-ph aria-hidden=\"true\"></div>\n\n  <main class=\"fp\">{body}\n  </main>\n\n  {footer}\n{JS}\n{tail}\n</body>\n</html>\n"
 
 
 def credits_page(items):
@@ -1037,15 +1131,140 @@ def credits_page(items):
                  desc_en="Source, author and licence of every photo used on Ditoman.")
 
 
+# ---------- stage B homepage (3 Dec 2026): banner, quick paths, cost of living, guides, cars ----------
+AUTO_STORIES = ["iran-vehicles.html", "ford-cologne-end-of-car-production.html", "china-iran-rail-trade-routes.html"]
+
+
+def banner():
+    """A low identity banner: the Tehran / Alborz / Milad photo the founder supplied, the line he chose, the motto."""
+    return f"""
+    <section class="fp-banner" aria-label="Ditoman">
+      <img src="img/hero/tehran-art-1774.webp" srcset="img/hero/tehran-art-900.webp 900w, img/hero/tehran-art-1774.webp 1774w" sizes="100vw"
+           width="1774" height="887" alt="" fetchpriority="high" decoding="async" />
+      <div class="fp-banner-in">
+        <h1>{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان <em>به زبان ساده</em>", "Ditoman: economy, technology and opportunity in Iran and the world, <em>made simple</em>")}</h1>
+        <p translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></p>
+      </div>
+    </section>"""
+
+
+QUICK = [("posts.html", "جهان امروز", "The world today", "تازه‌های اقتصاد و فناوری", "Economy and technology news", "posts"),
+         ("learn.html", "یادگیری", "Learning", "درس‌های پنج‌دقیقه‌ای و کتاب", "Five-minute lessons and books", "learn"),
+         ("iran.html", "شناخت ایران", "Know Iran", "حوزه‌ها، شرکت‌ها و داده", "Areas, companies and data", "iran"),
+         ("guides.html", "راهنماهای کاربردی", "Practical guides", "کارهای زندگی و کسب‌وکار", "Everyday life and business", "guides"),
+         ("automotive.html", "خودرو", "Cars", "صنعت، بازار و حمل‌ونقل", "Industry, market and transport", "auto"),
+         ("#living", "هزینه‌ی زندگی", "Cost of living", "ارز، طلا و کالاهای اساسی", "Currency, gold and staples", "prices")]
+
+
+def quick():
+    cells = "".join(f'<a class="fp-q" href="{h}"><span class="fp-q-i">{_svg(k)}</span><span><b>{t(fa, en)}</b><small>{t(sfa, sen)}</small></span></a>'
+                    for h, fa, en, sfa, sen, k in QUICK)
+    return f'<nav class="fp-quick" aria-label="دسترسی سریع" data-en-label="Quick access">{cells}</nav>'
+
+
+GOODS = [("گوشت", "Meat", "M5 12c0-4 3-7 7-7 3 0 7 2 7 6s-3 8-8 8c-3 0-6-3-6-7z M9 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
+         ("مرغ", "Chicken", "M14 4a4 4 0 0 1 3 6.6L12 16l-4 4-2-2 4-4-1-1a5 5 0 0 1 5-9z"),
+         ("چای", "Tea", "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 11h1.5a2.5 2.5 0 0 1 0 5H16 M9 3v3M12 3v3"),
+         ("برنج", "Rice", "M4 12h16a8 8 0 0 1-16 0z M8 9l1-3M12 9V5M16 9l-1-3"),
+         ("روغن", "Cooking oil", "M10 3h4v3l2 3v11H8V9l2-3z M8 13h8")]
+
+
+def living():
+    """Cost of living: the real figures the site already has, and the staples, which wait for a licensed source."""
+    m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))["iran"]
+
+    def real(key, fa, en, div=1, unit_fa="تومان", unit_en="toman", fmt="{:,.0f}"):
+        v = m[key]["value_toman"] / div
+        return (f'<div class="lv-c"><span class="lv-l">{t(fa, en)}</span><b>{t(fa_num(fmt.format(v)), fmt.format(v))}</b>'
+                f'<span class="lv-u">{t(unit_fa, unit_en)}</span></div>')
+    reals = (real("usd", "دلار", "US dollar") + real("gold18_gram", "طلای ۱۸ عیار، گرم", "18k gold, gram", 1e6, "میلیون تومان", "M toman", "{:.2f}")
+             + real("coin_emami", "سکه‌ی امامی", "Emami coin", 1e6, "میلیون تومان", "M toman", "{:.1f}"))
+    goods = "".join(f'<div class="lv-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.6" '
+                    f'stroke-linecap="round" stroke-linejoin="round"/></svg><b>{t(fa, en)}</b>'
+                    f'<span>{t("داده‌ی معتبر هنوز ثبت نشده", "No verified data yet")}</span></div>' for fa, en, d in GOODS)
+    return f"""
+    <section class="fp-sec fp-living" id="living">
+      {head("هزینه‌ی زندگی", "Cost of living", "prices.html")}
+      <div class="lv-real">{reals}</div>
+      <div class="lv-goods">{goods}</div>
+      <p class="lv-note">{t("قیمت کالاهای اساسی فقط با منبع رسمی یا دارای مجوز، شهر، تاریخ و واحد منتشر می‌شود؛ تا آن زمان جای آن خالی می‌ماند.",
+                            "Staple prices will appear only with an official or licensed source, a city, a date and a unit; until then the space stays empty.")}</p>
+    </section>"""
+
+
+def guides_band():
+    cats = json.loads((ROOT / "data" / "guides" / "categories.json").read_text(encoding="utf-8"))
+    chips = "".join(f'<a href="guides-{c["slug"]}.html">{t(c["fa"], c["en"])}</a>' for c in cats if (ROOT / f'guides-{c["slug"]}.html').exists())
+    return f"""
+    <section class="fp-sec fp-guides" id="guides">
+      {head("راهنماهای کاربردی", "Practical guides", "guides.html")}
+      <div class="gb-in">
+        <a class="gb-urgent" href="guides-emergency.html"><b>{t("اتفاقی افتاده؛ چه کار کنم؟", "Something happened: what do I do?")}</b>
+          <span>{t("تصادف، سرقت، کلاهبرداری و حادثه؛ قدم‌به‌قدم", "Accidents, theft, fraud and emergencies, step by step")}</span></a>
+        <a class="gb-main" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>
+          <span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>
+        <div class="gb-chips">{chips}</div>
+      </div>
+    </section>"""
+
+
+def auto_band(items):
+    by = {x["u"]: x for x in items}
+    mine = [by[u] for u in AUTO_STORIES if u in by]
+    if len(mine) < 3:
+        return ""
+    return f"""
+    <section class="fp-sec fp-desk fp-auto" style="--dk:#C44B27" id="auto">
+      {head("خودرو و حمل‌ونقل", "Cars and transport", "automotive.html")}
+      <div class="fp-three">{''.join(card(x) for x in mine)}</div>
+    </section>"""
+
+
+def automotive(items):
+    """The cars hub: what the site already has (reports, listed carmakers in Iran Navigator, transport), and what is planned."""
+    by = {x["u"]: x for x in items}
+    stories = "".join(card(by[u]) for u in AUTO_STORIES if u in by)
+    plan = [("قیمت خودرو", "Car prices", "قیمت کارخانه، آگهی و معامله جدا، با شهر، تاریخ و منبع", "Factory, listed and traded prices kept apart, with city, date and source"),
+            ("مشخصات و مقایسه", "Specs and comparison", "موتور، مصرف، ایمنی و گارانتی؛ داده‌ی سازنده جدا از آزمون مستقل", "Engine, consumption, safety and warranty; maker data kept apart from independent tests"),
+            ("واردات و مقررات", "Imports and rules", "ثبت سفارش، تعرفه، شماره‌گذاری؛ با منبع رسمی و تاریخ اجرا", "Orders, tariffs, registration; with the official source and start date"),
+            ("سوخت و هزینه‌ی نگهداری", "Fuel and running costs", "نرخ رسمی سوخت با تاریخ و ابزار هزینه‌ی سالانه", "Official fuel prices with dates, and an annual cost tool"),
+            ("موتورسیکلت و خودروی سنگین", "Motorcycles and heavy vehicles", "همان استاندارد داده، جدا از خودروی سواری", "The same data standard, kept apart from cars")]
+    plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
+    body = f"""
+    <section class="hub-hero" style="--dk:#C44B27">
+      <h1>{t("خودرو و موتورسیکلت", "Cars and motorcycles")}</h1>
+      <p>{t("صنعت، بازار و حمل‌ونقل؛ مرجع اطلاعاتی و تحلیلی، نه آگهی و نه توصیه‌ی خرید.", "Industry, market and transport: a reference and analysis, not listings or buying advice.")}</p>
+    </section>
+    <section class="fp-sec"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div><div class="fp-three">{stories}</div></section>
+    <section class="fp-sec au-links">
+      <a href="iran-industry.html#map"><b>{t("خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")}</b>
+        <span>{t("در ایران نویگیتر، با ارزش بازار و منبع", "In Iran Navigator, with market value and source")}</span></a>
+      <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
+        <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
+      <a href="prices.html"><b>{t("قیمت ارز و طلا", "Currency and gold prices")}</b>
+        <span>{t("برای سنجیدن قیمت خودرو در برابر تورم و ارز", "To weigh car prices against inflation and the currency")}</span></a>
+    </section>
+    <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
+      <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد.",
+                           "Each section opens only once its official or licensed data source, date and method are settled.")}</p>
+      <ul>{plan_html}</ul></section>"""
+    return shell("automotive.html", "خودرو و موتورسیکلت | دیتومان", "Cars and motorcycles | Ditoman",
+                 "خودرو و موتورسیکلت در دیتومان: صنعت، بازار و حمل‌ونقل ایران با داده و منبع.", body, active="auto",
+                 desc_en="Cars and motorcycles on Ditoman: Iran's car industry, market and transport, with data and sources.")
+
+
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = [x for x in feed if x["k"] == "story"]
-    h1 = f'<h1 class="fp-sr">{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده", "Ditoman: economy, technology and opportunity in Iran and the world, made simple")}</h1>'
-    body = (h1 + ("" if THEME == "o" else ab_strip()) + lead(lead_pool) + tools() + latest(feed) + desk_band("markets", feed, 6, numbers=True) + navigator()
-            + desk_band("technology", feed, 6, layout="grid3" if THEME == "o" else "split")
-            + (video_band(feed) if THEME == "o" and not LIVE else "")
-            + desk_band("lights", feed, 6 if THEME != "o" else 5, layout="feature" if THEME == "o" else "split") + learn_library(items)
-            + (tmn_band() if THEME == "o" else ""))
+    shown = {x["u"] for x in lead_pool[:4]}
+    rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
+    body = (banner() + quick() + lead(lead_pool) + latest(feed)
+            + f'<div class="fp-pair">{guides_band()}{living()}</div>'
+            + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
+            + desk_band("lights", rest, 5, layout="feature")
+            + desk_band("technology", rest, 6, layout="grid3")
+            + (video_band(feed) if not LIVE else "")
+            + learn_library(items) + tmn_band())
     return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
@@ -1178,6 +1397,8 @@ def main():
         en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
     pages["photo-credits.html"] = credits_page(items)
     en_titles["photo-credits.html"] = "Photo credits | Ditoman"
+    pages["automotive.html"] = automotive(items)
+    en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():

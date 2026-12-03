@@ -329,7 +329,7 @@ def page(title, desc, path, body, extra_css=""):
   <link rel="stylesheet" href="fonts.css?v=1" />
   <link rel="stylesheet" href="site.css?v=20261203" />
   <style>{PAGE_CSS}{extra_css}</style>
-  <link rel="stylesheet" href="theme.css?v=20261203a" />
+  <link rel="stylesheet" href="theme.css?v=20261203b" />
 </head>
 <body data-lang="fa">
 
@@ -360,7 +360,7 @@ def page(title, desc, path, body, extra_css=""):
 <script src="menu.js?v=20261107"></script>
 <script src="join-bar.js?v=20261116b" defer></script>
 <script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="search.js?v=20261121b" defer></script>
+<script src="search.js?v=20261203a" defer></script>
 </body>
 </html>
 """

@@ -231,7 +231,7 @@ def hero():
     ribbon = "".join(
         f'<a href="#p{p["n"]:02d}" style="--g:{group_of(p)["color"]}">'
         f'<span class="ng-rib-img"><img src="iran/pillars/{p["n"]:02d}-s.webp" width="640" height="480" alt="" loading="lazy" /></span>'
-        f'<span class="ng-rib-cap"><b>{t(num(p["n"]))}</b><span>{t(p["name"])}</span></span></a>'
+        f'<span class="ng-rib-cap"><span>{t(p["name"])}</span></span></a>'
         for p in NAV["pillars"])
     jumps = "".join(f'<a href="#{i}">{t(UI[k])}</a>' for i, k in
                     (("glance", "jump_glance"), ("pillars", "jump_pillars"), ("top100", "jump_bank"), ("search", "jump_search")))
@@ -333,7 +333,7 @@ def updates():
     for u in NAV["updates"]:
         p = pillar(u["pillar"])
         rows.append(f'<li><a href="{e(u["href"])}" style="--g:{group_of(p)["color"]}"><time>{t(u["date"])}</time>'
-                    f'<b>{t(u["name"])}</b><span class="ng-tag"><span>{t(UI["pillar"])}</span> <span>{t(num(p["n"]))}</span></span></a></li>')
+                    f'<b>{t(u["name"])}</b><span class="ng-tag">{t(p["name"])}</span></a></li>')   # area name, not its number (3 Dec 2026)
     return f'''<section class="ng-sec" id="updates">
       <h2>{t(UI["updates_title"])}</h2>
       <ul class="ng-updates">{"".join(rows)}</ul>

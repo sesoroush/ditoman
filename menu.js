@@ -1,4 +1,4 @@
-/* Ditoman quick-jump menu: opens a full-screen panel of destinations from the header. */
+/* Ditoman "all sections" menu: a full-screen panel on phones and tablets, a dropdown of columns on wider screens. */
 (function () {
   var btn = document.getElementById("menuBtn");
   var panel = document.getElementById("menuPanel");
@@ -34,8 +34,9 @@
     }
   });
 
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 960 && btn.getAttribute("aria-expanded") === "true") setOpen(false);
+  // a click outside the open menu closes it (the dropdown on wide screens does not cover the page)
+  document.addEventListener("click", function (e) {
+    if (btn.getAttribute("aria-expanded") === "true" && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(false);
   });
 
   /* Homepage: highlight the section currently on screen in the desktop menu. */

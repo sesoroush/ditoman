@@ -1865,4 +1865,36 @@ html[lang="fa"]:not([data-lang]) body [lang="en"]:not(.lang-btn) { display: none
 /* feeds filled by script (posts, calendar): keep the footer below the first screen while they load */
 #feed > p.empty:only-child, #cal > p.empty:only-child { min-height: 100vh; }
 
+/* ---------- "all sections" menu on every screen (stage B, 3 Dec 2026) ----------
+   Phones and tablets: the full-screen editorial list above. Wider screens: the same panel opens under the header
+   as a dropdown of columns (sections, data and tools, learning, Ditoman); planned sections are shown, not linked. */
+header .mp .mp-col + .mp-col .mp-h { margin-top: 30px; }
+header .mp .mt-soon { cursor: default; color: #8b837a !important; }
+header .mp .mt-soon::after { display: none; }
+header .mp .mt-soon em { margin-inline-start: auto; font-style: normal; font-size: 0.7rem; color: #8b837a; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 1px 8px; }
+@media (min-width: 961px) {
+  header .container.nav > .nav-right { display: flex; order: 3; }
+  body:not(#_) header .menu-btn { display: inline-flex !important; width: auto !important; gap: 8px; padding: 0 14px !important; border-radius: 999px !important; }
+  header .menu-btn .menu-word { display: inline; font-size: 0.84rem; font-weight: 500; color: #fff; white-space: nowrap; }
+  header .menu-btn[aria-expanded="true"] .menu-word { color: #FFD000; }
+  header .menu-panel.mp { height: auto; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); padding: 26px 0 30px; box-shadow: 0 28px 40px rgba(0, 0, 0, 0.35); }
+  header .mp .mp-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 30px; }
+  header .mp .mp-col .mp-h, header .mp .mp-col + .mp-col .mp-h { margin-top: 0; }
+  header .mp .mp-col .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  header .mp .menu-tile { min-height: 42px; font-size: 0.94rem; }
+  body.menu-open { overflow: auto !important; }
+}
+
+/* ---------- share bar under articles (share.js, stage B) ---------- */
+.shr { width: min(760px, 100% - 32px); margin: 34px auto 10px; padding: 18px 0 4px; border-top: 1px solid #e2d5c5; }
+.shr-h { margin: 0 0 12px; font-size: 0.9rem; font-weight: 500; color: #5b524a; }
+.shr-row { display: flex; flex-wrap: wrap; gap: 8px; }
+body:not(#_) .shr-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px !important; border: 1px solid #d9cbb9 !important; border-radius: 999px !important;
+  background: #fff !important; color: #090909 !important; font: 500 0.88rem "Poppins", "IRANYekanX", sans-serif !important; text-decoration: none !important; cursor: pointer; }
+body:not(#_) .shr-b:hover, body:not(#_) .shr-b:focus-visible { border-color: #090909 !important; }
+.shr-b svg { width: 18px; height: 18px; flex: none; }
+body:not(#_) .shr-native { background: #FFD000 !important; border-color: #FFD000 !important; }
+/* the price strip's reserved place (ticker.js fills it) */
+.tk[data-ph] { min-height: 41px; }
+
 /* skin:end */
