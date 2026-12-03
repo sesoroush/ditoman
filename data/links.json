@@ -1,287 +1,2866 @@
 {
  "_note": "Glossary for scripts/build_links.py. target page -> terms per language. A leading '=' makes a Latin term case-sensitive. A term is used only if the target page itself contains it. Company names are added automatically from each company page's h1; 'company_names' overrides them.",
- "trusted": ["prices", "calendar", "press", "books", "companies", "iran", "iran-electricity-century", "iran-population-map", "iran-vehicles", "iran-zinc", "iran-tourism", "iran-transport", "iran-energy", "iran-resources", "iran-online-media-2026", "learn-earn"],
- "avoid": ["پورتوس کاله", "silver economy", "silver lining", "wild pistachio", "پسته‌ی وحشی", "پسته وحشی", "greenhouse gas", "Refractory Miners"],
- "skip_sources": ["index", "classic", "markets", "technology", "lights-on", "photo-credits", "404", "press", "world", "prices", "calendar", "posts", "navigator", "iran"],
+ "trusted": [
+  "prices",
+  "calendar",
+  "press",
+  "books",
+  "companies",
+  "iran",
+  "iran-electricity-century",
+  "iran-population-map",
+  "iran-vehicles",
+  "iran-zinc",
+  "iran-tourism",
+  "iran-transport",
+  "iran-energy",
+  "iran-resources",
+  "iran-online-media-2026",
+  "learn-earn"
+ ],
+ "avoid": [
+  "پورتوس کاله",
+  "silver economy",
+  "silver lining",
+  "wild pistachio",
+  "پسته‌ی وحشی",
+  "پسته وحشی",
+  "greenhouse gas",
+  "Refractory Miners"
+ ],
+ "skip_sources": [
+  "index",
+  "classic",
+  "markets",
+  "technology",
+  "lights-on",
+  "photo-credits",
+  "404",
+  "press",
+  "world",
+  "prices",
+  "calendar",
+  "posts",
+  "navigator",
+  "iran"
+ ],
  "company_names": {
-  "bale": {"fa": ["پیام‌رسان بله", "اپلیکیشن بله", "اپ بله"], "en": ["=Bale"]},
-  "divar": {"fa": ["اپلیکیشن دیوار", "سایت دیوار", "پلتفرم دیوار", "آگهی‌های دیوار"], "en": ["=Divar"]},
-  "neshan": {"fa": ["مسیریاب نشان", "اپلیکیشن نشان", "نقشه‌ی نشان", "نقشه نشان"], "en": ["=Neshan"]},
-  "torob": {"fa": ["موتور جست‌وجوی ترب", "سایت ترب", "اپلیکیشن ترب"], "en": ["=Torob"]},
-  "hamoon-furniture": {"fa": ["مبلمان هامون"], "en": ["Hamoon Furniture"]},
-  "taaghche": {"fa": ["اپلیکیشن طاقچه", "کتاب‌خوان طاقچه", "پلتفرم طاقچه"], "en": ["=Taaghche"]},
-  "sheypoor": {"fa": ["اپلیکیشن شیپور", "سایت شیپور", "پلتفرم شیپور"], "en": ["=Sheypoor"]},
-  "snapp": {"fa": ["اسنپ"], "en": ["=Snapp"]},
-  "exir": {"fa": ["داروسازی اکسیر"], "en": ["Exir Pharmaceutical"]},
-  "royan": {"fa": ["پژوهشگاه رویان"], "en": ["Royan Institute"]},
-  "barekat": {"fa": ["گروه دارویی برکت"], "en": ["Barkat Pharmaceutical Group", "Barekat Pharmaceutical"]},
-  "sobhan": {"fa": ["گروه دارویی سبحان", "سبحان دارو"], "en": ["Sobhan Darou"]},
-  "jaber": {"fa": ["داروسازی جابر ابن حیان", "جابر ابن حیان"], "en": ["Jaber Ebne Hayyan"]},
-  "ronak": {"fa": ["داروسازی روناک"], "en": ["Ronak Pharma"]},
-  "loghman": {"fa": ["دارویی و بهداشتی لقمان", "داروسازی لقمان"], "en": ["Loghman Pharmaceutical"]},
-  "zahravi": {"fa": ["داروسازی زهراوی"], "en": ["Zahravi Pharmaceutical"]},
-  "zardband-pharmaceuticals": {"fa": ["داروسازی زردبند", "زردبند"], "en": ["=Zardband"]},
-  "faran-shimi": {"fa": ["داروسازی فاران شیمی", "فاران شیمی"], "en": ["Faran Chemi", "Faran Shimi"]},
-  "barij-essence": {"fa": ["باریج اسانس"], "en": ["Barij Essence"]},
-  "aryogen": {"fa": ["آریوژن فارمد", "آریوژن"], "en": ["=AryoGen"]},
-  "aryasasol": {"fa": ["پلیمر آریاساسول", "آریاساسول"], "en": ["Arya Sasol"]},
-  "cinnagen-pharma": {"fa": ["سیناژن"], "en": ["=CinnaGen"]},
-  "cafebazaar": {"fa": ["کافه‌بازار"], "en": ["Cafe Bazaar", "Café Bazaar"]},
-  "fanap": {"fa": ["فناپ"], "en": ["=Fanap"]},
-  "fanap-infra": {"fa": ["فناپ‌زیرساخت", "فناپ زیرساخت"], "en": ["Fanap Infrastructure"]},
-  "hamkaran-system": {"fa": ["همکاران سیستم"], "en": ["Hamkaran System", "=System Group"]},
-  "dotin": {"fa": ["داتیس آرین قشم", "دوتین"], "en": ["=Dotin"]},
-  "dpi": {"fa": ["داده‌پردازی ایران"], "en": ["Data Processing Iran"]},
-  "nosa": {"fa": ["نرم‌افزار و سخت‌افزار ایران", "نوسا"], "en": ["=NOSA"]},
-  "chuka-iran-wood-and-paper": {"fa": ["صنایع چوب و کاغذ ایران", "چوکا"], "en": ["Iran Wood and Paper Industries", "=Chuka"]},
-  "asreh-novin-age": {"fa": ["گروه صنعتی عصر نوین"], "en": ["Asreh Novin"]},
-  "x-vision": {"fa": ["ایکس.ویژن", "ایکس ویژن", "ایکس‌ویژن"], "en": ["=X.Vision", "=X-Vision"]},
-  "okala": {"fa": ["اُکالا", "اکالا"], "en": ["=Okala"]},
-  "sina-robotics": {"fa": ["نوآوران رباتیک و پزشکی سینا"], "en": ["Sina Robotics"]},
-  "golrang": {"fa": ["گروه صنعتی گلرنگ", "گلرنگ"], "en": ["=Golrang"]},
-  "pars-online": {"fa": ["پارس‌آنلاین", "پارس آنلاین"], "en": ["=ParsOnline", "Pars Online"]},
-  "arvan-cloud": {"fa": ["ابر آروان", "آروان‌کلاد"], "en": ["=ArvanCloud", "Arvan Cloud"]},
-  "sabaidea": {"fa": ["صباایده", "صبا ایده"], "en": ["Saba Idea"]},
-  "soroush-plus": {"fa": ["سروش پلاس", "سروش‌پلاس"], "en": ["Soroush Plus"]},
-  "parse-semiconductor": {"fa": ["نیمه‌هادی پارسه"], "en": ["Parsé Semiconductor", "Parse Semiconductor"]},
-  "companies": {"fa": [], "en": []}
+  "bale": {
+   "fa": [
+    "پیام‌رسان بله",
+    "اپلیکیشن بله",
+    "اپ بله"
+   ],
+   "en": [
+    "=Bale"
+   ]
+  },
+  "divar": {
+   "fa": [
+    "اپلیکیشن دیوار",
+    "سایت دیوار",
+    "پلتفرم دیوار",
+    "آگهی‌های دیوار"
+   ],
+   "en": [
+    "=Divar"
+   ]
+  },
+  "neshan": {
+   "fa": [
+    "مسیریاب نشان",
+    "اپلیکیشن نشان",
+    "نقشه‌ی نشان",
+    "نقشه نشان"
+   ],
+   "en": [
+    "=Neshan"
+   ]
+  },
+  "torob": {
+   "fa": [
+    "موتور جست‌وجوی ترب",
+    "سایت ترب",
+    "اپلیکیشن ترب"
+   ],
+   "en": [
+    "=Torob"
+   ]
+  },
+  "hamoon-furniture": {
+   "fa": [
+    "مبلمان هامون"
+   ],
+   "en": [
+    "Hamoon Furniture"
+   ]
+  },
+  "taaghche": {
+   "fa": [
+    "اپلیکیشن طاقچه",
+    "کتاب‌خوان طاقچه",
+    "پلتفرم طاقچه"
+   ],
+   "en": [
+    "=Taaghche"
+   ]
+  },
+  "sheypoor": {
+   "fa": [
+    "اپلیکیشن شیپور",
+    "سایت شیپور",
+    "پلتفرم شیپور"
+   ],
+   "en": [
+    "=Sheypoor"
+   ]
+  },
+  "snapp": {
+   "fa": [
+    "اسنپ"
+   ],
+   "en": [
+    "=Snapp"
+   ]
+  },
+  "exir": {
+   "fa": [
+    "داروسازی اکسیر"
+   ],
+   "en": [
+    "Exir Pharmaceutical"
+   ]
+  },
+  "royan": {
+   "fa": [
+    "پژوهشگاه رویان"
+   ],
+   "en": [
+    "Royan Institute"
+   ]
+  },
+  "barekat": {
+   "fa": [
+    "گروه دارویی برکت"
+   ],
+   "en": [
+    "Barkat Pharmaceutical Group",
+    "Barekat Pharmaceutical"
+   ]
+  },
+  "sobhan": {
+   "fa": [
+    "گروه دارویی سبحان",
+    "سبحان دارو"
+   ],
+   "en": [
+    "Sobhan Darou"
+   ]
+  },
+  "jaber": {
+   "fa": [
+    "داروسازی جابر ابن حیان",
+    "جابر ابن حیان"
+   ],
+   "en": [
+    "Jaber Ebne Hayyan"
+   ]
+  },
+  "ronak": {
+   "fa": [
+    "داروسازی روناک"
+   ],
+   "en": [
+    "Ronak Pharma"
+   ]
+  },
+  "loghman": {
+   "fa": [
+    "دارویی و بهداشتی لقمان",
+    "داروسازی لقمان"
+   ],
+   "en": [
+    "Loghman Pharmaceutical"
+   ]
+  },
+  "zahravi": {
+   "fa": [
+    "داروسازی زهراوی"
+   ],
+   "en": [
+    "Zahravi Pharmaceutical"
+   ]
+  },
+  "zardband-pharmaceuticals": {
+   "fa": [
+    "داروسازی زردبند",
+    "زردبند"
+   ],
+   "en": [
+    "=Zardband"
+   ]
+  },
+  "faran-shimi": {
+   "fa": [
+    "داروسازی فاران شیمی",
+    "فاران شیمی"
+   ],
+   "en": [
+    "Faran Chemi",
+    "Faran Shimi"
+   ]
+  },
+  "barij-essence": {
+   "fa": [
+    "باریج اسانس"
+   ],
+   "en": [
+    "Barij Essence"
+   ]
+  },
+  "aryogen": {
+   "fa": [
+    "آریوژن فارمد",
+    "آریوژن"
+   ],
+   "en": [
+    "=AryoGen"
+   ]
+  },
+  "aryasasol": {
+   "fa": [
+    "پلیمر آریاساسول",
+    "آریاساسول"
+   ],
+   "en": [
+    "Arya Sasol"
+   ]
+  },
+  "cinnagen-pharma": {
+   "fa": [
+    "سیناژن"
+   ],
+   "en": [
+    "=CinnaGen"
+   ]
+  },
+  "cafebazaar": {
+   "fa": [
+    "کافه‌بازار"
+   ],
+   "en": [
+    "Cafe Bazaar",
+    "Café Bazaar"
+   ]
+  },
+  "fanap": {
+   "fa": [
+    "فناپ"
+   ],
+   "en": [
+    "=Fanap"
+   ]
+  },
+  "fanap-infra": {
+   "fa": [
+    "فناپ‌زیرساخت",
+    "فناپ زیرساخت"
+   ],
+   "en": [
+    "Fanap Infrastructure"
+   ]
+  },
+  "hamkaran-system": {
+   "fa": [
+    "همکاران سیستم"
+   ],
+   "en": [
+    "Hamkaran System",
+    "=System Group"
+   ]
+  },
+  "dotin": {
+   "fa": [
+    "داتیس آرین قشم",
+    "دوتین"
+   ],
+   "en": [
+    "=Dotin"
+   ]
+  },
+  "dpi": {
+   "fa": [
+    "داده‌پردازی ایران"
+   ],
+   "en": [
+    "Data Processing Iran"
+   ]
+  },
+  "nosa": {
+   "fa": [
+    "نرم‌افزار و سخت‌افزار ایران",
+    "نوسا"
+   ],
+   "en": [
+    "=NOSA"
+   ]
+  },
+  "chuka-iran-wood-and-paper": {
+   "fa": [
+    "صنایع چوب و کاغذ ایران",
+    "چوکا"
+   ],
+   "en": [
+    "Iran Wood and Paper Industries",
+    "=Chuka"
+   ]
+  },
+  "asreh-novin-age": {
+   "fa": [
+    "گروه صنعتی عصر نوین"
+   ],
+   "en": [
+    "Asreh Novin"
+   ]
+  },
+  "x-vision": {
+   "fa": [
+    "ایکس.ویژن",
+    "ایکس ویژن",
+    "ایکس‌ویژن"
+   ],
+   "en": [
+    "=X.Vision",
+    "=X-Vision"
+   ]
+  },
+  "okala": {
+   "fa": [
+    "اُکالا",
+    "اکالا"
+   ],
+   "en": [
+    "=Okala"
+   ]
+  },
+  "sina-robotics": {
+   "fa": [
+    "نوآوران رباتیک و پزشکی سینا"
+   ],
+   "en": [
+    "Sina Robotics"
+   ]
+  },
+  "golrang": {
+   "fa": [
+    "گروه صنعتی گلرنگ",
+    "گلرنگ"
+   ],
+   "en": [
+    "=Golrang"
+   ]
+  },
+  "pars-online": {
+   "fa": [
+    "پارس‌آنلاین",
+    "پارس آنلاین"
+   ],
+   "en": [
+    "=ParsOnline",
+    "Pars Online"
+   ]
+  },
+  "arvan-cloud": {
+   "fa": [
+    "ابر آروان",
+    "آروان‌کلاد"
+   ],
+   "en": [
+    "=ArvanCloud",
+    "Arvan Cloud"
+   ]
+  },
+  "sabaidea": {
+   "fa": [
+    "صباایده",
+    "صبا ایده"
+   ],
+   "en": [
+    "Saba Idea"
+   ]
+  },
+  "soroush-plus": {
+   "fa": [
+    "سروش پلاس",
+    "سروش‌پلاس"
+   ],
+   "en": [
+    "Soroush Plus"
+   ]
+  },
+  "parse-semiconductor": {
+   "fa": [
+    "نیمه‌هادی پارسه"
+   ],
+   "en": [
+    "Parsé Semiconductor",
+    "Parse Semiconductor"
+   ]
+  },
+  "companies": {
+   "fa": [],
+   "en": []
+  }
  },
  "topics": {
-  "prices": {"fa": ["قیمت دلار", "قیمت طلا", "قیمت سکه", "نرخ دلار", "قیمت روز بیت‌کوین", "قیمت بیت‌کوین"], "en": ["gold price", "price of gold", "dollar rate", "Bitcoin price", "price of Bitcoin"]},
-  "calendar": {"fa": ["تقویم اقتصادی"], "en": ["economic calendar"]},
-  "press": {"fa": ["روزنامه‌های ایران"], "en": ["Iranian newspapers", "Iran's newspapers"]},
-  "tmn": {"fa": ["توکن دیتومان", "=TMN"], "en": ["=TMN token", "=DiToman (TMN)", "=TMN"], "ar": ["=TMN"], "tr": ["=TMN"], "ru": ["=TMN"], "zh": ["=TMN"], "pt": ["=TMN"], "es": ["=TMN"], "fr": ["=TMN"], "de": ["=TMN"]},
-  "learn-earn": {"fa": ["یاد بگیر، توکن بگیر"], "en": ["Learn and Earn", "learn-and-earn"]},
-  "books": {"fa": ["خلاصه کتاب‌های دیتومان", "خلاصه‌ی کتاب‌ها"], "en": ["book summaries"]},
-  "companies": {"fa": ["شرکت‌های ایرانی"], "en": ["Iranian companies"]},
-  "iran": {"fa": ["بورس تهران", "بازار سرمایه", "شرکت‌های بورسی", "فرابورس"], "en": ["Tehran Stock Exchange", "=Farabourse", "listed companies"]},
-  "iran-electricity-century": {"fa": ["صنعت برق ایران", "ناترازی برق", "تاریخ برق ایران", "برق ایران"], "en": ["Iran's electricity", "electricity in Iran", "Iran's power grid"]},
-  "iran-population-map": {"fa": ["جمعیت ایران", "تراکم جمعیت"], "en": ["Iran's population", "population density"]},
-  "iran-trees": {"fa": ["جنگل‌های هیرکانی", "هیرکانی"], "en": ["Hyrcanian forests", "=Hyrcanian"]},
-  "iran-unesco": {"fa": ["میراث جهانی یونسکو", "آثار جهانی ایران", "یونسکو"], "en": ["UNESCO World Heritage", "=UNESCO"]},
-  "iran-vehicles": {"fa": ["پیکان", "صنعت خودروی ایران"], "en": ["=Paykan", "Iran's car industry"]},
-  "iran-zinc": {"fa": ["سرب و روی", "معدن روی", "فلز روی", "معدن انگوران", "انگوران"], "en": ["lead and zinc", "zinc mine", "zinc ore", "=Angouran"]},
-  "iran-tourism": {"fa": ["گردشگری ایران", "صنعت گردشگری"], "en": ["Iran's tourism", "tourism in Iran"]},
-  "iran-transport": {"fa": ["راه‌آهن ایران", "حمل‌ونقل ایران"], "en": ["Iran's railways", "Iran's transport"]},
-  "iran-energy": {"fa": ["پتروشیمی‌های ایران", "صنعت نفت ایران"], "en": ["Iran's petrochemical", "Iran's oil industry"]},
-  "iran-resources": {"fa": ["معادن ایران", "ذخایر معدنی ایران"], "en": ["Iran's mines", "Iran's mineral"]},
-  "iran-built": {"fa": ["ایرانی که ساخته شد"], "en": ["The Iran That Was Built"]},
-  "iran-online-media-2026": {"fa": ["رسانه‌های دیجیتال ایران", "رسانه‌های آنلاین ایران"], "en": ["Iran's digital media", "Iran’s digital media"]},
-  "news-readers": {"fa": ["ایرانی‌ها خبر را از کجا می‌خوانند"], "en": ["Where Do Iranians Get Their News"]},
-
-  "lesson01": {"fa": ["بلاکچین", "بلاک‌چین"], "en": ["blockchain"], "ar": ["البلوكتشين", "البلوك تشين", "بلوكتشين"], "tr": ["blokzincir", "blok zinciri", "blockchain"], "ru": ["блокчейн"], "zh": ["区块链"], "pt": ["blockchain"], "es": ["blockchain", "cadena de bloques"], "fr": ["blockchain"], "de": ["Blockchain"]},
-  "lesson03": {"fa": ["بیت‌کوین"], "en": ["=Bitcoin"], "ar": ["بيتكوين", "البيتكوين"], "tr": ["=Bitcoin"], "ru": ["биткоин", "биткойн"], "zh": ["比特币"], "pt": ["=Bitcoin"], "es": ["=Bitcoin"], "fr": ["=Bitcoin"], "de": ["=Bitcoin"]},
-  "lesson04": {"fa": ["ساتوشی ناکاموتو"], "en": ["Satoshi Nakamoto"], "ar": ["ساتوشي ناكاموتو"], "tr": ["Satoshi Nakamoto"], "ru": ["Сатоши Накамото"], "zh": ["中本聪"], "pt": ["Satoshi Nakamoto"], "es": ["Satoshi Nakamoto"], "fr": ["Satoshi Nakamoto"], "de": ["Satoshi Nakamoto"]},
-  "lesson05": {"fa": ["راگ‌پول", "راگ پول"], "en": ["rug pull"]},
-  "lesson08": {"fa": ["پول دیجیتال بانک مرکزی", "=CBDC"], "en": ["central bank digital currency", "=CBDC"]},
-  "lesson09": {"fa": ["قفل لیکوئیدیتی", "قفل نقدینگی"], "en": ["liquidity lock"], "tr": ["likidite kilidi"], "ru": ["блокировка ликвидности"], "zh": ["流动性锁定"], "pt": ["bloqueio de liquidez"], "es": ["bloqueo de liquidez"], "fr": ["verrouillage de liquidité"], "de": ["Liquiditätssperre"]},
-  "lesson10": {"fa": ["معاملات اهرمی", "معامله‌ی اهرمی", "لیکوئید شدن", "دفتر سفارش"], "en": ["leverage", "order book", "liquidation"]},
-  "lesson11": {"fa": ["استیبل‌کوین", "استیبل کوین", "دلار دیجیتال"], "en": ["stablecoin", "digital dollar"], "ar": ["العملات المستقرة", "العملة المستقرة"], "tr": ["stablecoin", "stabil coin"], "ru": ["стейблкоин"], "zh": ["稳定币"], "pt": ["stablecoin"], "es": ["stablecoin"], "fr": ["stablecoin"], "de": ["Stablecoin"]},
-  "lesson12": {"fa": ["تورم"], "en": ["inflation"], "ar": ["التضخم"], "tr": ["enflasyon"], "ru": ["инфляци"], "zh": ["通货膨胀", "通胀"], "pt": ["inflação"], "es": ["inflación"], "fr": ["inflation"], "de": ["Inflation"]},
-  "lesson13": {"fa": ["کیف پول دیجیتال", "کیف پول کریپتو", "کلید خصوصی", "عبارت بازیابی"], "en": ["digital wallet", "crypto wallet", "private key", "recovery phrase", "seed phrase"]},
-  "lesson15": {"fa": ["سوئیفت", "حواله‌ی بین‌المللی"], "en": ["=SWIFT", "remittance"]},
-  "lesson16": {"fa": ["کارمزد شبکه", "کارمزد تراکنش"], "en": ["network fee", "gas fee", "transaction fee"]},
-  "lesson17": {"fa": ["عبارت بازیابی", "کلید خصوصی", "فیشینگ"], "en": ["seed phrase", "private key", "phishing"], "tr": ["özel anahtar"], "ru": ["приватный ключ", "сид-фраз"], "zh": ["私钥", "助记词"], "pt": ["chave privada"], "es": ["clave privada"], "fr": ["clé privée"], "de": ["privater Schlüssel", "privaten Schlüssel"], "ar": ["المفتاح الخاص"]},
-  "lesson19": {"fa": ["خرید اقساطی", "الان بخر، بعداً پرداخت کن"], "en": ["buy now, pay later", "=BNPL"]},
-  "lesson20": {"fa": ["نئوبانک"], "en": ["neobank"]},
-  "lesson22": {"fa": ["بودجه‌بندی", "بودجه‌ی ماهانه"], "en": ["budgeting", "monthly budget"]},
-  "lesson23": {"fa": ["صندوق اضطراری", "پس‌انداز اضطراری"], "en": ["emergency fund"], "tr": ["acil durum fonu"], "ru": ["подушка безопасности", "резервный фонд"], "zh": ["应急资金", "应急基金"], "pt": ["fundo de emergência"], "es": ["fondo de emergencia"], "fr": ["fonds d'urgence", "fonds d’urgence"], "de": ["Notgroschen"], "ar": ["صندوق الطوارئ"]},
-  "lesson24": {"fa": ["سود مرکب", "سود بانکی"], "en": ["compound interest", "bank interest"], "tr": ["bileşik faiz"], "ru": ["сложный процент", "сложные проценты"], "zh": ["复利"], "pt": ["juros compostos"], "es": ["interés compuesto"], "fr": ["intérêts composés"], "de": ["Zinseszins"], "ar": ["الفائدة المركبة"]},
-  "lesson25": {"fa": ["نرخ ارز"], "en": ["exchange rate"], "tr": ["döviz kuru"], "ru": ["обменный курс", "курс валют"], "zh": ["汇率"], "pt": ["taxa de câmbio"], "es": ["tipo de cambio"], "fr": ["taux de change"], "de": ["Wechselkurs"], "ar": ["سعر الصرف"]},
-  "lesson26": {"fa": ["بانک مرکزی"], "en": ["central bank"], "tr": ["merkez bankası"], "ru": ["центральный банк", "центробанк"], "zh": ["中央银行", "央行"], "pt": ["banco central"], "es": ["banco central"], "fr": ["banque centrale"], "de": ["Zentralbank"], "ar": ["البنك المركزي"]},
-  "lesson27": {"fa": ["اثبات کار", "اثبات سهام", "اعتبارسنج", "ماینر"], "en": ["proof of work", "proof of stake", "validator", "miner"]},
-  "lesson28": {"fa": ["قرارداد هوشمند", "قراردادهای هوشمند", "اتریوم"], "en": ["smart contract", "=Ethereum"], "tr": ["akıllı sözleşme", "=Ethereum"], "ru": ["смарт-контракт", "Ethereum"], "zh": ["智能合约", "以太坊"], "pt": ["contrato inteligente", "=Ethereum"], "es": ["contrato inteligente", "=Ethereum"], "fr": ["contrat intelligent", "=Ethereum"], "de": ["Smart Contract", "=Ethereum"], "ar": ["العقد الذكي", "العقود الذكية", "إيثيريوم"]},
-  "lesson30": {"fa": ["هاوینگ"], "en": ["halving"], "tr": ["halving", "yarılanma"], "ru": ["халвинг"], "zh": ["减半"], "pt": ["halving"], "es": ["halving"], "fr": ["halving"], "de": ["Halving"], "ar": ["الهالفينغ", "التنصيف"]},
-
-  "ai-infrastructure": {"fa": ["انویدیا"], "en": ["=Nvidia"]},
-  "hangang": {"fa": ["ابررایانه", "هانگانگ"], "en": ["supercomputer", "=Hangang"]},
-  "deepfake-ceo": {"fa": ["دیپ‌فیک", "دیپ فیک", "جعل عمیق"], "en": ["deepfake"]},
-  "quantum-race": {"fa": ["رایانش کوانتومی", "کامپیوتر کوانتومی", "رایانه‌ی کوانتومی"], "en": ["quantum computing", "quantum computer"]},
-  "ai-cyber-disaster": {"fa": ["حمله‌های سایبری", "حملات سایبری", "حمله‌ی سایبری"], "en": ["cyberattack", "cyber-attack", "cyber attack"]},
-  "bank-cyber-attacks": {"fa": ["حمله‌های سایبری به بانک‌ها", "حمله‌ی سایبری به بانک‌ها"], "en": ["bank cyberattacks", "cyberattacks on banks"]},
-  "us-treasury-fincen-cyber-incident": {"fa": ["=FinCEN", "فین‌سن"], "en": ["=FinCEN"]},
-  "microsoft-outage": {"fa": ["قطعی مایکروسافت", "اختلال مایکروسافت"], "en": ["Microsoft outage"]},
-  "el-nino-2027-hottest-year": {"fa": ["ال‌نینو", "ال نینو"], "en": ["El Niño", "El Nino"]},
-  "geothermal-energy": {"fa": ["زمین‌گرمایی", "انرژی زمین‌گرمایی"], "en": ["geothermal"]},
-  "negative-electricity-prices": {"fa": ["قیمت منفی برق", "قیمت برق منفی"], "en": ["negative electricity prices", "negative power prices", "negative prices"]},
-  "carbon-bends": {"fa": ["انرژی خورشیدی", "خورشیدی و بادی"], "en": ["solar power", "solar energy", "solar and wind"]},
-  "carbon-exporters-2026": {"fa": ["صادرکنندگان کربن", "انتشار کربن", "دی‌اکسید کربن"], "en": ["carbon exporters", "carbon emissions", "CO2 emissions"]},
-  "silver-drivers": {"fa": ["قیمت نقره", "نقره"], "en": ["price of silver", "silver"]},
-  "pistachio-ai": {"fa": ["پسته"], "en": ["pistachio"]},
-  "desert-farming": {"fa": ["کشاورزی در بیابان", "کشت گلخانه‌ای"], "en": ["desert farming", "greenhouse farming"]},
-  "battery-water-glue": {"fa": ["باتری لیتیومی", "باتری‌های لیتیومی", "باتری لیتیوم"], "en": ["lithium battery", "lithium batteries", "lithium-ion"]},
-  "gold-3d-printing": {"fa": ["چاپ سه‌بعدی", "پرینتر سه‌بعدی"], "en": ["3D printing", "3D printer"]},
-  "arak-biodegradable-bone-implant": {"fa": ["ایمپلنت زیست‌تخریب‌پذیر", "ایمپلنت استخوان", "ایمپلنت"], "en": ["biodegradable implant", "bone implant"]},
-  "sina-surgical-robot": {"fa": ["ربات جراح سینا", "ربات جراح"], "en": ["Sina surgical robot", "surgical robot"]},
-  "digital-cheque-iran-2026": {"fa": ["چک دیجیتال", "چک الکترونیک"], "en": ["digital cheque", "digital check"]},
-  "doto-dotone-zanjani-crypto": {"fa": ["بابک زنجانی", "دوتو"], "en": ["Babak Zanjani", "=DOTO"]},
-  "us-bitcoin-reserve-20-year-bill": {"fa": ["ذخیره‌ی راهبردی بیت‌کوین", "ذخیره‌ی بیت‌کوین"], "en": ["Strategic Bitcoin Reserve", "Bitcoin reserve"]},
-  "turkey-digital-dollar-circle-paribu": {"fa": ["پاریبو", "=Paribu", "=Circle"], "en": ["=Paribu", "=Circle"]},
-  "project-faro": {"fa": ["پروژه‌ی فارو", "=Project Faro"], "en": ["=Project Faro"]},
-  "paraguay-ueno": {"fa": ["ضمانت سپرده", "بیمه‌ی سپرده", "=Ueno"], "en": ["deposit insurance", "deposit guarantee", "=Ueno"]},
-  "weight-loss-drugs-economy-glp1": {"fa": ["داروهای لاغری", "اوزمپیک", "=GLP-1"], "en": ["weight-loss drugs", "=Ozempic", "=GLP-1"]},
-  "remote-income-from-iran": {"fa": ["درآمد ارزی", "درآمد دلاری", "فریلنسری", "دورکاری"], "en": ["remote income", "freelancing", "remote work"]},
-  "household-economy": {"fa": ["اقتصاد خانوار"], "en": ["household economy"]},
-  "europe-welfare": {"fa": ["دولت رفاه", "نظام رفاه"], "en": ["welfare state"]},
-  "eu-50-billion-sovereign-tech-fund": {"fa": ["صندوق حاکمیتی فناوری", "صندوق فناوری اروپا"], "en": ["sovereign tech fund", "Sovereign Tech Fund"]},
-  "trilateral-summit": {"fa": ["نشست سه‌جانبه"], "en": ["trilateral summit"]},
-  "turkey-energy-hub-2026": {"fa": ["نیروگاه شناور", "نیروگاه‌های شناور", "هاب انرژی"], "en": ["floating power plant", "powership", "energy hub"]},
-  "book-cryptocurrency-all-in-one-for-dummies": {"fa": ["رمزارز به زبان ساده"], "en": ["Cryptocurrency All-in-One For Dummies"]},
-  "book-the-east-asian-miracle": {"fa": ["معجزه‌ی شرق آسیا"], "en": ["The East Asian Miracle"]},
-  "book-thinking-fast-and-slow": {"fa": ["تفکر، سریع و کند"], "en": ["Thinking, Fast and Slow"]},
-  "book-the-psychology-of-money": {"fa": ["روان‌شناسی پول"], "en": ["The Psychology of Money"]},
-  "book-why-nations-fail": {"fa": ["چرا ملت‌ها شکست می‌خورند"], "en": ["Why Nations Fail"]},
-  "book-thinking-in-systems": {"fa": ["«تفکر سیستمی»"], "en": ["Thinking in Systems"]},
-  "book-factfulness": {"fa": ["«واقع‌نگری»"], "en": ["Factfulness"]},
-  "book-co-intelligence": {"fa": ["«هم‌هوشی»"], "en": ["Co-Intelligence"]},
-  "book-digital-minimalism": {"fa": ["مینیمالیسم دیجیتال"], "en": ["Digital Minimalism"]},
-  "book-how-to-lie-with-statistics": {"fa": ["چگونه با آمار دروغ بگوییم"], "en": ["How to Lie with Statistics"]},
-  "book-thinking-strategically": {"fa": ["«تفکر استراتژیک»"], "en": ["Thinking Strategically"]},
-  "book-the-story-of-art": {"fa": ["«تاریخ هنر» گامبریچ"], "en": ["The Story of Art"]},
-  "book-the-economics-of-artificial-intelligence-an-agenda": {"fa": ["«اقتصاد هوش مصنوعی»"], "en": ["The Economics of Artificial Intelligence"]},
-  "book-what-money-cant-buy": {"fa": ["«آنچه پول نمی‌تواند بخرد»"], "en": ["What Money Can't Buy"]},
-  "book-the-intelligent-investor": {"fa": ["«سرمایه‌گذار هوشمند»"], "en": ["The Intelligent Investor"]},
-  "book-the-second-machine-age": {"fa": ["عصر دوم ماشین"], "en": ["The Second Machine Age"]},
-  "book-the-new-map": {"fa": ["«نقشه‌ی جدید»"], "en": ["The New Map"]},
-  "book-the-end-of-poverty": {"fa": ["«پایان فقر»"], "en": ["The End of Poverty"]},
-  "book-doughnut-economics": {"fa": ["اقتصاد دوناتی"], "en": ["Doughnut Economics"]},
-  "book-the-ascent-of-money": {"fa": ["«صعود پول»"], "en": ["The Ascent of Money"]},
-  "book-bank-4-0": {"fa": ["«بانک ۴٫۰»"], "en": ["Bank 4.0"]},
-  "book-economics": {"fa": ["«اقتصاد» ساموئلسون"], "en": ["Samuelson's Economics"]},
-  "book-the-internet-of-money": {"fa": ["«اینترنت پول»"], "en": ["The Internet of Money"]},
-  "book-the-narrow-corridor": {"fa": ["راه باریک آزادی"], "en": ["The Narrow Corridor"]},
-  "book-prediction-machines": {"fa": ["ماشین‌های پیش‌بینی"], "en": ["Prediction Machines"]},
-  "book-blue-ocean-strategy": {"fa": ["استراتژی اقیانوس آبی"], "en": ["Blue Ocean Strategy"]},
-  "book-the-wealth-and-poverty-of-nations": {"fa": ["ثروت و فقر ملل"], "en": ["The Wealth and Poverty of Nations"]},
-  "book-the-paytech-book": {"fa": ["«کتاب پی‌تک»"], "en": ["The PAYTECH Book"]},
-  "book-a-theory-of-justice": {"fa": ["نظریه‌ای در باب عدالت"], "en": ["A Theory of Justice"]},
-  "book-the-bitcoin-standard": {"fa": ["استاندارد بیت‌کوین"], "en": ["The Bitcoin Standard"]},
-  "book-the-undercover-economist": {"fa": ["«اقتصاددان مخفی»"], "en": ["The Undercover Economist"]},
-  "book-mastering-bitcoin": {"fa": ["«تسلط بر بیت‌کوین»"], "en": ["Mastering Bitcoin"]},
-  "book-the-great-convergence": {"fa": ["«همگرایی بزرگ»"], "en": ["The Great Convergence"]},
-  "book-against-the-gods": {"fa": ["«در برابر خدایان»"], "en": ["Against the Gods"]},
-  "book-a-random-walk-down-wall-street": {"fa": ["«گام تصادفی در وال‌استریت»"], "en": ["A Random Walk Down Wall Street"]},
-  "book-how-asia-works": {"fa": ["آسیا چگونه کار می‌کند"], "en": ["How Asia Works"]},
-  "book-poor-economics": {"fa": ["«اقتصاد فقیر»"], "en": ["Poor Economics"]},
-  "book-the-road-to-serfdom": {"fa": ["«راه بردگی»"], "en": ["The Road to Serfdom"]},
-  "book-mastering-ethereum": {"fa": ["«تسلط بر اتریوم»"], "en": ["Mastering Ethereum"]},
-  "book-advanced-macroeconomics": {"fa": ["«اقتصاد کلان پیشرفته»"], "en": ["Advanced Macroeconomics"]},
-  "book-the-future-of-money-investments-and-financial-services": {"fa": ["آینده‌ی پول، سرمایه‌گذاری و خدمات مالی"], "en": ["The Future of Money, Investments, and Financial Services"]},
-  "book-development-as-freedom": {"fa": ["«توسعه یعنی آزادی»"], "en": ["Development as Freedom"]},
-  "book-the-singapore-story": {"fa": ["«داستان سنگاپور»"], "en": ["The Singapore Story"]},
-  "book-nudge": {"fa": ["«تلنگر»"], "en": ["Nudge: The Final Edition"]},
-  "book-the-future-is-asian": {"fa": ["«آینده آسیایی است»"], "en": ["The Future Is Asian"]},
-  "book-the-coming-wave": {"fa": ["موج پیش رو"], "en": ["The Coming Wave"]},
-  "book-ai-superpowers": {"fa": ["ابرقدرت‌های هوش مصنوعی"], "en": ["AI Superpowers"]},
-  "book-principles-of-economics": {"fa": ["مبانی علم اقتصاد"], "en": ["Principles of Economics"]},
-  "book-the-great-transformation": {"fa": ["«دگرگونی بزرگ»"], "en": ["The Great Transformation"]},
-  "book-investment-valuation": {"fa": ["ارزش‌گذاری سرمایه‌گذاری"], "en": ["Investment Valuation"]},
-  "book-economics-the-users-guide": {"fa": ["اقتصاد؛ راهنمای کاربران"], "en": ["Economics: The User's Guide"]},
-  "book-the-value-of-everything": {"fa": ["«ارزش همه‌چیز»"], "en": ["The Value of Everything"]},
-  "book-the-price-of-time": {"fa": ["«قیمت زمان»"], "en": ["The Price of Time"]},
-  "book-misbehaving": {"fa": ["«کج‌رفتاری»"], "en": ["Misbehaving"]},
-  "book-the-moral-economy": {"fa": ["«اقتصاد اخلاقی»"], "en": ["The Moral Economy"]},
-  "book-the-travels-of-a-t-shirt-in-the-global-economy": {"fa": ["سفر یک تی‌شرت"], "en": ["The Travels of a T-Shirt"]},
-  "book-the-fintech-book": {"fa": ["«کتاب فین‌تک»"], "en": ["The FINTECH Book"]},
-  "book-blockchain-crypto-assets-and-financial-innovation": {"fa": ["بلاکچین، رمزدارایی‌ها و نوآوری مالی"], "en": ["Blockchain, Crypto Assets, and Financial Innovation"]},
-  "book-capital-in-the-twenty-first-century": {"fa": ["سرمایه در قرن بیست‌ویکم"], "en": ["Capital in the Twenty-First Century"]},
-  "book-the-mystery-of-capital": {"fa": ["«راز سرمایه»"], "en": ["The Mystery of Capital"]},
-  "book-intermediate-microeconomics": {"fa": ["«اقتصاد خرد میانه»"], "en": ["Intermediate Microeconomics"]},
-  "book-the-cashless-revolution": {"fa": ["«انقلاب بدون پول نقد»"], "en": ["The Cashless Revolution"]},
-  "book-rise-of-the-robots": {"fa": ["ظهور ربات‌ها"], "en": ["Rise of the Robots"]},
-  "book-the-end-of-banking": {"fa": ["پایان بانکداری"], "en": ["The End of Banking"]},
-  "book-the-future-of-money": {"fa": ["«آینده‌ی پول»"], "en": ["The Future of Money"]},
-  "book-zero-to-one": {"fa": ["«صفر به یک»"], "en": ["Zero to One"]},
-  "book-the-economy": {"fa": ["پروژه‌ی CORE"], "en": ["CORE's The Economy"]},
-  "book-power-and-progress": {"fa": ["قدرت و پیشرفت"], "en": ["Power and Progress"]},
-  "book-the-innovators-dilemma": {"fa": ["معمای نوآور"], "en": ["The Innovator's Dilemma"]},
-  "book-international-economics-theory-and-policy": {"fa": ["«اقتصاد بین‌الملل؛ نظریه و سیاست»"], "en": ["International Economics: Theory and Policy"]},
-  "book-investments": {"fa": ["درسنامه‌ی بادی، کین و مارکوس"], "en": ["Bodie, Kane and Marcus"]},
-  "book-how-the-world-really-works": {"fa": ["جهان واقعاً چگونه کار می‌کند؟"], "en": ["How the World Really Works"]},
-  "book-the-black-swan": {"fa": ["«قوی سیاه»"], "en": ["The Black Swan"]},
-  "book-the-box": {"fa": ["«جعبه»"], "en": ["The Box"]},
-  "book-the-globalization-paradox": {"fa": ["پارادوکس جهانی‌شدن"], "en": ["The Globalization Paradox"]},
-  "book-frontiers-of-digital-finance": {"fa": ["مرزهای مالی دیجیتال"], "en": ["Frontiers of Digital Finance"]},
-  "book-options-futures-and-other-derivatives": {"fa": ["اختیار معامله، آتی‌ها و سایر مشتقات"], "en": ["Options, Futures, and Other Derivatives"]},
-  "book-the-world-is-flat": {"fa": ["«جهان مسطح است»"], "en": ["The World Is Flat"]},
-  "book-macroeconomics": {"fa": ["«اقتصاد کلان» بلانشار"], "en": ["Blanchard's Macroeconomics"]},
-  "book-competitive-advantage": {"fa": ["«مزیت رقابتی»"], "en": ["Competitive Advantage"]},
-  "book-kicking-away-the-ladder": {"fa": ["«انداختن نردبان»"], "en": ["Kicking Away the Ladder"]},
-  "book-antifragile": {"fa": ["«پادشکننده»"], "en": ["Antifragile"]},
-  "book-the-third-revolution": {"fa": ["«انقلاب سوم»"], "en": ["The Third Revolution"]},
-  "book-the-regtech-book": {"fa": ["«کتاب رگ‌تک»"], "en": ["The REGTECH Book"]},
-  "book-small-is-beautiful": {"fa": ["«کوچک زیباست»"], "en": ["Small Is Beautiful"]},
-  "book-the-toyota-way": {"fa": ["«راه تویوتا»"], "en": ["The Toyota Way"]},
-  "book-cryptoassets": {"fa": ["«رمزدارایی‌ها»"], "en": ["Cryptoassets: The Innovative Investor's Guide"]},
-  "book-the-chinese-economy-adaptation-and-growth": {"fa": ["اقتصاد چین؛ سازگاری و رشد"], "en": ["The Chinese Economy: Adaptation and Growth"]},
-  "book-the-cryptopians": {"fa": ["«کریپتوپیایی‌ها»"], "en": ["The Cryptopians"]},
-  "book-globalization-and-its-discontents": {"fa": ["جهانی‌سازی و ناخرسندی‌های آن"], "en": ["Globalization and Its Discontents"]},
-  "book-microeconomics": {"fa": ["«اقتصاد خرد» پیندایک"], "en": ["Microeconomics by Pindyck and Rubinfeld"]},
-  "book-chip-war": {"fa": ["جنگ تراشه‌ها"], "en": ["Chip War"]},
-  "book-the-third-pillar": {"fa": ["«ستون سوم»"], "en": ["The Third Pillar"]},
-  "book-the-lean-startup": {"fa": ["«نوپای ناب»"], "en": ["The Lean Startup"]},
-  "book-the-great-leveler": {"fa": ["هم‌سطح‌کننده‌ی بزرگ"], "en": ["The Great Leveler"]},
-  "book-principles-for-dealing-with-the-changing-world-order": {"fa": ["نظم در حال تغییر جهان"], "en": ["Changing World Order"]},
-  "book-defi-and-the-future-of-finance": {"fa": ["دیفای و آینده‌ی مالی"], "en": ["DeFi and the Future of Finance"]},
-  "book-from-third-world-to-first": {"fa": ["از جهان سوم به جهان اول"], "en": ["From Third World to First"]},
-  "book-the-great-demographic-reversal": {"fa": ["چرخش بزرگ جمعیتی"], "en": ["The Great Demographic Reversal"]},
-  "book-open-veins-of-latin-america": {"fa": ["رگ‌های باز آمریکای لاتین"], "en": ["Open Veins of Latin America"]},
-  "book-capitalism-and-freedom": {"fa": ["سرمایه‌داری و آزادی"], "en": ["Capitalism and Freedom"]},
-  "book-the-concepts-and-practice-of-mathematical-finance": {"fa": ["«مفاهیم و کاربرد ریاضیات مالی»"], "en": ["The Concepts and Practice of Mathematical Finance"]},
-  "book-macroeconomics-a-european-perspective": {"fa": ["«اقتصاد کلان از نگاه اروپا»"], "en": ["Macroeconomics: A European Perspective"]},
-  "book-the-entrepreneurial-state": {"fa": ["«دولت کارآفرین»"], "en": ["The Entrepreneurial State"]},
-  "book-the-ai-book": {"fa": ["«کتاب هوش مصنوعی»"], "en": ["The AI Book"]},
-  "book-blockchain-revolution": {"fa": ["«انقلاب بلاکچین»"], "en": ["Blockchain Revolution"]},
-  "book-the-fourth-industrial-revolution": {"fa": ["«انقلاب صنعتی چهارم»"], "en": ["The Fourth Industrial Revolution"]},
-  "book-der-kobra-effekt": {"fa": ["«اثر کبرا»"], "en": ["Der Kobra-Effekt"]},
-  "book-the-great-hanoi-rat-hunt": {"fa": ["شکار بزرگ موش در هانوی"], "en": ["The Great Hanoi Rat Hunt"]},
-  "book-freakonomics": {"fa": ["«اقتصاد عجیب»"], "en": ["Freakonomics"]},
-  "book-the-code-of-capital": {"fa": ["«کد سرمایه»"], "en": ["The Code of Capital"]},
-  "book-the-curse-of-bigness": {"fa": ["«نفرین بزرگی»"], "en": ["The Curse of Bigness"]},
-  "book-radical-markets": {"fa": ["«بازارهای رادیکال»"], "en": ["Radical Markets"]},
-  "book-the-brussels-effect": {"fa": ["«اثر بروکسل»"], "en": ["The Brussels Effect"]},
-  "book-blockchain-and-the-law": {"fa": ["«بلاکچین و قانون»"], "en": ["Blockchain and the Law"]},
-  "book-tomorrow-s-lawyers": {"fa": ["«وکلای فردا»"], "en": ["Tomorrow's Lawyers"]},
-  "book-the-black-box-society": {"fa": ["«جامعه‌ی جعبه‌سیاه»"], "en": ["The Black Box Society"]},
-  "book-rules-for-a-flat-world": {"fa": ["«قواعدی برای جهانی مسطح»"], "en": ["Rules for a Flat World"]},
-  "book-virtual-competition": {"fa": ["«رقابت مجازی»"], "en": ["Virtual Competition"]},
-  "book-atlas-of-ai": {"fa": ["اطلس هوش مصنوعی"], "en": ["Atlas of AI"]},
-  "book-the-age-of-surveillance-capitalism": {"fa": ["عصر سرمایه‌داری نظارتی"], "en": ["The Age of Surveillance Capitalism"]},
-  "book-mine": {"fa": ["«مال من!»"], "en": ["Mine! How the Hidden Rules of Ownership Control Our Lives"]},
-  "book-cobalt-red": {"fa": ["کبالت سرخ"], "en": ["Cobalt Red"]},
-  "book-material-world": {"fa": ["«جهان مادی»"], "en": ["Material World"]},
-  "book-weapons-of-math-destruction": {"fa": ["سلاح‌های کشتار ریاضی"], "en": ["Weapons of Math Destruction"]},
-  "book-the-rise-of-the-creative-class": {"fa": ["ظهور طبقه‌ی خلاق"], "en": ["The Rise of the Creative Class"]},
-  "book-trillions": {"fa": ["«تریلیون‌ها»"], "en": ["Trillions: How a Band of Wall Street Renegades Invented the Index Fund and Changed Finance Forever"]},
-  "book-the-signal-and-the-noise": {"fa": ["«سیگنال و نویز»"], "en": ["The Signal and the Noise"]},
-  "book-the-creative-act": {"fa": ["«کنش خلاقانه»"], "en": ["The Creative Act"]},
-  "book-the-12-million-stuffed-shark": {"fa": ["کوسه‌ی خشک‌شده‌ی ۱۲ میلیون دلاری"], "en": ["The $12 Million Stuffed Shark"]},
-  "book-the-data-detective": {"fa": ["کارآگاه داده"], "en": ["The Data Detective"]},
-  "book-how-not-to-be-wrong": {"fa": ["«چگونه اشتباه نکنیم»"], "en": ["How Not to Be Wrong"]},
-  "book-the-art-of-statistics": {"fa": ["«هنر آمار»"], "en": ["The Art of Statistics"]},
-  "book-absent-superpower": {"fa": ["پیتر زیهان", "ابرقدرت غایب"], "en": ["Peter Zeihan", "The Absent Superpower"]},
-  "china-global-investment-2026": {"fa": ["کمربند و جاده", "یک کمربند، یک جاده"], "en": ["Belt and Road"]},
-  "ai-yang-mills": {"fa": ["یانگ–میلز", "یانگ-میلز", "جایزه‌ی هزاره"], "en": ["Yang–Mills", "Yang-Mills", "Millennium Prize"]},
-  "ai-tickets": {"fa": ["عامل‌های هوش مصنوعی", "ایجنت‌های هوش مصنوعی"], "en": ["AI agents"]},
-  "ai-small-business": {"fa": ["کسب‌وکارهای کوچک"], "en": ["small businesses"]},
-  "ai-jobs-wrong-question": {"fa": ["هوش مصنوعی و شغل‌ها", "آینده‌ی شغل‌ها"], "en": ["AI and jobs", "future of jobs"]},
-  "ai-integrators": {"fa": ["یکپارچه‌سازی هوش مصنوعی", "یکپارچه‌سازان هوش مصنوعی"], "en": ["AI integrators", "AI integration"]},
-  "toys-kidults": {"fa": ["بازار اسباب‌بازی", "اسباب‌بازی"], "en": ["toy market", "kidults"]},
-  "oldest-cities": {"fa": ["قدیمی‌ترین شهرها", "کهن‌ترین شهرها"], "en": ["oldest cities"]},
-  "bitcoin-weekly-outlook-fear-zone": {"fa": ["شاخص ترس و طمع", "ترس شدید"], "en": ["Fear and Greed Index", "Fear & Greed", "extreme fear"]},
-  "crypto-selloff-nov-2026": {"fa": ["ریزش بازار کریپتو", "ریزش کریپتو"], "en": ["crypto sell-off", "crypto selloff"]},
-  "crypto-crash": {"fa": ["سقوط بازار کریپتو"], "en": ["crypto market crash", "crypto crash"]},
-  "russia-crypto-retail": {"fa": ["معامله‌ی قانونی کریپتو در روسیه"], "en": ["regulated crypto trading"]},
-  "kids-ai-money": {"fa": ["نسل Z", "نسل زد"], "en": ["Gen Z"]},
-  "morvarid-eo": {"fa": ["پتروشیمی مروارید", "اتیلن اکساید"], "en": ["Morvarid Petrochemical", "ethylene oxide"]},
-  "fateh-reactor": {"fa": ["راکتور ۵۰۰ تنی", "غول ۵۰۰ تنی"], "en": ["500-tonne reactor"]},
-  "cinnagen": {"fa": ["سینورا", "=CinnoRA"], "en": ["=CinnoRA"]},
-  "smart-announcements": {"fa": ["=Auracast", "اوراکست"], "en": ["=Auracast"]},
-  "rent-the-sun": {"fa": ["=Reflect Orbital"], "en": ["=Reflect Orbital"]},
-  "artex-ai-cyberattacks-2026": {"fa": ["آرتکس", "=Artex"], "en": ["=Artex"]},
-  "china-hightech-october": {"fa": ["اقتصاد دوسرعته‌ی چین"], "en": ["two-speed economy"]},
-  "not-your-fault": {"fa": ["عقب نمانده‌اید"], "en": ["You Did Not Fall Behind"]},
-  "staying-in": {"fa": ["اقتصاد خانه‌نشینی"], "en": ["staying in"]},
-  "world-in-five-frames-2025": {"fa": ["جهان در پنج قاب"], "en": ["The World in Five Frames"]}
+  "prices": {
+   "fa": [
+    "قیمت دلار",
+    "قیمت طلا",
+    "قیمت سکه",
+    "نرخ دلار",
+    "قیمت روز بیت‌کوین",
+    "قیمت بیت‌کوین"
+   ],
+   "en": [
+    "gold price",
+    "price of gold",
+    "dollar rate",
+    "Bitcoin price",
+    "price of Bitcoin"
+   ]
+  },
+  "calendar": {
+   "fa": [
+    "تقویم اقتصادی"
+   ],
+   "en": [
+    "economic calendar"
+   ]
+  },
+  "press": {
+   "fa": [
+    "روزنامه‌های ایران"
+   ],
+   "en": [
+    "Iranian newspapers",
+    "Iran's newspapers"
+   ]
+  },
+  "tmn": {
+   "fa": [
+    "توکن دیتومان",
+    "=TMN"
+   ],
+   "en": [
+    "=TMN token",
+    "=DiToman (TMN)",
+    "=TMN"
+   ],
+   "ar": [
+    "=TMN"
+   ],
+   "tr": [
+    "=TMN"
+   ],
+   "ru": [
+    "=TMN"
+   ],
+   "zh": [
+    "=TMN"
+   ],
+   "pt": [
+    "=TMN"
+   ],
+   "es": [
+    "=TMN"
+   ],
+   "fr": [
+    "=TMN"
+   ],
+   "de": [
+    "=TMN"
+   ]
+  },
+  "learn-earn": {
+   "fa": [
+    "یاد بگیر، توکن بگیر"
+   ],
+   "en": [
+    "Learn and Earn",
+    "learn-and-earn"
+   ]
+  },
+  "books": {
+   "fa": [
+    "خلاصه کتاب‌های دیتومان",
+    "خلاصه‌ی کتاب‌ها"
+   ],
+   "en": [
+    "book summaries"
+   ]
+  },
+  "companies": {
+   "fa": [
+    "شرکت‌های ایرانی"
+   ],
+   "en": [
+    "Iranian companies"
+   ]
+  },
+  "iran": {
+   "fa": [
+    "بورس تهران",
+    "بازار سرمایه",
+    "شرکت‌های بورسی",
+    "فرابورس"
+   ],
+   "en": [
+    "Tehran Stock Exchange",
+    "=Farabourse",
+    "listed companies"
+   ]
+  },
+  "iran-electricity-century": {
+   "fa": [
+    "صنعت برق ایران",
+    "ناترازی برق",
+    "تاریخ برق ایران",
+    "برق ایران"
+   ],
+   "en": [
+    "Iran's electricity",
+    "electricity in Iran",
+    "Iran's power grid"
+   ]
+  },
+  "iran-population-map": {
+   "fa": [
+    "جمعیت ایران",
+    "تراکم جمعیت"
+   ],
+   "en": [
+    "Iran's population",
+    "population density"
+   ]
+  },
+  "iran-trees": {
+   "fa": [
+    "جنگل‌های هیرکانی",
+    "هیرکانی"
+   ],
+   "en": [
+    "Hyrcanian forests",
+    "=Hyrcanian"
+   ]
+  },
+  "iran-unesco": {
+   "fa": [
+    "میراث جهانی یونسکو",
+    "آثار جهانی ایران",
+    "یونسکو"
+   ],
+   "en": [
+    "UNESCO World Heritage",
+    "=UNESCO"
+   ]
+  },
+  "iran-vehicles": {
+   "fa": [
+    "پیکان",
+    "صنعت خودروی ایران"
+   ],
+   "en": [
+    "=Paykan",
+    "Iran's car industry"
+   ]
+  },
+  "iran-zinc": {
+   "fa": [
+    "سرب و روی",
+    "معدن روی",
+    "فلز روی",
+    "معدن انگوران",
+    "انگوران"
+   ],
+   "en": [
+    "lead and zinc",
+    "zinc mine",
+    "zinc ore",
+    "=Angouran"
+   ]
+  },
+  "iran-tourism": {
+   "fa": [
+    "گردشگری ایران",
+    "صنعت گردشگری"
+   ],
+   "en": [
+    "Iran's tourism",
+    "tourism in Iran"
+   ]
+  },
+  "iran-transport": {
+   "fa": [
+    "راه‌آهن ایران",
+    "حمل‌ونقل ایران"
+   ],
+   "en": [
+    "Iran's railways",
+    "Iran's transport"
+   ]
+  },
+  "iran-energy": {
+   "fa": [
+    "پتروشیمی‌های ایران",
+    "صنعت نفت ایران"
+   ],
+   "en": [
+    "Iran's petrochemical",
+    "Iran's oil industry"
+   ]
+  },
+  "iran-resources": {
+   "fa": [
+    "معادن ایران",
+    "ذخایر معدنی ایران"
+   ],
+   "en": [
+    "Iran's mines",
+    "Iran's mineral"
+   ]
+  },
+  "iran-built": {
+   "fa": [
+    "ایرانی که ساخته شد"
+   ],
+   "en": [
+    "The Iran That Was Built"
+   ]
+  },
+  "iran-online-media-2026": {
+   "fa": [
+    "رسانه‌های دیجیتال ایران",
+    "رسانه‌های آنلاین ایران"
+   ],
+   "en": [
+    "Iran's digital media",
+    "Iran’s digital media"
+   ]
+  },
+  "news-readers": {
+   "fa": [
+    "ایرانی‌ها خبر را از کجا می‌خوانند"
+   ],
+   "en": [
+    "Where Do Iranians Get Their News"
+   ]
+  },
+  "lesson01": {
+   "fa": [
+    "بلاکچین",
+    "بلاک‌چین"
+   ],
+   "en": [
+    "blockchain"
+   ],
+   "ar": [
+    "البلوكتشين",
+    "البلوك تشين",
+    "بلوكتشين"
+   ],
+   "tr": [
+    "blokzincir",
+    "blok zinciri",
+    "blockchain"
+   ],
+   "ru": [
+    "блокчейн"
+   ],
+   "zh": [
+    "区块链"
+   ],
+   "pt": [
+    "blockchain"
+   ],
+   "es": [
+    "blockchain",
+    "cadena de bloques"
+   ],
+   "fr": [
+    "blockchain"
+   ],
+   "de": [
+    "Blockchain"
+   ]
+  },
+  "lesson03": {
+   "fa": [
+    "بیت‌کوین"
+   ],
+   "en": [
+    "=Bitcoin"
+   ],
+   "ar": [
+    "بيتكوين",
+    "البيتكوين"
+   ],
+   "tr": [
+    "=Bitcoin"
+   ],
+   "ru": [
+    "биткоин",
+    "биткойн"
+   ],
+   "zh": [
+    "比特币"
+   ],
+   "pt": [
+    "=Bitcoin"
+   ],
+   "es": [
+    "=Bitcoin"
+   ],
+   "fr": [
+    "=Bitcoin"
+   ],
+   "de": [
+    "=Bitcoin"
+   ]
+  },
+  "lesson04": {
+   "fa": [
+    "ساتوشی ناکاموتو"
+   ],
+   "en": [
+    "Satoshi Nakamoto"
+   ],
+   "ar": [
+    "ساتوشي ناكاموتو"
+   ],
+   "tr": [
+    "Satoshi Nakamoto"
+   ],
+   "ru": [
+    "Сатоши Накамото"
+   ],
+   "zh": [
+    "中本聪"
+   ],
+   "pt": [
+    "Satoshi Nakamoto"
+   ],
+   "es": [
+    "Satoshi Nakamoto"
+   ],
+   "fr": [
+    "Satoshi Nakamoto"
+   ],
+   "de": [
+    "Satoshi Nakamoto"
+   ]
+  },
+  "lesson05": {
+   "fa": [
+    "راگ‌پول",
+    "راگ پول"
+   ],
+   "en": [
+    "rug pull"
+   ]
+  },
+  "lesson08": {
+   "fa": [
+    "پول دیجیتال بانک مرکزی",
+    "=CBDC"
+   ],
+   "en": [
+    "central bank digital currency",
+    "=CBDC"
+   ]
+  },
+  "lesson09": {
+   "fa": [
+    "قفل لیکوئیدیتی",
+    "قفل نقدینگی"
+   ],
+   "en": [
+    "liquidity lock"
+   ],
+   "tr": [
+    "likidite kilidi"
+   ],
+   "ru": [
+    "блокировка ликвидности"
+   ],
+   "zh": [
+    "流动性锁定"
+   ],
+   "pt": [
+    "bloqueio de liquidez"
+   ],
+   "es": [
+    "bloqueo de liquidez"
+   ],
+   "fr": [
+    "verrouillage de liquidité"
+   ],
+   "de": [
+    "Liquiditätssperre"
+   ]
+  },
+  "lesson10": {
+   "fa": [
+    "معاملات اهرمی",
+    "معامله‌ی اهرمی",
+    "لیکوئید شدن",
+    "دفتر سفارش"
+   ],
+   "en": [
+    "leverage",
+    "order book",
+    "liquidation"
+   ]
+  },
+  "lesson11": {
+   "fa": [
+    "استیبل‌کوین",
+    "استیبل کوین",
+    "دلار دیجیتال"
+   ],
+   "en": [
+    "stablecoin",
+    "digital dollar"
+   ],
+   "ar": [
+    "العملات المستقرة",
+    "العملة المستقرة"
+   ],
+   "tr": [
+    "stablecoin",
+    "stabil coin"
+   ],
+   "ru": [
+    "стейблкоин"
+   ],
+   "zh": [
+    "稳定币"
+   ],
+   "pt": [
+    "stablecoin"
+   ],
+   "es": [
+    "stablecoin"
+   ],
+   "fr": [
+    "stablecoin"
+   ],
+   "de": [
+    "Stablecoin"
+   ]
+  },
+  "lesson12": {
+   "fa": [
+    "تورم"
+   ],
+   "en": [
+    "inflation"
+   ],
+   "ar": [
+    "التضخم"
+   ],
+   "tr": [
+    "enflasyon"
+   ],
+   "ru": [
+    "инфляци"
+   ],
+   "zh": [
+    "通货膨胀",
+    "通胀"
+   ],
+   "pt": [
+    "inflação"
+   ],
+   "es": [
+    "inflación"
+   ],
+   "fr": [
+    "inflation"
+   ],
+   "de": [
+    "Inflation"
+   ]
+  },
+  "lesson13": {
+   "fa": [
+    "کیف پول دیجیتال",
+    "کیف پول کریپتو",
+    "کلید خصوصی",
+    "عبارت بازیابی"
+   ],
+   "en": [
+    "digital wallet",
+    "crypto wallet",
+    "private key",
+    "recovery phrase",
+    "seed phrase"
+   ]
+  },
+  "lesson15": {
+   "fa": [
+    "سوئیفت",
+    "حواله‌ی بین‌المللی"
+   ],
+   "en": [
+    "=SWIFT",
+    "remittance"
+   ]
+  },
+  "lesson16": {
+   "fa": [
+    "کارمزد شبکه",
+    "کارمزد تراکنش"
+   ],
+   "en": [
+    "network fee",
+    "gas fee",
+    "transaction fee"
+   ]
+  },
+  "lesson17": {
+   "fa": [
+    "عبارت بازیابی",
+    "کلید خصوصی",
+    "فیشینگ"
+   ],
+   "en": [
+    "seed phrase",
+    "private key",
+    "phishing"
+   ],
+   "tr": [
+    "özel anahtar"
+   ],
+   "ru": [
+    "приватный ключ",
+    "сид-фраз"
+   ],
+   "zh": [
+    "私钥",
+    "助记词"
+   ],
+   "pt": [
+    "chave privada"
+   ],
+   "es": [
+    "clave privada"
+   ],
+   "fr": [
+    "clé privée"
+   ],
+   "de": [
+    "privater Schlüssel",
+    "privaten Schlüssel"
+   ],
+   "ar": [
+    "المفتاح الخاص"
+   ]
+  },
+  "lesson19": {
+   "fa": [
+    "خرید اقساطی",
+    "الان بخر، بعداً پرداخت کن"
+   ],
+   "en": [
+    "buy now, pay later",
+    "=BNPL"
+   ]
+  },
+  "lesson20": {
+   "fa": [
+    "نئوبانک"
+   ],
+   "en": [
+    "neobank"
+   ]
+  },
+  "lesson22": {
+   "fa": [
+    "بودجه‌بندی",
+    "بودجه‌ی ماهانه"
+   ],
+   "en": [
+    "budgeting",
+    "monthly budget"
+   ]
+  },
+  "lesson23": {
+   "fa": [
+    "صندوق اضطراری",
+    "پس‌انداز اضطراری"
+   ],
+   "en": [
+    "emergency fund"
+   ],
+   "tr": [
+    "acil durum fonu"
+   ],
+   "ru": [
+    "подушка безопасности",
+    "резервный фонд"
+   ],
+   "zh": [
+    "应急资金",
+    "应急基金"
+   ],
+   "pt": [
+    "fundo de emergência"
+   ],
+   "es": [
+    "fondo de emergencia"
+   ],
+   "fr": [
+    "fonds d'urgence",
+    "fonds d’urgence"
+   ],
+   "de": [
+    "Notgroschen"
+   ],
+   "ar": [
+    "صندوق الطوارئ"
+   ]
+  },
+  "lesson24": {
+   "fa": [
+    "سود مرکب",
+    "سود بانکی"
+   ],
+   "en": [
+    "compound interest",
+    "bank interest"
+   ],
+   "tr": [
+    "bileşik faiz"
+   ],
+   "ru": [
+    "сложный процент",
+    "сложные проценты"
+   ],
+   "zh": [
+    "复利"
+   ],
+   "pt": [
+    "juros compostos"
+   ],
+   "es": [
+    "interés compuesto"
+   ],
+   "fr": [
+    "intérêts composés"
+   ],
+   "de": [
+    "Zinseszins"
+   ],
+   "ar": [
+    "الفائدة المركبة"
+   ]
+  },
+  "lesson25": {
+   "fa": [
+    "نرخ ارز"
+   ],
+   "en": [
+    "exchange rate"
+   ],
+   "tr": [
+    "döviz kuru"
+   ],
+   "ru": [
+    "обменный курс",
+    "курс валют"
+   ],
+   "zh": [
+    "汇率"
+   ],
+   "pt": [
+    "taxa de câmbio"
+   ],
+   "es": [
+    "tipo de cambio"
+   ],
+   "fr": [
+    "taux de change"
+   ],
+   "de": [
+    "Wechselkurs"
+   ],
+   "ar": [
+    "سعر الصرف"
+   ]
+  },
+  "lesson26": {
+   "fa": [
+    "بانک مرکزی"
+   ],
+   "en": [
+    "central bank"
+   ],
+   "tr": [
+    "merkez bankası"
+   ],
+   "ru": [
+    "центральный банк",
+    "центробанк"
+   ],
+   "zh": [
+    "中央银行",
+    "央行"
+   ],
+   "pt": [
+    "banco central"
+   ],
+   "es": [
+    "banco central"
+   ],
+   "fr": [
+    "banque centrale"
+   ],
+   "de": [
+    "Zentralbank"
+   ],
+   "ar": [
+    "البنك المركزي"
+   ]
+  },
+  "lesson27": {
+   "fa": [
+    "اثبات کار",
+    "اثبات سهام",
+    "اعتبارسنج",
+    "ماینر"
+   ],
+   "en": [
+    "proof of work",
+    "proof of stake",
+    "validator",
+    "miner"
+   ]
+  },
+  "lesson28": {
+   "fa": [
+    "قرارداد هوشمند",
+    "قراردادهای هوشمند",
+    "اتریوم"
+   ],
+   "en": [
+    "smart contract",
+    "=Ethereum"
+   ],
+   "tr": [
+    "akıllı sözleşme",
+    "=Ethereum"
+   ],
+   "ru": [
+    "смарт-контракт",
+    "Ethereum"
+   ],
+   "zh": [
+    "智能合约",
+    "以太坊"
+   ],
+   "pt": [
+    "contrato inteligente",
+    "=Ethereum"
+   ],
+   "es": [
+    "contrato inteligente",
+    "=Ethereum"
+   ],
+   "fr": [
+    "contrat intelligent",
+    "=Ethereum"
+   ],
+   "de": [
+    "Smart Contract",
+    "=Ethereum"
+   ],
+   "ar": [
+    "العقد الذكي",
+    "العقود الذكية",
+    "إيثيريوم"
+   ]
+  },
+  "lesson30": {
+   "fa": [
+    "هاوینگ"
+   ],
+   "en": [
+    "halving"
+   ],
+   "tr": [
+    "halving",
+    "yarılanma"
+   ],
+   "ru": [
+    "халвинг"
+   ],
+   "zh": [
+    "减半"
+   ],
+   "pt": [
+    "halving"
+   ],
+   "es": [
+    "halving"
+   ],
+   "fr": [
+    "halving"
+   ],
+   "de": [
+    "Halving"
+   ],
+   "ar": [
+    "الهالفينغ",
+    "التنصيف"
+   ]
+  },
+  "ai-infrastructure": {
+   "fa": [
+    "انویدیا"
+   ],
+   "en": [
+    "=Nvidia"
+   ]
+  },
+  "hangang": {
+   "fa": [
+    "ابررایانه",
+    "هانگانگ"
+   ],
+   "en": [
+    "supercomputer",
+    "=Hangang"
+   ]
+  },
+  "deepfake-ceo": {
+   "fa": [
+    "دیپ‌فیک",
+    "دیپ فیک",
+    "جعل عمیق"
+   ],
+   "en": [
+    "deepfake"
+   ]
+  },
+  "quantum-race": {
+   "fa": [
+    "رایانش کوانتومی",
+    "کامپیوتر کوانتومی",
+    "رایانه‌ی کوانتومی"
+   ],
+   "en": [
+    "quantum computing",
+    "quantum computer"
+   ]
+  },
+  "ai-cyber-disaster": {
+   "fa": [
+    "حمله‌های سایبری",
+    "حملات سایبری",
+    "حمله‌ی سایبری"
+   ],
+   "en": [
+    "cyberattack",
+    "cyber-attack",
+    "cyber attack"
+   ]
+  },
+  "bank-cyber-attacks": {
+   "fa": [
+    "حمله‌های سایبری به بانک‌ها",
+    "حمله‌ی سایبری به بانک‌ها"
+   ],
+   "en": [
+    "bank cyberattacks",
+    "cyberattacks on banks"
+   ]
+  },
+  "us-treasury-fincen-cyber-incident": {
+   "fa": [
+    "=FinCEN",
+    "فین‌سن"
+   ],
+   "en": [
+    "=FinCEN"
+   ]
+  },
+  "microsoft-outage": {
+   "fa": [
+    "قطعی مایکروسافت",
+    "اختلال مایکروسافت"
+   ],
+   "en": [
+    "Microsoft outage"
+   ]
+  },
+  "el-nino-2027-hottest-year": {
+   "fa": [
+    "ال‌نینو",
+    "ال نینو"
+   ],
+   "en": [
+    "El Niño",
+    "El Nino"
+   ]
+  },
+  "geothermal-energy": {
+   "fa": [
+    "زمین‌گرمایی",
+    "انرژی زمین‌گرمایی"
+   ],
+   "en": [
+    "geothermal"
+   ]
+  },
+  "negative-electricity-prices": {
+   "fa": [
+    "قیمت منفی برق",
+    "قیمت برق منفی"
+   ],
+   "en": [
+    "negative electricity prices",
+    "negative power prices",
+    "negative prices"
+   ]
+  },
+  "carbon-bends": {
+   "fa": [
+    "انرژی خورشیدی",
+    "خورشیدی و بادی"
+   ],
+   "en": [
+    "solar power",
+    "solar energy",
+    "solar and wind"
+   ]
+  },
+  "carbon-exporters-2026": {
+   "fa": [
+    "صادرکنندگان کربن",
+    "انتشار کربن",
+    "دی‌اکسید کربن"
+   ],
+   "en": [
+    "carbon exporters",
+    "carbon emissions",
+    "CO2 emissions"
+   ]
+  },
+  "silver-drivers": {
+   "fa": [
+    "قیمت نقره",
+    "نقره"
+   ],
+   "en": [
+    "price of silver",
+    "silver"
+   ]
+  },
+  "pistachio-ai": {
+   "fa": [
+    "پسته"
+   ],
+   "en": [
+    "pistachio"
+   ]
+  },
+  "desert-farming": {
+   "fa": [
+    "کشاورزی در بیابان",
+    "کشت گلخانه‌ای"
+   ],
+   "en": [
+    "desert farming",
+    "greenhouse farming"
+   ]
+  },
+  "battery-water-glue": {
+   "fa": [
+    "باتری لیتیومی",
+    "باتری‌های لیتیومی",
+    "باتری لیتیوم"
+   ],
+   "en": [
+    "lithium battery",
+    "lithium batteries",
+    "lithium-ion"
+   ]
+  },
+  "gold-3d-printing": {
+   "fa": [
+    "چاپ سه‌بعدی",
+    "پرینتر سه‌بعدی"
+   ],
+   "en": [
+    "3D printing",
+    "3D printer"
+   ]
+  },
+  "arak-biodegradable-bone-implant": {
+   "fa": [
+    "ایمپلنت زیست‌تخریب‌پذیر",
+    "ایمپلنت استخوان",
+    "ایمپلنت"
+   ],
+   "en": [
+    "biodegradable implant",
+    "bone implant"
+   ]
+  },
+  "sina-surgical-robot": {
+   "fa": [
+    "ربات جراح سینا",
+    "ربات جراح"
+   ],
+   "en": [
+    "Sina surgical robot",
+    "surgical robot"
+   ]
+  },
+  "digital-cheque-iran-2026": {
+   "fa": [
+    "چک دیجیتال",
+    "چک الکترونیک"
+   ],
+   "en": [
+    "digital cheque",
+    "digital check"
+   ]
+  },
+  "doto-dotone-zanjani-crypto": {
+   "fa": [
+    "بابک زنجانی",
+    "دوتو"
+   ],
+   "en": [
+    "Babak Zanjani",
+    "=DOTO"
+   ]
+  },
+  "us-bitcoin-reserve-20-year-bill": {
+   "fa": [
+    "ذخیره‌ی راهبردی بیت‌کوین",
+    "ذخیره‌ی بیت‌کوین"
+   ],
+   "en": [
+    "Strategic Bitcoin Reserve",
+    "Bitcoin reserve"
+   ]
+  },
+  "turkey-digital-dollar-circle-paribu": {
+   "fa": [
+    "پاریبو",
+    "=Paribu",
+    "=Circle"
+   ],
+   "en": [
+    "=Paribu",
+    "=Circle"
+   ]
+  },
+  "project-faro": {
+   "fa": [
+    "پروژه‌ی فارو",
+    "=Project Faro"
+   ],
+   "en": [
+    "=Project Faro"
+   ]
+  },
+  "paraguay-ueno": {
+   "fa": [
+    "ضمانت سپرده",
+    "بیمه‌ی سپرده",
+    "=Ueno"
+   ],
+   "en": [
+    "deposit insurance",
+    "deposit guarantee",
+    "=Ueno"
+   ]
+  },
+  "weight-loss-drugs-economy-glp1": {
+   "fa": [
+    "داروهای لاغری",
+    "اوزمپیک",
+    "=GLP-1"
+   ],
+   "en": [
+    "weight-loss drugs",
+    "=Ozempic",
+    "=GLP-1"
+   ]
+  },
+  "remote-income-from-iran": {
+   "fa": [
+    "درآمد ارزی",
+    "درآمد دلاری",
+    "فریلنسری",
+    "دورکاری"
+   ],
+   "en": [
+    "remote income",
+    "freelancing",
+    "remote work"
+   ]
+  },
+  "household-economy": {
+   "fa": [
+    "اقتصاد خانوار"
+   ],
+   "en": [
+    "household economy"
+   ]
+  },
+  "europe-welfare": {
+   "fa": [
+    "دولت رفاه",
+    "نظام رفاه"
+   ],
+   "en": [
+    "welfare state"
+   ]
+  },
+  "eu-50-billion-sovereign-tech-fund": {
+   "fa": [
+    "صندوق حاکمیتی فناوری",
+    "صندوق فناوری اروپا"
+   ],
+   "en": [
+    "sovereign tech fund",
+    "Sovereign Tech Fund"
+   ]
+  },
+  "trilateral-summit": {
+   "fa": [
+    "نشست سه‌جانبه"
+   ],
+   "en": [
+    "trilateral summit"
+   ]
+  },
+  "turkey-energy-hub-2026": {
+   "fa": [
+    "نیروگاه شناور",
+    "نیروگاه‌های شناور",
+    "هاب انرژی"
+   ],
+   "en": [
+    "floating power plant",
+    "powership",
+    "energy hub"
+   ]
+  },
+  "book-cryptocurrency-all-in-one-for-dummies": {
+   "fa": [
+    "رمزارز به زبان ساده"
+   ],
+   "en": [
+    "Cryptocurrency All-in-One For Dummies"
+   ]
+  },
+  "book-the-east-asian-miracle": {
+   "fa": [
+    "معجزه‌ی شرق آسیا"
+   ],
+   "en": [
+    "The East Asian Miracle"
+   ]
+  },
+  "book-thinking-fast-and-slow": {
+   "fa": [
+    "تفکر، سریع و کند"
+   ],
+   "en": [
+    "Thinking, Fast and Slow"
+   ]
+  },
+  "book-the-psychology-of-money": {
+   "fa": [
+    "روان‌شناسی پول"
+   ],
+   "en": [
+    "The Psychology of Money"
+   ]
+  },
+  "book-why-nations-fail": {
+   "fa": [
+    "چرا ملت‌ها شکست می‌خورند"
+   ],
+   "en": [
+    "Why Nations Fail"
+   ]
+  },
+  "book-thinking-in-systems": {
+   "fa": [
+    "«تفکر سیستمی»"
+   ],
+   "en": [
+    "Thinking in Systems"
+   ]
+  },
+  "book-factfulness": {
+   "fa": [
+    "«واقع‌نگری»"
+   ],
+   "en": [
+    "Factfulness"
+   ]
+  },
+  "book-co-intelligence": {
+   "fa": [
+    "«هم‌هوشی»"
+   ],
+   "en": [
+    "Co-Intelligence"
+   ]
+  },
+  "book-digital-minimalism": {
+   "fa": [
+    "مینیمالیسم دیجیتال"
+   ],
+   "en": [
+    "Digital Minimalism"
+   ]
+  },
+  "book-how-to-lie-with-statistics": {
+   "fa": [
+    "چگونه با آمار دروغ بگوییم"
+   ],
+   "en": [
+    "How to Lie with Statistics"
+   ]
+  },
+  "book-thinking-strategically": {
+   "fa": [
+    "«تفکر استراتژیک»"
+   ],
+   "en": [
+    "Thinking Strategically"
+   ]
+  },
+  "book-the-story-of-art": {
+   "fa": [
+    "«تاریخ هنر» گامبریچ"
+   ],
+   "en": [
+    "The Story of Art"
+   ]
+  },
+  "book-the-economics-of-artificial-intelligence-an-agenda": {
+   "fa": [
+    "«اقتصاد هوش مصنوعی»"
+   ],
+   "en": [
+    "The Economics of Artificial Intelligence"
+   ]
+  },
+  "book-what-money-cant-buy": {
+   "fa": [
+    "«آنچه پول نمی‌تواند بخرد»"
+   ],
+   "en": [
+    "What Money Can't Buy"
+   ]
+  },
+  "book-the-intelligent-investor": {
+   "fa": [
+    "«سرمایه‌گذار هوشمند»"
+   ],
+   "en": [
+    "The Intelligent Investor"
+   ]
+  },
+  "book-the-second-machine-age": {
+   "fa": [
+    "عصر دوم ماشین"
+   ],
+   "en": [
+    "The Second Machine Age"
+   ]
+  },
+  "book-the-new-map": {
+   "fa": [
+    "«نقشه‌ی جدید»"
+   ],
+   "en": [
+    "The New Map"
+   ]
+  },
+  "book-the-end-of-poverty": {
+   "fa": [
+    "«پایان فقر»"
+   ],
+   "en": [
+    "The End of Poverty"
+   ]
+  },
+  "book-doughnut-economics": {
+   "fa": [
+    "اقتصاد دوناتی"
+   ],
+   "en": [
+    "Doughnut Economics"
+   ]
+  },
+  "book-the-ascent-of-money": {
+   "fa": [
+    "«صعود پول»"
+   ],
+   "en": [
+    "The Ascent of Money"
+   ]
+  },
+  "book-bank-4-0": {
+   "fa": [
+    "«بانک ۴٫۰»"
+   ],
+   "en": [
+    "Bank 4.0"
+   ]
+  },
+  "book-economics": {
+   "fa": [
+    "«اقتصاد» ساموئلسون"
+   ],
+   "en": [
+    "Samuelson's Economics"
+   ]
+  },
+  "book-the-internet-of-money": {
+   "fa": [
+    "«اینترنت پول»"
+   ],
+   "en": [
+    "The Internet of Money"
+   ]
+  },
+  "book-the-narrow-corridor": {
+   "fa": [
+    "راه باریک آزادی"
+   ],
+   "en": [
+    "The Narrow Corridor"
+   ]
+  },
+  "book-prediction-machines": {
+   "fa": [
+    "ماشین‌های پیش‌بینی"
+   ],
+   "en": [
+    "Prediction Machines"
+   ]
+  },
+  "book-blue-ocean-strategy": {
+   "fa": [
+    "استراتژی اقیانوس آبی"
+   ],
+   "en": [
+    "Blue Ocean Strategy"
+   ]
+  },
+  "book-the-wealth-and-poverty-of-nations": {
+   "fa": [
+    "ثروت و فقر ملل"
+   ],
+   "en": [
+    "The Wealth and Poverty of Nations"
+   ]
+  },
+  "book-the-paytech-book": {
+   "fa": [
+    "«کتاب پی‌تک»"
+   ],
+   "en": [
+    "The PAYTECH Book"
+   ]
+  },
+  "book-a-theory-of-justice": {
+   "fa": [
+    "نظریه‌ای در باب عدالت"
+   ],
+   "en": [
+    "A Theory of Justice"
+   ]
+  },
+  "book-the-bitcoin-standard": {
+   "fa": [
+    "استاندارد بیت‌کوین"
+   ],
+   "en": [
+    "The Bitcoin Standard"
+   ]
+  },
+  "book-the-undercover-economist": {
+   "fa": [
+    "«اقتصاددان مخفی»"
+   ],
+   "en": [
+    "The Undercover Economist"
+   ]
+  },
+  "book-mastering-bitcoin": {
+   "fa": [
+    "«تسلط بر بیت‌کوین»"
+   ],
+   "en": [
+    "Mastering Bitcoin"
+   ]
+  },
+  "book-the-great-convergence": {
+   "fa": [
+    "«همگرایی بزرگ»"
+   ],
+   "en": [
+    "The Great Convergence"
+   ]
+  },
+  "book-against-the-gods": {
+   "fa": [
+    "«در برابر خدایان»"
+   ],
+   "en": [
+    "Against the Gods"
+   ]
+  },
+  "book-a-random-walk-down-wall-street": {
+   "fa": [
+    "«گام تصادفی در وال‌استریت»"
+   ],
+   "en": [
+    "A Random Walk Down Wall Street"
+   ]
+  },
+  "book-how-asia-works": {
+   "fa": [
+    "آسیا چگونه کار می‌کند"
+   ],
+   "en": [
+    "How Asia Works"
+   ]
+  },
+  "book-poor-economics": {
+   "fa": [
+    "«اقتصاد فقیر»"
+   ],
+   "en": [
+    "Poor Economics"
+   ]
+  },
+  "book-the-road-to-serfdom": {
+   "fa": [
+    "«راه بردگی»"
+   ],
+   "en": [
+    "The Road to Serfdom"
+   ]
+  },
+  "book-mastering-ethereum": {
+   "fa": [
+    "«تسلط بر اتریوم»"
+   ],
+   "en": [
+    "Mastering Ethereum"
+   ]
+  },
+  "book-advanced-macroeconomics": {
+   "fa": [
+    "«اقتصاد کلان پیشرفته»"
+   ],
+   "en": [
+    "Advanced Macroeconomics"
+   ]
+  },
+  "book-the-future-of-money-investments-and-financial-services": {
+   "fa": [
+    "آینده‌ی پول، سرمایه‌گذاری و خدمات مالی"
+   ],
+   "en": [
+    "The Future of Money, Investments, and Financial Services"
+   ]
+  },
+  "book-development-as-freedom": {
+   "fa": [
+    "«توسعه یعنی آزادی»"
+   ],
+   "en": [
+    "Development as Freedom"
+   ]
+  },
+  "book-the-singapore-story": {
+   "fa": [
+    "«داستان سنگاپور»"
+   ],
+   "en": [
+    "The Singapore Story"
+   ]
+  },
+  "book-nudge": {
+   "fa": [
+    "«تلنگر»"
+   ],
+   "en": [
+    "Nudge: The Final Edition"
+   ]
+  },
+  "book-the-future-is-asian": {
+   "fa": [
+    "«آینده آسیایی است»"
+   ],
+   "en": [
+    "The Future Is Asian"
+   ]
+  },
+  "book-the-coming-wave": {
+   "fa": [
+    "موج پیش رو"
+   ],
+   "en": [
+    "The Coming Wave"
+   ]
+  },
+  "book-ai-superpowers": {
+   "fa": [
+    "ابرقدرت‌های هوش مصنوعی"
+   ],
+   "en": [
+    "AI Superpowers"
+   ]
+  },
+  "book-principles-of-economics": {
+   "fa": [
+    "مبانی علم اقتصاد"
+   ],
+   "en": [
+    "Principles of Economics"
+   ]
+  },
+  "book-the-great-transformation": {
+   "fa": [
+    "«دگرگونی بزرگ»"
+   ],
+   "en": [
+    "The Great Transformation"
+   ]
+  },
+  "book-investment-valuation": {
+   "fa": [
+    "ارزش‌گذاری سرمایه‌گذاری"
+   ],
+   "en": [
+    "Investment Valuation"
+   ]
+  },
+  "book-economics-the-users-guide": {
+   "fa": [
+    "اقتصاد؛ راهنمای کاربران"
+   ],
+   "en": [
+    "Economics: The User's Guide"
+   ]
+  },
+  "book-the-value-of-everything": {
+   "fa": [
+    "«ارزش همه‌چیز»"
+   ],
+   "en": [
+    "The Value of Everything"
+   ]
+  },
+  "book-the-price-of-time": {
+   "fa": [
+    "«قیمت زمان»"
+   ],
+   "en": [
+    "The Price of Time"
+   ]
+  },
+  "book-misbehaving": {
+   "fa": [
+    "«کج‌رفتاری»"
+   ],
+   "en": [
+    "Misbehaving"
+   ]
+  },
+  "book-the-moral-economy": {
+   "fa": [
+    "«اقتصاد اخلاقی»"
+   ],
+   "en": [
+    "The Moral Economy"
+   ]
+  },
+  "book-the-travels-of-a-t-shirt-in-the-global-economy": {
+   "fa": [
+    "سفر یک تی‌شرت"
+   ],
+   "en": [
+    "The Travels of a T-Shirt"
+   ]
+  },
+  "book-the-fintech-book": {
+   "fa": [
+    "«کتاب فین‌تک»"
+   ],
+   "en": [
+    "The FINTECH Book"
+   ]
+  },
+  "book-blockchain-crypto-assets-and-financial-innovation": {
+   "fa": [
+    "بلاکچین، رمزدارایی‌ها و نوآوری مالی"
+   ],
+   "en": [
+    "Blockchain, Crypto Assets, and Financial Innovation"
+   ]
+  },
+  "book-capital-in-the-twenty-first-century": {
+   "fa": [
+    "سرمایه در قرن بیست‌ویکم"
+   ],
+   "en": [
+    "Capital in the Twenty-First Century"
+   ]
+  },
+  "book-the-mystery-of-capital": {
+   "fa": [
+    "«راز سرمایه»"
+   ],
+   "en": [
+    "The Mystery of Capital"
+   ]
+  },
+  "book-intermediate-microeconomics": {
+   "fa": [
+    "«اقتصاد خرد میانه»"
+   ],
+   "en": [
+    "Intermediate Microeconomics"
+   ]
+  },
+  "book-the-cashless-revolution": {
+   "fa": [
+    "«انقلاب بدون پول نقد»"
+   ],
+   "en": [
+    "The Cashless Revolution"
+   ]
+  },
+  "book-rise-of-the-robots": {
+   "fa": [
+    "ظهور ربات‌ها"
+   ],
+   "en": [
+    "Rise of the Robots"
+   ]
+  },
+  "book-the-end-of-banking": {
+   "fa": [
+    "پایان بانکداری"
+   ],
+   "en": [
+    "The End of Banking"
+   ]
+  },
+  "book-the-future-of-money": {
+   "fa": [
+    "«آینده‌ی پول»"
+   ],
+   "en": [
+    "The Future of Money"
+   ]
+  },
+  "book-zero-to-one": {
+   "fa": [
+    "«صفر به یک»"
+   ],
+   "en": [
+    "Zero to One"
+   ]
+  },
+  "book-the-economy": {
+   "fa": [
+    "پروژه‌ی CORE"
+   ],
+   "en": [
+    "CORE's The Economy"
+   ]
+  },
+  "book-power-and-progress": {
+   "fa": [
+    "قدرت و پیشرفت"
+   ],
+   "en": [
+    "Power and Progress"
+   ]
+  },
+  "book-the-innovators-dilemma": {
+   "fa": [
+    "معمای نوآور"
+   ],
+   "en": [
+    "The Innovator's Dilemma"
+   ]
+  },
+  "book-international-economics-theory-and-policy": {
+   "fa": [
+    "«اقتصاد بین‌الملل؛ نظریه و سیاست»"
+   ],
+   "en": [
+    "International Economics: Theory and Policy"
+   ]
+  },
+  "book-investments": {
+   "fa": [
+    "درسنامه‌ی بادی، کین و مارکوس"
+   ],
+   "en": [
+    "Bodie, Kane and Marcus"
+   ]
+  },
+  "book-how-the-world-really-works": {
+   "fa": [
+    "جهان واقعاً چگونه کار می‌کند؟"
+   ],
+   "en": [
+    "How the World Really Works"
+   ]
+  },
+  "book-the-black-swan": {
+   "fa": [
+    "«قوی سیاه»"
+   ],
+   "en": [
+    "The Black Swan"
+   ]
+  },
+  "book-the-box": {
+   "fa": [
+    "«جعبه»"
+   ],
+   "en": [
+    "The Box"
+   ]
+  },
+  "book-the-globalization-paradox": {
+   "fa": [
+    "پارادوکس جهانی‌شدن"
+   ],
+   "en": [
+    "The Globalization Paradox"
+   ]
+  },
+  "book-frontiers-of-digital-finance": {
+   "fa": [
+    "مرزهای مالی دیجیتال"
+   ],
+   "en": [
+    "Frontiers of Digital Finance"
+   ]
+  },
+  "book-options-futures-and-other-derivatives": {
+   "fa": [
+    "اختیار معامله، آتی‌ها و سایر مشتقات"
+   ],
+   "en": [
+    "Options, Futures, and Other Derivatives"
+   ]
+  },
+  "book-the-world-is-flat": {
+   "fa": [
+    "«جهان مسطح است»"
+   ],
+   "en": [
+    "The World Is Flat"
+   ]
+  },
+  "book-macroeconomics": {
+   "fa": [
+    "«اقتصاد کلان» بلانشار"
+   ],
+   "en": [
+    "Blanchard's Macroeconomics"
+   ]
+  },
+  "book-competitive-advantage": {
+   "fa": [
+    "«مزیت رقابتی»"
+   ],
+   "en": [
+    "Competitive Advantage"
+   ]
+  },
+  "book-kicking-away-the-ladder": {
+   "fa": [
+    "«انداختن نردبان»"
+   ],
+   "en": [
+    "Kicking Away the Ladder"
+   ]
+  },
+  "book-antifragile": {
+   "fa": [
+    "«پادشکننده»"
+   ],
+   "en": [
+    "Antifragile"
+   ]
+  },
+  "book-the-third-revolution": {
+   "fa": [
+    "«انقلاب سوم»"
+   ],
+   "en": [
+    "The Third Revolution"
+   ]
+  },
+  "book-the-regtech-book": {
+   "fa": [
+    "«کتاب رگ‌تک»"
+   ],
+   "en": [
+    "The REGTECH Book"
+   ]
+  },
+  "book-small-is-beautiful": {
+   "fa": [
+    "«کوچک زیباست»"
+   ],
+   "en": [
+    "Small Is Beautiful"
+   ]
+  },
+  "book-the-toyota-way": {
+   "fa": [
+    "«راه تویوتا»"
+   ],
+   "en": [
+    "The Toyota Way"
+   ]
+  },
+  "book-cryptoassets": {
+   "fa": [
+    "«رمزدارایی‌ها»"
+   ],
+   "en": [
+    "Cryptoassets: The Innovative Investor's Guide"
+   ]
+  },
+  "book-the-chinese-economy-adaptation-and-growth": {
+   "fa": [
+    "اقتصاد چین؛ سازگاری و رشد"
+   ],
+   "en": [
+    "The Chinese Economy: Adaptation and Growth"
+   ]
+  },
+  "book-the-cryptopians": {
+   "fa": [
+    "«کریپتوپیایی‌ها»"
+   ],
+   "en": [
+    "The Cryptopians"
+   ]
+  },
+  "book-globalization-and-its-discontents": {
+   "fa": [
+    "جهانی‌سازی و ناخرسندی‌های آن"
+   ],
+   "en": [
+    "Globalization and Its Discontents"
+   ]
+  },
+  "book-microeconomics": {
+   "fa": [
+    "«اقتصاد خرد» پیندایک"
+   ],
+   "en": [
+    "Microeconomics by Pindyck and Rubinfeld"
+   ]
+  },
+  "book-chip-war": {
+   "fa": [
+    "جنگ تراشه‌ها"
+   ],
+   "en": [
+    "Chip War"
+   ]
+  },
+  "book-the-third-pillar": {
+   "fa": [
+    "«ستون سوم»"
+   ],
+   "en": [
+    "The Third Pillar"
+   ]
+  },
+  "book-the-lean-startup": {
+   "fa": [
+    "«نوپای ناب»"
+   ],
+   "en": [
+    "The Lean Startup"
+   ]
+  },
+  "book-the-great-leveler": {
+   "fa": [
+    "هم‌سطح‌کننده‌ی بزرگ"
+   ],
+   "en": [
+    "The Great Leveler"
+   ]
+  },
+  "book-principles-for-dealing-with-the-changing-world-order": {
+   "fa": [
+    "نظم در حال تغییر جهان"
+   ],
+   "en": [
+    "Changing World Order"
+   ]
+  },
+  "book-defi-and-the-future-of-finance": {
+   "fa": [
+    "دیفای و آینده‌ی مالی"
+   ],
+   "en": [
+    "DeFi and the Future of Finance"
+   ]
+  },
+  "book-from-third-world-to-first": {
+   "fa": [
+    "از جهان سوم به جهان اول"
+   ],
+   "en": [
+    "From Third World to First"
+   ]
+  },
+  "book-the-great-demographic-reversal": {
+   "fa": [
+    "چرخش بزرگ جمعیتی"
+   ],
+   "en": [
+    "The Great Demographic Reversal"
+   ]
+  },
+  "book-open-veins-of-latin-america": {
+   "fa": [
+    "رگ‌های باز آمریکای لاتین"
+   ],
+   "en": [
+    "Open Veins of Latin America"
+   ]
+  },
+  "book-capitalism-and-freedom": {
+   "fa": [
+    "سرمایه‌داری و آزادی"
+   ],
+   "en": [
+    "Capitalism and Freedom"
+   ]
+  },
+  "book-the-concepts-and-practice-of-mathematical-finance": {
+   "fa": [
+    "«مفاهیم و کاربرد ریاضیات مالی»"
+   ],
+   "en": [
+    "The Concepts and Practice of Mathematical Finance"
+   ]
+  },
+  "book-macroeconomics-a-european-perspective": {
+   "fa": [
+    "«اقتصاد کلان از نگاه اروپا»"
+   ],
+   "en": [
+    "Macroeconomics: A European Perspective"
+   ]
+  },
+  "book-the-entrepreneurial-state": {
+   "fa": [
+    "«دولت کارآفرین»"
+   ],
+   "en": [
+    "The Entrepreneurial State"
+   ]
+  },
+  "book-the-ai-book": {
+   "fa": [
+    "«کتاب هوش مصنوعی»"
+   ],
+   "en": [
+    "The AI Book"
+   ]
+  },
+  "book-blockchain-revolution": {
+   "fa": [
+    "«انقلاب بلاکچین»"
+   ],
+   "en": [
+    "Blockchain Revolution"
+   ]
+  },
+  "book-the-fourth-industrial-revolution": {
+   "fa": [
+    "«انقلاب صنعتی چهارم»"
+   ],
+   "en": [
+    "The Fourth Industrial Revolution"
+   ]
+  },
+  "book-der-kobra-effekt": {
+   "fa": [
+    "«اثر کبرا»"
+   ],
+   "en": [
+    "Der Kobra-Effekt"
+   ]
+  },
+  "book-the-great-hanoi-rat-hunt": {
+   "fa": [
+    "شکار بزرگ موش در هانوی"
+   ],
+   "en": [
+    "The Great Hanoi Rat Hunt"
+   ]
+  },
+  "book-freakonomics": {
+   "fa": [
+    "«اقتصاد عجیب»"
+   ],
+   "en": [
+    "Freakonomics"
+   ]
+  },
+  "book-the-code-of-capital": {
+   "fa": [
+    "«کد سرمایه»"
+   ],
+   "en": [
+    "The Code of Capital"
+   ]
+  },
+  "book-the-curse-of-bigness": {
+   "fa": [
+    "«نفرین بزرگی»"
+   ],
+   "en": [
+    "The Curse of Bigness"
+   ]
+  },
+  "book-radical-markets": {
+   "fa": [
+    "«بازارهای رادیکال»"
+   ],
+   "en": [
+    "Radical Markets"
+   ]
+  },
+  "book-the-brussels-effect": {
+   "fa": [
+    "«اثر بروکسل»"
+   ],
+   "en": [
+    "The Brussels Effect"
+   ]
+  },
+  "book-blockchain-and-the-law": {
+   "fa": [
+    "«بلاکچین و قانون»"
+   ],
+   "en": [
+    "Blockchain and the Law"
+   ]
+  },
+  "book-tomorrow-s-lawyers": {
+   "fa": [
+    "«وکلای فردا»"
+   ],
+   "en": [
+    "Tomorrow's Lawyers"
+   ]
+  },
+  "book-the-black-box-society": {
+   "fa": [
+    "«جامعه‌ی جعبه‌سیاه»"
+   ],
+   "en": [
+    "The Black Box Society"
+   ]
+  },
+  "book-rules-for-a-flat-world": {
+   "fa": [
+    "«قواعدی برای جهانی مسطح»"
+   ],
+   "en": [
+    "Rules for a Flat World"
+   ]
+  },
+  "book-virtual-competition": {
+   "fa": [
+    "«رقابت مجازی»"
+   ],
+   "en": [
+    "Virtual Competition"
+   ]
+  },
+  "book-atlas-of-ai": {
+   "fa": [
+    "اطلس هوش مصنوعی"
+   ],
+   "en": [
+    "Atlas of AI"
+   ]
+  },
+  "book-the-age-of-surveillance-capitalism": {
+   "fa": [
+    "عصر سرمایه‌داری نظارتی"
+   ],
+   "en": [
+    "The Age of Surveillance Capitalism"
+   ]
+  },
+  "book-mine": {
+   "fa": [
+    "«مال من!»"
+   ],
+   "en": [
+    "Mine! How the Hidden Rules of Ownership Control Our Lives"
+   ]
+  },
+  "book-cobalt-red": {
+   "fa": [
+    "کبالت سرخ"
+   ],
+   "en": [
+    "Cobalt Red"
+   ]
+  },
+  "book-material-world": {
+   "fa": [
+    "«جهان مادی»"
+   ],
+   "en": [
+    "Material World"
+   ]
+  },
+  "book-weapons-of-math-destruction": {
+   "fa": [
+    "سلاح‌های کشتار ریاضی"
+   ],
+   "en": [
+    "Weapons of Math Destruction"
+   ]
+  },
+  "book-the-rise-of-the-creative-class": {
+   "fa": [
+    "ظهور طبقه‌ی خلاق"
+   ],
+   "en": [
+    "The Rise of the Creative Class"
+   ]
+  },
+  "book-trillions": {
+   "fa": [
+    "«تریلیون‌ها»"
+   ],
+   "en": [
+    "Trillions: How a Band of Wall Street Renegades Invented the Index Fund and Changed Finance Forever"
+   ]
+  },
+  "book-the-signal-and-the-noise": {
+   "fa": [
+    "«سیگنال و نویز»"
+   ],
+   "en": [
+    "The Signal and the Noise"
+   ]
+  },
+  "book-the-creative-act": {
+   "fa": [
+    "«کنش خلاقانه»"
+   ],
+   "en": [
+    "The Creative Act"
+   ]
+  },
+  "book-the-12-million-stuffed-shark": {
+   "fa": [
+    "کوسه‌ی خشک‌شده‌ی ۱۲ میلیون دلاری"
+   ],
+   "en": [
+    "The $12 Million Stuffed Shark"
+   ]
+  },
+  "book-the-data-detective": {
+   "fa": [
+    "کارآگاه داده"
+   ],
+   "en": [
+    "The Data Detective"
+   ]
+  },
+  "book-how-not-to-be-wrong": {
+   "fa": [
+    "«چگونه اشتباه نکنیم»"
+   ],
+   "en": [
+    "How Not to Be Wrong"
+   ]
+  },
+  "book-the-art-of-statistics": {
+   "fa": [
+    "«هنر آمار»"
+   ],
+   "en": [
+    "The Art of Statistics"
+   ]
+  },
+  "book-absent-superpower": {
+   "fa": [
+    "پیتر زیهان",
+    "ابرقدرت غایب"
+   ],
+   "en": [
+    "Peter Zeihan",
+    "The Absent Superpower"
+   ]
+  },
+  "china-global-investment-2026": {
+   "fa": [
+    "کمربند و جاده",
+    "یک کمربند، یک جاده"
+   ],
+   "en": [
+    "Belt and Road"
+   ]
+  },
+  "ai-yang-mills": {
+   "fa": [
+    "یانگ–میلز",
+    "یانگ-میلز",
+    "جایزه‌ی هزاره"
+   ],
+   "en": [
+    "Yang–Mills",
+    "Yang-Mills",
+    "Millennium Prize"
+   ]
+  },
+  "ai-tickets": {
+   "fa": [
+    "عامل‌های هوش مصنوعی",
+    "ایجنت‌های هوش مصنوعی"
+   ],
+   "en": [
+    "AI agents"
+   ]
+  },
+  "ai-small-business": {
+   "fa": [
+    "کسب‌وکارهای کوچک"
+   ],
+   "en": [
+    "small businesses"
+   ]
+  },
+  "ai-jobs-wrong-question": {
+   "fa": [
+    "هوش مصنوعی و شغل‌ها",
+    "آینده‌ی شغل‌ها"
+   ],
+   "en": [
+    "AI and jobs",
+    "future of jobs"
+   ]
+  },
+  "ai-integrators": {
+   "fa": [
+    "یکپارچه‌سازی هوش مصنوعی",
+    "یکپارچه‌سازان هوش مصنوعی"
+   ],
+   "en": [
+    "AI integrators",
+    "AI integration"
+   ]
+  },
+  "toys-kidults": {
+   "fa": [
+    "بازار اسباب‌بازی",
+    "اسباب‌بازی"
+   ],
+   "en": [
+    "toy market",
+    "kidults"
+   ]
+  },
+  "oldest-cities": {
+   "fa": [
+    "قدیمی‌ترین شهرها",
+    "کهن‌ترین شهرها"
+   ],
+   "en": [
+    "oldest cities"
+   ]
+  },
+  "bitcoin-weekly-outlook-fear-zone": {
+   "fa": [
+    "شاخص ترس و طمع",
+    "ترس شدید"
+   ],
+   "en": [
+    "Fear and Greed Index",
+    "Fear & Greed",
+    "extreme fear"
+   ]
+  },
+  "crypto-selloff-nov-2026": {
+   "fa": [
+    "ریزش بازار کریپتو",
+    "ریزش کریپتو"
+   ],
+   "en": [
+    "crypto sell-off",
+    "crypto selloff"
+   ]
+  },
+  "crypto-crash": {
+   "fa": [
+    "سقوط بازار کریپتو"
+   ],
+   "en": [
+    "crypto market crash",
+    "crypto crash"
+   ]
+  },
+  "russia-crypto-retail": {
+   "fa": [
+    "معامله‌ی قانونی کریپتو در روسیه"
+   ],
+   "en": [
+    "regulated crypto trading"
+   ]
+  },
+  "kids-ai-money": {
+   "fa": [
+    "نسل Z",
+    "نسل زد"
+   ],
+   "en": [
+    "Gen Z"
+   ]
+  },
+  "morvarid-eo": {
+   "fa": [
+    "پتروشیمی مروارید",
+    "اتیلن اکساید"
+   ],
+   "en": [
+    "Morvarid Petrochemical",
+    "ethylene oxide"
+   ]
+  },
+  "fateh-reactor": {
+   "fa": [
+    "راکتور ۵۰۰ تنی",
+    "غول ۵۰۰ تنی"
+   ],
+   "en": [
+    "500-tonne reactor"
+   ]
+  },
+  "cinnagen": {
+   "fa": [
+    "سینورا",
+    "=CinnoRA"
+   ],
+   "en": [
+    "=CinnoRA"
+   ]
+  },
+  "smart-announcements": {
+   "fa": [
+    "=Auracast",
+    "اوراکست"
+   ],
+   "en": [
+    "=Auracast"
+   ]
+  },
+  "rent-the-sun": {
+   "fa": [
+    "=Reflect Orbital"
+   ],
+   "en": [
+    "=Reflect Orbital"
+   ]
+  },
+  "artex-ai-cyberattacks-2026": {
+   "fa": [
+    "آرتکس",
+    "=Artex"
+   ],
+   "en": [
+    "=Artex"
+   ]
+  },
+  "china-hightech-october": {
+   "fa": [
+    "اقتصاد دوسرعته‌ی چین"
+   ],
+   "en": [
+    "two-speed economy"
+   ]
+  },
+  "not-your-fault": {
+   "fa": [
+    "عقب نمانده‌اید"
+   ],
+   "en": [
+    "You Did Not Fall Behind"
+   ]
+  },
+  "staying-in": {
+   "fa": [
+    "اقتصاد خانه‌نشینی"
+   ],
+   "en": [
+    "staying in"
+   ]
+  },
+  "world-in-five-frames-2025": {
+   "fa": [
+    "جهان در پنج قاب"
+   ],
+   "en": [
+    "The World in Five Frames"
+   ]
+  },
+  "sharif-heatbox-gas-stations": {
+   "fa": [
+    "هیت‌باکس",
+    "ایستگاه تقلیل فشار گاز",
+    "ایستگاه‌های تقلیل فشار گاز",
+    "هیدرات گازی",
+    "اثر ژول-تامسون"
+   ],
+   "en": [
+    "=Heatbox",
+    "gas pressure-reduction station",
+    "gas pressure-reduction stations",
+    "gas hydrates",
+    "Joule-Thomson effect"
+   ]
+  }
  }
 }
