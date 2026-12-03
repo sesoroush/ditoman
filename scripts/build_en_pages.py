@@ -115,7 +115,10 @@ def company_meta():
             continue
         tag = c.get("tagline") or {}
         out[f.stem + ".html"] = {
-            "fa": {"title": f"{n['fa']}: معرفی، آمار و تاریخچه | {FA_BRAND}", "desc": trim(tag.get("fa", "")) if tag.get("fa") else ""},
+            # a one-line tagline is too short for a search snippet; the Persian summary is used when it is (3 Dec 2026)
+            "fa": {"title": f"{n['fa']}: معرفی، آمار و تاریخچه | {FA_BRAND}",
+                   "desc": trim((c.get("summary") or {}).get("fa", "")) if (c.get("summary") or {}).get("fa")
+                   else (trim(tag.get("fa", "")) if tag.get("fa") else "")},
             # a one-line tagline is too short for a search snippet; the English summary is used when it is (3 Dec 2026)
             "en": {"title": f"{n.get('en') or n['fa']}: Company Profile, Facts and History | Ditoman",
                    "desc": trim((c.get("summary") or {}).get("en", "")) if len(tag.get("en", "")) < 50 and (c.get("summary") or {}).get("en")
