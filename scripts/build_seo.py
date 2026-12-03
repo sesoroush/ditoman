@@ -53,7 +53,46 @@ def first_date(path):
     return out.splitlines()[-1] if out else ""
 
 
+_EDITS = None
+
+
+def _edit_map():
+    """file -> date of its last content edit: commits by people (not ditoman-bot) that touched fewer than 80 files.
+    Site-wide restyles and rebuilds change hundreds of pages at once without changing what they say, so they do not
+    count as an edit of each page (3 Dec 2026: lastmod and dateModified had become "today" for every page)."""
+    global _EDITS
+    if _EDITS is None:
+        _EDITS = {}
+        out = git("log", "--format=@@%cs|%an", "--name-only", "--no-renames")
+        for chunk in out.split("@@")[1:]:
+            lines = [x for x in chunk.splitlines() if x.strip()]
+            if not lines:
+                continue
+            date, author = lines[0].split("|", 1)
+            files = lines[1:]
+            if author == "ditoman-bot" or len(files) >= 80:
+                continue
+            for f in files:
+                _EDITS.setdefault(f, date)   # git log runs newest first
+        try:
+            for f, d in json.loads((ROOT / "data" / "content-edits.json").read_text(encoding="utf-8")).items():
+                if not f.startswith("_") and d > _EDITS.get(f, ""):
+                    _EDITS[f] = d
+        except (FileNotFoundError, ValueError):
+            pass
+    return _EDITS
+
+
 def human_date(*paths):
+    """Last content edit by a person (see _edit_map); if a page has none, its first commit."""
+    m = _edit_map()
+    dates = [m[p] for p in paths if p in m]
+    if dates:
+        return max(dates)
+    return max([first_date(p) for p in paths] or [""])
+
+
+def _old_human_date(*paths):
     """Last edit by a person, ignoring the robot's own commits."""
     # SEO-only commits (titles, schema, image attributes) are not content edits either
     return git("log", "-1", "--format=%cs", "--perl-regexp", "--author=^(?!ditoman-bot)",
@@ -92,6 +131,46 @@ def hero_image(text):
         if "logo" not in src and not src.startswith(("http", "data:")):
             return src
     return "og-image.jpg"
+
+
+def image_size(path):
+    """Width and height read from the file header (PNG, JPEG, WebP), so no image library is needed in the
+    site workflow. None when the file is missing or not one of these (3 Dec 2026)."""
+    import struct
+    try:
+        b = path.read_bytes()
+    except OSError:
+        return None
+    try:
+        if b[:8] == b"\x89PNG\r\n\x1a\n":
+            return struct.unpack(">II", b[16:24])
+        if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+            kind = b[12:16]
+            if kind == b"VP8 ":
+                w, h = struct.unpack("<HH", b[26:30])
+                return w & 0x3FFF, h & 0x3FFF
+            if kind == b"VP8L":
+                v = int.from_bytes(b[21:25], "little")
+                return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+            if kind == b"VP8X":
+                return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+        if b[:2] == b"\xff\xd8":
+            i = 2
+            while i < len(b) - 9:
+                if b[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = b[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                    return w, h
+                if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                    i += 2
+                    continue
+                i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    except (struct.error, IndexError):
+        return None
+    return None
 
 
 def company_slugs():
@@ -227,6 +306,14 @@ def process(path):
     want('og:description', f'<meta property="og:description" content="{e(desc)}" />')
     want('og:url', f'<meta property="og:url" content="{url}" />')
     want('og:image', f'<meta property="og:image" content="{BASE}{image}" />')
+    dims = image_size(ROOT / image.split("?")[0])
+    if dims:   # share previews draw at the right shape on the first share (Facebook, LinkedIn, WhatsApp)
+        want('og:image:width', f'<meta property="og:image:width" content="{dims[0]}" />')
+        want('og:image:height', f'<meta property="og:image:height" content="{dims[1]}" />')
+    want('og:image:alt', f'<meta property="og:image:alt" content="{e(title)}" />')
+    # indexable pages: search may show the large picture (Google Discover, image results); noindex pages
+    # already carry their own robots tag and are left alone
+    want('name="robots"', '<meta name="robots" content="max-image-preview:large" />')
     want('twitter:card', '<meta name="twitter:card" content="summary_large_image" />')
     # X/Twitter reads og: tags too, but some clients (and validators) want their own (3 Dec 2026)
     want('twitter:title', f'<meta name="twitter:title" content="{e(title)}" />')

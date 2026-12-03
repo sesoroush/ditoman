@@ -328,9 +328,21 @@ padding: 24px;
 .tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
 blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
 .en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/universities-in-the-age-of-ai.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/universities-in-the-age-of-ai.en.html" />
@@ -842,6 +854,12 @@ body[data-fp="o"] .sn small { color: #5c5248 !important; } body[data-fp="o"] .sn
   body[data-fp="o"] .hero .stat:nth-child(3) { border-inline-start: 0 !important; } body[data-fp="o"] .hero .stat:nth-child(n+3) { border-top: 1px solid #e2d5c5 !important; }
   body[data-fp="o"] .hero .stat b { font-size: 1.5rem; }
 }
+/* sh:start */
+.fo-col h2[data-sh]{color: #fff; font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #FFD000; display: inline-block;}
+body[data-fp="o"] .lesson-content h2[data-sh]{color: #090909 !important; font-size: 1.55rem; margin-top: 44px; padding-top: 16px; border-top: 3px solid #090909; line-height: 1.6;}
+body[data-fp="o"] .lesson-content.en h2[data-sh]{font-family: "Marcellus", Georgia, serif !important; font-weight: 400; font-size: 1.8rem; line-height: 1.25;}
+body[data-fp="o"] .lesson-content > h2[data-sh]:first-child,body[data-fp="o"] .lesson-content > blockquote:first-child + h2[data-sh]{margin-top: 26px;}
+/* sh:end */
 </style>
   <link rel="stylesheet" href="i18n.css?v=20261121a" />
 <!-- seo:start -->
@@ -853,6 +871,10 @@ body[data-fp="o"] .sn small { color: #5c5248 !important; } body[data-fp="o"] .sn
 <meta property="og:description" content="Deux essais randomisés, deux résultats opposés, et pourquoi la différence ne tenait pas à la technologie" />
 <meta property="og:url" content="https://ditoman.com/universities-in-the-age-of-ai.fr.html" />
 <meta property="og:image" content="https://ditoman.com/social/universities-in-the-age-of-ai/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="L’avenir des universités à l’ère de l’IA | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="L’avenir des universités à l’ère de l’IA | Ditoman" />
 <meta name="twitter:description" content="Deux essais randomisés, deux résultats opposés, et pourquoi la différence ne tenait pas à la technologie" />
@@ -931,7 +953,7 @@ body[data-fp="o"] .sn small { color: #5c5248 !important; } body[data-fp="o"] .sn
 <div class="container nav">
 <a class="brand" href="index.fr.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -998,7 +1020,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
 <div class="lesson-content en" id="en-content">
 <blockquote>Deux essais randomisés dans deux universités américaines, sur le même objet : un tuteur IA. À Harvard, les étudiants qui l’ont utilisé ont obtenu de meilleurs scores en y passant moins de temps. Au Maryland, ceux à qui l’on en a proposé un ont eu de moins bonnes notes et se sont désengagés du cours. Voici un rapport spécial de Ditoman sur les raisons d’une divergence aussi nette, ce qui décide réellement du résultat, et le rôle qui reste à l’université.</blockquote>
-<h3>En un coup d'œil</h3>
+<h2 data-sh>En un coup d'œil</h2>
 <ul>
 <li>17 novembre 2026 : Fei-Fei Li a déclaré à Semafor que les universités et le secteur public ne suivent pas l’IA parce qu’ils en sont « exclus par les prix »</li>
 </ul>
@@ -1020,20 +1042,20 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li>La différence décisive : au Maryland, 74 % des demandes étaient « donne-moi la réponse » et moins de 1 % « critique ma tentative »</li>
 </ul>
-<h3><span class="check-number">1.</span> Un avertissement de la part d’une personne qui a construit l’IA</h3>
+<h2 data-sh><span class="check-number">1.</span> Un avertissement de la part d’une personne qui a construit l’IA</h2>
 <p>Fei-Fei Li est surnommée la marraine de l’IA. Elle est professeure à Stanford, cofondatrice et codirectrice de Stanford HAI et cofondatrice de World Labs. Elle a aussi créé ImageNet, le jeu de données qui a rendu possible la révolution de l’apprentissage profond.</p>
 <p>Le 17 novembre 2026, s’adressant à Andrew Edgecliffe-Johnson de Semafor, elle a dit quelque chose qui mérite d’être cité tel quel :</p>
 <p>« Si l’on parle du rythme du changement de l’IA, je ne pense pas que les universités et le secteur public suivent, parce que nous sommes exclus par les prix. »</p>
 <p>Elle a ajouté que ce serait « l’un des plus grands échecs de notre époque » si la société ne « dotait pas le secteur public de moyens sérieux ».</p>
 <p>Ce qui donne du poids à cette remarque, c’est la position de Li. Elle est à l’université et dans l’industrie. Ce n’est pas la plainte d’une personne extérieure ; c’est le diagnostic de quelqu’un qui voit les deux côtés de l’intérieur.</p>
 <p>Trois pressions précises la sous-tendent : le coût des GPU haut de gamme, les jeux de données propriétaires détenus par de grandes entreprises, et les salaires qui arrachent les chercheurs aux laboratoires universitaires.</p>
-<h3><span class="check-number">2.</span> Le chiffre qui montre la situation sans pitié</h3>
+<h2 data-sh><span class="check-number">2.</span> Le chiffre qui montre la situation sans pitié</h2>
 <p>L’AI Index 2026 de Stanford, s’appuyant sur les données d’Epoch AI, a dénombré les modèles notables de 2025 :</p>
 <div class="tw"><table><tr><th>Développé par</th><th>Nombre</th><th>Part</th></tr><tr><td>Industrie</td><td>93 modèles</td><td>91.18%</td></tr><tr><td>Collaboration industrie-université</td><td>5 modèles</td><td>4.90%</td></tr><tr><td>Monde universitaire</td><td>2 modèles</td><td>1.96%</td></tr><tr><td>Autres</td><td>2 modèles</td><td>1.96%</td></tr><tr><td>Total</td><td>102 modèles</td><td>100%</td></tr></table></div>
 <p>Regardez cette troisième ligne. Sur cent deux modèles notables dans le monde, deux sont sortis des universités.</p>
 <p>Ajoutez un autre chiffre : la capacité mondiale de calcul des puces d’IA est passée de 0,05 million d’équivalents H100 début 2022 à 17,07 millions fin 2025. Trois cents fois en quatre ans.</p>
 <p>Une université ne peut pas suivre cette courbe. Ce n’est pas un échec de gestion ; c’est un fait de bilan comptable.</p>
-<h3><span class="check-number">3.</span> Les étudiants n’ont pas attendu que les universités décident</h3>
+<h2 data-sh><span class="check-number">3.</span> Les étudiants n’ont pas attendu que les universités décident</h2>
 <p>En mars 2026, le Higher Education Policy Institute a publié un rapport fondé sur une enquête Savanta auprès de 1 054 étudiants britanniques de premier cycle à temps plein, réalisée en décembre 2025 :</p>
 <div class="tw"><table><tr><th>Résultat</th><th>Part</th></tr><tr><td>Utilisent l’IA d’au moins une façon</td><td>95%</td></tr><tr><td>L’utilisent pour les travaux évalués</td><td>94%</td></tr><tr><td>Jugent les compétences en IA essentielles pour réussir</td><td>68%</td></tr><tr><td>Disent que l’évaluation de leur établissement a changé de façon significative</td><td>65%</td></tr><tr><td>Disent qu’elle a amélioré leur expérience étudiante</td><td>49%</td></tr><tr><td>Disent que leur établissement fournit des outils d’IA</td><td>38%</td></tr><tr><td>Pensent que leur établissement devrait en fournir</td><td>50%</td></tr></table></div>
 <p>Premier point : ces 38 % étaient 23 % l’année précédente. Les universités bougent, mais plus lentement que leurs étudiants.</p>
@@ -1045,7 +1067,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <h4>Un accès inégal</h4>
 <p>Le rapport montre que les étudiants de catégories sociales plus élevées utilisent certains outils davantage, et qu’un tiers des étudiants sont arrivés sans aucune expérience préalable de ces outils à l’école.</p>
 <p>Pour l’Iran, le point est direct : si le bon outil n’atteint que ceux qui peuvent payer l’abonnement, cette technologie ne réduit pas l’écart éducatif. Elle l’élargit.</p>
-<h3><span class="check-number">4.</span> Deux essais, deux résultats opposés : le cœur de ce rapport</h3>
+<h2 data-sh><span class="check-number">4.</span> Deux essais, deux résultats opposés : le cœur de ce rapport</h2>
 <p>Venons-en au fait.</p>
 <h4>L’essai de Harvard</h4>
 <p>Gregory Kestin et ses collègues ont publié un essai croisé randomisé dans Scientific Reports en juin 2025. 194 étudiants d’un cours d’introduction à la physique, chaque groupe vivant les deux conditions lors de semaines consécutives.</p>
@@ -1063,17 +1085,17 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <div class="tw"><table><tr><th>Facteur</th><th>Harvard</th><th>Maryland</th></tr><tr><td>Conception de l’outil</td><td>sur mesure, guidé par les enseignants</td><td>un outil généraliste proposé aux étudiants</td></tr><tr><td>Comportement par défaut</td><td>guidage pas à pas</td><td>répondre</td></tr><tr><td>Place dans le cours</td><td>partie d’un devoir conçu à cet effet</td><td>un complément facultatif en marge du cours</td></tr><tr><td>Résultat</td><td>plus d’apprentissage en moins de temps</td><td>notes et engagement en baisse</td></tr></table></div>
 <p>La leçon des deux essais réunis, en une phrase : le réglage par défaut de l’outil décide du résultat d’apprentissage. Si le défaut est « donne la réponse », l’étudiant obtient une réponse et n’apprend rien. S’il est « pose des questions et guide », l’étudiant s’exerce.</p>
 <p>Et c’est une question de conception, pas de morale. Elle ne se règle pas par des conseils ; elle doit être intégrée à l’outil.</p>
-<h3><span class="check-number">5.</span> Alors pourquoi aller à l’université ?</h3>
+<h2 data-sh><span class="check-number">5.</span> Alors pourquoi aller à l’université ?</h2>
 <p>Pour répondre, il faut distinguer les fonctions de l’université. Elles ne sont pas exposées de la même façon :</p>
 <div class="tw"><table><tr><th>Fonction</th><th>Position face à l’IA</th></tr><tr><td>Transmission du savoir théorique</td><td>la plus substituable ; devient moins chère et plus personnalisée</td></tr><tr><td>Pratique et résolution de problèmes</td><td>peut s’améliorer, si l’outil guide au lieu de répondre</td></tr><tr><td>Expérience de laboratoire et clinique</td><td>la moins substituable ; exige du vrai matériel et de vrais patients</td></tr><tr><td>Certification des compétences</td><td>sous forte pression ; les anciennes méthodes ne mesurent plus rien</td></tr><tr><td>Réseau professionnel et relations</td><td>pratiquement irremplaçable</td></tr><tr><td>Jugement scientifique : quelle question mérite d’être posée</td><td>irremplaçable, et en hausse de valeur</td></tr><tr><td>Recherche de pointe en IA</td><td>la plus touchée ; ces 2 sur 102</td></tr></table></div>
 <p>Un étudiant en médecine doit voir de vrais patients. Un ingénieur civil doit sentir le comportement du béton. Un étudiant en architecture doit défendre un projet devant un critique.</p>
 <p>Ce qui est sous pression, c’est le cours magistral à sens unique dans un amphithéâtre de cent personnes, pas l’université.</p>
-<h3><span class="check-number">6.</span> L’avenir des examens et des thèses</h3>
+<h2 data-sh><span class="check-number">6.</span> L’avenir des examens et des thèses</h2>
 <p>Il y a quelques années, remettre un devoir de vingt pages démontrait une capacité à rechercher et à écrire. Aujourd’hui, produire vingt pages de texte ne prouve plus rien.</p>
 <div class="tw"><table><tr><th>Méthode traditionnelle</th><th>Méthode complémentaire</th></tr><tr><td>Devoir écrit</td><td>soutenance orale de ce devoir</td></tr><tr><td>Devoirs à la maison</td><td>expliquer le cheminement vers la réponse</td></tr><tr><td>Mémorisation de formules</td><td>les appliquer à un vrai problème</td></tr><tr><td>Thèse</td><td>défendre la méthode et la validité des données</td></tr><tr><td>Examen théorique</td><td>théorie combinée à la pratique</td></tr></table></div>
 <p>L’Université de Sydney a adopté un modèle qui mérite l’attention : l’évaluation à deux voies. Pour certains travaux, les étudiants utilisent les outils comme le ferait un professionnel en situation réelle. Pour le reste, ils doivent démontrer leur propre capacité dans des conditions contrôlées.</p>
 <p>Ainsi, l’université ne combat pas la technologie et ne lui abandonne pas non plus l’enseignement.</p>
-<h3><span class="check-number">7.</span> Comment un étudiant devrait-il vraiment étudier aujourd’hui ?</h3>
+<h2 data-sh><span class="check-number">7.</span> Comment un étudiant devrait-il vraiment étudier aujourd’hui ?</h2>
 <p>La plus grande erreur est de confondre la vitesse pour terminer un travail avec la vitesse d’apprentissage.</p>
 <p>Les données du Maryland le montrent exactement : 74 % des demandes étaient « donne la réponse », et le résultat a été de moins bonnes notes.</p>
 <p>Notre suggestion pratique : au lieu de « résous ce problème », demandez ceci :</p>
@@ -1094,25 +1116,25 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 </ul>
 <p>La différence entre ces deux types de demande est la différence entre les résultats de Harvard et du Maryland.</p>
 <p>Et une habitude simple que les deux études appuient : après chaque usage, fermez l’outil et résolvez vous-même le même problème de zéro. Si vous n’y arrivez pas, vous n’avez pas appris. Vous avez regardé.</p>
-<h3><span class="check-number">8.</span> L’économie : les frais de scolarité sont-ils encore justifiés ?</h3>
+<h2 data-sh><span class="check-number">8.</span> L’économie : les frais de scolarité sont-ils encore justifiés ?</h2>
 <p>Si la partie théorique de l’enseignement devient bon marché, l’étudiant se demande forcément ce que son argent achète.</p>
 <p>Un calcul hypothétique sur quatre ans :</p>
 <div class="tw"><table><tr><th>Poste</th><th>Montant hypothétique</th></tr><tr><td>Frais de scolarité et de vie, quatre ans</td><td>€108,000</td></tr><tr><td>Revenus renoncés sur les mêmes quatre ans</td><td>€72,000</td></tr><tr><td>Total des ressources engagées</td><td>€180,000</td></tr></table></div>
 <p>Ces chiffres sont hypothétiques et illustratifs. Ils excluent le rendement du diplôme, les revenus gagnés pendant les études, les impôts et les frais de vie dans le cas sans études ; ce n’est donc pas une estimation nette du coût économique de l’université.</p>
 <p>Mais cela indique la bonne direction : le vrai coût de l’université n’est pas les frais de scolarité ; ce sont les frais de scolarité plus le temps. Et le temps est la seule chose qu’on ne peut pas racheter.</p>
 <p>La réponse de l’université à cette question ne peut pas être « le prestige du diplôme ». Elle doit être ce que l’IA ne fournit pas : le laboratoire, le directeur de travaux, le réseau, et une certification crédible des compétences.</p>
-<h3><span class="check-number">9.</span> Que se passe-t-il si la recherche passe aux entreprises ?</h3>
+<h2 data-sh><span class="check-number">9.</span> Que se passe-t-il si la recherche passe aux entreprises ?</h2>
 <p>Cette partie est plus philosophique mais a le plus de conséquences économiques.</p>
 <p>Les universités ont longtemps poursuivi des questions sans retour commercial immédiat : une maladie rare, un problème environnemental local, une critique de la technologie elle-même.</p>
 <p>Une entreprise doit aussi penser au chiffre d’affaires et à son modèle économique. Ce n’est pas un défaut des entreprises ; c’est la définition même d’une entreprise.</p>
 <p>Mais si les outils avancés de la recherche ne sont que dans le secteur privé, deux choses se réduisent : la recherche sans marché et l’évaluation indépendante de la technologie elle-même. L’institution censée juger ce que font ces systèmes devient dépendante de ces systèmes.</p>
 <p>Les remèdes en discussion : une infrastructure de calcul publique partagée, des consortiums multi-institutions et des conditions plus strictes dans les accords de collaboration. Aux États-Unis, ce débat passe par la National AI Research Resource.</p>
 <p>C’est la même question que nous avons suivie dans <a href="calculating-empires-technology-power.en.html" style="color:#57D9C7">500 ans de technologie, de richesse et de pouvoir</a>: la question centrale sur toute technologie est de savoir qui la possède, et non ce qu’elle fait. Et dans <a href="book-atlas-of-ai.en.html" style="color:#57D9C7">Atlas of AI</a>, Kate Crawford fait précisément de cette concentration du pouvoir son sujet.</p>
-<h3><span class="check-number">10.</span> Quels domaines changent le plus ?</h3>
+<h2 data-sh><span class="check-number">10.</span> Quels domaines changent le plus ?</h2>
 <div class="tw"><table><tr><th>Domaine</th><th>Direction du changement</th></tr><tr><td>Programmation</td><td>de l’écriture de code à l’architecture, la sécurité et l’évaluation du code</td></tr><tr><td>Économie et finance</td><td>du calcul à la construction de scénarios et à la validation des données</td></tr><tr><td>Droit</td><td>de la recherche de documents à l’argumentation et à la vérification</td></tr><tr><td>Médecine</td><td>de la mémorisation à l’interprétation des données cliniques sous supervision</td></tr><tr><td>Architecture</td><td>du dessin à la conception conceptuelle et à sa défense</td></tr><tr><td>Philosophie et sciences humaines</td><td>en hausse de valeur, pas en baisse</td></tr></table></div>
 <p>Cette dernière ligne va à l’encontre de l’idée reçue et a une raison claire. Quand construire une technologie devient bon marché, décider de ce qui doit être construit devient cher. Et c’est le travail de la philosophie, de l’éthique et des sciences humaines.</p>
 <p>Ce sont des analyses de directions probables, et non des prédictions fermes sur la disparition de domaines ou de métiers.</p>
-<h3><span class="check-number">11.</span> Les universités iraniennes : ce que l’on peut réellement faire</h3>
+<h2 data-sh><span class="check-number">11.</span> Les universités iraniennes : ce que l’on peut réellement faire</h2>
 <p>Pour l’Iran, copier la voie de Stanford n’est ni possible ni nécessaire. Construire un modèle de pointe exige des puces, de l’énergie et des capitaux qui ne sont pas disponibles, et il faut le dire clairement plutôt que le contourner.</p>
 <p>Mais plusieurs choses sont à la fois possibles et efficaces :</p>
 <ul>
@@ -1134,14 +1156,14 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <li>S’appuyer sur les universitaires iraniens à l’étranger, en pratique le plus grand atout inutilisé de l’enseignement supérieur iranien</li>
 </ul>
 <p>Et un point pour les familles : choisir une filière d’après le prestige social du diplôme, à une époque où le sens même du diplôme change, est l’erreur la plus coûteuse qui soit. Sur la façon dont de tels changements atteignent le marché du travail et le revenu des ménages, nous avons écrit longuement dans <a href="household-economy.en.html" style="color:#57D9C7">L'économie commence sur la table de la cuisine</a>.</p>
-<h3>Le point de vue de Ditoman</h3>
+<h2 data-sh>Le point de vue de Ditoman</h2>
 <p>Trois enseignements de ce dossier.</p>
 <p>Premièrement, et surtout : deux essais randomisés d’une même technologie ont donné des résultats opposés. Quiconque vous montre l’un sans l’autre vend un récit, pas des preuves. Et la différence ne tenait pas à la technologie. Elle tenait à la conception et au réglage par défaut.</p>
 <p>Deuxièmement, sur l’université. Elle ne disparaît pas, mais la part qui ne faisait que transmettre de l’information devient très bon marché. Ce qui reste cher et précieux, ce sont les choses qui l’ont toujours été, et que nous n’avons jamais prises assez au sérieux : le laboratoire, un vrai directeur de travaux, et la capacité de dire si quelqu’un sait réellement quelque chose.</p>
 <p>Troisièmement, et le plus préoccupant. Quand 2 des 102 modèles notables du monde viennent des universités, l’institution censée juger cette technologie de manière indépendante en devient dépendante. Ce n’est pas seulement un problème pour les universités ; c’est une question sur qui reste pour jouer l’observateur impartial.</p>
 <p>Et un dernier mot pour les étudiants. N’oubliez pas ce constat du rapport britannique : les étudiants en médecine qui utilisaient l’IA sans retour étaient les plus confiants et les moins compétents.</p>
 <p>Avoir le sentiment de savoir n’est pas la même chose que savoir. Et cet outil est très doué pour produire le premier sentiment.</p>
-<h3>Note de la rédaction</h3>
+<h2 data-sh>Note de la rédaction</h2>
 <p>Les citations de Fei-Fei Li proviennent de son entretien avec Semafor du 17 novembre 2026.</p>
 <p>Les chiffres sur les modèles notables proviennent du chapitre recherche et développement de l’AI Index 2026 de Stanford, fondé sur les données d’Epoch AI.</p>
 <p>Les chiffres sur les étudiants britanniques proviennent du HEPI Report 199, avec le soutien de Kortext, mars 2026, sur un échantillon de 1 054 étudiants de premier cycle à temps plein, enquête réalisée par Savanta en décembre 2025. Ces chiffres valent pour le Royaume-Uni, pas pour tous les étudiants du monde.</p>
@@ -1150,8 +1172,8 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <p>Le tableau des fonctions universitaires, le tableau des domaines, le calcul du coût sur quatre ans et la liste de suggestions pour l’Iran relèvent du cadre d’analyse de Ditoman.</p>
 <p>L’image de couverture est une illustration conceptuelle.</p>
 <p>Il s’agit d’une analyse économique et éducative, et non d’un conseil académique ou en investissement.</p>
-<h3>En savoir plus</h3><ul><li><a href="calculating-empires-technology-power.en.html">500 ans de technologie, de richesse et de pouvoir</a></li><li><a href="book-atlas-of-ai.en.html">Résumé de livre : Atlas of AI</a></li><li><a href="ai-infrastructure.en.html">Qui sera le prochain Nvidia ?</a></li><li><a href="learn.fr.html">Apprendre avec Ditoman</a></li></ul>
-<h3>Sources</h3><ul class="sources"><li><a href="https://casrai.org/news/feifeili-universities-priced-out-ai" target="_blank" rel="noopener">Entretien de Semafor avec Fei-Fei Li, 17 novembre 2026, tel que rapporté</a></li><li><a href="https://itprotoday.com/artificial-intelligence/silicon-valley-pricing-academics-out-ai-research" target="_blank" rel="noopener">ITPro Today : la Silicon Valley évince les universitaires de la recherche en IA</a></li><li><a href="https://ground.news/article/universities-are-woefully-under-resourced-for-ai-research-theyre-fighting-to-change-that" target="_blank" rel="noopener">Les universités manquent cruellement de moyens pour la recherche en IA et se battent pour que cela change</a></li><li><a href="https://hai.stanford.edu/news/universities-must-reclaim-ai-research-for-the-public-good" target="_blank" rel="noopener">Stanford HAI : les universités doivent reprendre la recherche en IA au service de l’intérêt général</a></li><li><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">Stanford AI Index 2026, chapitre 1 : recherche et développement (PDF)</a></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Stanford AI Index 2026 : le rapport complet</a></li><li><a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf" target="_blank" rel="noopener">HEPI Report 199 : enquête 2026 sur l’IA générative chez les étudiants (PDF)</a></li><li><a href="https://edcentral.uk/ednews/higher-education/39872-new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026" target="_blank" rel="noopener">EdCentral : nouvelle enquête 2026 de HEPI et Kortext sur l’IA générative chez les étudiants</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin et al., Scientific Reports : le tutorat par IA surpasse l’apprentissage actif en classe (3 juin 2025)</a></li><li><a href="https://edsi.umd.edu/news/students-offered-ai-tutor-got-lower-grades-and-disengaged-course-materials-university-maryland" target="_blank" rel="noopener">Université du Maryland : les étudiants à qui l’on a proposé un tuteur IA ont eu de moins bonnes notes et se sont désengagés</a></li><li><a href="https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial" target="_blank" rel="noopener">IZA : effets du tutorat par IA intégré aux cours sur les résultats et l’engagement des étudiants</a></li><li><a href="https://www.brookings.edu/articles/how-universities-are-affected-by-ai-moving-knowledge-outside-their-walls/" target="_blank" rel="noopener">Brookings : comment les universités sont touchées par le déplacement du savoir hors de leurs murs</a></li><li><a href="https://hai.stanford.edu/sites/default/files/2024-12/HAI-issue-brief-expanding-academia-role-public-sector.pdf" target="_blank" rel="noopener">Stanford HAI : élargir le rôle du monde universitaire dans le secteur public (note de synthèse, PDF)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Dernière vérification le 2 décembre 2026. Les chiffres sur les étudiants valent pour le Royaume-Uni, pas pour le monde. Le résultat de Harvard provient d’un seul cours avec un outil sur mesure et ses auteurs refusent de le généraliser. L’étude du Maryland est un document de travail dont le statut d’évaluation par les pairs n’est pas précisé. Ceci ne constitue pas un conseil académique ou en investissement.</p></div>
+<h2 data-sh>En savoir plus</h2><ul><li><a href="calculating-empires-technology-power.en.html">500 ans de technologie, de richesse et de pouvoir</a></li><li><a href="book-atlas-of-ai.en.html">Résumé de livre : Atlas of AI</a></li><li><a href="ai-infrastructure.en.html">Qui sera le prochain Nvidia ?</a></li><li><a href="learn.fr.html">Apprendre avec Ditoman</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://casrai.org/news/feifeili-universities-priced-out-ai" target="_blank" rel="noopener">Entretien de Semafor avec Fei-Fei Li, 17 novembre 2026, tel que rapporté</a></li><li><a href="https://itprotoday.com/artificial-intelligence/silicon-valley-pricing-academics-out-ai-research" target="_blank" rel="noopener">ITPro Today : la Silicon Valley évince les universitaires de la recherche en IA</a></li><li><a href="https://ground.news/article/universities-are-woefully-under-resourced-for-ai-research-theyre-fighting-to-change-that" target="_blank" rel="noopener">Les universités manquent cruellement de moyens pour la recherche en IA et se battent pour que cela change</a></li><li><a href="https://hai.stanford.edu/news/universities-must-reclaim-ai-research-for-the-public-good" target="_blank" rel="noopener">Stanford HAI : les universités doivent reprendre la recherche en IA au service de l’intérêt général</a></li><li><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">Stanford AI Index 2026, chapitre 1 : recherche et développement (PDF)</a></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Stanford AI Index 2026 : le rapport complet</a></li><li><a href="https://www.hepi.ac.uk/wp-content/uploads/2026/03/HEPI-Report-199-Gen-AI-Survey-2026.pdf" target="_blank" rel="noopener">HEPI Report 199 : enquête 2026 sur l’IA générative chez les étudiants (PDF)</a></li><li><a href="https://edcentral.uk/ednews/higher-education/39872-new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026" target="_blank" rel="noopener">EdCentral : nouvelle enquête 2026 de HEPI et Kortext sur l’IA générative chez les étudiants</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin et al., Scientific Reports : le tutorat par IA surpasse l’apprentissage actif en classe (3 juin 2025)</a></li><li><a href="https://edsi.umd.edu/news/students-offered-ai-tutor-got-lower-grades-and-disengaged-course-materials-university-maryland" target="_blank" rel="noopener">Université du Maryland : les étudiants à qui l’on a proposé un tuteur IA ont eu de moins bonnes notes et se sont désengagés</a></li><li><a href="https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-on-student-performance-and-engagement-a-randomized-university-trial" target="_blank" rel="noopener">IZA : effets du tutorat par IA intégré aux cours sur les résultats et l’engagement des étudiants</a></li><li><a href="https://www.brookings.edu/articles/how-universities-are-affected-by-ai-moving-knowledge-outside-their-walls/" target="_blank" rel="noopener">Brookings : comment les universités sont touchées par le déplacement du savoir hors de leurs murs</a></li><li><a href="https://hai.stanford.edu/sites/default/files/2024-12/HAI-issue-brief-expanding-academia-role-public-sector.pdf" target="_blank" rel="noopener">Stanford HAI : élargir le rôle du monde universitaire dans le secteur public (note de synthèse, PDF)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Dernière vérification le 2 décembre 2026. Les chiffres sur les étudiants valent pour le Royaume-Uni, pas pour le monde. Le résultat de Harvard provient d’un seul cours avec un outil sur mesure et ses auteurs refusent de le généraliser. L’étude du Maryland est un document de travail dont le statut d’évaluation par les pairs n’est pas précisé. Ceci ne constitue pas un conseil académique ou en investissement.</p></div>
 </div>
 </section>
 

@@ -355,9 +355,21 @@ grid-template-columns: 1fr;
 gap: 6px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson05.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson05.en.html" />
@@ -381,6 +393,10 @@ gap: 6px;
 <meta property="og:description" content="Cinco verificações, cinco minutos, sem custos: como verificar qualquer token antes de lhe tocar. A maioria de quem perde dinheiro em cripto nunca as fez." />
 <meta property="og:url" content="https://ditoman.com/lesson05.pt.html" />
 <meta property="og:image" content="https://ditoman.com/lesson05-token-checklist.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Como Verificar Qualquer Token Antes de Lhe Tocar | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Como Verificar Qualquer Token Antes de Lhe Tocar | Ditoman Learn" />
 <meta name="twitter:description" content="Cinco verificações, cinco minutos, sem custos: como verificar qualquer token antes de lhe tocar. A maioria de quem perde dinheiro em cripto nunca as fez." />
@@ -427,7 +443,7 @@ gap: 6px;
     ]
    },
    "datePublished": "2026-09-15",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-24",
    "keywords": "Crypto, Blockchain, Cybersecurity, Personal finance"
   },
   {
@@ -465,7 +481,7 @@ gap: 6px;
 <div class="container nav">
 <a class="brand" href="index.pt.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -544,28 +560,28 @@ Leia a lição em inglês ou persa. Esta estrutura foi pensada para futuros sist
 <p>A maioria de quem perde dinheiro num token não escolheu o projeto errado. Nunca verificou as coisas certas.</p>
 <p>Cada verificação abaixo é gratuita, pública e leva cerca de um minuto. Não precisa de conhecimentos técnicos. Só precisa de saber onde procurar.</p>
 
-<h3><span class="check-number">01.</span> O contrato está verificado?</h3>
+<h2 data-sh><span class="check-number">01.</span> O contrato está verificado?</h2>
 <p>Abra o token num explorador de blocos como a BscScan e vá ao separador Contract. Se o código-fonte estiver verificado, verá código legível e uma marca de confirmação. Se não estiver, só vê código de máquina, o que significa que ninguém fora da equipa consegue ler o que o token realmente faz.</p>
 <p>Não verificado não significa automaticamente desonesto. Mas significa que está a confiar numa promessa em vez de ler as regras por si.</p>
 
-<h3><span class="check-number">02.</span> Quem detém a oferta?</h3>
+<h2 data-sh><span class="check-number">02.</span> Quem detém a oferta?</h2>
 <p>Abra o separador Holders. Veja quanto da oferta total controlam as maiores carteiras.</p>
 <p>Se um pequeno número de carteiras tiver quase tudo, uma única decisão de uma única pessoa pode mover todo o mercado. A concentração não prova má intenção, e muitos projetos jovens começam assim. Mas é sempre um risco, e mais vale sabê-lo antes de agir do que depois.</p>
 
-<h3><span class="check-number">03.</span> Ainda podem ser criados novos tokens?</h3>
+<h2 data-sh><span class="check-number">03.</span> Ainda podem ser criados novos tokens?</h2>
 <p>Na secção Read Contract, procure uma função chamada owner. Se devolver um endereço de carteira normal, essa pessoa ainda controla as funções exclusivas do proprietário, que podem incluir criar novos tokens.</p>
 <p>Se devolver um endereço só de zeros, a propriedade foi renunciada. Esses poderes desapareceram para sempre e ninguém os pode recuperar, nem a equipa original.</p>
 <p>Isto importa porque uma oferta que pode crescer sem limite pode diluir todos os detentores do token.</p>
 
-<h3><span class="check-number">04.</span> Há restrições escondidas?</h3>
+<h2 data-sh><span class="check-number">04.</span> Há restrições escondidas?</h2>
 <p>Leia o código do contrato à procura de taxas de transferência, funções de pausa ou da capacidade de bloquear endereços específicos. Alguns tokens são feitos para que comprar funcione normalmente mas vender não.</p>
 <p>Esta é uma das armadilhas mais comuns, e é visível no código antes de gastar o que quer que seja.</p>
 
-<h3><span class="check-number">05.</span> Existe liquidez real?</h3>
+<h2 data-sh><span class="check-number">05.</span> Existe liquidez real?</h2>
 <p>Um preço num ecrã não é dinheiro. Só se torna dinheiro quando alguém está disposto a negociar contra ele.</p>
 <p>Verifique se existe um pool de liquidez real e qual a sua profundidade. Sem liquidez não há saída, seja qual for o número mostrado.</p>
 
-<h3>O hábito que importa</h3>
+<h2 data-sh>O hábito que importa</h2>
 <p>Estas cinco verificações não lhe darão razão sobre que projetos terão sucesso. Nada o faz.</p>
 <p>O que fazem é eliminar as formas mais comuns e mais evitáveis de perder dinheiro: tokens que não se conseguiam ler, oferta que não se via, poderes cuja existência se desconhecia e saídas que nunca existiram.</p>
 <p>Verifique primeiro. Decida depois.</p>

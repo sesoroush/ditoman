@@ -355,9 +355,21 @@ grid-template-columns: 1fr;
 gap: 6px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson05.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson05.en.html" />
@@ -381,6 +393,10 @@ gap: 6px;
 <meta property="og:description" content="Cinq vérifications, cinq minutes, sans frais : comment vérifier un token avant d&#x27;y toucher. La plupart de ceux qui perdent de l&#x27;argent en crypto ne les ont jamais faites." />
 <meta property="og:url" content="https://ditoman.com/lesson05.fr.html" />
 <meta property="og:image" content="https://ditoman.com/lesson05-token-checklist.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Comment vérifier un token avant d&#x27;y toucher | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Comment vérifier un token avant d&#x27;y toucher | Ditoman Learn" />
 <meta name="twitter:description" content="Cinq vérifications, cinq minutes, sans frais : comment vérifier un token avant d&#x27;y toucher. La plupart de ceux qui perdent de l&#x27;argent en crypto ne les ont jamais faites." />
@@ -427,7 +443,7 @@ gap: 6px;
     ]
    },
    "datePublished": "2026-09-15",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-24",
    "keywords": "Crypto, Blockchain, Cybersecurity, Personal finance"
   },
   {
@@ -465,7 +481,7 @@ gap: 6px;
 <div class="container nav">
 <a class="brand" href="index.fr.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -544,28 +560,28 @@ Lisez la leçon en anglais ou en persan. Cette structure est conçue pour de fut
 <p>La plupart de ceux qui perdent de l'argent sur un token n'ont pas choisi le mauvais projet. Ils n'ont jamais vérifié les bonnes choses.</p>
 <p>Chaque vérification ci-dessous est gratuite, publique et prend environ une minute. Pas besoin de connaissances techniques. Il suffit de savoir où regarder.</p>
 
-<h3><span class="check-number">01.</span> Le contrat est-il vérifié ?</h3>
+<h2 data-sh><span class="check-number">01.</span> Le contrat est-il vérifié ?</h2>
 <p>Ouvrez le token sur un explorateur de blocs comme BscScan et allez à l'onglet Contract. Si le code source est vérifié, vous verrez du code lisible et une coche de confirmation. Sinon, vous ne voyez que du code machine, ce qui signifie que personne hors de l'équipe ne peut lire ce que fait vraiment le token.</p>
 <p>Non vérifié ne veut pas automatiquement dire malhonnête. Mais cela veut dire que vous faites confiance à une promesse au lieu de lire les règles vous-même.</p>
 
-<h3><span class="check-number">02.</span> Qui détient l'offre ?</h3>
+<h2 data-sh><span class="check-number">02.</span> Qui détient l'offre ?</h2>
 <p>Ouvrez l'onglet Holders. Regardez quelle part de l'offre totale contrôlent les plus gros portefeuilles.</p>
 <p>Si quelques portefeuilles détiennent presque tout, une seule décision d'une seule personne peut faire bouger tout le marché. La concentration ne prouve pas une mauvaise intention, et beaucoup de jeunes projets commencent ainsi. Mais c'est toujours un risque, et mieux vaut le savoir avant d'agir qu'après.</p>
 
-<h3><span class="check-number">03.</span> Peut-on encore créer de nouveaux tokens ?</h3>
+<h2 data-sh><span class="check-number">03.</span> Peut-on encore créer de nouveaux tokens ?</h2>
 <p>Dans la section Read Contract, cherchez une fonction appelée owner. Si elle renvoie une adresse de portefeuille normale, cette personne contrôle encore les fonctions réservées au propriétaire, qui peuvent inclure la création de nouveaux tokens.</p>
 <p>S'il renvoie une adresse composée uniquement de zéros, la propriété a été abandonnée. Ces pouvoirs ont disparu définitivement et personne ne peut les récupérer, pas même l'équipe d'origine.</p>
 <p>C'est important, car une offre qui peut croître sans limite peut diluer tous les détenteurs du token.</p>
 
-<h3><span class="check-number">04.</span> Y a-t-il des restrictions cachées ?</h3>
+<h2 data-sh><span class="check-number">04.</span> Y a-t-il des restrictions cachées ?</h2>
 <p>Lisez le code du contrat pour repérer des taxes de transfert, des fonctions de pause ou la possibilité de bloquer certaines adresses. Certains tokens sont conçus pour que l'achat fonctionne normalement mais pas la vente.</p>
 <p>C'est l'un des pièges les plus courants, et il est visible dans le code avant même de dépenser quoi que ce soit.</p>
 
-<h3><span class="check-number">05.</span> Y a-t-il une vraie liquidité ?</h3>
+<h2 data-sh><span class="check-number">05.</span> Y a-t-il une vraie liquidité ?</h2>
 <p>Un prix à l'écran n'est pas de l'argent. Il ne le devient que lorsque quelqu'un est prêt à échanger à ce prix.</p>
 <p>Vérifiez s'il existe un vrai pool de liquidité et quelle est sa profondeur. Sans liquidité, pas de sortie, quel que soit le chiffre affiché.</p>
 
-<h3>L'habitude qui compte</h3>
+<h2 data-sh>L'habitude qui compte</h2>
 <p>Ces cinq vérifications ne vous diront pas quels projets réussiront. Rien ne le fait.</p>
 <p>Ce qu'elles font, c'est éliminer les façons les plus courantes et les plus évitables de perdre de l'argent : des tokens illisibles, une offre invisible, des pouvoirs dont on ignorait l'existence et des sorties qui n'ont jamais existé.</p>
 <p>Vérifiez d'abord. Décidez ensuite.</p>

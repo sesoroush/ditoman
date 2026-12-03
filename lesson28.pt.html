@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -362,6 +374,10 @@ padding: 24px;
 <meta property="og:description" content="A Bitcoin guarda um registo de quem possui o quê. A Ethereum guarda também programas. O que é um contrato inteligente, com o exemplo da máquina de venda, e os seus limites." />
 <meta property="og:url" content="https://ditoman.com/lesson28.pt.html" />
 <meta property="og:image" content="https://ditoman.com/lesson28-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Ethereum e contratos inteligentes: um programa que funciona sozinho | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ethereum e contratos inteligentes: um programa que funciona sozinho | Ditoman Learn" />
 <meta name="twitter:description" content="A Bitcoin guarda um registo de quem possui o quê. A Ethereum guarda também programas. O que é um contrato inteligente, com o exemplo da máquina de venda, e os seus limites." />
@@ -408,7 +424,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-22",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-24",
    "keywords": "Blockchain, Bitcoin, Personal finance"
   },
   {
@@ -446,7 +462,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.pt.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -507,10 +523,10 @@ padding: 24px;
 <div class="lesson-content en" id="en-content">
 <p lang="en">Põe uma moeda numa máquina de venda automática e carrega em B4. Ninguém verifica o seu pedido e ninguém consegue convencer a máquina a dar-lhe dois snacks. Se as regras forem cumpridas, ela entrega. Se não, não faz nada.</p>
 <p lang="en">Essa pequena máquina é a melhor imagem de um contrato inteligente.</p>
-<h3><span class="check-number">01.</span> O que é um contrato inteligente</h3>
-<p lang="en">A própria documentação da Ethereum diz que um contrato inteligente é simplesmente um programa que corre na <a class="xl" href="lesson01.pt.html">blockchain</a> Ethereum. É um conjunto de código, chamado funções, e de dados, chamado estado, que vive num endereço específico da cadeia.</p>
+<h2 data-sh><span class="check-number">01.</span> O que é um contrato inteligente</h2>
+<p lang="en">A própria documentação da Ethereum diz que um contrato inteligente é simplesmente um programa que corre na blockchain Ethereum. É um conjunto de código, chamado funções, e de dados, chamado estado, que vive num endereço específico da cadeia.</p>
 <p lang="en">A comparação com a máquina de venda automática também vem daí, e a página atribui-a ao informático Nick Szabo: talvez a melhor metáfora para um contrato inteligente.</p>
-<h3><span class="check-number">02.</span> Porque é «inteligente»</h3>
+<h2 data-sh><span class="check-number">02.</span> Porque é «inteligente»</h2>
 <p lang="en">Não é inteligente. É automático. O nome significa que as regras estão escritas em código e correm exatamente como escritas, seja quem for que as chame.</p>
 <figure class="lz-fig"><figcaption>Um contrato tipo máquina de venda</figcaption>
 <ol class="lz-flow">
@@ -520,21 +536,21 @@ padding: 24px;
 <li><b>4</b><span>A rede regista o resultado para todos</span></li>
 </ol>
 </figure>
-<h3><span class="check-number">03.</span> Como é na prática</h3>
+<h2 data-sh><span class="check-number">03.</span> Como é na prática</h2>
 <p lang="en">Imagine um contrato simples: «Se o remetente pagar o preço, dá-lhe um bilhete e regista que o bilhete é dele.» Não há caixa. A rede verifica o pagamento e o programa atualiza o registo.</p>
 <p lang="en">A mesma ideia pode gerir um pote de poupança partilhado, uma troca entre dois tipos de dinheiro ou uma votação.</p>
-<h3><span class="check-number">04.</span> Onde está</h3>
+<h2 data-sh><span class="check-number">04.</span> Onde está</h2>
 <p lang="en">Um contrato é implementado na blockchain e a partir daí fica num endereço, como uma conta. Qualquer pessoa pode chamar as suas funções. Como muitos computadores o executam, o resultado não depende de uma empresa se manter honesta ou online.</p>
-<h3><span class="check-number">05.</span> Depois de implementado, é difícil de mudar</h3>
+<h2 data-sh><span class="check-number">05.</span> Depois de implementado, é difícil de mudar</h2>
 <p lang="en">A documentação da Ethereum diz que, depois de implementado, nenhum utilizador controla um contrato e, por defeito, não pode ser apagado. Essa é a força e também o risco. Uma regra que não muda dá confiança. Um erro que não muda fica.</p>
-<p lang="en">É por isso que os projetos cuidadosos escolhem abertamente as suas definições de poder. No caso do <a class="xl" href="tmn.pt.html">TMN</a>, por exemplo, o proprietário do contrato renunciou, o que significa que um interruptor central para mudar as regras deixou deliberadamente de existir.</p>
-<h3><span class="check-number">06.</span> O que um contrato não pode fazer</h3>
+<p lang="en">É por isso que os projetos cuidadosos escolhem abertamente as suas definições de poder. No caso do TMN, por exemplo, o proprietário do contrato renunciou, o que significa que um interruptor central para mudar as regras deixou deliberadamente de existir.</p>
+<h2 data-sh><span class="check-number">06.</span> O que um contrato não pode fazer</h2>
 <p lang="en">Um contrato só sabe o que está na cadeia. Não consegue ler um jornal nem ver o tempo sozinho; a informação de fora tem de ser trazida. E não corrige uma má ideia: código que faz exatamente o que diz pode ainda assim fazer algo insensato.</p>
-<h3><span class="check-number">07.</span> O custo de funcionamento</h3>
+<h2 data-sh><span class="check-number">07.</span> O custo de funcionamento</h2>
 <p lang="en">Cada ação exige computação, e os utilizadores pagam uma comissão, conhecida na Ethereum como gas. As operações simples custam pouco; as complexas custam mais.</p>
-<h3><span class="check-number">08.</span> Porque isto importa</h3>
+<h2 data-sh><span class="check-number">08.</span> Porque isto importa</h2>
 <p lang="en">Sem contratos inteligentes não haveria tokens construídos na Ethereum, que é o tema da próxima lição.</p>
-<h3>O que retirar disto</h3>
+<h2 data-sh>O que retirar disto</h2>
 <p lang="en">Um contrato inteligente é um programa guardado numa blockchain: código mais dados num endereço.</p>
 <p lang="en">A máquina de venda automática é a imagem clássica: regras cumpridas, resultado entregue, sem caixa.</p>
 <p lang="en">Depois de implementado, nenhum utilizador o controla e, por defeito, não pode ser apagado.</p>

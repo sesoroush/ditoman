@@ -328,9 +328,21 @@ padding: 24px;
 .tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
 blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
 .en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-grokking-algorithms.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/book-grokking-algorithms.en.html" />
@@ -345,6 +357,10 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <meta property="og:description" content="Aditya Bhargava&#x27;s illustrated guide for programmers and curious people: binary search, recursion, hash tables, graphs, trees and dynamic programming, in plain…" />
 <meta property="og:url" content="https://ditoman.com/book-grokking-algorithms.en.html" />
 <meta property="og:image" content="https://ditoman.com/social/book-grokking-algorithms/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Book summary: Grokking Algorithms, ten lessons for solving problems step by step | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Book summary: Grokking Algorithms, ten lessons for solving problems step by step | Ditoman" />
 <meta name="twitter:description" content="Aditya Bhargava&#x27;s illustrated guide for programmers and curious people: binary search, recursion, hash tables, graphs, trees and dynamic programming, in plain…" />
@@ -439,7 +455,7 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <div class="container nav">
 <a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -502,68 +518,68 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
 <div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
 <div class="lesson-content en" id="en-content">
-<h3><span class="check-number">1.</span> At a glance</h3>
+<h2 data-sh><span class="check-number">1.</span> At a glance</h2>
 <div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People</td></tr><tr><td>Author</td><td>Aditya Y. Bhargava, a software engineer with a background in computer science and fine arts</td></tr><tr><td>Publisher</td><td>Manning</td></tr><tr><td>First edition</td><td>2016, 256 pages</td></tr><tr><td>Latest edition</td><td>Second edition, 2024, 320 pages, with a foreword by Daniel Zingaro</td></tr><tr><td>Subject</td><td>The basic algorithms of programming, with more than 400 illustrations and code samples in Python</td></tr></table></div>
 <p><strong>The idea in one line:</strong> An algorithm is nothing to fear; it is a clear set of steps for solving a problem, and with pictures and everyday examples anyone can understand it.</p>
 <blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's pages for both editions, the full list of chapters and sections of the second edition and bookshop records. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
-<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<h2 data-sh><span class="check-number">2.</span> What this book is, and why we picked it</h2>
 <p>Most algorithm books open with proofs and formulas, and many readers close them in chapter one. This book takes another road: it shows each idea first with a drawing and a simple example, and only then turns to code.</p>
 <p>The publisher says the book has more than 400 illustrations and needs no advanced maths or programming skill. The code samples are in Python.</p>
 <p>The second edition came out in 2024. It adds two chapters on trees, updates the code to Python 3 and adds an appendix on very hard problems.</p>
-<p>We picked it because understanding algorithms is not only a programmer's business. Search engines, route planners, film recommendations and even <a class="xl" href="lesson01.en.html">blockchains</a> are built on the same few basic ideas.</p>
-<h3><span class="check-number">3.</span> Ten lessons for solving problems step by step</h3>
+<p>We picked it because understanding algorithms is not only a programmer's business. Search engines, route planners, film recommendations and even blockchains are built on the same few basic ideas.</p>
+<h2 data-sh><span class="check-number">3.</span> Ten lessons for solving problems step by step</h2>
 <blockquote>These ten lessons are Ditoman's teaching frame built on the book's contents and description, not quotations from it. The examples are ours.</blockquote>
 <p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Halve it every time</strong></p>
 <p>The book starts with binary search. Suppose we are looking for a name in a sorted notebook. We could go page by page from the start. The better way is to open the middle and each time discard the half the name cannot be in.</p>
 <p>Done this way, a list of one billion names takes about 30 steps.</p>
 <p><strong>The takeaway:</strong> the condition is sorted data. Order buys speed.</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Measure speed by growth, not seconds</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Measure speed by growth, not seconds</strong></p>
 <p>The second idea of chapter one is Big O notation. It does not say how many seconds a program takes. It says how much more work there is when the data grows tenfold.</p>
 <p>A method that works well on little data may stop working on a lot.</p>
 <p><strong>The takeaway:</strong> before choosing any method, ask: if the job became a hundred times bigger, would this still work?</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Where and how to keep the data</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Where and how to keep the data</strong></p>
 <p>The book sets arrays beside linked lists. An array is like numbered cinema seats: reaching any seat is instant, but fitting one more person into the middle of a row is hard. A linked list is like a treasure hunt: each note holds the address of the next. Adding is easy and finding is slow.</p>
 <p><strong>The takeaway:</strong> no structure is best in absolute terms. It depends on what we do more often: reading or adding.</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Hand the big problem to a smaller copy of itself</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. Hand the big problem to a smaller copy of itself</strong></p>
 <p>The chapter on recursion says a function can call itself, like opening a box that holds a smaller box. Only two things are needed: a case where the work ends, and a step that makes the problem smaller.</p>
 <p>The next chapter takes the same idea to divide and conquer, and to quicksort.</p>
 <p><strong>The takeaway:</strong> if a job looks too big, look for the smallest version of it that we already know how to solve.</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Hash tables: finding without searching</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Hash tables: finding without searching</strong></p>
 <p>A hash table is like the price list a shopkeeper knows by heart: you say the item and hear the price at once. A hash function works out from the name where the data lives.</p>
 <p>The book also explains the uses, what happens when two items land in the same slot, and how that affects speed.</p>
 <p><strong>The takeaway:</strong> much of the speed of today's software comes from this one simple idea.</p>
 <p style="color:#9fb6b9">On Ditoman: the word hash also appears in blockchains, with a different job: <a href="lesson01.en.html" style="color:#57D9C7">What is blockchain?</a></p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. See the world as a network</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. See the world as a network</strong></p>
 <p>A graph is a set of points with lines between them: friends and acquaintances, cities and roads, accounts and transactions. Breadth-first search starts from the nearest neighbours and finds the shortest path by number of steps.</p>
 <p>When the lines carry weights, such as time or cost, the book turns to Dijkstra's algorithm. The second edition also adds trees, including the balanced trees that keep databases fast.</p>
 <p><strong>The takeaway:</strong> many problems are half solved once they are drawn as a network.</p>
 <p style="color:#9fb6b9">On Ditoman: <a href="lesson16.en.html" style="color:#57D9C7">Address, network, fee: how a crypto transaction works</a></p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. A good, fast answer sometimes beats a perfect one</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. A good, fast answer sometimes beats a perfect one</strong></p>
 <p>A greedy algorithm takes the best choice available at each step. It does not always reach the best answer, but it is fast and often reaches a good one.</p>
 <p>With a few well-known problems, such as scheduling classes and covering sets, the book shows where that is enough.</p>
 <p><strong>The takeaway:</strong> in real work, a good answer today is often worth more than a flawless one that never arrives.</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Keep the small answers</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. Keep the small answers</strong></p>
 <p>Dynamic programming breaks a problem into sub-problems, writes each answer in a table and reuses it. The book's example is the knapsack problem: with limited room, what should we take to carry the most value?</p>
 <p><strong>The takeaway:</strong> do not recalculate what has been calculated once. That holds for a household budget too.</p>
 <p style="color:#9fb6b9">On Ditoman: <a href="lesson22.en.html" style="color:#57D9C7">Where does my monthly money go?</a></p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Some problems really are hard</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Some problems really are hard</strong></p>
 <p>The second edition's appendix is about problems where an answer can be checked quickly, but no fast way of finding the best answer is known yet.</p>
 <p>Recognising them is a skill. Someone who knows them does not spend time hunting for the perfect answer and goes for a good approximation.</p>
 <p><strong>The takeaway:</strong> knowing where not to chase perfection is half of experience.</p>
-<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. From similarity to machine learning</strong></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. From similarity to machine learning</strong></p>
 <p>The chapter on nearest neighbours starts with a simple example: is this fruit an orange or a grapefruit? Look at the few most similar samples. The same idea underlies recommendation systems, and the book uses it as a bridge to machine learning.</p>
 <p>The last chapter lists next steps, from Bloom filters to the key exchange behind secure web connections.</p>
 <p><strong>The takeaway:</strong> this book is a door, not a destination. Many roads open after it.</p>
 <p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
-<h3><span class="check-number">4.</span> Each idea in everyday language</h3>
+<h2 data-sh><span class="check-number">4.</span> Each idea in everyday language</h2>
 <div class="tw"><table><tr><th>Idea</th><th>Everyday example</th><th>Where it is used</th></tr><tr><td>Binary search</td><td>Opening the notebook in the middle</td><td>Searching sorted data</td></tr><tr><td>Big O</td><td>If the guests grow tenfold, how much more work?</td><td>Comparing methods</td></tr><tr><td>Recursion</td><td>A box inside a box</td><td>Breaking up a big problem</td></tr><tr><td>Hash table</td><td>The price list known by heart</td><td>Instant lookup</td></tr><tr><td>Graph</td><td>A map of cities and roads</td><td>Routing and networks</td></tr><tr><td>Greedy</td><td>The best choice right now</td><td>A fast, acceptable answer</td></tr><tr><td>Dynamic programming</td><td>A table of earlier answers</td><td>Optimising with limited resources</td></tr><tr><td>Nearest neighbours</td><td>Who are you most like?</td><td>Recommending and classifying</td></tr></table></div>
-<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<h2 data-sh><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h2>
 <blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
 <p>First, skill. Programming is one of the skills the world market pays for, and it can be done from anywhere. The basic algorithms are a fixed part of that skill. The publisher also presents the book as preparation for technical interviews.</p>
 <p>Second, a way of thinking. Even if we never write code, these questions serve a business: if customers grow tenfold, will today's method hold? Which job do we redo again and again that could be done once and kept?</p>
 <p>Third, understanding the digital world. Wallets, exchanges, mobile banking and blockchains run on these same structures. Someone who knows them meets new financial tools with more awareness.</p>
 <p>Fourth, a way of learning. The book shows that a hard subject can be started with a picture and a small example. That method works for any new skill. We follow it together.</p>
-<h3><span class="check-number">6.</span> Critique and limits</h3>
+<h2 data-sh><span class="check-number">6.</span> Critique and limits</h2>
 <ul>
 <li><strong>An introduction, not a reference:</strong> the book deliberately leaves out proofs and maths. For a university course or research work, a full textbook is needed after it</li>
 </ul>
@@ -579,7 +595,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li><strong>Limits of this summary:</strong> the sources we saw held only the publisher's description and cover endorsements, and we found no serious independent critique. The points above are our own assessment of the contents and description. The figure of more than 100,000 readers is the publisher's statement about the first edition</li>
 </ul>
-<h3><span class="check-number">7.</span> Who is it for?</h3>
+<h2 data-sh><span class="check-number">7.</span> Who is it for?</h2>
 <ul>
 <li>Anyone who has just started programming and was put off by the heavy algorithm books</li>
 </ul>
@@ -589,10 +605,10 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li>Managers, analysts and curious people who want to know how the software around them thinks</li>
 </ul>
-<p><strong>Ditoman's conclusion:</strong> this book shows that a few simple ideas stand behind big software: <a class="xl" href="lesson30.en.html">halving</a>, breaking a problem up, keeping answers and seeing the world as a network. Learning them takes no special talent; it takes patience and good examples.</p>
+<p><strong>Ditoman's conclusion:</strong> this book shows that a few simple ideas stand behind big software: halving, breaking a problem up, keeping answers and seeing the world as a network. Learning them takes no special talent; it takes patience and good examples.</p>
 <p><strong>A closing question:</strong> which repeated task in your day would free your time if you wrote its set of steps once?</p>
-<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson01.en.html">What is blockchain?</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="book-computer-networking.en.html">Book summary: Computer Networking</a></li><li><a href="book-how-not-to-be-wrong.en.html">Book summary: How Not to Be Wrong</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
-<h3>Sources</h3><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+<h2 data-sh>Read more</h2><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="lesson01.en.html">What is blockchain?</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="book-computer-networking.en.html">Book summary: Computer Networking</a></li><li><a href="book-how-not-to-be-wrong.en.html">Book summary: How Not to Be Wrong</a></li><li><a href="learn.en.html">The Ditoman learning path</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
 </div>
 </section>
 

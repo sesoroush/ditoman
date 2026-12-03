@@ -328,9 +328,21 @@ padding: 24px;
 .tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
 blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
 .en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-grokking-algorithms.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/book-grokking-algorithms.en.html" />
@@ -345,6 +357,10 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <meta property="og:description" content="خلاصه و تحلیل دیتومان از Grokking Algorithms نوشته‌ی آدیتیا بهارگاوا (۲۰۱۶، ویرایش دوم ۲۰۲۴): جست‌وجوی دودویی، بازگشت، جدول هش، گراف و ده درس به زبان ساده. Ditoman book summary." />
 <meta property="og:url" content="https://ditoman.com/book-grokking-algorithms.html" />
 <meta property="og:image" content="https://ditoman.com/social/book-grokking-algorithms/card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="1200" />
+<meta property="og:image:alt" content="خلاصه کتاب الگوریتم‌ها به زبان ساده | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="خلاصه کتاب الگوریتم‌ها به زبان ساده | دیتومان" />
 <meta name="twitter:description" content="خلاصه و تحلیل دیتومان از Grokking Algorithms نوشته‌ی آدیتیا بهارگاوا (۲۰۱۶، ویرایش دوم ۲۰۲۴): جست‌وجوی دودویی، بازگشت، جدول هش، گراف و ده درس به زبان ساده. Ditoman book summary." />
@@ -440,7 +456,7 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <div class="container nav">
 <a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -502,16 +518,16 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <section class="section"><div class="container">
 <div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
 <div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
-<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<h2 data-sh><span class="check-number">1.</span> در یک نگاه</h2>
 <div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People</td></tr><tr><td>ترجمه‌ی عنوان</td><td>الگوریتم‌ها به زبان ساده؛ راهنمای مصور برای برنامه‌نویسان و دیگر آدم‌های کنجکاو</td></tr><tr><td>نویسنده</td><td>آدیتیا بهارگاوا، مهندس نرم‌افزار با پیشینه‌ی علوم کامپیوتر و هنرهای زیبا</td></tr><tr><td>ناشر</td><td>Manning</td></tr><tr><td>چاپ نخست</td><td>۲۰۱۶، ۲۵۶ صفحه</td></tr><tr><td>تازه‌ترین ویرایش</td><td>ویرایش دوم، ۲۰۲۴، ۳۲۰ صفحه، با پیش‌گفتار دنیل زینگارو</td></tr><tr><td>موضوع</td><td>الگوریتم‌های پایه‌ی برنامه‌نویسی، با بیش از ۴۰۰ تصویر و نمونه‌کد پایتون</td></tr></table></div>
 <p><strong>ایده‌ی اصلی در یک جمله:</strong> الگوریتم چیز ترسناکی نیست؛ دستور کاری روشن برای حل یک مسئله است و با تصویر و مثال روزمره هر کسی می‌تواند آن را بفهمد.</p>
 <blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌ی ناشر برای هر دو ویرایش، فهرست کامل فصل‌ها و بخش‌های ویرایش دوم و سابقه‌ی کتاب‌فروشی‌هاست. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
-<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<h2 data-sh><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h2>
 <p>بیشتر کتاب‌های الگوریتم با اثبات و فرمول شروع می‌شوند و خیلی‌ها همان فصل اول کتاب را می‌بندند. این کتاب راه دیگری رفته است: هر ایده را اول با نقاشی و یک مثال ساده نشان می‌دهد و بعد سراغ کد می‌رود.</p>
 <p>ناشر می‌گوید کتاب بیش از ۴۰۰ تصویر دارد و برای خواندنش ریاضی پیشرفته یا مهارت بالای برنامه‌نویسی لازم نیست. نمونه‌کدها به زبان پایتون است.</p>
 <p>ویرایش دوم در سال ۲۰۲۴ منتشر شد. دو فصل تازه درباره‌ی درخت‌ها دارد، کدها به پایتون ۳ به‌روز شده و پیوستی درباره‌ی مسئله‌های بسیار سخت به آن اضافه شده است.</p>
 <p>سراغش رفتیم چون فهمیدن الگوریتم فقط کار برنامه‌نویس نیست. موتور جست‌وجو، نقشه‌ی مسیریاب، پیشنهاد فیلم و حتی <a class="xl" href="lesson01.html">بلاکچین</a>، همه روی همین چند ایده‌ی پایه ساخته شده‌اند.</p>
-<h3><span class="check-number">3.</span> ده درس برای حل گام‌به‌گام مسئله</h3>
+<h2 data-sh><span class="check-number">3.</span> ده درس برای حل گام‌به‌گام مسئله</h2>
 <blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی فهرست و معرفی کتاب است، نه نقل مستقیم از آن. مثال‌ها از ماست.</blockquote>
 <p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. هر بار نصف کن</strong></p>
 <p>کتاب با جست‌وجوی دودویی شروع می‌شود. فرض کنیم در دفترچه‌ای مرتب، دنبال یک نام هستیم. می‌شود از صفحه‌ی اول یکی‌یکی جلو رفت. راه بهتر این است که وسط دفتر را باز کنیم و هر بار نیمه‌ای را که نام در آن نیست کنار بگذاریم.</p>
@@ -555,15 +571,15 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <p>فصل آخر فهرستی از قدم‌های بعدی می‌دهد؛ از فیلتر بلوم تا تبادل کلید در ارتباط امن وب.</p>
 <p><strong>نکته‌ی درس:</strong> این کتاب در است، نه مقصد. بعد از آن، راه‌های زیادی باز می‌شود.</p>
 <p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
-<h3><span class="check-number">4.</span> هر ایده به زبان روزمره</h3>
+<h2 data-sh><span class="check-number">4.</span> هر ایده به زبان روزمره</h2>
 <div class="tw"><table><tr><th>ایده</th><th>مثال روزمره</th><th>کجا به کار می‌آید</th></tr><tr><td>جست‌وجوی دودویی</td><td>باز کردن دفتر از وسط</td><td>جست‌وجو در داده‌ی مرتب</td></tr><tr><td>O بزرگ</td><td>اگر مهمان ده برابر شود، کار چند برابر می‌شود؟</td><td>مقایسه‌ی روش‌ها</td></tr><tr><td>بازگشت</td><td>جعبه در جعبه</td><td>شکستن مسئله‌ی بزرگ</td></tr><tr><td>جدول هش</td><td>دفتر قیمتِ از حفظ</td><td>پیدا کردن فوری</td></tr><tr><td>گراف</td><td>نقشه‌ی شهرها و جاده‌ها</td><td>مسیریابی و شبکه‌ها</td></tr><tr><td>حریصانه</td><td>بهترین انتخابِ همین لحظه</td><td>جواب سریع و قابل‌قبول</td></tr><tr><td>برنامه‌ریزی پویا</td><td>جدولِ جواب‌های قبلی</td><td>بهینه‌سازی با منابع محدود</td></tr><tr><td>نزدیک‌ترین همسایه</td><td>شبیه چه کسانی هستی؟</td><td>پیشنهاد و دسته‌بندی</td></tr></table></div>
-<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<h2 data-sh><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h2>
 <blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
 <p>اول، مهارت. برنامه‌نویسی از مهارت‌هایی است که بازار جهانی می‌خرد و از هر جای دنیا می‌شود با آن کار کرد. الگوریتم‌های پایه بخش ثابت این مهارت‌اند. ناشر هم کتاب را برای آمادگی مصاحبه‌های فنی معرفی می‌کند.</p>
 <p>دوم، طرز فکر. حتی اگر هیچ‌وقت کد ننویسیم، این پرسش‌ها به کار کسب‌وکار می‌آید: اگر مشتری ده برابر شود، روش امروز ما جواب می‌دهد؟ کدام کار را بارها از نو انجام می‌دهیم که می‌شد یک بار انجام داد و نگه داشت؟</p>
 <p>سوم، فهم دنیای دیجیتال. کیف پول، صرافی، بانکداری همراه و بلاکچین روی همین ساختارها کار می‌کنند. کسی که آن‌ها را بشناسد، با ابزارهای مالی تازه آگاهانه‌تر روبه‌رو می‌شود.</p>
 <p>و چهارم، شیوه‌ی یادگیری. کتاب نشان می‌دهد موضوع سخت را می‌شود با تصویر و مثال کوچک شروع کرد. این روش را برای هر مهارت تازه‌ای می‌توان به کار برد. با هم دنبال می‌کنیم.</p>
-<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<h2 data-sh><span class="check-number">6.</span> نقدها و محدودیت‌ها</h2>
 <ul>
 <li><strong>مقدمه است، نه مرجع:</strong> کتاب آگاهانه اثبات‌ها و ریاضی را کنار گذاشته است. برای درس دانشگاهی یا کار پژوهشی، بعد از آن یک کتاب درسی کامل لازم است</li>
 </ul>
@@ -579,7 +595,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li><strong>محدودیت این خلاصه:</strong> در منابعی که دیدیم فقط معرفی ناشر و ستایش‌های پشت جلد بود و نقد مستقل جدی پیدا نکردیم. نکته‌های بالا ارزیابی خود ما از فهرست و معرفی کتاب است. شمار «بیش از صد هزار خواننده» هم گفته‌ی ناشر درباره‌ی ویرایش اول است</li>
 </ul>
-<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<h2 data-sh><span class="check-number">7.</span> برای چه کسی مفید است؟</h2>
 <ul>
 <li>کسی که تازه برنامه‌نویسی را شروع کرده و از کتاب‌های سنگین الگوریتم دلسرد شده است</li>
 </ul>
@@ -591,19 +607,19 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 </ul>
 <p><strong>جمع‌بندی دیتومان:</strong> این کتاب نشان می‌دهد پشت نرم‌افزارهای بزرگ چند ایده‌ی ساده ایستاده است: نصف کردن، شکستن مسئله، نگه داشتن جواب و دیدن دنیا به شکل شبکه. یاد گرفتنشان استعداد ویژه نمی‌خواهد؛ حوصله و مثال خوب می‌خواهد.</p>
 <p><strong>پرسش پایانی:</strong> کدام کار تکراری در روز تو هست که اگر یک بار برایش «دستور کار» بنویسی، وقتت آزاد می‌شود؟</p>
-<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson01.html">بلاکچین چیست؟</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-computer-networking.html">خلاصه کتاب «شبکه‌های کامپیوتری»</a></li><li><a href="book-how-not-to-be-wrong.html">خلاصه کتاب «چگونه اشتباه نکنیم»</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
-<h3>منابع</h3><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson01.html">بلاکچین چیست؟</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="book-computer-networking.html">خلاصه کتاب «شبکه‌های کامپیوتری»</a></li><li><a href="book-how-not-to-be-wrong.html">خلاصه کتاب «چگونه اشتباه نکنیم»</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h2 data-sh>منابع</h2><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
 <div class="lesson-content en" id="en-content" style="display:none">
-<h3><span class="check-number">1.</span> At a glance</h3>
+<h2 data-sh><span class="check-number">1.</span> At a glance</h2>
 <div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People</td></tr><tr><td>Author</td><td>Aditya Y. Bhargava, a software engineer with a background in computer science and fine arts</td></tr><tr><td>Publisher</td><td>Manning</td></tr><tr><td>First edition</td><td>2016, 256 pages</td></tr><tr><td>Latest edition</td><td>Second edition, 2024, 320 pages, with a foreword by Daniel Zingaro</td></tr><tr><td>Subject</td><td>The basic algorithms of programming, with more than 400 illustrations and code samples in Python</td></tr></table></div>
 <p><strong>The idea in one line:</strong> An algorithm is nothing to fear; it is a clear set of steps for solving a problem, and with pictures and everyday examples anyone can understand it.</p>
 <blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's pages for both editions, the full list of chapters and sections of the second edition and bookshop records. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
-<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<h2 data-sh><span class="check-number">2.</span> What this book is, and why we picked it</h2>
 <p>Most algorithm books open with proofs and formulas, and many readers close them in chapter one. This book takes another road: it shows each idea first with a drawing and a simple example, and only then turns to code.</p>
 <p>The publisher says the book has more than 400 illustrations and needs no advanced maths or programming skill. The code samples are in Python.</p>
 <p>The second edition came out in 2024. It adds two chapters on trees, updates the code to Python 3 and adds an appendix on very hard problems.</p>
 <p>We picked it because understanding algorithms is not only a programmer's business. Search engines, route planners, film recommendations and even blockchains are built on the same few basic ideas.</p>
-<h3><span class="check-number">3.</span> Ten lessons for solving problems step by step</h3>
+<h2 data-sh><span class="check-number">3.</span> Ten lessons for solving problems step by step</h2>
 <blockquote>These ten lessons are Ditoman's teaching frame built on the book's contents and description, not quotations from it. The examples are ours.</blockquote>
 <p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. Halve it every time</strong></p>
 <p>The book starts with binary search. Suppose we are looking for a name in a sorted notebook. We could go page by page from the start. The better way is to open the middle and each time discard the half the name cannot be in.</p>
@@ -647,15 +663,15 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <p>The last chapter lists next steps, from Bloom filters to the key exchange behind secure web connections.</p>
 <p><strong>The takeaway:</strong> this book is a door, not a destination. Many roads open after it.</p>
 <p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
-<h3><span class="check-number">4.</span> Each idea in everyday language</h3>
+<h2 data-sh><span class="check-number">4.</span> Each idea in everyday language</h2>
 <div class="tw"><table><tr><th>Idea</th><th>Everyday example</th><th>Where it is used</th></tr><tr><td>Binary search</td><td>Opening the notebook in the middle</td><td>Searching sorted data</td></tr><tr><td>Big O</td><td>If the guests grow tenfold, how much more work?</td><td>Comparing methods</td></tr><tr><td>Recursion</td><td>A box inside a box</td><td>Breaking up a big problem</td></tr><tr><td>Hash table</td><td>The price list known by heart</td><td>Instant lookup</td></tr><tr><td>Graph</td><td>A map of cities and roads</td><td>Routing and networks</td></tr><tr><td>Greedy</td><td>The best choice right now</td><td>A fast, acceptable answer</td></tr><tr><td>Dynamic programming</td><td>A table of earlier answers</td><td>Optimising with limited resources</td></tr><tr><td>Nearest neighbours</td><td>Who are you most like?</td><td>Recommending and classifying</td></tr></table></div>
-<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<h2 data-sh><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h2>
 <blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
 <p>First, skill. Programming is one of the skills the world market pays for, and it can be done from anywhere. The basic algorithms are a fixed part of that skill. The publisher also presents the book as preparation for technical interviews.</p>
 <p>Second, a way of thinking. Even if we never write code, these questions serve a business: if customers grow tenfold, will today's method hold? Which job do we redo again and again that could be done once and kept?</p>
 <p>Third, understanding the digital world. Wallets, exchanges, mobile banking and blockchains run on these same structures. Someone who knows them meets new financial tools with more awareness.</p>
 <p>Fourth, a way of learning. The book shows that a hard subject can be started with a picture and a small example. That method works for any new skill. We follow it together.</p>
-<h3><span class="check-number">6.</span> Critique and limits</h3>
+<h2 data-sh><span class="check-number">6.</span> Critique and limits</h2>
 <ul>
 <li><strong>An introduction, not a reference:</strong> the book deliberately leaves out proofs and maths. For a university course or research work, a full textbook is needed after it</li>
 </ul>
@@ -671,7 +687,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li><strong>Limits of this summary:</strong> the sources we saw held only the publisher's description and cover endorsements, and we found no serious independent critique. The points above are our own assessment of the contents and description. The figure of more than 100,000 readers is the publisher's statement about the first edition</li>
 </ul>
-<h3><span class="check-number">7.</span> Who is it for?</h3>
+<h2 data-sh><span class="check-number">7.</span> Who is it for?</h2>
 <ul>
 <li>Anyone who has just started programming and was put off by the heavy algorithm books</li>
 </ul>
@@ -683,8 +699,8 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 </ul>
 <p><strong>Ditoman's conclusion:</strong> this book shows that a few simple ideas stand behind big software: <a class="xl" href="lesson30.en.html">halving</a>, breaking a problem up, keeping answers and seeing the world as a network. Learning them takes no special talent; it takes patience and good examples.</p>
 <p><strong>A closing question:</strong> which repeated task in your day would free your time if you wrote its set of steps once?</p>
-<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson01.html">What is blockchain?</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="book-computer-networking.html">Book summary: Computer Networking</a></li><li><a href="book-how-not-to-be-wrong.html">Book summary: How Not to Be Wrong</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
-<h3>Sources</h3><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+<h2 data-sh>Read more</h2><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson01.html">What is blockchain?</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="book-computer-networking.html">Book summary: Computer Networking</a></li><li><a href="book-how-not-to-be-wrong.html">Book summary: How Not to Be Wrong</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Manning: Grokking Algorithms, Second Edition (publisher page)</a></li><li><a href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Manning: Grokking Algorithms, first edition (publisher page)</a></li><li><a href="https://www.oreilly.com/library/view/grokking-algorithms-second/9781633438538/" target="_blank" rel="noopener">O'Reilly: Grokking Algorithms, Second Edition (contents)</a></li><li><a href="https://mitpressbookstore.mit.edu/book/9781633438538" target="_blank" rel="noopener">MIT Press Bookstore: Grokking Algorithms, Second Edition (record)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
 </div>
 </section>
 

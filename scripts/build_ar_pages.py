@@ -155,7 +155,7 @@ def drop_english(s):
             # an empty, hidden element of the same kind stays in its place: sibling rules in the stylesheets
             # (p + p spacing) and lang.js's pairing of an unlabelled element with the Persian line after it
             # (which would otherwise hide the lesson cover) see the same structure as before
-            t = "div" if re.fullmatch(r"h[1-6]", tag.lower()) else tag
+            t = "div" if re.fullmatch(r"h[1-6]", tag.lower()) else ("span" if tag.lower() == "a" else tag)
             out.append(f'<{t} lang="en" hidden></{t}>')
         pos = end
     body = "".join(out)

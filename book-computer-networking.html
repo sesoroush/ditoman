@@ -328,9 +328,21 @@ padding: 24px;
 .tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
 blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
 .en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-computer-networking.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/book-computer-networking.en.html" />
@@ -345,6 +357,10 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <meta property="og:description" content="خلاصه و تحلیل دیتومان از Computer Networking: A Top-Down Approach نوشته‌ی کوروس و راس: ده درس ساده از لایه‌های اینترنت، از وب و DNS تا TCP، مسیریابی، وای‌فای و امنیت. Ditoman book summary." />
 <meta property="og:url" content="https://ditoman.com/book-computer-networking.html" />
 <meta property="og:image" content="https://ditoman.com/social/book-computer-networking/card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="1200" />
+<meta property="og:image:alt" content="خلاصه کتاب شبکه‌های کامپیوتری: رویکرد بالا به پایین | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="خلاصه کتاب شبکه‌های کامپیوتری: رویکرد بالا به پایین | دیتومان" />
 <meta name="twitter:description" content="خلاصه و تحلیل دیتومان از Computer Networking: A Top-Down Approach نوشته‌ی کوروس و راس: ده درس ساده از لایه‌های اینترنت، از وب و DNS تا TCP، مسیریابی، وای‌فای و امنیت. Ditoman book summary." />
@@ -440,7 +456,7 @@ blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);paddin
 <div class="container nav">
 <a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -502,17 +518,17 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <section class="section"><div class="container">
 <div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
 <div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
-<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<h2 data-sh><span class="check-number">1.</span> در یک نگاه</h2>
 <div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Computer Networking: A Top-Down Approach</td></tr><tr><td>ترجمه‌ی عنوان</td><td>شبکه‌های کامپیوتری؛ رویکرد بالا به پایین</td></tr><tr><td>نویسندگان</td><td>جیمز کوروس و کیت راس</td></tr><tr><td>ناشر</td><td>ویرایش اول Addison-Wesley؛ ویرایش‌های تازه Pearson</td></tr><tr><td>انتشار</td><td>ویرایش اول ۲۰۰۱، با عنوان فرعی «با محوریت اینترنت»؛ ویرایش نهم سپتامبر ۲۰۲۵</td></tr><tr><td>حجم</td><td>۷۱۲ صفحه در ویرایش اول؛ ۷۲۰ صفحه در ویرایش نهم</td></tr><tr><td>ساختار</td><td>هشت فصل در ویرایش نهم</td></tr><tr><td>موضوع</td><td>اینترنت چطور کار می‌کند، لایه به لایه، از برنامه‌ها تا سیم و موج</td></tr></table></div>
 <p><strong>ایده‌ی اصلی در یک جمله:</strong> برای فهمیدن شبکه، از همان جایی شروع کنیم که هر روز با آن سروکار داریم، یعنی برنامه‌ها، و بعد قدم‌به‌قدم پایین برویم تا ببینیم زیر آن چه می‌گذرد.</p>
 <blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن وب‌سایت خودِ نویسندگان (معرفی کتاب و تازه‌های ویرایش نهم)، فهرست فصل‌ها در صفحه‌ی فروش ناشر و سابقه‌ی کتابخانه‌ای ویرایش اول است. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
-<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<h2 data-sh><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h2>
 <p>این یک درسنامه‌ی دانشگاهی است، نه کتاب عمومی. نویسندگانش دو استاد شبکه‌اند که به گفته‌ی خودشان هر کدام بیش از سی سال این درس را داده‌اند و در سال ۱۹۷۹ در یک کلاس دانشگاه کلمبیا با هم آشنا شدند.</p>
 <p>ویژگی کتاب در عنوانش است: «بالا به پایین». بیشتر درسنامه‌های قدیمی‌تر از سیم و سیگنال شروع می‌کردند و آخر کار به برنامه‌ها می‌رسیدند. کوروس و راس برعکس رفتند. به توضیح خودشان، وقتی دانشجو از وب و ایمیل و ویدئو شروع می‌کند، انگیزه دارد و زود می‌تواند برنامه‌ی شبکه‌ای خودش را بنویسد.</p>
 <p>به گفته‌ی نویسندگان، کتاب به ۱۴ زبان ترجمه شده است. اسلایدها، درس‌های ویدئویی، تمرین‌های تعاملی و آزمایش‌های Wireshark را هم رایگان روی وب‌سایتشان گذاشته‌اند.</p>
 <p>سراغش رفتیم چون پرداخت با کارت، بانکداری موبایل، <a class="xl" href="lesson01.html">بلاکچین</a> و هوش مصنوعی همه روی همین شبکه سوارند. کسی که شبکه را بفهمد، دنیای دیجیتال را بهتر می‌فهمد.</p>
 <p>در این صفحه همه‌چیز را ساده و با مثال روزمره می‌گوییم. برای دنبال کردنش لازم نیست برنامه‌نویس باشی.</p>
-<h3><span class="check-number">3.</span> ده درس از لایه‌های اینترنت</h3>
+<h2 data-sh><span class="check-number">3.</span> ده درس از لایه‌های اینترنت</h2>
 <blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ترتیب فصل‌های کتاب است، نه نقل مستقیم از آن. مثال‌ها از ماست.</blockquote>
 <p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. اینترنت، شبکه‌ای از شبکه‌هاست</strong></p>
 <p>فصل اول تصویر کلی را می‌دهد. اینترنت یک دستگاه یا یک شرکت نیست. هزاران شبکه‌ی جدا، از شبکه‌ی خانه تا شبکه‌ی اپراتورها، به هم وصل شده‌اند و با قاعده‌های مشترک حرف می‌زنند.</p>
@@ -563,9 +579,9 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <p>پاسخ سه چیز است: رمزنگاری برای محرمانه ماندن، امضای دیجیتال برای دست‌نخورده ماندن و احراز هویت برای شناختن طرف مقابل. قفل کنار نشانی سایت‌ها، یعنی TLS، و رمز وای‌فای، یعنی WPA3، نمونه‌های روزمره‌ی آن‌اند.</p>
 <p><strong>نکته‌ی درس:</strong> اینترنت در آغاز برای اعتماد ساخته شد، نه برای امنیت؛ امنیت را بعداً لایه‌به‌لایه به آن اضافه کرده‌اند و هنوز هم می‌کنند.</p>
 <p style="color:#9fb6b9">در دیتومان: <a href="lesson17.html" style="color:#57D9C7">چطور پول دیجیتالمان را از دست ندهیم؟</a></p>
-<h3><span class="check-number">4.</span> هشت فصل کتاب در یک جدول</h3>
+<h2 data-sh><span class="check-number">4.</span> هشت فصل کتاب در یک جدول</h2>
 <div class="tw"><table><tr><th>فصل</th><th>موضوع</th><th>مثال روزمره</th></tr><tr><td>۱</td><td>شبکه‌های کامپیوتری و اینترنت</td><td>تصویر کلی؛ بسته، تأخیر، لایه</td></tr><tr><td>۲</td><td>لایه‌ی کاربرد</td><td>وب، ایمیل، DNS، پخش ویدئو</td></tr><tr><td>۳</td><td>لایه‌ی انتقال</td><td>TCP و UDP؛ رساندن مطمئن و کنترل ازدحام</td></tr><tr><td>۴</td><td>لایه‌ی شبکه: صفحه‌ی داده</td><td>آدرس IP و جلو بردن بسته در مسیریاب</td></tr><tr><td>۵</td><td>لایه‌ی شبکه: صفحه‌ی کنترل</td><td>انتخاب مسیر و مدیریت نرم‌افزاری شبکه</td></tr><tr><td>۶</td><td>لایه‌ی پیوند و شبکه‌های محلی</td><td>کابل شبکه، سوئیچ، مرکز داده</td></tr><tr><td>۷</td><td>شبکه‌های بی‌سیم و موبایل</td><td>وای‌فای، ۵G، بلوتوث، ماهواره</td></tr><tr><td>۸</td><td>امنیت در شبکه</td><td>رمزنگاری، TLS، WPA3</td></tr></table></div>
-<h3><span class="check-number">5.</span> کدام ویرایش؟ چه چیزی کهنه شده است؟</h3>
+<h2 data-sh><span class="check-number">5.</span> کدام ویرایش؟ چه چیزی کهنه شده است؟</h2>
 <p>تازه‌ترین ویرایش، ویرایش نهم است که در ۲۰۲۵ منتشر شد.</p>
 <ul>
 <li><strong>همیشه معتبر:</strong> منطق لایه‌بندی، بسته، نشانی‌دهی، رساندن مطمئن و کنترل ازدحام. این پایه‌ها از ویرایش اول تا امروز عوض نشده‌اند</li>
@@ -574,14 +590,14 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <li><strong>در ویرایش‌های قدیمی کهنه است:</strong> جزئیات فناوری. ویرایش‌های قدیمی از HTTP/3، ۵G، وای‌فای‌های تازه، TLS 1.3 و مدیریت نرم‌افزاری شبکه چیزی ندارند یا کم دارند</li>
 </ul>
 <p>اگر فقط می‌خواهی مفهوم‌ها را یاد بگیری، یک ویرایش قدیمی‌تر هم کار را راه می‌اندازد. اگر برای کار حرفه‌ای می‌خوانی، ویرایش تازه یا مطالب رایگان وب‌سایت نویسندگان را ببین.</p>
-<h3><span class="check-number">6.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<h2 data-sh><span class="check-number">6.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h2>
 <blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
 <p>اول، یک مهارت پایه. شبکه زیر همه‌ی شغل‌های دیجیتال است: برنامه‌نویسی وب و موبایل، امنیت، رایانش ابری، داده و هوش مصنوعی. کسی که این پایه را محکم یاد بگیرد، هر فناوری تازه‌ای را سریع‌تر می‌فهمد.</p>
 <p>دوم، مسیر یادگیری در دسترس است. درس‌های ویدئویی، اسلایدها و تمرین‌های نویسندگان رایگان روی وب‌سایتشان هست. برای شروع به چیزی جز یک کامپیوتر، حوصله و کمی انگلیسی نیاز نیست.</p>
 <p>سوم، فهم بهتر پول دیجیتال. تراکنش کارت بانکی، انتقال رمزارز و اپلیکیشن بانک همه بسته‌هایی‌اند که روی همین لایه‌ها سفر می‌کنند. وقتی بدانیم قفل کنار نشانی سایت یعنی چه و چرا وای‌فای عمومی احتیاط می‌خواهد، از دارایی دیجیتال خودمان بهتر مراقبت می‌کنیم.</p>
 <p>چهارم، برای کسب‌وکارها. صاحب یک فروشگاه اینترنتی یا یک استارتاپ لازم نیست مهندس شبکه باشد، اما دانستن اینکه کندی از کجا می‌آید و سرور نزدیک‌تر به مشتری چه فرقی می‌کند، تصمیم‌های فنی و هزینه‌ای را روشن‌تر می‌کند.</p>
 <p>و پنجم، یک روش فکر کردن. لایه‌بندی، قاعده‌ی مشترک و جدا کردن تصمیم از اجرا، در مدیریت یک تیم یا یک کسب‌وکار هم به کار می‌آید.</p>
-<h3><span class="check-number">7.</span> نقدها و محدودیت‌ها</h3>
+<h2 data-sh><span class="check-number">7.</span> نقدها و محدودیت‌ها</h2>
 <p>ما نقد مکتوب و جدی‌ای بر این درسنامه پیدا نکردیم که بتوانیم به آن ارجاع بدهیم. آنچه در ادامه می‌آید محدودیت‌هایی است که از ساختار کتاب و توضیح خود نویسندگان پیداست.</p>
 <ul>
 <li><strong>لایه‌ی فیزیکی کم‌رنگ است:</strong> در فهرست هشت فصل، فصل جدایی برای سیگنال، کابل و موج نیست. کسی که به سخت‌افزار و مخابرات علاقه دارد باید منبع دیگری هم بخواند</li>
@@ -601,7 +617,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li><strong>محدودیت این خلاصه:</strong> ما متن کامل کتاب را نخوانده‌ایم. این صفحه یک نقشه‌ی راه ساده است و جای خودِ درسنامه، تمرین‌ها و آزمایش‌ها را نمی‌گیرد</li>
 </ul>
-<h3><span class="check-number">8.</span> برای چه کسی مفید است؟</h3>
+<h2 data-sh><span class="check-number">8.</span> برای چه کسی مفید است؟</h2>
 <ul>
 <li>دانشجوی کامپیوتر، برق یا فناوری اطلاعات که درس شبکه دارد</li>
 </ul>
@@ -616,20 +632,20 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 </ul>
 <p><strong>جمع‌بندی دیتومان:</strong> اینترنت جادو نیست؛ چند لایه‌ی ساده است که روی هم چیده شده‌اند و هر کدام یک کار را خوب انجام می‌دهند. این درسنامه همین را قدم‌به‌قدم نشان می‌دهد، از برنامه‌ای که هر روز باز می‌کنیم تا موجی که از هوا می‌گذرد. یاد گرفتنش وقت می‌خواهد، اما پایه‌ای است که سال‌ها به کار می‌آید. با هم دنبال می‌کنیم.</p>
 <p><strong>پرسش پایانی:</strong> دفعه‌ی بعد که سایتی کند باز شد، فکر می‌کنی مشکل در کدام لایه است؟</p>
-<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson16.html">آدرس، شبکه، کارمزد: یک تراکنش کریپتویی چطور کار می‌کند؟</a></li><li><a href="lesson14.html">وقتی کارت می‌کشیم، پول چطور جابه‌جا می‌شود؟</a></li><li><a href="lesson17.html">چطور پول دیجیتالمان را از دست ندهیم؟</a></li><li><a href="book-mastering-bitcoin.html">خلاصه کتاب «تسلط بر بیت‌کوین»</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
-<h3>منابع</h3><ul class="sources"><li><a href="https://gaia.cs.umass.edu/kurose_ross/index.php" target="_blank" rel="noopener">Kurose and Ross: the authors' website for the book (free lectures, slides and labs)</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/ninth.php" target="_blank" rel="noopener">Kurose and Ross: What's new in the 9th edition?</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/about.php" target="_blank" rel="noopener">Kurose and Ross: about the book and the top-down approach</a></li><li><a href="https://www.informit.com/store/computer-networking-a-top-down-approach-book-9780135429334" target="_blank" rel="noopener">InformIT (Pearson): 9th edition, publication details and table of contents</a></li><li><a href="https://openlibrary.org/books/OL7407536M/Computer_Networking?mode=all" target="_blank" rel="noopener">Open Library: record of the first edition (Addison-Wesley, 2001)</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00001645121" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record of the first edition</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson16.html">آدرس، شبکه، کارمزد: یک تراکنش کریپتویی چطور کار می‌کند؟</a></li><li><a href="lesson14.html">وقتی کارت می‌کشیم، پول چطور جابه‌جا می‌شود؟</a></li><li><a href="lesson17.html">چطور پول دیجیتالمان را از دست ندهیم؟</a></li><li><a href="book-mastering-bitcoin.html">خلاصه کتاب «تسلط بر بیت‌کوین»</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h2 data-sh>منابع</h2><ul class="sources"><li><a href="https://gaia.cs.umass.edu/kurose_ross/index.php" target="_blank" rel="noopener">Kurose and Ross: the authors' website for the book (free lectures, slides and labs)</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/ninth.php" target="_blank" rel="noopener">Kurose and Ross: What's new in the 9th edition?</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/about.php" target="_blank" rel="noopener">Kurose and Ross: about the book and the top-down approach</a></li><li><a href="https://www.informit.com/store/computer-networking-a-top-down-approach-book-9780135429334" target="_blank" rel="noopener">InformIT (Pearson): 9th edition, publication details and table of contents</a></li><li><a href="https://openlibrary.org/books/OL7407536M/Computer_Networking?mode=all" target="_blank" rel="noopener">Open Library: record of the first edition (Addison-Wesley, 2001)</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00001645121" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record of the first edition</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
 <div class="lesson-content en" id="en-content" style="display:none">
-<h3><span class="check-number">1.</span> At a glance</h3>
+<h2 data-sh><span class="check-number">1.</span> At a glance</h2>
 <div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Computer Networking: A Top-Down Approach</td></tr><tr><td>Authors</td><td>James F. Kurose and Keith W. Ross</td></tr><tr><td>Publisher</td><td>First edition Addison-Wesley; recent editions Pearson</td></tr><tr><td>Published</td><td>First edition 2001, subtitled "Featuring the Internet"; ninth edition September 2025</td></tr><tr><td>Length</td><td>712 pages in the first edition; 720 pages in the ninth</td></tr><tr><td>Structure</td><td>Eight chapters in the ninth edition</td></tr><tr><td>Subject</td><td>How the internet works, layer by layer, from applications down to wires and radio</td></tr></table></div>
 <p><strong>The idea in one line:</strong> To understand networks, start where we meet them every day, the applications, and go down step by step to see what happens underneath.</p>
 <blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the authors' own website (their description of the book and of what is new in the ninth edition), the chapter list on the publisher's store page and library records of the first edition. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the authors'.</blockquote>
-<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<h2 data-sh><span class="check-number">2.</span> What this book is, and why we picked it</h2>
 <p>This is a university textbook, not a general-interest book. Its authors are two networking professors who, by their own account, have each taught the subject for more than thirty years and met in a class at Columbia University in 1979.</p>
 <p>The book's mark is in its title: top-down. Most older textbooks began with wires and signals and reached applications last. Kurose and Ross went the other way. As they explain it, a student who starts with the web, email and video is motivated and can write a network application early.</p>
 <p>According to the authors, the book has been translated into 14 languages. They also offer slides, video lectures, interactive exercises and Wireshark labs free on their website.</p>
 <p>We picked it because card payments, mobile banking, <a class="xl" href="lesson01.en.html">blockchains</a> and AI all ride on this network. Whoever understands the network understands the digital world better.</p>
 <p>On this page everything is said simply, with everyday examples. You do not need to be a programmer to follow.</p>
-<h3><span class="check-number">3.</span> Ten lessons from the layers of the internet</h3>
+<h2 data-sh><span class="check-number">3.</span> Ten lessons from the layers of the internet</h2>
 <blockquote>These ten lessons are Ditoman's teaching frame built on the order of the book's chapters, not quotations from it. The examples are ours.</blockquote>
 <p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. The internet is a network of networks</strong></p>
 <p>Chapter one gives the big picture. The internet is not one machine or one company. Thousands of separate networks, from a home network to the carriers', are joined together and talk by shared rules.</p>
@@ -680,9 +696,9 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <p>The answer has three parts: encryption for secrecy, digital signatures for integrity and authentication to know the other side. The padlock beside a site's address, TLS, and the Wi-Fi password scheme, WPA3, are everyday examples.</p>
 <p><strong>The takeaway:</strong> the internet was first built for trust, not for security; security was added layer by layer later, and still is.</p>
 <p style="color:#9fb6b9">On Ditoman: <a href="lesson17.html" style="color:#57D9C7">How not to lose your digital money</a></p>
-<h3><span class="check-number">4.</span> The eight chapters in one table</h3>
+<h2 data-sh><span class="check-number">4.</span> The eight chapters in one table</h2>
 <div class="tw"><table><tr><th>Chapter</th><th>Subject</th><th>Everyday example</th></tr><tr><td>1</td><td>Computer networks and the internet</td><td>The big picture; packets, delay, layers</td></tr><tr><td>2</td><td>Application layer</td><td>Web, email, DNS, video streaming</td></tr><tr><td>3</td><td>Transport layer</td><td>TCP and UDP; reliable delivery and congestion control</td></tr><tr><td>4</td><td>Network layer: data plane</td><td>IP addresses and forwarding at the router</td></tr><tr><td>5</td><td>Network layer: control plane</td><td>Choosing routes and software-run networks</td></tr><tr><td>6</td><td>Link layer and LANs</td><td>Network cable, switches, data centres</td></tr><tr><td>7</td><td>Wireless and mobile networks</td><td>Wi-Fi, 5G, Bluetooth, satellite</td></tr><tr><td>8</td><td>Security in computer networks</td><td>Encryption, TLS, WPA3</td></tr></table></div>
-<h3><span class="check-number">5.</span> Which edition? What is dated?</h3>
+<h2 data-sh><span class="check-number">5.</span> Which edition? What is dated?</h2>
 <p>The latest edition is the ninth, published in 2025.</p>
 <ul>
 <li><strong>Always valid:</strong> the logic of layering, packets, addressing, reliable delivery and congestion control. These basics have not changed from the first edition to today</li>
@@ -691,14 +707,14 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <li><strong>Dated in old editions:</strong> technology detail. Older editions have little or nothing on HTTP/3, 5G, recent Wi-Fi, TLS 1.3 and software-defined networking</li>
 </ul>
 <p>If you only want the concepts, an older edition will do. If you read for professional work, use the latest edition or the free material on the authors' website.</p>
-<h3><span class="check-number">6.</span> Ditoman's view: what is in it for us?</h3>
+<h2 data-sh><span class="check-number">6.</span> Ditoman's view: what is in it for us?</h2>
 <blockquote>This section is Ditoman's analysis, not the authors' view.</blockquote>
 <p>First, a base skill. Networking sits under every digital job: web and mobile programming, security, cloud computing, data and AI. Whoever learns this base well understands each new technology faster.</p>
 <p>Second, the learning path is within reach. The authors' video lectures, slides and exercises are free on their website. To start you need only a computer, patience and some English.</p>
 <p>Third, a better grasp of digital money. A card transaction, a crypto transfer and a banking app are all packets travelling over these layers. Knowing what the padlock beside an address means, and why public Wi-Fi calls for care, helps us look after our own digital assets.</p>
 <p>Fourth, for businesses. The owner of an online shop or a startup need not be a network engineer, but knowing where slowness comes from and what a server closer to the customer changes makes technical and cost decisions clearer.</p>
 <p>And fifth, a way of thinking. Layering, shared rules and separating deciding from doing are useful in running a team or a business too.</p>
-<h3><span class="check-number">7.</span> Critique and limits</h3>
+<h2 data-sh><span class="check-number">7.</span> Critique and limits</h2>
 <p>We did not find a serious written critique of this textbook that we could cite. What follows are limits that show in the book's structure and in the authors' own explanations.</p>
 <ul>
 <li><strong>The physical layer is thin:</strong> the eight chapters include no separate chapter on signals, cables and radio. A reader interested in hardware and communications needs another source too</li>
@@ -718,7 +734,7 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 <ul>
 <li><strong>Limits of this summary:</strong> we have not read the full text. This page is a simple road map and does not replace the textbook, its exercises and its labs</li>
 </ul>
-<h3><span class="check-number">8.</span> Who is it for?</h3>
+<h2 data-sh><span class="check-number">8.</span> Who is it for?</h2>
 <ul>
 <li>Students of computing, electrical engineering or IT taking a networking course</li>
 </ul>
@@ -733,8 +749,8 @@ html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direct
 </ul>
 <p><strong>Ditoman's wrap-up:</strong> The internet is not magic; it is a few simple layers stacked on each other, each doing one job well. This textbook shows that step by step, from the app we open every day to the wave that crosses the air. Learning it takes time, but it is a base that serves for years. We follow it together.</p>
 <p><strong>Closing question:</strong> the next time a site opens slowly, which layer do you think the problem is in?</p>
-<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson16.html">Address, network, fee: how a crypto transaction works</a></li><li><a href="lesson14.html">When you tap your card, how does the money move?</a></li><li><a href="lesson17.html">How not to lose your digital money</a></li><li><a href="book-mastering-bitcoin.html">Book summary: Mastering Bitcoin</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
-<h3>Sources</h3><ul class="sources"><li><a href="https://gaia.cs.umass.edu/kurose_ross/index.php" target="_blank" rel="noopener">Kurose and Ross: the authors' website for the book (free lectures, slides and labs)</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/ninth.php" target="_blank" rel="noopener">Kurose and Ross: What's new in the 9th edition?</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/about.php" target="_blank" rel="noopener">Kurose and Ross: about the book and the top-down approach</a></li><li><a href="https://www.informit.com/store/computer-networking-a-top-down-approach-book-9780135429334" target="_blank" rel="noopener">InformIT (Pearson): 9th edition, publication details and table of contents</a></li><li><a href="https://openlibrary.org/books/OL7407536M/Computer_Networking?mode=all" target="_blank" rel="noopener">Open Library: record of the first edition (Addison-Wesley, 2001)</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00001645121" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record of the first edition</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+<h2 data-sh>Read more</h2><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson16.html">Address, network, fee: how a crypto transaction works</a></li><li><a href="lesson14.html">When you tap your card, how does the money move?</a></li><li><a href="lesson17.html">How not to lose your digital money</a></li><li><a href="book-mastering-bitcoin.html">Book summary: Mastering Bitcoin</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://gaia.cs.umass.edu/kurose_ross/index.php" target="_blank" rel="noopener">Kurose and Ross: the authors' website for the book (free lectures, slides and labs)</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/ninth.php" target="_blank" rel="noopener">Kurose and Ross: What's new in the 9th edition?</a></li><li><a href="https://gaia.cs.umass.edu/kurose_ross/about.php" target="_blank" rel="noopener">Kurose and Ross: about the book and the top-down approach</a></li><li><a href="https://www.informit.com/store/computer-networking-a-top-down-approach-book-9780135429334" target="_blank" rel="noopener">InformIT (Pearson): 9th edition, publication details and table of contents</a></li><li><a href="https://openlibrary.org/books/OL7407536M/Computer_Networking?mode=all" target="_blank" rel="noopener">Open Library: record of the first edition (Addison-Wesley, 2001)</a></li><li><a href="https://libcat.library.tamu.edu/Record/in00001645121" target="_blank" rel="noopener">Texas A&amp;M University Libraries: catalogue record of the first edition</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
 </div>
 </section>
 

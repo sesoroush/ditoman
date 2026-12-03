@@ -1188,7 +1188,7 @@ def credits_page(items):
             continue
         lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph["licence_url"] else keep(ph["licence"])
         rows.append(
-            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
+            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
             f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
             f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'

@@ -355,9 +355,21 @@ grid-template-columns: 1fr;
 gap: 6px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson05.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson05.en.html" />
@@ -381,6 +393,10 @@ gap: 6px;
 <meta property="og:description" content="Beş kontrol, beş dakika, sıfır maliyet: bir token&#x27;a dokunmadan önce nelere bakmalı. Kriptoda para kaybedenlerin çoğu bu kontrolleri hiç yapmadı." />
 <meta property="og:url" content="https://ditoman.com/lesson05.tr.html" />
 <meta property="og:image" content="https://ditoman.com/lesson05-token-checklist.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Herhangi Bir Token&#x27;a Dokunmadan Önce Nasıl Kontrol Edilir | Ditoman Öğren" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Herhangi Bir Token&#x27;a Dokunmadan Önce Nasıl Kontrol Edilir | Ditoman Öğren" />
 <meta name="twitter:description" content="Beş kontrol, beş dakika, sıfır maliyet: bir token&#x27;a dokunmadan önce nelere bakmalı. Kriptoda para kaybedenlerin çoğu bu kontrolleri hiç yapmadı." />
@@ -427,7 +443,7 @@ gap: 6px;
     ]
    },
    "datePublished": "2026-09-15",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Crypto, Blockchain, Cybersecurity, Personal finance"
   },
   {
@@ -465,7 +481,7 @@ gap: 6px;
 <div class="container nav">
 <a class="brand" href="index.tr.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -544,28 +560,28 @@ Dersi İngilizce veya Farsça okuyabilirsiniz. Bu yapı gelecekteki sınav, puan
 <p>Bir tokenda para kaybeden çoğu kişi yanlış projeyi seçmedi. Doğru şeyleri hiç kontrol etmediler.</p>
 <p>Aşağıdaki her kontrol ücretsiz, herkese açık ve yaklaşık bir dakika sürer. Teknik bilgi gerekmez. Sadece nereye bakacağınızı bilmeniz yeterli.</p>
 
-<h3><span class="check-number">01.</span> Sözleşme doğrulanmış mı?</h3>
+<h2 data-sh><span class="check-number">01.</span> Sözleşme doğrulanmış mı?</h2>
 <p>Tokeni BscScan gibi bir blok gezgininde açın ve Contract sekmesine gidin. Kaynak kod doğrulanmışsa okunabilir kod ve bir onay işareti görürsünüz. Doğrulanmamışsa yalnızca makine kodu görürsünüz; bu, ekip dışında hiç kimsenin tokenin gerçekte ne yaptığını okuyamadığı anlamına gelir.</p>
 <p>Doğrulanmamış olması otomatik olarak sahtekârlık demek değildir. Ancak kuralları kendiniz okumak yerine bir söze güvendiğiniz anlamına gelir.</p>
 
-<h3><span class="check-number">02.</span> Arzı kim elinde tutuyor?</h3>
+<h2 data-sh><span class="check-number">02.</span> Arzı kim elinde tutuyor?</h2>
 <p>Holders sekmesini açın. En büyük cüzdanların toplam arzın ne kadarını kontrol ettiğine bakın.</p>
 <p>Az sayıda cüzdan neredeyse her şeye sahipse, tek bir kişinin tek bir kararı tüm piyasayı hareket ettirebilir. Yoğunlaşma kötü niyetin kanıtı değildir ve birçok genç proje böyle başlar. Ama her zaman bir risktir ve bunu hareket ettikten sonra değil, önce bilmek daha iyidir.</p>
 
-<h3><span class="check-number">03.</span> Hâlâ yeni token oluşturulabilir mi?</h3>
+<h2 data-sh><span class="check-number">03.</span> Hâlâ yeni token oluşturulabilir mi?</h2>
 <p>Read Contract bölümünde owner adlı bir fonksiyon arayın. Normal bir cüzdan adresi döndürüyorsa, sözleşmedeki yalnızca sahibe ait fonksiyonları, yeni token oluşturma dahil, o kişi hâlâ kontrol ediyor demektir.</p>
 <p>Tamamen sıfırlardan oluşan bir adres döndürüyorsa sahiplik terk edilmiş demektir. Bu yetkiler kalıcı olarak gitmiştir ve ilk ekip dahil kimse onları geri getiremez.</p>
 <p>Bu önemlidir, çünkü sınırsız büyüyebilen bir arz, tokeni elinde tutan herkesin payını sulandırabilir.</p>
 
-<h3><span class="check-number">04.</span> Gizli kısıtlamalar var mı?</h3>
+<h2 data-sh><span class="check-number">04.</span> Gizli kısıtlamalar var mı?</h2>
 <p>Sözleşme kodunda transfer vergilerini, duraklatma fonksiyonlarını veya belirli adresleri engelleme yetkisini arayın. Bazı tokenlar, alım normal işlerken satış işlemeyecek biçimde tasarlanır.</p>
 <p>Bu, en yaygın tuzaklardan biridir ve henüz hiçbir şey harcamadan önce kodda görülebilir.</p>
 
-<h3><span class="check-number">05.</span> Gerçek likidite var mı?</h3>
+<h2 data-sh><span class="check-number">05.</span> Gerçek likidite var mı?</h2>
 <p>Ekrandaki bir fiyat para değildir. Yalnızca biri onunla işlem yapmaya razı olduğunda paraya dönüşür.</p>
 <p>Gerçek bir likidite havuzunun olup olmadığına ve ne kadar derin olduğuna bakın. Likidite yoksa, ekranda hangi sayı yazarsa yazsın çıkış yoktur.</p>
 
-<h3>Önemli olan alışkanlık</h3>
+<h2 data-sh>Önemli olan alışkanlık</h2>
 <p>Bu beş kontrol, hangi projelerin başarılı olacağı konusunda sizi haklı çıkarmaz. Bunu hiçbir şey yapamaz.</p>
 <p>Yaptıkları şey, insanların para kaybettiği en yaygın ve en kolay önlenebilir yolları ortadan kaldırmaktır: okuyamadıkları tokenlar, göremedikleri arz, varlığından haberdar olmadıkları yetkiler ve hiç var olmayan çıkışlar.</p>
 <p>Önce kontrol et. Sonra karar ver.</p>

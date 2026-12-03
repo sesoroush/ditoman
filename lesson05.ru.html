@@ -355,9 +355,21 @@ grid-template-columns: 1fr;
 gap: 6px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson05.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson05.en.html" />
@@ -381,6 +393,10 @@ gap: 6px;
 <meta property="og:description" content="Пять проверок, пять минут, бесплатно: как проверить любой токен, прежде чем к нему прикасаться. Большинство потерявших деньги в крипте их не делали." />
 <meta property="og:url" content="https://ditoman.com/lesson05.ru.html" />
 <meta property="og:image" content="https://ditoman.com/lesson05-token-checklist.png" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Как проверить любой токен, прежде чем к нему прикасаться | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Как проверить любой токен, прежде чем к нему прикасаться | Ditoman Learn" />
 <meta name="twitter:description" content="Пять проверок, пять минут, бесплатно: как проверить любой токен, прежде чем к нему прикасаться. Большинство потерявших деньги в крипте их не делали." />
@@ -427,7 +443,7 @@ gap: 6px;
     ]
    },
    "datePublished": "2026-09-15",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Crypto, Blockchain, Cybersecurity, Personal finance"
   },
   {
@@ -465,7 +481,7 @@ gap: 6px;
 <div class="container nav">
 <a class="brand" href="index.ru.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -544,28 +560,28 @@ gap: 6px;
 <p>Большинство людей, теряющих деньги на токене, выбрали не тот проект не поэтому. Они просто не проверили нужные вещи.</p>
 <p>Каждая проверка ниже бесплатна, общедоступна и занимает около минуты. Технические знания не нужны. Нужно лишь знать, куда смотреть.</p>
 
-<h3><span class="check-number">01.</span> Верифицирован ли контракт?</h3>
+<h2 data-sh><span class="check-number">01.</span> Верифицирован ли контракт?</h2>
 <p>Откройте токен в блок-эксплорере, например BscScan, и перейдите на вкладку Contract. Если исходный код верифицирован, вы увидите читаемый код и отметку подтверждения. Если нет, вы видите только машинный код, а значит, никто вне команды не может прочитать, что на самом деле делает токен.</p>
 <p>Отсутствие верификации не означает автоматически нечестность. Но это значит, что вы доверяете обещанию вместо того, чтобы самим прочитать правила.</p>
 
-<h3><span class="check-number">02.</span> Кто держит предложение?</h3>
+<h2 data-sh><span class="check-number">02.</span> Кто держит предложение?</h2>
 <p>Откройте вкладку Holders. Посмотрите, какую долю общего предложения контролируют самые крупные кошельки.</p>
 <p>Если небольшое число кошельков держит почти всё, то одно решение одного человека может сдвинуть весь рынок. Концентрация — не доказательство дурных намерений, и многие молодые проекты начинаются именно так. Но это всегда риск, и лучше знать о нём до действия, а не после.</p>
 
-<h3><span class="check-number">03.</span> Можно ли ещё создавать новые токены?</h3>
+<h2 data-sh><span class="check-number">03.</span> Можно ли ещё создавать новые токены?</h2>
 <p>В разделе Read Contract найдите функцию owner. Если она возвращает обычный адрес кошелька, этот человек всё ещё контролирует все функции контракта, доступные только владельцу, включая возможное создание новых токенов.</p>
 <p>Если она возвращает адрес, целиком состоящий из нулей, владение отозвано. Эти полномочия утрачены навсегда, и никто, включая исходную команду, не сможет их вернуть.</p>
 <p>Это важно, потому что предложение, которое может расти без предела, способно размыть долю каждого держателя токена.</p>
 
-<h3><span class="check-number">04.</span> Есть ли скрытые ограничения?</h3>
+<h2 data-sh><span class="check-number">04.</span> Есть ли скрытые ограничения?</h2>
 <p>Прочитайте код контракта на предмет налогов на переводы, функций приостановки или возможности блокировать определённые адреса. Некоторые токены устроены так, что покупка проходит нормально, а продажа — нет.</p>
 <p>Это одна из самых частых ловушек, и она видна в коде ещё до того, как вы что-либо потратили.</p>
 
-<h3><span class="check-number">05.</span> Есть ли реальная ликвидность?</h3>
+<h2 data-sh><span class="check-number">05.</span> Есть ли реальная ликвидность?</h2>
 <p>Цена на экране — это ещё не деньги. Деньгами она становится, только когда кто-то готов торговать по ней.</p>
 <p>Проверьте, существует ли реальный пул ликвидности и насколько он глубок. Без ликвидности выхода нет, какое бы число ни отображалось.</p>
 
-<h3>Привычка, которая важна</h3>
+<h2 data-sh>Привычка, которая важна</h2>
 <p>Эти пять проверок не сделают вас правым в вопросе, какие проекты добьются успеха. Этого не делает ничто.</p>
 <p>Они устраняют самые частые и самые избегаемые способы потерять деньги: токены, которые нельзя было прочитать, предложение, которое нельзя было увидеть, полномочия, о существовании которых не знали, и выходы, которых никогда не было.</p>
 <p>Сначала проверь. Потом решай.</p>

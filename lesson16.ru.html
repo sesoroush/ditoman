@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -362,6 +374,10 @@ padding: 24px;
 <meta property="og:description" content="Отправка криптовалюты требует трёх решений: какой адрес, какая сеть и какая комиссия. Ошибётесь в одном — и деньги могут пропасть навсегда." />
 <meta property="og:url" content="https://ditoman.com/lesson16.ru.html" />
 <meta property="og:image" content="https://ditoman.com/lesson16-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Адрес, сеть, комиссия: как работает криптотранзакция | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Адрес, сеть, комиссия: как работает криптотранзакция | Ditoman Learn" />
 <meta name="twitter:description" content="Отправка криптовалюты требует трёх решений: какой адрес, какая сеть и какая комиссия. Ошибётесь в одном — и деньги могут пропасть навсегда." />
@@ -408,7 +424,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-13",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Crypto, Blockchain, Personal finance"
   },
   {
@@ -446,7 +462,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.ru.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -505,17 +521,17 @@ padding: 24px;
 </div>
 
 <div class="lesson-content en" id="en-content">
-<p lang="en"><a class="xl" href="lesson14.ru.html">Урок 14</a> проследил карточный платёж через пять компаний. В криптопереводе их нет. Есть вы, получатель и сеть компьютеров, которую может проверить любой.</p>
+<p lang="en">Урок 14 проследил карточный платёж через пять компаний. В криптопереводе их нет. Есть вы, получатель и сеть компьютеров, которую может проверить любой.</p>
 <p lang="en">Это делает процесс одновременно проще и строже. Посередине никто не замедляет дело, и никто не исправит ошибку. Поэтому стоит один раз медленно пройти его, прежде чем делать это с настоящими деньгами.</p>
-<h3><span class="check-number">01.</span> Адрес: куда идёт перевод</h3>
-<p lang="en">Адрес похож на номер счёта: длинная строка букв и цифр, идентифицирующая кошелёк. В <a class="xl" href="lesson28.ru.html">Ethereum</a> и BNB Smart Chain он начинается с 0x и состоит из 42 символов. Адреса Bitcoin и Tron выглядят иначе.</p>
-<p lang="en">Адрес публичен. Делиться им безопасно, потому что он позволяет другим только отправлять вам. Секретными должны оставаться приватный ключ или seed-фраза из <a class="xl" href="lesson13.ru.html">Урока 13</a>.</p>
+<h2 data-sh><span class="check-number">01.</span> Адрес: куда идёт перевод</h2>
+<p lang="en">Адрес похож на номер счёта: длинная строка букв и цифр, идентифицирующая кошелёк. В Ethereum и BNB Smart Chain он начинается с 0x и состоит из 42 символов. Адреса Bitcoin и Tron выглядят иначе.</p>
+<p lang="en">Адрес публичен. Делиться им безопасно, потому что он позволяет другим только отправлять вам. Секретными должны оставаться приватный ключ или seed-фраза из Урока 13.</p>
 <p lang="en">Никогда не вводите адрес вручную. Скопируйте и вставьте или отсканируйте QR-код, затем сравните первые четыре и последние четыре символа с оригиналом. Один неверный символ — другой кошелёк.</p>
-<h3><span class="check-number">02.</span> Сеть: по какой дороге</h3>
-<p lang="en">Один и тот же токен может существовать в нескольких <a class="xl" href="lesson01.ru.html">блокчейнах</a>. USDT, например, выпускается в Ethereum, Tron, BNB Smart Chain и других. Это отдельные дороги, которые сами по себе не соединены.</p>
+<h2 data-sh><span class="check-number">02.</span> Сеть: по какой дороге</h2>
+<p lang="en">Один и тот же токен может существовать в нескольких блокчейнах. USDT, например, выпускается в Ethereum, Tron, BNB Smart Chain и других. Это отдельные дороги, которые сами по себе не соединены.</p>
 <p lang="en">Правило простое: <strong>отправитель и получатель должны использовать одну и ту же сеть.</strong> Если кошелёк или биржа получателя ожидает одну сеть, а вы отправляете по другой, монеты могут никогда не появиться, а вернуть их — от трудного до невозможного.</p>
 <p lang="en">Это самая частая дорогостоящая ошибка новичков. Перед отправкой спросите у получателя две вещи: адрес и сеть.</p>
-<h3><span class="check-number">03.</span> Комиссия: плата за место</h3>
+<h2 data-sh><span class="check-number">03.</span> Комиссия: плата за место</h2>
 <p lang="en">Каждая транзакция платит комиссию тем, кто поддерживает сеть. Её часто называют gas. Комиссия оплачивает место в следующем блоке, поэтому она зависит от загруженности сети, а не от суммы. Отправка 10 или 10 000 долларов может стоить одинаково.</p>
 <p lang="en">Две детали удивляют новичков.</p>
 <p lang="en"><strong>Комиссия платится в собственной монете сети.</strong> Чтобы отправить любой токен в BNB Smart Chain, нужно немного BNB. В Ethereum нужен ETH, в Tron — TRX. Кошелёк с токенами, но без монеты сети ничего отправить не может.</p>
@@ -530,20 +546,20 @@ padding: 24px;
 <li><b>6</b><span><strong>Сохраните хэш транзакции</strong> и найдите его в блок-эксплорере.</span></li>
 </ol>
 </figure>
-<h3><span class="check-number">04.</span> Подтверждение: когда всё готово</h3>
+<h2 data-sh><span class="check-number">04.</span> Подтверждение: когда всё готово</h2>
 <p lang="en">После нажатия «Отправить» транзакция ждёт включения в блок. После включения у неё одно подтверждение. Каждый следующий блок добавляет ещё одно, и чем больше подтверждений, тем труднее было бы её отменить.</p>
 <p lang="en">Bitcoin создаёт блок примерно каждые десять минут. Многим новым сетям нужно несколько секунд. Биржи часто ждут нескольких подтверждений, прежде чем зачислить депозит, поэтому перевод может показываться успешным в вашем кошельке и всё ещё быть в ожидании на другой стороне.</p>
-<h3><span class="check-number">05.</span> Проверьте сами</h3>
+<h2 data-sh><span class="check-number">05.</span> Проверьте сами</h2>
 <p lang="en">У каждой транзакции есть идентификатор, называемый хэшем. Вставьте его в блок-эксплорер, например BscScan для BNB Smart Chain, и вы увидите отправителя, получателя, сумму, комиссию и статус. Слово какой-либо компании не требуется.</p>
 <p lang="en">Если получатель говорит, что ничего не пришло, эксплорер решает вопрос. Если он показывает успех на правильный адрес в правильной сети, монеты там.</p>
-<h3><span class="check-number">06.</span> Отмены нет</h3>
+<h2 data-sh><span class="check-number">06.</span> Отмены нет</h2>
 <p lang="en">Подтверждённая транзакция окончательна. Ни банк, ни служба поддержки, ни судебное решение не могут отменить её в блокчейне. Единственный путь назад — получатель сам отправит её обратно.</p>
 <p lang="en">Поэтому привычки важнее, чем где-либо ещё в финансах.</p>
 <p lang="en"><strong>Сначала отправьте небольшой тест,</strong> если адрес новый или сумма большая.</p>
 <p lang="en"><strong>Проверьте адрес и сеть дважды,</strong> затем ещё раз сверьте первые и последние символы на экране подтверждения.</p>
 <p lang="en"><strong>Держите немного монеты сети</strong> для комиссий.</p>
 <p lang="en"><strong>Сохраните хэш транзакции</strong> пока получатель не подтвердит.</p>
-<h3>Что из этого вынести</h3>
+<h2 data-sh>Что из этого вынести</h2>
 <p lang="en">Адрес говорит, куда. Сеть говорит, по какой дороге. Оба должны совпадать с данными получателя.</p>
 <p lang="en">Комиссия платится в собственной монете сети и зависит от трафика, а не от суммы.</p>
 <p lang="en">Подтверждения делают транзакцию окончательной, а окончательную транзакцию нельзя отменить.</p>

@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -362,6 +374,10 @@ padding: 24px;
 <meta property="og:description" content="Биткоин ведёт реестр того, кто чем владеет. Ethereum хранит ещё и программы. Что такое смарт-контракт на примере торгового автомата и где его пределы." />
 <meta property="og:url" content="https://ditoman.com/lesson28.ru.html" />
 <meta property="og:image" content="https://ditoman.com/lesson28-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Ethereum и смарт-контракты: программа, которая работает сама | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ethereum и смарт-контракты: программа, которая работает сама | Ditoman Learn" />
 <meta name="twitter:description" content="Биткоин ведёт реестр того, кто чем владеет. Ethereum хранит ещё и программы. Что такое смарт-контракт на примере торгового автомата и где его пределы." />
@@ -408,7 +424,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-22",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Blockchain, Bitcoin, Personal finance"
   },
   {
@@ -446,7 +462,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.ru.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -507,10 +523,10 @@ padding: 24px;
 <div class="lesson-content en" id="en-content">
 <p lang="en">Вы кладёте монету в торговый автомат и нажимаете B4. Никто не проверяет ваш запрос, и никто не может уговорить автомат дать вам две закуски. Если условия выполнены, он выдаёт. Если нет, ничего не делает.</p>
 <p lang="en">Этот маленький автомат — лучший образ смарт-контракта.</p>
-<h3><span class="check-number">01.</span> Что такое смарт-контракт</h3>
-<p lang="en">Собственная документация Ethereum говорит, что смарт-контракт — это просто программа, работающая в <a class="xl" href="lesson01.ru.html">блокчейне</a> Ethereum. Это набор кода, называемого функциями, и данных, называемых состоянием, находящийся по определённому адресу в цепочке.</p>
+<h2 data-sh><span class="check-number">01.</span> Что такое смарт-контракт</h2>
+<p lang="en">Собственная документация Ethereum говорит, что смарт-контракт — это просто программа, работающая в блокчейне Ethereum. Это набор кода, называемого функциями, и данных, называемых состоянием, находящийся по определённому адресу в цепочке.</p>
 <p lang="en">Сравнение с торговым автоматом тоже оттуда, и страница приписывает его специалисту по информатике Нику Сабо: пожалуй, лучшая метафора смарт-контракта.</p>
-<h3><span class="check-number">02.</span> Почему он «умный»</h3>
+<h2 data-sh><span class="check-number">02.</span> Почему он «умный»</h2>
 <p lang="en">Он не интеллектуален. Он автоматический. Название означает, что правила записаны кодом и выполняются точно так, как написаны, кто бы их ни вызывал.</p>
 <figure class="lz-fig"><figcaption>Контракт как торговый автомат</figcaption>
 <ol class="lz-flow">
@@ -520,21 +536,21 @@ padding: 24px;
 <li><b>4</b><span>Сеть фиксирует результат для всех</span></li>
 </ol>
 </figure>
-<h3><span class="check-number">03.</span> Как это выглядит на практике</h3>
+<h2 data-sh><span class="check-number">03.</span> Как это выглядит на практике</h2>
 <p lang="en">Представьте простой контракт: «Если отправитель платит цену, выдать ему один билет и записать, что билет его». Кассира нет. Сеть проверяет платёж, а программа обновляет запись.</p>
 <p lang="en">Та же идея может хранить общую копилку, обмен между двумя видами денег или голосование.</p>
-<h3><span class="check-number">04.</span> Где он находится</h3>
+<h2 data-sh><span class="check-number">04.</span> Где он находится</h2>
 <p lang="en">Контракт развёртывается (deploy) в блокчейне, и с этого момента он находится по адресу, как счёт. Любой может вызывать его функции. Поскольку его выполняют многие компьютеры, результат не зависит от того, остаётся ли одна компания честной или онлайн.</p>
-<h3><span class="check-number">05.</span> После развёртывания его трудно изменить</h3>
+<h2 data-sh><span class="check-number">05.</span> После развёртывания его трудно изменить</h2>
 <p lang="en">Документация Ethereum говорит, что после развёртывания контракта никто из пользователей не контролирует его и по умолчанию его нельзя удалить. В этом и сила, и риск. Правило, которое нельзя изменить, даёт доверие. Ошибка, которую нельзя изменить, остаётся.</p>
-<p lang="en">Поэтому тщательные проекты открыто выбирают свои настройки полномочий. Например, в случае <a class="xl" href="tmn.ru.html">TMN</a> владелец контракта токена был отозван (renounced), что означает, что центральный переключатель для изменения правил намеренно убран.</p>
-<h3><span class="check-number">06.</span> Чего контракт не может</h3>
+<p lang="en">Поэтому тщательные проекты открыто выбирают свои настройки полномочий. Например, в случае TMN владелец контракта токена был отозван (renounced), что означает, что центральный переключатель для изменения правил намеренно убран.</p>
+<h2 data-sh><span class="check-number">06.</span> Чего контракт не может</h2>
 <p lang="en">Контракт знает только то, что находится в цепочке. Он не может сам прочитать газету или проверить погоду; информацию извне нужно привнести. И он не может исправить плохую идею: код, делающий в точности то, что сказано, всё равно может сделать нечто неразумное.</p>
-<h3><span class="check-number">07.</span> Стоимость выполнения</h3>
+<h2 data-sh><span class="check-number">07.</span> Стоимость выполнения</h2>
 <p lang="en">Каждое действие требует вычислений, и пользователи платят комиссию, в Ethereum известную как gas. Простые операции стоят мало; сложные — больше.</p>
-<h3><span class="check-number">08.</span> Почему это важно</h3>
+<h2 data-sh><span class="check-number">08.</span> Почему это важно</h2>
 <p lang="en">Без смарт-контрактов не было бы токенов, построенных на Ethereum, и именно туда идёт следующий урок.</p>
-<h3>Что из этого вынести</h3>
+<h2 data-sh>Что из этого вынести</h2>
 <p lang="en">Смарт-контракт — это программа, хранящаяся в блокчейне: код плюс данные по адресу.</p>
 <p lang="en">Торговый автомат — классическая картина: условия выполнены, результат выдан, кассира нет.</p>
 <p lang="en">После развёртывания никто из пользователей не контролирует его, и по умолчанию его нельзя удалить.</p>

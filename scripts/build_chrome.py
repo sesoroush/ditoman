@@ -25,9 +25,10 @@ F.LIVE = True
 import build_articles as A  # noqa: E402
 import h1fix as H1  # noqa: E402
 import build_tags as TG  # noqa: E402
+import headings as HD  # noqa: E402
 TAGMAP = {}
 
-VERSION = "20261203b"
+VERSION = "20261203c"
 JS_VERSION = "20261203a"
 START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
 LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
@@ -140,7 +141,9 @@ _DIMS = {}
 
 def sized(s):
     """Cover images that already say style="width:100%;height:auto" get their real width and height, so the
-    browser keeps their space before they load (layout shift on lessons and older reports, 3 Dec 2026)."""
+    browser keeps their space before they load (layout shift on lessons and older reports, 3 Dec 2026).
+    The header logo (256 x 256, shown at a fixed size by the stylesheets) gets its size too."""
+    s = re.sub(r'<img src="tmn-logo-256\.png"(?![^>]*\bwidth=)', '<img src="tmn-logo-256.png" width="256" height="256"', s)
     try:
         from PIL import Image
     except ImportError:   # the site workflow has no Pillow; the sizes already written stay in the pages
@@ -196,6 +199,7 @@ def fix(path, desk):
     # one H1, in Persian: the English title of a bilingual page is kept, but not as an H1 (scripts/h1fix.py)
     s = H1.promote_hero(H1.demote(s, "fa"))
     s = sized(s)
+    s = HD.apply(s)   # article sections: h3 -> h2 under the H1, same look (scripts/headings.py)
     s = TG.inject(s, TAGMAP.get(path.name, []))   # topic tags at the end of articles (build_tags.py)
     # the price strip's place, kept under the header until ticker.js fills it (not on the prices page itself)
     if path.name != "prices.html" and 'class="tk" data-ph' not in s:
@@ -217,6 +221,7 @@ def fix(path, desk):
 def main():
     TAGMAP.update(TG.assign())
     write_skin()
+    HD.theme()   # the h3 rules again for the renamed article headings (scripts/headings.py)
     desk = desks()
     pages = [p for p in sorted(ROOT.glob("*.html")) if not LANG.search(p.name)]
     n = sum(fix(p, desk) for p in pages)

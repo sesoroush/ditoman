@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -362,6 +374,10 @@ padding: 24px;
 <meta property="og:description" content="Nenhuma empresa é dona da Bitcoin ou da Ethereum, e ainda assim os registos crescem corretamente. Como mineradores e validadores mantêm as contas honestas, e porque isso tem um custo." />
 <meta property="og:url" content="https://ditoman.com/lesson27.pt.html" />
 <meta property="og:image" content="https://ditoman.com/lesson27-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Quem gere uma blockchain? | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Quem gere uma blockchain? | Ditoman Learn" />
 <meta name="twitter:description" content="Nenhuma empresa é dona da Bitcoin ou da Ethereum, e ainda assim os registos crescem corretamente. Como mineradores e validadores mantêm as contas honestas, e porque isso tem um custo." />
@@ -408,7 +424,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-22",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-24",
    "keywords": "Blockchain, China, Bitcoin, Personal finance"
   },
   {
@@ -446,7 +462,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.pt.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -505,16 +521,16 @@ padding: 24px;
 </div>
 
 <div class="lesson-content en" id="en-content">
-<p lang="en">Um banco tem um dono, um gestor e um número de telefone. Uma <a class="xl" href="lesson01.pt.html">blockchain</a> pública não tem nada disto. Milhares de computadores no mundo guardam o mesmo livro-razão, e ninguém manda nele.</p>
+<p lang="en">Um banco tem um dono, um gestor e um número de telefone. Uma blockchain pública não tem nada disto. Milhares de computadores no mundo guardam o mesmo livro-razão, e ninguém manda nele.</p>
 <p lang="en">Então, quem decide que transações entram a seguir? E porque haveria alguém de fazer batota, ou não?</p>
-<h3><span class="check-number">01.</span> O problema a resolver</h3>
+<h2 data-sh><span class="check-number">01.</span> O problema a resolver</h2>
 <p lang="en">Qualquer livro-razão precisa de uma regra: todos têm de concordar sobre a página seguinte. Se duas pessoas pudessem acrescentar duas páginas seguintes diferentes, o dinheiro poderia ser gasto duas vezes.</p>
 <p lang="en">Um banco resolve isto sendo o único árbitro. Uma blockchain resolve-o com um método, chamado mecanismo de consenso, em que muitos desconhecidos chegam a acordo sem confiarem uns nos outros.</p>
-<h3><span class="check-number">02.</span> Prova de trabalho: mineração</h3>
-<p lang="en">A <a class="xl" href="lesson03.pt.html">Bitcoin</a> usa prova de trabalho. Os mineradores juntam transações pendentes num bloco e tentam encontrar um número que, combinado com os dados do bloco e passado pelo hash, dê um resultado abaixo de um alvo. Como explica o learnmeabitcoin, isto significa fazer o hash do cabeçalho do bloco, com duplo SHA-256, vezes sem conta até um resultado ficar abaixo do alvo.</p>
+<h2 data-sh><span class="check-number">02.</span> Prova de trabalho: mineração</h2>
+<p lang="en">A Bitcoin usa prova de trabalho. Os mineradores juntam transações pendentes num bloco e tentam encontrar um número que, combinado com os dados do bloco e passado pelo hash, dê um resultado abaixo de um alvo. Como explica o learnmeabitcoin, isto significa fazer o hash do cabeçalho do bloco, com duplo SHA-256, vezes sem conta até um resultado ficar abaixo do alvo.</p>
 <p lang="en">Não há atalho além de tentar. O primeiro minerador a conseguir partilha o bloco, e os outros verificam-no rapidamente.</p>
 <p lang="en">A rede procura produzir um novo bloco a cada cerca de 10 minutos. A cada 2 016 blocos, cerca de duas semanas, a dificuldade ajusta-se para o ritmo se manter estável, independentemente de quantos mineradores entram ou saem.</p>
-<h3><span class="check-number">03.</span> O que recebem os mineradores</h3>
+<h2 data-sh><span class="check-number">03.</span> O que recebem os mineradores</h2>
 <p lang="en">O minerador vencedor recebe uma recompensa pelo bloco, chamada coinbase, mais as taxas das suas transações. A recompensa não pode ser gasta até ter 100 blocos de idade, o que protege contra a substituição de um bloco.</p>
 <p lang="en">O custo é o objetivo. Os mineradores gastam eletricidade e equipamento reais, por isso fazer batota tem de valer mais do que o custo de agir honestamente.</p>
 <figure class="lz-fig"><figcaption>Prova de trabalho vs prova de participação</figcaption>
@@ -529,17 +545,17 @@ padding: 24px;
 <tr><td>Consumo de energia</td><td>Alto</td><td>Cerca de 99,99% menos após o Merge (estimativa)</td></tr>
 </tbody></table></div>
 </figure>
-<h3><span class="check-number">04.</span> Prova de participação: validadores</h3>
-<p lang="en">A <a class="xl" href="lesson28.pt.html">Ethereum</a> passou para a prova de participação. Em vez de gastar energia, os validadores põem dinheiro em risco. Para operar um validador sozinho deposita 32 ETH, e existem pools para quem tem menos.</p>
+<h2 data-sh><span class="check-number">04.</span> Prova de participação: validadores</h2>
+<p lang="en">A Ethereum passou para a prova de participação. Em vez de gastar energia, os validadores põem dinheiro em risco. Para operar um validador sozinho deposita 32 ETH, e existem pools para quem tem menos.</p>
 <p lang="en">Se um validador agir de forma desonesta, parte ou todo o seu depósito pode ser destruído. Esta penalização chama-se slashing. Segundo o ethereum.org, a penalização inicial começa em 1/4096 do saldo efetivo, com um máximo de 0,5 ETH, e depois o validador é removido.</p>
-<h3><span class="check-number">05.</span> Quanto mudou o consumo de energia</h3>
+<h2 data-sh><span class="check-number">05.</span> Quanto mudou o consumo de energia</h2>
 <p lang="en">A mudança deu-se a 15 de setembro de 2022, o dia do Merge. O Cambridge Centre for Alternative Finance estimou que o consumo de eletricidade da Ethereum caiu cerca de 99,99%.</p>
-<h3><span class="check-number">06.</span> Nós: quem verifica</h3>
+<h2 data-sh><span class="check-number">06.</span> Nós: quem verifica</h2>
 <p lang="en">Mineradores e validadores propõem blocos, mas qualquer computador que corra o software, um nó, pode verificar as regras. Um bloco que viole as regras é rejeitado, mesmo que tenha sido caro de produzir.</p>
-<h3><span class="check-number">07.</span> A maioria pode fazer batota?</h3>
+<h2 data-sh><span class="check-number">07.</span> A maioria pode fazer batota?</h2>
 <p lang="en">Na prova de trabalho, alguém que controle a maior parte do poder de mineração pode reescrever a história recente. Chama-se ataque de 51%. Exige recursos enormes, e o alvo fica mais fraco quanto mais pequena for a rede.</p>
 <p lang="en">Os dois sistemas respondem à mesma pergunta: tornar a batota mais cara do que a honestidade.</p>
-<h3>O que retirar disto</h3>
+<h2 data-sh>O que retirar disto</h2>
 <p lang="en">Uma blockchain precisa de uma forma de desconhecidos chegarem a acordo sobre a página seguinte.</p>
 <p lang="en">Prova de trabalho: os mineradores gastam energia a calcular hashes até um resultado ficar abaixo do alvo.</p>
 <p lang="en">Prova de participação: os validadores põem dinheiro em risco e podem ser penalizados (slashing).</p>

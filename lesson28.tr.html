@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -362,6 +374,10 @@ padding: 24px;
 <meta property="og:description" content="Bitcoin kimin neye sahip olduğunun defterini tutar. Ethereum programları da tutar. Otomat örneğiyle akıllı sözleşme nedir ve sınırları nelerdir." />
 <meta property="og:url" content="https://ditoman.com/lesson28.tr.html" />
 <meta property="og:image" content="https://ditoman.com/lesson28-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Ethereum ve Akıllı Sözleşmeler: Kendi Kendine Çalışan Bir Program | Ditoman Öğren" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ethereum ve Akıllı Sözleşmeler: Kendi Kendine Çalışan Bir Program | Ditoman Öğren" />
 <meta name="twitter:description" content="Bitcoin kimin neye sahip olduğunun defterini tutar. Ethereum programları da tutar. Otomat örneğiyle akıllı sözleşme nedir ve sınırları nelerdir." />
@@ -408,7 +424,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-22",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Blockchain, Bitcoin, Personal finance"
   },
   {
@@ -446,7 +462,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.tr.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -507,10 +523,10 @@ padding: 24px;
 <div class="lesson-content en" id="en-content">
 <p lang="en">Bir otomata bir bozuk para atıp B4'e basarsınız. Kimse isteğinizi kontrol etmez ve kimse makineyi size iki atıştırmalık vermeye ikna edemez. Kurallar karşılanırsa teslim eder. Karşılanmazsa hiçbir şey yapmaz.</p>
 <p lang="en">O küçük makine, akıllı sözleşmenin en iyi resmidir.</p>
-<h3><span class="check-number">01.</span> Akıllı sözleşme nedir</h3>
-<p lang="en">Ethereum'un kendi belgeleri, akıllı sözleşmenin Ethereum <a class="xl" href="lesson01.tr.html">blok zincirinde</a> çalışan bir program olduğunu söyler. Zincir üzerinde belirli bir adreste duran, fonksiyon denen kod ile durum (state) denen verilerin bir topluluğudur.</p>
+<h2 data-sh><span class="check-number">01.</span> Akıllı sözleşme nedir</h2>
+<p lang="en">Ethereum'un kendi belgeleri, akıllı sözleşmenin Ethereum blok zincirinde çalışan bir program olduğunu söyler. Zincir üzerinde belirli bir adreste duran, fonksiyon denen kod ile durum (state) denen verilerin bir topluluğudur.</p>
 <p lang="en">Otomat karşılaştırması da oradan gelir ve sayfa bunu bilgisayar bilimci Nick Szabo'ya atfeder: belki de bir akıllı sözleşme için en iyi metafor.</p>
-<h3><span class="check-number">02.</span> Neden "akıllı"</h3>
+<h2 data-sh><span class="check-number">02.</span> Neden "akıllı"</h2>
 <p lang="en">Zeki değildir. Otomatiktir. İsim, kuralların kod olarak yazıldığı ve onları kim çağırırsa çağırsın yazıldığı gibi çalıştığı anlamına gelir.</p>
 <figure class="lz-fig"><figcaption>Bir otomat tipi sözleşme</figcaption>
 <ol class="lz-flow">
@@ -520,21 +536,21 @@ padding: 24px;
 <li><b>4</b><span>Ağ sonucu herkes için kaydeder</span></li>
 </ol>
 </figure>
-<h3><span class="check-number">03.</span> Pratikte nasıl görünür</h3>
+<h2 data-sh><span class="check-number">03.</span> Pratikte nasıl görünür</h2>
 <p lang="en">Basit bir sözleşme düşünün: "Gönderen fiyatı öderse ona bir bilet ver ve biletin onun olduğunu kaydet." Kasiyer yok. Ağ ödemeyi kontrol eder ve program kaydı günceller.</p>
 <p lang="en">Aynı fikir ortak bir birikim kumbarası, iki tür para arasında bir takas ya da bir oylama tutabilir.</p>
-<h3><span class="check-number">04.</span> Nerede durur</h3>
+<h2 data-sh><span class="check-number">04.</span> Nerede durur</h2>
 <p lang="en">Bir sözleşme blok zincirine yayına alınır (deploy edilir) ve o andan itibaren bir hesap gibi bir adreste durur. Herkes fonksiyonlarını çağırabilir. Birçok bilgisayar onu çalıştırdığı için sonuç, tek bir şirketin dürüst ya da çevrimiçi kalmasına bağlı değildir.</p>
-<h3><span class="check-number">05.</span> Yayına alındıktan sonra değiştirmek zordur</h3>
+<h2 data-sh><span class="check-number">05.</span> Yayına alındıktan sonra değiştirmek zordur</h2>
 <p lang="en">Ethereum'un belgeleri, bir sözleşme yayına alındığında hiçbir kullanıcının onu kontrol etmediğini ve varsayılan olarak silinemediğini söyler. Bu hem gücüdür hem riskidir. Değiştirilemeyen bir kural güven verir. Değiştirilemeyen bir hata kalır.</p>
-<p lang="en">Bu yüzden özenli projeler yetki ayarlarını açıkça seçer. Örneğin <a class="xl" href="tmn.tr.html">TMN</a> durumunda, token sözleşmesinin sahipliği devredilmiştir (renounced); bu, kuralları değiştirmek için merkezî bir anahtarın bilerek ortadan kaldırıldığı anlamına gelir.</p>
-<h3><span class="check-number">06.</span> Bir sözleşmenin yapamadıkları</h3>
+<p lang="en">Bu yüzden özenli projeler yetki ayarlarını açıkça seçer. Örneğin TMN durumunda, token sözleşmesinin sahipliği devredilmiştir (renounced); bu, kuralları değiştirmek için merkezî bir anahtarın bilerek ortadan kaldırıldığı anlamına gelir.</p>
+<h2 data-sh><span class="check-number">06.</span> Bir sözleşmenin yapamadıkları</h2>
 <p lang="en">Bir sözleşme yalnızca zincirde olanı bilir. Kendi başına gazete okuyamaz ya da havayı kontrol edemez; dışarıdan gelen bilginin içeri getirilmesi gerekir. Ve kötü bir fikri düzeltemez: tam olarak söylediğini yapan kod yine de akılsızca bir şey yapabilir.</p>
-<h3><span class="check-number">07.</span> Çalıştırmanın maliyeti</h3>
+<h2 data-sh><span class="check-number">07.</span> Çalıştırmanın maliyeti</h2>
 <p lang="en">Her eylem hesaplama gerektirir ve kullanıcılar bir ücret öder; Ethereum'da bu gas olarak bilinir. Basit işlemler az, karmaşık olanlar daha çok tutar.</p>
-<h3><span class="check-number">08.</span> Bu neden önemli</h3>
+<h2 data-sh><span class="check-number">08.</span> Bu neden önemli</h2>
 <p lang="en">Akıllı sözleşmeler olmasaydı, Ethereum üzerinde kurulan tokenlar olmazdı; bir sonraki ders de oraya gider.</p>
-<h3>Bundan Ne Çıkarmalı</h3>
+<h2 data-sh>Bundan Ne Çıkarmalı</h2>
 <p lang="en">Akıllı sözleşme, bir blok zincirinde saklanan bir programdır: bir adreste kod artı veri.</p>
 <p lang="en">Otomat klasik resimdir: kurallar karşılandı, sonuç teslim edildi, kasiyer yok.</p>
 <p lang="en">Bir kez yayına alındığında hiçbir kullanıcı onu kontrol etmez ve varsayılan olarak silinemez.</p>

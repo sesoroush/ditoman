@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
 <style>
 .lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
 .lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
@@ -361,6 +373,10 @@ padding: 24px;
 <meta property="og:description" content="Bitcoin keeps a ledger of who owns what. Ethereum also keeps programs. What a smart contract is, with the vending machine example, and its limits." />
 <meta property="og:url" content="https://ditoman.com/lesson28.en.html" />
 <meta property="og:image" content="https://ditoman.com/lesson28-cover-en.jpg" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta property="og:image:alt" content="Ethereum and Smart Contracts: A Program That Runs by Itself | Ditoman Learn" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ethereum and Smart Contracts: A Program That Runs by Itself | Ditoman Learn" />
 <meta name="twitter:description" content="Bitcoin keeps a ledger of who owns what. Ethereum also keeps programs. What a smart contract is, with the vending machine example, and its limits." />
@@ -407,7 +423,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-11-22",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Blockchain, Bitcoin, Personal finance"
   },
   {
@@ -445,7 +461,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -506,10 +522,10 @@ padding: 24px;
 <div class="lesson-content en" id="en-content">
 <p lang="en">You put a coin in a vending machine and press B4. Nobody checks your request and nobody can talk the machine into giving you two snacks. If the rules are met, it delivers. If not, it does nothing.</p>
 <p lang="en">That small machine is the best picture of a smart contract.</p>
-<h3><span class="check-number">01.</span> What a smart contract is</h3>
-<p lang="en">Ethereum's own documentation says a smart contract is simply a program that runs on the Ethereum <a class="xl" href="lesson01.en.html">blockchain</a>. It is a collection of code, called functions, and data, called state, that lives at a specific address on the chain.</p>
+<h2 data-sh><span class="check-number">01.</span> What a smart contract is</h2>
+<p lang="en">Ethereum's own documentation says a smart contract is simply a program that runs on the Ethereum blockchain. It is a collection of code, called functions, and data, called state, that lives at a specific address on the chain.</p>
 <p lang="en">The vending machine comparison is also from there, and the page credits it to the computer scientist Nick Szabo: perhaps the best metaphor for a smart contract.</p>
-<h3><span class="check-number">02.</span> Why it is "smart"</h3>
+<h2 data-sh><span class="check-number">02.</span> Why it is "smart"</h2>
 <p lang="en">It is not intelligent. It is automatic. The name means the rules are written as code and run exactly as written, whoever calls them.</p>
 <figure class="lz-fig"><figcaption>A vending-machine contract</figcaption>
 <ol class="lz-flow">
@@ -519,21 +535,21 @@ padding: 24px;
 <li><b>4</b><span>The network records the result for everyone</span></li>
 </ol>
 </figure>
-<h3><span class="check-number">03.</span> What it looks like in practice</h3>
+<h2 data-sh><span class="check-number">03.</span> What it looks like in practice</h2>
 <p lang="en">Imagine a simple contract: "If the sender pays the price, give them one ticket, and record that the ticket is theirs." There is no cashier. The network checks the payment and the program updates the record.</p>
 <p lang="en">The same idea can hold a shared saving pot, a swap between two kinds of money, or a vote.</p>
-<h3><span class="check-number">04.</span> Where it lives</h3>
+<h2 data-sh><span class="check-number">04.</span> Where it lives</h2>
 <p lang="en">A contract is deployed to the blockchain, and from then on it sits at an address like an account. Anyone can call its functions. Because many computers run it, the result does not depend on one company staying honest or online.</p>
-<h3><span class="check-number">05.</span> Once deployed, it is hard to change</h3>
+<h2 data-sh><span class="check-number">05.</span> Once deployed, it is hard to change</h2>
 <p lang="en">Ethereum's documentation says that once a contract is deployed, no user controls it, and by default it cannot be deleted. That is the strength and also the risk. A rule that cannot be changed gives trust. A mistake that cannot be changed stays.</p>
-<p lang="en">That is why careful projects choose their power settings openly. In the case of <a class="xl" href="tmn.en.html">TMN</a>, for example, the token contract's owner was renounced, which means a central switch for changing the rules is deliberately gone.</p>
-<h3><span class="check-number">06.</span> What a contract cannot do</h3>
+<p lang="en">That is why careful projects choose their power settings openly. In the case of TMN, for example, the token contract's owner was renounced, which means a central switch for changing the rules is deliberately gone.</p>
+<h2 data-sh><span class="check-number">06.</span> What a contract cannot do</h2>
 <p lang="en">A contract only knows what is on the chain. It cannot read a newspaper or check the weather by itself; information from outside has to be brought in. And it cannot fix a bad idea: code that does exactly what it says can still do something unwise.</p>
-<h3><span class="check-number">07.</span> The cost of running</h3>
+<h2 data-sh><span class="check-number">07.</span> The cost of running</h2>
 <p lang="en">Every action takes computation, and users pay a fee, known on Ethereum as gas. Simple operations cost little; complex ones cost more.</p>
-<h3><span class="check-number">08.</span> Why this matters</h3>
+<h2 data-sh><span class="check-number">08.</span> Why this matters</h2>
 <p lang="en">Without smart contracts, there would be no tokens built on Ethereum, which is where the next lesson goes.</p>
-<h3>What to take from this</h3>
+<h2 data-sh>What to take from this</h2>
 <p lang="en">A smart contract is a program stored on a blockchain: code plus data at an address.</p>
 <p lang="en">The vending machine is the classic picture: rules met, result delivered, no cashier.</p>
 <p lang="en">Once deployed, no user controls it, and by default it cannot be deleted.</p>

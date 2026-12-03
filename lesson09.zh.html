@@ -323,9 +323,21 @@ grid-template-columns: 1fr;
 padding: 24px;
 }
 }
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
 </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
-  <link rel="stylesheet" href="theme.css?v=20261203b" />
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson09.html" />
   <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson09.en.html" />
@@ -349,6 +361,10 @@ padding: 24px;
 <meta property="og:description" content="什么是流动性池，什么是 LP 代币，锁仓能防范什么、又不能证明什么；以 TMN 自己的锁仓为例。" />
 <meta property="og:url" content="https://ditoman.com/lesson09.zh.html" />
 <meta property="og:image" content="https://ditoman.com/lesson09-liquidity-lock-en.jpg" />
+<meta property="og:image:width" content="1080" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:image:alt" content="流动性锁定究竟意味着什么？ | Ditoman 学习" />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="流动性锁定究竟意味着什么？ | Ditoman 学习" />
 <meta name="twitter:description" content="什么是流动性池，什么是 LP 代币，锁仓能防范什么、又不能证明什么；以 TMN 自己的锁仓为例。" />
@@ -395,7 +411,7 @@ padding: 24px;
     ]
    },
    "datePublished": "2026-10-29",
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-11-22",
    "keywords": "Crypto, Global trade, Personal finance"
   },
   {
@@ -433,7 +449,7 @@ padding: 24px;
 <div class="container nav">
 <a class="brand" href="index.zh.html" aria-label="Ditoman" style="direction:ltr">
   <div class="logo-text brand-en">DITOMAN</div>
-  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
   <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
 </a>
 <nav class="nav-links">
@@ -500,33 +516,33 @@ padding: 24px;
 </div>
 
 <div class="lesson-content en" id="en-content">
-<p>在<a class="xl" href="lesson05.zh.html">第05课</a>中，我们列出了在接触任何代币之前要做的五项检查。第五项是：是否有真实的流动性，是否已锁定？今天我们为自己的代币做了这件事。本课解释我们做了什么以及它意味着什么。</p>
+<p>在第05课中，我们列出了在接触任何代币之前要做的五项检查。第五项是：是否有真实的流动性，是否已锁定？今天我们为自己的代币做了这件事。本课解释我们做了什么以及它意味着什么。</p>
 
-<h3><span class="check-number">01.</span> 什么是流动性</h3>
+<h2 data-sh><span class="check-number">01.</span> 什么是流动性</h2>
 <p>要让代币能在 PancakeSwap 这样的去中心化交易所被买卖，就必须有人把两样东西并排放进一个池子：代币本身，以及人们已经认可其价值的东西，比如 BNB。买家放入 BNB、取走代币；卖家则相反。</p>
 <p>这个池子就是代币的流动性。没有它，就无处交易。</p>
 
-<h3><span class="check-number">02.</span> LP 代币是一张收据</h3>
+<h2 data-sh><span class="check-number">02.</span> LP 代币是一张收据</h2>
 <p>向池子添加资金的人会收到 LP 代币（流动性提供者代币）。可以把它看作一张收据。持有收据的人可以随时把它交还给池子，取走自己那份 BNB 和代币。</p>
 
-<h3><span class="check-number">03.</span> 风险：撤池跑路（rug pull）</h3>
+<h2 data-sh><span class="check-number">03.</span> 风险：撤池跑路（rug pull）</h2>
 <p>如果项目团队持有这张收据，他们就可以在一夜之间把池子抽空。持有者手里只剩下再也卖不出去的代币。这被称为 rug pull，是人们在小型代币上亏钱最常见的方式之一。</p>
 
-<h3><span class="check-number">04.</span> 锁定做了什么</h3>
-<p>锁定是把 LP 代币放入一个单独的<a class="xl" href="lesson28.zh.html">智能合约</a>，并设定解锁日期。在那之前，没有人能把它们取回，包括锁定它们的人。PinkLock、UNCX 和 Team Finance 等锁仓服务会把每一次锁定公开为记录，任何人都可以查验。</p>
+<h2 data-sh><span class="check-number">04.</span> 锁定做了什么</h2>
+<p>锁定是把 LP 代币放入一个单独的智能合约，并设定解锁日期。在那之前，没有人能把它们取回，包括锁定它们的人。PinkLock、UNCX 和 Team Finance 等锁仓服务会把每一次锁定公开为记录，任何人都可以查验。</p>
 
-<h3><span class="check-number">05.</span> 我们对 TMN 做了什么</h3>
-<p>2026年10月29日，我们把项目主钱包中全部的 <a class="xl" href="tmn.zh.html">TMN</a>/BNB LP 代币锁进了 BNB Smart Chain 上的 PinkLock：先是 0.2277 LP，随后在当天追加了更多 BNB 流动性后，来自 PancakeSwap V2 池的总计 0.3461 LP。解锁日期是2027年10月29日。记录是公开的： <a href="https://www.pinksale.finance/pinklock/bsc/record/2089923" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">PinkLock 记录 #2089923</a>.</p>
+<h2 data-sh><span class="check-number">05.</span> 我们对 TMN 做了什么</h2>
+<p>2026年10月29日，我们把项目主钱包中全部的 TMN/BNB LP 代币锁进了 BNB Smart Chain 上的 PinkLock：先是 0.2277 LP，随后在当天追加了更多 BNB 流动性后，来自 PancakeSwap V2 池的总计 0.3461 LP。解锁日期是2027年10月29日。记录是公开的： <a href="https://www.pinksale.finance/pinklock/bsc/record/2089923" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">PinkLock 记录 #2089923</a>.</p>
 <p>这是在此前步骤之后进行的：合约所有权已放弃，因此永远无法再铸造新的 TMN，并且原始供应量的10%已被移除。</p>
 
-<h3><span class="check-number">06.</span> 锁定不能证明什么</h3>
+<h2 data-sh><span class="check-number">06.</span> 锁定不能证明什么</h2>
 <p>锁定消除了一种特定风险：被锁定的流动性在解锁日期之前被抽走。它不能证明代币有价值、项目会成功或价格会上涨。</p>
 <p>它也无法回答其他几项检查。TMN 的供应仍然集中在创始人钱包中，你可以在 BscScan 上看到。我们公开说明这一点，你对任何代币也都应当检查这一点，包括我们的。</p>
 
-<h3><span class="check-number">07.</span> 如何自己检查任何锁定</h3>
+<h2 data-sh><span class="check-number">07.</span> 如何自己检查任何锁定</h2>
 <p>打开锁定记录并确认四件事：交易对地址与代币真实的池子一致、锁定数量、解锁日期，以及该数量占整个池子的比例。如果锁定下周就到期，或只覆盖池子的一小部分，那意义就很小。</p>
 
-<h3>本课要点</h3>
+<h2 data-sh>本课要点</h2>
 <p>信任不是承诺，而是你可以检查的东西。不要相信，去验证。</p>
 </div>
 
