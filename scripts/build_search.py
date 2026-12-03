@@ -172,6 +172,17 @@ def main():
             "x": body[:TEXT_LIMIT],
         })
 
+    # topic tags (build_tags.py): their labels are searchable, so a tag link finds every article that carries it
+    tagged = {}
+    try:
+        vocab = {t["slug"]: t for t in json.loads((ROOT / "data" / "tags.json").read_text(encoding="utf-8"))["tags"]}
+        tagged = {k: [vocab[s] for s in v if s in vocab] for k, v in json.loads((ROOT / "data" / "tags-assigned.json").read_text(encoding="utf-8")).items()}
+    except (FileNotFoundError, ValueError, KeyError):
+        pass
+    for e in entries:
+        tg = tagged.get(e["u"] if e["u"] != "./" else "index.html")
+        if tg:
+            e["x"] = " ".join(f'{t["fa"]} {t["en"]}' for t in tg) + " " + e["x"]
     order = {"story": 0, "lesson": 1, "iran": 2, "company": 3, "page": 4}
     story_order = list(stories)
     entries.sort(key=lambda e: (order[e["k"]], story_order.index(e["u"]) if e["u"] in stories else 0, e["u"]))

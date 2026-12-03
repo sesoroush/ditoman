@@ -119,6 +119,11 @@ def book_catalog():
 
 
 BOOKS = book_catalog()
+try:   # topic tags of each article (scripts/build_tags.py)
+    _V = {t["slug"]: t for t in json.loads((ROOT / "data" / "tags.json").read_text(encoding="utf-8"))["tags"]}
+    TAG_LABELS = {k: [_V[s] for s in v if s in _V] for k, v in json.loads((ROOT / "data" / "tags-assigned.json").read_text(encoding="utf-8")).items()}
+except (FileNotFoundError, ValueError, KeyError):
+    TAG_LABELS = {}
 
 
 def book_entity(b, lang):
@@ -167,6 +172,9 @@ def graph_for(name, title, desc, image, text):
             modified = human_date(name)
             # dateModified is always given; when the page has not changed since it was published it equals datePublished
             art["dateModified"] = modified if modified and modified > published else published
+        kw = TAG_LABELS.get(base)
+        if kw:   # the article's topic tags (build_tags.py), in Persian on Persian pages, English elsewhere
+            art["keywords"] = ", ".join(t["fa"] if page_lang(name) == "fa" else t["en"] for t in kw)
         if base in BOOKS:
             art["about"] = book_entity(BOOKS[base], page_lang(name))
         trail = ([home, ("Learn", "learn.html"), (short, name)] if is_lesson
@@ -220,6 +228,10 @@ def process(path):
     want('og:url', f'<meta property="og:url" content="{url}" />')
     want('og:image', f'<meta property="og:image" content="{BASE}{image}" />')
     want('twitter:card', '<meta name="twitter:card" content="summary_large_image" />')
+    # X/Twitter reads og: tags too, but some clients (and validators) want their own (3 Dec 2026)
+    want('twitter:title', f'<meta name="twitter:title" content="{e(title)}" />')
+    want('twitter:description', f'<meta name="twitter:description" content="{e(desc)}" />')
+    want('twitter:image', f'<meta name="twitter:image" content="{BASE}{image}" />')
     data = {"@context": "https://schema.org", "@graph": graph_for(name, title, desc, image, bare)}
     payload = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     tags.append(f'<script type="application/ld+json">\n{payload}\n</script>')

@@ -24,6 +24,8 @@ import build_front as F  # noqa: E402
 F.LIVE = True
 import build_articles as A  # noqa: E402
 import h1fix as H1  # noqa: E402
+import build_tags as TG  # noqa: E402
+TAGMAP = {}
 
 VERSION = "20261203b"
 JS_VERSION = "20261203a"
@@ -194,6 +196,7 @@ def fix(path, desk):
     # one H1, in Persian: the English title of a bilingual page is kept, but not as an H1 (scripts/h1fix.py)
     s = H1.promote_hero(H1.demote(s, "fa"))
     s = sized(s)
+    s = TG.inject(s, TAGMAP.get(path.name, []))   # topic tags at the end of articles (build_tags.py)
     # the price strip's place, kept under the header until ticker.js fills it (not on the prices page itself)
     if path.name != "prices.html" and 'class="tk" data-ph' not in s:
         s = s.replace("</header>", '</header>\n  <div class="tk" data-ph aria-hidden="true"></div>', 1)
@@ -212,6 +215,7 @@ def fix(path, desk):
 
 
 def main():
+    TAGMAP.update(TG.assign())
     write_skin()
     desk = desks()
     pages = [p for p in sorted(ROOT.glob("*.html")) if not LANG.search(p.name)]
