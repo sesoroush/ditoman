@@ -29,9 +29,9 @@ def main(slug):
 
     p = ROOT / "index.html"
     s = p.read_text(encoding="utf-8")
-    if f'href="{slug}.html"' not in s:
-        anchor = '        <div class="co-grid story-grid">\n'
-        assert s.count(anchor) == 1
+    anchor = '        <div class="co-grid story-grid">\n'
+    # the v3 front page (scripts/build_front.py --live) has no story grid: it picks the book of the day itself
+    if f'href="{slug}.html"' not in s and s.count(anchor) == 1:
         e = lambda t: html.escape(t, quote=False)
         alt = html.escape(f"Book summary: {b['en']}")
         img = lambda lang, pre: (f'<img lang="{lang}" src="social/{slug}/{pre}thumb.webp" srcset="social/{slug}/{pre}thumb.webp 240w, social/{slug}/{pre}card.webp 900w" '
