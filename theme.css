@@ -1897,4 +1897,12 @@ body:not(#_) .shr-native { background: #FFD000 !important; border-color: #FFD000
 /* the price strip's reserved place (ticker.js fills it) */
 .tk[data-ph] { min-height: 41px; }
 
+/* eight menu items in long languages (French, German, Portuguese) on small laptops: tighter, and never wider than the page */
+body:not(#_) header .nav-links { max-width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+body:not(#_) header .nav-links::-webkit-scrollbar { display: none; }
+@media (min-width: 961px) and (max-width: 1279px) {
+  body:not(#_) header .nav-links { gap: 14px !important; }
+  body:not(#_) header .nav-links a { font-size: 0.86rem !important; }
+}
+
 /* skin:end */

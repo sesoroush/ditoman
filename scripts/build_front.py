@@ -69,8 +69,9 @@ if not GUIDES_PUBLIC:   # until the guides are verified, the menu leads to the p
 # the rest of the site, in the "all sections" menu (stage B, 3 Dec 2026): (href, fa, en, icon key); href None = not open yet
 MORE = [
     (("بخش‌های دیگر", "More sections"), [("books.html", "کتابخانه", "Library", "books"),
-                                        (None, "هنر و فرهنگ", "Arts & culture", "arts"),
-                                        (None, "ورزش و سلامت", "Sports & health", "health")]),
+                                        ("culture.html", "هنر و فرهنگ", "Arts & culture", "arts"),
+                                        ("health.html", "سلامت و پزشکی", "Health & medicine", "health"),
+                                        (None, "ورزش", "Sports", "health")]),
     (("داده و ابزار", "Data & tools"), [("prices.html", "قیمت‌ها", "Prices", "prices"), ("calendar.html", "تقویم بازار", "Market calendar", "calendar"),
                                       ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
                                       ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper")]),
@@ -766,12 +767,11 @@ def footer_o():
         (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
                               link("automotive.html", "خودرو", "Cars"),
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
-                              soon("ویدئو", "Video")]),
+                              link("culture.html", "هنر و فرهنگ", "Arts & culture"), link("health.html", "سلامت و پزشکی", "Health & medicine")]),
         (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn")] + ([link("guides.html", "راهنماها", "Guides")] if GUIDES_PUBLIC else []) + [link("books.html", "کتابخانه", "Library"),
                                 link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌ها", "Prices"),
                                 link("calendar.html", "تقویم بازار", "Market calendar")]),
-        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide"),
-                                   soon("تبلیغات", "Advertising"), soon("همکاری", "Partnership")]),
+        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide")]),
         (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
                                       '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
         (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"),
@@ -1148,6 +1148,12 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
   body[data-fp="o"] .fp { max-width: 1340px; }
   body[data-fp="o"] header .container, body[data-fp="o"] header .wrap, body[data-fp="o"] footer.fo .fo-in { max-width: 1300px !important; }
 }
+
+.fp-topics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.tb-list { display: flex; flex-direction: column; }
+.tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
+.tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
+@media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
 """
 
 def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None):
@@ -1354,6 +1360,49 @@ def automotive(items):
                  desc_en="Cars and motorcycles on Ditoman: Iran's car industry, market and transport, with data and sources.")
 
 
+# ---------- small topic hubs (3 Dec 2026): only reports and pages the site already has; they grow as reports are added ----------
+TOPICS = {
+    "culture": {"href": "culture.html", "fa": "هنر، فرهنگ و میراث", "en": "Arts, culture and heritage", "color": "#7B4DFF",
+                "sub": ("شهرها، میراث جهانی، هنر و اقتصاد فرهنگ؛ با داده و منبع.", "Cities, world heritage, art and the economy of culture, with data and sources."),
+                "stories": ["oldest-cities.html", "toys-kidults.html"],
+                "links": [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites", "میراث ثبت‌شده در یونسکو", "Sites inscribed by UNESCO"),
+                          ("iran-tourism.html", "گردشگری و فرهنگ", "Tourism and culture", "حوزه‌ی فرهنگ در ایران نویگیتر", "The culture area of Iran Navigator"),
+                          ("book-the-story-of-art.html", "خلاصه کتاب «داستان هنر»", "Book summary: The Story of Art", "گامبریچ، در کتابخانه‌ی دیتومان", "Gombrich, in the Ditoman library")]},
+    "health": {"href": "health.html", "fa": "سلامت و پزشکی", "en": "Health and medicine", "color": "#0B8F88",
+               "sub": ("دارو، تجهیزات پزشکی و دانش سلامت؛ دستاوردهای مستند، نه توصیه‌ی درمانی.", "Medicines, medical technology and health science: documented achievements, not medical advice."),
+               "stories": ["cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
+                           "weight-loss-drugs-economy-glp1.html", "brain-computer-interface-mental-privacy.html"],
+               "links": []},
+}
+
+
+def topic_hub(key, items):
+    d = TOPICS[key]
+    by = {x["u"]: x for x in items}
+    stories = [by[u] for u in d["stories"] if u in by]
+    links = "".join(f'<a href="{h}"><b>{t(fa, en)}</b><span>{t(sfa, sen)}</span></a>' for h, fa, en, sfa, sen in d["links"] if (ROOT / h).exists())
+    note = (f'<p class="au-note">{t("این مطلب جای مشاوره‌ی پزشکی را نمی‌گیرد.", "This is not medical advice.")}</p>' if key == "health" else "")
+    body = f"""
+    <section class="hub-hero" style="--dk:{d['color']}">
+      <h1>{t(d['fa'], d['en'])}</h1>
+      <p>{t(*d['sub'])}</p>
+    </section>
+    <section class="fp-sec"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
+    {f'<section class="fp-sec au-links">{links}</section>' if links else ''}"""
+    return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
+
+
+def topics_band(items):
+    """Arts and culture, health and medicine: two short columns of headlines, after the main sections."""
+    by = {x["u"]: x for x in items}
+    cols = []
+    for key in ("culture", "health"):
+        d = TOPICS[key]
+        rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
+        cols.append(f'<div class="tb-col" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
+    return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
+
+
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = lead_items([x for x in feed if x["k"] == "story"])
@@ -1365,7 +1414,7 @@ def front(items):
             + desk_band("lights", rest, 5, layout="feature")
             + desk_band("technology", rest, 6, layout="grid3")
             + (video_band(feed) if not LIVE else "")
-            + learn_library(items) + tmn_band())
+            + topics_band(items) + learn_library(items) + tmn_band())
     return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body)
@@ -1500,6 +1549,9 @@ def main():
     en_titles["photo-credits.html"] = "Photo credits | Ditoman"
     pages["automotive.html"] = automotive(items)
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
+    for k, d in TOPICS.items():
+        pages[d["href"]] = topic_hub(k, items)
+        en_titles[d["href"]] = f"{d['en']} | Ditoman"
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():

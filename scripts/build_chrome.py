@@ -171,6 +171,7 @@ def fix(path, desk):
         m = re.search(r'<nav class="nav-links"[^>]*>.*?</nav>', s, re.S)
         cur = re.search(r'<a href="([^"]+)" class="active"', m.group(0)) if m else None
         act = next((k for h, fa, en, k in F.MENU if cur and h == cur.group(1)), None)
+        s = re.sub(r'<footer class="fo">.*?</footer>', lambda m: F.footer_o(), s, count=1, flags=re.S)   # the one site footer
     else:
         kind = "a" if re.search(r'<header>\s*<div class="container nav">', s) else "s"
         if "data-sk=" not in s:
