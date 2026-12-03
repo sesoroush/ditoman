@@ -30,6 +30,7 @@ BASE = "https://ditoman.com/"
 # their Arabic pages stay as they were.
 AR_PAGES = ["learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
+AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
 # AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 FA = re.compile(r"[؀-ۿ]")
 HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"

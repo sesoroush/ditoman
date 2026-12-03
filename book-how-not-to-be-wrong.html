@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>خلاصه کتاب چگونه اشتباه نکنیم | دیتومان</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از How Not to Be Wrong نوشته‌ی جوردن النبرگ (۲۰۱۴): خطای بقا، منحنی، معناداری آماری، بیز، ارزش انتظاری و بازگشت به میانگین در ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261202s" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-how-not-to-be-wrong.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-how-not-to-be-wrong.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-how-not-to-be-wrong.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-how-not-to-be-wrong.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="خلاصه کتاب چگونه اشتباه نکنیم | دیتومان" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از How Not to Be Wrong نوشته‌ی جوردن النبرگ (۲۰۱۴): خطای بقا، منحنی، معناداری آماری، بیز، ارزش انتظاری و بازگشت به میانگین در ده درس. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-how-not-to-be-wrong.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-how-not-to-be-wrong/card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-how-not-to-be-wrong.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-how-not-to-be-wrong.html",
+   "headline": "خلاصه کتاب چگونه اشتباه نکنیم",
+   "description": "خلاصه و تحلیل دیتومان از How Not to Be Wrong نوشته‌ی جوردن النبرگ (۲۰۱۴): خطای بقا، منحنی، معناداری آماری، بیز، ارزش انتظاری و بازگشت به میانگین در ده درس. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-how-not-to-be-wrong/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-03",
+   "about": {
+    "@type": "Book",
+    "name": "How Not to Be Wrong",
+    "author": {
+     "@type": "Person",
+     "name": "Jordan Ellenberg"
+    },
+    "alternateName": "چگونه اشتباه نکنیم",
+    "datePublished": "2014",
+    "isbn": "9781594205224"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "خلاصه کتاب چگونه اشتباه نکنیم",
+     "item": "https://ditoman.com/book-how-not-to-be-wrong.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="books.html" class="active"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">ابزارها</span><span class="i-en" lang="en">Tools</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-how-not-to-be-wrong/card.webp" srcset="social/book-how-not-to-be-wrong/card.webp 900w, social/book-how-not-to-be-wrong/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of How Not to Be Wrong" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-how-not-to-be-wrong/en-card.webp" srcset="social/book-how-not-to-be-wrong/en-card.webp 900w, social/book-how-not-to-be-wrong/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of How Not to Be Wrong" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «چگونه اشتباه نکنیم»؛ ده درس از قدرت تفکر ریاضی</h1>
+<h1 lang="en">Book summary: How Not to Be Wrong, ten lessons on the power of mathematical thinking</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب جوردن النبرگ درباره‌ی ریاضی به‌عنوان ادامه‌ی عقل سلیم: خط و خم، نتیجه‌گیری از داده، ارزش انتظاری، بازگشت به میانگین و کنار آمدن با عدم قطعیت؛ با مثال‌هایی از بخت‌آزمایی، بازار و انتخابات.</p>
+<p class="subtitle" lang="en">Jordan Ellenberg's case for maths as an extension of common sense: lines and curves, inference from data, expected value, regression to the mean and living with uncertainty, with examples from lotteries, markets and elections.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۴</b><b lang="en">2014</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۵ بخش</b><b lang="en">5 parts</b><span lang="fa">ساختار کتاب</span><span lang="en">the book's structure</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>How Not to Be Wrong: The Power of Mathematical Thinking</td></tr><tr><td>ترجمه‌ی عنوان</td><td>چگونه اشتباه نکنیم؛ قدرت تفکر ریاضی</td></tr><tr><td>عنوان فرعی در بریتانیا</td><td>The Hidden Maths of Everyday Life</td></tr><tr><td>نویسنده</td><td>جوردن النبرگ؛ استاد ریاضی دانشگاه ویسکانسین در مدیسن</td></tr><tr><td>ناشر</td><td>Penguin Press در آمریکا؛ Allen Lane در بریتانیا</td></tr><tr><td>انتشار</td><td>۲۰۱۴ (آمریکا اواخر مه، بریتانیا اوایل ژوئن)</td></tr><tr><td>چاپ‌های بعدی</td><td>جلد شومیز از Penguin Books؛ ویراست تازه‌ای با تغییر محتوا پیدا نکردیم</td></tr><tr><td>حجم</td><td>۴۶۸ صفحه در چاپ اول آمریکا، در ۱۸ فصل و پنج بخش</td></tr><tr><td>موضوع</td><td>چطور ابزارهای ساده‌ی ریاضی به ما کمک می‌کند در زندگی، پول و سیاست کمتر خطا کنیم</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> ریاضی چیزی جدا از فکر روزمره نیست؛ همان عقل سلیم است که دقیق‌تر و دوربردتر شده.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن سابقه‌ی کتاب‌شناختی، فهرست فصل‌ها و چند نقد منتشرشده (انجمن ریاضی آمریکا، تایمز های‌ر اجوکیشن، پابلیشرز ویکلی، ساینتیفیک امریکن و یک نقد دانشگاهی) است. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>هر دانش‌آموزی یک بار پرسیده است: «این‌ها کجا به کار من می‌آید؟» النبرگ کتابش را با همین پرسش شروع می‌کند و در پنج بخش جواب می‌دهد: خطی بودن، نتیجه‌گیری، انتظار، بازگشت به میانگین و وجود.</p>
+<p>کتاب تقریباً فرمول ندارد و با داستان پیش می‌رود. به نوشته‌ی یکی از منتقدان، حدود دو سوم آن درباره‌ی احتمال و آمار است.</p>
+<p>ویکی‌پدیا آن را از پرفروش‌های نیویورک تایمز در ژوئن ۲۰۱۴ ثبت کرده و می‌نویسد بیل گیتس آن را در فهرست کتاب‌های تابستان ۲۰۱۶ خود گذاشت.</p>
+<p>سراغش رفتیم چون بیشتر تصمیم‌های مالی و کاری ما، بی‌آنکه بدانیم، یک مسئله‌ی ریاضی کوچک در دل خود دارند.</p>
+<h3><span class="check-number">3.</span> ده درس از قدرت تفکر ریاضی</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی بخش‌ها و مثال‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. به چیزی که نمی‌بینیم هم فکر کنیم</strong></p>
+<p>کتاب با داستان آبراهام والد شروع می‌شود، آماردانی که در جنگ جهانی دوم روی هواپیماهای جنگی کار می‌کرد. افسران می‌خواستند جاهایی را زره بگذارند که در هواپیماهای برگشته بیشتر سوراخ گلوله داشت.</p>
+<p>والد برعکس فکر کرد: هواپیماهایی که از جای دیگر تیر خورده بودند، اصلاً برنگشته بودند که شمرده شوند.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از نتیجه گرفتن بپرسیم چه چیزهایی از جلوی چشم ما حذف شده‌اند. صندوق‌ها و کسب‌وکارهایی که شکست خورده‌اند هم در آمار «موفق‌ها» نیستند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. همه‌چیز خط راست نیست</strong></p>
+<p>عادت داریم فکر کنیم اگر کمی از چیزی خوب بود، بیشترش بهتر است. بخش اول کتاب می‌گوید خیلی از رابطه‌ها خمیده‌اند: تا جایی بالا می‌روند و بعد پایین می‌آیند.</p>
+<p>مثال کتاب بحث مالیات و «منحنی لافر» است. جواب به این بستگی دارد که الان کجای منحنی ایستاده‌ایم، نه به شعار کلی.</p>
+<p><strong>نکته‌ی درس:</strong> به جای «بیشتر یا کمتر؟» بپرسیم «از این نقطه که هستیم، به کدام طرف؟»</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. روند امروز را تا ابد ادامه ندهیم</strong></p>
+<p>اگر خط چند سال گذشته را با خط‌کش ادامه بدهیم، به نتیجه‌های عجیب می‌رسیم. کتاب نمونه‌ای از پیش‌بینی چاقی را بررسی می‌کند که با همین روش به عددهای ناممکن می‌رسید.</p>
+<p>خط راست برای فاصله‌ی کوتاه تقریب خوبی است، نه برای دور.</p>
+<p><strong>نکته‌ی درس:</strong> هر نموداری که می‌گوید «با همین روند...» را با احتیاط بخوانیم؛ چه درباره‌ی قیمت باشد، چه درباره‌ی رشد یک کسب‌وکار.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson10.html" style="color:#57D9C7">چرا قیمت یک‌دفعه می‌ریزد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. عدد را با مقیاس درست بسنجیم</strong></p>
+<p>یک عدد بزرگ ممکن است در مقایسه با جمعیت کوچک باشد، و برعکس. کتاب نشان می‌دهد نسبت گرفتن و درصد گرفتن هم دام خودش را دارد؛ مثلاً وقتی بعضی از اجزا منفی‌اند، «سهم درصدی» دیگر معنای روشنی ندارد.</p>
+<p><strong>نکته‌ی درس:</strong> هر درصد را با دو پرسش بخوانیم: درصدِ چه چیزی، و نسبت به چه؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. نتیجه‌ی بعید، وقتی تعداد زیاد است، عادی است</strong></p>
+<p>حکایت «دلال بالتیموری» از مثال‌های معروف کتاب است: کسی برای عده‌ی زیادی پیش‌بینی بازار می‌فرستد، به نیمی «بالا» و به نیمی «پایین». بعد از چند هفته، گروه کوچکی فقط پیش‌بینی درست دیده‌اند و او را نابغه می‌دانند.</p>
+<p>آن‌ها فقط سهم خودشان از ماجرا را دیده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> سابقه‌ی درخشان، بدون دانستن اینکه چند تلاش دیگر در کار بوده، چیزی را ثابت نمی‌کند.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson05.html" style="color:#57D9C7">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. «معنادار آماری» یعنی «مهم» نیست</strong></p>
+<p>بخش دوم کتاب درباره‌ی نتیجه‌گیری از داده است. النبرگ توضیح می‌دهد آزمون معناداری فقط می‌گوید یک نتیجه چقدر بعید است که از شانس خالص آمده باشد؛ نمی‌گوید اثر بزرگ است یا حتماً واقعی.</p>
+<p>مثال به‌یادماندنی‌اش پژوهشی است که در اسکن مغزی یک ماهی مرده هم «فعالیت» پیدا کرد؛ هشداری درباره‌ی آزمون‌های پرشمار و بی‌احتیاط.</p>
+<p><strong>نکته‌ی درس:</strong> اگر به اندازه‌ی کافی بگردیم، در هر داده‌ای الگویی پیدا می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. باورمان را با شاهد تازه به‌روز کنیم</strong></p>
+<p>کتاب روش بیز را ساده معرفی می‌کند: از یک باور اولیه شروع می‌کنیم و با هر شاهد تازه، کمی آن را جابه‌جا می‌کنیم.</p>
+<p>نه یک خبر باید همه‌ی باور ما را زیر و رو کند، نه هیچ خبری باید بی‌اثر بماند.</p>
+<p><strong>نکته‌ی درس:</strong> پرسش خوب این نیست که «درست است یا غلط؟»؛ این است که «حالا چقدر محتمل‌تر شد؟»</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-the-signal-and-the-noise.html" style="color:#57D9C7">خلاصه کتاب «سیگنال و نویز»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. ارزش انتظاری: حساب برد و باخت در بلندمدت</strong></p>
+<p>بخش سوم با بخت‌آزمایی شروع می‌شود. بلیت بخت‌آزمایی معمولاً کمتر از قیمتش می‌ارزد. کتاب داستان یک بخت‌آزمایی ایالتی در ماساچوست را می‌گوید که قاعده‌ی خاصش در بعضی هفته‌ها حساب را برعکس می‌کرد و گروهی از دانشجویان این را فهمیدند.</p>
+<p>النبرگ بعد یک قدم جلوتر می‌رود: ارزش پول برای همه یکسان نیست و گاهی پذیرفتن کمی ریسک عاقلانه است؛ کسی که هیچ‌وقت از پروازی جا نمانده، احتمالاً عمر زیادی در فرودگاه گذرانده است.</p>
+<p><strong>نکته‌ی درس:</strong> تصمیم خوب را با میانگین نتیجه‌ها در تکرار بسنجیم، نه با یک بار برد یا باخت.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson06.html" style="color:#57D9C7">پنج پرسش پیش از خرید</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. بازگشت به میانگین و فرق همبستگی با علت</strong></p>
+<p>بهترین‌های امسال، سال بعد معمولاً کمی معمولی‌تر می‌شوند؛ نه چون تنبل شده‌اند، چون بخشی از نتیجه‌ی عالی شانس بوده است. کتاب این را با کارهای فرانسیس گالتون توضیح می‌دهد.</p>
+<p>در همین بخش، فرق همبستگی و علت هم می‌آید: دو چیز می‌توانند با هم بالا و پایین بروند بی‌آنکه یکی علت دیگری باشد.</p>
+<p><strong>نکته‌ی درس:</strong> بعد از یک دوره‌ی استثنایی، خوب یا بد، انتظار یک دوره‌ی عادی‌تر داشته باشیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. با عدم قطعیت می‌شود درست فکر کرد</strong></p>
+<p>بخش آخر سراغ رأی‌گیری می‌رود. وقتی سه گزینه در کار است، «نظر اکثریت» می‌تواند بسته به روش شمارش عوض شود؛ یعنی گاهی یک جواب واحد اصلاً وجود ندارد.</p>
+<p>جمع‌بندی کتاب هم همین است: ریاضی فقط علم قطعیت نیست؛ راهی است برای دقیق حرف زدن درباره‌ی چیزهایی که مطمئن نیستیم.</p>
+<p><strong>نکته‌ی درس:</strong> «نمی‌دانم، ولی احتمالش این‌قدر است» جواب ضعیفی نیست؛ اغلب دقیق‌ترین جواب است.</p>
+<h3><span class="check-number">4.</span> پنج بخش کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش</th><th>پرسش اصلی</th><th>مثال‌های کتاب</th></tr><tr><td>خطی بودن</td><td>آیا بیشتر همیشه بهتر است؟</td><td>منحنی لافر، ادامه دادن روند</td></tr><tr><td>نتیجه‌گیری</td><td>از داده چه می‌شود فهمید؟</td><td>دلال بالتیموری، ماهی مرده، روش بیز</td></tr><tr><td>انتظار</td><td>یک شرط چقدر می‌ارزد؟</td><td>بخت‌آزمایی ماساچوست، ریسک و مطلوبیت</td></tr><tr><td>بازگشت به میانگین</td><td>چرا نتیجه‌ی استثنایی تکرار نمی‌شود؟</td><td>گالتون، همبستگی، سیگار و سرطان</td></tr><tr><td>وجود</td><td>آیا همیشه یک جواب درست هست؟</td><td>تناقض رأی‌گیری، مبانی ریاضی</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>اولین برداشت ما دل‌گرم‌کننده است: برای بهتر فکر کردن لازم نیست ریاضی‌دان باشیم. چند ایده‌ی ساده، اگر عادت شود، جلوی بیشتر خطاهای پرهزینه را می‌گیرد.</p>
+<p>برای پس‌انداز، سه درس از همه کاربردی‌تر است. دلال بالتیموری یادمان می‌دهد به کانال یا کسی که فقط پیش‌بینی‌های درستش را نشان می‌دهد زود اعتماد نکنیم. ارزش انتظاری یادمان می‌دهد هر «فرصت» را با احتمال باختش هم حساب کنیم. و بازگشت به میانگین می‌گوید بازده‌ی استثنایی یک دوره، وعده‌ی دوره‌ی بعد نیست.</p>
+<p>برای کسب‌وکار، درس دوم و سوم مهم است. تخفیف بیشتر، تبلیغ بیشتر یا نیروی بیشتر تا جایی جواب می‌دهد. و رشد سه ماه گذشته را نمی‌شود با خط‌کش تا سه سال بعد کشید.</p>
+<p>برای مهارت، این کتاب نشان می‌دهد تفکر کمّی یک زبان است. در بازار کاری که هر روز بیشتر با داده و هوش مصنوعی کار می‌کند، کسی که این زبان را بفهمد، حتی بدون کدنویسی، حرف بیشتری برای گفتن دارد.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>طولانی است:</strong> یک نقد دانشگاهی می‌گوید بعضی داستان‌ها، مثل بخت‌آزمایی، ده‌ها صفحه جا گرفته‌اند و می‌شد بسیار کوتاه‌تر باشند</li>
+</ul>
+<ul>
+<li><strong>هدف اعلام‌شده و محتوا:</strong> همان نقد می‌گوید کتاب قرار بود نشان بدهد ریاضی چطور عقل سلیم را گسترش می‌دهد، ولی بیشتر مثال‌هایش درباره‌ی استفاده‌ی نادرست از ریاضی است</li>
+</ul>
+<ul>
+<li><strong>مثال آغازین سیاسی:</strong> ویلیام ساتزر در نقد انجمن ریاضی آمریکا می‌گوید مثال اول کتاب از بحث‌های حزبی آمریکا انتخاب شده و ممکن است بخشی از خوانندگان را از همان ابتدا دور کند. او توضیح کتاب درباره‌ی بازگشت به میانگین را هم ناتمام می‌داند</li>
+</ul>
+<ul>
+<li><strong>آمریکایی بودن مثال‌ها:</strong> تونی مان در تایمز های‌ر اجوکیشن می‌نویسد بیشتر مثال‌ها از آمریکاست: بیسبال، انتخابات و بحث‌های سیاسی همان سال‌ها</li>
+</ul>
+<ul>
+<li><strong>چه چیزی کهنه شده:</strong> کتاب در ۲۰۱۴ نوشته شده است. مثال‌های سیاسی‌اش مربوط به همان دوره است و بحث درباره‌ی تکرارپذیری پژوهش‌ها بعد از آن بسیار جلوتر رفته. ایده‌های پایه، یعنی منحنی، ارزش انتظاری و بازگشت به میانگین، همچنان پابرجاست</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل را مبنا نگذاشته‌ایم. مبنای ما فهرست فصل‌ها و نقدهای منتشرشده است و جزئیات مثال‌ها را فقط تا جایی آورده‌ایم که در این منابع آمده است</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>کسی که از ریاضی مدرسه خاطره‌ی خوبی ندارد ولی می‌خواهد بهتر تصمیم بگیرد</li>
+</ul>
+<ul>
+<li>سرمایه‌گذار و پس‌اندازکننده‌ای که می‌خواهد شانس را از مهارت جدا کند</li>
+</ul>
+<ul>
+<li>مدیر و تحلیلگری که با پیش‌بینی، آزمون و گزارش آماری کار می‌کند</li>
+</ul>
+<ul>
+<li>معلم و دانشجویی که دنبال مثال‌های واقعی برای ریاضی و آمار است</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> «اشتباه نکردن» در این کتاب به معنای همیشه درست گفتن نیست. یعنی بدانیم کجا خط راست جواب نمی‌دهد، کجا شانس خودش را جای مهارت جا زده و کجا باید بگوییم «مطمئن نیستم». این‌ها مهارت‌اند و یادگرفتنی.</p>
+<p><strong>پرسش پایانی:</strong> کدام تصمیم اخیرت را اگر با «ارزش انتظاری» حساب می‌کردی، جور دیگری می‌گرفتی؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-the-data-detective.html">خلاصه کتاب «کارآگاه داده»</a></li><li><a href="book-the-signal-and-the-noise.html">خلاصه کتاب «سیگنال و نویز»</a></li><li><a href="book-how-to-lie-with-statistics.html">خلاصه کتاب «چگونه با آمار دروغ بگوییم»</a></li><li><a href="lesson06.html">پنج پرسش پیش از خرید</a></li><li><a href="learn-to-think-10-skills-10-books.html">ده مهارت فکر کردن، ده کتاب</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.publishersweekly.com/9781594205224" target="_blank" rel="noopener">Publishers Weekly: How Not to Be Wrong, Penguin Press (review and edition record)</a></li><li><a href="https://old.maa.org/node/427302" target="_blank" rel="noopener">Mathematical Association of America: review by William J. Satzer (August 2014)</a></li><li><a href="https://www.timeshighereducation.com/node/122356" target="_blank" rel="noopener">Times Higher Education: review by Tony Mann, UK edition from Allen Lane (June 2014)</a></li><li><a href="https://www.scientificamerican.com/blog/roots-of-unity/how-not-to-be-wrong-book-review/" target="_blank" rel="noopener">Scientific American, Roots of Unity blog: How Not to Be Wrong (book review)</a></li><li><a href="https://cs.nyu.edu/davise/papers/Ellenberg.pdf" target="_blank" rel="noopener">New York University: academic review of the book (PDF)</a></li><li><a href="https://aperiodical.com/2014/06/book-review-jordan-ellenbergs-how-not-to-be-wrong/" target="_blank" rel="noopener">The Aperiodical: review by Paul Taylor (June 2014)</a></li><li><a href="https://en.wikipedia.org/wiki/How_Not_to_Be_Wrong" target="_blank" rel="noopener">Wikipedia: How Not to Be Wrong (chapter list and publication details)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>How Not to Be Wrong: The Power of Mathematical Thinking</td></tr><tr><td>UK subtitle</td><td>The Hidden Maths of Everyday Life</td></tr><tr><td>Author</td><td>Jordan Ellenberg; professor of mathematics at the University of Wisconsin-Madison</td></tr><tr><td>Publisher</td><td>Penguin Press in the US; Allen Lane in the UK</td></tr><tr><td>Published</td><td>2014 (US in late May, UK in early June)</td></tr><tr><td>Later printings</td><td>Paperback from Penguin Books; we found no revised edition with changed content</td></tr><tr><td>Length</td><td>468 pages in the first US edition, in 18 chapters and five parts</td></tr><tr><td>Subject</td><td>How simple mathematical tools help us make fewer mistakes in life, money and politics</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Maths is not separate from everyday thinking; it is common sense made more exact and longer-ranged.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the bibliographic record, the chapter list and several published reviews (the Mathematical Association of America, Times Higher Education, Publishers Weekly, Scientific American and an academic review). The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Every pupil has asked it once: when will I ever use this? Ellenberg opens with that question and answers it in five parts: linearity, inference, expectation, regression and existence.</p>
+<p>The book has almost no formulas and moves by stories. One reviewer estimates that about two thirds of it is about probability and statistics.</p>
+<p>Wikipedia records it as a New York Times best-seller in June 2014 and says Bill Gates put it on his 2016 summer reading list.</p>
+<p>We picked it because most of our money and work decisions carry a small maths problem inside them, whether we notice or not.</p>
+<h3><span class="check-number">3.</span> Ten lessons on the power of mathematical thinking</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's parts and main examples, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Think about what you cannot see</strong></p>
+<p>The book opens with Abraham Wald, a statistician who worked on combat aircraft in the Second World War. Officers wanted to add armour where returning planes had the most bullet holes.</p>
+<p>Wald reasoned the other way: planes hit elsewhere had never come back to be counted.</p>
+<p><strong>The takeaway:</strong> before concluding, ask what has been removed from view. Failed funds and failed businesses are not in the statistics of "the successful" either.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Not everything is a straight line</strong></p>
+<p>We tend to think that if a little of something is good, more is better. The first part of the book says many relationships are curved: they rise to a point and then fall.</p>
+<p>The book's example is the tax debate and the Laffer curve. The answer depends on where on the curve we stand now, not on a general slogan.</p>
+<p><strong>The takeaway:</strong> instead of "more or less?", ask "from where we are, which way?"</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Do not extend today's trend for ever</strong></p>
+<p>Extend the line of the past few years with a ruler and you reach strange conclusions. The book examines an obesity forecast that reached impossible figures by exactly that method.</p>
+<p>A straight line is a good approximation over a short distance, not a long one.</p>
+<p><strong>The takeaway:</strong> read any chart that says "at this rate..." with care, whether it is about a price or a business's growth.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson10.html" style="color:#57D9C7">Why do prices suddenly crash?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Measure a number on the right scale</strong></p>
+<p>A large number may be small next to the population, and the reverse. The book shows that ratios and percentages have traps of their own; when some of the parts are negative, for instance, a "percentage share" no longer has a clear meaning.</p>
+<p><strong>The takeaway:</strong> read every percentage with two questions: per cent of what, and compared with what?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. With enough tries, the unlikely is normal</strong></p>
+<p>The parable of the Baltimore stockbroker is one of the book's best known: someone sends market predictions to a large group, "up" to half and "down" to the other half. After a few weeks a small group has seen only correct calls and thinks him a genius.</p>
+<p>They have seen only their own slice of the story.</p>
+<p><strong>The takeaway:</strong> a brilliant track record proves nothing unless we know how many other attempts there were.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson05.html" style="color:#57D9C7">How to check any token before you touch it</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. "Statistically significant" does not mean "important"</strong></p>
+<p>The second part is about inference from data. Ellenberg explains that a significance test says only how unlikely a result would be from pure chance; it does not say the effect is large, or certainly real.</p>
+<p>His memorable example is a study that found "activity" in the brain scan of a dead fish, a warning about running many careless tests.</p>
+<p><strong>The takeaway:</strong> look hard enough and any data set will offer a pattern.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Update beliefs with new evidence</strong></p>
+<p>The book gives a simple introduction to Bayes's approach: start with a prior belief and shift it a little with each new piece of evidence.</p>
+<p>No single news item should overturn everything we believe, and none should leave us unmoved.</p>
+<p><strong>The takeaway:</strong> the good question is not "true or false?" but "how much more likely is it now?"</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-signal-and-the-noise.html" style="color:#57D9C7">Book summary: The Signal and the Noise</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Expected value: winning and losing over the long run</strong></p>
+<p>The third part begins with lotteries. A lottery ticket is usually worth less than its price. The book tells the story of a state lottery in Massachusetts whose special rule reversed the sums in certain weeks, and of a group of students who worked that out.</p>
+<p>Ellenberg then goes a step further: money is not worth the same to everyone, and sometimes accepting a little risk is wise; someone who has never missed a flight has probably spent a lot of life in airports.</p>
+<p><strong>The takeaway:</strong> judge a decision by its average result over many repeats, not by one win or loss.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson06.html" style="color:#57D9C7">Five questions to ask before you buy</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Regression to the mean, and correlation versus cause</strong></p>
+<p>This year's best usually look a little more ordinary next year; not because they got lazy, but because part of an excellent result was luck. The book explains this through the work of Francis Galton.</p>
+<p>The same part covers correlation and causation: two things can rise and fall together without one causing the other.</p>
+<p><strong>The takeaway:</strong> after an exceptional period, good or bad, expect a more ordinary one.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. You can think well under uncertainty</strong></p>
+<p>The last part turns to voting. With three options, "the majority's view" can change with the counting method; sometimes there is simply no single answer.</p>
+<p>That is also the book's conclusion: maths is not only the science of certainty; it is a way of speaking exactly about things we are unsure of.</p>
+<p><strong>The takeaway:</strong> "I do not know, but the odds are about this" is not a weak answer; it is often the most exact one.</p>
+<h3><span class="check-number">4.</span> The book's five parts in one table</h3>
+<div class="tw"><table><tr><th>Part</th><th>Main question</th><th>The book's examples</th></tr><tr><td>Linearity</td><td>Is more always better?</td><td>The Laffer curve, extending a trend</td></tr><tr><td>Inference</td><td>What can data tell us?</td><td>The Baltimore stockbroker, the dead fish, Bayes</td></tr><tr><td>Expectation</td><td>What is a bet worth?</td><td>The Massachusetts lottery, risk and utility</td></tr><tr><td>Regression</td><td>Why do exceptional results not repeat?</td><td>Galton, correlation, smoking and cancer</td></tr><tr><td>Existence</td><td>Is there always one right answer?</td><td>The voting paradox, the foundations of maths</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>Our first reading is encouraging: you do not have to be a mathematician to think better. A few simple ideas, once they become habits, prevent most costly mistakes.</p>
+<p>For saving, three lessons are the most practical. The Baltimore stockbroker teaches us not to trust too quickly a channel or person who shows only the calls that came right. Expected value teaches us to price every "opportunity" together with its chance of loss. And regression to the mean says one period's exceptional return is no promise for the next.</p>
+<p>For business, lessons two and three matter. A bigger discount, more advertising or more staff work up to a point. And the last three months' growth cannot be ruled forward three years.</p>
+<p>For skills, the book shows that quantitative thinking is a language. In a job market that works more with data and AI every day, someone who understands that language, even without coding, has more to contribute.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>It is long:</strong> one academic review says some stories, such as the lottery, take dozens of pages and could have been far shorter</li>
+</ul>
+<ul>
+<li><strong>Stated aim versus content:</strong> the same review says the book set out to show how maths extends common sense, yet most of its examples are about misuse of maths</li>
+</ul>
+<ul>
+<li><strong>A political opening example:</strong> William Satzer, in the Mathematical Association of America's review, says the book's first example is taken from US partisan debate and may put some readers off from the start. He also finds its explanation of regression to the mean incomplete</li>
+</ul>
+<ul>
+<li><strong>American examples:</strong> Tony Mann writes in Times Higher Education that most examples come from the US: baseball, elections and the political debates of those years</li>
+</ul>
+<ul>
+<li><strong>What has dated:</strong> the book was written in 2014. Its political examples belong to that period, and the debate on the reproducibility of research has moved a long way since. The core ideas, curves, expected value and regression to the mean, still hold</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text. We relied on the chapter list and published reviews, and give the details of examples only as far as those sources do</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone with poor memories of school maths who wants to decide better</li>
+</ul>
+<ul>
+<li>Investors and savers who want to tell luck from skill</li>
+</ul>
+<ul>
+<li>Managers and analysts who work with forecasts, tests and statistical reports</li>
+</ul>
+<ul>
+<li>Teachers and students looking for real examples for maths and statistics</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> not being wrong, in this book, does not mean always being right. It means knowing where a straight line fails, where luck is passing itself off as skill, and where to say "I am not sure". These are skills, and they can be learned.</p>
+<p><strong>A closing question:</strong> which recent decision would you have made differently if you had worked out its expected value?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="book-the-data-detective.html">Book summary: The Data Detective</a></li><li><a href="book-the-signal-and-the-noise.html">Book summary: The Signal and the Noise</a></li><li><a href="book-how-to-lie-with-statistics.html">Book summary: How to Lie with Statistics</a></li><li><a href="lesson06.html">Five questions to ask before you buy</a></li><li><a href="learn-to-think-10-skills-10-books.html">Ten thinking skills, ten books</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.publishersweekly.com/9781594205224" target="_blank" rel="noopener">Publishers Weekly: How Not to Be Wrong, Penguin Press (review and edition record)</a></li><li><a href="https://old.maa.org/node/427302" target="_blank" rel="noopener">Mathematical Association of America: review by William J. Satzer (August 2014)</a></li><li><a href="https://www.timeshighereducation.com/node/122356" target="_blank" rel="noopener">Times Higher Education: review by Tony Mann, UK edition from Allen Lane (June 2014)</a></li><li><a href="https://www.scientificamerican.com/blog/roots-of-unity/how-not-to-be-wrong-book-review/" target="_blank" rel="noopener">Scientific American, Roots of Unity blog: How Not to Be Wrong (book review)</a></li><li><a href="https://cs.nyu.edu/davise/papers/Ellenberg.pdf" target="_blank" rel="noopener">New York University: academic review of the book (PDF)</a></li><li><a href="https://aperiodical.com/2014/06/book-review-jordan-ellenbergs-how-not-to-be-wrong/" target="_blank" rel="noopener">The Aperiodical: review by Paul Taylor (June 2014)</a></li><li><a href="https://en.wikipedia.org/wiki/How_Not_to_Be_Wrong" target="_blank" rel="noopener">Wikipedia: How Not to Be Wrong (chapter list and publication details)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><span class="fo-soon"><span class="i-fa" lang="fa">ویدئو</span><span class="i-en" lang="en">Video</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a><span class="fo-soon"><span class="i-fa" lang="fa">تبلیغات</span><span class="i-en" lang="en">Advertising</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span><span class="fo-soon"><span class="i-fa" lang="fa">همکاری</span><span class="i-en" lang="en">Partnership</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+<script src="menu.js?v=20261107" defer></script>
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book summary: The Art of Statistics, ten lessons on learning from data | Ditoman</title>
+<meta name="description" content="David Spiegelhalter on statistics as a way of solving problems: from the right question and the right data to risk, cause and effect, algorithms, uncertainty…" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261202s" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-art-of-statistics.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-art-of-statistics.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-art-of-statistics.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-art-of-statistics.en.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Book summary: The Art of Statistics, ten lessons on learning from data | Ditoman" />
+<meta property="og:description" content="David Spiegelhalter on statistics as a way of solving problems: from the right question and the right data to risk, cause and effect, algorithms, uncertainty…" />
+<meta property="og:url" content="https://ditoman.com/book-the-art-of-statistics.en.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-the-art-of-statistics/en-card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-the-art-of-statistics.en.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-the-art-of-statistics.en.html",
+   "headline": "Book summary: The Art of Statistics, ten lessons on learning from data",
+   "description": "David Spiegelhalter on statistics as a way of solving problems: from the right question and the right data to risk, cause and effect, algorithms, uncertainty…",
+   "image": "https://ditoman.com/social/book-the-art-of-statistics/en-card.webp",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-03",
+   "about": {
+    "@type": "Book",
+    "name": "The Art of Statistics",
+    "author": {
+     "@type": "Person",
+     "name": "David Spiegelhalter"
+    },
+    "datePublished": "2019",
+    "isbn": "9780241398630"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Book summary: The Art of Statistics, ten lessons on learning from data",
+     "item": "https://ditoman.com/book-the-art-of-statistics.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.en.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.en.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.en.html"><span class="i-en" lang="en">Learn</span></a>
+        <a href="books.en.html" class="active"><span class="i-en" lang="en">Library</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="mp-h"><span class="i-en" lang="en">Sections</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Library</span></span></a></div>
+        <p class="mp-h"><span class="i-en" lang="en">Tools</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="prices.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="tmn.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div>
+        <p class="mp-h"><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/book-the-art-of-statistics/en-card.webp" srcset="social/book-the-art-of-statistics/en-card.webp 900w, social/book-the-art-of-statistics/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Art of Statistics" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span></div>
+
+<h1 lang="en">Book summary: The Art of Statistics, ten lessons on learning from data</h1>
+
+<p class="subtitle" lang="en">David Spiegelhalter on statistics as a way of solving problems: from the right question and the right data to risk, cause and effect, algorithms, uncertainty and trustworthy statistics, in plain language and almost without formulas.</p>
+<div class="stats">
+<div class="stat"><b lang="en">2019</b><span lang="en">published</span></div>
+<div class="stat"><b lang="en">448 pages</b><span lang="en">length</span></div>
+<div class="stat"><b lang="en">10 lessons</b><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="en">11 min</b><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Art of Statistics: Learning from Data</td></tr><tr><td>US subtitle</td><td>How to Learn from Data (the jacket shown on the banner)</td></tr><tr><td>Author</td><td>Sir David Spiegelhalter; Emeritus Professor of Statistics at the University of Cambridge and President of the Royal Statistical Society in 2017 and 2018</td></tr><tr><td>Publisher</td><td>Pelican, part of Penguin UK</td></tr><tr><td>Published</td><td>Hardback in March 2019</td></tr><tr><td>Latest edition</td><td>Paperback, February 2020</td></tr><tr><td>Length</td><td>448 pages, with a glossary and a summary at the end of each chapter</td></tr><tr><td>Subject</td><td>How to learn about the real world from data, with all its flaws</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Statistics is not a set of formulas; it is a way of solving problems that starts with a good question and ends with saying honestly how sure we are.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record and several published reviews (Nature, the British Psychological Society's magazine and the Society of Professional Economists). The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>David Spiegelhalter is one of Britain's best-known statisticians. He worked for years in medical statistics and then turned to helping the public understand risk and numbers.</p>
+<p>The book teaches statistics through real questions: could a murderous doctor have been caught sooner? Who was the luckiest passenger on the Titanic? How many trees are there on Earth? Do busier hospitals keep patients alive better?</p>
+<p>Reviewers note that the chapters start with simple charts and move step by step to statistical inference and Bayesian methods. The formulas are kept in a glossary at the back. The publisher says the book has been published in eleven languages.</p>
+<p>We picked it because, if we had to name one foundation book on understanding through data, this is among the most serious and still among the most readable.</p>
+<h3><span class="check-number">3.</span> Ten lessons on learning from data</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the chapter topics and published reviews, not quotations from the book.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Question first, data second</strong></p>
+<p>The book is organised around a five-stage cycle: problem, plan, data, analysis, conclusion. Analysis is only one of the five.</p>
+<p>Most mistakes happen before any calculation: the question was vague, or the data were collected to answer something else.</p>
+<p><strong>The takeaway:</strong> before opening a spreadsheet, write one sentence saying exactly which question we want answered.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Data are not reality itself</strong></p>
+<p>The author led a team studying deaths of children after heart surgery in British hospitals. Nature's review reports that different sources disagreed even on basic counts. One key question was: up to how many days after an operation should a death be attributed to it?</p>
+<p>Every number is the product of several human decisions about definition and counting.</p>
+<p><strong>The takeaway:</strong> behind every table sit people who decided what would be counted.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Look at the data, and describe them well</strong></p>
+<p>The first three chapters are about summarising, charting and communicating numbers. A simple chart can reveal a pattern that was lost in a thousand rows.</p>
+<p>The book's question about Harold Shipman, the doctor who killed his patients, is of this kind: if someone had looked at the data routinely, would they have noticed sooner?</p>
+<p><strong>The takeaway:</strong> before any complex calculation, plot the data and look.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Relative risk without absolute risk misleads</strong></p>
+<p>"The risk of this disease rises by 20 per cent" sounds frightening. But 20 per cent of what? If the baseline risk is tiny, so is the increase.</p>
+<p>The book recommends always giving absolute risk alongside relative risk.</p>
+<p><strong>The takeaway:</strong> whenever we hear "so many per cent more", ask "from how many to how many?"</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson24.en.html" style="color:#57D9C7">How is bank interest calculated?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Going together is not causing</strong></p>
+<p>The chapter on causation explains why simple observation is not enough to prove a cause. A third factor may lie behind both, or the direction may be reversed.</p>
+<p>The best route, where possible, is an experiment that assigns people to two groups at random.</p>
+<p><strong>The takeaway:</strong> before saying "this caused that", test at least two other explanations.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. A model is a map, not the territory</strong></p>
+<p>Regression and statistical models simplify the relationship between several factors so we can think about it. No model contains all of reality; its worth lies in being useful for the job in hand.</p>
+<p><strong>The takeaway:</strong> ask of every model what it simplified, and whether that matters for our decision.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Algorithms: capable, not infallible</strong></p>
+<p>The book explains several machine-learning methods simply and tries them on the Titanic passenger data: who survives?</p>
+<p>Reviewers report that the same example shows the weaknesses: a model that has memorised past data too well and errs on new data, a result whose reasons are unclear, and bias that comes from the data themselves.</p>
+<p><strong>The takeaway:</strong> accuracy on yesterday's data is no guarantee for tomorrow.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.en.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. With every number, say how sure we are</strong></p>
+<p>Every estimate comes from a sample, and another sample would have given a slightly different figure. The book introduces methods that calculate this margin, including the bootstrap, which measures spread by resampling from the same data.</p>
+<p><strong>The takeaway:</strong> "about 30, most likely between 25 and 35" is more honest and more useful than "30".</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Probability does not fit our intuition</strong></p>
+<p>The author himself says probability is hard. One common error is the prosecutor's fallacy: confusing the probability of the evidence if a claim is true with the probability of the claim given the evidence.</p>
+<p>The book uses screening as an example: a positive test does not mean certain illness. From there it reaches Bayesian thinking and the real meaning of statistical significance, a figure that does not tell us the probability that a hypothesis is true.</p>
+<p><strong>The takeaway:</strong> in probability problems, think in counts rather than percentages: out of every thousand people, how many?</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-signal-and-the-noise.en.html" style="color:#57D9C7">Book summary: The Signal and the Noise</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Good statistics means trustworthy statistics</strong></p>
+<p>The closing chapters are about where things go wrong: studies that do not replicate, analyses reworked until they give the wanted result, and news stories that make a finding bigger than it is.</p>
+<p>The book has suggestions for researchers and journalists alike: state the method openly and do not hide the limits.</p>
+<p><strong>The takeaway:</strong> trust is not built by sounding certain; it is built by being open.</p>
+<h3><span class="check-number">4.</span> The problem-solving cycle in one table</h3>
+<div class="tw"><table><tr><th>Stage</th><th>The question to answer</th></tr><tr><td>Problem</td><td>What exactly do we want to know?</td></tr><tr><td>Plan</td><td>What do we measure, on whom, and how?</td></tr><tr><td>Data</td><td>How were the data collected and cleaned, and what is missing?</td></tr><tr><td>Analysis</td><td>What pattern do the charts and models reveal?</td></tr><tr><td>Conclusion</td><td>What can be said, how confidently, and what is the next question?</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>Our first reading is about skill. Working with data is no longer only for statisticians. Online sellers, product managers, nurses and teachers all decide from tables and charts every day. The book's five-stage cycle can be used in any job from tomorrow.</p>
+<p>The second is for <a class="xl" href="ai-small-business.en.html">small businesses</a>. Before spending on analytics tools or AI, take lessons one and two seriously: a clear question and clean data. Without those two, a more expensive tool only produces errors faster.</p>
+<p>The third is for saving and money decisions. The lesson on relative and absolute risk applies here too: "the return doubled" says nothing without the starting figure and the time period. And lesson eight teaches us to hear every estimate of the future with its range, not as one fixed number.</p>
+<p>The fourth is hope. Spiegelhalter, with all his experience, admits that probability is hard for him too. So being confused is not a sign of low ability; it is part of learning.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Wide scope, less depth:</strong> Nature's review says a book covering this much cannot be comprehensive, and that topics such as the bootstrap and the central limit theorem deserved more explanation</li>
+</ul>
+<ul>
+<li><strong>Some parts are hard:</strong> the same review says several passages need pencil, paper and more than one reading, especially the chapter that joins probability to inference. The reviewer in the British Psychological Society's magazine also flags one chapter as more technical than the rest</li>
+</ul>
+<ul>
+<li><strong>Between two audiences:</strong> reader comments often repeat that the first half is easy for those who know some statistics and the second half hard for beginners</li>
+</ul>
+<ul>
+<li><strong>Not a textbook:</strong> it has no exercises and does not replace a statistics course</li>
+</ul>
+<ul>
+<li><strong>Seen from today:</strong> the book came out in 2019 and its section on algorithms predates the recent wave of generative AI. Its principles, such as overfitting and data bias, still hold</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text. We relied on the publisher's description and published reviews, and give the details of examples only as far as those sources do</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who wants to understand statistics from the ground up, once and for all, without fear of formulas</li>
+</ul>
+<ul>
+<li>Students and researchers who run statistical tests but are unsure what they mean</li>
+</ul>
+<ul>
+<li>Journalists, analysts and managers who have to explain numbers to others</li>
+</ul>
+<ul>
+<li>Anyone who wants to start working with data and AI</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> the word "art" in the title is no accident. Good statistics is not only calculation; it is judgement: what to ask, what to count, how sure to be and how to say it honestly. That judgement comes with practice, and it is worth learning.</p>
+<p><strong>A closing question:</strong> what was the last decision you made from a number, and do you know how that number was counted?</p>
+<h3>Read more</h3><ul><li><a href="books.en.html">All Ditoman book summaries</a></li><li><a href="book-the-data-detective.en.html">Book summary: The Data Detective</a></li><li><a href="book-how-not-to-be-wrong.en.html">Book summary: How Not to Be Wrong</a></li><li><a href="book-how-to-lie-with-statistics.en.html">Book summary: How to Lie with Statistics</a></li><li><a href="lesson21.en.html">How will AI change the future of our money?</a></li><li><a href="learn-to-think-10-skills-10-books.en.html">Ten thinking skills, ten books</a></li><li><a href="prices.en.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.penguin.co.uk/books/111/1117649/the-art-of-statistics/9780241258767.html" target="_blank" rel="noopener">Penguin UK (Pelican): The Art of Statistics, paperback (publisher page)</a></li><li><a href="https://www.waterstones.com/book/9780241398630" target="_blank" rel="noopener">Waterstones: The Art of Statistics, hardback record (March 2019)</a></li><li><a href="https://search.worldcat.org/oclc/1064776283" target="_blank" rel="noopener">WorldCat: The art of statistics, learning from data (2019)</a></li><li><a href="https://www.nature.com/articles/d41586-019-00898-0" target="_blank" rel="noopener">Nature: review of The Art of Statistics (2019)</a></li><li><a href="https://www.bps.org.uk/psychologist/doing-statistics-better" target="_blank" rel="noopener">The Psychologist (British Psychological Society): Doing statistics better, review by Marcus Munafò (March 2020)</a></li><li><a href="https://spe.org.uk/reading-room/book-reviews/the-art-of-statistics/" target="_blank" rel="noopener">Society of Professional Economists: review by Bridget Rosewell (July 2019)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">Media</span></h3><a href="posts.en.html"><span class="i-en" lang="en">Latest</span></a><a href="markets.en.html"><span class="i-en" lang="en">Economy & Markets</span></a><a href="technology.en.html"><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a><span class="fo-soon"><span class="i-en" lang="en">Video</span><em><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.en.html"><span class="i-en" lang="en">Learn</span></a><a href="books.en.html"><span class="i-en" lang="en">Library</span></a><a href="iran.en.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.en.html"><span class="i-en" lang="en">Prices</span></a><a href="calendar.en.html"><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Business</span></h3><a href="companies.en.html"><span class="i-en" lang="en">Company bank</span></a><a href="navigator.en.html"><span class="i-en" lang="en">Licence guide</span></a><span class="fo-soon"><span class="i-en" lang="en">Advertising</span><em><span class="i-en" lang="en">soon</span></em></span><span class="fo-soon"><span class="i-en" lang="en">Partnership</span><em><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Participation</span></h3><a href="tmn.en.html"><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">Photo credits</span></a><a href="about.en.html"><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.en.html"><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.en.html"><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+<script src="menu.js?v=20261107" defer></script>
+</body>
+</html>

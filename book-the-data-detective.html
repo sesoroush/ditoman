@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>خلاصه کتاب کارآگاه داده | دیتومان</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از The Data Detective نوشته‌ی تیم هارفورد (۲۰۲۰ و ۲۰۲۱): ده قاعده برای فهم آمار، خطای نمونه، کلان‌داده، آمار رسمی و کنجکاوی. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261202s" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-the-data-detective.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-the-data-detective.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-the-data-detective.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-the-data-detective.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="خلاصه کتاب کارآگاه داده | دیتومان" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از The Data Detective نوشته‌ی تیم هارفورد (۲۰۲۰ و ۲۰۲۱): ده قاعده برای فهم آمار، خطای نمونه، کلان‌داده، آمار رسمی و کنجکاوی. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-the-data-detective.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-the-data-detective/card.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-the-data-detective.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-the-data-detective.html",
+   "headline": "خلاصه کتاب کارآگاه داده",
+   "description": "خلاصه و تحلیل دیتومان از The Data Detective نوشته‌ی تیم هارفورد (۲۰۲۰ و ۲۰۲۱): ده قاعده برای فهم آمار، خطای نمونه، کلان‌داده، آمار رسمی و کنجکاوی. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-the-data-detective/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-03",
+   "about": {
+    "@type": "Book",
+    "name": "The Data Detective",
+    "author": {
+     "@type": "Person",
+     "name": "Tim Harford"
+    },
+    "alternateName": "کارآگاه داده",
+    "datePublished": "2021",
+    "isbn": "9780593084595"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "خلاصه کتاب کارآگاه داده",
+     "item": "https://ditoman.com/book-the-data-detective.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">دیتومان</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="books.html" class="active"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">ابزارها</span><span class="i-en" lang="en">Tools</span></p>
+        <div class="menu-grid"><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-the-data-detective/card.webp" srcset="social/book-the-data-detective/card.webp 900w, social/book-the-data-detective/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Data Detective" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-the-data-detective/en-card.webp" srcset="social/book-the-data-detective/en-card.webp 900w, social/book-the-data-detective/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of The Data Detective" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «کارآگاه داده»؛ ده درس برای فهم درست آمار</h1>
+<h1 lang="en">Book summary: The Data Detective, ten lessons for making sense of statistics</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب تیم هارفورد درباره‌ی ده قاعده‌ی ساده برای سنجیدن هر عدد و آمار: از احساس خودمان شروع کنیم، بپرسیم چه چیزی شمرده شده و چه کسی در داده نیست، و کنجکاو بمانیم.</p>
+<p class="subtitle" lang="en">Tim Harford's ten simple rules for weighing any number or statistic: start with your own feelings, ask what was counted and who is missing from the data, and stay curious.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۲۰</b><b lang="en">2020</b><span lang="fa">نخستین انتشار</span><span lang="en">first published</span></div>
+<div class="stat"><b lang="fa">۱۰ قاعده</b><b lang="en">10 rules</b><span lang="fa">ساختار کتاب</span><span lang="en">the book's structure</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>The Data Detective: Ten Easy Rules to Make Sense of Statistics</td></tr><tr><td>ترجمه‌ی عنوان</td><td>کارآگاه داده؛ ده قاعده‌ی ساده برای فهم آمار</td></tr><tr><td>عنوان در بریتانیا</td><td>How to Make the World Add Up</td></tr><tr><td>نویسنده</td><td>تیم هارفورد؛ اقتصاددان، ستون‌نویس فایننشال تایمز و مجری برنامه‌ی More or Less در رادیو ۴ بی‌بی‌سی</td></tr><tr><td>ناشر</td><td>The Bridge Street Press در بریتانیا (۲۰۲۰)؛ Riverhead Books در آمریکا (فوریه‌ی ۲۰۲۱)</td></tr><tr><td>تازه‌ترین چاپ</td><td>جلد شومیز آمریکا، فوریه‌ی ۲۰۲۲؛ جلد شومیز بریتانیا، مه ۲۰۲۱</td></tr><tr><td>حجم</td><td>۳۳۶ صفحه در چاپ آمریکا</td></tr><tr><td>موضوع</td><td>چطور با چند پرسش ساده، عدد و آماری را که هر روز می‌شنویم بسنجیم</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> آمار ابزار دیدن جهان است، نه ابزار فریب؛ برای درست دیدن با آن، بیشتر از ریاضی به آرامش، دقت و کنجکاوی نیاز داریم.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، سابقه‌ی کتاب‌شناختی و چند نقد منتشرشده (مجله‌ی صندوق بین‌المللی پول، انجمن اقتصاددانان حرفه‌ای بریتانیا، کرکس و دیلی اکانومی) است. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>تیم هارفورد سال‌هاست در رادیو عددهای خبرساز را بررسی می‌کند. این کتاب چکیده‌ی همان تجربه است: ده قاعده برای کسی که می‌خواهد بداند یک عدد را چقدر جدی بگیرد.</p>
+<p>کتاب با یک اختلاف نظر شروع می‌شود. کتاب قدیمی و پرفروش <a href="book-how-to-lie-with-statistics.html" style="color:#57D9C7">«چگونه با آمار دروغ بگوییم»</a> به خواننده یاد می‌داد به هر عددی شک کند. به گزارش منتقدان، هارفورد این نگاه را زیادی بدبینانه می‌داند. به نظر او، اگر به همه‌ی عددها بی‌اعتماد شویم، ابزاری را کنار گذاشته‌ایم که بدون آن خیلی چیزها دیده نمی‌شود؛ مثل پزشکانی که با دیدن آمار، سیگار را کنار گذاشتند.</p>
+<p>کتاب نخست در ۲۰۲۰ در بریتانیا و سال بعد با عنوان تازه در آمریکا منتشر شد. ناشر بریتانیایی می‌گوید چاپ شومیز آن در مه ۲۰۲۱ به فهرست ده کتاب پرفروش ساندی تایمز رسید.</p>
+<p>سراغش رفتیم چون هر روز با عدد سر و کار داریم: <a class="xl" href="lesson12.html">تورم</a>، بازده، رشد، درصد تخفیف. این کتاب کمک می‌کند نه زود باور کنیم و نه زود رد کنیم.</p>
+<h3><span class="check-number">3.</span> ده درس برای فهم درست آمار</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ده قاعده‌ی کتاب و نقدهای منتشرشده است، نه نقل مستقیم از کتاب.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. اول احساس، بعد عدد</strong></p>
+<p>قاعده‌ی اول کتاب درباره‌ی خود ماست. وقتی عددی را می‌بینیم که خوشحالمان می‌کند یا عصبانی، همان‌جا باید یک لحظه بایستیم.</p>
+<p>مثال کتاب یک کارشناس بزرگ هنر است که تابلوی جعلی را اثر ورمیر دانست. دانش کم نداشت؛ دلش می‌خواست آن تابلو اصل باشد.</p>
+<p><strong>نکته‌ی درس:</strong> هر چه بیشتر دلمان بخواهد عددی درست باشد، باید با دقت بیشتری نگاهش کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. تجربه‌ی خودمان را هم جدی بگیریم</strong></p>
+<p>گاهی آمار یک چیز می‌گوید و چشم ما چیز دیگر. کتاب می‌گوید هیچ‌کدام را دور نریزیم.</p>
+<p>آمار تصویر کلی را می‌دهد و تجربه‌ی شخصی جزئیات را. وقتی با هم نمی‌خوانند، همان فاصله جای پرسیدن است: شاید میانگین درست است، ولی من در گوشه‌ی دیگری از ماجرا ایستاده‌ام.</p>
+<p><strong>نکته‌ی درس:</strong> عدد و تجربه رقیب هم نیستند؛ دو زاویه از یک تصویرند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. اول بپرسیم چه چیزی شمرده شده</strong></p>
+<p>پیش از بحث درباره‌ی بالا یا پایین رفتن یک عدد، باید بدانیم آن عدد دقیقاً چه چیزی را می‌شمارد. هارفورد برای عجله در این کار اسمی ساخته است: «شمارش زودهنگام».</p>
+<p>«بیکار» یعنی چه کسی؟ «فقیر» با کدام خط؟ تعریف که عوض شود، عدد هم عوض می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> نصف اختلاف‌ها بر سر عدد نیست؛ بر سر تعریف است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson12.html" style="color:#57D9C7">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. یک قدم عقب برویم</strong></p>
+<p>خبر یعنی چیز تازه و غیرعادی. اما چیزهای مهم معمولاً آهسته و بی‌صدا تغییر می‌کنند.</p>
+<p>کتاب پیشنهاد می‌کند هر عدد را کنار یک عدد دیگر بگذاریم: پارسال چقدر بود؟ ده سال پیش؟ در شهر دیگر چقدر است؟ منتقدان مثال مقایسه‌ی آمار قتل لندن و نیویورک را از کتاب نقل کرده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> یک عدد تنها چیزی نمی‌گوید؛ مقایسه و روند است که معنا می‌دهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson07.html" style="color:#57D9C7">خبرهای بزرگ چطور قیمت بیت‌کوین را تکان می‌دهند</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. داستان پشت عدد را بدانیم</strong></p>
+<p>هر یافته‌ای که به دست ما می‌رسد از چند صافی رد شده است. پژوهش‌های شگفت‌انگیز بیشتر منتشر می‌شوند و بیشتر دست به دست می‌چرخند.</p>
+<p>کتاب به پژوهش‌های معروف روان‌شناسی اشاره می‌کند که در تکرار، نتیجه‌ی اولشان به همان محکمی تأیید نشد.</p>
+<p><strong>نکته‌ی درس:</strong> بپرسیم این نتیجه از میان چند نتیجه‌ی دیگر انتخاب شده و چرا همین یکی به گوش ما رسیده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. چه کسی در داده نیست؟</strong></p>
+<p>یک نظرسنجی مشهور در انتخابات ۱۹۳۶ آمریکا، با نمونه‌ای بسیار بزرگ، برنده را اشتباه پیش‌بینی کرد. نمونه بزرگ بود، ولی شبیه کل رأی‌دهندگان نبود.</p>
+<p>همین پرسش را می‌شود از هر داده‌ای پرسید: از چه کسانی پرسیده‌اند و از چه کسانی نه؟</p>
+<p><strong>نکته‌ی درس:</strong> بزرگی نمونه جای خالی آدم‌های غایب را پر نمی‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. کلان‌داده و الگوریتم هم باید جواب پس بدهد</strong></p>
+<p>داده‌ی انبوه و الگوریتم هوشمند وسوسه‌انگیز است، اما همان خطاهای قدیمی را در اندازه‌ی بزرگ‌تر تکرار می‌کند: نمونه‌ی ناقص، الگوی تصادفی، سوگیری پنهان.</p>
+<p>کتاب از ما می‌خواهد از الگوریتمی که درباره‌ی وام، شغل یا بیمه‌ی ما تصمیم می‌گیرد، شفافیت بخواهیم.</p>
+<p><strong>نکته‌ی درس:</strong> «کامپیوتر گفته» دلیل نیست؛ باید بشود پرسید چرا.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a> و <a href="book-weapons-of-math-destruction.html" style="color:#57D9C7">خلاصه کتاب «سلاح‌های کشتار ریاضی»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. آمار رسمی یک زیرساخت است</strong></p>
+<p>سرشماری، نرخ تورم و آمار اشتغال مثل جاده و برق‌اند: تا هستند دیده نمی‌شوند. کتاب از کار آمارگران رسمی قدردانی می‌کند و بر استقلال نهادهای آماری تأکید دارد.</p>
+<p>بدون عدد قابل اعتماد، نه دولت می‌تواند درست تصمیم بگیرد، نه کسب‌وکار و نه خانواده.</p>
+<p><strong>نکته‌ی درس:</strong> آمار خوب دارایی عمومی است و نگهداری می‌خواهد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. نمودار زیبا هم می‌تواند گمراه کند</strong></p>
+<p>فلورانس نایتینگل با نمودار، مسئولان را قانع کرد که بهداشت جان سربازان را نجات می‌دهد. همین قدرت می‌تواند در خدمت حرف نادرست هم باشد.</p>
+<p>تصویر چشم‌نواز زودتر از متن به دل می‌نشیند و کمتر پرسیده می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> اول محورها و منبع را ببینیم، بعد رنگ و شکل را.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. ذهن باز و کنجکاو</strong></p>
+<p>کتاب دو اقتصاددان بزرگ را کنار هم می‌گذارد: ایروینگ فیشر و جان مینارد کینز. هر دو سرمایه‌گذاری می‌کردند و هر دو در دوره‌ای سخت اشتباه کردند. به روایت کتاب، فرقشان در این بود که یکی راحت‌تر نظرش را عوض کرد.</p>
+<p>هارفورد در پایان ده قاعده را در یک قاعده‌ی طلایی جمع می‌کند: کنجکاو باشیم.</p>
+<p><strong>نکته‌ی درس:</strong> کسی که می‌پرسد «شاید من اشتباه می‌کنم؟» دیرتر فریب می‌خورد، حتی فریب خودش را.</p>
+<h3><span class="check-number">4.</span> ده پرسش برای هر عدد</h3>
+<div class="tw"><table><tr><th>قاعده</th><th>پرسشی که از خودمان می‌پرسیم</th></tr><tr><td>احساس</td><td>این عدد چه حسی به من می‌دهد و چرا؟</td></tr><tr><td>تجربه</td><td>با آنچه خودم می‌بینم می‌خواند؟ اگر نه، چرا؟</td></tr><tr><td>تعریف</td><td>دقیقاً چه چیزی شمرده شده است؟</td></tr><tr><td>تصویر بزرگ</td><td>نسبت به قبل و نسبت به جای دیگر چطور است؟</td></tr><tr><td>داستان پشت عدد</td><td>چرا همین یافته به من رسیده است؟</td></tr><tr><td>غایب‌ها</td><td>چه کسی یا چه چیزی در داده نیست؟</td></tr><tr><td>الگوریتم</td><td>می‌شود پرسید چطور به این نتیجه رسیده است؟</td></tr><tr><td>آمار رسمی</td><td>منبع عدد کیست و چقدر مستقل است؟</td></tr><tr><td>نمودار</td><td>بدون رنگ و شکل، این تصویر چه می‌گوید؟</td></tr><tr><td>ذهن باز</td><td>چه چیزی نظر مرا عوض می‌کند؟</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>ما هر روز میان عددها زندگی می‌کنیم: <a class="xl" href="lesson25.html">نرخ ارز</a>، تورم، سود، قیمت مسکن، بازده‌ی یک دارایی در یک ماه. بیشتر این عددها در شبکه‌های اجتماعی و بدون منبع می‌رسند.</p>
+<p>اولین برداشت ما مهارت است. سواد داده امروز کنار زبان و کار با کامپیوتر، یکی از مهارت‌های پایه‌ی هر شغلی است. کسی که بتواند بپرسد «این عدد از کجا آمده؟» در هر جلسه و هر تصمیمی یک قدم جلوتر است.</p>
+<p>دوم برای کسب‌وکار. گزارش فروش، نظرسنجی مشتری و آمار صفحه‌ی اینستاگرام همه همان دام‌ها را دارند: مشتریانی که جواب نداده‌اند، تعریفی که وسط راه عوض شده، نموداری که فقط یک ماه خوب را نشان می‌دهد.</p>
+<p>سوم برای پس‌انداز. وقتی کسی بازده‌ی بزرگی را تبلیغ می‌کند، قاعده‌ی اول و ششم کتاب به کار می‌آید: این عدد چه حسی در من ساخته، و آن‌هایی که ضرر کرده‌اند کجای این آمارند؟</p>
+<p>و چهارم امید است. پیام کتاب این نیست که همه‌جا دروغ است. پیامش این است که با چند پرسش ساده، هر کدام از ما می‌توانیم جهان را روشن‌تر ببینیم.</p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>ده قاعده زیاد است:</strong> یوآکیم بوک در نقد خود می‌نویسد چند قاعده با هم هم‌پوشانی دارند و همین حرف‌ها در پنج قاعده هم می‌گنجید. خود هارفورد هم قالب «ده قاعده» را کمی کلیشه‌ای می‌داند</li>
+</ul>
+<ul>
+<li><strong>تکیه بر پژوهش‌های روان‌شناسی:</strong> همان منتقد می‌گوید کتاب در چند جا به آزمایش‌هایی تکیه می‌کند که اعتبارشان محل بحث است؛ یعنی همان مشکلی که خود کتاب درباره‌اش هشدار می‌دهد</li>
+</ul>
+<ul>
+<li><strong>مثال‌های محل اختلاف:</strong> او برخورد کتاب با چند موضوع بحث‌برانگیز روز را یک‌طرفه می‌داند. خواننده می‌تواند همان ده قاعده را روی مثال‌های خود کتاب هم امتحان کند</li>
+</ul>
+<ul>
+<li><strong>عنوان آمریکایی:</strong> وبلاگ آماری Statistical Modeling در دانشگاه کلمبیا می‌نویسد عنوان «کارآگاه داده» کتاب را شبیه راهنمای تحلیل داده نشان می‌دهد، در حالی که حرف اصلی‌اش دقت، عقل سلیم و کنجکاوی است</li>
+</ul>
+<ul>
+<li><strong>کتاب درسی نیست:</strong> فرمول و تمرین ندارد. برای یادگیری خود آمار باید سراغ کتاب‌های دیگر رفت</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل را مبنا نگذاشته‌ایم. مبنای ما معرفی ناشر و نقدهای منتشرشده است و عنوان درس‌ها از دیتومان است، نه عنوان دقیق قاعده‌های کتاب</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>هر کسی که خبر اقتصادی می‌خواند و می‌خواهد بداند کدام عدد را جدی بگیرد</li>
+</ul>
+<ul>
+<li>مدیر، بازاریاب و صاحب کسب‌وکاری که با گزارش و نظرسنجی تصمیم می‌گیرد</li>
+</ul>
+<ul>
+<li>روزنامه‌نگار و تولیدکننده‌ی محتوا که با عدد سر و کار دارد</li>
+</ul>
+<ul>
+<li>دانشجویی که آمار خوانده ولی هنوز نمی‌داند در زندگی واقعی به چه کار می‌آید</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب ریاضی یاد نمی‌دهد؛ عادت یاد می‌دهد. عادتِ ایستادن پیش از باور کردن، پرسیدن از تعریف و نمونه، و آماده بودن برای عوض کردن نظر. با همین چند عادت، عددها از تهدید به ابزار تبدیل می‌شوند.</p>
+<p><strong>پرسش پایانی:</strong> آخرین عددی که بدون پرسیدن از منبعش برای کسی فرستادی چه بود؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-how-to-lie-with-statistics.html">خلاصه کتاب «چگونه با آمار دروغ بگوییم»</a></li><li><a href="book-factfulness.html">خلاصه کتاب «واقع‌نگری»</a></li><li><a href="lesson06.html">پنج پرسش پیش از خرید</a></li><li><a href="learn-to-think-10-skills-10-books.html">ده مهارت فکر کردن، ده کتاب</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.littlebrown.co.uk/titles/tim-harford/how-to-make-the-world-add-up/9780349143866/" target="_blank" rel="noopener">Little, Brown (Hachette UK): How to Make the World Add Up (publisher page, UK edition)</a></li><li><a href="https://bookshop.org/p/books/the-data-detective-ten-easy-rules-to-make-sense-of-statistics-tim-harford/a14dae71bf0fcee9" target="_blank" rel="noopener">Bookshop.org: The Data Detective, Riverhead Books (US edition record)</a></li><li><a href="https://kirkusreviews.com/book-reviews/tim-harford/the-data-detective/print" target="_blank" rel="noopener">Kirkus Reviews: The Data Detective</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2021/03/book-review-data-detective-by-tim-harford.htm" target="_blank" rel="noopener">IMF Finance and Development: book review, The Data Detective (March 2021)</a></li><li><a href="https://spe.org.uk/reading-room/book-reviews/how-to-make-the-world-add-up" target="_blank" rel="noopener">Society of Professional Economists: review of How to Make the World Add Up (November 2020)</a></li><li><a href="https://thedailyeconomy.org/article/harford-brings-statistics-to-the-masses/" target="_blank" rel="noopener">The Daily Economy: Harford Brings Statistics to the Masses (critical review, September 2020)</a></li><li><a href="https://statmodeling.stat.columbia.edu/2021/02/01/the-data-detective-by-tim-harford/" target="_blank" rel="noopener">Statistical Modeling blog (Columbia): The Data Detective, by Tim Harford</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۲ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>The Data Detective: Ten Easy Rules to Make Sense of Statistics</td></tr><tr><td>UK title</td><td>How to Make the World Add Up</td></tr><tr><td>Author</td><td>Tim Harford; economist, Financial Times columnist and presenter of More or Less on BBC Radio 4</td></tr><tr><td>Publisher</td><td>The Bridge Street Press in the UK (2020); Riverhead Books in the US (February 2021)</td></tr><tr><td>Latest edition</td><td>US paperback, February 2022; UK paperback, May 2021</td></tr><tr><td>Length</td><td>336 pages in the US edition</td></tr><tr><td>Subject</td><td>How to weigh the numbers we hear every day with a few simple questions</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Statistics is a tool for seeing the world, not for fooling it; to see well with it we need calm, care and curiosity more than we need maths.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the bibliographic record and several published reviews (the IMF's Finance and Development, the Society of Professional Economists, Kirkus and The Daily Economy). The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>Tim Harford has spent years on the radio checking the numbers that make the news. This book distils that experience into ten rules for anyone who wants to know how seriously to take a figure.</p>
+<p>It opens with a disagreement. The old best-seller <a href="book-how-to-lie-with-statistics.html" style="color:#57D9C7">How to Lie with Statistics</a> taught readers to doubt every number. Reviewers report that Harford finds that view too cynical. In his telling, if we distrust all numbers we throw away a tool without which many things cannot be seen at all; think of the doctors who gave up smoking once they saw the data.</p>
+<p>The book came out in the UK in 2020 and in the US, under a new title, the following year. The UK publisher says the paperback reached the Sunday Times top ten in May 2021.</p>
+<p>We picked it because we all deal with numbers daily: inflation, returns, growth, discounts. This book helps us neither believe too fast nor dismiss too fast.</p>
+<h3><span class="check-number">3.</span> Ten lessons for making sense of statistics</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's ten rules and published reviews, not quotations from the book.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. Feelings first, then the number</strong></p>
+<p>The first rule is about us. When a number makes us happy or angry, that is the moment to pause.</p>
+<p>The book's example is a great art expert who declared a forgery to be a real Vermeer. He did not lack knowledge; he wanted the painting to be genuine.</p>
+<p><strong>The takeaway:</strong> the more we want a number to be true, the more carefully we should look at it.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. Take your own experience seriously too</strong></p>
+<p>Sometimes the statistics say one thing and our eyes say another. The book's advice is to throw away neither.</p>
+<p>Statistics give the overall picture; personal experience gives the detail. When they clash, the gap is the place to ask questions: perhaps the average is right, and I am standing in a different corner of the story.</p>
+<p><strong>The takeaway:</strong> numbers and experience are not rivals; they are two angles on one picture.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Ask first what was counted</strong></p>
+<p>Before arguing over whether a number went up or down, we need to know what exactly it counts. Harford coins a name for rushing past this step: premature enumeration.</p>
+<p>Who counts as unemployed? Poor by which line? Change the definition and the number changes.</p>
+<p><strong>The takeaway:</strong> half of all disputes are not about the number; they are about the definition.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson12.html" style="color:#57D9C7">Why does money lose its buying power?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Take a step back</strong></p>
+<p>News means what is new and unusual. Important things usually change slowly and quietly.</p>
+<p>The book suggests putting every number next to another: what was it last year? Ten years ago? In another city? Reviewers cite its comparison of murder figures in London and New York.</p>
+<p><strong>The takeaway:</strong> a lone number says little; comparison and trend give it meaning.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson07.html" style="color:#57D9C7">How big news moves Bitcoin</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Know the story behind the number</strong></p>
+<p>Every finding that reaches us has passed through several filters. Surprising studies are published more and shared more.</p>
+<p>The book points to famous psychology studies whose first results did not hold up as firmly when repeated.</p>
+<p><strong>The takeaway:</strong> ask how many other results this one was chosen from, and why this is the one we heard.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Who is missing from the data?</strong></p>
+<p>A famous poll in the 1936 US election, with a very large sample, called the wrong winner. The sample was big, but it did not look like the electorate.</p>
+<p>The same question fits any data set: who was asked, and who was not?</p>
+<p><strong>The takeaway:</strong> a large sample does not fill the seats of the people who are absent.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. Big data and algorithms must answer questions too</strong></p>
+<p>Vast data and clever algorithms are tempting, but they repeat the old errors at a larger scale: a partial sample, a chance pattern, a hidden bias.</p>
+<p>The book asks us to demand transparency from an algorithm that decides on our loan, job or insurance.</p>
+<p><strong>The takeaway:</strong> "the computer says so" is not a reason; we must be able to ask why.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a> and <a href="book-weapons-of-math-destruction.html" style="color:#57D9C7">Book summary: Weapons of Math Destruction</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Official statistics are infrastructure</strong></p>
+<p>The census, the inflation rate and the jobs figures are like roads and electricity: unnoticed while they work. The book pays tribute to official statisticians and stresses the independence of statistical agencies.</p>
+<p>Without numbers we can trust, neither governments nor businesses nor families can decide well.</p>
+<p><strong>The takeaway:</strong> good statistics are a public asset, and they need upkeep.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. A beautiful chart can mislead too</strong></p>
+<p>Florence Nightingale used charts to persuade officials that sanitation saves soldiers' lives. The same power can serve a false claim.</p>
+<p>A striking image wins us over faster than text, and gets questioned less.</p>
+<p><strong>The takeaway:</strong> look at the axes and the source first, the colours and shapes second.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. An open, curious mind</strong></p>
+<p>The book sets two great economists side by side: Irving Fisher and John Maynard Keynes. Both invested, and both got a hard period badly wrong. As the book tells it, the difference was that one found it easier to change his mind.</p>
+<p>Harford ends by folding the ten rules into one golden rule: be curious.</p>
+<p><strong>The takeaway:</strong> someone who asks "could I be wrong?" is harder to fool, even by themselves.</p>
+<h3><span class="check-number">4.</span> Ten questions for any number</h3>
+<div class="tw"><table><tr><th>Rule</th><th>The question we ask ourselves</th></tr><tr><td>Feelings</td><td>How does this number make me feel, and why?</td></tr><tr><td>Experience</td><td>Does it fit what I see myself? If not, why?</td></tr><tr><td>Definition</td><td>What exactly was counted?</td></tr><tr><td>The big picture</td><td>How does it compare with before, and with elsewhere?</td></tr><tr><td>The back story</td><td>Why did this finding reach me?</td></tr><tr><td>The missing</td><td>Who or what is not in the data?</td></tr><tr><td>Algorithms</td><td>Can anyone ask how it reached this result?</td></tr><tr><td>Official statistics</td><td>Who produced the number, and how independent are they?</td></tr><tr><td>Charts</td><td>Without the colours and shapes, what does this picture say?</td></tr><tr><td>Open mind</td><td>What would change my mind?</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>We live among numbers every day: the <a class="xl" href="lesson25.en.html">exchange rate</a>, inflation, interest, house prices, an asset's return over a month. Most of them arrive through social media, without a source.</p>
+<p>Our first reading is about skill. Data literacy now sits beside language and computer skills as a basic skill for any job. Someone who can ask "where does this number come from?" is a step ahead in every meeting and every decision.</p>
+<p>The second is for business. A sales report, a customer survey and the statistics of an Instagram page all have the same traps: the customers who did not answer, the definition that changed midway, the chart that shows only one good month.</p>
+<p>The third is for saving. When someone advertises a large return, rules one and six apply: what feeling has this number created in me, and where in these figures are the people who lost?</p>
+<p>The fourth is hope. The book's message is not that lies are everywhere. It is that with a few simple questions each of us can see the world more clearly.</p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Ten rules is a lot:</strong> the reviewer Joakim Book writes that several rules overlap and that five would have covered the same ground. Harford himself calls the ten-rule format a bit of a cliché</li>
+</ul>
+<ul>
+<li><strong>Reliance on psychology studies:</strong> the same reviewer says the book leans in places on experiments whose reliability is disputed, the very problem the book warns about</li>
+</ul>
+<ul>
+<li><strong>Contested examples:</strong> he finds the book's handling of some debated current topics one-sided. A reader can try the same ten rules on the book's own examples</li>
+</ul>
+<ul>
+<li><strong>The US title:</strong> Columbia University's Statistical Modeling blog writes that "The Data Detective" makes the book sound like a data-analysis manual, when its real subject is care, common sense and curiosity</li>
+</ul>
+<ul>
+<li><strong>Not a textbook:</strong> it has no formulas or exercises. To learn statistics itself, other books are needed</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we did not work from the full text. We relied on the publisher's description and published reviews, and the lesson titles are Ditoman's, not the exact names of the book's rules</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Anyone who reads economic news and wants to know which numbers to take seriously</li>
+</ul>
+<ul>
+<li>Managers, marketers and business owners who decide from reports and surveys</li>
+</ul>
+<ul>
+<li>Journalists and content creators who work with numbers</li>
+</ul>
+<ul>
+<li>Students who have studied statistics and still wonder what it is for in real life</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book does not teach maths; it teaches habits. The habit of pausing before believing, of asking about definitions and samples, and of being ready to change your mind. With those few habits, numbers turn from a threat into a tool.</p>
+<p><strong>A closing question:</strong> what was the last number you forwarded to someone without asking where it came from?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="book-how-to-lie-with-statistics.html">Book summary: How to Lie with Statistics</a></li><li><a href="book-factfulness.html">Book summary: Factfulness</a></li><li><a href="lesson06.html">Five questions to ask before you buy</a></li><li><a href="learn-to-think-10-skills-10-books.html">Ten thinking skills, ten books</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.littlebrown.co.uk/titles/tim-harford/how-to-make-the-world-add-up/9780349143866/" target="_blank" rel="noopener">Little, Brown (Hachette UK): How to Make the World Add Up (publisher page, UK edition)</a></li><li><a href="https://bookshop.org/p/books/the-data-detective-ten-easy-rules-to-make-sense-of-statistics-tim-harford/a14dae71bf0fcee9" target="_blank" rel="noopener">Bookshop.org: The Data Detective, Riverhead Books (US edition record)</a></li><li><a href="https://kirkusreviews.com/book-reviews/tim-harford/the-data-detective/print" target="_blank" rel="noopener">Kirkus Reviews: The Data Detective</a></li><li><a href="https://www.imf.org/external/pubs/ft/fandd/2021/03/book-review-data-detective-by-tim-harford.htm" target="_blank" rel="noopener">IMF Finance and Development: book review, The Data Detective (March 2021)</a></li><li><a href="https://spe.org.uk/reading-room/book-reviews/how-to-make-the-world-add-up" target="_blank" rel="noopener">Society of Professional Economists: review of How to Make the World Add Up (November 2020)</a></li><li><a href="https://thedailyeconomy.org/article/harford-brings-statistics-to-the-masses/" target="_blank" rel="noopener">The Daily Economy: Harford Brings Statistics to the Masses (critical review, September 2020)</a></li><li><a href="https://statmodeling.stat.columbia.edu/2021/02/01/the-data-detective-by-tim-harford/" target="_blank" rel="noopener">Statistical Modeling blog (Columbia): The Data Detective, by Tim Harford</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 3 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><span class="fo-soon"><span class="i-fa" lang="fa">ویدئو</span><span class="i-en" lang="en">Video</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a><span class="fo-soon"><span class="i-fa" lang="fa">تبلیغات</span><span class="i-en" lang="en">Advertising</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span><span class="fo-soon"><span class="i-fa" lang="fa">همکاری</span><span class="i-en" lang="en">Partnership</span><em><span class="i-fa" lang="fa">به‌زودی</span><span class="i-en" lang="en">soon</span></em></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261121b" defer></script>
+<script src="menu.js?v=20261107" defer></script>
+</body>
+</html>
