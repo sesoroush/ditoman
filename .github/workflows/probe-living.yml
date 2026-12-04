@@ -8,22 +8,17 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          for u in \
-            "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC%20%D8%B7%D8%A7%D8%B1%D9%85" \
-            "https://api.digikala.com/v1/categories/rice/search/" \
-            "https://www.digikala.com/" \
-            "https://snapp.market/" \
-            "https://api.snapp.market/" \
-            "https://www.okala.com/" \
-            "https://apigateway.okala.com/" \
-            "https://tehran.ir/" \
-            "https://www.amar.org.ir/" \
-            "https://www.124.ir/" \
-            "https://www.tgju.org/" \
-            "https://divar.ir/" \
-            "https://www.hamshahrionline.ir/" \
-            "https://www.eghtesadnews.com/" ; do
-            echo "=== $u"
-            curl -sS -m 25 -A "$UA" -o /tmp/b -w "code=%{http_code} size=%{size_download} type=%{content_type} ip=%{remote_ip}\n" "$u" || echo FAIL
-            head -c 700 /tmp/b | tr '\n' ' '; echo
-          done
+          echo "=== digikala redirect"
+          curl -sS -m 25 -A "$UA" -D - -o /tmp/b "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC" | head -20; cat /tmp/b; echo
+          echo "=== digikala -L search"
+          curl -sSL -m 25 -A "$UA" -c /tmp/cj -b /tmp/cj -o /tmp/b -w "code=%{http_code} size=%{size_download} url=%{url_effective}\n" "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC"; head -c 1500 /tmp/b; echo
+          echo "=== digikala v2 product"
+          curl -sSL -m 25 -A "$UA" -c /tmp/cj -b /tmp/cj -o /tmp/b -w "code=%{http_code} size=%{size_download}\n" "https://api.digikala.com/v2/product/2716063/"; head -c 1500 /tmp/b; echo
+          echo "=== snapp market api hints"
+          curl -sS -m 25 -A "$UA" https://snapp.market/ | grep -oE 'https?://[a-zA-Z0-9.-]*snapp[a-zA-Z0-9./_-]*' | sort -u | head -30
+          echo "=== okala api hints"
+          curl -sS -m 25 -A "$UA" https://www.okala.com/ | grep -oE 'https?://[a-zA-Z0-9.-]*okala[a-zA-Z0-9./_-]*' | sort -u | head -30
+          curl -sS -m 25 -A "$UA" https://www.okala.com/ | grep -oE '/_next/static/[^"]*\.js' | sort -u | head -8 > /tmp/js
+          for j in $(cat /tmp/js); do curl -sS -m 20 -A "$UA" "https://www.okala.com$j" | grep -oE '"/api/[A-Za-z0-9/_{}.-]*"|apigateway[^"]{0,80}' | sort -u | head -15; done
+          echo "=== eghtesadnews meydan"
+          curl -sS -m 25 -A "$UA" "https://www.eghtesadnews.com/" | grep -oE 'href="[^"]*(%D9%85%DB%8C%D8%A7%D8%AF%DB%8C%D9%86|meydan)[^"]*"' | head -5
