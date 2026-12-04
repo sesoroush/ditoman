@@ -15,7 +15,7 @@ image: social/xdrive-personalized-cancer-treatment/tg.png
 💡 ارزش خبر یک دارو نیست، یک تغییر رویکرد است: به‌جای پیش‌بینی از روی ژن، امتحان کردن.
 
 📄 گزارش کامل:
-https://ditoman.com/xdrive-personalized-cancer-treatment.html?utm_source=telegram&utm_medium=social&utm_campaign=xdrive
+https://ditoman.com/xdrive-personalized-cancer-treatment.html
 
 نمودار: Acanda De La Rocha et al., Nature Medicine 2024, CC BY 4.0. این گزارش توصیه‌ی پزشکی نیست.
 
