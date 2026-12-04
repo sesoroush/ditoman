@@ -38,15 +38,21 @@
 ## GitHub Actions (`.github/workflows/`)
 | Workflow | راه‌انداز | کار | Secret |
 |---|---|---|---|
-| `telegram.yml` | push به `telegram/*.md` یا دستی | ارسال پست تلگرام | `TELEGRAM_BOT_TOKEN` |
+| `telegram.yml` | push به `telegram/*.md` یا دستی | ارسال پست تلگرام؛ پیش از ارسال `publish_check.py --gate` (شاخه‌ی homepage-2026-12-04، منتظر تأیید) | `TELEGRAM_BOT_TOKEN` |
 | `telegram-edit.yml`، `telegram-delete.yml` | دستی | ویرایش/حذف پست | `TELEGRAM_BOT_TOKEN` |
 | `daily-report.yml` | `market/trigger-report.txt` | گزارش قیمت روزانه (و عکس تلگرام) | `TELEGRAM_BOT_TOKEN` |
 | `market.yml`، `history.yml`، `tse.yml`، `imi.yml` | trigger یا دستی | قیمت‌ها و داده‌ی بورس | — |
-| `seo.yml` (Search upkeep) | push صفحه‌های HTML و داده، روزانه ۱۹:۴۰ UTC | بازسازی SEO و جست‌وجو | — |
+| `seo.yml` (Search upkeep) | push صفحه‌های HTML و داده، `data/front.json`؛ هر چهار ساعت (۰۳:۴۰، ۰۷:۴۰ … ۲۳:۴۰ UTC) | بازسازی SEO، جست‌وجو و صفحه‌ی اول؛ بررسی انتشار (`data/publish-log.json`) | — |
 | `gsc.yml` | روزانه ۰۵:۱۷ UTC | خواندن Search Console و GA4 | `GSC_SERVICE_ACCOUNT` (فقط‌خواندنی) |
 | `book-covers.yml`، `book-jacket-candidates.yml`، `logos.yml`، `fetch-assets.yml`، `wiki.yml`، `video-check.yml`، `diag.yml` | trigger یا دستی | جلد کتاب، لوگو، تصویر، ویکی‌پدیا، ویدیو، وضعیت TMN | — |
 
 کامیت‌های خودکار با نام `ditoman-bot` ثبت می‌شوند.
+
+## صفحه‌ی اول و انتشار
+- یک گزارش یک بار منتشر می‌شود: صفحه‌ی فارسی `slug.html` (با کاور در `social/slug/`)، سپس پست تلگرام در `telegram/*.md` که به همان صفحه لینک می‌دهد و همان کاور را نشان می‌دهد.
+- زمان انتشار = زمان نخستین کامیت صفحه روی main (`git log --diff-filter=A`). صفحه‌ی اول، `datePublished` و news-sitemap از همین می‌خوانند.
+- صفحه‌ی اول (`build_front.py`، از `build_search.py` در Search upkeep): تیتر اول = جدیدترین گزارش، مگر pin معتبر در `data/front.json`؛ سه گزارش بعدی انتخاب تحریریه؛ بقیه تازه‌ها و بخش‌ها.
+- `scripts/publish_check.py`: گزارش هماهنگی سایت و تلگرام و دروازه‌ی پیش از ارسال تلگرام.
 
 ## داده‌ی مخاطب
 - Search Console و GA4 (حساب جدای «Ditoman») با یک حساب سرویس فقط‌خواندنی؛ کلید فقط در GitHub Secrets است.
