@@ -144,6 +144,8 @@ def report(days=7):
              "telegram": announced.get(name, [])}
         if not r["cover"]:
             problems.append(f"{name}: no cover image")
+        if not (ROOT / "editorial" / name[:-5] / "16x9-1600.webp").exists():   # Image Display Standard V1.0
+            problems.append(f"{name}: no 16:9 editorial picture (run scripts/make_editorial.py); the home page shows its desk's default")
         if not r["sitemap"]:
             problems.append(f"{name}: not in sitemap.xml")
         if age_h < 48 and not r["news_sitemap"]:

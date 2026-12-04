@@ -144,6 +144,9 @@ def main():
                     en_title = parts[0]
         desc = meta(src, "description") or meta(src, "og:description")
         image = meta(src, "og:image").replace("https://ditoman.com/", "")
+        if image.startswith("editorial/"):   # share picture is 16:9; the search list keeps the square cover shown on the page
+            body_imgs = [u for u in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', src) if "logo" not in u and not u.startswith(("http", "data:"))]
+            image = body_imgs[0] if body_imgs else "og-image.jpg"
 
         if name in stories:
             en_title, fa_title, cat_fa, cat_en = stories[name]

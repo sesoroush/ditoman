@@ -316,6 +316,9 @@ def process(path):
     is_article = base_of(name) in ARTICLES or re.fullmatch(r"lesson\d+\.html", base_of(name))
     existing_img = find(r'property="og:image"\s+content="(.*?)"', bare).replace(BASE, "")
     image = hero_image(bare) if is_article else (existing_img or "og-image.jpg")
+    ed_og = f"editorial/{base_of(name)[:-5]}/og.jpg"   # Open Graph 1200x630, text-free (Image Display Standard V1.0, 4 Dec 2026)
+    if is_article and (ROOT / ed_og).exists():
+        image = ed_og
     e = lambda s: html.escape(s, quote=True)
 
     tags = []

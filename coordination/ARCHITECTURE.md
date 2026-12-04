@@ -54,6 +54,10 @@
 - صفحه‌ی اول (`build_front.py`، از `build_search.py` در Search upkeep): تیتر اول = جدیدترین گزارش، مگر pin معتبر در `data/front.json`؛ سه گزارش بعدی انتخاب تحریریه؛ بقیه تازه‌ها و بخش‌ها.
 - `scripts/publish_check.py`: گزارش هماهنگی سایت و تلگرام و دروازه‌ی پیش از ارسال تلگرام.
 
+## تصویر خبری (۴ دسامبر)
+- `editorial/<slug>/16x9-{400,800,1600}.webp` و `og.jpg` ساخته‌ی `scripts/make_editorial.py` (محلی، Pillow + numpy)؛ ثبت در `data/editorial.json`؛ نقطه‌ی تمرکز در `data/focal.json`.
+- `build_front.py` تصویر را از `data/editorial.json` می‌خواند و همیشه داخل `.dm-frame` (۱۶:۹) می‌گذارد؛ گزارشِ بی‌فایل تصویر پیش‌فرض دسته را می‌گیرد. `build_seo.py` og:image را روی `editorial/<slug>/og.jpg` می‌گذارد؛ فهرست جست‌وجو کاور مربع کوچک را نگه می‌دارد.
+
 ## داده‌ی مخاطب
 - Search Console و GA4 (حساب جدای «Ditoman») با یک حساب سرویس فقط‌خواندنی؛ کلید فقط در GitHub Secrets است.
 
