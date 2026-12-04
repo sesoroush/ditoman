@@ -1,0 +1,29 @@
+name: Probe staple price sources
+on:
+  push:
+    branches: [probe-living-2026-12-04]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for u in \
+            "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC%20%D8%B7%D8%A7%D8%B1%D9%85" \
+            "https://api.digikala.com/v1/categories/rice/search/" \
+            "https://www.digikala.com/" \
+            "https://snapp.market/" \
+            "https://api.snapp.market/" \
+            "https://www.okala.com/" \
+            "https://apigateway.okala.com/" \
+            "https://tehran.ir/" \
+            "https://www.amar.org.ir/" \
+            "https://www.124.ir/" \
+            "https://www.tgju.org/" \
+            "https://divar.ir/" \
+            "https://www.hamshahrionline.ir/" \
+            "https://www.eghtesadnews.com/" ; do
+            echo "=== $u"
+            curl -sS -m 25 -A "$UA" -o /tmp/b -w "code=%{http_code} size=%{size_download} type=%{content_type} ip=%{remote_ip}\n" "$u" || echo FAIL
+            head -c 700 /tmp/b | tr '\n' ' '; echo
+          done
