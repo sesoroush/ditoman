@@ -1,0 +1,33 @@
+name: Feed probe (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try each Iranian news feed
+        run: |
+          set +e
+          feeds="
+          https://www.asriran.com/fa/rss/allnews
+          https://www.asriran.com/fa/rss/1
+          https://tejaratnews.com/feed
+          https://www.khabaronline.ir/rss
+          https://www.khabaronline.ir/service/Economy/rss
+          https://www.eghtesadonline.com/rss
+          https://donya-e-eqtesad.com/fa/rss
+          https://ecoiran.com/fa/rss
+          https://asretejarat.ir/feed
+          https://www.isna.ir/rss
+          https://www.mehrnews.com/rss
+          https://www.tasnimnews.com/fa/rss/feed/0/8/0/
+          https://www.irna.ir/rss
+          "
+          for u in $feeds; do
+            out=$(curl -sS -L --max-time 25 -o /tmp/f.xml -w '%{http_code} %{size_download} %{content_type}' "$u" 2>/tmp/err)
+            n=$(grep -c '<item' /tmp/f.xml 2>/dev/null || echo 0)
+            t=$(grep -o '<title>[^<]*</title>' /tmp/f.xml 2>/dev/null | sed -n 2p | cut -c1-60)
+            printf '%-55s %s items=%s %s\n' "$u" "$out" "$n" "$t"
+            [ -s /tmp/err ] && printf '    err: %s\n' "$(head -c 120 /tmp/err)"
+          done
+          exit 0
