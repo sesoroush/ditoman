@@ -15,16 +15,30 @@ from datetime import datetime, timezone, timedelta
 
 FEEDS = [
     # name,            url,                                           weight
+    # economy and business
     ("عصر ایران",      "https://www.asriran.com/fa/rss/allnews",        1.0),
     ("تجارت نیوز",     "https://tejaratnews.com/feed",                  1.0),
     ("اقتصاد آنلاین",  "https://www.eghtesadonline.com/rss",            1.0),
     ("خبرآنلاین",      "https://www.khabaronline.ir/rss/tp/27",         1.0),
     ("دنیای اقتصاد",   "https://donya-e-eqtesad.com/fa/rss",            1.0),
     ("اکوایران",       "https://ecoiran.com/fa/feeds/?p=y",             1.0),
+    ("اقتصادنیوز",     "https://www.eghtesadnews.com/fa/rss/allnews",   1.0),
+    ("فرارو",          "https://fararu.com/fa/rss/allnews",             0.8),
+    ("تین نیوز",       "https://www.tinn.ir/fa/rss/allnews",            0.8),
+    ("بورس نیوز",      "https://www.boursenews.ir/fa/rss/allnews",      0.8),
+    # technology
+    ("زومیت",          "https://www.zoomit.ir/feed/",                   1.0),
+    ("دیجیاتو",        "https://digiato.com/feed",                      1.0),
+    ("پیوست",          "https://peivast.com/feed",                      0.9),
+    ("شنبه",           "https://shanbemag.com/feed/",                   0.9),
+    ("ایتنا",          "https://www.itna.ir/fa/rss/allnews",            0.8),
+    ("دیجی‌کالا مگ",   "https://www.digikala.com/mag/feed/",            0.6),
+    # news agencies, as backup
     ("ایسنا",          "https://www.isna.ir/rss",                       0.6),
     ("مهر",            "https://www.mehrnews.com/rss",                  0.6),
     ("ایرنا",          "https://www.irna.ir/rss",                       0.6),
 ]
+
 
 KEEP_HOURS = 48
 MAX_ITEMS = 1200
