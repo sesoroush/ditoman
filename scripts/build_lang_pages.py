@@ -151,6 +151,15 @@ def run(lang, names):
             s = s.replace("</head>", "  " + CSS + "\n</head>", 1)
         if f"i18n-{lang}.js" not in s:
             s = s.replace("</body>", f'<script src="i18n-{lang}.js?v=20261121a"></script>\n</body>', 1)
+        # the text is in the page language, so mark it so (it inherited lang="en" from the English twin); UI toggles keep theirs
+        def mark(m):
+            tag = m.group(0)
+            if "lang-btn" in tag or "i-en" in tag or "i-fa" in tag:
+                return tag
+            return tag.replace('lang="en"', f'lang="{lang}"', 1)
+        head, sep, body = s.partition("<body")
+        body = re.sub(r'<(?!html)[a-z0-9]+\b[^>]*\blang="en"[^>]*>', mark, body)
+        s = head + sep + body
         return s
 
     built = []

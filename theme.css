@@ -1946,6 +1946,11 @@ html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.f
   body:not(#_):not(#_) header .container.nav { column-gap: 4px; }
 }
 
+/* translated pages (tr ru es pt de fr zh …): text is marked with the page language, so the English-typography rules are repeated here (4 Dec 2026) */
+html[data-site-lang] .quote-block p[lang] { font-family: var(--en); font-style: normal; font-weight: 600; direction: ltr; }
+html[data-site-lang] body[data-sk="a"] .hero h1[lang] { font-family: "Marcellus", Georgia, serif !important; font-weight: 400; line-height: 1.12; letter-spacing: 0; }
+html[data-site-lang] body[data-sk="a"] .hero .subtitle[lang] { line-height: 1.6; }
+
 /* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */
 @property --sk1 { syntax: "<color>"; inherits: false; initial-value: #000; }
 @property --sk2 { syntax: "<color>"; inherits: false; initial-value: #000; }
@@ -1957,10 +1962,10 @@ html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.f
 .lg-fa .lg-sky { left: 45.686%; top: 12.073%; width: 16.049%; }
 .lg-en .lg-sky { left: 35.98%; top: 6.951%; width: 12.99%; }
 html[data-sky="night"] .lg-sky { --sk1: #0e2257; --sk2: #0a1a48; --sk3: #060f2c; --glow: rgba(214,226,255,.42); --gx: 72%; --gy: 27%; }
-html[data-sky="dawn"] .lg-sky { --sk1: #4b2f93; --sk2: #b8466a; --sk3: #b5741d; --glow: rgba(255,214,150,.18); --gx: 50%; --gy: 86%; }
-html[data-sky="morning"] .lg-sky { --sk1: #1f62b8; --sk2: #2c7cc6; --sk3: #3484c8; --glow: rgba(255,244,210,.18); --gx: 28%; --gy: 30%; }
-html[data-sky="noon"] .lg-sky { --sk1: #0f4fc4; --sk2: #1f6fe0; --sk3: #1658b8; --glow: rgba(255,238,180,.30); --gx: 68%; --gy: 30%; }
-html[data-sky="sunset"] .lg-sky { --sk1: #6d3496; --sk2: #c04552; --sk3: #c4651a; --glow: rgba(255,200,120,.24); --gx: 30%; --gy: 82%; }
+html[data-sky="dawn"] .lg-sky { --sk1: #3b3a99; --sk2: #c04a86; --sk3: #b87a22; --glow: rgba(255,214,150,.13); --gx: 50%; --gy: 86%; }
+html[data-sky="morning"] .lg-sky { --sk1: #1a7fa8; --sk2: #2693b8; --sk3: #2b94b8; --glow: rgba(255,244,210,.08); --gx: 28%; --gy: 30%; }
+html[data-sky="noon"] .lg-sky { --sk1: #0a3fb0; --sk2: #1a5fe0; --sk3: #0b4aa8; --glow: rgba(255,238,180,.30); --gx: 68%; --gy: 30%; }
+html[data-sky="sunset"] .lg-sky { --sk1: #4a2a80; --sk2: #d23c3c; --sk3: #d0651a; --glow: rgba(255,200,120,.20); --gx: 30%; --gy: 82%; }
 html[data-sky="dusk"] .lg-sky { --sk1: #2a2a78; --sk2: #5a3a98; --sk3: #1c1a58; --glow: rgba(180,160,255,.30); --gx: 74%; --gy: 24%; }
 @media (prefers-reduced-motion: reduce) { .lg-sky { transition: none; } }
 /* skin:end */

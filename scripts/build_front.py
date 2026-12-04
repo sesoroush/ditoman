@@ -619,10 +619,10 @@ def logo_img(lang, cls="brand-wm", live=False):
 # six states of the day. Colours are custom properties so a change between states fades (registered with @property).
 SKY = {   # state: (top, middle, bottom, glow, glow x, glow y). The lightest stop and the glow centre keep 3:1 against the white lines.
     "night":   ("#0e2257", "#0a1a48", "#060f2c", "rgba(214,226,255,.42)", "72%", "27%"),
-    "dawn":    ("#4b2f93", "#b8466a", "#b5741d", "rgba(255,214,150,.18)", "50%", "86%"),
-    "morning": ("#1f62b8", "#2c7cc6", "#3484c8", "rgba(255,244,210,.18)", "28%", "30%"),
-    "noon":    ("#0f4fc4", "#1f6fe0", "#1658b8", "rgba(255,238,180,.30)", "68%", "30%"),
-    "sunset":  ("#6d3496", "#c04552", "#c4651a", "rgba(255,200,120,.24)", "30%", "82%"),
+    "dawn":    ("#3b3a99", "#c04a86", "#b87a22", "rgba(255,214,150,.13)", "50%", "86%"),
+    "morning": ("#1a7fa8", "#2693b8", "#2b94b8", "rgba(255,244,210,.08)", "28%", "30%"),
+    "noon":    ("#0a3fb0", "#1a5fe0", "#0b4aa8", "rgba(255,238,180,.30)", "68%", "30%"),
+    "sunset":  ("#4a2a80", "#d23c3c", "#d0651a", "rgba(255,200,120,.20)", "30%", "82%"),
     "dusk":    ("#2a2a78", "#5a3a98", "#1c1a58", "rgba(180,160,255,.30)", "74%", "24%"),
 }
 
