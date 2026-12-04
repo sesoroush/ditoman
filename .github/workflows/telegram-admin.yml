@@ -1,0 +1,88 @@
+name: Telegram admin request
+
+# Shared, key-free path for Telegram channel admin work (ChatGPT or Claude).
+# Add a request file telegram/admin/requests/<id>.json to main (format in scripts/tg_admin.py).
+# The workflow checks the bot's admin rights, records the channel state before the change
+# (rollback), runs only the allowed actions, verifies, writes telegram/admin/results/<id>.json
+# and comments the result on the request's GitHub issue. The bot token never leaves Secrets.
+# New posts still go out only through a new telegram/*.md file (telegram.yml).
+
+permissions:
+  contents: write
+  issues: write
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "telegram/admin/requests/*.json"
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Request file to run, e.g. telegram/admin/requests/<id>.json"
+        required: true
+
+concurrency:
+  group: telegram-admin
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Find request files
+        id: files
+        env:
+          INPUT_FILE: ${{ github.event.inputs.file }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_FILE" ]; then
+            files="$INPUT_FILE"
+          else
+            base="$BEFORE"
+            git cat-file -e "$base^{commit}" 2>/dev/null || base="HEAD~1"
+            files="$(git diff --name-only --diff-filter=A "$base" HEAD -- 'telegram/admin/requests/*.json' | tr '\n' ' ')"
+          fi
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "Requests: ${files:-none}"
+      - name: Run requests
+        if: steps.files.outputs.files != ''
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
+          GH_TOKEN: ${{ github.token }}
+          FILES: ${{ steps.files.outputs.files }}
+        run: |
+          TOKEN="$(printf '%s' "$TOKEN" | grep -oE '[0-9]{6,}:[A-Za-z0-9_-]{30,}' | head -n 1)"
+          export TOKEN
+          status=0
+          for f in $FILES; do
+            case "$f" in telegram/admin/requests/*.json) ;; *) echo "skip $f"; continue;; esac
+            [ -f "$f" ] || { echo "missing $f"; status=1; continue; }
+            set +e
+            python3 scripts/tg_admin.py "$f" > /tmp/summary.md
+            rc=$?
+            set -e
+            cat /tmp/summary.md
+            [ $rc -eq 0 ] || status=1
+            issue="$(jq -r '.issue // empty' "$f")"
+            if [ -n "$issue" ]; then
+              body="$(cat /tmp/summary.md; printf '\n\n_Run: %s/%s/actions/runs/%s_' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+              jq -n --arg b "$body" '{body:$b}' | \
+                gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments" --input - > /dev/null || echo "comment failed"
+            fi
+          done
+          echo "STATUS=$status" >> "$GITHUB_ENV"
+      - name: Save results
+        if: steps.files.outputs.files != ''
+        run: |
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          git add telegram/admin/results
+          git commit -m "Telegram admin results [skip ci]" || echo "no change"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          exit "${STATUS:-0}"

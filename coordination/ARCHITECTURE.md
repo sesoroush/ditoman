@@ -40,6 +40,7 @@
 |---|---|---|---|
 | `telegram.yml` | push به `telegram/*.md` یا دستی | ارسال پست تلگرام | `TELEGRAM_BOT_TOKEN` |
 | `telegram-edit.yml`، `telegram-delete.yml` | دستی | ویرایش/حذف پست | `TELEGRAM_BOT_TOKEN` |
+| `telegram-admin.yml` | push به `telegram/admin/requests/*.json` یا دستی | کارهای مدیریتی کانال با فهرست مجاز (`scripts/tg_admin.py`)، گزارش در Issue | `TELEGRAM_BOT_TOKEN` |
 | `daily-report.yml` | `market/trigger-report.txt` | گزارش قیمت روزانه (و عکس تلگرام) | `TELEGRAM_BOT_TOKEN` |
 | `market.yml`، `history.yml`، `tse.yml`، `imi.yml` | trigger یا دستی | قیمت‌ها و داده‌ی بورس | — |
 | `seo.yml` (Search upkeep) | push صفحه‌های HTML و داده، روزانه ۱۹:۴۰ UTC | بازسازی SEO و جست‌وجو | — |
