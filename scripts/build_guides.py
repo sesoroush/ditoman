@@ -405,7 +405,7 @@ def learn_block():
     return f"""{LEARN_START}
 <section class="gd-paths" aria-label="Learning paths">
   <div class="wrap">
-    <a class="gd-path" href="#topics"><b>{t("سواد مالی و کریپتو", "Money and crypto literacy")}</b><span>{t("۳۰ درس کوتاه با آزمونک", "30 short lessons with quizzes")}</span></a>
+    <a class="gd-path" href="#topics"><b>{t("سواد مالی و کریپتو", "Money and crypto literacy")}</b><span>{t("۵۰ درس کوتاه با آزمونک", "50 short lessons with quizzes")}</span></a>
     {GUIDES_PATH}
   </div>
 </section>

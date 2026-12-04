@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>توکنی‌کردن دارایی واقعی: ملک و اوراق روی بلاکچین | Tokenising Real Assets: Property and Bonds on a Blockchain | Ditoman Learn</title>
+<meta name="description" content="A building, a bond or a fund can be represented by tokens. This lesson explains what that changes, shows a real example from 2024, and marks the part that still lives off the blockchain." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+<style>
+.lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
+.lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
+.lz-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lz-flow li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #101f22; border: 1px solid rgba(242,240,233,.12); line-height: 1.7; }
+.lz-flow b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ffad00; color: #101f22; font-weight: 800; }
+.lz-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lz-table { width: 100%; border-collapse: collapse; min-width: 460px; font-size: .95rem; }
+.lz-table th, .lz-table td { padding: 10px 12px; border-bottom: 1px solid rgba(242,240,233,.12); text-align: start; vertical-align: top; line-height: 1.6; }
+.lz-table th { color: #ffad00; font-weight: 800; white-space: nowrap; }
+.lz-lat { font-family: var(--en); direction: ltr; unicode-bidi: isolate; }
+.lz-table td:first-child { font-weight: 700; color: #f2f0e9; }
+</style>
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html" class="active"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image">
+<img lang="fa" src="lesson43-cover.jpg" alt="Tokenising Real Assets: Property and Bonds on a Blockchain Ditoman lesson image" style="width:100%;height:auto"><img lang="en" src="lesson43-cover-en.jpg" alt="Tokenising Real Assets: Property and Bonds on a Blockchain Ditoman lesson image" style="width:100%;height:auto">
+</div>
+<div class="lesson-badge" lang="en">Future of money • Tokenisation</div>
+<div class="lesson-badge" lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none;display:table;margin-left:auto">آینده‌ی پول • توکنی‌کردن</div>
+<h1 lang="en">Tokenising Real Assets: Property and Bonds on a Blockchain</h1>
+<h1 lang="fa" dir="rtl" style="text-align:right">توکنی‌کردن دارایی واقعی: ملک و اوراق روی بلاکچین</h1>
+<p class="subtitle" lang="en">A building, a bond or a fund can be represented by tokens. This lesson explains what that changes, shows a real example from 2024, and marks the part that still lives off the blockchain.</p>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">یک ساختمان، اوراق یا صندوق را می‌شود با توکن نمایش داد. این درس توضیح می‌دهد این کار چه چیزی را عوض می‌کند، یک نمونه‌ی واقعی از ۲۰۲۴ نشان می‌دهد و بخشی را که هنوز بیرون از بلاکچین است مشخص می‌کند.</p>
+<div class="meta-grid">
+<div class="meta-box"><span lang="en">Level</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">سطح</span><strong lang="en">Beginner</strong><strong lang="fa" dir="rtl" style="display:block">مقدماتی</strong></div>
+<div class="meta-box"><span lang="en">Reading Time</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">زمان مطالعه</span><strong lang="en">6 Minutes</strong><strong lang="fa" dir="rtl" style="display:block">۶ دقیقه</strong></div>
+<div class="meta-box"><span lang="en">Learning Points</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">امتیاز یادگیری</span><strong lang="en">20 LP</strong><strong lang="fa" dir="rtl" style="display:block">۲۰ امتیاز</strong></div>
+<div class="meta-box"><span lang="en">Quiz</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">آزمونک</span><strong lang="en">5 Questions</strong><strong lang="fa" dir="rtl" style="display:block">۵ پرسش</strong></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2 class="section-title" lang="en">Lesson Content</h2>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">محتوای درس</h2>
+<p class="section-subtitle" lang="en">Read the lesson in English or Persian.</p>
+<p class="section-subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">درس را به فارسی یا انگلیسی بخوانید.</p>
+
+<div class="language-toggle">
+<button class="lang-button active" onclick="showLanguage('en')">English</button>
+<button class="lang-button" onclick="showLanguage('fa')">فارسی</button>
+</div>
+
+<div class="lesson-content en" id="en-content">
+<p lang="en">Owning part of a building usually means a partnership, a notary and a long contract. Selling that part means doing it all again.</p>
+<p lang="en">Tokenisation asks a simple question: what if each share of the building were a token that could move like any other token?</p>
+<h3><span class="check-number">01.</span> What tokenisation means</h3>
+<p lang="en">Tokenising an asset means issuing tokens on a blockchain that represent a right to that asset or its income. The asset itself, the building or the bond, stays in the real world. The token is the record of who owns which part.</p>
+<p lang="en">These are often called real-world assets, to separate them from coins that exist only on the blockchain.</p>
+<h3><span class="check-number">02.</span> Splitting into small pieces</h3>
+<p lang="en">A building worth 10 billion toman could be represented by 1,000,000 tokens of 10,000 toman each. Someone with a small amount could own a small piece, and sell it without selling the whole building.</p>
+<figure class="lz-fig"><figcaption>From a building to tokens</figcaption>
+<ol class="lz-flow">
+<li><b>1</b><span>A real asset: a building worth 10 billion toman</span></li>
+<li><b>2</b><span>A custodian holds the asset; an issuer writes the terms</span></li>
+<li><b>3</b><span>1,000,000 tokens are issued on a blockchain</span></li>
+<li><b>4</b><span>Each token: 10,000 toman, tradable at any hour</span></li>
+<li><b>5</b><span>Rent is paid to token holders by a smart contract</span></li>
+</ol>
+</figure>
+<h3><span class="check-number">03.</span> A real example</h3>
+<p lang="en">On 20 March 2024, BlackRock, one of the world's largest asset managers, launched its first tokenised fund, called BUIDL, on the Ethereum network, with Securitize as its tokenisation partner. The fund holds cash, US Treasury bills and similar instruments, and aims to keep each token at a stable value of one dollar.</p>
+<p lang="en">It showed that large traditional firms now use public blockchains to record ownership of conventional assets.</p>
+<h3><span class="check-number">04.</span> What tokens add</h3>
+<p lang="en">Ownership can move at any hour and settle in minutes instead of days. Records are shared and hard to alter. Income, like rent or interest, can be paid to token holders automatically by a smart contract.</p>
+<h3><span class="check-number">05.</span> What tokens cannot fix by themselves</h3>
+<p lang="en">The link between the token and the real asset depends on people and contracts off the blockchain: a custodian who holds the asset, an issuer who keeps the promise, and the rules of the place where the asset sits. If that link breaks, the token is only a record of a promise.</p>
+<p lang="en">So the questions from Lesson 35 still apply: who issues it, who holds the asset, and how can you check?</p>
+<h3>What to take from this</h3>
+<p lang="en">Tokenisation represents a real asset, or its income, with tokens on a blockchain.</p>
+<p lang="en">Splitting into many tokens lets people own and trade small pieces.</p>
+<p lang="en">In March 2024, BlackRock launched its first tokenised fund, BUIDL, on Ethereum.</p>
+<p lang="en">Tokens can move and settle faster and pay income automatically.</p>
+<p lang="en">The token is only as good as the issuer and custodian who connect it to the real asset.</p>
+</div>
+
+<div class="lesson-content fa" id="fa-content">
+<p lang="fa" dir="rtl" style="text-align:right">مالکیت بخشی از یک ساختمان معمولاً یعنی شراکت‌نامه، دفترخانه و قراردادی طولانی. فروختن همان بخش یعنی تکرار همه‌ی این‌ها.</p>
+<p lang="fa" dir="rtl" style="text-align:right">توکنی‌کردن پرسشی ساده می‌پرسد: اگر هر سهم ساختمان توکنی بود که مثل هر توکن دیگری جابه‌جا می‌شد چه؟</p>
+<h3><span class="check-number">۰۱.</span> توکنی‌کردن یعنی چه</h3>
+<p lang="fa" dir="rtl" style="text-align:right">توکنی‌کردن یک دارایی یعنی انتشار توکن‌هایی روی بلاکچین که نماینده‌ی حقی بر آن دارایی یا درآمدش‌اند. خود دارایی، ساختمان یا اوراق، در دنیای واقعی می‌ماند. توکن سابقه‌ی این است که چه کسی مالک کدام بخش است.</p>
+<p lang="fa" dir="rtl" style="text-align:right">به این‌ها اغلب دارایی‌های دنیای واقعی می‌گویند تا از کوین‌هایی که فقط روی بلاکچین وجود دارند جدا شوند.</p>
+<h3><span class="check-number">۰۲.</span> تقسیم به تکه‌های کوچک</h3>
+<p lang="fa" dir="rtl" style="text-align:right">ساختمانی که ۱۰ میلیارد تومان می‌ارزد را می‌شود با ۱٬۰۰۰٬۰۰۰ توکن ۱۰ هزار تومانی نمایش داد. کسی با مبلغ کم می‌تواند تکه‌ی کوچکی داشته باشد و بی‌آن‌که کل ساختمان فروخته شود، آن را بفروشد.</p>
+<figure class="lz-fig" dir="rtl"><figcaption>از ساختمان تا توکن</figcaption>
+<ol class="lz-flow">
+<li><b>۱</b><span>دارایی واقعی: ساختمانی به ارزش ۱۰ میلیارد تومان</span></li>
+<li><b>۲</b><span>امانت‌دار دارایی را نگه می‌دارد؛ ناشر شرایط را می‌نویسد</span></li>
+<li><b>۳</b><span>۱٬۰۰۰٬۰۰۰ توکن روی بلاکچین منتشر می‌شود</span></li>
+<li><b>۴</b><span>هر توکن ۱۰ هزار تومان، قابل معامله در هر ساعت</span></li>
+<li><b>۵</b><span>اجاره با قرارداد هوشمند به دارندگان توکن پرداخت می‌شود</span></li>
+</ol>
+</figure>
+<h3><span class="check-number">۰۳.</span> یک نمونه‌ی واقعی</h3>
+<p lang="fa" dir="rtl" style="text-align:right">در ۲۰ مارس ۲۰۲۴، بلک‌راک، یکی از بزرگ‌ترین مدیران دارایی جهان، نخستین صندوق توکنی‌شده‌اش به نام <bdi class="lz-lat">BUIDL</bdi> را روی شبکه‌ی اتریوم راه انداخت، با Securitize به‌عنوان شریک توکنی‌سازی. این صندوق پول نقد، اسناد خزانه‌ی آمریکا و ابزارهای مشابه نگه می‌دارد و هدفش این است که هر توکن ارزش ثابت یک دلار داشته باشد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">نشان داد شرکت‌های بزرگ سنتی حالا برای ثبت مالکیت دارایی‌های معمولی از بلاکچین عمومی استفاده می‌کنند.</p>
+<h3><span class="check-number">۰۴.</span> توکن چه چیزی اضافه می‌کند</h3>
+<p lang="fa" dir="rtl" style="text-align:right">مالکیت می‌تواند در هر ساعتی جابه‌جا شود و به‌جای چند روز در چند دقیقه تسویه شود. سوابق مشترک‌اند و تغییر دادنشان سخت است. درآمد، مثل اجاره یا سود، را می‌شود با قرارداد هوشمند خودکار به دارندگان توکن پرداخت.</p>
+<h3><span class="check-number">۰۵.</span> چیزی که توکن به‌تنهایی درست نمی‌کند</h3>
+<p lang="fa" dir="rtl" style="text-align:right">پیوند میان توکن و دارایی واقعی به آدم‌ها و قراردادهای بیرون از بلاکچین بستگی دارد: امانت‌داری که دارایی را نگه می‌دارد، ناشری که به قولش عمل می‌کند و قواعد جایی که دارایی در آن است. اگر این پیوند پاره شود، توکن فقط سابقه‌ی یک وعده است.</p>
+<p lang="fa" dir="rtl" style="text-align:right">پس پرسش‌های درس ۳۵ همچنان صدق می‌کنند: چه کسی منتشرش کرده، چه کسی دارایی را نگه می‌دارد و چطور می‌شود بررسی کرد؟</p>
+<h3>چه برداشتی کنیم</h3>
+<p lang="fa" dir="rtl" style="text-align:right">توکنی‌کردن یک دارایی واقعی یا درآمدش را با توکن روی بلاکچین نمایش می‌دهد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">تقسیم به توکن‌های زیاد اجازه می‌دهد آدم‌ها تکه‌های کوچک را داشته باشند و معامله کنند.</p>
+<p lang="fa" dir="rtl" style="text-align:right">در مارس ۲۰۲۴ بلک‌راک نخستین صندوق توکنی‌شده‌اش، BUIDL، را روی اتریوم راه انداخت.</p>
+<p lang="fa" dir="rtl" style="text-align:right">توکن‌ها سریع‌تر جابه‌جا و تسویه می‌شوند و می‌توانند درآمد را خودکار بپردازند.</p>
+<p lang="fa" dir="rtl" style="text-align:right">ارزش توکن به ناشر و امانت‌داری بستگی دارد که آن را به دارایی واقعی وصل می‌کنند.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="self-check">
+<h2 class="section-title" lang="en">Two lessons that connect</h2>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">دو درس مرتبط</h2>
+<p lang="en">Lesson 29 explains how a token differs from a coin. Lesson 40 explains bonds and funds, the assets most often tokenised today.</p>
+<p lang="fa" dir="rtl" style="text-align:right">درس ۲۹ توضیح می‌دهد توکن با کوین چه فرقی دارد. درس ۴۰ اوراق و صندوق را توضیح می‌دهد، دارایی‌هایی که امروز بیشتر از همه توکنی می‌شوند.</p>
+<div class="cta-row">
+<a class="cta" href="lesson29.html"><span lang="en">Coin or token</span><span lang="fa">کوین یا توکن</span></a>
+<a class="button" href="lesson40.html"><span lang="en">Stocks, bonds and funds</span><span lang="fa">سهام، اوراق و صندوق</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container grid-two">
+<div class="card">
+<h3 lang="en">Key Concepts</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">مفاهیم کلیدی</h3>
+<ul lang="en"><li>Tokenisation</li><li>Real-world assets</li><li>Fractional ownership</li><li>Custodian</li><li>Issuer</li><li>Settlement</li></ul>
+<ul lang="fa" dir="rtl" style="padding-left:0;padding-right:22px"><li>توکنی‌کردن</li><li>دارایی دنیای واقعی</li><li>مالکیت جزئی</li><li>امانت‌دار</li><li>ناشر</li><li>تسویه</li></ul>
+</div>
+<div class="card">
+<h3 lang="en">Learning Objectives</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">اهداف یادگیری</h3>
+<ul lang="en"><li>Define tokenisation.</li><li>Show how an asset is split into tokens.</li><li>Describe the BUIDL example.</li><li>List what tokens add.</li><li>Name the off-chain link that still matters.</li></ul>
+<ul lang="fa" dir="rtl" style="padding-left:0;padding-right:22px"><li>توکنی‌کردن را تعریف کنید.</li><li>نشان بدهید دارایی چطور به توکن تقسیم می‌شود.</li><li>نمونه‌ی BUIDL را شرح بدهید.</li><li>بگویید توکن چه چیزی اضافه می‌کند.</li><li>پیوند بیرون از بلاکچین را که همچنان مهم است نام ببرید.</li></ul>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2 class="section-title" lang="en">Quiz</h2>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">آزمونک</h2>
+<p class="section-subtitle" lang="en">Check what stayed with you. The answer is under each question.</p>
+<p class="section-subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">ببین چه چیزی در ذهنت مانده. پاسخ زیر هر پرسش آمده است.</p>
+<div class="quiz-list">
+<div class="quiz-item">
+<h3 lang="en">Question 1</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۱</h3>
+<p lang="en">When an asset is tokenised, where does the building itself stay?</p>
+<p lang="fa" dir="rtl" style="text-align:right">وقتی دارایی توکنی می‌شود، خود ساختمان کجا می‌ماند؟</p>
+<p lang="en">A. In the real world</p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. در دنیای واقعی</p>
+<p lang="en">B. On the blockchain</p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. روی بلاکچین</p>
+<p lang="en">C. Inside the wallet</p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. داخل کیف پول</p>
+<p class="answer" lang="en">Correct answer: A</p>
+<p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف</p>
+</div>
+<div class="quiz-item">
+<h3 lang="en">Question 2</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۲</h3>
+<p lang="en">10 billion toman split into 1,000,000 tokens gives each token:</p>
+<p lang="fa" dir="rtl" style="text-align:right">۱۰ میلیارد تومان تقسیم بر ۱٬۰۰۰٬۰۰۰ توکن، هر توکن:</p>
+<p lang="en">A. 10,000 toman</p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. ۱۰ هزار تومان</p>
+<p lang="en">B. 1,000 toman</p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. هزار تومان</p>
+<p lang="en">C. 100,000 toman</p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. ۱۰۰ هزار تومان</p>
+<p class="answer" lang="en">Correct answer: A</p>
+<p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف</p>
+</div>
+<div class="quiz-item">
+<h3 lang="en">Question 3</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۳</h3>
+<p lang="en">BlackRock launched its first tokenised fund, BUIDL, on:</p>
+<p lang="fa" dir="rtl" style="text-align:right">بلک‌راک نخستین صندوق توکنی‌شده‌اش، BUIDL، را روی کدام شبکه راه انداخت؟</p>
+<p lang="en">A. Ethereum, in March 2024</p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. اتریوم، مارس ۲۰۲۴</p>
+<p lang="en">B. Bitcoin, in 2009</p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. بیت‌کوین، ۲۰۰۹</p>
+<p lang="en">C. A private bank database</p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. پایگاه داده‌ی خصوصی بانک</p>
+<p class="answer" lang="en">Correct answer: A</p>
+<p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف</p>
+</div>
+<div class="quiz-item">
+<h3 lang="en">Question 4</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۴</h3>
+<p lang="en">Which can a smart contract do for token holders?</p>
+<p lang="fa" dir="rtl" style="text-align:right">قرارداد هوشمند برای دارندگان توکن چه کاری می‌تواند بکند؟</p>
+<p lang="en">A. Pay income automatically</p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. درآمد را خودکار بپردازد</p>
+<p lang="en">B. Repair the building</p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. ساختمان را تعمیر کند</p>
+<p lang="en">C. Guarantee the price</p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. قیمت را تضمین کند</p>
+<p class="answer" lang="en">Correct answer: A</p>
+<p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف</p>
+</div>
+<div class="quiz-item">
+<h3 lang="en">Question 5</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۵</h3>
+<p lang="en">What does a tokenised asset still depend on?</p>
+<p lang="fa" dir="rtl" style="text-align:right">دارایی توکنی‌شده همچنان به چه چیزی وابسته است؟</p>
+<p lang="en">A. The issuer and custodian off-chain</p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. ناشر و امانت‌دار بیرون از بلاکچین</p>
+<p lang="en">B. Nothing at all</p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. به هیچ چیز</p>
+<p lang="en">C. The token's colour</p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. رنگ توکن</p>
+<p class="answer" lang="en">Correct answer: A</p>
+<p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="card">
+<h3 lang="en">Sources</h3>
+<h3 lang="fa" dir="rtl" style="text-align:right">منابع</h3>
+<ul><li><a href="https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">BlackRock press release (20 March 2024): first tokenised fund, BUIDL, on Ethereum, with Securitize</a></li><li><a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">ethereum.org: decentralised finance and tokenised assets</a></li></ul>
+<p lang="en" style="font-size:0.95rem">The building example is invented to show the arithmetic. Mentioning BUIDL is not an endorsement. Not investment advice.</p>
+<p lang="fa" dir="rtl" style="text-align:right;font-size:0.95rem">مثال ساختمان ساختگی است تا محاسبه دیده شود. نام بردن از BUIDL توصیه نیست. توصیه‌ی سرمایه‌گذاری نیست.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<p lang="en">New lessons are announced first on Ditoman's channels.</p>
+<p lang="fa" dir="rtl" style="text-align:right">درس‌های تازه اول در کانال‌های دیتومان معرفی می‌شوند.</p>
+<div class="cta-row">
+<a class="button" href="learn.html"><span lang="en">Back to Learn</span><span lang="fa">بازگشت به آموزش</span></a>
+<a class="button" href="lesson42.html"><span lang="en">Previous Lesson</span><span lang="fa">درس قبلی</span></a>
+<a class="button" href="lesson44.html"><span lang="en">Next Lesson</span><span lang="fa">درس بعدی</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const englishContent = document.getElementById("en-content");
+const persianContent = document.getElementById("fa-content");
+const buttons = document.querySelectorAll(".lang-button");
+
+buttons.forEach(button => button.classList.remove("active"));
+
+if (language === "en") {
+englishContent.style.display = "block";
+persianContent.style.display = "none";
+buttons[0].classList.add("active");
+} else {
+englishContent.style.display = "none";
+persianContent.style.display = "block";
+buttons[1].classList.add("active");
+}
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

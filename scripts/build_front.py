@@ -1746,7 +1746,7 @@ def edition(lang):
         ("lights-on.en.html", "چراغ روشن", "Lights On"), ("books.en.html", "کتابخانه", "Library"), ("guides.en.html", "راهنمای زندگی و کسب‌وکار", "Life & business guides")])
     tools = "".join(f'<a class="ed-tile" href="{h}"><b>{t(fa, en)}</b><span>{t(dfa, den)}</span></a>' for h, fa, en, dfa, den in [
         ("iran.html", "ایران نویگیتر", "Iran Navigator", "ایران با داده", "Iran in data"),
-        ("learn.html", "آموزش", "Learn", "۳۰ درس پول و کریپتو", "30 lessons on money and crypto"),
+        ("learn.html", "آموزش", "Learn", "۵۰ درس پول و کریپتو", "50 lessons on money and crypto"),
         ("prices.html", "قیمت‌ها", "Prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coins, bitcoin"),
         ("tmn.html", "توکن TMN", "TMN token", "قرارداد، عرضه و افشای شفاف", "Contract, supply and open disclosure")])
     body = f"""

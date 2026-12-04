@@ -210,6 +210,78 @@ ART = {
     + f'<path d="M270 270 H470 M270 270 V440" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
     + "".join(f'<rect x="{292 + i * 44}" y="{300 + i * 26}" width="34" height="{140 - i * 26}" rx="6" fill="{[YELLOW, SAFFRON, MINT, TEAL][i]}" stroke="{INK}" stroke-width="4"/>' for i in range(4))
     + tag(30, 400, "÷ 2", INK, YELLOW, 40),
+    # wallets: phone (software), device (hardware), three keys (multi-signature)
+    "lesson31": lambda: phone(30, 70, 150, 270, coin(65, 150, 36, "₿")) + f'<rect x="220" y="150" width="130" height="190" rx="22" fill="{INK}"/><rect x="242" y="176" width="86" height="56" rx="8" fill="{MINT}"/><circle cx="285" cy="290" r="18" fill="{YELLOW}" stroke="{WHITE}" stroke-width="4"/>'
+    + key(290, 60, .8, 20) + key(300, 190, .8, 0) + key(290, 310, .8, -20) + tag(30, 420, "2 of 3", INK, YELLOW, 32),
+    # centralised vs decentralised exchange: a bank-like building and a pool of two coins
+    "lesson32": lambda: bank(20, 90, 1.1, WHITE) + f'<ellipse cx="350" cy="300" rx="120" ry="60" fill="{MINT}" stroke="{INK}" stroke-width="6"/>'
+    + coin(300, 270, 46, "Ξ") + coin(400, 270, 46, "$", WHITE) + arrow("M200 200 C 250 160, 300 160, 330 210", TEAL) + tag(240, 420, "x · y = k", INK, MINT, 30),
+    # impermanent loss: a balance scale tilting
+    "lesson33": lambda: f'<path d="M240 70 V400 M150 400 H330" fill="none" stroke="{INK}" stroke-width="8" stroke-linecap="round"/><path d="M80 150 L400 110" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+    + f'<path d="M50 150 h100 l-20 60 h-60 z" fill="{WHITE}" stroke="{INK}" stroke-width="5"/><path d="M350 110 h100 l-20 60 h-60 z" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
+    + coin(100, 130, 30, "Ξ") + coin(400, 90, 30, "$", MINT) + chart("60,360 150,330 230,350 320,280 420,300", SAFFRON) + tag(30, 420, "−5.7%", INK, YELLOW, 32),
+    # approvals: a key on a hook with a revoke cross
+    "lesson34": lambda: shield(40, 60, 1.4, MINT, "check") + key(200, 160, 1.1, -20) + f'<circle cx="370" cy="320" r="70" fill="{WHITE}" stroke="{INK}" stroke-width="6"/><path d="M335 285 L405 355 M405 285 L335 355" stroke="#D84A3A" stroke-width="12" stroke-linecap="round"/>'
+    + tag(30, 420, "approve → 0", INK, MINT, 30),
+    # whitepaper: a paper with a magnifier and a clock
+    "lesson35": lambda: f'<rect x="60" y="50" width="250" height="330" rx="14" fill="{WHITE}" stroke="{INK}" stroke-width="6"/>'
+    + "".join(f'<rect x="90" y="{90 + i * 40}" width="{190 - (i % 3) * 40}" height="14" rx="7" fill="{[TEAL, MINT, INK][i % 3]}"/>' for i in range(7))
+    + f'<circle cx="320" cy="300" r="70" fill="none" stroke="{INK}" stroke-width="12"/><path d="M370 350 L440 420" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>'
+    + f'<circle cx="400" cy="110" r="52" fill="{YELLOW}" stroke="{INK}" stroke-width="5"/><path d="M400 80 V112 L420 124" stroke="{INK}" stroke-width="6" fill="none" stroke-linecap="round"/>' + tag(30, 420, "15 min", INK, YELLOW, 32),
+    # tokenomics: a pie of supply with a lock and a calendar
+    "lesson36": lambda: f'<circle cx="190" cy="200" r="140" fill="{MINT}" stroke="{INK}" stroke-width="6"/><path d="M190 200 L190 60 A140 140 0 0 1 320 250 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="6"/><path d="M190 200 L320 250 A140 140 0 0 1 120 320 Z" fill="{TEAL}" stroke="{INK}" stroke-width="6"/>'
+    + lock(340, 230, .9, SAFFRON) + calendar(330, 40, .8) + tag(30, 420, "supply", INK, MINT, 32),
+    # market cap and volume: bars and a price line
+    "lesson37": lambda: f'<path d="M40 400 H450 M40 400 V60" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+    + "".join(f'<rect x="{70 + i * 64}" y="{400 - h}" width="40" height="{h}" rx="6" fill="{[MINT, TEAL, YELLOW, MINT, SAFFRON, TEAL][i]}" stroke="{INK}" stroke-width="4"/>' for i, h in enumerate([120, 190, 90, 240, 160, 280]))
+    + chart("70,240 140,190 200,230 270,140 330,170 420,90", INK, 8) + tag(30, 420, "price × supply", INK, YELLOW, 28),
+    # buying in steps: a staircase of coins
+    "lesson38": lambda: "".join(coin(80 + i * 95, 330 - i * 70, 40, "$", [YELLOW, MINT, WHITE, YELLOW][i]) for i in range(4))
+    + f'<path d="M40 380 H140 V310 H235 V240 H330 V170 H440" fill="none" stroke="{TEAL}" stroke-width="10" stroke-linejoin="round"/>' + calendar(300, 290, .8) + tag(30, 420, "100 / month", INK, MINT, 30),
+    # fear and greed: a gauge with a needle
+    "lesson39": lambda: f'<path d="M60 330 A180 180 0 0 1 420 330" fill="none" stroke="#D84A3A" stroke-width="40"/><path d="M240 150 A180 180 0 0 1 420 330" fill="none" stroke="{MINT}" stroke-width="40"/><path d="M150 176 A180 180 0 0 1 240 150" fill="none" stroke="{YELLOW}" stroke-width="40"/>'
+    + f'<path d="M240 330 L330 200" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><circle cx="240" cy="330" r="22" fill="{INK}"/>' + tag(30, 420, "fear · greed", INK, YELLOW, 30),
+    # stocks, bonds, funds: a certificate, a share chart and a basket
+    "lesson40": lambda: f'<rect x="40" y="60" width="190" height="130" rx="12" fill="{WHITE}" stroke="{INK}" stroke-width="6"/><path d="M70 100 H200 M70 130 H170 M70 160 H140" stroke="{TEAL}" stroke-width="8" stroke-linecap="round"/>'
+    + chart("260,190 300,150 340,170 380,100 430,120", SAFFRON) + basket(120, 230, 1.1, WHITE) + coin(380, 320, 50, "%") + tag(30, 420, "share · bond · fund", INK, MINT, 26),
+    # record-keeping: a ledger with a pen
+    "lesson41": lambda: f'<rect x="60" y="50" width="300" height="340" rx="14" fill="{WHITE}" stroke="{INK}" stroke-width="6"/>'
+    + "".join(f'<path d="M80 {100 + i * 42} H340" stroke="{[TEAL, MINT][i % 2]}" stroke-width="6"/>' for i in range(7))
+    + f'<path d="M110 70 V380" stroke="{SAFFRON}" stroke-width="5"/><path d="M360 120 L440 40 L460 60 L380 140 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="5"/>' + tag(30, 420, "date · amount · hash", INK, YELLOW, 26),
+    # DeFi: a vault with collateral and a loan coin
+    "lesson42": lambda: f'<rect x="60" y="80" width="230" height="230" rx="20" fill="{INK}"/><circle cx="175" cy="195" r="62" fill="{MINT}" stroke="{WHITE}" stroke-width="6"/><path d="M175 150 V240 M130 195 H220" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+    + coin(360, 130, 54, "Ξ") + coin(370, 290, 50, "$", MINT) + arrow("M310 200 C 340 200, 350 230, 355 245", TEAL) + tag(30, 420, "collateral → loan", INK, MINT, 28),
+    # tokenisation: a building split into tiles
+    "lesson43": lambda: f'<rect x="60" y="70" width="220" height="310" fill="{WHITE}" stroke="{INK}" stroke-width="6"/>'
+    + "".join(f'<rect x="{80 + c * 66}" y="{95 + r * 70}" width="46" height="50" fill="{[MINT, YELLOW, TEAL][(r + c) % 3]}" stroke="{INK}" stroke-width="3"/>' for r in range(4) for c in range(3))
+    + "".join(coin(340 + (i % 2) * 70, 110 + i * 70, 30, "T", [YELLOW, MINT][i % 2]) for i in range(4)) + tag(30, 420, "1,000,000 tokens", INK, YELLOW, 28),
+    # NFTs: a framed picture with a unique number
+    "lesson44": lambda: f'<rect x="70" y="60" width="280" height="280" rx="10" fill="{YELLOW}" stroke="{INK}" stroke-width="8"/><rect x="100" y="90" width="220" height="220" fill="{MINT}" stroke="{INK}" stroke-width="5"/>'
+    + f'<circle cx="210" cy="180" r="50" fill="{WHITE}" stroke="{INK}" stroke-width="5"/><path d="M120 300 L180 230 L230 280 L270 240 L310 300 Z" fill="{TEAL}"/>' + tag(250, 360, "#0721", INK, MINT, 32) + tag(30, 420, "one of a kind", INK, YELLOW, 28),
+    # identity: a card with a check and a hidden part
+    "lesson45": lambda: f'<rect x="40" y="90" width="320" height="210" rx="18" fill="{WHITE}" stroke="{INK}" stroke-width="6"/><circle cx="110" cy="170" r="40" fill="{MINT}" stroke="{INK}" stroke-width="5"/>'
+    + f'<rect x="170" y="140" width="160" height="18" rx="9" fill="{INK}"/><rect x="170" y="180" width="160" height="18" rx="9" fill="{INK}"/><rect x="170" y="220" width="110" height="18" rx="9" fill="{TEAL}"/>'
+    + shield(330, 220, 1.0, YELLOW, "check") + tag(30, 420, "18+ : yes", INK, MINT, 32),
+    # DAO: a ballot box with tokens
+    "lesson46": lambda: f'<rect x="90" y="180" width="260" height="200" rx="14" fill="{TEAL}" stroke="{INK}" stroke-width="6"/><rect x="170" y="176" width="100" height="14" rx="7" fill="{INK}"/>'
+    + f'<rect x="170" y="70" width="100" height="120" rx="8" fill="{WHITE}" stroke="{INK}" stroke-width="5"/><path d="M195 130 L215 150 L250 105" fill="none" stroke="{TEAL}" stroke-width="10" stroke-linecap="round"/>'
+    + coin(60, 110, 34, "T") + coin(400, 120, 34, "T", MINT) + coin(410, 320, 30, "T", WHITE) + tag(30, 420, "vote · quorum", INK, YELLOW, 30),
+    # energy: a lightning bolt over a chip
+    "lesson47": lambda: f'<rect x="120" y="150" width="240" height="240" rx="22" fill="{INK}"/>'
+    + "".join(f'<path d="M{150 + i * 45} 140 V120 M{150 + i * 45} 400 V420" stroke="{INK}" stroke-width="8"/>' for i in range(5))
+    + f'<path d="M260 40 L170 250 H240 L210 400 L330 180 H260 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>' + tag(30, 420, "−99.99%", INK, MINT, 32),
+    # machines paying: a car and a charger with small coins
+    "lesson48": lambda: f'<rect x="40" y="220" width="220" height="90" rx="30" fill="{MINT}" stroke="{INK}" stroke-width="6"/><circle cx="90" cy="320" r="28" fill="{INK}"/><circle cx="210" cy="320" r="28" fill="{INK}"/>'
+    + f'<rect x="340" y="120" width="90" height="220" rx="12" fill="{WHITE}" stroke="{INK}" stroke-width="6"/><rect x="358" y="145" width="54" height="40" rx="6" fill="{TEAL}"/><path d="M340 280 C 300 280, 290 250, 262 250" fill="none" stroke="{INK}" stroke-width="8"/>'
+    + "".join(coin(120 + i * 48, 140 - (i % 2) * 30, 18, "s", [YELLOW, WHITE][i % 2]) for i in range(4)) + tag(30, 420, "per minute", INK, YELLOW, 30),
+    # hidden costs: a price tag with three slices
+    "lesson49": lambda: f'<path d="M60 120 H300 L400 230 L300 340 H60 Z" fill="{WHITE}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="340" cy="230" r="16" fill="{INK}"/>'
+    + f'<rect x="90" y="160" width="60" height="140" fill="{YELLOW}" stroke="{INK}" stroke-width="4"/><rect x="160" y="200" width="60" height="100" fill="{MINT}" stroke="{INK}" stroke-width="4"/><rect x="230" y="240" width="60" height="60" fill="#D84A3A" stroke="{INK}" stroke-width="4"/>'
+    + tag(30, 420, "fee · spread · slippage", INK, MINT, 24),
+    # ten-year plan: a road with milestones up a hill
+    "lesson50": lambda: f'<path d="M40 400 C 160 380, 160 260, 260 250 S 380 120, 450 70" fill="none" stroke="{INK}" stroke-width="40" stroke-linecap="round"/><path d="M40 400 C 160 380, 160 260, 260 250 S 380 120, 450 70" fill="none" stroke="{YELLOW}" stroke-width="6" stroke-dasharray="18 16"/>'
+    + "".join(f'<circle cx="{x}" cy="{y}" r="20" fill="{c}" stroke="{INK}" stroke-width="5"/>' for x, y, c in [(110, 382, MINT), (210, 290, TEAL), (320, 210, MINT), (420, 95, SAFFRON)])
+    + tag(30, 420, "10 years", INK, MINT, 32),
 }
 
 CSS = """
@@ -260,6 +332,26 @@ LINES = {
     "lesson28": ("A program that runs by itself, like a vending machine.", "برنامه‌ای که خودش اجرا می‌شود، مثل دستگاه فروش."),
     "lesson29": ("One question tells a coin from a token.", "یک پرسش کوین را از توکن جدا می‌کند."),
     "lesson30": ("50, 25, 12.5, 6.25, 3.125: the schedule behind 21 million.", "۵۰، ۲۵، ۱۲٫۵، ۶٫۲۵، ۳٫۱۲۵: برنامه‌ی پشت ۲۱ میلیون."),
+    "lesson31": ("Software, hardware or multi-signature: match the wallet to the amount.", "نرم‌افزاری، سخت‌افزاری یا چندامضایی: کیف پول را با مبلغ جور کنیم."),
+    "lesson32": ("An account that holds your coins, or a swap from your own wallet.", "حسابی که کوینتان را نگه می‌دارد، یا معامله از کیف پول خودتان."),
+    "lesson33": ("Fees on one side, the pool's rebalancing on the other.", "کارمزد در یک طرف، تراز شدن استخر در طرف دیگر."),
+    "lesson34": ("An old permission can empty a wallet; check and cancel it.", "یک اجازه‌ی قدیمی می‌تواند کیف پول را خالی کند؛ ببینیم و لغوش کنیم."),
+    "lesson35": ("Seven questions that separate science from sales.", "هفت پرسش که علم را از تبلیغ جدا می‌کند."),
+    "lesson36": ("How many tokens, who holds them, and when more arrive.", "چند توکن، دست چه کسانی، و کی توکن بیشتر می‌رسد."),
+    "lesson37": ("Five numbers on a price site, read together.", "پنج عدد سایت قیمت، کنار هم خوانده‌شده."),
+    "lesson38": ("A fixed amount, every month: what it does and does not do.", "مبلغی ثابت، هر ماه: چه می‌کند و چه نمی‌کند."),
+    "lesson39": ("Five mistakes of the mind and a habit for each.", "پنج خطای ذهن و یک عادت برای هر کدام."),
+    "lesson40": ("What you own, where the return comes from, the main risk.", "مالک چه هستید، بازده از کجا و خطر اصلی چیست."),
+    "lesson41": ("Eight fields for every transaction, and no secrets in the sheet.", "هشت ستون برای هر تراکنش، و هیچ رمزی در جدول."),
+    "lesson42": ("Collateral instead of a credit check, and the risk of liquidation.", "وثیقه به‌جای اعتبارسنجی، و خطر نقد شدن اجباری."),
+    "lesson43": ("A building in a million pieces, and the link that must hold.", "ساختمانی در یک میلیون تکه، و پیوندی که باید محکم بماند."),
+    "lesson44": ("The pictures were a fad; proof of ownership was not.", "عکس‌ها مد بودند؛ اثبات مالکیت نه."),
+    "lesson45": ("Prove you are over 18 without showing your birth date.", "بالای ۱۸ بودن را ثابت کنید بی‌آن‌که تاریخ تولد را نشان بدهید."),
+    "lesson46": ("Shared money, a smart contract and a vote.", "پول مشترک، یک قرارداد هوشمند و یک رأی."),
+    "lesson47": ("Why some networks use a lot of power and some very little.", "چرا بعضی شبکه‌ها برق زیادی مصرف می‌کنند و بعضی خیلی کم."),
+    "lesson48": ("A car paying a charger by the minute.", "خودرویی که دقیقه‌به‌دقیقه به شارژر پول می‌دهد."),
+    "lesson49": ("Three costs between the screen price and yours.", "سه هزینه میان قیمت صفحه و قیمت شما."),
+    "lesson50": ("Fifty lessons, one page, a plan to review every year.", "پنجاه درس، یک صفحه، نقشه‌ای برای مرور سالانه."),
 }
 
 
