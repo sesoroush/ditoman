@@ -66,6 +66,30 @@ ICONS = {
                 '<circle cx="68" cy="42" r="9" fill="none" stroke="C" stroke-width="6"/>'
                 '<path d="M18 78c0-13 9-22 20-22s20 9 20 22" fill="none" stroke="C" stroke-width="7" stroke-linecap="round"/>'
                 '<path d="M62 78c0-10 5-16 12-16s10 6 10 16" fill="none" stroke="C" stroke-width="6" stroke-linecap="round"/>',
+    "road":     '<path d="M30 84L42 22h16l12 62" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+                '<path d="M50 30v10M50 50v10M50 70v10" stroke="C" stroke-width="7" stroke-linecap="round"/>',
+    "pylon":    '<path d="M34 84L44 20h12l10 64" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+                '<path d="M39 52h22M37 66h26M41 38h18" stroke="C" stroke-width="6" stroke-linecap="round"/>'
+                '<path d="M18 30h64" stroke="C" stroke-width="6" stroke-linecap="round"/>',
+    "battery":  '<rect x="20" y="34" width="56" height="32" rx="7" fill="none" stroke="C" stroke-width="7"/>'
+                '<path d="M80 44v12" stroke="C" stroke-width="7" stroke-linecap="round"/>'
+                '<rect x="30" y="44" width="22" height="12" rx="3" fill="C"/>',
+    "cloud":    '<path d="M34 70a16 16 0 0 1 2-32 20 20 0 0 1 38 6 14 14 0 0 1-4 26z" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>',
+    "rocket":   '<path d="M50 16c12 10 18 24 18 38l-8 12H40l-8-12c0-14 6-28 18-38z" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+                '<circle cx="50" cy="42" r="7" fill="none" stroke="C" stroke-width="6"/>'
+                '<path d="M40 70l-6 14 12-6M60 70l6 14-12-6" fill="none" stroke="C" stroke-width="6" stroke-linejoin="round"/>',
+    "crane":    '<path d="M24 84V28h44M24 28l22 18" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+                '<path d="M62 28v18M56 46h12l-6 12z" fill="none" stroke="C" stroke-width="6" stroke-linejoin="round"/>'
+                '<path d="M14 84h30" stroke="C" stroke-width="7" stroke-linecap="round"/>',
+    "scales":   '<path d="M50 20v60M30 80h40" stroke="C" stroke-width="7" stroke-linecap="round"/>'
+                '<path d="M22 32h56" stroke="C" stroke-width="7" stroke-linecap="round"/>'
+                '<path d="M22 32l-8 20h16zM78 32l-8 20h16z" fill="none" stroke="C" stroke-width="6" stroke-linejoin="round"/>',
+    "box":      '<path d="M50 22l28 14v28L50 78 22 64V36z" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
+                '<path d="M22 36l28 14 28-14M50 50v28" fill="none" stroke="C" stroke-width="6" stroke-linejoin="round"/>',
+    "globe":    '<circle cx="50" cy="50" r="32" fill="none" stroke="C" stroke-width="7"/>'
+                '<path d="M18 50h64M50 18c10 11 10 53 0 64M50 18c-10 11-10 53 0 64" fill="none" stroke="C" stroke-width="6"/>',
+    "clock":    '<circle cx="50" cy="50" r="32" fill="none" stroke="C" stroke-width="7"/>'
+                '<path d="M50 30v22l15 10" fill="none" stroke="C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
     "news":     '<rect x="20" y="26" width="52" height="50" rx="5" fill="none" stroke="C" stroke-width="7"/>'
                 '<path d="M72 40h8v28a8 8 0 0 1-8 8" fill="none" stroke="C" stroke-width="7" stroke-linejoin="round"/>'
                 '<path d="M30 40h32M30 52h32M30 64h20" stroke="C" stroke-width="6" stroke-linecap="round"/>',
@@ -94,10 +118,31 @@ MATCH = [
 ]
 
 
+BOUND = "\u200c\u200f \t\n\r.,:;!?()[]{}«»\"'/\\|-–—=+<>*&^%$#@~`"
+
+
+def _has(blob, word):
+    """True when word appears as its own word, not inside a longer one.
+
+    Persian has no case and few delimiters, so a bare substring test puts
+    «بسته» inside «وابسته» and «ابر» inside «برابر». But Persian does attach
+    suffixes, and «بانکی» should still count as «بانک». So the word has to
+    begin at a boundary while anything may follow it.
+    """
+    start = 0
+    while True:
+        i = blob.find(word, start)
+        if i < 0:
+            return False
+        if i == 0 or blob[i - 1] in BOUND:
+            return True
+        start = i + 1
+
+
 def pick_icon(title, summary=""):
     blob = title + " " + summary
     for key, words in MATCH:
-        if any(w in blob for w in words):
+        if any(_has(blob, w) for w in words):
             return key
     return "news"
 
