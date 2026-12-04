@@ -35,6 +35,11 @@ def load(name):
 
 def find_disc(rgb):
     """Centre and radius of the round emblem: the neon ring is the cyan part, the black disc extends a little beyond it."""
+    return find_disc4(rgb)[:3]
+
+
+def find_disc4(rgb):
+    """As find_disc, and the radius of the neon ring as a fourth value."""
     R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     cy = (G - R > 45) & (B - R > 35) & (G > 90)
     lab, n = ndi.label(ndi.binary_dilation(cy, iterations=3))
@@ -53,7 +58,7 @@ def find_disc(rgb):
         if (L[band] < 200).mean() < 0.9:
             break
         r += 1
-    return cx, cyy, r
+    return cx, cyy, r, ring
 
 
 def smooth(a, lo, hi):
@@ -61,14 +66,39 @@ def smooth(a, lo, hi):
     return t * t * (3 - 2 * t)
 
 
-def cutout(rgb, up=1, reverse=False):
-    """White page -> transparent. Returns an RGBA array (float 0..255)."""
+TEAL = np.array([78, 194, 168], np.float32)   # the teal ring of header option 2 (taken from the owner's sheet of 4 Dec 2026)
+
+
+def treat_disc(rgb, cx, cy, rd, mark):
+    """Header options 2 and 3 of the brand sheet. The lines of the emblem are the neon cyan on a black disc; only the
+    colours change, the drawing is the supplied one.
+        "white"  black disc, the lines white (option 3, the light header)
+        "ring"   white disc, the lines dark, a teal ring around it (option 2, the dark header)"""
+    H, W = rgb.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.hypot(xx - cx, yy - cy)
+    t = smooth(rgb[..., 1], 80, 205)[..., None]                      # how much of each pixel is a neon line
+    white = np.array([255, 255, 255], np.float32)
+    if mark == "white":
+        disc = INK * (1 - t) + white * t
+    else:
+        inner = white * (1 - t) + INK * t
+        bi = rd * 0.855
+        m = np.clip((bi - d) / 1.5 + 0.5, 0, 1)[..., None]
+        disc = inner * m + TEAL * (1 - m)
+    return np.where((d < rd + 2.0)[..., None], disc, rgb)
+
+
+def cutout(rgb, up=1, reverse=False, mark=None):
+    """White page -> transparent. Returns an RGBA array (float 0..255). mark: None (the emblem as supplied), "white" or "ring"."""
     cx, cy, rd = find_disc(rgb)
     if up > 1:
         h, w = rgb.shape[:2]
         im = Image.fromarray(rgb.astype(np.uint8)).resize((w * up, h * up), Image.LANCZOS)
         rgb = np.array(im).astype(np.float32)
         cx, cy, rd = cx * up, cy * up, rd * up
+    if mark:
+        rgb = treat_disc(rgb, cx, cy, rd, mark)
     H, W = rgb.shape[:2]
     L = rgb.mean(2)
     a = np.clip((248 - L) / (248 - INK_L), 0, 1)
@@ -81,7 +111,8 @@ def cutout(rgb, up=1, reverse=False):
     out = np.empty((H, W, 4), np.float32)
     keep = np.clip((rd - 1.0 - d) / 1.5 + 0.5, 0, 1)[..., None]   # inside the disc the pixels are the original ones
     edge = np.clip((rd + 2.5 - d) / 1.0 + 0.5, 0, 1)[..., None]   # the soft rim of the disc stays dark (no light fringe)
-    base = INK[None, None, :] * edge + ink[None, None, :] * (1 - edge)
+    rim = TEAL if mark == "ring" else INK
+    base = rim[None, None, :] * edge + ink[None, None, :] * (1 - edge)
     out[..., :3] = rgb * keep + base * (1 - keep)
     out[..., 3] = alpha * 255
     return out
@@ -142,6 +173,16 @@ def main():
         sfx = "-reversed" if rev else ""
         made[f"ditoman-fa-alt-emblem-side{sfx}.png"] = save(trim(cutout(alt, reverse=rev), 0.0), LOGO / f"ditoman-fa-alt-emblem-side{sfx}.png")
 
+    # --- header options 2 and 3 of the brand sheet (4 Dec 2026): same letters, the emblem recoloured
+    #     -reversed-ring  white letters, white disc with dark lines inside a teal ring   (for the black header and footer)
+    #     -whitemark      black letters, black disc with white lines                      (for a light header)
+    for sfx, rev, mark in (("-reversed-ring", True, "ring"), ("-whitemark", False, "white")):
+        full = cutout(en, reverse=rev, mark=mark)
+        made[f"ditoman-en-lockup{sfx}.png"] = save(trim(full, 0.0), LOGO / f"ditoman-en-lockup{sfx}.png")
+        made[f"ditoman-en-wordmark{sfx}.png"] = save(trim(full[:470], 0.0), LOGO / f"ditoman-en-wordmark{sfx}.png")
+        made[f"ditoman-fa-lockup{sfx}.png"] = save(trim(cutout(board[466:672, 852:1500], up=3, reverse=rev, mark=mark), 0.0), LOGO / f"ditoman-fa-lockup{sfx}.png")
+        made[f"ditoman-fa-wordmark{sfx}.png"] = save(trim(cutout(board[466:610, 852:1500], up=3, reverse=rev, mark=mark), 0.0), LOGO / f"ditoman-fa-wordmark{sfx}.png")
+
     # --- emblem and D mark
     Image.open(SRC / "emblem-neon-1536.png").convert("RGB").save(LOGO / "ditoman-emblem-neon.png", optimize=True)
     Image.open(SRC / "d-white-on-black.png").convert("RGB").save(LOGO / "ditoman-d-on-dark.png", optimize=True)
@@ -151,7 +192,7 @@ def main():
     sizes = {}
     for kind, hs in (("ditoman-en-wordmark", (36, 72, 108)), ("ditoman-fa-wordmark", (42, 84, 126)),
                      ("ditoman-en-lockup", (56, 112, 168)), ("ditoman-fa-lockup", (56, 112, 168))):
-        for rev in ("", "-reversed"):
+        for rev in ("", "-reversed", "-reversed-ring", "-whitemark"):
             sizes[kind + rev] = web(f"{kind}{rev}.png", kind + rev, hs)
 
     # --- icons in the site root (the file names are the ones browsers ask for)
