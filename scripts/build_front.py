@@ -591,14 +591,16 @@ MENU_BTN = ('<button class="menu-btn" id="menuBtn" type="button" aria-expanded="
 BRAND_SIZES = json.loads((ROOT / "brand" / "web" / "sizes.json").read_text(encoding="utf-8")) if (ROOT / "brand" / "web" / "sizes.json").exists() else {}
 
 
-HEADER_THEME = "dark"   # "dark": black header, white-letter logo (the approved look); "light": white header, black-letter logo
+GEOMETRY = json.loads((ROOT / "brand" / "web" / "geometry.json").read_text(encoding="utf-8")) if (ROOT / "brand" / "web" / "geometry.json").exists() else {}
 
 
-def logo_img(lang, kind="wordmark", cls="brand-wm", reverse=True):
-    """One logo picture from the brand bank (Final Visual Identity V2.0, 4 Dec 2026). reverse=True is the version with white
-    letters, for the black footer and black header; False is the approved black-letter logo (white or cream backgrounds).
-    lang is "fa" or "en" (every other language shows the Latin logo)."""
-    name = f"ditoman-{lang}-{kind}" + ("-reversed" if reverse else "")
+def logo_img(lang, cls="brand-wm", live=False):
+    """One logo picture from the brand bank (Final Master Instruction V4.0, 4 Dec 2026): white letters, ring and lines, with a
+    transparent disc. lang is "fa" (Persian V2) or "en" (every other language shows the Latin logo).
+    live=True wraps it with the sky that shows through the disc (the header only; menu.js sets html[data-sky]); the footer,
+    sharing pictures, the favicon and the profiles stay static."""
+    prefix = "ditoman-fa-v2" if lang == "fa" else "ditoman-en"
+    name = f"{prefix}-live"
     if name not in BRAND_SIZES:
         return ""
     sizes = BRAND_SIZES[name]
@@ -606,20 +608,56 @@ def logo_img(lang, kind="wordmark", cls="brand-wm", reverse=True):
     base = hs[0]
     srcset = ", ".join(f"brand/web/{name}-h{h}.webp {i + 1}x" for i, h in enumerate(hs))
     alt = "دیتومان" if lang == "fa" else "Ditoman"
-    return (f'<img class="{cls} {cls}-{lang}" src="brand/web/{name}-h{hs[1] if len(hs) > 1 else base}.webp" srcset="{srcset}" '
-            f'width="{sizes[str(base)][0]}" height="{base}" alt="{alt}" />')
+    img = (f'<img class="{cls} {cls}-{lang}" src="brand/web/{name}-h{hs[1] if len(hs) > 1 else base}.webp" srcset="{srcset}" '
+           f'width="{sizes[str(base)][0]}" height="{base}" alt="{alt}" />')
+    if not live:
+        return img
+    return f'<span class="lg lg-{lang}"><span class="lg-sky" aria-hidden="true"></span>{img}</span>'
+
+
+# The living sky behind the disc: where the disc sits in each logo (percent of the logo, from brand/web/geometry.json), and the
+# six states of the day. Colours are custom properties so a change between states fades (registered with @property).
+SKY = {   # state: (top, middle, bottom, glow, glow x, glow y). The lightest stop and the glow centre keep 3:1 against the white lines.
+    "night":   ("#0e2257", "#0a1a48", "#060f2c", "rgba(214,226,255,.42)", "72%", "27%"),
+    "dawn":    ("#4b2f93", "#b8466a", "#b5741d", "rgba(255,214,150,.18)", "50%", "86%"),
+    "morning": ("#1f62b8", "#2c7cc6", "#3484c8", "rgba(255,244,210,.18)", "28%", "30%"),
+    "noon":    ("#0f4fc4", "#1f6fe0", "#1658b8", "rgba(255,238,180,.30)", "68%", "30%"),
+    "sunset":  ("#6d3496", "#c04552", "#c4651a", "rgba(255,200,120,.24)", "30%", "82%"),
+    "dusk":    ("#2a2a78", "#5a3a98", "#1c1a58", "rgba(180,160,255,.30)", "74%", "24%"),
+}
+
+
+def live_css():
+    out = ["/* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */"]
+    for n in ("sk1", "sk2", "sk3"):
+        out.append(f'@property --{n} {{ syntax: "<color>"; inherits: false; initial-value: #000; }}')
+    out.append('@property --glow { syntax: "<color>"; inherits: false; initial-value: rgba(0,0,0,0); }')
+    out.append(".lg { position: relative; display: none; line-height: 0; }")
+    out.append(".lg > img { position: relative; z-index: 1; }")
+    out.append(".lg-sky { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; pointer-events: none; "
+               "z-index: 0; --sk1: #000; --sk2: #000; --sk3: #000; --glow: rgba(0,0,0,0); --gx: 70%; --gy: 30%; "
+               "background: radial-gradient(circle at var(--gx) var(--gy), var(--glow) 0, rgba(0,0,0,0) 46%), "
+               "linear-gradient(165deg, var(--sk1), var(--sk2) 52%, var(--sk3)); "
+               "transition: --sk1 3s ease, --sk2 3s ease, --sk3 3s ease, --glow 3s ease; }")
+    for lang, key in (("fa", "ditoman-fa-v2"), ("en", "ditoman-en")):
+        g = GEOMETRY.get(key)
+        if g:
+            out.append(f".lg-{lang} .lg-sky {{ left: {g['left']}%; top: {g['top']}%; width: {g['width']}%; }}")
+    for st, (a, b, c, glow, gx, gy) in SKY.items():
+        out.append(f'html[data-sky="{st}"] .lg-sky {{ --sk1: {a}; --sk2: {b}; --sk3: {c}; --glow: {glow}; --gx: {gx}; --gy: {gy}; }}')
+    out.append("@media (prefers-reduced-motion: reduce) { .lg-sky { transition: none; } }")
+    return "\n".join(out)
 
 
 def brand_link(href="index.html"):
-    rev = HEADER_THEME == "dark"
-    return (f'<a class="brand" href="{href}" aria-label="Ditoman | دیتومان">{logo_img("fa", reverse=rev)}{logo_img("en", reverse=rev)}</a>')
+    return (f'<a class="brand" href="{href}" aria-label="Ditoman | دیتومان">{logo_img("fa", live=True)}{logo_img("en", live=True)}</a>')
 
 
-# tab icon (the D mark reads at 16-48 px; the emblem's thin neon lines do not), home-screen icon and manifest (the emblem)
+# tab icon, home-screen icon and manifest: the D mark (V4.0: static, the same D everywhere)
 ICON_LINKS = ('<link rel="icon" href="favicon.ico" sizes="48x48" />\n<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />\n'
               '<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />\n<link rel="apple-touch-icon" href="apple-touch-icon.png" />\n'
               '<link rel="manifest" href="site.webmanifest" />')
-BRAND_RE = re.compile(r'<a class="brand"[^>]*>.*?</a>', re.S)
+BRAND_RE = re.compile(r'<a\b[^>]*\bclass="brand"[^>]*>.*?</a>', re.S)
 
 
 def header_fix(header, active=None):

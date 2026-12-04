@@ -8,7 +8,11 @@
   <link rel="stylesheet" href="fonts.css?v=1" />
   <title>خودرو | دیتومان</title>
   <meta name="description" content="خودرو در دیتومان: ایرانی، وارداتی و کلاسیک، به اضافه‌ی قوانین واردات و تحلیل بازار، با منبع و تاریخ." />
-  <link rel="icon" href="tmn-logo-256.png" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ditoman" />
   <meta property="og:image" content="https://ditoman.com/og-image.jpg" />
@@ -26,7 +30,9 @@
     .post .open:hover, .post .open:focus-visible { filter: brightness(1.08); outline: none; }
     .post .more { cursor: pointer; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--mint); font: inherit; font-weight: 600; font-size: .95rem; }
     .post .more:hover { background: rgba(127,245,222,.1); }
-    .post img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
+    /* the one 16:9 frame of the site (Universal Image Display Standard V1.0): same rules as .dm-frame in the home page */
+    .dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); }
+    .dm-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; }
     .post-body { padding: 24px 26px 22px; }
     .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
     .post-meta .fa-date { font-family: var(--fa); }
@@ -68,9 +74,9 @@ html[data-lang="en"] .fp-dek { line-height: 1.6; }
 html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
 .fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
 .fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
-.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
 .fp-row:hover { background: rgba(87,217,199,0.08); }
-.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+.fp-thumb { width: 112px; }
 .fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -149,7 +155,7 @@ html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { t
 .fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
-.fp-duo-main .fp-img img { border-radius: 12px; }
+.fp-duo-main .fp-img { border-radius: 12px; }
 .fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
 .fp-duo-main .fp-t { font-size: 1.1rem; }
 .fp-duo .fp-more { align-self: flex-end; }
@@ -284,7 +290,7 @@ body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weigh
 body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
 body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
 body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+body[data-fp="o"] .fp-thumb, body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
 /* tools */
 body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
 body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
@@ -327,7 +333,7 @@ body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
 body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
 body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
 body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
-body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
+body[data-fp="o"] .fp-duo-main .fp-img { border-radius: 3px; }
 body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
 body[data-fp="o"] .hub-hero p { color: #3b332c; }
 /* follow block above the footer */
@@ -377,20 +383,19 @@ html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] bo
   .fp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .fv { padding: 22px 16px 24px; } .fv-grid { grid-template-columns: minmax(0, 1fr); } .fv-tile:nth-child(n+2) { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
   .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
-  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
+  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; }
 }
 
-/* one frame for every news card (3:2). A photo fills the frame around its focus point; a designed cover is shown whole.
-   The lead photo and the photo on the article page are never cropped. */
-.fp-card .fp-img, .fv-img, .fp-wide-img { aspect-ratio: 3 / 2; overflow: hidden; background: #efe4d6; }
-.fp-card .fp-img img, .fv-img img, .fp-wide-img img { width: 100%; height: 100% !important; object-fit: contain; }
-.fp-card .fp-img img.ph, .fv-img img.ph, .fp-wide-img img.ph { object-fit: cover; object-position: 50% 35%; }
-.fp-thumb img.ph { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
-.fp-hero-img img.ph { height: auto !important; object-fit: contain; }
-body[data-fp="o"] .fp-three .fp-card .fp-img { aspect-ratio: auto; } body[data-fp="o"] .fp-wide-img { aspect-ratio: auto; min-height: 100%; }
-.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
+/* Universal Image Display Standard V1.0 (4 Dec 2026): ONE frame for every news picture. The picture is 16:9 and fills its frame
+   edge to edge: no empty bands, no stretching, and the size of a card never depends on the size of a file. A focal point
+   (data/editorial.json "focus", set per report as an inline object-position) keeps faces and subjects in view when a
+   frame of another shape (a thumbnail) crops the sides. Logos, charts, documents and book jackets are not news pictures and
+   do not use this class. */
+.dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; }
+.dm-frame img { display: block; width: 100% !important; height: 100% !important; aspect-ratio: 16 / 9; object-fit: cover !important; object-position: 50% 50%; border-radius: 0 !important; max-width: none; }
+.fp-hero-img { position: relative; display: block; }
 .fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
-.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
+.fp-thumb .fp-kind, .ld-th .fp-kind, .fp-duo .fp-kind { display: none; }
 body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
 .fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
 .fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
@@ -549,11 +554,9 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 
 /* ---------- lead and editors' picks (final, 3 Dec 2026): one horizontal photo, the headline once, Reuters/FT proportions ---------- */
 .ld { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 28px; margin-bottom: 8px; }
-.ld-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
+.ld-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
 .ld-main:hover { border-color: var(--ob); } .ld-main:hover .ld-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.ld-img { position: relative; display: block; aspect-ratio: 3 / 2; background: #F5EBE1; overflow: hidden; }
-.ld-img img { width: 100%; height: 100% !important; object-fit: contain; }
-.ld-img.is-ph img { object-fit: cover; }
+.ld-img { align-self: center; }
 .ld-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
 .ld-kick { font-size: 0.74rem; font-weight: 800; color: #8a6d00; letter-spacing: 0.04em; }
 .ld-t { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 900; line-height: 1.5; }
@@ -564,23 +567,20 @@ html[data-lang="en"] .ld-t { line-height: 1.22; }
 html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .ld-picks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .ld-h { font-size: 0.8rem; font-weight: 800; color: var(--ob); padding: 10px 0 4px; }
-.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
+.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
 .ld-h + .ld-row { border-top: 0; }
 .ld-rt { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: flex-start; }
 .ld-rt b { font-size: 0.95rem; font-weight: 800; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ld-row:hover b { color: #8a6d00; }
-.ld-th { display: block; width: 84px; height: 64px; background: #F5EBE1; border-radius: 2px; overflow: hidden; }
-.ld-th img { width: 100%; height: 100% !important; object-fit: contain; }
-.ld-th.is-ph img { object-fit: cover; }
+.ld-th { width: 112px; border-radius: 2px; }
 .ld .fp-credit { position: absolute; bottom: 0; inset-inline-start: 0; }
 @media (max-width: 960px) {
   .ld { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ld-main { grid-template-columns: minmax(0, 1fr); }
-  .ld-img { aspect-ratio: 16 / 9; }
   .ld-body { padding: 14px 16px 16px; gap: 6px; }
   .ld-t { font-size: 1.25rem; }
   .ld-dek { -webkit-line-clamp: 2; font-size: 0.9rem; }
-  .ld-row { grid-template-columns: minmax(0, 1fr) 72px; padding: 8px 0; } .ld-th { width: 72px; height: 54px; }
+  .ld-row { grid-template-columns: minmax(0, 1fr) 96px; padding: 8px 0; } .ld-th { width: 96px; }
 }
 /* wide screens: less empty space at the sides (homepage and section pages) */
 @media (min-width: 1440px) {
@@ -593,8 +593,21 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
 .tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
 @media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
+
+/* phones (4 Dec 2026): the lead report comes straight after the banner, the quick paths right under it, so the main
+   story is on the first screen; the gaps are set here because a flex column does not merge margins */
+@media (max-width: 600px) {
+  body[data-fp="o"] .fp { display: flex; flex-direction: column; }
+  body[data-fp="o"] .fp > * { order: 3; }
+  body[data-fp="o"] .fp > .fp-banner { order: 0; margin-bottom: 14px; }
+  body[data-fp="o"] .fp > .ld { order: 1; margin-bottom: 18px; }
+  body[data-fp="o"] .fp > .fp-quick { order: 2; margin-bottom: 0; }
+}
+/* the time a story was published, next to its date */
+.fp-meta time { font-variant-numeric: tabular-nums; }
+.ld-when { color: var(--ink2); font-size: 0.8rem; }
 </style>
-  <link rel="stylesheet" href="theme.css?v=20261203c" />
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
   
 
 <style>.nav-links a[href^="markets"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M7 16v-5M12 16V7M17 16v-8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M7 16v-5M12 16V7M17 16v-8'/%3E%3C/svg%3E"); }
@@ -646,7 +659,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
     "url": "https://ditoman.com/",
     "logo": {
      "@type": "ImageObject",
-     "url": "https://ditoman.com/tmn-logo-512.png",
+     "url": "https://ditoman.com/icon-512.png",
      "width": 512,
      "height": 512
     },
@@ -689,11 +702,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Ditoman | دیتومان">
-        <span class="brand-en">DITOMAN</span>
-        <img src="tmn-logo-256.png" width="256" height="256" alt="" />
-        <span class="brand-fa" dir="rtl">دیتومان</span>
-      </a>
+      <a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
         <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
@@ -725,13 +734,13 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
     </section>
     <section class="fp-sec au-cat" id="ir">
       <div class="fp-head"><h2><span class="i-fa" lang="fa">خودروی ایرانی</span><span class="i-en" lang="en">Iranian-built</span></h2></div>
-      <p class="au-note"><span class="i-fa" lang="fa">تولید داخل، خودروسازان بورسی و تاریخ صنعتی که از <a class="xl" href="iran-vehicles.html">پیکان</a> شروع شد</span><span class="i-en" lang="en">Domestic production, the listed carmakers, and an industry that began with the <a class="xl" href="iran-vehicles.en.html">Paykan</a></span></p>
-      <div class="fp-three"><a class="fp-card fp-std" href="iran-vehicles.html"><span class="fp-img"><img loading="lazy" class="i-fa " lang="fa" src="social/iran-vehicles/card.webp" alt="از پیکان تا ۴۳ میلیون وسیله‌ی نقلیه" width="900" height="900" /><img loading="lazy" class="i-en " lang="en" src="social/iran-vehicles/en-card.webp" alt="From Paykan to 43 Million Vehicles" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#239F40;color:#fff"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-fa" lang="fa">از پیکان تا ۴۳ میلیون وسیله‌ی نقلیه</span><span class="i-en" lang="en">From Paykan to 43 Million Vehicles</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۹ نوامبر</span><span class="i-en" lang="en">9 Nov</span></span></span></a></div><div class="au-links au-more"><a href="iran-industry.html#map"><b><span class="i-fa" lang="fa">خودروسازان و قطعه‌سازان بورسی</span><span class="i-en" lang="en">Listed carmakers and parts makers</span></b></a></div>
+      <p class="au-note"><span class="i-fa" lang="fa">تولید داخل، خودروسازان بورسی و تاریخ صنعتی که از پیکان شروع شد</span><span class="i-en" lang="en">Domestic production, the listed carmakers, and an industry that began with the Paykan</span></p>
+      <div class="fp-three"><a class="fp-card fp-std" href="iran-vehicles.html"><span class="fp-img dm-frame"><img loading="lazy" class="" src="editorial/iran-vehicles/16x9-800.webp" srcset="editorial/iran-vehicles/16x9-400.webp 400w, editorial/iran-vehicles/16x9-800.webp 800w, editorial/iran-vehicles/16x9-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 490px" alt="" width="800" height="450" /><span class="fp-kind"><span class="i-fa" lang="fa">طرح دیتومان</span><span class="i-en" lang="en">Ditoman illustration</span></span></span><span class="fp-body"><span class="fp-pill" style="--dk:#239F40;color:#fff"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span><b class="fp-t"><span class="i-fa" lang="fa">از پیکان تا ۴۳ میلیون وسیله‌ی نقلیه</span><span class="i-en" lang="en">From Paykan to 43 Million Vehicles</span></b><span class="fp-meta"><time datetime="2026-11-09T11:39:05Z"><span class="i-fa" lang="fa">۹ نوامبر، ۱۵:۰۹</span><span class="i-en" lang="en">9 Nov, 15:09 Tehran</span></time></span></span></a></div><div class="au-links au-more"><a href="iran-industry.html#map"><b><span class="i-fa" lang="fa">خودروسازان و قطعه‌سازان بورسی</span><span class="i-en" lang="en">Listed carmakers and parts makers</span></b></a></div>
     </section>
     <section class="fp-sec au-cat" id="im">
       <div class="fp-head"><h2><span class="i-fa" lang="fa">خودروی وارداتی</span><span class="i-en" lang="en">Imported</span></h2></div>
       <p class="au-note"><span class="i-fa" lang="fa">سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید</span><span class="i-en" lang="en">The three import routes, the conditions on each, and the world market they come from</span></p>
-      <div class="fp-three"><a class="fp-card fp-std" href="ford-cologne-end-of-car-production.html"><span class="fp-img"><img loading="lazy" class="i-fa ph " lang="fa" src="photos/ford-cologne-end-of-car-production/photo-800.webp" srcset="photos/ford-cologne-end-of-car-production/photo-800.webp 800w, photos/ford-cologne-end-of-car-production/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="کارخانه‌ی فورد در کلن‌نیل، آلمان" width="800" height="450" /><img loading="lazy" class="i-en ph " lang="en" src="photos/ford-cologne-end-of-car-production/photo-800.webp" srcset="photos/ford-cologne-end-of-car-production/photo-800.webp 800w, photos/ford-cologne-end-of-car-production/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="The Ford plant at Cologne-Niehl, Germany" width="800" height="450" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-fa" lang="fa">پایان یک قرن خودروسازی</span><span class="i-en" lang="en">The end of a century of carmaking</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۱ دسامبر</span><span class="i-en" lang="en">1 Dec</span></span></span></a><a class="fp-card fp-std" href="tesla-emag-german-engineering-robots.html"><span class="fp-img"><img loading="lazy" class="i-fa ph " lang="fa" src="photos/tesla-emag-german-engineering-robots/photo-800.webp" srcset="photos/tesla-emag-german-engineering-robots/photo-800.webp 800w, photos/tesla-emag-german-engineering-robots/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="کارخانه‌ی تسلا در گرونهایده نزدیک برلین، سال ۲۰۲۳" width="800" height="600" /><img loading="lazy" class="i-en ph " lang="en" src="photos/tesla-emag-german-engineering-robots/photo-800.webp" srcset="photos/tesla-emag-german-engineering-robots/photo-800.webp 800w, photos/tesla-emag-german-engineering-robots/photo-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 640px" alt="The Tesla plant at Grünheide near Berlin, 2023" width="800" height="600" /><span class="fp-kind"><span class="i-fa" lang="fa">عکس آرشیوی</span><span class="i-en" lang="en">Archive photo</span></span></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-fa" lang="fa">تسلا به سراغ مهندسی آلمان رفت؛ گامی به سوی تولید انبوه ربات‌ها</span><span class="i-en" lang="en">Tesla turns to German engineering</span></b><span class="fp-meta"><span class="i-fa" lang="fa">۳۰ نوامبر</span><span class="i-en" lang="en">30 Nov</span></span></span></a></div><div class="au-links au-more"><a href="china-iran-rail-trade-routes.html"><b><span class="i-fa" lang="fa">مسیرهای تجاری و ترانزیت</span><span class="i-en" lang="en">Trade routes and transit</span></b></a></div>
+      <div class="fp-three"><a class="fp-card fp-std" href="ford-cologne-end-of-car-production.html"><span class="fp-img dm-frame"><img loading="lazy" class="i-fa " lang="fa" src="editorial/ford-cologne-end-of-car-production/16x9-800.webp" srcset="editorial/ford-cologne-end-of-car-production/16x9-400.webp 400w, editorial/ford-cologne-end-of-car-production/16x9-800.webp 800w, editorial/ford-cologne-end-of-car-production/16x9-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 490px" alt="کارخانه‌ی فورد در کلن‌نیل، آلمان" width="800" height="450" /><img loading="lazy" class="i-en " lang="en" src="editorial/ford-cologne-end-of-car-production/16x9-800.webp" srcset="editorial/ford-cologne-end-of-car-production/16x9-400.webp 400w, editorial/ford-cologne-end-of-car-production/16x9-800.webp 800w, editorial/ford-cologne-end-of-car-production/16x9-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 490px" alt="The Ford plant at Cologne-Niehl, Germany" width="800" height="450" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span><b class="fp-t"><span class="i-fa" lang="fa">پایان یک قرن خودروسازی</span><span class="i-en" lang="en">The end of a century of carmaking</span></b><span class="fp-meta"><time datetime="2026-12-01T12:16:48Z"><span class="i-fa" lang="fa">۱ دسامبر، ۱۵:۴۶</span><span class="i-en" lang="en">1 Dec, 15:46 Tehran</span></time></span></span></a><a class="fp-card fp-std" href="tesla-emag-german-engineering-robots.html"><span class="fp-img dm-frame"><img loading="lazy" class="i-fa " lang="fa" src="editorial/tesla-emag-german-engineering-robots/16x9-800.webp" srcset="editorial/tesla-emag-german-engineering-robots/16x9-400.webp 400w, editorial/tesla-emag-german-engineering-robots/16x9-800.webp 800w, editorial/tesla-emag-german-engineering-robots/16x9-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 490px" alt="کارخانه‌ی تسلا در گرونهایده نزدیک برلین، سال ۲۰۲۳" width="800" height="450" /><img loading="lazy" class="i-en " lang="en" src="editorial/tesla-emag-german-engineering-robots/16x9-800.webp" srcset="editorial/tesla-emag-german-engineering-robots/16x9-400.webp 400w, editorial/tesla-emag-german-engineering-robots/16x9-800.webp 800w, editorial/tesla-emag-german-engineering-robots/16x9-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 490px" alt="The Tesla plant at Grünheide near Berlin, 2023" width="800" height="450" /><span class="fp-kind"><span class="i-fa" lang="fa">عکس آرشیوی</span><span class="i-en" lang="en">Archive photo</span></span></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span><b class="fp-t"><span class="i-fa" lang="fa">تسلا به سراغ مهندسی آلمان رفت؛ گامی به سوی تولید انبوه ربات‌ها</span><span class="i-en" lang="en">Tesla turns to German engineering</span></b><span class="fp-meta"><time datetime="2026-11-30T06:13:00Z"><span class="i-fa" lang="fa">۳۰ نوامبر، ۰۹:۴۳</span><span class="i-en" lang="en">30 Nov, 09:43 Tehran</span></time></span></span></a></div><div class="au-links au-more"><a href="china-iran-rail-trade-routes.html"><b><span class="i-fa" lang="fa">مسیرهای تجاری و ترانزیت</span><span class="i-en" lang="en">Trade routes and transit</span></b></a></div>
     </section>
     <section class="fp-sec au-cat" id="cl">
       <div class="fp-head"><h2><span class="i-fa" lang="fa">خودروی کلاسیک</span><span class="i-en" lang="en">Classic</span></h2></div>
@@ -756,7 +765,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 
   <footer class="fo">
     <div class="fo-in">
-      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
       <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
       <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
       <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
@@ -781,11 +790,11 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
   }
 })();
 </script>
-<script src="menu.js?v=20261203a" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
 <script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="join-bar.js?v=20261116b" defer></script>
 <script src="lang.js?v=20261121c" defer></script>
-<script src="search.js?v=20261203a" defer></script>
-<script src="share.js?v=20261203a" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
 </body>
 </html>

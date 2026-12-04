@@ -1913,16 +1913,17 @@ body:not(#_) .tg a { display: inline-flex; align-items: center; min-height: 34px
 body:not(#_) .tg a:hover { border-color: #192B78; }
 html:not([data-lang="en"]) .tg a.i-en, html[data-lang="en"] .tg a.i-fa { display: none !important; }
 
-/* ---------- logo (Final Visual Identity V2.0, 4 Dec 2026) ----------
-   The header and footer show the new logo picture (brand/web, white letters on the black bar) instead of the old emblem
-   plus typed name. Persian pages in Persian mode show the Persian logo; every other page and language shows the Latin one.
+/* ---------- logo (Final Master Instruction V4.0, 4 Dec 2026) ----------
+   The header and footer show the logo picture (brand/web: white letters, ring and lines on the black bar). In the header the
+   picture sits in a .lg wrapper with the living sky behind its transparent disc (css written by build_front.live_css).
+   Persian pages in Persian mode show the Persian logo; every other page and language shows the Latin one.
    Specificity is raised on purpose: earlier skins style header .brand img and the typed names with !important. */
 body:not(#_):not(#_) header .nav a.brand { display: flex !important; align-items: center; justify-content: center; gap: 0 !important; height: 78px !important; margin: 0 !important; direction: ltr; grid-template-areas: none !important; grid-template-columns: none !important; }
-body:not(#_):not(#_) header .nav a.brand img.brand-wm { display: none !important; width: auto !important; height: 36px !important; max-width: none; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; margin: 0; grid-area: auto !important; }
-body:not(#_):not(#_) header .nav a.brand img.brand-wm-en { display: block !important; }
-body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 42px !important; }
-html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { display: block !important; }
-html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand img.brand-wm-en { display: none !important; }
+body:not(#_):not(#_) header .nav a.brand .lg-en { display: block; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand .lg-fa { display: block; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand .lg-en { display: none; }
+body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm { display: block !important; width: auto !important; height: 36px !important; max-width: none; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; margin: 0; grid-area: auto !important; }
+body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm-fa { height: 42px !important; }
 body:not(#_):not(#_) footer .fo-logo { display: inline-flex; align-items: center; direction: ltr; }
 body:not(#_):not(#_) footer .fo-logo img.fo-wm { display: none; width: auto; height: 36px; max-width: none; }
 body:not(#_):not(#_) footer .fo-logo img.fo-wm-en { display: block; }
@@ -1930,31 +1931,38 @@ html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.f
 html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.fo-wm-en { display: none; }
 @media (max-width: 700px) {
   body:not(#_):not(#_) header .nav a.brand { height: 60px !important; }
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 28px !important; }
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 33px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm { height: 28px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm-fa { height: 33px !important; }
   body:not(#_):not(#_) footer .fo-logo img.fo-wm { height: 30px; }
 }
 
 @media (max-width: 380px) {
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 23px !important; }
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 28px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm { height: 23px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm-fa { height: 28px !important; }
 }
 @media (max-width: 340px) {
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 21px !important; }
-  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 26px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm { height: 21px !important; }
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm-fa { height: 26px !important; }
   body:not(#_):not(#_) header .container.nav { column-gap: 4px; }
 }
-/* ---------- header option B: white header, black-letter logo (body[data-hd="light"]; off unless build_front.HEADER_THEME = "light") ----------
-   Same layout, same sizes, same saffron line under the bar; only the colours turn. */
-body[data-hd="light"]:not(#_):not(#_) header { background: #fff !important; color: #090909; }
-body[data-hd="light"]:not(#_):not(#_) header .nav-links { border-top-color: rgba(9, 9, 9, 0.12) !important; }
-body[data-hd="light"]:not(#_):not(#_) header .nav-links a { color: #2b2b2b !important; }
-body[data-hd="light"]:not(#_):not(#_) header .nav-links a:hover { color: #090909 !important; }
-body[data-hd="light"]:not(#_):not(#_) header .nav-links a.active { color: #090909 !important; box-shadow: inset 0 -2px 0 #FFD000 !important; }
-body[data-hd="light"]:not(#_):not(#_) header .search-btn, body[data-hd="light"]:not(#_):not(#_) header .lang-btn, body[data-hd="light"]:not(#_):not(#_) header .menu-btn { color: #090909 !important; border-color: rgba(9, 9, 9, 0.3) !important; }
-body[data-hd="light"]:not(#_):not(#_) header .menu-btn i { background: #090909 !important; }
-body[data-hd="light"]:not(#_):not(#_) header .menu-word, body[data-hd="light"]:not(#_):not(#_) header svg { color: #090909 !important; }
 
+/* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */
+@property --sk1 { syntax: "<color>"; inherits: false; initial-value: #000; }
+@property --sk2 { syntax: "<color>"; inherits: false; initial-value: #000; }
+@property --sk3 { syntax: "<color>"; inherits: false; initial-value: #000; }
+@property --glow { syntax: "<color>"; inherits: false; initial-value: rgba(0,0,0,0); }
+.lg { position: relative; display: none; line-height: 0; }
+.lg > img { position: relative; z-index: 1; }
+.lg-sky { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 0; --sk1: #000; --sk2: #000; --sk3: #000; --glow: rgba(0,0,0,0); --gx: 70%; --gy: 30%; background: radial-gradient(circle at var(--gx) var(--gy), var(--glow) 0, rgba(0,0,0,0) 46%), linear-gradient(165deg, var(--sk1), var(--sk2) 52%, var(--sk3)); transition: --sk1 3s ease, --sk2 3s ease, --sk3 3s ease, --glow 3s ease; }
+.lg-fa .lg-sky { left: 45.686%; top: 12.073%; width: 16.049%; }
+.lg-en .lg-sky { left: 35.98%; top: 6.951%; width: 12.99%; }
+html[data-sky="night"] .lg-sky { --sk1: #0e2257; --sk2: #0a1a48; --sk3: #060f2c; --glow: rgba(214,226,255,.42); --gx: 72%; --gy: 27%; }
+html[data-sky="dawn"] .lg-sky { --sk1: #4b2f93; --sk2: #b8466a; --sk3: #b5741d; --glow: rgba(255,214,150,.18); --gx: 50%; --gy: 86%; }
+html[data-sky="morning"] .lg-sky { --sk1: #1f62b8; --sk2: #2c7cc6; --sk3: #3484c8; --glow: rgba(255,244,210,.18); --gx: 28%; --gy: 30%; }
+html[data-sky="noon"] .lg-sky { --sk1: #0f4fc4; --sk2: #1f6fe0; --sk3: #1658b8; --glow: rgba(255,238,180,.30); --gx: 68%; --gy: 30%; }
+html[data-sky="sunset"] .lg-sky { --sk1: #6d3496; --sk2: #c04552; --sk3: #c4651a; --glow: rgba(255,200,120,.24); --gx: 30%; --gy: 82%; }
+html[data-sky="dusk"] .lg-sky { --sk1: #2a2a78; --sk2: #5a3a98; --sk3: #1c1a58; --glow: rgba(180,160,255,.30); --gx: 74%; --gy: 24%; }
+@media (prefers-reduced-motion: reduce) { .lg-sky { transition: none; } }
 /* skin:end */
 
 /* sh:start */

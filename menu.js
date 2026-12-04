@@ -57,3 +57,40 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
 })();
+
+// The living sky in the logo (Master V4.0, 4 Dec 2026). Only the background behind the lines inside the circle changes; the
+// letters, the ring and the lines stay white. Six states by the visitor's local hour. Without JavaScript the disc stays black.
+(function () {
+  var html = document.documentElement;
+  if (!document.querySelector(".lg-sky")) return;
+  var BANDS = [[5, "night"], [7, "dawn"], [11, "morning"], [16, "noon"], [19, "sunset"], [21, "dusk"], [24, "night"]];
+  // Occasion colours (Muharram, Nowruz ...) are prepared but switched off: they need a calendar the manager approved.
+  // When enabled, a state name from the approved calendar is returned here and wins over the hour.
+  function occasion() { return null; }
+
+  function hourIn(tz) {
+    try {
+      var h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: tz }).format(new Date()));
+      return isNaN(h) ? null : h % 24;
+    } catch (e) { return null; }
+  }
+  function localHour() {
+    var tz = null;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    var h = tz ? hourIn(tz) : null;
+    if (h === null) h = hourIn("Europe/Lisbon");        // an invalid or missing zone falls back to Lisbon
+    if (h === null) h = new Date().getUTCHours();       // and, as a last resort, to UTC
+    return h;
+  }
+  function stateFor(h) {
+    for (var i = 0; i < BANDS.length; i++) if (h < BANDS[i][0]) return BANDS[i][1];
+    return "night";
+  }
+  function apply() {
+    var s = occasion() || stateFor(localHour());
+    if (html.getAttribute("data-sky") !== s) html.setAttribute("data-sky", s);
+  }
+  apply();
+  setInterval(apply, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) apply(); });
+})();
