@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>中本聪时代的比特币苏醒 | Ditoman</title>
+<meta name="description" content="800枚币在17年后移动。那不是中本聪，而且它们去了哪里，比它们动了这件事本身更重要" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/satoshi-era-bitcoin-awakens.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/satoshi-era-bitcoin-awakens.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/satoshi-era-bitcoin-awakens.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/satoshi-era-bitcoin-awakens.ru.html" />
+  <link rel="alternate" hreflang="pt" href="https://ditoman.com/satoshi-era-bitcoin-awakens.pt.html" />
+  <link rel="alternate" hreflang="es" href="https://ditoman.com/satoshi-era-bitcoin-awakens.es.html" />
+  <link rel="alternate" hreflang="fr" href="https://ditoman.com/satoshi-era-bitcoin-awakens.fr.html" />
+  <link rel="alternate" hreflang="de" href="https://ditoman.com/satoshi-era-bitcoin-awakens.de.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/satoshi-era-bitcoin-awakens.html" />
+  <!-- hreflang:end -->
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="中本聪时代的比特币苏醒 | Ditoman" />
+<meta property="og:description" content="800枚币在17年后移动。那不是中本聪，而且它们去了哪里，比它们动了这件事本身更重要" />
+<meta property="og:url" content="https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html" />
+<meta property="og:image" content="https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="中本聪时代的比特币苏醒 | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="中本聪时代的比特币苏醒 | Ditoman" />
+<meta name="twitter:description" content="800枚币在17年后移动。那不是中本聪，而且它们去了哪里，比它们动了这件事本身更重要" />
+<meta name="twitter:image" content="https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html#article",
+   "mainEntityOfPage": "https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html",
+   "headline": "中本聪时代的比特币苏醒",
+   "description": "800枚币在17年后移动。那不是中本聪，而且它们去了哪里，比它们动了这件事本身更重要",
+   "image": "https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp",
+   "inLanguage": "zh",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "中本聪时代的比特币苏醒",
+     "item": "https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.zh.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">Ditoman</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">最新</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">经济与市场</span></a>
+        <a href="automotive.en.html"><span class="i-en" lang="en">汽车</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">科学与技术</span></a>
+        <a href="iran.zh.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.zh.html" class="active"><span class="i-en" lang="en">学习</span></a>
+        <a href="navigator.en.html"><span class="i-en" lang="en">指南</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="打开菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-en" lang="en">全部栏目</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">栏目</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">最新</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">经济与市场</span></span></a><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">汽车</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">科学与技术</span></span></a><a class="menu-tile" href="iran.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">学习</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">指南</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">更多栏目</span></p><div class="menu-grid"><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">图书馆</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">艺术与文化</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">健康与医学</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">数据与工具</span></p><div class="menu-grid"><a class="menu-tile" href="prices.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">价格</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">市场日历</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">报刊摘要</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">企业库</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">许可指南</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">学习</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">边学边赚</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.zh.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">TMN 代币</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">白皮书</span></a></span><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">关于我们</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">编辑方针</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">联系我们</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-en" lang="en">频道</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/satoshi-era-bitcoin-awakens/en-card.webp" srcset="social/satoshi-era-bitcoin-awakens/en-card.webp 900w, social/satoshi-era-bitcoin-awakens/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="中本聪时代的比特币苏醒" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">事实核查 · 加密货币</span></div>
+<!--/h1-->
+<h1 lang="en">中本聪时代的比特币苏醒</h1>
+
+<p class="subtitle" lang="en">800枚币在17年后移动。那不是中本聪，而且它们去了哪里，比它们动了这件事本身更重要</p>
+<div class="stats">
+<div class="stat"><b lang="en">800 BTC</b><span lang="en">来自2009和2010年的16笔挖矿奖励，约4,700万美元</span></div>
+<div class="stat"><b lang="en">16.9年</b><span lang="en">休眠纪录，被打破了165天</span></div>
+<div class="stat"><b lang="en">39,069</b><span lang="en">纽约诉讼中主张的地址</span></div>
+<div class="stat"><b lang="en">P2PK → P2WSH</b><span lang="en">地址类型的变化；公钥不再永久可见</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">波斯语</button><button class="lang-button" onclick="showLanguage('en')">中文</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>12月3日，有800枚近17年未动的<a class="xl" href="lesson03.zh.html">比特币</a>被花出，比特币历史上最长的休眠纪录就此被打破。市场称之为<a class="xl" href="lesson04.zh.html">中本聪</a>醒来，价格随之下跌。但链上数据说的是另一回事，而这些币去了哪里，比它们动了这件事更有意思。</blockquote>
+<h3>一览</h3>
+<ul>
+<li>来自2009年12月和2010年1月的16笔挖矿奖励，共800 BTC，约4,700万美元</li>
+</ul>
+<ul>
+<li>休眠16.90至16.96年，以165天的差距打破此前纪录</li>
+</ul>
+<ul>
+<li>Galaxy Research发现这16笔均不符合Patoshi模式，因此很可能不是中本聪的</li>
+</ul>
+<ul>
+<li>这些币从P2PK地址转到了P2WSH。这个技术细节才是真正的重点</li>
+</ul>
+<ul>
+<li>截至Galaxy发布报告时，尚未确认有任何出售</li>
+</ul>
+<ul>
+<li>证据最充分的解释是一场纽约诉讼，而不是量子计算机</li>
+</ul>
+<h3><span class="check-number">1.</span> 发生了什么</h3>
+<p>2026年12月3日凌晨，十六笔旧的挖矿奖励被花出。其中八笔来自2009年12月，八笔来自2010年1月，也就是网络上线满一周年前后。每笔为50 BTC，另加之后转入这些地址的少量余额。</p>
+<p>发布这一发现的Galaxy Research称，这些是有史以来被花出的休眠时间最长的币。</p>
+<p>同一天早些时候的报道称是四个钱包、200 BTC。Galaxy的完整统计后来将其上调为十六笔、800 BTC。如果你在别处看到200，那是早先的报道，而不是另一起事件。</p>
+<h3><span class="check-number">2.</span> 不，那不是中本聪</h3>
+<p>这是本报告中最重要的更正。</p>
+<p>研究人员早已在挖矿最初几年中识别出一种特征，称为Patoshi模式：已挖出区块中一组可归于同一位矿工的技术指纹，普遍认为这位矿工就是中本聪。</p>
+<p>Galaxy Research进行了核对，发现被移动的十六笔奖励全都不符合Patoshi模式。</p>
+<p>根据现有最佳证据，这些不是中本聪的币。它们属于同一早期阶段的其他矿工，那些人当时用一台家用电脑挖矿，而比特币那时还没有任何价格。</p>
+<p>“中本聪时代”与“中本聪”并不是一回事。新闻标题却总是把两者混为一谈。</p>
+<h3><span class="check-number">3.</span> 那么，为什么是现在，在17年之后？</h3>
+<p>目前流传着两种解释，它们的证据强度并不相同。</p>
+<h4>有数据支撑的那一个：一场诉讼</h4>
+<p>5月1日，纽约县最高法院提交了一份修订后的起诉状。原告是一个名为Noah Doe的人和两家怀俄明州公司，请求法院认定他们是与39,069个地址相关的比特币的所有者。其法律依据是纽约的遗失财产法。</p>
+<p>关键细节在这里：这十六个来源地址全都在该诉讼最初的名单上。</p>
+<p>不仅如此：12月3日，该诉讼名单中有十九个地址花出了币。此前的单日最高纪录是九个。</p>
+<p>这种模式看起来并非偶然。如果有人声称你的持仓是遗弃财产，并且需要由法院裁决，最简单的回答就是证明私钥在你手中，没有任何东西被遗弃。花出这笔币，就是证明。</p>
+<p>7月曾以较小规模发生过同样的事：原告在各个地址花出资金后，把44个地址从名单中撤下。Galaxy研究主管Alex Thorn报道了此事。</p>
+<p>行业组织Digital Chamber已提交一份意见书，警告称若把休眠的自托管钱包视为遗弃财产，将使整个行业的所有权都受到质疑。</p>
+<h4>被更频繁重复的那一个：量子恐慌</h4>
+<p>12月2日，美国国家安全局发布了一份公告，称AI公司私下披露了会影响当前使用的某些密码学的发现，并敦促加快向后量子密码学迁移。相关机构同时强调，这些发现并不构成迫在眉睫或普遍的威胁。</p>
+<p>一天之后，这些币动了。</p>
+<p>时间上的巧合很诱人，但时间上的巧合不是证据。而且正如我们在 <a href="bitcoin-quantum-computing-threat.en.html" style="color:#57D9C7">昨天关于比特币与量子计算的报告</a>中所写，那份公告根本不是关于比特币的密码学的。</p>
+<p>但有一点使量子解释并非无关紧要，那就是这些币去了哪里。</p>
+<h3><span class="check-number">4.</span> 从P2PK到P2WSH：这才是真正的故事</h3>
+<p>要理解这一部分，需要先了解比特币如何表达所有权。</p>
+<p>每个比特币输出都带有一个花费条件。不同的地址类型在链上以不同方式写下这个条件，而它们之间的区别，恰恰在于各自公开了什么。</p>
+<div class="tw"><table><tr><th>类型</th><th>链上显示的内容</th><th>面对Shor算法</th></tr><tr><td>P2PK</td><td>公钥本身，从一开始就公开</td><td>永久暴露</td></tr><tr><td>P2PKH</td><td>公钥的哈希值</td><td>在花出之前一直隐藏</td></tr><tr><td>P2WSH</td><td>花费脚本的哈希值</td><td>在花出之前一直隐藏</td></tr><tr><td>P2TR</td><td>taproot公钥</td><td>永久暴露</td></tr></table></div>
+<p>2009年和2010年初的币存放在P2PK地址中，当时别的类型还不存在。P2PK意味着所有者的公钥从第一天起就公开写在链上，并且永远如此。</p>
+<p>正如我们昨天所解释的，这正是比特币面临的量子威胁：Shor算法可以从公钥反推出私钥。如果公钥不可见，Shor算法就无从下手。</p>
+<p>这800枚比特币被转到了P2WSH地址。在P2WSH中，链上存放的是脚本的哈希值，而不是公钥。只有在下一次花费的那一刻，密钥才会被披露。</p>
+<p>所以无论动机如何，这一举动在实际效果上正是谷歌2026年3月白皮书建议持有者去做的：离开会永久暴露公钥的花费路径。</p>
+<p>但需要精确地说：这不是迁移到后量子密码学，也不是完整的保护。它有两个局限：</p>
+<ul>
+<li>这些币再次被花出的那一刻，公钥就会被公布，攻击窗口随之打开。只不过现在窗口只有几分钟宽，而不是十七年</li>
+</ul>
+<ul>
+<li>底层签名仍然是ECDSA，NIST已将这一算法定为2030年后弃用、2035年后禁用</li>
+</ul>
+<p>通俗地说：这没有换锁，只是把门牌号从门上摘了下来。</p>
+<h3><span class="check-number">5.</span> 以及正为此而构建的协议</h3>
+<p>现在说说很少上新闻的部分：比特币实际上正在为这个问题构建什么。</p>
+<p><strong>BIP-360，Pay-to-Merkle-Root。</strong> 一种新的输出类型，工作方式与taproot很相似，但去掉了密钥路径花费，因此输出只能通过其脚本树来花费。其明确目的是减少公钥的长期暴露。状态：草案。文件本身直言，它无法防御花费瞬间的短时暴露攻击。</p>
+<p><strong>BIP-361，后量子迁移。</strong> 影响更大、争议也更大，因为它分阶段进行。激活后大约三年，向旧地址类型发送资金将被阻止。再过大约两年，旧签名在共识层面失效。第三阶段仍在研究中，将允许通过零知识证明有限度地找回被冻结的资金。尚未迁移的比特币将永久无法花费。这同样是草案，没有激活时间表。</p>
+<p><strong>NIST标准。</strong> 自2024年以来已发布三项后量子标准：用于密钥建立的ML-KEM、用于基于格的签名的ML-DSA，以及用于基于哈希的签名的SLH-DSA。2026年10月的IR 8547确定了时间表：ECDSA在2030年后弃用，2035年后禁用。</p>
+<p>从这份清单往下看，有一点很清楚：这些目前都还没有在比特币上上线。老钱包持有者今天真正能用的，恰恰就是这十六笔所做的：从暴露密钥的地址类型转到不暴露密钥的类型。</p>
+<h3><span class="check-number">6.</span> 市场的反应</h3>
+<p>12月3日比特币大幅下挫。各媒体记录的日内低点不同，从约55,768美元起往下不等，随后回升至57,000美元以上。24小时内加密市场约有8.1亿美元被清算，恐惧与贪婪指数进入极度恐惧区间。</p>
+<p>但同一天还有美联储加息预期、美国国债收益率高企，以及ETF资金持续流出。把整个跌幅都归因于十六笔交易，不是分析。</p>
+<h3>验证</h3>
+<div class="tw"><table><tr><th>说法</th><th>状况</th></tr><tr><td>800 BTC在约17年后移动</td><td>已证实，依据Galaxy Research</td></tr><tr><td>这些币是中本聪的</td><td>已被推翻；不符合Patoshi模式</td></tr><tr><td>这800 BTC已被出售</td><td>未证实；截至报告发布时仍在新地址中</td></tr><tr><td>一位早期矿工的3.26亿美元抛售</td><td>我们没有找到证据</td></tr><tr><td>1,600 BTC这一数字</td><td>不是同一事件；是不同的统计口径</td></tr><tr><td>比特币的密码学已被破解</td><td>未证实；没有证据</td></tr><tr><td>动机是量子恐慌</td><td>有可能，但未确定</td></tr></table></div>
+<h3>Ditoman的观点</h3>
+<p>三点看法。</p>
+<p>第一，关于如何解读<a class="xl" href="lesson01.zh.html">区块链</a>。它告诉你什么动了、何时动的、去了哪里，却不告诉你是谁、为什么，也不告诉你是否有任何出售。这两者之间的空隙，正是大多数糟糕分析的诞生之处。数据是一回事，对数据的解读是另一回事。</p>
+<p>第二，关于动机。最可能的解释既不是量子，也不是中本聪，而是一场试图把休眠钱包宣告为遗失财产的诉讼，而持有者的回应是最简单、最古老的那一种：把币移动一下，证明私钥还在。</p>
+<p>第三，这一点对任何持有比特币的人都很实用。这十六笔做的事，你也可以做，而且不需要对网络做任何改动：不要重复使用地址，并把长期持仓放在花出之前不会暴露公钥的地址类型中。</p>
+<p>真正的后量子迁移还需要数年，并且需要网络共识。把门牌号从门上摘下来，则是今天就能做的事。</p>
+<h3>编辑说明</h3>
+<p>事件细节、币的数量、休眠时长、Patoshi模式和地址类型，引自Galaxy Research，经专业媒体报道。</p>
+<p>纽约案件的细节，包括地址数量、修订后起诉状的提交日期以及12月3日花出币的地址数量，来自同样的报道。我们没有独立查阅法院文件。</p>
+<p>12月2日的公告和市场数据引自新闻报道。各媒体对日内低点的报道不一，实时数据变化很快。</p>
+<p>BIP-360和BIP-361的状态以及NIST时间表，来自我们此前关于比特币与量子计算的报告所查阅的同样来源。两项提案均未获批准或激活。</p>
+<p>对从P2PK到P2WSH这一移动的含义及其局限的解读，是Ditoman的自有分析。</p>
+<p>封面图片为艺术渲染，并非纪实摄影。</p>
+<p>本文为报告与分析，不构成投资建议。</p>
+<h3>延伸阅读</h3><ul><li><a href="bitcoin-quantum-computing-threat.en.html">量子计算能破解比特币吗？</a></li><li><a href="iran-crypto-sanctions-pressure.zh.html">伊朗的加密货币制裁</a></li><li><a href="world-crosses-2c-iran-water.zh.html">全球突破2°C</a></li><li><a href="learn.zh.html">学习货币与加密货币</a></li></ul>
+<h3>来源</h3><ul class="sources"><li><a href="https://crypto.news/bitcoin-dormancy-record-800-btc/" target="_blank" rel="noopener">crypto.news：800 BTC在17年后移动，比特币休眠纪录被打破（Galaxy Research）</a></li><li><a href="https://www.digitaltoday.co.kr/en/view/135069/800-bitcoin-from-satoshi-era-move-after-17-years-amid-quantum-computing-fears" target="_blank" rel="noopener">Digital Today：在量子计算担忧之际，中本聪时代的800枚比特币在17年后移动</a></li><li><a href="https://cryptobriefing.com/bitcoin-slides-nsa-quantum-warning/" target="_blank" rel="noopener">Crypto Briefing：美国国家安全局量子警告与中本聪时代钱包移动引发抛售，比特币下滑</a></li><li><a href="https://finance.yahoo.com/markets/crypto/articles/satoshi-era-bitcoin-stirs-oldest-180454537.html" target="_blank" rel="noopener">Yahoo Finance：中本聪时代的比特币有了动静，有史以来最古老的休眠币被移动</a></li><li><a href="https://thecurrencyanalytics.com/bitcoin/800-bitcoin-moves-after-17-years-312070" target="_blank" rel="noopener">The Currency Analytics：800枚早期比特币在17年后移动</a></li><li><a href="https://bips.dev/360/" target="_blank" rel="noopener">BIP-360: Pay-to-Merkle-Root (P2MR),提案官方文本</a></li><li><a href="https://bitcoinmagazine.com/news/bitcoin-developers-propose-quantum-plan" target="_blank" rel="noopener">Bitcoin Magazine:关于后量子迁移的 BIP-361 提案</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener">NIST IR 8547：向后量子密码标准的过渡</a></li><li><a href="https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf" target="_blank" rel="noopener">Google Quantum AI：保护椭圆曲线加密货币免受量子漏洞影响</a></li><li><a href="https://github.com/bitcoin/bips" target="_blank" rel="noopener">比特币改进提案(BIP)官方仓库</a></li></ul><p style="color:#9fb6b9;margin-top:10px">最后审阅于2026年12月4日。事件和诉讼细节引自Galaxy Research，经新闻报道转述；我们没有亲自查阅法院文件。对P2PK到P2WSH这一移动的解读是Ditoman的自有分析。本文不构成投资建议。</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">关注我们</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">在 Telegram 加入</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.zh.html">首页</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="标签" data-en-label="标签"><span class="tg-h"><span class="i-en" lang="en">标签</span></span><a class="i-en" lang="en" href="posts.en.html?q=Artificial%20intelligence">人工智能</a><a class="i-en" lang="en" href="posts.en.html?q=Europe">欧洲</a><a class="i-en" lang="en" href="posts.en.html?q=Investing">投资</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="文章"><a class="sn sn-newer" href="book-the-price-of-time.en.html"><span class="sn-t"><small><span lang="en">较新的文章</span></small><b><span lang="en">《时间的价格》：十堂课</span></b></span></a><a class="sn sn-older" href="world-crosses-2c-iran-water.zh.html"><span class="sn-t"><small><span lang="en">较早的文章</span></small><b><span lang="en">全球突破2°C</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">媒体</span></h3><a href="posts.en.html"><span class="i-en" lang="en">最新</span></a><a href="markets.en.html"><span class="i-en" lang="en">经济与市场</span></a><a href="automotive.en.html"><span class="i-en" lang="en">汽车</span></a><a href="technology.en.html"><span class="i-en" lang="en">科学与技术</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a><a href="culture.en.html"><span class="i-en" lang="en">艺术与文化</span></a><a href="health.en.html"><span class="i-en" lang="en">健康与医学</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">知识</span></h3><a href="learn.zh.html"><span class="i-en" lang="en">学习</span></a><a href="books.en.html"><span class="i-en" lang="en">图书馆</span></a><a href="iran.zh.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.zh.html"><span class="i-en" lang="en">价格</span></a><a href="calendar.en.html"><span class="i-en" lang="en">市场日历</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">商业</span></h3><a href="companies.en.html"><span class="i-en" lang="en">企业库</span></a><a href="navigator.en.html"><span class="i-en" lang="en">许可指南</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">参与</span></h3><a href="tmn.zh.html"><span class="i-en" lang="en">TMN 代币</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">白皮书</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">信任</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">图片来源</span></a><a href="about.en.html"><span class="i-en" lang="en">关于 Ditoman</span></a><a href="editorial.en.html"><span class="i-en" lang="en">编辑方针</span></a><a href="contact.en.html"><span class="i-en" lang="en">联系我们</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">频道</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261203a" defer></script>
+<script src="menu.js?v=20261203a" defer></script>
+<script src="share.js?v=20261203a" defer></script>
+<script src="i18n-zh.js?v=20261121a"></script>
+</body>
+</html>

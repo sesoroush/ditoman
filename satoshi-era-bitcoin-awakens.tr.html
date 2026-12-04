@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Satoshi Dönemi Bitcoin’leri Uyandı | Ditoman</title>
+<meta name="description" content="800 coin 17 yıl sonra hareket etti. Bu Satoshi değildi ve nereye gittikleri, hareket etmelerinden daha önemli" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261203c" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/satoshi-era-bitcoin-awakens.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/satoshi-era-bitcoin-awakens.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/satoshi-era-bitcoin-awakens.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/satoshi-era-bitcoin-awakens.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/satoshi-era-bitcoin-awakens.ru.html" />
+  <link rel="alternate" hreflang="pt" href="https://ditoman.com/satoshi-era-bitcoin-awakens.pt.html" />
+  <link rel="alternate" hreflang="es" href="https://ditoman.com/satoshi-era-bitcoin-awakens.es.html" />
+  <link rel="alternate" hreflang="fr" href="https://ditoman.com/satoshi-era-bitcoin-awakens.fr.html" />
+  <link rel="alternate" hreflang="de" href="https://ditoman.com/satoshi-era-bitcoin-awakens.de.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/satoshi-era-bitcoin-awakens.html" />
+  <!-- hreflang:end -->
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html" />
+<link rel="icon" href="tmn-logo-256.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Satoshi Dönemi Bitcoin’leri Uyandı | Ditoman" />
+<meta property="og:description" content="800 coin 17 yıl sonra hareket etti. Bu Satoshi değildi ve nereye gittikleri, hareket etmelerinden daha önemli" />
+<meta property="og:url" content="https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html" />
+<meta property="og:image" content="https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Satoshi Dönemi Bitcoin’leri Uyandı | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Satoshi Dönemi Bitcoin’leri Uyandı | Ditoman" />
+<meta name="twitter:description" content="800 coin 17 yıl sonra hareket etti. Bu Satoshi değildi ve nereye gittikleri, hareket etmelerinden daha önemli" />
+<meta name="twitter:image" content="https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html#article",
+   "mainEntityOfPage": "https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html",
+   "headline": "Satoshi Dönemi Bitcoin’leri Uyandı",
+   "description": "800 coin 17 yıl sonra hareket etti. Bu Satoshi değildi ve nereye gittikleri, hareket etmelerinden daha önemli",
+   "image": "https://ditoman.com/social/satoshi-era-bitcoin-awakens/en-card.webp",
+   "inLanguage": "tr",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/tmn-logo-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Satoshi Dönemi Bitcoin’leri Uyandı",
+     "item": "https://ditoman.com/satoshi-era-bitcoin-awakens.tr.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.tr.html" aria-label="Ditoman" style="direction:ltr">
+  <div class="logo-text brand-en">DITOMAN</div>
+  <img src="tmn-logo-256.png" width="256" height="256" alt="" class="brand-logo">
+  <div class="logo-text brand-fa" dir="rtl" style="font-family:IRANYekanX,Tahoma,sans-serif;letter-spacing:0">Ditoman</div>
+</a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">En yeni</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">Ekonomi ve Piyasalar</span></a>
+        <a href="automotive.en.html"><span class="i-en" lang="en">Otomobil</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">Bilim ve Teknoloji</span></a>
+        <a href="iran.tr.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.tr.html" class="active"><span class="i-en" lang="en">Öğren</span></a>
+        <a href="navigator.en.html"><span class="i-en" lang="en">Rehberler</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Menüyü aç"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-en" lang="en">Tüm bölümler</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Bölümler</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">En yeni</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Ekonomi ve Piyasalar</span></span></a><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Otomobil</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Bilim ve Teknoloji</span></span></a><a class="menu-tile" href="iran.tr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.tr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Öğren</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Rehberler</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Diğer bölümler</span></p><div class="menu-grid"><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Kütüphane</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Sanat ve kültür</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Sağlık ve tıp</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Veri ve araçlar</span></p><div class="menu-grid"><a class="menu-tile" href="prices.tr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Fiyatlar</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Piyasa takvimi</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Basın özeti</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Şirket bankası</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">İzin rehberi</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Öğrenme</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.tr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Öğren ve kazan</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.tr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">TMN tokenı</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Hakkımızda</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Yayın ilkeleri</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">İletişim</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-en" lang="en">Kanallar</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="social/satoshi-era-bitcoin-awakens/en-card.webp" srcset="social/satoshi-era-bitcoin-awakens/en-card.webp 900w, social/satoshi-era-bitcoin-awakens/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Satoshi Dönemi Bitcoin’leri Uyandı" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Doğrulama · Kripto</span></div>
+<!--/h1-->
+<h1 lang="en">Satoshi Dönemi Bitcoin’leri Uyandı</h1>
+
+<p class="subtitle" lang="en">800 coin 17 yıl sonra hareket etti. Bu Satoshi değildi ve nereye gittikleri, hareket etmelerinden daha önemli</p>
+<div class="stats">
+<div class="stat"><b lang="en">800 BTC</b><span lang="en">2009 ve 2010’dan 16 ödül boyunca, yaklaşık 47 milyon $</span></div>
+<div class="stat"><b lang="en">16,9 yıl</b><span lang="en">hareketsizlik rekoru, 165 gün farkla kırıldı</span></div>
+<div class="stat"><b lang="en">39,069</b><span lang="en">New York davasında hak iddia edilen adresler</span></div>
+<div class="stat"><b lang="en">P2PK → P2WSH</b><span lang="en">adres değişikliği; açık anahtar artık kalıcı olarak görünür değil</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">Farsça</button><button class="lang-button" onclick="showLanguage('en')">Türkçe</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>3 Aralık’ta, yaklaşık 17 yıldır hareket etmemiş 800 bitcoin harcandı. <a class="xl" href="lesson03.tr.html">Bitcoin</a> tarihinin en uzun hareketsizlik rekoru kırıldı. Piyasa buna Satoshi’nin uyanması dedi ve fiyat düştü. Zincir üstü veriler başka bir şey söylüyor ve bu coin’lerin nereye gittiği, hareket etmiş olmalarından daha ilginç.</blockquote>
+<h3>Bir bakışta</h3>
+<ul>
+<li>Aralık 2009 ve Ocak 2010’dan 16 madencilik ödülü; toplam 800 BTC, yaklaşık 47 milyon dolar</li>
+</ul>
+<ul>
+<li>16,90 ila 16,96 yıl hareketsiz kaldı; önceki rekoru 165 gün farkla geçti</li>
+</ul>
+<ul>
+<li>Galaxy Research, 16’sının tamamının Patoshi örüntüsü dışında kaldığını tespit etti; dolayısıyla büyük olasılıkla Satoshi’ye ait değiller</li>
+</ul>
+<ul>
+<li>Coin’ler P2PK adreslerinden P2WSH’ye taşındı. Asıl hikâye bu teknik ayrıntı</li>
+</ul>
+<ul>
+<li>Galaxy’nin raporu itibarıyla bir satış doğrulanmadı</li>
+</ul>
+<ul>
+<li>En iyi kanıtlanmış açıklama bir New York davası; kuantum bilgisayar değil</li>
+</ul>
+<h3><span class="check-number">1.</span> Ne oldu</h3>
+<p>3 Aralık 2026’nın erken saatlerinde on altı eski madencilik ödülü harcandı. Sekizi Aralık 2009’dan, sekizi ağın ilk yıldönümü civarındaki Ocak 2010’dan. Her biri 50 BTC’ydi; ayrıca sonradan bu adreslere gönderilen küçük tutarlar da vardı.</p>
+<p>Bulguyu yayımlayan Galaxy Research, bunları harcanmış en uzun süredir hareketsiz coin’ler olarak niteliyor.</p>
+<p>Aynı gün erken saatlerde çıkan haberler dört cüzdan ve 200 BTC’den söz ediyordu. Galaxy’nin tam sayımı bunu on altıya ve 800’e yükseltti. Bir yerde 200 görürseniz bu daha önceki rapordur, ayrı bir olay değil.</p>
+<h3><span class="check-number">2.</span> Hayır, Satoshi değildi</h3>
+<p>Bu, rapordaki en önemli düzeltme.</p>
+<p>Araştırmacılar uzun süredir madenciliğin ilk yıllarında Patoshi örüntüsü olarak bilinen bir imza tespit ediyor: tek bir madenciye atfedilen ve <a class="xl" href="lesson04.tr.html">Satoshi Nakamoto</a> olduğuna yaygın olarak inanılan, çıkarılan bloklardaki teknik parmak izleri kümesi.</p>
+<p>Galaxy Research kontrol etti ve hareket eden on altı ödülün tamamının Patoshi örüntüsünün dışında kaldığını gördü.</p>
+<p>Eldeki en iyi kanıta göre bunlar Satoshi’nin coin’leri değil. Aynı ilk günlerden diğer madencilere ait; bitcoin’in henüz hiçbir fiyatı yokken evde bilgisayar çalıştıran insanlar.</p>
+<p>"Satoshi dönemi" ile "Satoshi" aynı şey değildir. Manşetler bunları sürekli birleştiriyor.</p>
+<h3><span class="check-number">3.</span> Peki neden şimdi, 17 yıl sonra?</h3>
+<p>İki açıklama dolaşımda ve kanıt düzeyleri eşit değil.</p>
+<h4>Arkasında veri olan: bir dava</h4>
+<p>1 Mayıs’ta New York İlçesi Yüksek Mahkemesi’nde değiştirilmiş bir dava dilekçesi sunuldu. Davacılar, Noah Doe adlı bir kişi ve Wyoming’de kayıtlı iki şirket, mahkemeden kendilerini 39.069 adrese bağlı bitcoin’in sahibi olarak tanımasını istiyor. Hukuki dayanakları New York’un kayıp mal yasası.</p>
+<p>Ve ayrıntı şu: on altı kaynak adresin hepsi bu davanın ilk listesinde yer alıyordu.</p>
+<p>Dahası: 3 Aralık’ta davanın listesindeki on dokuz adres coin harcadı. Önceki tek günlük en yüksek rakam dokuzdu.</p>
+<p>Bu örüntü tesadüf gibi görünmüyor. Biri varlıklarınızın terk edilmiş mal olduğunu iddia ediyorsa ve bir mahkeme karar verecekse, en basit yanıt anahtarın elinizde olduğunu ve hiçbir şeyin terk edilmediğini göstermektir. Harcamak kanıttır.</p>
+<p>Aynı şey Temmuz’da daha küçük ölçekte yaşandı; davacılar her biri fon harcadıktan sonra 44 adresi listeden çıkardı. Galaxy’nin araştırma başkanı Alex Thorn bunu bildirdi.</p>
+<p>Bir sektör grubu olan Digital Chamber, hareketsiz kendi saklamalı cüzdanların terk edilmiş sayılmasının tüm sektörde mülkiyet konusunda şüphe yaratacağı uyarısını içeren bir görüş yazısı sundu.</p>
+<h4>Daha sık tekrarlanan: kuantum korkusu</h4>
+<p>2 Aralık’ta NSA, yapay zekâ şirketlerinin bugün kullanılan bazı kriptografileri etkileyen bulguları özel olarak paylaştığını belirten bir uyarı yayımladı ve kuantum sonrası kriptografiye daha hızlı geçişi çağrısında bulundu. İlgili kurumlar aynı zamanda bulguların yakın ya da yaygın bir tehdit oluşturmadığını vurguladı.</p>
+<p>Bir gün sonra bu coin’ler hareket etti.</p>
+<p>Zamanlama cazip, ama zamanlama kanıt değildir. Ve <a href="bitcoin-quantum-computing-threat.en.html" style="color:#57D9C7">dünkü bitcoin ve kuantum bilişim raporumuzda</a>yazdığımız gibi, bu uyarının bitcoin’in kriptografisiyle hiç ilgisi yoktu.</p>
+<p>Ancak bir şey kuantum açıklamasını önemsiz olmaktan çıkarıyor: bu coin’lerin gittiği yer.</p>
+<h3><span class="check-number">4.</span> P2PK’dan P2WSH’ye: gerçek hikâye bu</h3>
+<p>Bu bölümü takip etmek için bitcoin’in mülkiyeti nasıl ifade ettiğini bilmek gerekir.</p>
+<p>Her bitcoin çıktısı bir harcama koşulu taşır. Farklı adres türleri bu koşulu zincir üzerinde farklı biçimlerde yazar ve onları ayıran, tam olarak neyi herkese açık hale getirdikleridir.</p>
+<div class="tw"><table><tr><th>Tür</th><th>Zincir üzerinde görünen</th><th>Shor algoritmasına karşı</th></tr><tr><td>P2PK</td><td>açık anahtarın kendisi, en baştan</td><td>kalıcı olarak açıkta</td></tr><tr><td>P2PKH</td><td>açık anahtarın özeti (hash)</td><td>harcayana kadar gizli</td></tr><tr><td>P2WSH</td><td>harcama betiğinin özeti (hash)</td><td>harcayana kadar gizli</td></tr><tr><td>P2TR</td><td>taproot açık anahtarı</td><td>kalıcı olarak açıkta</td></tr></table></div>
+<p>2009 ve 2010 başındaki coin’ler P2PK adreslerinde duruyordu. Başka bir şey henüz yoktu. P2PK, sahibinin açık anahtarının ilk günden itibaren zincire açıkça, sonsuza dek yazılmış olması demektir.</p>
+<p>Ve dün anlattığımız gibi, bitcoin’e yönelik kuantum tehdidi tam olarak bu: Shor algoritması bir açık anahtardan geriye doğru özel anahtara ulaşabilir. Açık anahtar görünmüyorsa Shor’un saldıracağı bir şey yok.</p>
+<p>Bu 800 bitcoin P2WSH adreslerine taşındı. P2WSH’de zincir üzerinde açık anahtar değil, betiğin özeti bulunur. Anahtar yalnızca bir sonraki harcama anında açığa çıkar.</p>
+<p>Yani motivasyon ne olursa olsun, bu hamle pratikte Google’ın Mart 2026 teknik makalesinin sahiplere önerdiği şeyin aynısı: açık anahtarı kalıcı olarak ifşa eden harcama yollarından çıkmak.</p>
+<p>Ama kesin olalım. Bu, kuantum sonrası kriptografiye geçiş değil ve tam koruma da değil. İki sınırı var:</p>
+<ul>
+<li>Bu coin’ler yeniden harcandığı anda açık anahtar yayımlanır ve saldırı penceresi açılır. Fark şu ki pencere artık on yedi yıl değil, yalnızca dakikalar genişliğinde</li>
+</ul>
+<ul>
+<li>Altta yatan imza hâlâ ECDSA; NIST’in 2030’dan sonra kullanımdan kaldırılacağını ve 2035’ten sonra yasaklayacağını belirlediği algoritma</li>
+</ul>
+<p>Sade bir dille: bu, kilidi değiştirmedi. Kapıdan ev numarasını kaldırdı.</p>
+<h3><span class="check-number">5.</span> Ve tam da bunun için geliştirilen protokoller</h3>
+<p>Şimdi nadiren haber olan kısım: bitcoin bu sorun için aslında neler inşa ediyor.</p>
+<p><strong>BIP-360, Pay-to-Merkle-Root.</strong> Taproot’a benzer çalışan ancak anahtar yoluyla harcamayı kaldıran yeni bir çıktı türü; böylece bir çıktı yalnızca betik ağacı üzerinden harcanabilir. Belirtilen amacı, açık anahtarın uzun vadeli ifşasını azaltmak. Durum: taslak. Belgenin kendisi, harcama anındaki kısa süreli ifşa saldırısına karşı koruma sağlamadığını açıkça söylüyor.</p>
+<p><strong>BIP-361, kuantum sonrası geçiş.</strong> Aşamalı olduğu için daha etkili ve daha tartışmalı. Etkinleştirmeden yaklaşık üç yıl sonra eski adres türlerine fon gönderimi engelleniyor. Bunun yaklaşık iki yıl sonrasında eski imzalar konsensüs düzeyinde geçersiz hale geliyor. Hâlâ araştırılan üçüncü bir aşama, sıfır bilgi ispatlarıyla dondurulmuş fonların sınırlı biçimde kurtarılmasına izin verebilir. Geçiş yapmamış bitcoin kalıcı olarak harcanamaz hale gelir. Bu da bir taslak ve etkinleştirme takvimi yok.</p>
+<p><strong>NIST standartları.</strong> 2024’ten bu yana üç kuantum sonrası standart yayımlandı: anahtar oluşturma için ML-KEM, kafes tabanlı imzalar için ML-DSA ve özet tabanlı imzalar için SLH-DSA. Ekim 2026’daki IR 8547 ise takvimi belirledi: ECDSA 2030’dan sonra kullanımdan kaldırılıyor, 2035’ten sonra yasaklanıyor.</p>
+<p>Bu listeye bakınca bir şey netleşiyor. Bunların hiçbiri henüz bitcoin üzerinde canlı değil. Eski bir cüzdanın sahibinin bugün gerçekten elinde olan şey, bu on altı ödülün yaptığı şeyin aynısı: anahtarı açığa çıkaran bir adres türünden çıkarmayan birine geçmek.</p>
+<h3><span class="check-number">6.</span> Piyasa ne yaptı</h3>
+<p>Bitcoin 3 Aralık’ta sert düştü. Yayın organları gün içi farklı dip seviyeleri kaydetti; yaklaşık 55.768 dolardan aşağıya kadar, ardından 57.000 doların üzerine toparlandı. Kripto genelinde 24 saatte yaklaşık 810 milyon dolar tasfiye edildi ve Korku ve Açgözlülük endeksi aşırı korku bölgesine geçti.</p>
+<p>Ancak aynı gün Federal Reserve’in faiz artırım beklentileri, yüksek ABD Hazine faizleri ve süren ETF çıkışları da vardı. Hareketin tamamını on altı işleme bağlamak analiz değildir.</p>
+<h3>Doğrulama</h3>
+<div class="tw"><table><tr><th>İddia</th><th>Durum</th></tr><tr><td>800 BTC yaklaşık 17 yıl sonra hareket etti</td><td>Doğrulandı, Galaxy Research’e göre</td></tr><tr><td>Coin’ler Satoshi’ye ait</td><td>Çürütüldü; Patoshi örüntüsü dışında</td></tr><tr><td>Bu 800 BTC satıldı</td><td>Doğrulanmadı; rapor sırasında hâlâ yeni adreslerdeydi</td></tr><tr><td>Erken dönem bir madencinin 326 milyon dolarlık satışı</td><td>Buna dair kanıt bulamadık</td></tr><tr><td>1.600 BTC rakamı</td><td>Aynı olay değil; farklı bir sayım</td></tr><tr><td>Bitcoin’in kriptografisi kırıldı</td><td>Doğrulanmadı; kanıt yok</td></tr><tr><td>Motivasyon kuantum korkusuydu</td><td>Mümkün, ama kanıtlanmadı</td></tr></table></div>
+<h3>Ditoman'ın görüşü</h3>
+<p>Üç nokta.</p>
+<p>Birincisi, bir <a class="xl" href="lesson01.tr.html">blokzinciri</a> okumak hakkında. Size neyin, ne zaman ve nereye hareket ettiğini gösterir. Kimin, neden ya da herhangi bir şeyin satılıp satılmadığını göstermez. Bu ikisi arasındaki boşluk, kötü analizin çoğunun üretildiği yerdir. Veri bir şeydir; verinin yorumu başka bir şey.</p>
+<p>İkincisi, motivasyon hakkında. En olası açıklama ne kuantum ne de Satoshi. Hareketsiz cüzdanları kayıp mal ilan ettirmeye çalışan bir dava ve sahiplerin yanıtı eldeki en basit ve en eski yanıt oldu: coin’i hareket ettir ve anahtarın yaşadığını kanıtla.</p>
+<p>Üçüncüsü ve bu, bitcoin tutan herkes için pratik. Bu on altı ödül sizin de yapabileceğiniz bir şey yaptı ve ağda hiçbir değişiklik gerektirmiyor: adresleri yeniden kullanmayın ve uzun vadeli varlıklarınızı, harcamadan önce açık anahtarı ortaya çıkarmayan bir adres türünde tutun.</p>
+<p>Gerçek kuantum sonrası geçiş hâlâ yıllar uzakta ve ağ mutabakatı gerektiriyor. Kapıdan ev numarasını kaldırmak ise bugün yapabileceğiniz bir şey.</p>
+<h3>Editör notu</h3>
+<p>Olay ayrıntıları, coin sayısı, hareketsizlik süresi, Patoshi örüntüsü ve adres türleri, uzman yayın organlarının aktardığı şekliyle Galaxy Research’ten alıntıdır.</p>
+<p>Adres sayısı, değiştirilmiş dava dilekçesinin sunulma tarihi ve 3 Aralık’ta harcama yapan adres sayısı dahil New York davasının ayrıntıları aynı haberlerden gelmektedir. Mahkeme dosyalarını bağımsız olarak incelemedik.</p>
+<p>2 Aralık uyarısı ve piyasa rakamları basın haberlerinden alıntıdır. Gün içi dip seviyesi farklı yayın organlarınca farklı bildirilmektedir ve canlı rakamlar hızla değişir.</p>
+<p>BIP-360 ve BIP-361’in durumu ile NIST takvimi, bitcoin ve kuantum bilişim üzerine önceki raporumuz için incelediğimiz aynı kaynaklardan gelmektedir. Hiçbir öneri onaylanmadı veya etkinleştirilmedi.</p>
+<p>P2PK’dan P2WSH’ye geçişin ne anlama geldiğine ve sınırlarına dair yorum Ditoman’ın kendi analizidir.</p>
+<p>Kapak görseli sanatsal bir yorumdur; belgesel fotoğraf değildir.</p>
+<p>Bu bir rapor ve analizdir; yatırım tavsiyesi değildir.</p>
+<h3>Devamını oku</h3><ul><li><a href="bitcoin-quantum-computing-threat.en.html">Kuantum Bilişim Bitcoin’i Kırabilir mi?</a></li><li><a href="iran-crypto-sanctions-pressure.tr.html">İran’ın Kripto Yaptırımları</a></li><li><a href="world-crosses-2c-iran-water.tr.html">Dünya 2°C Eşiğini Aştı</a></li><li><a href="learn.tr.html">Para ve Kriptoyu Öğrenin</a></li></ul>
+<h3>Kaynaklar</h3><ul class="sources"><li><a href="https://crypto.news/bitcoin-dormancy-record-800-btc/" target="_blank" rel="noopener">crypto.news: 17 yıl sonra 800 BTC hareket edince bitcoin hareketsizlik rekoru kırıldı (Galaxy Research)</a></li><li><a href="https://www.digitaltoday.co.kr/en/view/135069/800-bitcoin-from-satoshi-era-move-after-17-years-amid-quantum-computing-fears" target="_blank" rel="noopener">Digital Today: Satoshi döneminden 800 bitcoin, kuantum bilişim endişeleri arasında 17 yıl sonra hareket etti</a></li><li><a href="https://cryptobriefing.com/bitcoin-slides-nsa-quantum-warning/" target="_blank" rel="noopener">Crypto Briefing: NSA’in kuantum uyarısı ve Satoshi dönemi cüzdan hareketleri satışı tetikleyince bitcoin geriledi</a></li><li><a href="https://finance.yahoo.com/markets/crypto/articles/satoshi-era-bitcoin-stirs-oldest-180454537.html" target="_blank" rel="noopener">Yahoo Finance: Satoshi dönemi bitcoin kıpırdadı, en eski hareketsiz coin’ler ilk kez hareket etti</a></li><li><a href="https://thecurrencyanalytics.com/bitcoin/800-bitcoin-moves-after-17-years-312070" target="_blank" rel="noopener">The Currency Analytics: Erken dönem 800 bitcoin 17 yıl sonra hareket etti</a></li><li><a href="https://bips.dev/360/" target="_blank" rel="noopener">BIP-360: Pay-to-Merkle-Root (P2MR), önerinin resmi metni</a></li><li><a href="https://bitcoinmagazine.com/news/bitcoin-developers-propose-quantum-plan" target="_blank" rel="noopener">Bitcoin Magazine: Kuantum sonrası geçiş için BIP-361 önerisi</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" target="_blank" rel="noopener">NIST IR 8547: Kuantum Sonrası Kriptografi Standartlarına Geçiş</a></li><li><a href="https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf" target="_blank" rel="noopener">Google Quantum AI: Eliptik Eğri Kripto Paralarını Kuantum Zafiyetlerine Karşı Güvence Altına Almak</a></li><li><a href="https://github.com/bitcoin/bips" target="_blank" rel="noopener">Bitcoin İyileştirme Önerileri (BIP) resmi deposu</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Son gözden geçirme: 4 Aralık 2026. Olay ve dava ayrıntıları, basın haberleri aracılığıyla Galaxy Research’ten alıntıdır; mahkeme dosyalarını kendimiz incelemedik. P2PK’dan P2WSH’ye geçişin yorumu Ditoman’ın kendi analizidir. Bu, yatırım tavsiyesi değildir.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Takipte kal</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Telegram'da katıl</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.tr.html">Ana sayfa</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="Etiketler" data-en-label="Etiketler"><span class="tg-h"><span class="i-en" lang="en">Etiketler</span></span><a class="i-en" lang="en" href="posts.en.html?q=Artificial%20intelligence">Yapay zekâ</a><a class="i-en" lang="en" href="posts.en.html?q=Europe">Avrupa</a><a class="i-en" lang="en" href="posts.en.html?q=Investing">Yatırım,</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Haberler"><a class="sn sn-newer" href="book-the-price-of-time.en.html"><span class="sn-t"><small><span lang="en">Daha yeni hikâye</span></small><b><span lang="en">Zamanın Fiyatı: On Ders</span></b></span></a><a class="sn sn-older" href="world-crosses-2c-iran-water.tr.html"><span class="sn-t"><small><span lang="en">Eski hikâye</span></small><b><span lang="en">Dünya 2°C eşiğini aştı</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">Medya</span></h3><a href="posts.en.html"><span class="i-en" lang="en">En yeni</span></a><a href="markets.en.html"><span class="i-en" lang="en">Ekonomi ve Piyasalar</span></a><a href="automotive.en.html"><span class="i-en" lang="en">Otomobil</span></a><a href="technology.en.html"><span class="i-en" lang="en">Bilim ve Teknoloji</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a><a href="culture.en.html"><span class="i-en" lang="en">Sanat ve kültür</span></a><a href="health.en.html"><span class="i-en" lang="en">Sağlık ve tıp</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Bilgi</span></h3><a href="learn.tr.html"><span class="i-en" lang="en">Öğren</span></a><a href="books.en.html"><span class="i-en" lang="en">Kütüphane</span></a><a href="iran.tr.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.tr.html"><span class="i-en" lang="en">Fiyatlar</span></a><a href="calendar.en.html"><span class="i-en" lang="en">Piyasa takvimi</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">İş dünyası</span></h3><a href="companies.en.html"><span class="i-en" lang="en">Şirket bankası</span></a><a href="navigator.en.html"><span class="i-en" lang="en">İzin rehberi</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Katılım</span></h3><a href="tmn.tr.html"><span class="i-en" lang="en">TMN tokenı</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Güven</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">Fotoğraf kaynakları</span></a><a href="about.en.html"><span class="i-en" lang="en">Ditoman hakkında</span></a><a href="editorial.en.html"><span class="i-en" lang="en">Yayın ilkeleri</span></a><a href="contact.en.html"><span class="i-en" lang="en">İletişim</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Kanallar</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261203a" defer></script>
+<script src="menu.js?v=20261203a" defer></script>
+<script src="share.js?v=20261203a" defer></script>
+<script src="i18n-tr.js?v=20261121a"></script>
+</body>
+</html>

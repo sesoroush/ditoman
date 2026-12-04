@@ -65,7 +65,9 @@ def run(lang, names):
 
     def tr(raw, where):
         t = norm(raw)
-        if not t or not LAT.search(t) or FA.search(t):
+        if t and FA.search(t):   # mixed Latin/Persian source-list lines: translated only when a translation exists, never reported missing
+            return D.get(t)
+        if not t or not LAT.search(t):
             return None
         out = lang_rules.apply(lang, t) or D.get(t) or shortened(t)
         if out is None:
