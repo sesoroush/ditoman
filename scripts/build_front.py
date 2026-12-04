@@ -1219,6 +1219,10 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 .au-plan li b { font-weight: 800; } .au-plan li span { grid-column: 1; font-size: 0.86rem; color: var(--ink2); }
 .au-plan li em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 0.72rem; color: #8b837a; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
 .au-note { font-size: 0.86rem; color: var(--ink2); margin: 0 0 6px; }
+.au-cat .fp-head { margin-bottom: 2px; }
+.au-cat .au-note { margin: 0 0 14px; }
+.au-more { margin-top: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.au-more a { padding: 12px 16px; font-size: 0.92rem; }
 @media (max-width: 960px) {
   .fp-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fp-q:nth-child(4) { border-inline-start: 0; } .fp-q:nth-child(n+4) { border-top: 1px solid var(--line); }
@@ -1343,7 +1347,29 @@ def credits_page(items):
 
 
 # ---------- stage B homepage (3 Dec 2026): banner, quick paths, cost of living, guides, cars ----------
-AUTO_STORIES = ["iran-vehicles.html", "ford-cologne-end-of-car-production.html", "china-iran-rail-trade-routes.html"]
+AUTO_STORIES = ["iran-car-import-rules-and-prices.html", "iran-vehicles.html", "ford-cologne-end-of-car-production.html",
+                "tesla-emag-german-engineering-robots.html", "china-iran-rail-trade-routes.html"]
+
+# The cars hub is organised the way a reader thinks about a car, not the way the industry files it:
+# the car is Iranian-built, imported, or old enough to be collected. Rules and market sit across all three.
+AUTO_CATS = [
+    ("ir", "خودروی ایرانی", "Iranian-built",
+     "تولید داخل، خودروسازان بورسی و تاریخ صنعتی که از پیکان شروع شد",
+     "Domestic production, the listed carmakers, and an industry that began with the Paykan",
+     ["iran-vehicles.html"],
+     [("iran-industry.html#map", "خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")]),
+    ("im", "خودروی وارداتی", "Imported",
+     "سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید",
+     "The three import routes, the conditions on each, and the world market they come from",
+     ["iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
+      "tesla-emag-german-engineering-robots.html"],
+     [("china-iran-rail-trade-routes.html", "مسیرهای تجاری و ترانزیت", "Trade routes and transit")]),
+    ("cl", "خودروی کلاسیک", "Classic",
+     "خودروی قدیمی به‌عنوان دارایی: ارزش‌گذاری، اصالت و نگهداری",
+     "The old car as an asset: valuation, provenance and upkeep",
+     [],
+     []),
+]
 
 
 def banner():
@@ -1462,36 +1488,70 @@ def auto_band(items):
 
 
 def automotive(items):
-    """The cars hub: what the site already has (reports, listed carmakers in Iran Navigator, transport), and what is planned."""
+    """The cars hub, in three categories a reader recognises (Iranian-built, imported, classic),
+    with rules and market running across all three, and an honest note on what is not open yet."""
     by = {x["u"]: x for x in items}
-    stories = "".join(card(by[u]) for u in AUTO_STORIES if u in by)
+
+    cats = ""
+    for key, fa, en, dfa, den, slugs, links in AUTO_CATS:
+        mine = [by[u] for u in slugs if u in by]
+        if mine:
+            inner = f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>'
+        else:
+            inner = f'<p class="au-note">{t("هنوز گزارشی در این دسته منتشر نشده است.", "No report is published in this category yet.")}</p>'
+        extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links)
+        extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
+        cats += f"""
+    <section class="fp-sec au-cat" id="{key}">
+      <div class="fp-head"><h2>{t(fa, en)}</h2></div>
+      <p class="au-note">{t(dfa, den)}</p>
+      {inner}{extra}
+    </section>"""
+
+    rules = [("سه مسیر واردات", "The three import routes",
+              "تجاری، خودروی سنگین کارکرده، و سهمیه‌ی ایرانیان مقیم خارج؛ قانون هرکدام جداست",
+              "Commercial, used heavy vehicles, and the quota for Iranians abroad: each under its own law"),
+             ("تعرفه و حقوق ورودی", "Tariffs and import duties",
+              "آخرین وضعیت اعلام‌شده، با تاریخ و با تفکیک اینکه نقل‌قول است یا مصوبه",
+              "The latest stated position, dated, and marked as a quotation or a resolution"),
+             ("سن خودرو و استاندارد", "Age limits and standards",
+              "سقف سن، حجم موتور، استاندارد آلایندگی و تأییدیه‌های لازم",
+              "Age caps, engine size, emissions standards and the approvals required")]
+    rules_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("به‌زودی", "soon")}</em></li>' for a, b, c, d in rules)
+
     plan = [("قیمت خودرو", "Car prices", "قیمت کارخانه، آگهی و معامله جدا، با شهر، تاریخ و منبع", "Factory, listed and traded prices kept apart, with city, date and source"),
             ("مشخصات و مقایسه", "Specs and comparison", "موتور، مصرف، ایمنی و گارانتی؛ داده‌ی سازنده جدا از آزمون مستقل", "Engine, consumption, safety and warranty; maker data kept apart from independent tests"),
-            ("واردات و مقررات", "Imports and rules", "ثبت سفارش، تعرفه، شماره‌گذاری؛ با منبع رسمی و تاریخ اجرا", "Orders, tariffs, registration; with the official source and start date"),
+            ("خودروی کلاسیک", "Classic cars", "ارزش‌گذاری، اصالت، قطعه و نگهداری؛ با معیار روشن", "Valuation, provenance, parts and upkeep, on a stated standard"),
             ("سوخت و هزینه‌ی نگهداری", "Fuel and running costs", "نرخ رسمی سوخت با تاریخ و ابزار هزینه‌ی سالانه", "Official fuel prices with dates, and an annual cost tool"),
             ("موتورسیکلت و خودروی سنگین", "Motorcycles and heavy vehicles", "همان استاندارد داده، جدا از خودروی سواری", "The same data standard, kept apart from cars")]
     plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
+
     body = f"""
     <section class="hub-hero" style="--dk:#C44B27">
-      <h1>{t("خودرو و موتورسیکلت", "Cars and motorcycles")}</h1>
-      <p>{t("صنعت، بازار و حمل‌ونقل؛ مرجع اطلاعاتی و تحلیلی، نه آگهی و نه توصیه‌ی خرید.", "Industry, market and transport: a reference and analysis, not listings or buying advice.")}</p>
-    </section>
-    <section class="fp-sec"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div><div class="fp-three">{stories}</div></section>
-    <section class="fp-sec au-links">
-      <a href="iran-industry.html#map"><b>{t("خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")}</b>
-        <span>{t("در ایران نویگیتر، با ارزش بازار و منبع", "In Iran Navigator, with market value and source")}</span></a>
-      <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
-        <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
-      <a href="prices.html"><b>{t("قیمت ارز و طلا", "Currency and gold prices")}</b>
-        <span>{t("برای سنجیدن قیمت خودرو در برابر تورم و ارز", "To weigh car prices against inflation and the currency")}</span></a>
-    </section>
+      <h1>{t("خودرو", "Cars")}</h1>
+      <p>{t("ایرانی، وارداتی و کلاسیک؛ به اضافه‌ی قوانین و بازار. مرجع اطلاعاتی و تحلیلی، نه آگهی و نه توصیه‌ی خرید.",
+            "Iranian-built, imported and classic, plus the rules and the market. A reference and analysis, not listings or buying advice.")}</p>
+    </section>{cats}
+    <section class="fp-sec au-rules au-plan"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
+      <p class="au-note">{t("هر مورد با تاریخ می‌آید، و روشن می‌کنیم که نقل‌قول مقام است یا متن مصوبه. متن رسمی فارسی ملاک است.",
+                           "Each item carries its date, and we say whether it is an official's statement or the text of a resolution. The official Persian text governs.")}</p>
+      <ul>{rules_html}</ul></section>
+    <section class="fp-sec au-rules"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
+      <p class="au-note">{t("دیتومان جدول قیمت روزانه منتشر نمی‌کند، چون منبع داده‌ی رسمی یا دارای مجوز برای قیمت لحظه‌ای ندارد. به‌جایش توضیح می‌دهد بازار چرا حرکت می‌کند.",
+                           "Ditoman does not publish a daily price table, because it has no official or licensed source for live prices. It explains why the market moves instead.")}</p>
+      <div class="au-links">
+        <a href="prices.html"><b>{t("قیمت ارز و طلا", "Currency and gold prices")}</b>
+          <span>{t("برای سنجیدن قیمت خودرو در برابر تورم و ارز", "To weigh car prices against inflation and the currency")}</span></a>
+        <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
+          <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
+      </div></section>
     <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
       <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد.",
                            "Each section opens only once its official or licensed data source, date and method are settled.")}</p>
       <ul>{plan_html}</ul></section>"""
-    return shell("automotive.html", "خودرو و موتورسیکلت | دیتومان", "Cars and motorcycles | Ditoman",
-                 "خودرو و موتورسیکلت در دیتومان: صنعت، بازار و حمل‌ونقل ایران با داده و منبع.", body, active="auto",
-                 desc_en="Cars and motorcycles on Ditoman: Iran's car industry, market and transport, with data and sources.")
+    return shell("automotive.html", "خودرو | دیتومان", "Cars | Ditoman",
+                 "خودرو در دیتومان: ایرانی، وارداتی و کلاسیک، به اضافه‌ی قوانین واردات و تحلیل بازار، با منبع و تاریخ.", body, active="auto",
+                 desc_en="Cars on Ditoman: Iranian-built, imported and classic, plus import rules and market analysis, with sources and dates.")
 
 
 # ---------- small topic hubs (3 Dec 2026): only reports and pages the site already has; they grow as reports are added ----------
