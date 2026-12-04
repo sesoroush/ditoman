@@ -1,0 +1,67 @@
+name: Search Console sitemap administration
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify permission or submit the news sitemap
+        type: choice
+        options:
+          - verify
+          - submit-news-sitemap
+        default: verify
+        required: true
+permissions: {}
+jobs:
+  sitemap:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install Google authentication library
+        run: python3 -m pip install --quiet google-auth requests
+      - name: Verify access or submit fixed news sitemap
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from urllib.parse import quote
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+
+          operation = os.environ["OPERATION"]
+          if operation not in {"verify", "submit-news-sitemap"}:
+              raise SystemExit("Unsupported operation")
+          key = os.environ.get("GSC_SERVICE_ACCOUNT")
+          if not key:
+              raise SystemExit("Search Console credential is not configured")
+          site = "https://ditoman.com/"
+          sitemap = site + "news-sitemap.xml"
+          root = "https://www.googleapis.com/webmasters/v3/sites/" + quote(site, safe="")
+          scope = "https://www.googleapis.com/auth/webmasters"
+          if operation == "verify":
+              scope += ".readonly"
+          credentials = service_account.Credentials.from_service_account_info(
+              json.loads(key), scopes=[scope])
+          with AuthorizedSession(credentials) as session:
+              response = session.get(root, timeout=30)
+              response.raise_for_status()
+              permission = response.json().get("permissionLevel", "unknown")
+              print("Search Console permission:", permission)
+              if operation == "verify":
+                  response = session.get(root + "/sitemaps", timeout=30)
+                  response.raise_for_status()
+                  print("News sitemap already registered:", any(
+                      item.get("path") == sitemap for item in response.json().get("sitemap", [])))
+              else:
+                  if permission not in {"siteFullUser", "siteOwner"}:
+                      raise SystemExit("Full permission required")
+                  target = root + "/sitemaps/" + quote(sitemap, safe="")
+                  response = session.put(target, timeout=30)
+                  response.raise_for_status()
+                  print("Google accepted the news sitemap submission.")
+                  response = session.get(target, timeout=30)
+                  response.raise_for_status()
+                  print("News sitemap registration verified:", response.json().get("path") == sitemap)
+          PY
