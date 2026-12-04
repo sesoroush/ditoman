@@ -233,7 +233,10 @@ def page(title, desc, path, body, image=None):
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
   {robots}
-  <link rel="icon" href="tmn-logo-256.png" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="canonical" href="{BASE}{path}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ditoman" />

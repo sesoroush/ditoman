@@ -588,8 +588,46 @@ MENU_BTN = ('<button class="menu-btn" id="menuBtn" type="button" aria-expanded="
             '<span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button>')
 
 
+BRAND_SIZES = json.loads((ROOT / "brand" / "web" / "sizes.json").read_text(encoding="utf-8")) if (ROOT / "brand" / "web" / "sizes.json").exists() else {}
+
+
+HEADER_THEME = "dark"   # "dark": black header, white-letter logo (the approved look); "light": white header, black-letter logo
+
+
+def logo_img(lang, kind="wordmark", cls="brand-wm", reverse=True):
+    """One logo picture from the brand bank (Final Visual Identity V2.0, 4 Dec 2026). reverse=True is the version with white
+    letters, for the black footer and black header; False is the approved black-letter logo (white or cream backgrounds).
+    lang is "fa" or "en" (every other language shows the Latin logo)."""
+    name = f"ditoman-{lang}-{kind}" + ("-reversed" if reverse else "")
+    if name not in BRAND_SIZES:
+        return ""
+    sizes = BRAND_SIZES[name]
+    hs = sorted(int(h) for h in sizes)
+    base = hs[0]
+    srcset = ", ".join(f"brand/web/{name}-h{h}.webp {i + 1}x" for i, h in enumerate(hs))
+    alt = "دیتومان" if lang == "fa" else "Ditoman"
+    return (f'<img class="{cls} {cls}-{lang}" src="brand/web/{name}-h{hs[1] if len(hs) > 1 else base}.webp" srcset="{srcset}" '
+            f'width="{sizes[str(base)][0]}" height="{base}" alt="{alt}" />')
+
+
+def brand_link(href="index.html"):
+    rev = HEADER_THEME == "dark"
+    return (f'<a class="brand" href="{href}" aria-label="Ditoman | دیتومان">{logo_img("fa", reverse=rev)}{logo_img("en", reverse=rev)}</a>')
+
+
+# tab icon (the D mark reads at 16-48 px; the emblem's thin neon lines do not), home-screen icon and manifest (the emblem)
+ICON_LINKS = ('<link rel="icon" href="favicon.ico" sizes="48x48" />\n<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />\n'
+              '<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />\n<link rel="apple-touch-icon" href="apple-touch-icon.png" />\n'
+              '<link rel="manifest" href="site.webmanifest" />')
+BRAND_RE = re.compile(r'<a class="brand"[^>]*>.*?</a>', re.S)
+
+
 def header_fix(header, active=None):
     """Any page header -> the one site menu, full-screen menu and menu button."""
+    def brand(m):
+        href = re.search(r'href="([^"]*)"', m.group(0))
+        return brand_link(href.group(1) if href else "index.html")
+    header = BRAND_RE.sub(brand, header, count=1)
     header = re.sub(r'<div class="nav-links">(.*?)</div>', r'<nav class="nav-links">\1</nav>', header, count=1, flags=re.S)
     header = re.sub(r'(<nav class="nav-links"[^>]*>).*?(\s*</nav>)', lambda m: m.group(1) + "\n" + nav_links(active) + m.group(2), header, count=1, flags=re.S)
     header = re.sub(r'<a class="nav-cta"[^>]*>.*?</a>\s*', "", header, flags=re.S)
@@ -872,7 +910,7 @@ def footer_o():
     html_cols = "".join(f'<div class="fo-col"><h3>{t(*h)}</h3>{"".join(items)}</div>' for h, items in cols)
     return f"""<footer class="fo">
     <div class="fo-in">
-      <div class="fo-top"><span class="fo-brand" translate="no"><!--i18n:keep-->DITOMAN<!--/i18n:keep--></span>
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان">{logo_img("fa", cls="fo-wm")}{logo_img("en", cls="fo-wm")}</a>
       <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
       <div class="fo-cols">{html_cols}</div>
       <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>

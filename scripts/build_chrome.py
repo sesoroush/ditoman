@@ -28,7 +28,7 @@ import build_tags as TG  # noqa: E402
 import headings as HD  # noqa: E402
 TAGMAP = {}
 
-VERSION = "20261203c"
+VERSION = "20261204a"
 JS_VERSION = "20261203a"
 START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
 LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
@@ -188,6 +188,9 @@ def fix(path, desk):
         s = re.sub(r"<footer(?: class=\"fo\")?>.*?</footer>", lambda m: F.footer_o(), s, count=1, flags=re.S)
     s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), act), s, count=1, flags=re.S)
     s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)   # every page fetches the current skin
+    if F.HEADER_THEME == "light":   # white header, black-letter logo (option B of 4 Dec 2026)
+        s = re.sub(r"<body(?![^>]*data-hd)([^>]*)>", r'<body\1 data-hd="light">', s, count=1)
+    s = re.sub(r'<link rel="icon" href="tmn-logo-256\.png"\s*/>', F.ICON_LINKS, s)   # tab icon: the D mark; phones: the emblem
     s = re.sub(r"search\.js\?v=[\w.]+", f"search.js?v={JS_VERSION}", s)   # search.js loads ticker.js
     # Every Persian page says it reads right to left (screen readers, search engines, the order of the
     # footer columns and the start of the scrolling menu). English twins and other languages set their own.

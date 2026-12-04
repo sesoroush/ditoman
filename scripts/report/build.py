@@ -134,7 +134,7 @@ h1 i {{ color:{T["accent"]}; font-weight:700; }}
 <div class="page">
   <div class="mast">
     <div class="tag" dir="ltr">MARKETS · {data.get("edition","DAILY")}</div>
-    <div class="brand"><img src="data:image/png;base64,{b64(ROOT/"ditoman-logo.png")}"><b>DITOMAN</b></div>
+    <div class="brand"><img src="data:image/png;base64,{b64(ROOT/"brand"/"archive"/"ditoman-logo-old-teal-emblem.png")}"><b>DITOMAN</b></div>
   </div>
   <div class="rule2"></div>
   <div class="dateline"><span class="fa">{fa_date} · {data["time_fa"]}</span>

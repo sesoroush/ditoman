@@ -358,3 +358,45 @@ body:not(#_) .tg a { display: inline-flex; align-items: center; min-height: 34px
   color: #192B78 !important; font-size: 0.86rem; font-weight: 500; text-decoration: none !important; }
 body:not(#_) .tg a:hover { border-color: #192B78; }
 html:not([data-lang="en"]) .tg a.i-en, html[data-lang="en"] .tg a.i-fa { display: none !important; }
+
+/* ---------- logo (Final Visual Identity V2.0, 4 Dec 2026) ----------
+   The header and footer show the new logo picture (brand/web, white letters on the black bar) instead of the old emblem
+   plus typed name. Persian pages in Persian mode show the Persian logo; every other page and language shows the Latin one.
+   Specificity is raised on purpose: earlier skins style header .brand img and the typed names with !important. */
+body:not(#_):not(#_) header .nav a.brand { display: flex !important; align-items: center; justify-content: center; gap: 0 !important; height: 78px !important; margin: 0 !important; direction: ltr; grid-template-areas: none !important; grid-template-columns: none !important; }
+body:not(#_):not(#_) header .nav a.brand img.brand-wm { display: none !important; width: auto !important; height: 36px !important; max-width: none; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; margin: 0; grid-area: auto !important; }
+body:not(#_):not(#_) header .nav a.brand img.brand-wm-en { display: block !important; }
+body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 42px !important; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { display: block !important; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) header .nav a.brand img.brand-wm-en { display: none !important; }
+body:not(#_):not(#_) footer .fo-logo { display: inline-flex; align-items: center; direction: ltr; }
+body:not(#_):not(#_) footer .fo-logo img.fo-wm { display: none; width: auto; height: 36px; max-width: none; }
+body:not(#_):not(#_) footer .fo-logo img.fo-wm-en { display: block; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.fo-wm-fa { display: block; }
+html[lang="fa"]:not([data-lang="en"]) body:not(#_):not(#_) footer .fo-logo img.fo-wm-en { display: none; }
+@media (max-width: 700px) {
+  body:not(#_):not(#_) header .nav a.brand { height: 60px !important; }
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 28px !important; }
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 33px !important; }
+  body:not(#_):not(#_) footer .fo-logo img.fo-wm { height: 30px; }
+}
+
+@media (max-width: 380px) {
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 23px !important; }
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 28px !important; }
+}
+@media (max-width: 340px) {
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm { height: 21px !important; }
+  body:not(#_):not(#_) header .nav a.brand img.brand-wm-fa { height: 26px !important; }
+  body:not(#_):not(#_) header .container.nav { column-gap: 4px; }
+}
+/* ---------- header option B: white header, black-letter logo (body[data-hd="light"]; off unless build_front.HEADER_THEME = "light") ----------
+   Same layout, same sizes, same saffron line under the bar; only the colours turn. */
+body[data-hd="light"]:not(#_):not(#_) header { background: #fff !important; color: #090909; }
+body[data-hd="light"]:not(#_):not(#_) header .nav-links { border-top-color: rgba(9, 9, 9, 0.12) !important; }
+body[data-hd="light"]:not(#_):not(#_) header .nav-links a { color: #2b2b2b !important; }
+body[data-hd="light"]:not(#_):not(#_) header .nav-links a:hover { color: #090909 !important; }
+body[data-hd="light"]:not(#_):not(#_) header .nav-links a.active { color: #090909 !important; box-shadow: inset 0 -2px 0 #FFD000 !important; }
+body[data-hd="light"]:not(#_):not(#_) header .search-btn, body[data-hd="light"]:not(#_):not(#_) header .lang-btn, body[data-hd="light"]:not(#_):not(#_) header .menu-btn { color: #090909 !important; border-color: rgba(9, 9, 9, 0.3) !important; }
+body[data-hd="light"]:not(#_):not(#_) header .menu-btn i { background: #090909 !important; }
+body[data-hd="light"]:not(#_):not(#_) header .menu-word, body[data-hd="light"]:not(#_):not(#_) header svg { color: #090909 !important; }

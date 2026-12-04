@@ -24,7 +24,7 @@ ORG = {
     "name": "Ditoman",
     "alternateName": ["دیتومان", "DiToman", "Ditoman TMN"],
     "url": BASE,
-    "logo": {"@type": "ImageObject", "url": BASE + "tmn-logo-512.png", "width": 512, "height": 512},
+    "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png", "width": 512, "height": 512},
     "foundingDate": "2022",
     "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
     "sameAs": ["https://www.instagram.com/ditoman.tmn/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
@@ -326,7 +326,7 @@ def process(path):
         if marker not in bare:
             tags.append(tag)
     want('rel="canonical"', f'<link rel="canonical" href="{url}" />')
-    want('rel="icon"', '<link rel="icon" href="tmn-logo-256.png" />')
+    want('rel="icon"', '<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />')
     want('og:type', f'<meta property="og:type" content="{"article" if is_article else "website"}" />')
     want('og:site_name', '<meta property="og:site_name" content="Ditoman" />')
     want('og:title', f'<meta property="og:title" content="{e(title)}" />')

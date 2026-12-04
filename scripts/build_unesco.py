@@ -19,7 +19,7 @@ DATA = json.loads((ROOT / "data" / "iran" / "unesco.json").read_text(encoding="u
 SRC = ROOT / "assets" / "brand-src" / "unesco"
 OUT = ROOT / "iran" / "tourism" / "unesco"
 PICK = json.loads((ROOT / "data" / "iran" / "unesco_pick.json").read_text()) if (ROOT / "data" / "iran" / "unesco_pick.json").exists() else {}
-LOGO = Image.open(ROOT / "ditoman-logo.png").convert("RGBA")
+LOGO = Image.open(ROOT / "brand" / "archive" / "ditoman-logo-old-teal-emblem.png").convert("RGBA")
 FONT = ROOT / "scripts" / "report" / "fonts" / "BricolageGrotesque.ttf"
 FA_FONT = ROOT / "fonts" / "iranyekanx" / "IRANYekanXFaNum-Bold.woff2"
 
