@@ -250,6 +250,22 @@ def cover(x, cls="", eager=False, kind="std"):
                 else f'src="{esc(path)}"')
     # the lead loads its Persian picture at once; the English one waits until shown, so the browser fetches one cover
     other = ' loading="lazy"' if eager else load_attr
+    if kind == "lead":
+        # Lead frame (manager and ChatGPT, 4 Dec 2026, Issue #11): a report may bring its own horizontal picture for the site,
+        # social/<folder>/site-16x9.webp (and en-site-16x9.webp), which fills the frame. Otherwise the square cover is shown
+        # whole, and the space beside it is filled with a soft blur of the same picture, so no empty bands and no cut text.
+        folder = x["i"].rsplit("/", 1)[0]
+        wide_fa, wide_en = f"{folder}/site-16x9.webp", f"{folder}/en-site-16x9.webp"
+        if (ROOT / wide_fa).exists():
+            wen = wide_en if (ROOT / wide_en).exists() else wide_fa
+            return (f'<img class="i-fa is-wide {cls}" lang="fa" src="{esc(wide_fa)}" alt="{esc(x["f"])}" width="1600" height="900"{load_attr} />'
+                    f'<img class="i-en is-wide {cls}" lang="en" src="{esc(wen)}" alt="{esc(x["t"])}" width="1600" height="900"{other} />')
+        fill = _small(x["i"]) or x["i"]
+        fill_en = _small(en) or en
+        return (f'<span class="cv-fill i-fa" lang="fa" aria-hidden="true" style="background-image:url(\'{esc(fill)}\')"></span>'
+                f'<span class="cv-fill i-en" lang="en" aria-hidden="true" style="background-image:url(\'{esc(fill_en)}\')"></span>'
+                f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
+                f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
     return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
             f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
 
@@ -1284,6 +1300,9 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 .ld-img { position: relative; display: block; aspect-ratio: 3 / 2; background: #F5EBE1; overflow: hidden; }
 .ld-img img { width: 100%; height: 100% !important; object-fit: contain; }
 .ld-img.is-ph img { object-fit: cover; }
+.ld-img img { position: relative; z-index: 1; } .ld-img .fp-kind { z-index: 2; }
+.ld-img img.is-wide { object-fit: cover; }
+.ld-img .cv-fill { position: absolute; inset: -24px; z-index: 0; background-size: cover; background-position: center; filter: blur(22px) saturate(1.05); transform: scale(1.1); }
 .ld-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
 .ld-kick { font-size: 0.74rem; font-weight: 800; color: #8a6d00; letter-spacing: 0.04em; }
 .ld-t { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 900; line-height: 1.5; }
