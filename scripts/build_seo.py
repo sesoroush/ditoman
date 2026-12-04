@@ -204,6 +204,9 @@ def page_lang(name):
     return m.group(1) if m else "fa"
 
 
+OG_LOCALE = {"fa": "fa_IR", "en": "en_US", "ar": "ar_AR", "zh": "zh_CN", "tr": "tr_TR", "ru": "ru_RU", "pt": "pt_PT", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
+
+
 LANGS_RE = r"\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html$"
 
 
@@ -328,6 +331,8 @@ def process(path):
     want('rel="canonical"', f'<link rel="canonical" href="{url}" />')
     want('rel="icon"', '<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />')
     want('og:type', f'<meta property="og:type" content="{"article" if is_article else "website"}" />')
+    # the page language for share previews; kept here because this block is rewritten on every build (4 Dec 2026)
+    want('og:locale', f'<meta property="og:locale" content="{OG_LOCALE[page_lang(name)]}" />')
     want('og:site_name', '<meta property="og:site_name" content="Ditoman" />')
     want('og:title', f'<meta property="og:title" content="{e(title)}" />')
     want('og:description', f'<meta property="og:description" content="{e(desc)}" />')
