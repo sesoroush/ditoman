@@ -402,3 +402,6 @@ html[data-site-lang] body[data-sk="a"] .hero .subtitle[lang] { line-height: 1.6;
 
 /* long numbers in definition lists (TMN supply) wrap at 320 px instead of widening the page (4 Dec 2026, Issue #11) */
 main dd { overflow-wrap: anywhere; min-width: 0; }
+/* a single long word (German compounds) never widens the page at 320 px: it breaks only when it cannot fit (4 Dec 2026, Issue #11) */
+main h1, main h2, main h3 { overflow-wrap: break-word; }
+.wrap.supply > div { min-width: 0; }

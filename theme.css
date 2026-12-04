@@ -1956,6 +1956,9 @@ html[data-site-lang] body[data-sk="a"] .hero .subtitle[lang] { line-height: 1.6;
 
 /* long numbers in definition lists (TMN supply) wrap at 320 px instead of widening the page (4 Dec 2026, Issue #11) */
 main dd { overflow-wrap: anywhere; min-width: 0; }
+/* a single long word (German compounds) never widens the page at 320 px: it breaks only when it cannot fit (4 Dec 2026, Issue #11) */
+main h1, main h2, main h3 { overflow-wrap: break-word; }
+.wrap.supply > div { min-width: 0; }
 
 /* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */
 @property --sk1 { syntax: "<color>"; inherits: false; initial-value: #000; }
@@ -2006,4 +2009,5 @@ body[data-sk] .ng-group h2[data-sh],body[data-sk] .ng-group h2[data-sh] *{color:
 body[data-sk="a"] .concept h2[data-sh]{color: #192B78 !important;}
 body[data-sk="a"] .card h2[data-sh],body[data-sk="a"] .quiz-item h2[data-sh]{color: #090909 !important;}
 body[data-sk] .readguide h2[data-sh] [lang="fa"]{color: #192B78 !important;}
+main h2[data-sh]{overflow-wrap: break-word;}
 /* sh:end */
