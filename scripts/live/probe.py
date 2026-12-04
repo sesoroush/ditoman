@@ -113,13 +113,29 @@ DESKS = {
                 "nasa", "study", "medicine", "health", "climate", "satellite"],
     "energy": ["انرژی", "برق", "نفت", "گاز", "خورشیدی", "باتری", "energy", "electricity", "solar", "battery", "oil", "gas", "nuclear", "hydrogen"],
 }
-OUT_OF_SCOPE = ["فوتبال", "لیگ", "قتل", "تصادف", "دستگیر", "سریال", "بازیگر", "انتخابات", "مجلس", "نماینده", "سپاه", "حمله", "جنگ",
-                "football", "soccer", "murder", "celebrity", "election", "campaign", "senator", "war", "attack", "shooting"]
+# Manager's standing rule (4 Dec 2026, EDITORIAL_RULES "no political content"): Ditoman does not cover politics.
+# Anything about politics, the government, the state, the religious establishment, opposition or regime change, any named
+# politician or official, or a country's political or legal positions is dropped, whatever its score. Also off-topic: crime,
+# accidents, war and security, sport, celebrity.
+POLITICS = ["سیاسی", "سیاست", "دولت", "حاکمیت", "نظام", "رهبر", "رهبری", "ولایت", "روحانی", "روحانیت", "مرجع تقلید", "امام جمعه",
+            "حوزه علمیه", "مجلس", "نماینده", "انتخابات", "رئیس جمهور", "رئیس‌جمهور", "وزیر", "سخنگو", "دادگاه", "حکم", "اعدام",
+            "زندان", "بازداشت", "اعتراض", "تجمع", "براندازی", "اپوزیسیون", "رژیم", "تحریم‌های", "مذاکرات", "دیپلماسی", "سفیر",
+            "سپاه", "بسیج", "ارتش", "نظامی", "موشک", "پهپاد", "حمله", "جنگ", "اسرائیل", "حماس", "حزب‌الله", "حزب الله", "ترامپ",
+            "نتانیاهو", "پوتین", "طالبان", "داعش", "قانون اساسی", "حقوق بشر", "حجاب",
+            "politic", "government", "regime", "parliament", "election", "president", "minister", "senator", "congress", "supreme leader",
+            "ayatollah", "cleric", "khamenei", "opposition", "protest", "sanction talks", "diplomat", "embassy", "ambassador", "court ruling",
+            "lawsuit", "prison", "arrest", "execution", "human rights", "military", "missile", "drone strike", "war", "attack", "airstrike",
+            "israel", "hamas", "hezbollah", "trump", "netanyahu", "putin", "taliban", "irgc", "hijab"]
+OUT_OF_SCOPE = POLITICS + ["فوتبال", "لیگ", "قتل", "تصادف", "سریال", "بازیگر", "football", "soccer", "murder", "celebrity", "shooting"]
 IRAN = ["ایران", "تهران", "iran", "iranian", "tehran"]
 
 def desk_of(item):
     t = " " + (item["title"] + " " + item["summary"]).translate(FA_NORM).lower() + " "
-    if any(k in t for k in OUT_OF_SCOPE):
+    if any(k.translate(FA_NORM).lower() in t for k in POLITICS):
+        item["dropped"] = "politics"
+        return None, 0
+    if any(k.translate(FA_NORM).lower() in t for k in OUT_OF_SCOPE):
+        item["dropped"] = "off-topic"
         return None, 0
     hits = {d: sum(1 for k in ks if k.translate(FA_NORM).lower() in t) for d, ks in DESKS.items()}
     best = max(hits, key=hits.get)
@@ -214,7 +230,8 @@ def main():
         kept.sort(key=lambda c: -c["score"])
         rounds.append({"at": t.isoformat(timespec="minutes"), "new": len(new), "in_scope": len(kept),
                        "by_desk": {d: sum(1 for c in kept if c["item"]["desk"] == d) for d in DESKS},
-                       "dropped_out_of_scope": len(new) - len(kept)})
+                       "dropped_out_of_scope": len(new) - len(kept),
+                       "dropped_politics": sum(1 for c in new if c["item"].get("dropped") == "politics")})
         # at most one pick per hour: the best in-scope item seen since the hour started
         if hour_start is None or (t - hour_start).total_seconds() >= 3600:
             if hour_pick:
@@ -254,6 +271,7 @@ def main():
           "|---|---|---|---|" + "---|" * len(DESKS)]
     for r in rounds:
         L.append(f"| {r['at'][11:16]} | {r['new']} | {r['in_scope']} | {r['dropped_out_of_scope']} | " + " | ".join(str(r["by_desk"][d]) for d in DESKS) + " |")
+    L += ["", f"Dropped as political (manager's rule, EDITORIAL_RULES): {sum(r['dropped_politics'] for r in rounds)} items.", ""]
     L += ["", f"De-duplication: {len(clusters)} distinct stories; {dup_total} duplicates merged; {multi} stories carried by more than one source.", "",
           "### One pick per hour (simple rules, no AI)", ""]
     for p in report["picks_one_per_hour"]:
