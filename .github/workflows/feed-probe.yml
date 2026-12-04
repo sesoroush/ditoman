@@ -9,19 +9,19 @@ jobs:
         run: |
           set +e
           feeds="
-          https://www.asriran.com/fa/rss/allnews
-          https://www.asriran.com/fa/rss/1
-          https://tejaratnews.com/feed
-          https://www.khabaronline.ir/rss
-          https://www.khabaronline.ir/service/Economy/rss
-          https://www.eghtesadonline.com/rss
-          https://donya-e-eqtesad.com/fa/rss
-          https://ecoiran.com/fa/rss
-          https://asretejarat.ir/feed
-          https://www.isna.ir/rss
-          https://www.mehrnews.com/rss
-          https://www.tasnimnews.com/fa/rss/feed/0/8/0/
-          https://www.irna.ir/rss
+          https://ecoiran.com/rss
+          https://ecoiran.com/fa/rss/allnews
+          https://ecoiran.com/fa/feeds/?p=y
+          https://www.ecoiran.com/fa/rss/allnews
+          https://asretejarat.ir/rss
+          http://asretejarat.ir/feed
+          https://www.asretejarat.ir/feed
+          https://asretejarat.news/feed
+          https://www.khabaronline.ir/rss/tp/27
+          https://www.asriran.com/fa/rss/5
+          https://tejaratnews.com/category/economy/feed
+          https://donya-e-eqtesad.com/fa/rss/5
+          https://www.eghtesadonline.com/fa/rss/6
           "
           for u in $feeds; do
             out=$(curl -sS -L --max-time 25 -o /tmp/f.xml -w '%{http_code} %{size_download} %{content_type}' "$u" 2>/tmp/err)
