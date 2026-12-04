@@ -1,0 +1,20 @@
+name: Enforce HTTPS on GitHub Pages (one-off)
+# Manager's order, 4 Dec 2026 (Issue #11): turn on "Enforce HTTPS" for ditoman.com. Runs only on the claude/pages-https
+# branch. Reads the Pages settings, sets https_enforced=true if it is off, and reads them back.
+on:
+  push:
+    branches: [claude/pages-https]
+permissions:
+  pages: write
+  contents: read
+jobs:
+  https:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/pages --jq '{cname, https_enforced, status, https_certificate: .https_certificate.state}' || true
+          gh api -X PUT repos/${{ github.repository }}/pages -F https_enforced=true && echo "PUT ok" || echo "PUT refused (owner-only setting)"
+          gh api repos/${{ github.repository }}/pages --jq '{cname, https_enforced, status, https_certificate: .https_certificate.state}' || true
+          curl -sI http://ditoman.com/ | head -3
