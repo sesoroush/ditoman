@@ -8,17 +8,9 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          echo "=== digikala redirect"
-          curl -sS -m 25 -A "$UA" -D - -o /tmp/b "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC" | head -20; cat /tmp/b; echo
-          echo "=== digikala -L search"
-          curl -sSL -m 25 -A "$UA" -c /tmp/cj -b /tmp/cj -o /tmp/b -w "code=%{http_code} size=%{size_download} url=%{url_effective}\n" "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC"; head -c 1500 /tmp/b; echo
-          echo "=== digikala v2 product"
-          curl -sSL -m 25 -A "$UA" -c /tmp/cj -b /tmp/cj -o /tmp/b -w "code=%{http_code} size=%{size_download}\n" "https://api.digikala.com/v2/product/2716063/"; head -c 1500 /tmp/b; echo
-          echo "=== snapp market api hints"
-          curl -sS -m 25 -A "$UA" https://snapp.market/ | grep -oE 'https?://[a-zA-Z0-9.-]*snapp[a-zA-Z0-9./_-]*' | sort -u | head -30
-          echo "=== okala api hints"
-          curl -sS -m 25 -A "$UA" https://www.okala.com/ | grep -oE 'https?://[a-zA-Z0-9.-]*okala[a-zA-Z0-9./_-]*' | sort -u | head -30
-          curl -sS -m 25 -A "$UA" https://www.okala.com/ | grep -oE '/_next/static/[^"]*\.js' | sort -u | head -8 > /tmp/js
-          for j in $(cat /tmp/js); do curl -sS -m 20 -A "$UA" "https://www.okala.com$j" | grep -oE '"/api/[A-Za-z0-9/_{}.-]*"|apigateway[^"]{0,80}' | sort -u | head -15; done
-          echo "=== eghtesadnews meydan"
-          curl -sS -m 25 -A "$UA" "https://www.eghtesadnews.com/" | grep -oE 'href="[^"]*(%D9%85%DB%8C%D8%A7%D8%AF%DB%8C%D9%86|meydan)[^"]*"' | head -5
+          dk() { curl -sSL -m 25 -A "$UA" -H "Accept: application/json" -c /tmp/cj -b /tmp/cj -o /tmp/b -w "code=%{http_code} size=%{size_download}\n" "$1"; head -c 900 /tmp/b | tr '\n' ' '; echo; }
+          for u in "https://api.digikala.com/v1/search/?q=%D8%A8%D8%B1%D9%86%D8%AC&page=1" "https://api.digikala.com/v1/product/2716063/" "https://api.digikala.com/v2/search/?q=%D8%A8%D8%B1%D9%86%D8%AC" "https://api.digikala.com/v1/categories/rice/search/?page=1" "https://www.digikala.com/search/?q=%D8%A8%D8%B1%D9%86%D8%AC"; do echo "=== $u"; dk "$u"; done
+          echo "=== snapp js api hosts"
+          for j in main-0.a3771f7bc50a38f8.js main-2.2b997ea770452548.js; do curl -sS -m 25 -A "$UA" "https://static.snapp.express/renaissance/ui/dee8c476/js/$j" | grep -oE 'https?://[a-zA-Z0-9.-]+(snapp|express)[a-zA-Z0-9./_-]*|"/(mart|api|search|vendor)[a-zA-Z0-9/_{}.-]*"' | sort -u | head -40; done
+          echo "=== okala html api"
+          curl -sS -m 25 -A "$UA" https://www.okala.com/ > /tmp/o; grep -oE 'https?://[a-zA-Z0-9.-]+\.(com|ir)/[a-zA-Z0-9./_-]*' /tmp/o | sort -u | head -30; grep -oE 'src="[^"]*\.js"' /tmp/o | head -10
