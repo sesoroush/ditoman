@@ -75,9 +75,9 @@ html[data-lang="en"] .fp-dek { line-height: 1.6; }
 html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
 .fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
 .fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
-.fp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
 .fp-row:hover { background: rgba(87,217,199,0.08); }
-.fp-thumb { width: 112px; }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
 .fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -156,7 +156,7 @@ html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { t
 .fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
-.fp-duo-main .fp-img { border-radius: 12px; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
 .fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
 .fp-duo-main .fp-t { font-size: 1.1rem; }
 .fp-duo .fp-more { align-self: flex-end; }
@@ -291,7 +291,7 @@ body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weigh
 body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
 body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
 body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-body[data-fp="o"] .fp-thumb, body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
 /* tools */
 body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
 body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
@@ -334,7 +334,7 @@ body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
 body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
 body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
 body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
-body[data-fp="o"] .fp-duo-main .fp-img { border-radius: 3px; }
+body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
 body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
 body[data-fp="o"] .hub-hero p { color: #3b332c; }
 /* follow block above the footer */
@@ -384,19 +384,20 @@ html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] bo
   .fp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .fv { padding: 22px 16px 24px; } .fv-grid { grid-template-columns: minmax(0, 1fr); } .fv-tile:nth-child(n+2) { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
   .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
-  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; }
+  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
 }
 
-/* Universal Image Display Standard V1.0 (4 Dec 2026): ONE frame for every news picture. The picture is 16:9 and fills its frame
-   edge to edge: no empty bands, no stretching, and the size of a card never depends on the size of a file. A focal point
-   (data/editorial.json "focus", set per report as an inline object-position) keeps faces and subjects in view when a
-   frame of another shape (a thumbnail) crops the sides. Logos, charts, documents and book jackets are not news pictures and
-   do not use this class. */
-.dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; }
-.dm-frame img { display: block; width: 100% !important; height: 100% !important; aspect-ratio: 16 / 9; object-fit: cover !important; object-position: 50% 50%; border-radius: 0 !important; max-width: none; }
-.fp-hero-img { position: relative; display: block; }
+/* one frame for every news card (3:2). A photo fills the frame around its focus point; a designed cover is shown whole.
+   The lead photo and the photo on the article page are never cropped. */
+.fp-card .fp-img, .fv-img, .fp-wide-img { aspect-ratio: 3 / 2; overflow: hidden; background: #efe4d6; }
+.fp-card .fp-img img, .fv-img img, .fp-wide-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.fp-card .fp-img img.ph, .fv-img img.ph, .fp-wide-img img.ph { object-fit: cover; object-position: 50% 35%; }
+.fp-thumb img.ph { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.fp-hero-img img.ph { height: auto !important; object-fit: contain; }
+body[data-fp="o"] .fp-three .fp-card .fp-img { aspect-ratio: auto; } body[data-fp="o"] .fp-wide-img { aspect-ratio: auto; min-height: 100%; }
+.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
 .fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
-.fp-thumb .fp-kind, .ld-th .fp-kind, .fp-duo .fp-kind { display: none; }
+.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
 body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
 .fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
 .fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
@@ -558,9 +559,11 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 
 /* ---------- lead and editors' picks (final, 3 Dec 2026): one horizontal photo, the headline once, Reuters/FT proportions ---------- */
 .ld { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 28px; margin-bottom: 8px; }
-.ld-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
+.ld-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
 .ld-main:hover { border-color: var(--ob); } .ld-main:hover .ld-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.ld-img { align-self: center; }
+.ld-img { position: relative; display: block; aspect-ratio: 3 / 2; background: #F5EBE1; overflow: hidden; }
+.ld-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-img.is-ph img { object-fit: cover; }
 .ld-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
 .ld-kick { font-size: 0.74rem; font-weight: 800; color: #8a6d00; letter-spacing: 0.04em; }
 .ld-t { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 900; line-height: 1.5; }
@@ -571,20 +574,23 @@ html[data-lang="en"] .ld-t { line-height: 1.22; }
 html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .ld-picks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .ld-h { font-size: 0.8rem; font-weight: 800; color: var(--ob); padding: 10px 0 4px; }
-.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
+.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
 .ld-h + .ld-row { border-top: 0; }
 .ld-rt { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: flex-start; }
 .ld-rt b { font-size: 0.95rem; font-weight: 800; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ld-row:hover b { color: #8a6d00; }
-.ld-th { width: 112px; border-radius: 2px; }
+.ld-th { display: block; width: 84px; height: 64px; background: #F5EBE1; border-radius: 2px; overflow: hidden; }
+.ld-th img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-th.is-ph img { object-fit: cover; }
 .ld .fp-credit { position: absolute; bottom: 0; inset-inline-start: 0; }
 @media (max-width: 960px) {
   .ld { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ld-main { grid-template-columns: minmax(0, 1fr); }
+  .ld-img { aspect-ratio: 16 / 9; }
   .ld-body { padding: 14px 16px 16px; gap: 6px; }
   .ld-t { font-size: 1.25rem; }
   .ld-dek { -webkit-line-clamp: 2; font-size: 0.9rem; }
-  .ld-row { grid-template-columns: minmax(0, 1fr) 96px; padding: 8px 0; } .ld-th { width: 96px; }
+  .ld-row { grid-template-columns: minmax(0, 1fr) 72px; padding: 8px 0; } .ld-th { width: 72px; height: 54px; }
 }
 /* wide screens: less empty space at the sides (homepage and section pages) */
 @media (min-width: 1440px) {
@@ -762,7 +768,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
       <div class="ed-act"><a class="fp-cta" href="iran.fr.html"><span class="i-en" lang="en">Iran Navigator</span></a><a class="btn-ghost" href="https://ditoman.com/index.en.en.html"><span class="i-en" lang="en">Édition complète en anglais</span></a></div>
     </div>
   </section>
-  <section class="wrap ed-sec"><h2><span class="i-en" lang="en">Articles dans votre langue</span></h2><div class="ed-grid"><a class="fp-card fp-std" href="satoshi-era-bitcoin-awakens.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/satoshi-era-bitcoin-awakens/16x9-800.webp" srcset="editorial/satoshi-era-bitcoin-awakens/16x9-400.webp 400w, editorial/satoshi-era-bitcoin-awakens/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#F5A100;color:#101F22"><span class="i-en" lang="en">Vérification de l'info</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Un bitcoin de l’ère Satoshi se réveille<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="world-crosses-2c-iran-water.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/world-crosses-2c-iran-water/16x9-800.webp" srcset="editorial/world-crosses-2c-iran-water/16x9-400.webp 400w, editorial/world-crosses-2c-iran-water/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#F5A100;color:#101F22"><span class="i-en" lang="en">Vérification de l'info</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Le monde a franchi les 2 °C<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="fusion-l-h-transition-solved.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/fusion-l-h-transition-solved/16x9-800.webp" srcset="editorial/fusion-l-h-transition-solved/16x9-400.webp 400w, editorial/fusion-l-h-transition-solved/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Sciences et technologies</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Le mystère de la fusion résolu après 44 ans<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="universities-in-the-age-of-ai.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/universities-in-the-age-of-ai/16x9-800.webp" srcset="editorial/universities-in-the-age-of-ai/16x9-400.webp 400w, editorial/universities-in-the-age-of-ai/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Sciences et technologies</span></span><b class="fp-t" translate="no"><!--i18n:keep-->L’avenir des universités à l’ère de l’IA<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="water-from-desert-air-iran.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/water-from-desert-air-iran/16x9-800.webp" srcset="editorial/water-from-desert-air-iran/16x9-400.webp 400w, editorial/water-from-desert-air-iran/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#239F40;color:#fff"><span class="i-en" lang="en">Lumières allumées</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Transformer l’air du désert en eau<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="saxo-outrageous-predictions-2027.fr.html"><span class="fp-img dm-frame"><img loading="lazy" src="editorial/saxo-outrageous-predictions-2027/16x9-800.webp" srcset="editorial/saxo-outrageous-predictions-2027/16x9-400.webp 400w, editorial/saxo-outrageous-predictions-2027/16x9-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" alt="" width="800" height="450" style="object-position:50% 50%" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Économie et marchés</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Huit prédictions outrancières pour 2027<!--/i18n:keep--></b></span></a></div></section>
+  <section class="wrap ed-sec"><h2><span class="i-en" lang="en">Articles dans votre langue</span></h2><div class="ed-grid"><a class="fp-card fp-std" href="satoshi-era-bitcoin-awakens.fr.html"><span class="fp-img"><img loading="lazy" src="social/satoshi-era-bitcoin-awakens/en-card.webp" alt="" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#F5A100;color:#101F22"><span class="i-en" lang="en">Vérification de l'info</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Un bitcoin de l’ère Satoshi se réveille<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="world-crosses-2c-iran-water.fr.html"><span class="fp-img"><img loading="lazy" src="social/world-crosses-2c-iran-water/en-card.webp" alt="" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#F5A100;color:#101F22"><span class="i-en" lang="en">Vérification de l'info</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Le monde a franchi les 2 °C<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="fusion-l-h-transition-solved.fr.html"><span class="fp-img"><img loading="lazy" src="social/fusion-l-h-transition-solved/en-card.webp" alt="" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Sciences et technologies</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Le mystère de la fusion résolu après 44 ans<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="universities-in-the-age-of-ai.fr.html"><span class="fp-img"><img loading="lazy" src="social/universities-in-the-age-of-ai/en-card.webp" alt="" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#7B4DFF;color:#fff"><span class="i-en" lang="en">Sciences et technologies</span></span><b class="fp-t" translate="no"><!--i18n:keep-->L’avenir des universités à l’ère de l’IA<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="water-from-desert-air-iran.fr.html"><span class="fp-img"><img loading="lazy" src="photos/water-from-desert-air-iran/photo-800.webp" alt="" width="800" height="531" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#239F40;color:#fff"><span class="i-en" lang="en">Lumières allumées</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Transformer l’air du désert en eau<!--/i18n:keep--></b></span></a><a class="fp-card fp-std" href="saxo-outrageous-predictions-2027.fr.html"><span class="fp-img"><img loading="lazy" src="social/saxo-outrageous-predictions-2027/en-card.webp" alt="" width="900" height="900" /></span><span class="fp-body"><span class="fp-pill" style="--dk:#2F6BFF;color:#fff"><span class="i-en" lang="en">Économie et marchés</span></span><b class="fp-t" translate="no"><!--i18n:keep-->Huit prédictions outrancières pour 2027<!--/i18n:keep--></b></span></a></div></section>
   <section class="wrap ed-sec"><h2><span class="i-en" lang="en">Outils</span></h2><div class="ed-tiles"><a class="ed-tile" href="iran.fr.html"><b><span class="i-en" lang="en">Iran Navigator</span></b><span><span class="i-en" lang="en">L'Iran en données</span></span></a><a class="ed-tile" href="learn.fr.html"><b><span class="i-en" lang="en">Apprendre</span></b><span><span class="i-en" lang="en">30 leçons sur l'argent et la crypto</span></span></a><a class="ed-tile" href="prices.fr.html"><b><span class="i-en" lang="en">Prix</span></b><span><span class="i-en" lang="en">Dollar, or, pièces, bitcoin</span></span></a><a class="ed-tile" href="tmn.fr.html"><b><span class="i-en" lang="en">Token TMN</span></b><span><span class="i-en" lang="en">Contrat, offre et transparence</span></span></a></div></section>
   <section class="wrap ed-sec"><h2><span class="i-en" lang="en">Plus en anglais</span></h2><div class="ed-more"><a class="ed-link" href="https://ditoman.com/markets.en.en.html"><span class="i-en" lang="en">Économie et marchés</span></a><a class="ed-link" href="https://ditoman.com/technology.en.en.html"><span class="i-en" lang="en">Sciences et technologies</span></a><a class="ed-link" href="https://ditoman.com/lights-on.en.en.html"><span class="i-en" lang="en">Lumières allumées</span></a><a class="ed-link" href="https://ditoman.com/books.en.en.html"><span class="i-en" lang="en">Bibliothèque</span></a><a class="ed-link" href="https://ditoman.com/guides.en.en.html"><span class="i-en" lang="en">Guides pratiques vie et entreprise</span></a></div></section>
 </main>
@@ -778,8 +784,8 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 { font-family: inherit;
 .ed-sec h2 { font-size: 1.4rem; font-weight: 600; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 16px; }
 .ed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .ed .fp-card { background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; }
-.dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; }
-.dm-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ed .fp-card .fp-img { aspect-ratio: 3 / 2; overflow: hidden; display: block; background: #efe4d6; }
+.ed .fp-card .fp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ed .fp-card .fp-t { color: #090909; font-weight: 600; line-height: 1.5; }
 .ed-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
 .ed-tile { display: block; padding: 14px 2px; border-bottom: 1px solid #e2d5c5; color: #090909 !important; text-decoration: none; }

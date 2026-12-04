@@ -1,0 +1,42 @@
+name: Live site check
+# Fetches the published ditoman.com from a GitHub runner: every picture on the homepages and newest reports must answer
+# 200, http must lead to https, and screenshots (desktop and mobile, fa and en) are kept as an artifact for a visual check.
+# Read-only; runs by hand or on a push to the claude/live-check branch. Changes nothing on the site. (Issue #11)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/live-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pictures and HTTPS
+        run: python3 scripts/diag/live_check.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Screenshots
+        if: always()
+        run: |
+          npm i --silent playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cat > shot.js <<'JS'
+          const {chromium,webkit}=require('playwright');
+          (async()=>{const b=await chromium.launch();
+          for(const [d,vp,s] of [['desktop',{width:1440,height:2000},1],['mobile',{width:390,height:2400},2]])
+           for(const u of ['','index.en.html','bitcoin-50k-trust-or-new-era.html']){
+            const p=await b.newPage({viewport:vp,deviceScaleFactor:s});await p.goto('https://ditoman.com/'+u,{waitUntil:'load'});
+            await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,150))}scrollTo(0,0)});
+            await p.waitForTimeout(1500);
+            const broken=await p.evaluate(()=>[...document.images].filter(i=>i.offsetWidth>0&&i.complete&&i.naturalWidth===0).map(i=>i.currentSrc));
+            console.log(d,u||'index.html','broken in browser:',broken.length,broken.join(' '));
+            await p.screenshot({path:`shot-${d}-${(u||'index.html').replace('.html','')}.png`});await p.close();}
+          await b.close()})();
+          JS
+          node shot.js | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots
+          path: shot-*.png
+          retention-days: 14

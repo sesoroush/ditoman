@@ -144,8 +144,6 @@ def report(days=7):
              "telegram": announced.get(name, [])}
         if not r["cover"]:
             problems.append(f"{name}: no cover image")
-        if not (ROOT / "editorial" / name[:-5] / "16x9-1600.webp").exists():   # Image Display Standard V1.0
-            problems.append(f"{name}: no 16:9 editorial picture (run scripts/make_editorial.py); the home page shows its desk's default")
         if not r["sitemap"]:
             problems.append(f"{name}: not in sitemap.xml")
         if age_h < 48 and not r["news_sitemap"]:
@@ -164,6 +162,24 @@ def report(days=7):
         for u in links:
             if not (ROOT / u).exists():
                 problems.append(f"telegram/{p.name}: links ditoman.com/{u}, which is not on the site")
+    # every picture the homepages ask for must be on the published site (Issue #11, 4 Dec 2026): the file exists, and no
+    # folder on its path starts with "_" unless _config.yml includes it (GitHub Pages skips such folders)
+    cfg = (ROOT / "_config.yml").read_text(encoding="utf-8")
+    included = set(re.findall(r'^\s*-\s*"([^"]+)"', cfg.split("exclude:")[0], re.M)) if "include:" in cfg else set()
+    for home in sorted(ROOT.glob("index*.html")):
+        src = home.read_text(encoding="utf-8")
+        refs = set(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', src))
+        for ss in re.findall(r'\bsrcset="([^"]+)"', src):
+            refs.update(part.strip().split(" ")[0] for part in ss.split(","))
+        for u in sorted(refs):
+            if u.startswith(("http", "data:", "//")) or not u:
+                continue
+            u = u.split("?")[0]
+            if not (ROOT / u).exists():
+                problems.append(f"{home.name}: picture {u} is not in the repository")
+            elif any(seg.startswith("_") and seg not in included and "/".join(u.split("/")[:i + 1]) not in included
+                     for i, seg in enumerate(u.split("/")[:-1])):
+                problems.append(f"{home.name}: picture {u} is in a folder GitHub Pages does not publish")
     LOG.write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days, "problems": problems,
                                "reports": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} reports from the last {days} days checked; {len(problems)} problem(s).")

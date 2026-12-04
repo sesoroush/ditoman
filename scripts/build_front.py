@@ -218,43 +218,40 @@ def photo_of(x):
     return PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
 
 
-# Universal Image Display Standard V1.0 (4 Dec 2026): every news picture on the site is drawn in one 16:9 frame (.dm-frame).
-# The picture itself is 16:9 (editorial/<slug>/16x9-{400,800,1600}.webp, made by scripts/make_editorial.py): a real photograph cut
-# around its focal point, or, where no sourced photograph exists, a drawn horizontal illustration (no text, no logo, labelled).
-# The square social cover is never used here. A report with no file yet shows its desk's default illustration.
-EDITORIAL = json.loads((ROOT / "data" / "editorial.json").read_text(encoding="utf-8")) if (ROOT / "data" / "editorial.json").exists() else {}
-MISSING = []   # reports shown with their desk's default picture; listed in the build output
+# how wide each kind of picture is drawn on the homepage, so the browser fetches the smallest file that is sharp
+# enough: (editorial photo, filling its box; square cover, drawn at the height of its box) — measured 4 Dec 2026
+SIZES = {"lead": ("(max-width: 960px) 100vw, 460px", "(max-width: 960px) 56vw, 310px"),
+         "pick": ("84px", "64px"), "row": ("92px", "92px"), "slide": ("258px", "172px"),
+         "std": ("(max-width: 960px) 100vw, 490px", "(max-width: 960px) 60vw, 330px")}
 
 
-def editorial_of(x):
-    e = EDITORIAL.get(x["u"][:-5])
-    if e:
-        return e
-    MISSING.append(x["u"])
-    return EDITORIAL.get(f"_desk-{x['desk']}") or EDITORIAL.get("_desk-technology")
-
-
-# how wide each kind of picture is drawn on the homepage, so the browser fetches the smallest file that is sharp enough
-SIZES = {"lead": "(max-width: 960px) 100vw, 560px", "pick": "96px", "row": "112px", "slide": "258px",
-         "std": "(max-width: 960px) 100vw, 490px"}
+def _small(path):
+    """The 240-pixel copy next to a cover (social/<slug>/card.webp -> thumb.webp, en-card.webp -> en-thumb.webp)."""
+    thumb = re.sub(r"(^|/)(en-|ar-)?card\.webp$", r"\1\2thumb.webp", path)
+    return thumb if thumb != path and (ROOT / thumb).exists() else None
 
 
 def cover(x, cls="", eager=False, kind="std"):
-    """The 16:9 picture of a report, as the content of a .dm-frame. A photograph carries its caption (two <img>, one per
-    language); an illustration is decoration and has an empty alt, with the label 'Ditoman illustration' beside it."""
     load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    e = editorial_of(x)
-    f = e["file"]
-    w1, h1 = e["sizes"]["800"]
-    srcset = f'src="{f}-800.webp" srcset="{f}-400.webp 400w, {f}-800.webp 800w, {f}-1600.webp 1600w" sizes="{SIZES.get(kind, SIZES["std"])}"'
-    pos = f' style="object-position:{e["focus"]}"' if e.get("focus") and e["focus"] != "50% 50%" else ""
     ph = photo_of(x)
-    if e["kind"] == "photo" and ph:
+    size_ph, size_cv = SIZES.get(kind, SIZES["std"])
+    if ph:   # the text-free editorial photo; the designed cover stays for social media
+        w, h = ph["sizes"]["800"]
+        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="{size_ph}"'
         badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
-        return (f'<img class="i-fa {cls}" lang="fa"{pos} {srcset} alt="{esc(ph["caption"]["fa"])}" width="{w1}" height="{h1}"{load_attr} />'
-                f'<img class="i-en {cls}" lang="en"{pos} {srcset} alt="{esc(ph["caption"]["en"])}" width="{w1}" height="{h1}"{load_attr} />{badge}')
-    badge = f'<span class="fp-kind">{t("طرح دیتومان", "Ditoman illustration")}</span>'
-    return f'<img class="{cls}"{pos} {srcset} alt="" width="{w1}" height="{h1}"{load_attr} />{badge}'
+        pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
+        return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
+                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
+    en = x.get("ie") or x["i"]
+
+    def src(path):
+        small = _small(path)
+        return (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
+                else f'src="{esc(path)}"')
+    # the lead loads its Persian picture at once; the English one waits until shown, so the browser fetches one cover
+    other = ' loading="lazy"' if eager else load_attr
+    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
 
 
 def pill(x):
@@ -265,13 +262,13 @@ def pill(x):
 
 def card(x, kind="std"):
     return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
-            f'<span class="fp-img dm-frame">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
+            f'<span class="fp-img">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
             f'<span class="fp-meta">{when(x)}</span></span></a>')
 
 
 def row(x):
-    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb dm-frame">{cover(x, kind="row")}</span>'
+    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x, kind="row")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
             f'<span class="fp-meta">{when(x)}</span></span></a>')
 
@@ -317,12 +314,12 @@ def lead(items):
     main, picks = items[0], items[1:4]
     rows = "".join(
         f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
-        f'<span class="fp-meta">{when(x)}</span></span><span class="ld-th dm-frame">{cover(x, kind="pick")}</span></a>'
+        f'<span class="fp-meta">{when(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
         for x in picks)
     return f"""
     <section class="ld" aria-label="Lead">
       <a class="ld-main" href="{esc(main['u'])}">
-        <span class="ld-img dm-frame">{cover(main, eager=True, kind="lead")}{credit(main)}</span>
+        <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True, kind="lead")}{credit(main)}</span>
         <span class="ld-body">
           <span class="ld-kick">{t("گزارش منتخب", "Lead report")}</span>
           {pill(main)}
@@ -345,8 +342,8 @@ def keep(s):
 
 def credit(x):
     ph = photo_of(x)
-    if not ph or editorial_of(x)["kind"] != "photo":   # an illustration is labelled inside its frame (cover())
-        return ""
+    if not ph:   # the designed cover, not a news photograph (it may hold drawn or generated imagery): said so on the lead
+        return f'<span class="fp-kind">{t("طرح جلد دیتومان", "Ditoman cover design")}</span>'
 
     return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
 
@@ -441,7 +438,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     <section class="fp-sec fp-l-feature" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <a class="fp-wide" href="{esc(first['u'])}">
-        <span class="fp-wide-img dm-frame">{cover(first)}</span>
+        <span class="fp-wide-img">{cover(first)}</span>
         <span class="fp-wide-body">{pill(first)}<b class="fp-wide-t">{t(esc(first['f']), esc(first['t']))}</b>
         <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>
         <span class="fp-cta fp-cta-g">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span></span>
@@ -498,7 +495,7 @@ def learn_library(items):
     book = next(x for x in items if x["desk"] == "library")
 
     def box(x, lab_fa, lab_en, more, more_fa, more_en):
-        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img dm-frame">{cover(x)}</span>'
+        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{cover(x)}</span>'
                 f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
                 f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
     return f"""
@@ -706,9 +703,9 @@ html[data-lang="en"] .fp-dek { line-height: 1.6; }
 html[data-lang="en"] .fp-cta i, html[data-lang="en"] .fp-more i { transform: rotate(135deg); }
 .fp-picks { display: flex; flex-direction: column; gap: 10px; background: linear-gradient(160deg, #1d3236, #14262a); border: 1px solid rgba(87,217,199,0.16); border-radius: 22px; padding: 18px; }
 .fp-picks-h { color: #FFAD00; font-weight: 800; font-size: 0.86rem; }
-.fp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
+.fp-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; transition: background 0.2s ease; }
 .fp-row:hover { background: rgba(87,217,199,0.08); }
-.fp-thumb { width: 112px; }
+.fp-thumb img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
 .fp-row .fp-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .fp-row .fp-t { font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -787,7 +784,7 @@ html[data-lang="fa"] .fp-next::before, html[data-lang="en"] .fp-prev::before { t
 .fp-duos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .fp-duo { background: #192B2E; border: 1px solid rgba(87,217,199,0.18); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .fp-duo-main { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
-.fp-duo-main .fp-img { border-radius: 12px; }
+.fp-duo-main .fp-img img { border-radius: 12px; }
 .fp-duo-main .fp-body { display: flex; flex-direction: column; gap: 8px; }
 .fp-duo-main .fp-t { font-size: 1.1rem; }
 .fp-duo .fp-more { align-self: flex-end; }
@@ -901,7 +898,7 @@ def video_band(items):
     """Preview only: where video would sit. No video exists yet, so the tiles are marked as a proposed placement."""
     picks = [x for x in items if x["k"] == "story"][4:7]
     tiles = "".join(
-        f'<a class="fv-tile" href="{esc(x["u"])}"><span class="fv-img dm-frame">{cover(x)}<i class="fv-play" aria-hidden="true"></i></span>'
+        f'<a class="fv-tile" href="{esc(x["u"])}"><span class="fv-img">{cover(x)}<i class="fv-play" aria-hidden="true"></i></span>'
         f'<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></a>' for x in picks)
     return f"""
     <section class="fp-sec fv" id="video">
@@ -1014,7 +1011,7 @@ body[data-fp="o"] .fp-picks-h { color: var(--ob); font-size: 1.05rem; font-weigh
 body[data-fp="o"] .fp-row { border-radius: 0; padding: 14px 0; border-top: 1px solid var(--line); }
 body[data-fp="o"] .fp-picks .fp-row:first-of-type { border-top: 0; }
 body[data-fp="o"] .fp-row:hover { background: none; } body[data-fp="o"] .fp-row:hover .fp-t { text-decoration: underline; text-decoration-color: var(--saf); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-body[data-fp="o"] .fp-thumb, body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
+body[data-fp="o"] .fp-thumb img { border-radius: 3px; }
 /* tools */
 body[data-fp="o"] .fp-tools { gap: 0; margin-top: 26px; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
 body[data-fp="o"] .fp-tool { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--line); padding: 16px 18px; }
@@ -1057,7 +1054,7 @@ body[data-fp="o"] .fp-pil { border-radius: 4px; background: var(--ob); }
 body[data-fp="o"] .fp-pil:hover { transform: none; } body[data-fp="o"] .fp-pil:hover img { opacity: 1; }
 body[data-fp="o"] .fp-more-c { color: var(--lap) !important; border-bottom-color: var(--lap); }
 body[data-fp="o"] .fp-duo { background: #fff; border: 1px solid var(--line); border-radius: 4px; }
-body[data-fp="o"] .fp-duo-main .fp-img { border-radius: 3px; }
+body[data-fp="o"] .fp-duo-main .fp-img img { border-radius: 3px; }
 body[data-fp="o"] .hub-hero { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--dk); border-radius: 4px; }
 body[data-fp="o"] .hub-hero p { color: #3b332c; }
 /* follow block above the footer */
@@ -1107,19 +1104,20 @@ html[data-lang="en"] body[data-fp="o"] .fp-wide-t .i-en, html[data-lang="en"] bo
   .fp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .fv { padding: 22px 16px 24px; } .fv-grid { grid-template-columns: minmax(0, 1fr); } .fv-tile:nth-child(n+2) { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; }
   .fv-tile:nth-child(n+2) .fv-play { width: 38px; height: 38px; } .fv-tile:nth-child(n+2) .fv-play::before { border-width: 7px 0 7px 11px; margin-left: 3px; }
-  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; }
+  body[data-fp="o"] .fp-three .fp-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
 }
 
-/* Universal Image Display Standard V1.0 (4 Dec 2026): ONE frame for every news picture. The picture is 16:9 and fills its frame
-   edge to edge: no empty bands, no stretching, and the size of a card never depends on the size of a file. A focal point
-   (data/editorial.json "focus", set per report as an inline object-position) keeps faces and subjects in view when a
-   frame of another shape (a thumbnail) crops the sides. Logos, charts, documents and book jackets are not news pictures and
-   do not use this class. */
-.dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; }
-.dm-frame img { display: block; width: 100% !important; height: 100% !important; aspect-ratio: 16 / 9; object-fit: cover !important; object-position: 50% 50%; border-radius: 0 !important; max-width: none; }
-.fp-hero-img { position: relative; display: block; }
+/* one frame for every news card (3:2). A photo fills the frame around its focus point; a designed cover is shown whole.
+   The lead photo and the photo on the article page are never cropped. */
+.fp-card .fp-img, .fv-img, .fp-wide-img { aspect-ratio: 3 / 2; overflow: hidden; background: #efe4d6; }
+.fp-card .fp-img img, .fv-img img, .fp-wide-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.fp-card .fp-img img.ph, .fv-img img.ph, .fp-wide-img img.ph { object-fit: cover; object-position: 50% 35%; }
+.fp-thumb img.ph { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.fp-hero-img img.ph { height: auto !important; object-fit: contain; }
+body[data-fp="o"] .fp-three .fp-card .fp-img { aspect-ratio: auto; } body[data-fp="o"] .fp-wide-img { aspect-ratio: auto; min-height: 100%; }
+.fp-img, .fp-hero-img, .fp-wide-img, .fv-img, .fp-thumb { position: relative; display: block; }
 .fp-kind { position: absolute; top: 8px; inset-inline-end: 8px; background: rgba(9,9,9,0.82); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; }
-.fp-thumb .fp-kind, .ld-th .fp-kind, .fp-duo .fp-kind { display: none; }
+.fp-thumb .fp-kind, .fp-duo .fp-kind { display: none; }
 body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-content: center; }
 .fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
 .fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
@@ -1281,9 +1279,11 @@ body[data-fp="o"] .fp-picks { border-top: 1px solid var(--line) !important; }
 
 /* ---------- lead and editors' picks (final, 3 Dec 2026): one horizontal photo, the headline once, Reuters/FT proportions ---------- */
 .ld { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 28px; margin-bottom: 8px; }
-.ld-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
+.ld-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; color: var(--ob) !important; text-decoration: none; }
 .ld-main:hover { border-color: var(--ob); } .ld-main:hover .ld-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.ld-img { align-self: center; }
+.ld-img { position: relative; display: block; aspect-ratio: 3 / 2; background: #F5EBE1; overflow: hidden; }
+.ld-img img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-img.is-ph img { object-fit: cover; }
 .ld-body { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px; min-width: 0; }
 .ld-kick { font-size: 0.74rem; font-weight: 800; color: #8a6d00; letter-spacing: 0.04em; }
 .ld-t { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 900; line-height: 1.5; }
@@ -1294,20 +1294,23 @@ html[data-lang="en"] .ld-t { line-height: 1.22; }
 html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .ld-picks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .ld-h { font-size: 0.8rem; font-weight: 800; color: var(--ob); padding: 10px 0 4px; }
-.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
+.ld-row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ob) !important; text-decoration: none; }
 .ld-h + .ld-row { border-top: 0; }
 .ld-rt { display: flex; flex-direction: column; gap: 4px; min-width: 0; align-items: flex-start; }
 .ld-rt b { font-size: 0.95rem; font-weight: 800; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ld-row:hover b { color: #8a6d00; }
-.ld-th { width: 112px; border-radius: 2px; }
+.ld-th { display: block; width: 84px; height: 64px; background: #F5EBE1; border-radius: 2px; overflow: hidden; }
+.ld-th img { width: 100%; height: 100% !important; object-fit: contain; }
+.ld-th.is-ph img { object-fit: cover; }
 .ld .fp-credit { position: absolute; bottom: 0; inset-inline-start: 0; }
 @media (max-width: 960px) {
   .ld { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ld-main { grid-template-columns: minmax(0, 1fr); }
+  .ld-img { aspect-ratio: 16 / 9; }
   .ld-body { padding: 14px 16px 16px; gap: 6px; }
   .ld-t { font-size: 1.25rem; }
   .ld-dek { -webkit-line-clamp: 2; font-size: 0.9rem; }
-  .ld-row { grid-template-columns: minmax(0, 1fr) 96px; padding: 8px 0; } .ld-th { width: 96px; }
+  .ld-row { grid-template-columns: minmax(0, 1fr) 72px; padding: 8px 0; } .ld-th { width: 72px; height: 54px; }
 }
 /* wide screens: less empty space at the sides (homepage and section pages) */
 @media (min-width: 1440px) {
@@ -1461,16 +1464,13 @@ def living():
                 f'<span class="lv-u">{t(unit_fa, unit_en)}</span></div>')
     reals = (real("usd", "دلار", "US dollar") + real("gold18_gram", "طلای ۱۸ عیار، گرم", "18k gold, gram", 1e6, "میلیون تومان", "M toman", "{:.2f}")
              + real("coin_emami", "سکه‌ی امامی", "Emami coin", 1e6, "میلیون تومان", "M toman", "{:.1f}"))
+    # staple tiles stay off the homepage until a licensed source exists (manager, 4 Dec 2026, Issue #11): no empty cards
     goods = "".join(f'<div class="lv-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.6" '
                     f'stroke-linecap="round" stroke-linejoin="round"/></svg><b>{t(fa, en)}</b>'
                     f'<span>{t("داده‌ی معتبر هنوز ثبت نشده", "No verified data yet")}</span></div>' for fa, en, d in GOODS)
     return f"""
     <section class="fp-sec fp-living" id="living">
       {head("هزینه‌ی زندگی", "Cost of living", "prices.html")}
-      <p class="lv-sub">{t("کالاهای مصرفی خانوار", "Household staples")}</p>
-      <div class="lv-goods">{goods}</div>
-      <p class="lv-note">{t("قیمت کالاهای اساسی فقط با منبع رسمی یا دارای مجوز، شهر، تاریخ و واحد منتشر می‌شود.",
-                            "Staple prices will appear only with an official or licensed source, a city, a date and a unit.")}</p>
       <p class="lv-sub">{t("ارز و طلا", "Currency and gold")}</p>
       <div class="lv-real">{reals}</div>
     </section>"""
@@ -1715,12 +1715,11 @@ def edition(lang):
         if not (ROOT / page).exists() or f"{n}.html" not in items:
             continue
         x = items[f"{n}.html"]
-        e = editorial_of(x)
-        img = (f'<img src="{e["file"]}-800.webp" srcset="{e["file"]}-400.webp 400w, {e["file"]}-800.webp 800w" sizes="(max-width: 700px) 100vw, 360px" '
-               f'alt="" width="{e["sizes"]["800"][0]}" height="{e["sizes"]["800"][1]}" loading="lazy"'
-               + (f' style="object-position:{e["focus"]}"' if e.get("focus") else "") + ' />')
+        ph = photo_of(x)
+        img = (f'<img src="{ph["file"]}-800.webp" alt="" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" loading="lazy" />' if ph
+               else f'<img src="{esc(x.get("ie") or x["i"])}" alt="" width="900" height="900" loading="lazy" />')
         ttl = esc(_title_in(page))
-        cards.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img dm-frame">{img}</span><span class="fp-body">{pill(x)}'
+        cards.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img">{img}</span><span class="fp-body">{pill(x)}'
                      f'<b class="fp-t" translate="no"><!--i18n:keep-->{ttl}<!--/i18n:keep--></b></span></a>')
     full = "https://ditoman.com/index.en.html"
     more = "".join(f'<a class="ed-link" href="https://ditoman.com/{h}">{t(fa, en)}</a>' for h, fa, en in [
@@ -1757,8 +1756,8 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
 .ed-sec h2 {{ font-size: 1.4rem; font-weight: 600; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 16px; }}
 .ed-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }}
 .ed .fp-card {{ background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; }}
-.dm-frame {{ position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; }}
-.dm-frame img {{ display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }}
+.ed .fp-card .fp-img {{ aspect-ratio: 3 / 2; overflow: hidden; display: block; background: #efe4d6; }}
+.ed .fp-card .fp-img img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 .ed .fp-card .fp-t {{ color: #090909; font-weight: 600; line-height: 1.5; }}
 .ed-tiles {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }}
 .ed-tile {{ display: block; padding: 14px 2px; border-bottom: 1px solid #e2d5c5; color: #090909 !important; text-decoration: none; }}
