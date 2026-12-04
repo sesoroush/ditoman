@@ -1,0 +1,39 @@
+name: DITOMAN LIVE probe (test only)
+
+# Phase 1 of DITOMAN LIVE (4 Dec 2026): reads the candidate feeds from a GitHub-hosted runner, five rounds 15 minutes
+# apart, and writes a report to the run summary and an artifact. It runs only on the claude/live-probe branch (or by
+# hand), has read-only permission, commits nothing, publishes nothing and touches no other workflow.
+on:
+  push:
+    branches: [claude/live-probe]
+    paths: ["scripts/live/**", ".github/workflows/live-probe.yml"]
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: "Rounds (every 15 minutes)"
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe feeds
+        run: python3 scripts/live/probe.py --rounds "${{ github.event.inputs.rounds || '5' }}" --interval 900 --out live-report
+      - name: Summary
+        if: always()
+        run: cat live-report/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-report
+          path: live-report/
+          retention-days: 14
