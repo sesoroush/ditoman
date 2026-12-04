@@ -72,6 +72,7 @@ def main():
         hp.wait_for_timeout(3800)
         hp.screenshot(path=str(tmp))
         save(tmp, "og-home.jpg")
+        save(tmp, "og-site.jpg")   # site-wide share picture: the homepage view (new name so Telegram and WhatsApp fetch it fresh)
         b.close()
     tmp.unlink()
     print("og-image.jpg, og-home.jpg written")

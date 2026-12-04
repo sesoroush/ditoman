@@ -152,7 +152,7 @@ def hero_image(text):
     for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text):
         if "logo" not in src and not src.startswith(("http", "data:", "brand/")):   # brand/: header and footer logos (V4.0)
             return src
-    return "og-image.jpg"
+    return "og-site.jpg"
 
 
 def image_size(path):
@@ -320,7 +320,9 @@ def process(path):
     existing_img = find(r'property="og:image"\s+content="(.*?)"', bare).replace(BASE, "")
     if existing_img.startswith("brand/"):   # a header logo picked up by mistake after the V4.0 header (fixed 4 Dec 2026, Issue #11)
         existing_img = ""
-    image = hero_image(bare) if is_article else (existing_img or "og-image.jpg")
+    if existing_img in ("og-image.jpg", "og-home.jpg"):   # the site-wide share picture is now the homepage view (manager, 4 Dec 2026)
+        existing_img = ""
+    image = hero_image(bare) if is_article else (existing_img or "og-site.jpg")
     e = lambda s: html.escape(s, quote=True)
 
     tags = []
@@ -359,6 +361,11 @@ def process(path):
                     f"gtag('js',new Date());gtag('config','{GA_ID}');</script>")
     block = START + "\n" + "\n".join(tags) + "\n" + END + "\n"
     new = lazy_first(bare).replace("</head>", block + "</head>", 1)
+    # the old site-wide share pictures written into page heads by hand become the homepage view (manager, 4 Dec 2026)
+    new = re.sub(r'(content="https://ditoman\.com/)og-(?:image|home)\.jpg"', r'\1og-site.jpg"', new)
+    # search engines show the largest declared icon: the 192 px D (4 Dec 2026)
+    if "icon-192.png" not in new and 'href="favicon-32.png" />' in new:
+        new = new.replace('href="favicon-32.png" />', 'href="favicon-32.png" />\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />', 1)
     if new != text:
         path.write_text(new, encoding="utf-8")
 

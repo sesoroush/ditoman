@@ -668,7 +668,7 @@ def brand_link(href="index.html"):
 
 # tab icon, home-screen icon and manifest: the D mark (V4.0: static, the same D everywhere)
 ICON_LINKS = ('<link rel="icon" href="favicon.ico" sizes="48x48" />\n<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />\n'
-              '<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />\n<link rel="apple-touch-icon" href="apple-touch-icon.png" />\n'
+              '<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />\n<link rel="apple-touch-icon" href="apple-touch-icon.png" />\n'
               '<link rel="manifest" href="site.webmanifest" />')
 BRAND_RE = re.compile(r'<a\b[^>]*\bclass="brand"[^>]*>.*?</a>', re.S)
 

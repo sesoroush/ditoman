@@ -189,6 +189,9 @@ def fix(path, desk):
     s = re.sub(r"<header>.*?</header>", lambda m: F.header_fix(m.group(0), act), s, count=1, flags=re.S)
     s = re.sub(r"theme\.css\?v=[\w.]+", f"theme.css?v={VERSION}", s)   # every page fetches the current skin
     s = re.sub(r'<link rel="icon" href="tmn-logo-256\.png"\s*/>', F.ICON_LINKS, s)   # tab icon: the D mark; phones: the emblem
+    # search engines show the largest declared icon: the 192 px D (4 Dec 2026)
+    if "icon-192.png" not in s and 'href="favicon-32.png" />' in s:
+        s = s.replace('href="favicon-32.png" />', 'href="favicon-32.png" />\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />', 1)
     s = re.sub(r"search\.js\?v=[\w.]+", f"search.js?v={JS_VERSION}", s)   # search.js loads ticker.js
     # Every Persian page says it reads right to left (screen readers, search engines, the order of the
     # footer columns and the start of the scrolling menu). English twins and other languages set their own.
