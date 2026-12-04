@@ -129,6 +129,17 @@ def day(d):
     return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
 
 
+def when(x):
+    """The story's date, with the hour and minute it was published (Tehran time) when that is known."""
+    ts = x.get("ts")
+    if not ts:
+        return f'<time datetime="{x["date"]}">{day(x["date"])}</time>'
+    loc = ts.astimezone(TEHRAN)
+    hm = f"{loc.hour:02d}:{loc.minute:02d}"
+    return (f'<time datetime="{ts.strftime("%Y-%m-%dT%H:%M:%SZ")}">'
+            f'{t(f"{fa_num(loc.day)} {FA_MONTH[loc.month - 1]}، {fa_num(hm)}", f"{loc.day} {EN_MONTH[loc.month - 1]}, {hm} Tehran")}</time>')
+
+
 _FIRST = {}
 
 
@@ -151,6 +162,35 @@ def first_added(name):
     return _FIRST.get(name)
 
 
+_PUB = {}
+
+
+def published_at(name):
+    """When a page reached the site: the time of the commit that first added it to main (UTC, ISO 8601), from the
+    full history the workflow checks out. None when unknown (4 Dec 2026: stories of the same day are ordered by it)."""
+    if not _PUB:
+        import subprocess
+        try:
+            out = subprocess.run(["git", "log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=120).stdout
+        except Exception:
+            out = ""
+        when = None
+        for line in out.splitlines():
+            if line.startswith("@"):
+                when = line[1:]
+            elif line.strip():
+                _PUB[line.strip()] = when   # newest first, so the first add wins
+        _PUB.setdefault("", "")
+    ts = _PUB.get(name)
+    if not ts:
+        return None
+    return datetime.datetime.fromisoformat(ts).astimezone(datetime.timezone.utc)
+
+
+TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # Iran has kept standard time since 2022
+
+
 def load():
     items = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
     out = []
@@ -160,9 +200,13 @@ def load():
         src = (ROOT / x["u"]).read_text(encoding="utf-8")
         m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
         x["date"] = m.group(1) if m else (first_added(x["u"]) or datetime.date.today().isoformat())
+        ts = published_at(x["u"])
+        # the exact time only when it belongs to the published day (older pages imported later keep their own date)
+        x["ts"] = ts if ts and ts.date().isoformat() == x["date"] else None
+        x["sort"] = x["ts"].isoformat() if x["ts"] else x["date"] + "T00:00:00+00:00"
         x["desk"] = desk_of(x)
         out.append(x)
-    out.sort(key=lambda x: x["date"], reverse=True)
+    out.sort(key=lambda x: x["sort"], reverse=True)
     return out
 
 
@@ -174,19 +218,40 @@ def photo_of(x):
     return PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
 
 
-def cover(x, cls="", eager=False):
-    load_attr = "" if eager else ' loading="lazy"'
+# how wide each kind of picture is drawn on the homepage, so the browser fetches the smallest file that is sharp
+# enough: (editorial photo, filling its box; square cover, drawn at the height of its box) — measured 4 Dec 2026
+SIZES = {"lead": ("(max-width: 960px) 100vw, 460px", "(max-width: 960px) 56vw, 310px"),
+         "pick": ("84px", "64px"), "row": ("92px", "92px"), "slide": ("258px", "172px"),
+         "std": ("(max-width: 960px) 100vw, 490px", "(max-width: 960px) 60vw, 330px")}
+
+
+def _small(path):
+    """The 240-pixel copy next to a cover (social/<slug>/card.webp -> thumb.webp, en-card.webp -> en-thumb.webp)."""
+    thumb = re.sub(r"(^|/)(en-|ar-)?card\.webp$", r"\1\2thumb.webp", path)
+    return thumb if thumb != path and (ROOT / thumb).exists() else None
+
+
+def cover(x, cls="", eager=False, kind="std"):
+    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
     ph = photo_of(x)
+    size_ph, size_cv = SIZES.get(kind, SIZES["std"])
     if ph:   # the text-free editorial photo; the designed cover stays for social media
         w, h = ph["sizes"]["800"]
-        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="(max-width: 960px) 100vw, 640px"'
+        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="{size_ph}"'
         badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
         pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
         return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
                 f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
     en = x.get("ie") or x["i"]
-    return (f'<img class="i-fa {cls}" lang="fa" src="{esc(x["i"])}" alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
-            f'<img class="i-en {cls}" lang="en" src="{esc(en)}" alt="{esc(x["t"])}" width="900" height="900"{load_attr} />')
+
+    def src(path):
+        small = _small(path)
+        return (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
+                else f'src="{esc(path)}"')
+    # the lead loads its Persian picture at once; the English one waits until shown, so the browser fetches one cover
+    other = ' loading="lazy"' if eager else load_attr
+    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
 
 
 def pill(x):
@@ -197,15 +262,15 @@ def pill(x):
 
 def card(x, kind="std"):
     return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
-            f'<span class="fp-img">{cover(x)}</span>'
+            f'<span class="fp-img">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}</span></span></a>')
 
 
 def row(x):
-    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x)}</span>'
+    return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x, kind="row")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{day(x["date"])}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}</span></span></a>')
 
 
 def head(title_fa, title_en, more=None):
@@ -216,11 +281,30 @@ def head(title_fa, title_en, more=None):
 FRONT = json.loads((ROOT / "data" / "front.json").read_text(encoding="utf-8")) if (ROOT / "data" / "front.json").exists() else {}
 
 
+def pinned(now=None):
+    """Stories held in the lead by an editor: data/front.json "pin", each {"u": page, "until": ISO time (UTC)}.
+    A pin without "until", or past it, is ignored, so no report stays on top by accident."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    out = []
+    for p in FRONT.get("pin", []):
+        try:
+            until = datetime.datetime.fromisoformat(p["until"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        if until.tzinfo is None:
+            until = until.replace(tzinfo=datetime.timezone.utc)
+        if until > now:
+            out.append(p["u"])
+    return out
+
+
 def lead_items(pool):
-    """The lead: the newest story with a text-free editorial photo (its headline is then shown once), else the newest
-    story; then the three newest others as editors' picks. Stories in data/front.json "not_lead" are left out of both."""
+    """The lead is the newest story (by the time it was published), unless an editor has pinned one until a set time;
+    the next three newest are the editors' picks. Stories in data/front.json "not_lead" are left out of both
+    (4 Dec 2026: before, the newest story with an editorial photo led, so a two-day-old report could stay on top)."""
     ok = [x for x in pool if x["u"] not in set(FRONT.get("not_lead", []))]
-    main = next((x for x in ok[:8] if photo_of(x)), ok[0])
+    pins = [x for u in pinned() for x in ok if x["u"] == u]
+    main = pins[0] if pins else ok[0]
     return [main] + [x for x in ok if x is not main][:3]
 
 
@@ -230,17 +314,18 @@ def lead(items):
     main, picks = items[0], items[1:4]
     rows = "".join(
         f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
-        f'<span class="fp-meta">{day(x["date"])}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x)}</span></a>'
+        f'<span class="fp-meta">{when(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
         for x in picks)
     return f"""
     <section class="ld" aria-label="Lead">
       <a class="ld-main" href="{esc(main['u'])}">
-        <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True)}{credit(main)}</span>
+        <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True, kind="lead")}{credit(main)}</span>
         <span class="ld-body">
           <span class="ld-kick">{t("گزارش منتخب", "Lead report")}</span>
           {pill(main)}
           <b class="ld-t">{t(esc(main['f']), esc(main['t']))}</b>
           <span class="ld-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
+          <span class="fp-meta ld-when">{when(main)}</span>
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
       </a>
@@ -257,8 +342,9 @@ def keep(s):
 
 def credit(x):
     ph = photo_of(x)
-    if not ph:
-        return ""
+    if not ph:   # the designed cover, not a news photograph (it may hold drawn or generated imagery): said so on the lead
+        return f'<span class="fp-kind">{t("طرح جلد دیتومان", "Ditoman cover design")}</span>'
+
     return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
 
 
@@ -330,7 +416,7 @@ def market_numbers():
 
 def headline(x):
     return (f'<a class="fp-hl" href="{esc(x["u"])}"><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{day(x["date"])}</span></a>')
+            f'<span class="fp-meta">{when(x)}</span></a>')
 
 
 def desk_band(key, items, n=4, numbers=False, layout="split"):
@@ -1154,6 +1240,19 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
 .tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
 @media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
+
+/* phones (4 Dec 2026): the lead report comes straight after the banner, the quick paths right under it, so the main
+   story is on the first screen; the gaps are set here because a flex column does not merge margins */
+@media (max-width: 600px) {
+  body[data-fp="o"] .fp { display: flex; flex-direction: column; }
+  body[data-fp="o"] .fp > * { order: 3; }
+  body[data-fp="o"] .fp > .fp-banner { order: 0; margin-bottom: 14px; }
+  body[data-fp="o"] .fp > .ld { order: 1; margin-bottom: 18px; }
+  body[data-fp="o"] .fp > .fp-quick { order: 2; margin-bottom: 0; }
+}
+/* the time a story was published, next to its date */
+.fp-meta time { font-variant-numeric: tabular-nums; }
+.ld-when { color: var(--ink2); font-size: 0.8rem; }
 """
 
 def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None):
@@ -1467,9 +1566,15 @@ def edition(lang):
     """Persian-shell source of index.<lang>.html; the language builders translate it."""
     global LIVE
     live, LIVE = LIVE, True
-    items = {x["u"]: x for x in load()}
+    stories = load()
+    items = {x["u"]: x for x in stories}
+    # the newest reports already translated into this language come first (4 Dec 2026: the list was fixed), then the
+    # earlier fixed list; a report with no page in this language is never shown
+    newest = [x["u"][:-5] for x in stories if x["k"] == "story" and x["desk"] not in ("library", "learn")
+              and x["u"] not in set(FRONT.get("not_lead", [])) and (ROOT / f'{x["u"][:-5]}.{lang}.html').exists()]
+    order = list(dict.fromkeys(newest + EDITION_REPORTS))[:6]
     cards = []
-    for n in EDITION_REPORTS:
+    for n in order:
         page = f"{n}.{lang}.html"
         if not (ROOT / page).exists() or f"{n}.html" not in items:
             continue

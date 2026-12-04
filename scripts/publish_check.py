@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Publishing check: the site and the Telegram channel tell the same story (4 Dec 2026).
+
+A report is published once, as its Persian page (slug.html); the Telegram post (telegram/<file>.md) links that page
+and uses its cover (social/<slug>/tg.png). This script checks the two halves against each other.
+
+  python3 scripts/publish_check.py              report on the last 7 days; writes data/publish-log.json
+                                                (run by the Search upkeep workflow after every build)
+  python3 scripts/publish_check.py --gate F...  before Telegram sends the post files F: stop (exit 1) when a post links
+                                                a ditoman.com page or image that is not on the site, or repeats a report
+                                                that an earlier post already announced (--allow-repeat to send anyway)
+
+Report checks, for every Persian report first published in the last 7 days:
+  in the search index, with a cover file; in sitemap.xml; in news-sitemap.xml when under two days old;
+  on the homepage (lead, editors' picks or latest) when under two days old; how many Telegram posts link it.
+Nothing is posted, edited or deleted by this script.
+"""
+import datetime
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LINK = re.compile(r"https://ditoman\.com/([A-Za-z0-9_./-]*)")
+LOG = ROOT / "data" / "publish-log.json"
+
+
+def git(*args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return ""
+
+
+def page_of(path):
+    """ditoman.com/<path> -> the file that serves it, or None for the home page."""
+    path = path.split("?")[0].split("#")[0].rstrip("/.,;:")
+    if path in ("", "index.html"):
+        return "index.html"
+    if not path.endswith((".html", ".png", ".webp", ".jpg", ".pdf", ".xml", ".json")) and "." not in path.rsplit("/", 1)[-1]:
+        path += ".html"   # ditoman.com/prices -> prices.html
+    return path
+
+
+def post_parts(md):
+    text = md.read_text(encoding="utf-8")
+    first = text.splitlines()[0] if text else ""
+    images = []
+    m = re.match(r"^(image|images):\s*(.+)$", first)
+    if m:
+        images = [x.strip() for x in m.group(2).split(",") if x.strip()]
+    links = [page_of(u) for u in LINK.findall(text)]
+    return images, links
+
+
+def posts():
+    """Channel posts (not drafts, not the English folder), oldest first by the time they were added."""
+    added = {}
+    out = git("log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "telegram/*.md")
+    when = ""
+    for line in out.splitlines():
+        if line.startswith("@"):
+            when = line[1:]
+        elif line.strip():
+            added.setdefault(line.strip(), when)
+    files = [p for p in (ROOT / "telegram").glob("*.md")]
+    return sorted(files, key=lambda p: added.get(f"telegram/{p.name}", "9999"))
+
+
+def reports_announced(files):
+    """Report page -> the posts that announce it: the post links the page and shows that report's own cover
+    (social/<slug>/...). A news post that only links an older report as background is not an announcement of it."""
+    stories = {e["u"] for e in json.loads((ROOT / "search-index.json").read_text(encoding="utf-8")) if e.get("k") == "story"}
+    seen = {}
+    for p in files:
+        images, links = post_parts(p)
+        for u in dict.fromkeys(links):
+            if u in stories and any(img.startswith(f"social/{u[:-5]}/") for img in images):
+                seen.setdefault(u, []).append(p.name)
+    return seen
+
+
+def gate(files, allow_repeat=False):
+    problems = []
+    earlier = [p for p in posts() if f"telegram/{p.name}" not in files]
+    announced = reports_announced(earlier)
+    for f in files:
+        p = ROOT / f
+        if not p.exists():
+            problems.append(f"{f}: the post file is missing")
+            continue
+        images, links = post_parts(p)
+        for img in images:
+            if not (ROOT / img).exists():
+                problems.append(f"{f}: image {img} is not in the repository")
+        for u in links:
+            if not (ROOT / u).exists():
+                problems.append(f"{f}: links ditoman.com/{u}, which is not on the site yet")
+        story = reports_announced([p])
+        for u in story:
+            if u in announced and not allow_repeat:
+                problems.append(f"{f}: {u} was already announced by {', '.join(announced[u])}")
+    for x in problems:
+        print("STOP:", x)
+    if problems:
+        print("Nothing was sent. Fix the post or the page, or run the workflow by hand to send a repeat on purpose.")
+        return 1
+    print(f"{len(files)} post(s) checked: every linked page and image is on the site, no repeated report.")
+    return 0
+
+
+def report(days=7):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = now - datetime.timedelta(days=days)
+    index = {e["u"]: e for e in json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))}
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    news = (ROOT / "news-sitemap.xml").read_text(encoding="utf-8")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    announced = reports_announced(posts())
+    rows, problems = [], []
+    out = git("log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html")
+    first = {}
+    when = ""
+    for line in out.splitlines():
+        if line.startswith("@"):
+            when = line[1:]
+        elif line.strip():
+            first[line.strip()] = when
+    for name, ts in first.items():
+        e = index.get(name)
+        if not e or e.get("k") != "story" or name.startswith("book-") or not ts:
+            continue
+        t = datetime.datetime.fromisoformat(ts).astimezone(datetime.timezone.utc)
+        if t < since:
+            continue
+        age_h = (now - t).total_seconds() / 3600
+        r = {"page": name, "published": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "cover": bool(e.get("i")) and (ROOT / e["i"]).exists(),
+             "sitemap": f"https://ditoman.com/{name}<" in sitemap,
+             "news_sitemap": f"https://ditoman.com/{name}<" in news,
+             "homepage": f'href="{name}"' in home,
+             "telegram": announced.get(name, [])}
+        if not r["cover"]:
+            problems.append(f"{name}: no cover image")
+        if not r["sitemap"]:
+            problems.append(f"{name}: not in sitemap.xml")
+        if age_h < 48 and not r["news_sitemap"]:
+            problems.append(f"{name}: under two days old but not in news-sitemap.xml")
+        if age_h < 48 and not r["homepage"]:
+            problems.append(f"{name}: under two days old but not on the homepage")
+        if len(r["telegram"]) > 1:
+            problems.append(f"{name}: announced {len(r['telegram'])} times on Telegram ({', '.join(r['telegram'])})")
+        rows.append(r)
+    rows.sort(key=lambda r: r["published"], reverse=True)
+    for p in posts()[-20:]:   # the newest posts: every link and image must be on the site
+        images, links = post_parts(p)
+        for img in images:
+            if not (ROOT / img).exists():
+                problems.append(f"telegram/{p.name}: image {img} is not in the repository")
+        for u in links:
+            if not (ROOT / u).exists():
+                problems.append(f"telegram/{p.name}: links ditoman.com/{u}, which is not on the site")
+    LOG.write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days, "problems": problems,
+                               "reports": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(rows)} reports from the last {days} days checked; {len(problems)} problem(s).")
+    for x in problems:
+        print("  -", x)
+    return 0
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args and args[0] == "--gate":
+        allow = "--allow-repeat" in args
+        sys.exit(gate([a for a in args[1:] if a != "--allow-repeat"], allow))
+    sys.exit(report())

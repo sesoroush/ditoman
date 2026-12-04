@@ -8,13 +8,16 @@ on:
     paths:
       - "*.html"
       - "data/companies/**"
+      - "data/front.json"
+      - "scripts/build_front.py"
       - "scripts/build_seo.py"
       - "scripts/build_search.py"
       - "scripts/build_chrome.py"
       - "scripts/skin.css"
       - "social/**/*.webp"
   schedule:
-    - cron: "40 19 * * *"
+    # every four hours: the homepage lead moves on when a pinned report's time is up, even on a day with no push
+    - cron: "40 3,7,11,15,19,23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -43,11 +46,13 @@ jobs:
         run: python3 scripts/build_links.py
       - name: SEO check (warnings only)
         run: python3 scripts/seo/check.py
+      - name: Publishing check, site and Telegram (warnings only, written to data/publish-log.json)
+        run: python3 scripts/publish_check.py || true
       - name: Commit result
         run: |
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json 'social/*/thumb.webp' 'social/*/card.webp'
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json data/publish-log.json 'social/*/thumb.webp' 'social/*/card.webp'
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop quietly: the run queued for that newer push redoes all of this from the newer tree.

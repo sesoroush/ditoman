@@ -60,6 +60,15 @@ jobs:
           fi
           echo "Posts to send:"; cat files.txt
 
+      - name: Check the posts against the site (nothing is sent if a linked page or image is missing)
+        run: |
+          # scripts/publish_check.py --gate: every ditoman.com page and image a post uses must be on the site, and a
+          # report already announced with its cover is not announced again. A run by hand may repeat on purpose.
+          [ -s files.txt ] || exit 0
+          REPEAT=""
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && REPEAT="--allow-repeat"
+          python3 scripts/publish_check.py --gate $(cat files.txt) $REPEAT
+
       - name: Send to Telegram
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

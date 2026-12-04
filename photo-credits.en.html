@@ -589,6 +589,19 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
 .tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
 @media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
+
+/* phones (4 Dec 2026): the lead report comes straight after the banner, the quick paths right under it, so the main
+   story is on the first screen; the gaps are set here because a flex column does not merge margins */
+@media (max-width: 600px) {
+  body[data-fp="o"] .fp { display: flex; flex-direction: column; }
+  body[data-fp="o"] .fp > * { order: 3; }
+  body[data-fp="o"] .fp > .fp-banner { order: 0; margin-bottom: 14px; }
+  body[data-fp="o"] .fp > .ld { order: 1; margin-bottom: 18px; }
+  body[data-fp="o"] .fp > .fp-quick { order: 2; margin-bottom: 0; }
+}
+/* the time a story was published, next to its date */
+.fp-meta time { font-variant-numeric: tabular-nums; }
+.ld-when { color: var(--ink2); font-size: 0.8rem; }
 </style>
   <link rel="stylesheet" href="theme.css?v=20261203c" />
   

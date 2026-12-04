@@ -53,6 +53,28 @@ def first_date(path):
     return out.splitlines()[-1] if out else ""
 
 
+_ADDED = None
+
+
+def first_time(path):
+    """The exact time a page first reached main (ISO 8601, UTC): the publication time of an article
+    (4 Dec 2026: datePublished and the news sitemap carried only the day)."""
+    global _ADDED
+    if _ADDED is None:
+        _ADDED = {}
+        out = git("log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html")
+        when = ""
+        for line in out.splitlines():
+            if line.startswith("@"):
+                when = line[1:]
+            elif line.strip():
+                _ADDED[line.strip()] = when   # newest first, so the first add wins
+    ts = _ADDED.get(path, "")
+    if not ts:
+        return ""
+    return datetime.datetime.fromisoformat(ts).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 _EDITS = None
 
 
@@ -242,15 +264,17 @@ def graph_for(name, title, desc, image, text):
         return [page, crumbs(home, (short, name))]
     if is_lesson or base in ARTICLES:
         short = re.sub(r"^(Ditoman Learn\s*\|\s*)?(Lesson \d+\s*\|\s*)?", "", short)
-        art = {"@type": "Article", "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
+        kind = "Article" if is_lesson or base in BOOKS else "NewsArticle"   # reports and news; lessons and book summaries stay Article
+        art = {"@type": kind, "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
                "description": desc, "image": BASE + image, "inLanguage": page_lang(name),
                "author": {"@id": BASE + "#organization"}, "publisher": ORG}
-        published = first_date(base) or first_date(name)
+        published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
         if published:
             art["datePublished"] = published
             modified = human_date(name)
-            # dateModified is always given; when the page has not changed since it was published it equals datePublished
-            art["dateModified"] = modified if modified and modified > published else published
+            # dateModified is always given; when the page has not changed since the day it was published it equals
+            # datePublished (the day of a later edit is enough: edits are not timed to the minute)
+            art["dateModified"] = modified if modified and modified > published[:10] else published
         kw = TAG_LABELS.get(base)
         if kw:   # the article's topic tags (build_tags.py), in Persian on Persian pages, English elsewhere
             art["keywords"] = ", ".join(t["fa"] if page_lang(name) == "fa" else t["en"] for t in kw)
@@ -358,8 +382,8 @@ def news_sitemap(pages):
         base = base_of(p.name)
         if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
             continue
-        published = first_date(base) or first_date(p.name)
-        if not published or published < since:
+        published = first_time(base) or first_time(p.name) or first_date(base) or first_date(p.name)
+        if not published or published[:10] < since:
             continue
         title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
         loc = BASE + p.name
