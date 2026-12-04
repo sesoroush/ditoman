@@ -44,7 +44,7 @@ jobs:
           else
             base="$BEFORE"
             git cat-file -e "$base^{commit}" 2>/dev/null || base="HEAD~1"
-            files="$(git diff --name-only --diff-filter=A "$base" HEAD -- 'telegram/admin/requests/*.json' | tr '\n' ' ')"
+            files="$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'telegram/admin/requests/*.json' | tr '\n' ' ')"
           fi
           echo "files=$files" >> "$GITHUB_OUTPUT"
           echo "Requests: ${files:-none}"

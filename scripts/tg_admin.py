@@ -22,6 +22,8 @@ Request format:
   ]
 }
 
+A run that was BLOCKED before any action (missing right, bad request) can be retried with the
+same id: edit the request file (for example bump "attempt") and push it to main.
 New posts are not sent from here: a new telegram/*.md file on main is still the one way to post.
 Writes telegram/admin/results/<id>.json (before/after state for rollback) and prints a
 Markdown summary to stdout for the issue comment. Exit code 1 if any action failed.
@@ -133,9 +135,12 @@ def main(path):
     lines = [f"**Telegram admin request `{rid}`**", ""]
 
     if out.exists():
-        print("\n".join(lines + ["Skipped: this request id already ran (see "
-                                 f"`{out}`). Use a new id to run it again."]))
-        return 0
+        prev = json.loads(out.read_text(encoding="utf-8"))
+        if prev.get("actions"):  # something was attempted: never run the same id twice
+            print("\n".join(lines + ["Skipped: this request id already ran (see "
+                                     f"`{out}`). Use a new id to run it again."]))
+            return 0
+        # a blocked run changed nothing, so the same id may be retried after the fix
     errs = validate(req, path)
     if not TOKEN:
         errs.append("TELEGRAM_BOT_TOKEN missing in GitHub Secrets")
