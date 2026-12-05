@@ -364,7 +364,16 @@ def bank_alt():
 
 
 def top():
-    return "\n    ".join((hero(), glance(), map_band(), pillars(), compare(), updates(), search()))
+    return "\n    ".join((hero(), glance(), map_band(), pillars(), services_link(), compare(), updates(), search()))
+
+
+def services_link():
+    """Link to the Iran Services Directory (scripts/build_services.py), kept when the hub is rebuilt."""
+    try:
+        import build_services
+        return build_services.link_block()
+    except Exception:
+        return ""
 
 
 def pillar_for_branch(slug):

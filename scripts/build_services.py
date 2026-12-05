@@ -1,58 +1,37 @@
-"""Iran Services Directory (سامانه‌های ایران) — preview builder.
+"""Iran Services Directory (سامانه‌های ایران) — iran-services.html and its English twin.
 
-    python3 scripts/build_services.py          # writes preview/services/iran-services(.en).html
+    python3 scripts/build_services.py            # live page + English twin + link blocks
+    python3 scripts/build_services.py --draft    # same pages, noindex
 
-Data: data/services/services.json (one record per official system; status, last check, source
-and address history per record). The page shell (header, menu, footer, fonts) is taken from the
-built guides preview so the look matches the live site exactly; only <main> and the head text
-are replaced. Preview pages are noindex. Nothing here touches the live site.
+Data: data/services/services.json — the single list of official systems (operating body, use,
+audience, status, last check, source, address history). Status values: verified (checked from inside
+Iran or on the operating body's own site), unverified (address from official sources, not yet
+checked from inside Iran), moved, down. The page never asks for or stores any login data.
+
+Link blocks (between services:start / services:end markers) go into iran.html (Iran Navigator) and
+navigator.html (starting a business) and are rewritten on every run. build_iran.py keeps the
+Iran Navigator block through iran_gateway.top().
 """
-import html
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = json.loads((ROOT / "data/services/services.json").read_text(encoding="utf-8"))
-OUT = ROOT / "preview/services"
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_front as F  # noqa: E402
+F.LIVE = "--draft" not in sys.argv
+import build_en_pages as E  # noqa: E402
 
-TXT = {
-    "fa": {
-        "title": "سامانه‌های ایران | دیتومان",
-        "desc": "راهنمای یک‌جای سامانه‌های رسمی و خدمات الکترونیکی ایران: مالیات، بیمه، ثبت، تجارت، بانک و بورس، مجوزها، قوانین و خدمات عمومی.",
-        "crumb": '<a href="../../iran.html">ایران نویگیتر</a> › سامانه‌ها و خدمات الکترونیکی',
-        "kick": "ایران نویگیتر",
-        "h1": "سامانه‌های ایران",
-        "lead": "نشانی رسمی، کاربرد و نهاد متولی سامانه‌هایی که کار روزمره‌ی کسب‌وکار، حسابداری و شهروندی به آن‌ها گره خورده است؛ یک‌جا و قابل جست‌وجو.",
-        "draft": "پیش‌نمایش فاز اول — منتشر نشده. همه‌ی نشانی‌ها هنوز «در انتظار بررسی»اند تا از داخل ایران یا از سایت نهاد متولی تأیید شوند.",
-        "search": "جست‌وجوی سامانه، کاربرد یا نهاد", "ph": "مثلاً: اظهارنامه، کارت بازرگانی، سجام",
-        "all": "همه", "aud": "برای", "count": "سامانه", "open": "ورود به سامانه",
-        "st": {"verified": "تأییدشده", "unverified": "در انتظار بررسی", "moved": "نشانی تغییر کرده", "down": "خارج از دسترس"},
-        "org": "نهاد متولی", "was": "نشانی قبلی",
-        "none": "نتیجه‌ای پیدا نشد.",
-        "note": "<b>دیتومان هیچ رمز، کد ملی یا اطلاعات ورودی از شما نمی‌گیرد.</b> همه‌ی پیوندها مستقیم به سایت رسمی همان نهاد می‌روند. پیش از وارد کردن اطلاعات، نشانی نوار مرورگر را با نشانی این صفحه مقایسه کنید. بعضی سامانه‌ها فقط از داخل ایران باز می‌شوند.",
-        "report": "گزارش پیوند خراب یا نشانی تازه", "dir": "rtl",
-    },
-    "en": {
-        "title": "Iran Services Directory | Ditoman",
-        "desc": "One place for Iran's official online systems: tax, insurance, registration, trade, banking and capital market, licences, laws and public services.",
-        "crumb": '<a href="../../iran.en.html">Iran Navigator</a> › Online services',
-        "kick": "Iran Navigator",
-        "h1": "Iran Services Directory",
-        "lead": "Official address, purpose and operating body of the systems that everyday business, accounting and citizen tasks in Iran depend on — searchable in one place.",
-        "draft": "Phase 1 preview — not published. Every address is still “awaiting check” until confirmed from inside Iran or on the operating body's own site.",
-        "search": "Search a system, task or body", "ph": "e.g. tax return, trade card, Sejam",
-        "all": "All", "aud": "For", "count": "systems", "open": "Open system",
-        "st": {"verified": "Verified", "unverified": "Awaiting check", "moved": "Address changed", "down": "Unavailable"},
-        "org": "Operated by", "was": "Former address",
-        "none": "No results.",
-        "note": "<b>Ditoman never asks for passwords, national ID numbers or login details.</b> Every link goes straight to the operating body's official site. Compare the address bar with the address listed here before entering anything. Some systems open only from inside Iran.",
-        "report": "Report a broken link or new address", "dir": "ltr",
-    },
-}
+t, esc = F.t, F.esc
+DATA = json.loads((ROOT / "data/services/services.json").read_text(encoding="utf-8"))
+NAME = "iran-services.html"
+START, END = "<!-- services:start -->", "<!-- services:end -->"
+ST = {"verified": ("تأییدشده", "Verified"), "unverified": ("بررسی از داخل ایران: در انتظار", "In-Iran check: pending"),
+      "moved": ("نشانی تغییر کرده", "Address changed"), "down": ("خارج از دسترس", "Unavailable")}
 
 CSS = """
-.gd { max-width: 1080px; margin: 0 auto; }
+.gd { max-width: 1080px; width: 100%; min-width: 0; margin: 0 auto; }
 .gd-draft { background: #fff7cc; border: 1px solid #e9d68a; border-radius: 6px; padding: 10px 14px; font-size: .88rem; color: #3b332c; margin-bottom: 18px; }
 .gd-hero { padding: 18px 0 6px; }
 .gd-crumb { font-size: .84rem; color: #5c5248; margin-bottom: 12px; } .gd-crumb a { color: #192B78; }
@@ -102,7 +81,7 @@ JS = """
       el.hidden=!ok; if(ok)n++;
     });
     document.querySelectorAll('.sv-sec').forEach(function(s){s.hidden=!s.querySelector('.sv-it:not([hidden])');});
-    document.getElementById('svn').textContent=n;
+    document.querySelectorAll('.svn').forEach(function(b){b.textContent=b.dataset.fa?String(n).replace(/\\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];}):n;});
     document.getElementById('svnone').hidden=n>0;
   }
   function chips(sel,set){
@@ -114,77 +93,124 @@ JS = """
     });
   }
   chips('.sv-chip.ca',function(v){cat=v;}); chips('.sv-chip.au',function(v){aud=v;});
+  function ph(){q.placeholder=q.getAttribute(document.documentElement.getAttribute('data-lang')==='en'||document.body.getAttribute('data-lang')==='en'?'data-en':'data-fa')||'';}
+  ph(); new MutationObserver(ph).observe(document.body,{attributes:true,attributeFilter:['data-lang']});
   q.addEventListener('input',run); run();
 })();
 """
 
 
-def num(n, lang):
-    return str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if lang == "fa" else str(n)
+
+def fa_num(n):
+    return str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
 
 
-def esc(s):
-    return html.escape(s or "", quote=True)
+def dom(url):
+    return re.sub(r"^https?://", "", url).rstrip("/")
 
 
-def build(lang):
-    T = TXT[lang]
-    o = "fa" if lang == "fa" else "en"
-    cats = DATA["categories"]
-    svc = DATA["services"]
-    chips_c = f'<button type="button" class="sv-chip ca" data-v="all" aria-pressed="true">{T["all"]}</button>' + "".join(
-        f'<button type="button" class="sv-chip ca" data-v="{c["id"]}" aria-pressed="false">{esc(c[o])}</button>' for c in cats)
-    chips_a = f'<button type="button" class="sv-chip au" data-v="all" aria-pressed="true">{T["aud"]}: {T["all"]}</button>' + "".join(
-        f'<button type="button" class="sv-chip au" data-v="{k}" aria-pressed="false">{esc(v[o])}</button>' for k, v in DATA["audiences"].items())
+def page():
+    cats, svc = DATA["categories"], DATA["services"]
+    chips_c = f'<button type="button" class="sv-chip ca" data-v="all" aria-pressed="true">{t("همه", "All")}</button>' + "".join(
+        f'<button type="button" class="sv-chip ca" data-v="{c["id"]}" aria-pressed="false">{t(esc(c["fa"]), esc(c["en"]))}</button>' for c in cats)
+    chips_a = f'<button type="button" class="sv-chip au" data-v="all" aria-pressed="true">{t("برای: همه", "For: all")}</button>' + "".join(
+        f'<button type="button" class="sv-chip au" data-v="{k}" aria-pressed="false">{t(esc(v["fa"]), esc(v["en"]))}</button>' for k, v in DATA["audiences"].items())
     secs = []
     for c in cats:
-        items = [s for s in svc if s["cat"] == c["id"]]
+        items = [x for x in svc if x["cat"] == c["id"]]
         if not items:
             continue
         rows = []
-        for s in items:
-            dom = re.sub(r"^https?://", "", s["url"]).rstrip("/")
-            search = " ".join([s[o], s["use"][o], s["org"][o], dom] + ([s["en"]] if o == "fa" else []))
-            was = "".join(f'<span class="sv-was">{T["was"]}: {esc(re.sub(r"^https?://", "", h["from"]).rstrip("/"))}</span>' for h in s["history"])
+        for x in items:
+            d = dom(x["url"])
+            search = " ".join([x["fa"], x["en"], x["use"]["fa"], x["use"]["en"], x["org"]["fa"], x["org"]["en"], d])
+            was = "".join(f'<span class="sv-was">{t("نشانی قبلی: " + esc(dom(h["from"])), "Former address: " + esc(dom(h["from"])))}</span>' for h in x["history"])
             rows.append(
-                f'<div class="sv-it" data-cat="{c["id"]}" data-aud="{" ".join(s["audience"])}" data-s="{esc(search)}">'
-                f'<b>{esc(s[o])}</b><p>{esc(s["use"][o])}</p>'
-                f'<div class="sv-meta"><span>{T["org"]}: {esc(s["org"][o])}</span>'
-                f'<em class="sv-st {s["status"]}">{T["st"][s["status"]]}</em>{was}'
-                f'<a class="sv-go" href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer nofollow" aria-label="{T["open"]}: {esc(s[o])}">{esc(dom)} ↗</a></div></div>')
-        secs.append(f'<section class="sv-sec" id="{c["id"]}"><h2>{esc(c[o])} <small>{num(len(items), lang)}</small></h2><div class="sv-grid">{"".join(rows)}</div></section>')
-    contact = "../../contact.html" if lang == "fa" else "../../contact.en.html"
-    main = (f'<main class="fp"><style>{CSS}</style><div class="gd">'
-            f'<div class="gd-draft">{T["draft"]}</div>'
-            f'<div class="gd-hero"><div class="gd-crumb">{T["crumb"]}</div><span class="gd-kick">{T["kick"]}</span>'
-            f'<h1>{T["h1"]}</h1><p>{T["lead"]}</p></div>'
-            f'<div class="sv-tools"><label for="svq">{T["search"]}</label><input id="svq" type="search" placeholder="{T["ph"]}" autocomplete="off">'
-            f'<div class="sv-chips" role="group">{chips_c}</div><div class="sv-chips" role="group">{chips_a}</div>'
-            f'<div class="sv-count"><span id="svn">{len(svc)}</span> {T["count"]}</div></div>'
-            f'{"".join(secs)}<p class="sv-none" id="svnone" hidden>{T["none"]}</p>'
-            f'<div class="gd-note">{T["note"]}<br><a class="sv-report" href="{contact}">{T["report"]}</a></div>'
-            f'</div><script>{JS}</script></main>')
-    shell = (ROOT / ("preview/guides/guides.html" if lang == "fa" else "preview/guides/guides.en.html")).read_text(encoding="utf-8")
-    page = re.sub(r"<main class=\"fp\">.*?</main>", lambda m: main, shell, count=1, flags=re.S)
-    page = re.sub(r"<title>.*?</title>", f"<title>{esc(T['title'])}</title>", page, count=1, flags=re.S)
-    page = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(T["desc"])}"', page, count=1)
-    page = re.sub(r'<link rel="canonical"[^>]*>\s*', "", page)
-    page = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', "", page)
-    page = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', "", page, flags=re.S)
-    # the borrowed shell has a few root-relative assets written without ../../ ; point them at the site root
-    page = re.sub(r'(\s(?:href|src)=")(?!https?:|\.\./|#|mailto:|data:|/)([^"]+)"', lambda m: m.group(1) + "../../" + m.group(2) + '"', page)
-    page = re.sub(r"url\(([\x27\"]?)fonts/", r"url(\1../../fonts/", page)
-    page = page.replace('<a href="../../learn.html" class="active">', '<a href="../../learn.html">', 1)
-    page = page.replace('<a href="../../learn.en.html" class="active">', '<a href="../../learn.en.html">', 1)
-    nav = "../../iran.html" if lang == "fa" else "../../iran.en.html"
-    page = page.replace(f'<a href="{nav}">', f'<a href="{nav}" class="active">', 1)
-    assert 'name="robots" content="noindex' in page
-    OUT.mkdir(parents=True, exist_ok=True)
-    name = "iran-services.html" if lang == "fa" else "iran-services.en.html"
-    (OUT / name).write_text(page, encoding="utf-8")
-    return OUT / name
+                f'<div class="sv-it" id="s-{x["id"]}" data-cat="{c["id"]}" data-aud="{" ".join(x["audience"])}" data-s="{esc(search)}">'
+                f'<h3>{t(esc(x["fa"]), esc(x["en"]))}</h3><p>{t(esc(x["use"]["fa"]), esc(x["use"]["en"]))}</p>'
+                f'<div class="sv-meta"><span>{t("نهاد متولی: " + esc(x["org"]["fa"]), "Operated by: " + esc(x["org"]["en"]))}</span>'
+                f'<em class="sv-st {x["status"]}">{t(*ST[x["status"]])}</em>{was}'
+                f'<a class="sv-go" href="{esc(x["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(d)} <span aria-hidden="true">↗</span></a></div></div>')
+        secs.append(f'<section class="sv-sec" id="{c["id"]}"><h2>{t(esc(c["fa"]), esc(c["en"]))} <small>{t(fa_num(len(items)), str(len(items)))}</small></h2>'
+                    f'<div class="sv-grid">{"".join(rows)}</div></section>')
+    n = len(svc)
+    html_body = (f'<style>{CSS}</style><div class="gd">'
+                 f'<div class="gd-hero"><nav class="gd-crumb" aria-label="breadcrumb"><a href="iran.html">{t("ایران نویگیتر", "Iran Navigator")}</a> › <span>{t("سامانه‌ها و خدمات الکترونیکی", "Online services")}</span></nav>'
+                 f'<span class="gd-kick">{t("ایران نویگیتر", "Iran Navigator")}</span>'
+                 f'<h1>{t("سامانه‌های ایران", "Iran Services Directory")}</h1>'
+                 f'<p>{t("نشانی رسمی، کاربرد و نهاد متولی سامانه‌هایی که کار روزمره‌ی کسب‌وکار، حسابداری و شهروندی به آن‌ها گره خورده است؛ یک‌جا و قابل جست‌وجو.", "Official address, purpose and operating body of the systems that everyday business, accounting and citizen tasks in Iran depend on, searchable in one place.")}</p></div>'
+                 f'<div class="sv-tools"><label for="svq">{t("جست‌وجوی سامانه، کاربرد یا نهاد", "Search a system, task or body")}</label>'
+                 f'<input id="svq" type="search" autocomplete="off" data-fa="مثلاً: اظهارنامه، کارت بازرگانی، سجام" data-en="e.g. tax return, trade card, Sejam">'
+                 f'<div class="sv-chips" role="group" aria-label="category">{chips_c}</div><div class="sv-chips" role="group" aria-label="audience">{chips_a}</div>'
+                 f'<div class="sv-count">{t(f'<b class="svn" data-fa="1">{fa_num(n)}</b> سامانه', f'<b class="svn">{n}</b> systems')}</div></div>'
+                 f'{"".join(secs)}<p class="sv-none" id="svnone" hidden>{t("نتیجه‌ای پیدا نشد.", "No results.")}</p>'
+                 f'<div class="gd-note">{t("<b>دیتومان هیچ رمز، کد ملی یا اطلاعات ورودی از شما نمی‌گیرد.</b> همه‌ی پیوندها مستقیم به سایت رسمی همان نهاد می‌روند. پیش از وارد کردن اطلاعات، نشانی نوار مرورگر را با نشانی این صفحه مقایسه کنید. بعضی سامانه‌ها فقط از داخل ایران باز می‌شوند. برچسب «بررسی از داخل ایران» یعنی نشانی از منابع رسمی گرفته شده و بررسی دوره‌ای آن از داخل ایران هنوز ثبت نشده است.", "<b>Ditoman never asks for passwords, national ID numbers or login details.</b> Every link goes straight to the operating body\'s official site. Compare the address bar with the address listed here before entering anything. Some systems open only from inside Iran. The “in-Iran check” label means the address comes from official sources and its periodic check from inside Iran has not been recorded yet.")}'
+                 f'<br><a class="sv-report" href="contact.html">{t("گزارش پیوند خراب یا نشانی تازه", "Report a broken link or new address")}</a></div>'
+                 f'</div><script>{JS}</script>')
+    return F.shell(NAME, "سامانه‌های ایران؛ نشانی رسمی خدمات الکترونیکی | دیتومان", "Iran Services Directory: official online systems | Ditoman",
+                   f"نشانی رسمی {fa_num(n)} سامانه‌ی ایران در یک‌جا: مالیات، بیمه، ثبت شرکت، تجارت و گمرک، بانک و بورس، مجوزها، قوانین و خدمات عمومی.",
+                   html_body, active="iran",
+                   desc_en=f"Official addresses of {n} Iranian online systems in one place: tax, insurance, company registration, trade and customs, banking and capital market, licences, laws and public services.")
+
+
+def link_block():
+    n = len(DATA["services"])
+    top = "".join(f'<a href="{NAME}#{c["id"]}">{t(esc(c["fa"]), esc(c["en"]))}</a>' for c in DATA["categories"])
+    return (f'{START}<section class="sv-link" aria-label="Iran Services Directory"><style>'
+            '.sv-link{max-width:1180px;margin:26px auto;padding:0 20px}.sv-link>a.sv-lk{display:block;background:#fff;border:1px solid #e2d5c5;border-inline-start:5px solid #192B78;border-radius:6px;padding:16px 18px;color:#090909!important;text-decoration:none}'
+            '.sv-link>a.sv-lk:hover{border-color:#090909}.sv-link b{display:block;font-weight:700;font-size:1.12rem}.sv-link small{display:block;color:#5c5248;font-size:.92rem;margin-top:3px;line-height:1.8}'
+            '.sv-link nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sv-link nav a{font-size:.82rem;padding:4px 10px;border:1px solid #d6c8b6;border-radius:999px;color:#3b332c!important;text-decoration:none}.sv-link nav a:hover{border-color:#090909}'
+            f'</style><a class="sv-lk" href="{NAME}"><b>{t("سامانه‌های ایران", "Iran Services Directory")} <span aria-hidden="true">{t("←", "→")}</span></b>'
+            f'<small>{t(f"نشانی رسمی {fa_num(n)} سامانه: مالیات، بیمه، ثبت، تجارت، بانک و بورس، مجوزها، قوانین و خدمات عمومی؛ با جست‌وجو و فیلتر.", f"Official addresses of {n} systems: tax, insurance, registration, trade, banking and capital market, licences, laws and public services; searchable.")}</small></a>'
+            f'<nav>{top}</nav></section>{END}')
+
+
+def put_block(name, anchor_re, after=True):
+    p = ROOT / name
+    if not p.exists():
+        return False
+    s = p.read_text(encoding="utf-8")
+    s = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", s, flags=re.S)
+    m = re.search(anchor_re, s, re.S)
+    if not m:
+        print(f"no anchor in {name}")
+        return False
+    i = m.end() if after else m.start()
+    blk = link_block()
+    if name.endswith(".en.html"):   # English pages carry no Persian text
+        blk = re.sub(r'<span class="i-fa" lang="fa">.*?</span>', "", blk, flags=re.S)
+        blk = re.sub(r'<span class="i-en" lang="en">(.*?)</span>', r"\1", blk, flags=re.S)
+    p.write_text(s[:i] + "\n" + blk + "\n" + s[i:], encoding="utf-8")
+    return True
+
+
+def check_guides():
+    """The guides' agency list (data/guides/agencies.json) must be a subset of this directory."""
+    p = ROOT / "data/guides/agencies.json"
+    if not p.exists():
+        return
+    have = {x["url"].rstrip("/").replace("www.", "") for x in DATA["services"]}
+    for a in json.loads(p.read_text(encoding="utf-8")):
+        if a["url"].rstrip("/").replace("www.", "") not in have:
+            print(f"WARNING: guides agency {a['id']} ({a['url']}) is not in data/services/services.json")
+
+
+def main():
+    check_guides()
+    src = page()
+    names = {p.name for p in ROOT.glob("*.html")} | {NAME}
+    (ROOT / NAME).write_text(src, encoding="utf-8")
+    (ROOT / NAME.replace(".html", ".en.html")).write_text(E.make_en(src, NAME, names), encoding="utf-8")
+    done = [NAME]
+    # Iran Navigator hub (one bilingual page): right after the 12 pillars
+    if put_block("iran.html", r'<section class="ng-sec" id="compare">', after=False):
+        done.append("iran.html")
+    # starting a business (navigator.html) and its English twin: before the footer
+    for nm in ("navigator.html", "navigator.en.html"):
+        if put_block(nm, r"</main>", after=False):
+            done.append(nm)
+    print(f"{len(DATA['services'])} systems; wrote {', '.join(done)} ({'live' if F.LIVE else 'draft, noindex'})")
 
 
 if __name__ == "__main__":
-    for lg in ("fa", "en"):
-        print(build(lg))
+    main()
