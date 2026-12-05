@@ -22,7 +22,7 @@ MEDIA = ROOT / "data" / "art-culture" / "media.json"
 SRC = ROOT / "assets" / "art-src"
 OUT = ROOT / "assets" / "art"
 UA = "DitomanBot/1.0 (https://ditoman.com; art encyclopedia images) python-urllib"
-FREE = re.compile(r"^(public domain|pd|cc0|cc[ -]by(-sa)?( \d\.\d)?|cc[ -]by(-sa)? \d\.\d [a-z]+|attribution|no restrictions)", re.I)
+FREE = re.compile(r"^(public domain|pd|cc0|fal|free art licen[cs]e|cc[ -]by(-sa)?( \d\.\d)?|cc[ -]by(-sa)? \d\.\d [a-z]+|attribution|no restrictions)", re.I)
 
 
 def get(url, binary=False):
@@ -130,7 +130,7 @@ def main():
                 print(rid, "saved")
                 continue
             found = []
-            if it.get("wiki"):
+            if it.get("wiki") and it["wiki"]:
                 f = wiki_lead(it["wiki"])
                 if f:
                     found.append(f)
