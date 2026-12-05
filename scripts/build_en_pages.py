@@ -420,8 +420,16 @@ def make_en(src, name, names, static=True):
     return put_hreflang(s, name)
 
 
+def art_meta():
+    """Titles and descriptions of the art encyclopedia pages, written by scripts/art/build.py (5 Dec 2026)."""
+    try:
+        return json.loads((ROOT / "data" / "art-culture" / "index.json").read_text(encoding="utf-8")).get("meta", {})
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 def main():
-    for k, v in company_meta().items():  # hand-written scripts/meta.json wins
+    for k, v in list(company_meta().items()) + list(art_meta().items()):  # hand-written scripts/meta.json wins
         META.setdefault(k, v)
         if v["en"]["desc"]:
             EN_DESC.setdefault(k, v["en"]["desc"])

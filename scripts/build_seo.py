@@ -195,6 +195,12 @@ def image_size(path):
     return None
 
 
+try:
+    ART_SCHEMA = json.loads((ROOT / "data" / "art-culture" / "index.json").read_text(encoding="utf-8")).get("schema", {})
+except (FileNotFoundError, ValueError):
+    ART_SCHEMA = {}
+
+
 def company_slugs():
     return {f.stem + ".html" for f in (ROOT / "data" / "companies").glob("*.json")}
 
@@ -288,6 +294,19 @@ def graph_for(name, title, desc, image, text):
         return [art, crumbs(*trail)]
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": page_lang(name),
             "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG}
+    art = ART_SCHEMA.get(base)
+    if art or base.startswith("art-"):   # the art encyclopedia (5 Dec 2026): the record as the page's main entity
+        section = {"artist-": ("Artists", "art-artists.html"), "artwork": ("Artworks", "art-works.html"), "museum-": ("Museums", "art-museums.html")}
+        trail = [home, ("Arts and culture", "culture.html")]
+        for k, v in section.items():
+            if base.startswith(k):
+                trail.append(v)
+        if art:
+            page["mainEntity"] = art
+            page["@type"] = "ProfilePage" if base.startswith("artist-") else "WebPage"
+        else:
+            page["@type"] = "CollectionPage"
+        return [page, crumbs(*trail, (short, name))]
     if name in company_slugs():
         firm = re.sub(r"\s*\(.*$", "", short)
         page["about"] = {"@type": "Organization", "name": firm}

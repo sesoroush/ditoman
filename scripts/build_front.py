@@ -1636,12 +1636,23 @@ def topic_hub(key, items):
     stories = [by[u] for u in d["stories"] if u in by]
     links = "".join(f'<a href="{h}"><b>{t(fa, en)}</b><span>{t(sfa, sen)}</span></a>' for h, fa, en, sfa, sen in d["links"] if (ROOT / h).exists())
     note = (f'<p class="au-note">{t("این مطلب جای مشاوره‌ی پزشکی را نمی‌گیرد.", "This is not medical advice.")}</p>' if key == "health" else "")
+    entries = ""
+    if key == "culture":   # the encyclopedia's eight doors (Art & Culture Encyclopedia, phase 1, 5 Dec 2026)
+        try:
+            secs = json.loads((ROOT / "data" / "art-culture" / "taxonomy.json").read_text(encoding="utf-8"))["sections"]
+        except (FileNotFoundError, ValueError, KeyError):
+            secs = []
+        live = [x for x in secs if (ROOT / x["href"].split("?")[0].split("#")[0]).exists()]
+        if live:
+            tiles = "".join(f'<a href="{x["href"]}"><b>{t(x["title"]["fa"], x["title"]["en"])}</b><span>{t(x["text"]["fa"], x["text"]["en"])}</span></a>' for x in live)
+            entries = (f'<section class="fp-sec"><div class="fp-head"><h2>{t("دانشنامه‌ی هنر و فرهنگ", "Art and culture encyclopedia")}</h2></div>'
+                       f'<section class="au-links">{tiles}</section></section>')
     body = f"""
     <section class="hub-hero" style="--dk:{d['color']}">
       <h1>{t(d['fa'], d['en'])}</h1>
       <p>{t(*d['sub'])}</p>
-    </section>
-    <section class="fp-sec"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
+    </section>{entries}
+    <section class="fp-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
     {f'<section class="fp-sec au-links">{links}</section>' if links else ''}"""
     return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
 
