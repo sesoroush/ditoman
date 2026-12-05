@@ -32,10 +32,12 @@ def build(items, desk="markets", title="خبرهای کوتاه", date_line=""):
                      ("IRANYekanXFaNum-Medium.woff2", 500)))
 
     rows = ""
+    # spread the rows over the free height so four items do not leave a hole
+    row_h = min(176, (1010 - ROW_TOP) // len(items))
     for n, it in enumerate(items):
         icon = it.get("icon") or pick_icon(it["title"], it.get("summary", ""))
         glyph = ICONS[icon].replace("C", colour)
-        top = ROW_TOP + n * ROW_H
+        top = ROW_TOP + n * row_h
         head = it["title"].strip()
         if len(head) > 72:
             head = head[:71].rsplit(" ", 1)[0] + "…"
