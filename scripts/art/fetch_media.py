@@ -145,8 +145,14 @@ def main():
                     save_jpeg(info["thumb"], SRC / rid / f"c{n}.jpg")
                 info["preview"] = f"assets/art-src/{rid}/c{n}.jpg" if info["free"] else None
                 rows.append(info)
+            met = []
             if it.get("met_q"):
-                for n, o in enumerate(met_search(it["met_q"])):
+                try:
+                    met = met_search(it["met_q"])
+                except Exception as ex:   # the Met search API may refuse a runner; Commons candidates still count
+                    print(rid, "met search failed:", ex)
+            if met:
+                for n, o in enumerate(met):
                     save_jpeg(o["thumb"], SRC / rid / f"m{n}.jpg")
                     o["preview"] = f"assets/art-src/{rid}/m{n}.jpg"
                     rows.append(o)
