@@ -1,0 +1,23 @@
+name: Art images (licensed)
+# Downloads freely licensed images for the art encyclopedia from Wikimedia Commons and The Met Open Access.
+# Runs on pushes that change the request list, on the art branches only; commits the result back to the same branch.
+on:
+  push:
+    branches: ["claude/art-*"]
+    paths: [data/art-culture/media-requests.json, scripts/art/fetch_media.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/art/fetch_media.py
+      - run: |
+          git config user.name "ditoman-bot"
+          git config user.email "bot@ditoman.com"
+          git add assets/art assets/art-src data/art-culture
+          git commit -m "Art images: candidates and chosen files" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
