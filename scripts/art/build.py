@@ -238,7 +238,8 @@ ART_CSS = """
 .art-count { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; }
 .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .art-grid .k-card { grid-template-columns: 1fr; }
-.art-grid .k-card .k-shot { min-height: 220px; }
+.art-grid .k-card .k-shot { position: relative; height: 240px; min-height: 0; background: #FBF6EF; }
+.art-grid .k-card .k-shot img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; padding: 10px; box-sizing: border-box; aspect-ratio: auto !important; }
 .art-grid .k-card-body h3 { font-size: 1.35rem !important; }
 .art-id { color: var(--muted); font-size: 0.9rem; margin-top: 4px; direction: ltr; display: inline-block; }
 .art-list { list-style: none; max-width: 46em; }
@@ -389,7 +390,10 @@ FILTER_JS = """
     document.getElementById("art-n").textContent = n;
     document.getElementById("art-none").hidden = n > 0;
   }
-  function lang() { return (document.body.getAttribute("data-lang") || document.documentElement.lang || "fa").slice(0, 2) === "en" ? "en" : "fa"; }
+  function lang() {
+    if ((document.documentElement.lang || "").slice(0, 2) === "en") return "en";
+    return document.body.getAttribute("data-lang") === "en" ? "en" : "fa";
+  }
   function labels() {
     var l = lang();
     box.querySelectorAll("option").forEach(function (o) { o.textContent = o.getAttribute("data-" + l); });
@@ -491,6 +495,8 @@ def main():
              "database": {"artists": len(ARTISTS), "works": len(WORKS), "verified_artists": len(V_A), "verified_works": len(V_W)}}
     (DATA / "art-culture" / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(V_A)} artists, {len(V_W)} works, {len(V_M)} museums verified; {len(written)} pages")
+    import lang_unify   # the site-wide language switch and header, as every page generator does
+    lang_unify.main()
 
 
 if __name__ == "__main__":
