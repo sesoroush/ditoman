@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>خلاصه کتاب بخوان، بنویس، مالک شو | دیتومان</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Read Write Own نوشته‌ی کریس دیکسون (۲۰۲۴): سه دوره‌ی اینترنت، شبکه‌ی پروتکلی و شرکتی و بلاکچینی، توکن و مالکیت، نقدها و ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-read-write-own.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-read-write-own.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-read-write-own.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-read-write-own.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="خلاصه کتاب بخوان، بنویس، مالک شو | دیتومان" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از Read Write Own نوشته‌ی کریس دیکسون (۲۰۲۴): سه دوره‌ی اینترنت، شبکه‌ی پروتکلی و شرکتی و بلاکچینی، توکن و مالکیت، نقدها و ده درس. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-read-write-own.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-read-write-own/card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="1200" />
+<meta property="og:image:alt" content="خلاصه کتاب بخوان، بنویس، مالک شو | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="خلاصه کتاب بخوان، بنویس، مالک شو | دیتومان" />
+<meta name="twitter:description" content="خلاصه و تحلیل دیتومان از Read Write Own نوشته‌ی کریس دیکسون (۲۰۲۴): سه دوره‌ی اینترنت، شبکه‌ی پروتکلی و شرکتی و بلاکچینی، توکن و مالکیت، نقدها و ده درس. Ditoman book summary." />
+<meta name="twitter:image" content="https://ditoman.com/social/book-read-write-own/card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-read-write-own.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-read-write-own.html",
+   "headline": "خلاصه کتاب بخوان، بنویس، مالک شو",
+   "description": "خلاصه و تحلیل دیتومان از Read Write Own نوشته‌ی کریس دیکسون (۲۰۲۴): سه دوره‌ی اینترنت، شبکه‌ی پروتکلی و شرکتی و بلاکچینی، توکن و مالکیت، نقدها و ده درس. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-read-write-own/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-05T13:55:23Z",
+   "dateModified": "2026-12-05T13:55:23Z",
+   "about": {
+    "@type": "Book",
+    "name": "Read Write Own",
+    "author": {
+     "@type": "Person",
+     "name": "Chris Dixon"
+    },
+    "alternateName": "بخوان، بنویس، مالک شو",
+    "datePublished": "2024",
+    "isbn": "9780593731383"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "خلاصه کتاب بخوان، بنویس، مالک شو",
+     "item": "https://ditoman.com/book-read-write-own.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-read-write-own/card.webp" srcset="social/book-read-write-own/card.webp 900w, social/book-read-write-own/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Read Write Own" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-read-write-own/en-card.webp" srcset="social/book-read-write-own/en-card.webp 900w, social/book-read-write-own/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Read Write Own" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «بخوان، بنویس، مالک شو»؛ ده درس درباره‌ی اینکه اینترنت مال چه کسی است</h1>
+<div data-h1 lang="en">Book summary: Read Write Own, ten lessons on who owns the internet</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کریس دیکسون، سرمایه‌گذار حوزه‌ی کریپتو، می‌گوید شبکه‌های بلاکچینی می‌توانند مالکیت اینترنت را از چند شرکت بزرگ به کاربران و سازندگان برگردانند. استدلال او، نقد منتقدانش و برداشت ما را جدا از هم می‌خوانیم.</p>
+<p class="subtitle" lang="en">Chris Dixon, a crypto investor, argues that blockchain networks can move ownership of the internet from a few large companies back to users and builders. We set out his argument, his critics and our own reading separately.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۲۴</b><b lang="en">2024</b><span lang="fa">سال انتشار</span><span lang="en">published</span></div>
+<div class="stat"><b lang="fa">۳۲۰ صفحه</b><b lang="en">320 pages</b><span lang="fa">حجم کتاب</span><span lang="en">length</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h2 data-sh><span class="check-number">1.</span> در یک نگاه</h2>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Read Write Own: Building the Next Era of the Internet</td></tr><tr><td>ترجمه‌ی عنوان</td><td>بخوان، بنویس، مالک شو؛ ساختن دوره‌ی بعدی اینترنت</td></tr><tr><td>نویسنده</td><td>کریس دیکسون، شریک شرکت سرمایه‌گذاری اندریسن هوروویتز و مدیر بخش کریپتوی آن</td></tr><tr><td>ناشر</td><td>Random House در آمریکا؛ Cornerstone Press در بریتانیا</td></tr><tr><td>انتشار</td><td>۳۰ ژانویه‌ی ۲۰۲۴؛ چاپ شومیز فوریه‌ی ۲۰۲۵</td></tr><tr><td>حجم</td><td>۳۲۰ صفحه؛ پنج بخش و چهارده فصل</td></tr><tr><td>موضوع</td><td>چرا اینترنت به دست چند شرکت افتاد و آیا شبکه‌های بلاکچینی می‌توانند مالکیت را به کاربران برگردانند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> به نظر نویسنده، مهم‌ترین پرسش اینترنت این است که شبکه مال چه کسی است؛ چون هر که مالک شبکه باشد، قاعده را می‌نویسد و سهم پول را تعیین می‌کند.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر، فهرست فصل‌ها و مقدمه در نمونه‌ی رسمی ناشر، گفت‌وگوی نویسنده با مک‌کنزی و پنج نقد منتشرشده است؛ فصل‌های دوم تا چهاردهم را فقط از روی عنوان‌ها و همین منابع می‌شناسیم. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h2 data-sh><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h2>
+<p>کریس دیکسون از سال ۲۰۱۳ در شرکت اندریسن هوروویتز کار می‌کند و صندوق کریپتوی آن را راه انداخته است. به گفته‌ی ناشر، این صندوق از ۳۰۰ میلیون دلار در ۲۰۱۸ به بیش از ۷ میلیارد دلار رسیده است.</p>
+<p>همین جمله دو چیز را با هم می‌گوید. نویسنده این حوزه را از نزدیک می‌شناسد. و نویسنده در درست از آب درآمدنِ حرف خودش نفع مالی بزرگی دارد. هر دو را هنگام خواندن در ذهن نگه می‌داریم.</p>
+<p>کتاب دو کار می‌کند. اول تاریخ اینترنت را از زاویه‌ی «چه کسی شبکه را کنترل می‌کند» روایت می‌کند. بعد استدلال می‌کند که <a class="xl" href="lesson01.html">بلاکچین</a> راهی برای ساختن شبکه‌هایی است که مالکشان کاربران و سازندگان باشند.</p>
+<p>سراغش رفتیم چون پرسشش پرسش ما هم هست: کسی که روی یک سکو کار می‌کند، محتوا می‌سازد یا می‌فروشد، چقدر از آنچه ساخته مال خودش است؟</p>
+<h2 data-sh><span class="check-number">3.</span> ده درس درباره‌ی مالکیت اینترنت</h2>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن. هر جا «به نظر نویسنده» آمده، ادعای اوست، نه واقعیتِ پذیرفته‌شده.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. شبکه مهم‌تر از دستگاه است</strong></p>
+<p>گوشی و رایانه ابزارند. ارزش اصلی در شبکه‌هایی است که آدم‌ها را به هم وصل می‌کنند: ایمیل، وب، شبکه‌ی اجتماعی، بازار آنلاین.</p>
+<p>نویسنده می‌گوید طراحی شبکه تعیین می‌کند قدرت و پول کجا جمع شود. برای همین، بحث فنی درباره‌ی ساختار شبکه در واقع بحث اقتصادی است.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از اینکه روی سکویی کار بسازیم، بپرسیم قاعده‌ی آن را چه کسی می‌تواند عوض کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. سه دوره‌ی اینترنت</strong></p>
+<p>کتاب تاریخ اینترنت را سه دوره می‌کند. دوره‌ی «خواندن»، حدود ۱۹۹۰ تا ۲۰۰۵: هر کسی می‌توانست اطلاعات را ببیند. دوره‌ی «خواندن و نوشتن»، حدود ۲۰۰۶ تا ۲۰۲۰: هر کسی می‌توانست منتشر کند، اما روی سکوی شرکت‌ها.</p>
+<p>دوره‌ی سوم، «خواندن، نوشتن و مالک شدن»، همان چیزی است که نویسنده امید دارد بلاکچین بسازد.</p>
+<p><strong>نکته‌ی درس:</strong> این تقسیم‌بندی یک روایت است، نه یک قانون؛ دوره‌ی سوم هنوز بیشتر وعده است تا واقعیت.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson02.html" style="color:#57D9C7">چرا بلاکچین مهم است؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. شبکه‌ی پروتکلی: مال هیچ‌کس، برای همه</strong></p>
+<p>ایمیل و وب روی پروتکل‌های باز ساخته شده‌اند. هیچ شرکتی مالکشان نیست و کسی نمی‌تواند درِ آن‌ها را به روی دیگران ببندد. اگر از یک سرویس ایمیل ناراضی باشیم، با همان نشانی‌ها سراغ سرویس دیگری می‌رویم.</p>
+<p>ضعفشان هم همین‌جاست: کسی برایشان پول و امکانات تازه نمی‌آورد. کتاب سرنوشت RSS را مثال می‌زند؛ پروتکل بازی که در رقابت با شبکه‌های اجتماعیِ شرکتی کنار رفت.</p>
+<p><strong>نکته‌ی درس:</strong> باز بودن کافی نیست؛ شبکه‌ی باز هم بودجه و انگیزه برای بهتر شدن می‌خواهد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. شبکه‌ی شرکتی: اول جذب، بعد برداشت</strong></p>
+<p>شرکت‌ها شبکه‌های راحت‌تر و سریع‌تری ساختند، چون می‌توانستند سرمایه بیاورند. اما به گفته‌ی کتاب، این شبکه‌ها چرخه‌ای تکراری دارند.</p>
+<p>در آغاز، سکو با شرایط سخاوتمندانه کاربر، سازنده و کسب‌وکار جذب می‌کند. وقتی همه آمدند و رفتن سخت شد، قاعده عوض می‌شود: دسترسی کمتر، کارمزد بیشتر، رقابت با همان‌هایی که سکو را بزرگ کردند.</p>
+<p><strong>نکته‌ی درس:</strong> مخاطبی که روی سکوی دیگران داریم، امانت است؛ فهرست مشتری و راه تماس مستقیم، مال خودمان.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. سهم سکو را حساب کنیم</strong></p>
+<p>«نرخ برداشت» یعنی سکو از هر درآمدی که روی آن ساخته می‌شود چقدر برای خودش برمی‌دارد. مقدمه‌ی کتاب می‌گوید کارمزد فروشگاه‌های اپلیکیشن تا ۳۰ درصد می‌رسد و بیشتر شبکه‌های اجتماعی بزرگ تقریباً همه‌ی درآمد تبلیغ را خودشان نگه می‌دارند.</p>
+<p>منتقدان به این حساب ایراد دارند. دیو کارپف می‌گوید کتاب این مفهوم را یک‌دست به کار نمی‌برد و هزینه‌ی اداره‌ی شبکه را نادیده می‌گیرد.</p>
+<p><strong>نکته‌ی درس:</strong> برای هر کانال فروش یک عدد ساده داشته باشیم: از هر صد تومان، چقدر به دست خودمان می‌رسد؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. بلاکچین به‌عنوان «رایانه‌ای با قول ثابت»</strong></p>
+<p>به نظر نویسنده، بلاکچین نوع تازه‌ای از رایانه است که قاعده‌هایش در نرم‌افزار نوشته شده و یک طرف به‌تنهایی نمی‌تواند عوضشان کند. پس شبکه‌ای که روی آن ساخته شود، می‌تواند به کاربرانش قولی بدهد که بعداً پس گرفتنی نباشد.</p>
+<p>مالی وایت، از منتقدان جدی این حوزه، همین‌جا ایراد می‌گیرد: قاعده‌ی بلاکچین‌ها هم عوض می‌شود، با تصمیم گروه‌هایی که شبکه را اداره می‌کنند.</p>
+<p><strong>نکته‌ی درس:</strong> «کد قانون است» را با یک پرسش بسنجیم: این کد را چه کسانی و با چه رأیی می‌توانند تغییر دهند؟</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson27.html" style="color:#57D9C7">چه کسی بلاکچین را اداره می‌کند؟</a> و <a href="lesson28.html" style="color:#57D9C7">اتریوم و قرارداد هوشمند</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. توکن یعنی سهمی از شبکه</strong></p>
+<p>در روایت کتاب، توکن ابزار مالکیت است: واحدی دیجیتال که می‌تواند حق رأی، سهمی از درآمد یا دسترسی به شبکه را به دارنده‌اش بدهد. با آن می‌شود کاربران اولیه را شریک کرد، نه فقط مشتری.</p>
+<p>این نگاه نویسنده است. در عمل، بسیاری از توکن‌ها هیچ‌کدام از این حق‌ها را نمی‌دهند و فقط خرید و فروش می‌شوند. فورچون در نقدش می‌نویسد کتاب به این اتهام نمی‌پردازد که سرمایه‌گذاران بزرگ توکن‌هایشان را به خریداران خرد فروخته‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> هر توکن را با یک پرسش بسنجیم: دقیقاً چه حقی به من می‌دهد و چه کسی ضامن آن است؟</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson29.html" style="color:#57D9C7">کوین و توکن چه فرقی دارند؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. نرم‌افزار مثل آجر لگو</strong></p>
+<p>کتاب از نرم‌افزار متن‌باز و از «ترکیب‌پذیری» دفاع می‌کند: هر تکه کدی که یک بار نوشته و منتشر شده، آجری است که دیگران می‌توانند رویش بسازند، بدون اجازه گرفتن.</p>
+<p>این بخش کمترین مخالف را دارد. حتی مالی وایت کتاب را برای نقد تمرکز تجاری و دفاع از متن‌باز و پروتکل‌های باز تحسین می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> کاری که دیگران بتوانند رویش بسازند، بیشتر عمر می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. «رایانه» در برابر «کازینو»</strong></p>
+<p>نویسنده دو فرهنگ را از هم جدا می‌کند. «رایانه» یعنی کسانی که با بلاکچین نرم‌افزار و شبکه می‌سازند. «کازینو» یعنی سفته‌بازی، توکن‌های بی‌پشتوانه و صرافی‌هایی مثل اف‌تی‌اکس. او می‌گوید قانون‌گذاری باید دومی را مهار کند بدون اینکه اولی را خفه کند.</p>
+<p>منتقدان این جداسازی را زیادی راحت می‌دانند. به نوشته‌ی مالی وایت، کتاب هنوز نمونه‌ی موفق و بزرگی از کاربرد غیرسفته‌بازانه نام نمی‌برد؛ و به نوشته‌ی کارپف، شکست‌های بزرگ این صنعت در کتاب فقط گذرا آمده‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> فناوری و بازارِ دورِ آن دو چیزند؛ اما کسی که مدعی جدایی‌شان است، باید نمونه نشان دهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson05.html" style="color:#57D9C7">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. کاربردها هنوز در راه‌اند</strong></p>
+<p>فصل پایانی کاربردهایی را فهرست می‌کند که نویسنده به آن‌ها امیدوار است: شبکه‌ی اجتماعی، بازی، ان‌اف‌تی، داستان‌نویسی جمعی، زیرساخت مالی به‌عنوان کالای عمومی، سهم‌دهی به سازندگان در دوره‌ی هوش مصنوعی و تشخیص محتوای جعلی.</p>
+<p>خودِ کتاب این مرحله را با سال‌های پیش از فراگیر شدن گوشی هوشمند مقایسه می‌کند. فورچون همین را نقطه‌ضعف می‌داند: پس از این‌همه سال، چرا هنوز منتظر آن لحظه‌ایم؟</p>
+<p><strong>نکته‌ی درس:</strong> به وعده با احترام گوش کنیم و با شواهد قضاوت کنیم.</p>
+<h2 data-sh><span class="check-number">4.</span> سه نوع شبکه در یک جدول</h2>
+<div class="tw"><table><tr><th></th><th>شبکه‌ی پروتکلی</th><th>شبکه‌ی شرکتی</th><th>شبکه‌ی بلاکچینی (به روایت نویسنده)</th></tr><tr><td>نمونه</td><td>ایمیل، وب</td><td>شبکه‌های اجتماعی، فروشگاه اپلیکیشن</td><td>شبکه‌های ساخته‌شده روی بلاکچین</td></tr><tr><td>مالک</td><td>هیچ‌کس</td><td>یک شرکت</td><td>دارندگان توکن</td></tr><tr><td>چه کسی قاعده را عوض می‌کند</td><td>جامعه‌ی توسعه‌دهندگان، به‌کندی</td><td>مدیران شرکت، هر وقت بخواهند</td><td>رأی‌گیری طبق قاعده‌ی نوشته‌شده در کد</td></tr><tr><td>نقطه‌ی قوت</td><td>باز و بدون اجازه</td><td>سرمایه، سرعت، راحتی</td><td>وعده‌ی ترکیب هر دو</td></tr><tr><td>نقطه‌ی ضعف</td><td>کمبود بودجه و امکانات</td><td>چرخه‌ی جذب و برداشت</td><td>هنوز در بیشتر موارد ثابت نشده؛ سفته‌بازی، پیچیدگی</td></tr></table></div>
+<p style="color:#9fb6b9">ستون سوم ادعای کتاب است. ردیف آخرِ آن را ما از نقدها افزوده‌ایم.</p>
+<h2 data-sh><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h2>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده یا منتقدانش.</blockquote>
+<p>نیمه‌ی اول کتاب، حتی برای کسی که به بلاکچین هیچ علاقه‌ای ندارد، به‌دردبخور است. فروشنده‌ای که همه‌ی مشتری‌هایش را در یک شبکه‌ی اجتماعی دارد، برنامه‌نویسی که درآمدش به یک فروشگاه اپلیکیشن بسته است و <a class="xl" href="remote-income-from-iran.html">فریلنسری</a> که فقط روی یک سکو کار می‌گیرد، همه در برابر «تغییر قاعده» آسیب‌پذیرند. برای کاربر ایرانی، که دسترسی‌اش به سکوها می‌تواند یک‌شبه عوض شود، این درس آشناتر هم هست.</p>
+<p>نتیجه‌ی عملی ساده است: یک کانال مستقیم داشته باشیم. وب‌سایت خودمان، فهرست ایمیل یا شماره‌ی مشتری، و نسخه‌ی پشتیبان از کارهایمان.</p>
+<p>نیمه‌ی دوم را با دقت بیشتری بخوانیم. اینکه یک توکن «مالکیت» نامیده شود، آن را مالکیت نمی‌کند. حق واقعی، قاعده‌ی تغییر و سهم بنیان‌گذاران و سرمایه‌گذاران اولیه را باید جداگانه دید. این پرسش‌ها را در درس‌های دیتومان با هم مرور کرده‌ایم.</p>
+<p>و یک عادت خوب برای هر کتابی: بپرسیم نویسنده کجا ایستاده است. دیکسون این را پنهان نمی‌کند که سرمایه‌گذار همین حوزه است؛ کار ما این است که حرف او را کنار حرف منتقدانش بگذاریم.</p>
+<h2 data-sh><span class="check-number">6.</span> نقدها و محدودیت‌ها</h2>
+<ul>
+<li><strong>تعارض منافع:</strong> مالی وایت می‌نویسد کتاب از شرکت‌هایی تعریف می‌کند که صندوق نویسنده در آن‌ها سرمایه گذاشته، بی‌آنکه همه‌جا این رابطه را بگوید؛ فورچون همین را درباره‌ی شبکه‌ی هلیوم یادآوری می‌کند</li>
+</ul>
+<ul>
+<li><strong>کمبود نمونه‌ی موفق:</strong> به نوشته‌ی وایت، بخش «اینجا و اکنون» کوتاه است و کاربرد غیرسفته‌بازانه‌ای در مقیاس بزرگ معرفی نمی‌کند</li>
+</ul>
+<ul>
+<li><strong>شکست‌ها کم‌رنگ‌اند:</strong> دیو کارپف می‌گوید کتاب با شکست‌های این صنعت روبه‌رو نمی‌شود و تاریخ وب را هم بدون نقش دولت، قانون ضدانحصار و بودجه‌ی عمومی روایت می‌کند</li>
+</ul>
+<ul>
+<li><strong>راه‌حل‌های دیگر دیده نشده‌اند:</strong> به نظر منتقدان، مهار قدرت سکوها راه‌های دیگری هم دارد، مثل قانون رقابت و پروتکل‌های بازِ بدون توکن، که کتاب کمتر جدی‌شان می‌گیرد</li>
+</ul>
+<ul>
+<li><strong>متن فنی سنگین است:</strong> Publishers Weekly کتاب را روشنگر اما فنی می‌داند و Kirkus می‌گوید فناوری همچنان سخت‌فهم می‌ماند و خواننده بهتر است به بخش رمزارزها با احتیاط نگاه کند</li>
+</ul>
+<ul>
+<li><strong>نقطه‌ی قوتِ پذیرفته‌شده:</strong> فورچون آن را پخته‌ترین دفاع از بلاکچین تا آن زمان می‌خواند و حتی منتقدان، نقد کتاب به تمرکز قدرت در سکوها را جدی می‌گیرند</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما مقدمه و فهرست را در نمونه‌ی ناشر خوانده‌ایم و باقی را از معرفی ناشر، گفت‌وگوی نویسنده و نقدها برداشته‌ایم، نه از متن کامل</li>
+</ul>
+<h2 data-sh><span class="check-number">7.</span> برای چه کسی مفید است؟</h2>
+<ul>
+<li>سازنده‌ی محتوا، فروشنده‌ی آنلاین و برنامه‌نویسی که درآمدش به سکوی دیگران وابسته است</li>
+</ul>
+<ul>
+<li>کسی که می‌خواهد بهترین نسخه‌ی استدلال طرفداران وب۳ را بشنود و بعد خودش قضاوت کند</li>
+</ul>
+<ul>
+<li>دانشجو و علاقه‌مند اقتصاد دیجیتال که می‌خواهد بفهمد «اثر شبکه» چطور به قدرت بازار تبدیل می‌شود</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> تشخیص کتاب را بسیاری می‌پذیرند: شبکه‌هایی که بر آن‌ها زندگی و کار می‌کنیم مال ما نیستند. نسخه‌ای که می‌پیچد هنوز محل بحث است و نویسنده‌اش در آن ذی‌نفع است. پرسش خوبش را نگه می‌داریم و جواب را با هم دنبال می‌کنیم.</p>
+<p><strong>پرسش پایانی:</strong> اگر فردا سکویی که بیشترین کار یا مخاطبت روی آن است قاعده‌اش را عوض کند، چه چیزی برایت می‌ماند؟</p>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="lesson27.html">چه کسی بلاکچین را اداره می‌کند؟</a></li><li><a href="lesson29.html">کوین و توکن چه فرقی دارند؟</a></li><li><a href="lesson05.html">پیش از دست زدن به هر توکن، این‌ها را بررسی کنید</a></li><li><a href="book-the-cryptopians.html">خلاصه کتاب «کریپتوپیایی‌ها»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h2 data-sh>منابع</h2><ul class="sources"><li><a href="https://www.penguinrandomhouse.com/books/744504/read-write-own-by-chris-dixon/9780593731390" target="_blank" rel="noopener">Penguin Random House: Read Write Own (publisher page)</a></li><li><a href="https://cdn.penguin.co.uk/dam-assets/books/9781529925623/9781529925623-sample.pdf" target="_blank" rel="noopener">Cornerstone Press / Penguin UK: official sample with contents and introduction (PDF)</a></li><li><a href="https://www.mckinsey.com/featured-insights/mckinsey-on-books/author-talks-chris-dixon-on-how-to-reshape-the-digital-landscape" target="_blank" rel="noopener">McKinsey Author Talks: Chris Dixon on how to reshape the digital landscape</a></li><li><a href="https://www.kirkusreviews.com/book-reviews/chris-dixon/read-write-own/" target="_blank" rel="noopener">Kirkus Reviews: Read Write Own</a></li><li><a href="https://www.publishersweekly.com/9780593731383" target="_blank" rel="noopener">Publishers Weekly: Read Write Own</a></li><li><a href="https://www.citationneeded.news/review-read-write-own-by-chris-dixon/" target="_blank" rel="noopener">Molly White, Citation Needed: review of Read Write Own</a></li><li><a href="https://davekarpf.substack.com/p/read-write-own-reviewed" target="_blank" rel="noopener">Dave Karpf: Read Write Own, reviewed</a></li><li><a href="https://fortune.com/crypto/2024/01/31/review-read-write-own-venture-capitalist-chris-dixon-crypto-blockchain-internet/" target="_blank" rel="noopener">Fortune: review of Read Write Own (Jeff John Roberts)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۴ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h2 data-sh><span class="check-number">1.</span> At a glance</h2>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Read Write Own: Building the Next Era of the Internet</td></tr><tr><td>Author</td><td>Chris Dixon, general partner at the venture firm Andreessen Horowitz and head of its crypto arm</td></tr><tr><td>Publisher</td><td>Random House in the US; Cornerstone Press in the UK</td></tr><tr><td>Published</td><td>30 January 2024; paperback February 2025</td></tr><tr><td>Length</td><td>320 pages; five parts and fourteen chapters</td></tr><tr><td>Subject</td><td>Why the internet ended up in the hands of a few companies, and whether <a class="xl" href="lesson01.en.html">blockchain</a> networks can return ownership to users</td></tr></table></div>
+<p><strong>The idea in one line:</strong> in the author's view, the most important question about the internet is who owns the network, because whoever owns it writes the rules and decides how the money is shared.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's description, the table of contents and introduction in the publisher's official sample, the author's interview with McKinsey and five published reviews; chapters two to fourteen we know only from their titles and these sources. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h2 data-sh><span class="check-number">2.</span> What this book is, and why we picked it</h2>
+<p>Chris Dixon has worked at Andreessen Horowitz since 2013 and founded its crypto fund. According to the publisher, that fund grew from 300 million dollars in 2018 to more than 7 billion.</p>
+<p>That sentence says two things at once. The author knows this field at close range. And the author has a large financial interest in his own argument turning out right. We keep both in mind while reading.</p>
+<p>The book does two jobs. First it retells the history of the internet from the angle of who controls the network. Then it argues that blockchains are a way to build networks owned by their users and builders.</p>
+<p>We picked it because its question is ours too: when someone works, creates or sells on a platform, how much of what they built is really theirs?</p>
+<h2 data-sh><span class="check-number">3.</span> Ten lessons on who owns the internet</h2>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's main ideas, not quotations from it. Wherever we write "in the author's view", it is his claim, not settled fact.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. The network matters more than the device</strong></p>
+<p>Phones and computers are tools. The real value sits in the networks that connect people: email, the web, social networks, online marketplaces.</p>
+<p>The author says a network's design decides where power and money collect. That is why a technical debate about network structure is really an economic one.</p>
+<p><strong>The takeaway:</strong> before building on a platform, ask who is able to change its rules.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. Three eras of the internet</strong></p>
+<p>The book splits internet history into three eras. The read era, roughly 1990 to 2005: anyone could see information. The read-write era, roughly 2006 to 2020: anyone could publish, but on companies' platforms.</p>
+<p>The third, read-write-own, is what the author hopes blockchains will build.</p>
+<p><strong>The takeaway:</strong> this division is a story, not a law; the third era is still more promise than fact.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson02.html" style="color:#57D9C7">Why blockchain matters</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Protocol networks: owned by no one, open to all</strong></p>
+<p>Email and the web run on open protocols. No company owns them and nobody can shut others out. If we dislike one email service, we move to another and keep the same addresses.</p>
+<p>Their weakness is the other side of that: nobody brings them money and new features. The book uses the fate of RSS as its example, an open protocol that lost out to corporate social networks.</p>
+<p><strong>The takeaway:</strong> openness is not enough; an open network also needs funding and a reason to improve.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Corporate networks: attract first, extract later</strong></p>
+<p>Companies built easier and faster networks because they could raise capital. But according to the book, these networks follow a recurring cycle.</p>
+<p>At first the platform attracts users, creators and businesses with generous terms. Once everyone has arrived and leaving is hard, the rules change: less reach, higher fees, competition with the very people who made the platform large.</p>
+<p><strong>The takeaway:</strong> an audience on someone else's platform is on loan; a customer list and a direct line of contact are our own.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Work out the platform's share</strong></p>
+<p>The take rate is how much a platform keeps of every unit of revenue made on it. The book's introduction says app-store fees reach 30 percent and that most large social networks keep nearly all of the advertising revenue.</p>
+<p>Critics question the arithmetic. Dave Karpf says the book applies the concept unevenly and leaves out what it costs to run a network.</p>
+<p><strong>The takeaway:</strong> keep one simple number for every sales channel: out of every hundred, how much reaches us?</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. A blockchain as a computer that keeps its word</strong></p>
+<p>In the author's view, a blockchain is a new kind of computer whose rules are written in software and cannot be changed by one party acting alone. A network built on it can therefore make its users a promise that cannot be taken back later.</p>
+<p>Molly White, a prominent critic of the field, objects exactly here: blockchains' rules do change, by decision of the groups that run them.</p>
+<p><strong>The takeaway:</strong> test the claim that code is law with one question: who can change this code, and by what vote?</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson27.html" style="color:#57D9C7">Who runs a blockchain?</a> and <a href="lesson28.html" style="color:#57D9C7">Ethereum and smart contracts</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. A token as a share in the network</strong></p>
+<p>In the book's account, a token is a tool of ownership: a digital unit that can give its holder a vote, a share of revenue or access to the network. It lets early users become partners, not only customers.</p>
+<p>That is the author's view. In practice many tokens grant none of these rights and are simply traded. Fortune's review notes that the book does not address the accusation that large investors sold their tokens on to small buyers.</p>
+<p><strong>The takeaway:</strong> test any token with one question: exactly what right does it give me, and who stands behind it?</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson29.html" style="color:#57D9C7">What is the difference between a coin and a token?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. Software as Lego bricks</strong></p>
+<p>The book defends open-source software and composability: every piece of code written and published once is a brick others can build on without asking permission.</p>
+<p>This part has the fewest opponents. Even Molly White credits the book for criticising commercial concentration and for backing open source and open protocols.</p>
+<p><strong>The takeaway:</strong> work that others can build on lives longer.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. The computer versus the casino</strong></p>
+<p>The author separates two cultures. The computer is the people who use blockchains to build software and networks. The casino is speculation, tokens with nothing behind them and exchanges such as FTX. He says regulation should restrain the second without choking the first.</p>
+<p>Critics find the separation too convenient. According to Molly White the book still names no large, successful non-speculative use; according to Karpf the industry's big failures get only a passing mention.</p>
+<p><strong>The takeaway:</strong> a technology and the market around it are two things; but whoever claims they are separate needs to show examples.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson05.html" style="color:#57D9C7">How to check any token before you touch it</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. The applications are still on their way</strong></p>
+<p>The final chapter lists the uses the author is hopeful about: social networks, games, NFTs, collaborative storytelling, financial infrastructure as a public good, a fair share for creators in the age of AI, and spotting faked content.</p>
+<p>The book itself compares the present to the years before the smartphone took off. Fortune sees that as the weak point: after so many years, why are we still waiting for that moment?</p>
+<p><strong>The takeaway:</strong> listen to a promise with respect, and judge it on evidence.</p>
+<h2 data-sh><span class="check-number">4.</span> Three kinds of network in one table</h2>
+<div class="tw"><table><tr><th></th><th>Protocol network</th><th>Corporate network</th><th>Blockchain network (as the author tells it)</th></tr><tr><td>Example</td><td>Email, the web</td><td>Social networks, app stores</td><td>Networks built on blockchains</td></tr><tr><td>Owner</td><td>No one</td><td>One company</td><td>Token holders</td></tr><tr><td>Who changes the rules</td><td>The developer community, slowly</td><td>Company managers, whenever they wish</td><td>Votes under rules written in code</td></tr><tr><td>Strength</td><td>Open, no permission needed</td><td>Capital, speed, ease of use</td><td>The promise of both</td></tr><tr><td>Weakness</td><td>Short of funding and features</td><td>The attract-extract cycle</td><td>Largely unproven so far; speculation, complexity</td></tr></table></div>
+<p style="color:#9fb6b9">The third column is the book's claim. Its last row is our addition, from the reviews.</p>
+<h2 data-sh><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h2>
+<blockquote>This section is Ditoman's analysis, not the view of the author or his critics.</blockquote>
+<p>The first half of the book is useful even to someone with no interest in blockchains. A seller whose customers are all on one social network, a developer whose income depends on one app store and a freelancer who finds work on a single platform are all exposed to a change of rules. For an Iranian user, whose access to platforms can change overnight, the lesson is more familiar still.</p>
+<p>The practical conclusion is simple: keep a direct channel. Our own website, an email list or customers' numbers, and a backup of our work.</p>
+<p>The second half deserves a closer reading. Calling a token ownership does not make it ownership. The actual right, the rule for changing it and the share held by founders and early investors each need to be looked at separately. We have gone through those questions together in Ditoman's lessons.</p>
+<p>And one good habit for any book: ask where the author stands. Dixon does not hide that he invests in this field; our job is to set his case beside his critics'.</p>
+<h2 data-sh><span class="check-number">6.</span> Critique and limits</h2>
+<ul>
+<li><strong>Conflict of interest:</strong> Molly White writes that the book praises companies the author's fund has backed without always saying so; Fortune makes the same point about the Helium network</li>
+</ul>
+<ul>
+<li><strong>Few successful examples:</strong> according to White, the "here and now" part is short and presents no non-speculative use at large scale</li>
+</ul>
+<ul>
+<li><strong>Failures are played down:</strong> Dave Karpf says the book does not reckon with the industry's failures, and tells the web's history without the role of government, antitrust law and public funding</li>
+</ul>
+<ul>
+<li><strong>Other remedies are overlooked:</strong> critics argue there are other ways to restrain platform power, such as competition law and open protocols without tokens, which the book takes less seriously</li>
+</ul>
+<ul>
+<li><strong>The text is technical:</strong> Publishers Weekly calls it illuminating but technical, and Kirkus says the technology remains hard to follow and that readers should be wary of the cryptocurrency side</li>
+</ul>
+<ul>
+<li><strong>An acknowledged strength:</strong> Fortune calls it the most sophisticated case made for blockchains up to then, and even critics take its account of concentrated platform power seriously</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we read the introduction and contents in the publisher's sample and took the rest from the publisher's description, the author's interview and the reviews, not from the full text</li>
+</ul>
+<h2 data-sh><span class="check-number">7.</span> Who is it for?</h2>
+<ul>
+<li>Content creators, online sellers and developers whose income depends on someone else's platform</li>
+</ul>
+<ul>
+<li>Anyone who wants to hear the strongest version of the web3 case and then judge for themselves</li>
+</ul>
+<ul>
+<li>Students of the digital economy who want to see how network effects turn into market power</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> many accept the book's diagnosis: the networks we live and work on are not ours. The remedy it prescribes is still disputed, and its author has a stake in it. We keep the good question and follow the answer together.</p>
+<p><strong>A closing question:</strong> if the platform that holds most of your work or audience changed its rules tomorrow, what would you be left with?</p>
+<h2 data-sh>Read more</h2><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="lesson27.html">Who runs a blockchain?</a></li><li><a href="lesson29.html">What is the difference between a coin and a token?</a></li><li><a href="lesson05.html">How to check any token before you touch it</a></li><li><a href="book-the-cryptopians.html">Book summary: The Cryptopians</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://www.penguinrandomhouse.com/books/744504/read-write-own-by-chris-dixon/9780593731390" target="_blank" rel="noopener">Penguin Random House: Read Write Own (publisher page)</a></li><li><a href="https://cdn.penguin.co.uk/dam-assets/books/9781529925623/9781529925623-sample.pdf" target="_blank" rel="noopener">Cornerstone Press / Penguin UK: official sample with contents and introduction (PDF)</a></li><li><a href="https://www.mckinsey.com/featured-insights/mckinsey-on-books/author-talks-chris-dixon-on-how-to-reshape-the-digital-landscape" target="_blank" rel="noopener">McKinsey Author Talks: Chris Dixon on how to reshape the digital landscape</a></li><li><a href="https://www.kirkusreviews.com/book-reviews/chris-dixon/read-write-own/" target="_blank" rel="noopener">Kirkus Reviews: Read Write Own</a></li><li><a href="https://www.publishersweekly.com/9780593731383" target="_blank" rel="noopener">Publishers Weekly: Read Write Own</a></li><li><a href="https://www.citationneeded.news/review-read-write-own-by-chris-dixon/" target="_blank" rel="noopener">Molly White, Citation Needed: review of Read Write Own</a></li><li><a href="https://davekarpf.substack.com/p/read-write-own-reviewed" target="_blank" rel="noopener">Dave Karpf: Read Write Own, reviewed</a></li><li><a href="https://fortune.com/crypto/2024/01/31/review-read-write-own-venture-capitalist-chris-dixon-crypto-blockchain-internet/" target="_blank" rel="noopener">Fortune: review of Read Write Own (Jeff John Roberts)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 5 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

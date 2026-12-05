@@ -1,0 +1,32 @@
+name: News feeds
+# Collects headlines from Iranian business outlets into data/news/inbox.json.
+# It publishes nothing: an editorial pass reads the inbox, checks the numbers
+# at the source and writes anything that goes out.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news-feeds
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: python3 scripts/news/collect.py
+      - name: Commit the inbox
+        run: |
+          git config user.name "Ditoman bot"
+          git config user.email "noreply@anthropic.com"
+          git add data/news/inbox.json
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "News inbox $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git rebase origin/main && git push origin HEAD:main && exit 0
+            echo "retry $i"; sleep 20
+          done
+          exit 1

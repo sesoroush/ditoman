@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Саммит ОЭС в Тегеране | Ditoman</title>
+<meta name="description" content="Десять стран, 580 миллионов человек и рынок, который, в отличие от многих альтернатив, доступен уже сегодня" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/eco-summit-tehran-regional-trade.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/eco-summit-tehran-regional-trade.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/eco-summit-tehran-regional-trade.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/eco-summit-tehran-regional-trade.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/eco-summit-tehran-regional-trade.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/eco-summit-tehran-regional-trade.ru.html" />
+  <link rel="alternate" hreflang="pt" href="https://ditoman.com/eco-summit-tehran-regional-trade.pt.html" />
+  <link rel="alternate" hreflang="es" href="https://ditoman.com/eco-summit-tehran-regional-trade.es.html" />
+  <link rel="alternate" hreflang="fr" href="https://ditoman.com/eco-summit-tehran-regional-trade.fr.html" />
+  <link rel="alternate" hreflang="de" href="https://ditoman.com/eco-summit-tehran-regional-trade.de.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/eco-summit-tehran-regional-trade.html" />
+  <!-- hreflang:end -->
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/eco-summit-tehran-regional-trade.ru.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Саммит ОЭС в Тегеране | Ditoman" />
+<meta property="og:description" content="Десять стран, 580 миллионов человек и рынок, который, в отличие от многих альтернатив, доступен уже сегодня" />
+<meta property="og:url" content="https://ditoman.com/eco-summit-tehran-regional-trade.ru.html" />
+<meta property="og:image" content="https://ditoman.com/social/eco-summit-tehran-regional-trade/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Саммит ОЭС в Тегеране | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Саммит ОЭС в Тегеране | Ditoman" />
+<meta name="twitter:description" content="Десять стран, 580 миллионов человек и рынок, который, в отличие от многих альтернатив, доступен уже сегодня" />
+<meta name="twitter:image" content="https://ditoman.com/social/eco-summit-tehran-regional-trade/en-card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/eco-summit-tehran-regional-trade.ru.html#article",
+   "mainEntityOfPage": "https://ditoman.com/eco-summit-tehran-regional-trade.ru.html",
+   "headline": "Саммит ОЭС в Тегеране",
+   "description": "Десять стран, 580 миллионов человек и рынок, который, в отличие от многих альтернатив, доступен уже сегодня",
+   "image": "https://ditoman.com/social/eco-summit-tehran-regional-trade/en-card.webp",
+   "inLanguage": "ru",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-04T08:01:29Z",
+   "dateModified": "2026-12-05",
+   "keywords": "Global trade, World economy"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Саммит ОЭС в Тегеране",
+     "item": "https://ditoman.com/eco-summit-tehran-regional-trade.ru.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.ru.html" aria-label="Ditoman"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">Последнее</span></a>
+        <a href="markets.en.html" class="active"><span class="i-en" lang="en">Экономика и рынки</span></a>
+        <a href="automotive.en.html"><span class="i-en" lang="en">Автомобили</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">Наука и технологии</span></a>
+        <a href="iran.ru.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.ru.html"><span class="i-en" lang="en">Учиться</span></a>
+        <a href="navigator.en.html"><span class="i-en" lang="en">Руководства</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Открыть меню"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-en" lang="en">Все разделы</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Разделы</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Последнее</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Экономика и рынки</span></span></a><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Автомобили</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Наука и технологии</span></span></a><a class="menu-tile" href="iran.ru.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.ru.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Учиться</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Руководства</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Другие разделы</span></p><div class="menu-grid"><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Библиотека</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Искусство и культура</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Здоровье и медицина</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Данные и инструменты</span></p><div class="menu-grid"><a class="menu-tile" href="prices.ru.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Цены</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Календарь рынка</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Обзор прессы</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">База компаний</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Справочник по лицензиям</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Обучение</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.ru.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Учись и зарабатывай</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.ru.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Токен TMN</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">О нас</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Редакционная политика</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Контакты</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-en" lang="en">Каналы</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="ru" src="social/eco-summit-tehran-regional-trade/en-card.webp" srcset="social/eco-summit-tehran-regional-trade/en-card.webp 900w, social/eco-summit-tehran-regional-trade/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Саммит ОЭС в Тегеране" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="ru">Экономика · Региональная торговля</span></div>
+<!--/h1-->
+<h1 lang="ru">Саммит ОЭС в Тегеране</h1>
+
+<p class="subtitle" lang="ru">Десять стран, 580 миллионов человек и рынок, который, в отличие от многих альтернатив, доступен уже сегодня</p>
+<div class="stats">
+<div class="stat"><b lang="ru">580m</b><span lang="ru">человек в десяти странах ОЭС, на территории более 8 млн кв. км</span></div>
+<div class="stat"><b lang="ru">16 млрд долл.</b><span lang="ru">торговля Ирана со странами ОЭС за восемь месяцев</span></div>
+<div class="stat"><b lang="ru">27–28%</b><span lang="ru">внешней торговли Ирана приходится на страны ОЭС</span></div>
+<div class="stat"><b lang="ru">17 лет</b><span lang="ru">с тех пор, как Тегеран в последний раз принимал саммит, в 2009 году</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">Персидский</button><button class="lang-button" onclick="showLanguage('en')">Русский</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>4 декабря 2026 г. Тегеран принял 18-й саммит Организации экономического сотрудничества — первый за семнадцать лет. Десять стран, почти 580 миллионов человек, восемь миллионов квадратных километров. В этом материале рассказывается, что такое ОЭС, какие реальные цифры за ней стоят, почему именно этот саммит важен для Ирана и что пока существует лишь на бумаге.</blockquote>
+<h2 data-sh>Коротко</h2>
+<ul>
+<li>18-й саммит ОЭС прошёл 3 и 4 декабря 2026 г. в Тегеране под девизом «Процветающий регион ОЭС благодаря большей солидарности и интеграции»</li>
+</ul>
+<ul>
+<li>Десять членов: Иран, Турция, Пакистан, Афганистан, Азербайджан, Казахстан, Узбекистан, Туркменистан, Таджикистан и Кыргызстан</li>
+</ul>
+<ul>
+<li>Постоянный секретариат организации всегда находился в Тегеране</li>
+</ul>
+<ul>
+<li>Внутрирегиональная торговля составляет около 130–140 млрд долларов; в документе «Видение» поставлена цель в 270 млрд долларов к 2035 году</li>
+</ul>
+<ul>
+<li>Торговля Ирана со странами ОЭС за первые восемь месяцев нынешнего персидского года составила около 16 млрд долларов с положительным сальдо примерно в 4 млрд</li>
+</ul>
+<ul>
+<li>ОЭС — не общий рынок и не таможенный союз, и спустя сорок лет она им так и не стала</li>
+</ul>
+<h2 data-sh><span class="check-number">1.</span> Откуда взялась ОЭС</h2>
+<p>Корни организации уходят на шестьдесят лет назад, и она относится к тому типу институтов, которые не раз умирали и возрождались.</p>
+<div class="tw"><table><tr><th>Год</th><th>Событие</th></tr><tr><td>1964</td><td>Иран, Турция и Пакистан основывают Региональное сотрудничество ради развития (RCD)</td></tr><tr><td>1979</td><td>RCD фактически прекращает деятельность</td></tr><tr><td>1985</td><td>Те же три страны возрождают её в Тегеране как Организацию экономического сотрудничества</td></tr><tr><td>1992</td><td>После распада СССР присоединяются семь новых членов, и в Тегеране проходит первый саммит</td></tr><tr><td>2009</td><td>Десятый саммит, снова в Тегеране</td></tr><tr><td>2025</td><td>Семнадцатый саммит в Ханкенди, Азербайджан</td></tr><tr><td>2026</td><td>Восемнадцатый возвращается в Тегеран</td></tr></table></div>
+<p>Две вещи в этой таблице обычно остаются недосказанными.</p>
+<p>Первая: ОЭС возникла до иранской революции и начиналась с трёх стран, которые остаются её членами до сих пор. Это организация, пережившая революцию, восьмилетнюю войну, распад Советского Союза и четыре десятилетия санкций. Само по себе выживание — уже актив.</p>
+<p>Вторая: между 2009 и 2026 годами лежит семнадцать лет. Все эти годы ОЭС и существовала, и нет: проводились встречи, подписывались документы, а внутрирегиональная торговля оставалась низкой. Об этом стоит помнить, обсуждая нынешний саммит.</p>
+<h2 data-sh><span class="check-number">2.</span> Цифры</h2>
+<div class="tw"><table><tr><th>Показатель</th><th>Значение</th></tr><tr><td>Население десяти стран-членов</td><td>около 580 миллионов (оценка 2023 года)</td></tr><tr><td>Раздел</td><td>около 8 миллионов квадратных километров</td></tr><tr><td>Внутрирегиональная торговля</td><td>около 130–140 млрд долларов</td></tr><tr><td>Цель на 2035 год</td><td>270 млрд долларов</td></tr><tr><td>Торговля Ирана с членами ОЭС, первые восемь месяцев этого года</td><td>около 16 млрд долларов</td></tr><tr><td>Торговый баланс Ирана с членами ОЭС</td><td>положительный, около 4 млрд долларов</td></tr><tr><td>Доля ОЭС во внешней торговле Ирана</td><td>около 27–28 процентов</td></tr></table></div>
+<p>Данные об иранской торговле и долю в 27–28 процентов 2 декабря назвал Мохаммад Садег Ганадзаде, заместитель главы Организации содействия торговле Ирана по коммерческим услугам. Разбивки на экспорт и импорт он не привёл; исходя из общего объёма в 16 млрд долларов и положительного сальдо в 4 млрд, экспорт получается около 10 млрд, а импорт — около 6 млрд. Это наш расчёт, а не заявленная цифра.</p>
+<p>И одна цифра говорит больше остальных, хотя в публичных заявлениях вокруг саммита встречается реже всех: внутрирегиональная торговля составляет однозначную долю от всей торговли стран-членов. Десять соседних стран торгуют с внешним миром больше, чем друг с другом. Весь проект ОЭС — попытка поднять именно эту цифру.</p>
+<h2 data-sh><span class="check-number">3.</span> Чем этот год отличается</h2>
+<p>Этот саммит прошёл в условиях, которые несравнимы с предыдущими годами.</p>
+<p>С февраля 2026 года Иран находится в полномасштабном военном и экономическом противостоянии с Соединёнными Штатами. Масуд Пезешкиан прямо упомянул об этом в своём вступительном слове, сказав, что Иран принимает ОЭС спустя семнадцать лет «на фоне навязанной и несправедливой войны».</p>
+<p>В таких обстоятельствах проведение саммита десяти стран — больше чем церемония. Оно демонстрирует сразу три вещи.</p>
+<p>Во-первых, что соседи приезжают. Официально были объявлены премьер-министр Пакистана Шахбаз Шариф и председатель кабинета министров Кыргызстана Адылбек Касымалиев, и все десять членов были представлены на уровне глав государств или высокопоставленных представителей. Приезд в Тегеран в момент, когда давление с целью изолировать Иран достигло пика, — уже сам по себе сигнал.</p>
+<p>Во-вторых, что экономические каналы открыты. Шестнадцать миллиардов долларов торговли за восемь месяцев — не та цифра, которую способно создать коммюнике. Это товары, реально пересёкшие границы.</p>
+<p>В-третьих, что географию нельзя подвергнуть санкциям. У Центральной Азии мало вариантов выхода к открытой воде, и путь через Иран — один из самых коротких. Никакая резолюция этого не изменит.</p>
+<p>Однако здесь нужно быть справедливыми. Участие в саммите не означает поддержки политических позиций хозяина. У членов ОЭС свои сложные, порой противоречивые отношения с Соединёнными Штатами, Китаем, Россией и друг с другом, и их интересы не всегда совпадают с интересами Ирана. Иранские государственные СМИ описали саммит как сплочение региона против американской осады; это одна из трактовок, а не нейтральное описание событий.</p>
+<h2 data-sh><span class="check-number">4.</span> Сильнейший козырь Ирана — карта</h2>
+<p>Если и есть актив, которым Иран в этой организации не знает себе равных, то это положение.</p>
+<p>Иран — единственный член, который граничит или находится рядом сразу с Центральной Азией, Кавказом, Индостаном, Турцией и Персидским заливом. Любой сухопутный маршрут, ведущий Узбекистан или Таджикистан к морю или Турцию к Пакистану, либо проходит через Иран, либо идёт гораздо более длинным путём.</p>
+<p>Доход от этого положения — не только продажа товаров:</p>
+<ul>
+<li>Плата за транзит чужих грузов</li>
+</ul>
+<ul>
+<li>Портовые услуги, складское хранение и холодильные мощности</li>
+</ul>
+<ul>
+<li>Железнодорожные и автомобильные перевозки</li>
+</ul>
+<ul>
+<li>Страхование, таможенные и логистические услуги</li>
+</ul>
+<ul>
+<li>Заправка и ремонт вдоль маршрута</li>
+</ul>
+<p>Наглядный пример — железнодорожный коридор Исламабад — Тегеран — Стамбул протяжённостью около 6 560 километров, соединяющий трёх крупнейших членов ОЭС.</p>
+<p>И этот же пример несёт самый реалистичный урок данного материала. Линия впервые заработала в пробном режиме в 2009 году, большую часть 2010-х простаивала, возобновилась в декабре 2021 года первым поездом, которому понадобилось около двух недель, чтобы дойти до Турции, и с тех пор несколько раз перезапускалась объявлениями. Потенциал у неё реален. Постоянства пока нет.</p>
+<h2 data-sh><span class="check-number">5.</span> Возможности — с точки зрения производителя</h2>
+<div class="tw"><table><tr><th>Сектор</th><th>Возможность</th></tr><tr><td>Отрасль</td><td>Промышленное, электрическое и электронное оборудование для рынков, не требующих сертификации ЕС</td></tr><tr><td>Строительство</td><td>Материалы, инжиниринг и подряды в Центральной Азии и Афганистане</td></tr><tr><td>Сельское хозяйство</td><td>Переработанные продукты питания, где преимущество — короткое расстояние</td></tr><tr><td>Энергетика</td><td>Обмен газом, торговля электроэнергией и нефтепродуктами</td></tr><tr><td>Транспорт</td><td>Доходы от транзита чужих грузов</td></tr><tr><td>Технологии</td><td>Программные и интеллектуальные компании на персоязычных и тюркоязычных рынках</td></tr><tr><td>Туризм</td><td>Медицинский и культурный туризм, менее зависимый от глобальной банковской системы</td></tr></table></div>
+<p>Новый документ ОЭС даже предусматривает общую цифровую платформу для публикации торговых возможностей и связи торговых палат, малых и средних компаний.</p>
+<p>Не упустите, что объединяет этот список: почти всё это рынки с коротким плечом и меньшей зависимостью от западной финансовой системы. Именно там экономика Ирана может работать в нынешних условиях.</p>
+<h2 data-sh><span class="check-number">6.</span> И почему ОЭС по-прежнему не Европейский союз</h2>
+<p>Ни один честный материал не должен обходить эту часть.</p>
+<p>Спустя сорок лет ОЭС — не общий рынок, не таможенный союз, у неё нет общей валюты и наднационального органа принятия решений. Препятствия хорошо известны:</p>
+<ul>
+<li>Банковские переводы — труднее всего для Ирана</li>
+</ul>
+<ul>
+<li>Тарифы между членами остаются высокими</li>
+</ul>
+<ul>
+<li>Несовместимые правила и стандарты</li>
+</ul>
+<ul>
+<li>Неполная и несогласованная транспортная инфраструктура</li>
+</ul>
+<ul>
+<li>Двусторонние споры между самими членами</li>
+</ul>
+<ul>
+<li>И структура, решения которой не обязательны для членов</li>
+</ul>
+<p>Собственный документ «Видение» организации признаёт всё это. Так что сам по себе саммит ничего из этого не решает.</p>
+<p>Справедливое сравнение таково: Европейский союз начался как сообщество угля и стали между шестью странами и сорок лет шёл к единому рынку. У ОЭС за плечами сорок лет, и она всё ещё ближе к началу. Разница не в скорости. Европейские страны согласились передать часть своего суверенитета, а члены ОЭС — нет.</p>
+<h2 data-sh>Взгляд Ditoman</h2>
+<p>Три замечания.</p>
+<p>Первое — о том, что значил этот саммит. Главным достижением Тегерана за эти два дня стало не торговое соглашение, а сам факт проведения саммита. В момент наибольшего давления с целью изолировать Иран приём десяти региональных государств показал, что изоляция — не абсолютное состояние, а спектр. И на этом спектре у Ирана по-прежнему есть соседи.</p>
+<p>Второе — о пределах этого достижения. Присутствие — не торговля. Коммюнике — не аккредитив. Пока производитель из Тебриза не сможет без затруднений получить платёж из Ташкента, эти 270 миллиардов — лишь цифра на бумаге. Мерилом этого саммита станут показатели экспорта будущего года, а не число меморандумов.</p>
+<p>Третье, и это важнее всего. Экономика, потерявшая дальние маршруты, должна стать профессиональной на коротких. ОЭС — короткий маршрут: рынок в 580 миллионов человек, большая часть которого рядом, не требует европейской сертификации, а значительную часть расчётов можно проводить вне традиционной сети. Он не заменяет мировую экономику. Но это намного лучше, чем ничего, и, в отличие от многих альтернатив, он доступен уже сегодня.</p>
+<h2 data-sh>Примечание редакции</h2>
+<p>Дата, девиз и место проведения 18-го саммита приведены по новостным сообщениям от 4 декабря 2026 г. и официальному объявлению МИД Пакистана.</p>
+<p>История организации, состав, местонахождение секретариата и список прошлых саммитов приведены по справочным источникам и официальному описанию ОЭС.</p>
+<p>Данные о населении и площади — оценки 2023 года. Цифра «около 500 миллионов», встречающаяся во многих материалах, — более старая оценка.</p>
+<p>Данные о торговле Ирана с членами ОЭС и доля в 27–28 процентов — заявления заместителя главы Организации содействия торговле Ирана от 2 декабря 2026 г.; разбивка на экспорт и импорт — расчёт Ditoman по этим двум цифрам, а не заявленная величина. Подробные таможенные таблицы для независимой проверки были недоступны.</p>
+<p>Цель в 270 млрд долларов к 2035 году — задача, обозначенная в документе «Видение», а не прогноз.</p>
+<p>Состояние железнодорожного коридора Исламабад — Тегеран — Стамбул описано по зафиксированной истории запусков и повторных остановок.</p>
+<p>Описание региональной обстановки и противостояния Ирана и Соединённых Штатов приведено по новостным сообщениям, а трактовка саммита иранскими государственными СМИ представлена как трактовка, а не нейтральное описание.</p>
+<p>Раздел о возможностях и заключение — анализ Ditoman, а не объявленные итоги саммита.</p>
+<p>Изображения — концептуальные иллюстрации, а не документальные фотографии саммита.</p>
+<p>Это обзор и аналитика, а не инвестиционный совет.</p>
+<h2 data-sh>Читайте также</h2><ul><li><a href="china-iran-rail-trade-routes.en.html">Китай, Иран и железнодорожные торговые маршруты</a></li><li><a href="world-depends-on-countries-iran.en.html">От каких стран зависит мир</a></li><li><a href="remote-income-from-iran.en.html">Как зарабатывать иностранную валюту на Иране</a></li><li><a href="never-colonized-countries-iran.en.html">Страны, которые никогда не были колонизированы</a></li></ul>
+<h2 data-sh>Источники</h2><ul class="sources"><li><a href="https://www.arabnews.pk/pakistan/pakistan-pm-to-visit-tehran-for-eco-summit-today-amid-us-iran-tensions-3008949" target="_blank" rel="noopener">Arab News: Премьер-министр Пакистана посетит Тегеран на саммите ОЭС на фоне напряжённости между США и Ираном (4 декабря 2026 г.)</a></li><li><a href="https://www.tehrantimes.com/news/532777/Pezeshkian-underscores-ECO-summit-s-potential-to-deepen-regional" target="_blank" rel="noopener">Tehran Times: Пезешкиан подчёркивает потенциал саммита ОЭС для углубления региональных экономических связей</a></li><li><a href="https://presstv.substack.com/p/eco-eyes-doubling-intra-bloc-trade" target="_blank" rel="noopener">Press TV: ОЭС рассчитывает удвоить внутрирегиональную торговлю до 270 млрд долларов к 2035 году</a></li><li><a href="https://en.wikipedia.org/wiki/Economic_Cooperation_Organization" target="_blank" rel="noopener">Википедия: Организация экономического сотрудничества (история, члены, саммиты)</a></li><li><a href="https://en.wikipedia.org/wiki/Istanbul%E2%80%93Tehran%E2%80%93Islamabad_railway" target="_blank" rel="noopener">Википедия: Железная дорога Стамбул — Тегеран — Исламабад</a></li><li><a href="https://www.mfa.gov.tr/turkiye-and-the-economic-cooperation-organization-_eco_.en.mfa" target="_blank" rel="noopener">МИД Турции: Турция и Организация экономического сотрудничества</a></li><li><a href="https://aric.adb.org/initiative/economic-cooperation-organization" target="_blank" rel="noopener">Азиатский банк развития (ARIC): Организация экономического сотрудничества</a></li><li><a href="https://eco.int/wp-content/uploads/2023/04/ECO-Vision_EN.pdf" target="_blank" rel="noopener">Секретариат ОЭС: Документ «Видение ОЭС»</a></li><li><a href="https://tribune.com.pk/story/2643710/pm-shehbaz-to-visit-iran-tomorrow-to-attend-18th-eco-summit" target="_blank" rel="noopener">Express Tribune: Премьер Шахбаз примет участие в 18-м саммите ОЭС в Тегеране</a></li><li><a href="https://profit.pakistantoday.com.pk/2026/08/01/pakistan-turkiye-agree-to-revive-islamabad-tehran-istanbul-freight-corridor-3" target="_blank" rel="noopener">Profit (Pakistan Today): Пакистан и Турция договорились возобновить грузовой коридор ITI</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Последняя проверка — 4 декабря 2026 г. Данные о торговле Ирана взяты из заявления заместителя главы Организации содействия торговле от 2 декабря 2026 г.; разбивка на экспорт и импорт — расчёт Ditoman, а не заявленная цифра. Показатель в 270 млрд долларов — цель на 2035 год, а не прогноз. ОЭС не является ни общим рынком, ни таможенным союзом.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="ru">Следите за новостями</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Вступить в Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.ru.html">Главная</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="Теги" data-en-label="Теги"><span class="tg-h"><span class="i-en" lang="en">Теги</span></span><a class="i-en" lang="en" href="posts.en.html?q=Global%20trade">Мировая торговля</a><a class="i-en" lang="en" href="posts.en.html?q=World%20economy">Мировая экономика</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Истории"><a class="sn sn-newer" href="xdrive-personalized-cancer-treatment.ru.html"><span class="sn-t"><small><span lang="ru">Новее</span></small><b><span lang="ru">Проверка 150+ препаратов на раковых клетках ребёнка</span></b></span></a><a class="sn sn-older" href="book-weapons-of-math-destruction.en.html"><span class="sn-t"><small><span lang="ru">Старее</span></small><b><span lang="ru">Оружие математического поражения: десять уроков</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.ru.html" aria-label="Ditoman"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">Медиа</span></h3><a href="posts.en.html"><span class="i-en" lang="en">Последнее</span></a><a href="markets.en.html"><span class="i-en" lang="en">Экономика и рынки</span></a><a href="automotive.en.html"><span class="i-en" lang="en">Автомобили</span></a><a href="technology.en.html"><span class="i-en" lang="en">Наука и технологии</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Lights On</span></a><a href="culture.en.html"><span class="i-en" lang="en">Искусство и культура</span></a><a href="health.en.html"><span class="i-en" lang="en">Здоровье и медицина</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Знания</span></h3><a href="learn.ru.html"><span class="i-en" lang="en">Учиться</span></a><a href="books.en.html"><span class="i-en" lang="en">Библиотека</span></a><a href="iran.ru.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.ru.html"><span class="i-en" lang="en">Цены</span></a><a href="calendar.en.html"><span class="i-en" lang="en">Календарь рынка</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Бизнес</span></h3><a href="companies.en.html"><span class="i-en" lang="en">База компаний</span></a><a href="navigator.en.html"><span class="i-en" lang="en">Справочник по лицензиям</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Участие</span></h3><a href="tmn.ru.html"><span class="i-en" lang="en">Токен TMN</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Доверие</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">Источники фото</span></a><a href="about.en.html"><span class="i-en" lang="en">О Ditoman</span></a><a href="editorial.en.html"><span class="i-en" lang="en">Редакционная политика</span></a><a href="contact.en.html"><span class="i-en" lang="en">Контакты</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Каналы</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="i18n-ru.js?v=20261121a"></script>
+</body>
+</html>

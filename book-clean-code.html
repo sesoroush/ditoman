@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>خلاصه کتاب کد تمیز | دیتومان</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Clean Code نوشته‌ی رابرت سی. مارتین (۲۰۰۸؛ ویراست دوم ۲۰۲۵): نام‌گذاری، تابع، توضیح، آزمون، بازسازی کد، نقدها و ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-clean-code.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-clean-code.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-clean-code.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-clean-code.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="خلاصه کتاب کد تمیز | دیتومان" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از Clean Code نوشته‌ی رابرت سی. مارتین (۲۰۰۸؛ ویراست دوم ۲۰۲۵): نام‌گذاری، تابع، توضیح، آزمون، بازسازی کد، نقدها و ده درس. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-clean-code.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-clean-code/card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="1200" />
+<meta property="og:image:alt" content="خلاصه کتاب کد تمیز | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="خلاصه کتاب کد تمیز | دیتومان" />
+<meta name="twitter:description" content="خلاصه و تحلیل دیتومان از Clean Code نوشته‌ی رابرت سی. مارتین (۲۰۰۸؛ ویراست دوم ۲۰۲۵): نام‌گذاری، تابع، توضیح، آزمون، بازسازی کد، نقدها و ده درس. Ditoman book summary." />
+<meta name="twitter:image" content="https://ditoman.com/social/book-clean-code/card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-clean-code.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-clean-code.html",
+   "headline": "خلاصه کتاب کد تمیز",
+   "description": "خلاصه و تحلیل دیتومان از Clean Code نوشته‌ی رابرت سی. مارتین (۲۰۰۸؛ ویراست دوم ۲۰۲۵): نام‌گذاری، تابع، توضیح، آزمون، بازسازی کد، نقدها و ده درس. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-clean-code/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-05T10:57:34Z",
+   "dateModified": "2026-12-05T10:57:34Z",
+   "keywords": "خلاصه کتاب, فناوری, آب",
+   "about": {
+    "@type": "Book",
+    "name": "Clean Code",
+    "author": {
+     "@type": "Person",
+     "name": "Robert C. Martin"
+    },
+    "alternateName": "کد تمیز",
+    "datePublished": "2008",
+    "isbn": "9780132350884"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Books",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "خلاصه کتاب کد تمیز",
+     "item": "https://ditoman.com/book-clean-code.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-clean-code/card.webp" srcset="social/book-clean-code/card.webp 900w, social/book-clean-code/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Clean Code" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-clean-code/en-card.webp" srcset="social/book-clean-code/en-card.webp 900w, social/book-clean-code/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Clean Code" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «کد تمیز»؛ ده درس برای نوشتن کدی که دیگران بتوانند بخوانند</h1>
+<div data-h1 lang="en">Book summary: Clean Code, ten lessons for writing code other people can read</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب پرآوازه‌ی رابرت سی. مارتین درباره‌ی نام‌گذاری، تابع‌های کوچک، آزمون و بازسازی تدریجی کد؛ همراه با نقدهای جدی‌اش و آنچه در ویراست دوم ۲۰۲۵ عوض شده است.</p>
+<p class="subtitle" lang="en">Robert C. Martin's well-known book on naming, small functions, tests and gradual refactoring, with its serious critics and what changed in the 2025 second edition.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۰۸</b><b lang="en">2008</b><span lang="fa">ویراست نخست</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">۲۰۲۵</b><b lang="en">2025</b><span lang="fa">ویراست دوم</span><span lang="en">second edition</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۱ دقیقه</b><b lang="en">11 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h2 data-sh><span class="check-number">1.</span> در یک نگاه</h2>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Clean Code: A Handbook of Agile Software Craftsmanship</td></tr><tr><td>ترجمه‌ی عنوان</td><td>کد تمیز؛ راهنمای استادکاری در نرم‌افزار چابک</td></tr><tr><td>نویسنده</td><td>رابرت سی. مارتین، معروف به «عمو باب»؛ از نویسندگان و امضاکنندگان بیانیه‌ی چابک</td></tr><tr><td>ویراست نخست</td><td>اوت ۲۰۰۸، Prentice Hall (گروه Pearson)، ۴۶۴ صفحه، ۱۷ فصل</td></tr><tr><td>تازه‌ترین ویراست</td><td>ویراست دوم، سپتامبر ۲۰۲۵، Addison-Wesley Professional؛ به گفته‌ی ناشر یک بازنویسی کامل</td></tr><tr><td>موضوع</td><td>چطور کدی بنویسیم که نفر بعدی بتواند آن را بخواند، بفهمد و تغییر بدهد</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> کدی که کار می‌کند هنوز تمام نشده است؛ کد وقتی تمام است که نفر بعدی هم بتواند آن را بخواند و با خیال راحت تغییرش بدهد.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی و فهرست مطالب ناشر برای هر دو ویراست، گفت‌وگوی مکتوب و منتشرشده‌ی نویسنده با جان اوسترهاوت و نقدهای منتشرشده بر کتاب است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h2 data-sh><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h2>
+<p>«کد تمیز» یکی از پرارجاع‌ترین کتاب‌های حرفه‌ی برنامه‌نویسی است. نویسنده‌اش دهه‌ها برنامه‌نویس و مدرس بوده و اصول معروف به SOLID را هم به نام او می‌شناسند.</p>
+<p>ویراست نخست ۱۷ فصل دارد: از نام‌گذاری و تابع و توضیح شروع می‌کند، به مدیریت خطا، آزمون و کلاس می‌رسد و با چند نمونه‌ی واقعی از بازسازی گام‌به‌گام کد و فهرستی از «بوهای کد» تمام می‌شود. مثال‌های آن ویراست به زبان جاوا است.</p>
+<p>این کتاب طرفداران پرشور و منتقدان جدی دارد. ما هر دو را کنار هم می‌گذاریم.</p>
+<p>سراغش رفتیم چون برنامه‌نویسی امروز یکی از مهارت‌هایی است که می‌شود با آن برای هر جای جهان کار کرد؛ و در کار تیمی، خوانا نوشتن به اندازه‌ی درست نوشتن ارزش دارد.</p>
+<h2 data-sh><span class="check-number">3.</span> ده درس برای کدی که خوانده می‌شود</h2>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی سرفصل‌ها و ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. کد را برای آدم‌ها می‌نویسیم</strong></p>
+<p>رایانه هر کد درستی را اجرا می‌کند، چه مرتب باشد چه آشفته. تفاوت را آدم‌ها حس می‌کنند: همکاری که فردا باید همان فایل را باز کند، یا خودِ ما شش ماه بعد.</p>
+<p>کتاب از همین‌جا شروع می‌کند: بیشترِ وقت یک برنامه‌نویس صرف خواندن کدِ موجود می‌شود، نه نوشتن کدِ تازه. پس آسان کردن خواندن، کل کار را سریع‌تر می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> خواننده‌ی کد، مشتری اصلی آن است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. نام خوب نیمی از کار است</strong></p>
+<p>فصل دوم ویراست نخست فقط درباره‌ی نام است. نام یک متغیر یا تابع باید بگوید آن چیز چیست و چرا آنجاست، بدون اینکه خواننده مجبور شود بقیه‌ی کد را بگردد.</p>
+<p>یک مثال ساده: متغیری به نام d چیزی نمی‌گوید؛ «روزهای مانده تا سررسید» همه‌چیز را می‌گوید.</p>
+<p><strong>نکته‌ی درس:</strong> اگر برای فهمیدن یک نام به توضیح نیاز داریم، نام را عوض کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. تابع کوچک، با یک کار</strong></p>
+<p>توصیه‌ی معروف کتاب این است که هر تابع کوتاه باشد و فقط یک کار بکند؛ و کارهایی از سطح‌های مختلف، مثلاً منطق کسب‌وکار و جزئیات ذخیره‌سازی، در یک تابع قاطی نشوند.</p>
+<p>این بحث‌برانگیزترین توصیه‌ی کتاب هم هست. منتقدان می‌گویند خرد کردن بیش از حد، خواننده را میان ده‌ها تکه‌ی ریز سرگردان می‌کند. در بخش نقدها به آن برمی‌گردیم.</p>
+<p><strong>نکته‌ی درس:</strong> هدف کوتاهی نیست، روشنی است؛ تابعی خوب است که بشود در یک نگاه فهمید چه می‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. توضیح جای کد بد را نمی‌گیرد</strong></p>
+<p>نگاه کتاب به توضیح‌های داخل کد سخت‌گیرانه است: اول تلاش کنیم خودِ کد حرفش را بزند. توضیحی که کهنه شده و با کد نمی‌خواند، از نبودنش بدتر است.</p>
+<p>اما توضیح همیشه بد نیست. چراییِ یک تصمیم، هشدار درباره‌ی یک پیامد و توصیف قرارداد یک رابط، چیزهایی است که کد به‌تنهایی نمی‌گوید.</p>
+<p><strong>نکته‌ی درس:</strong> کد می‌گوید «چه»؛ توضیح خوب می‌گوید «چرا».</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. ظاهر مرتب، نشانه‌ی احترام</strong></p>
+<p>قالب‌بندی یکدست، یعنی فاصله‌ها، ترتیب و طول خط‌ها، تزئین نیست. وقتی همه‌ی تیم یک قاعده را رعایت می‌کنند، چشم به‌جای شکل، روی معنا تمرکز می‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> قاعده‌ی تیم مهم‌تر از سلیقه‌ی هر نفر است؛ یک بار توافق کنیم و بگذاریم ابزار آن را اعمال کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. خطا بخشی از طراحی است</strong></p>
+<p>کتاب یک فصل کامل به مدیریت خطا و یک فصل به «مرزها» داده است؛ یعنی جایی که کد ما به کتابخانه یا سرویس دیگران وصل می‌شود.</p>
+<p>پیام هر دو یکی است: مسیر خطا را جدا و روشن نگه داریم تا منطق اصلی زیر انبوه بررسی‌ها گم نشود؛ و کدِ بیرونی را پشت یک لایه‌ی نازک از خودمان نگه داریم تا تغییر آن همه‌جا را به هم نریزد.</p>
+<p><strong>نکته‌ی درس:</strong> برنامه‌ای قابل‌اعتماد است که برای روز بد هم نقشه داشته باشد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson28.html" style="color:#57D9C7">اتریوم و قرارداد هوشمند: برنامه‌ای که خودش اجرا می‌شود</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. آزمون، تورِ ایمنی تغییر</strong></p>
+<p>بدون آزمون خودکار، هر تغییر یک ریسک است و آدم‌ها کم‌کم از دست زدن به کد می‌ترسند. با آزمون، می‌شود کد را با خیال راحت مرتب کرد.</p>
+<p>کتاب می‌گوید کدِ آزمون هم باید به اندازه‌ی کد اصلی تمیز باشد. نویسنده از هواداران شناخته‌شده‌ی «توسعه‌ی آزمون‌محور» است؛ یعنی اول آزمون، بعد کد. این روش هم منتقدان خودش را دارد.</p>
+<p><strong>نکته‌ی درس:</strong> آزمون هزینه نیست؛ اجازه‌نامه‌ی تغییر است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. هر کلاس، یک مسئولیت</strong></p>
+<p>همان منطق تابع، در اندازه‌ی بزرگ‌تر: هر کلاس یا ماژول باید فقط یک دلیل برای تغییر داشته باشد. کلاسی که همه‌کاره است، با هر تغییر کوچک می‌لرزد.</p>
+<p>ویراست دوم این بخش را گسترش داده و فصل‌هایی درباره‌ی اصول SOLID، طراحی ساده و معماری دارد.</p>
+<p><strong>نکته‌ی درس:</strong> سازمان‌دهی خوب یعنی هر تغییر، جای مشخص خودش را داشته باشد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. کد تمیز یک‌باره نوشته نمی‌شود</strong></p>
+<p>چند فصل پایانی ویراست نخست، بازسازی گام‌به‌گام چند برنامه‌ی واقعی است. پیام این است که نسخه‌ی اول تقریباً همیشه شلخته است؛ کار حرفه‌ای این است که بعد از «کار کرد»، آن را مرتب کنیم.</p>
+<p>و لازم نیست همه‌چیز یک‌جا درست شود. کافی است هر بار که فایلی را باز می‌کنیم، آن را کمی مرتب‌تر از قبل ببندیم.</p>
+<p><strong>نکته‌ی درس:</strong> بهبودهای کوچک و پیوسته، از یک بازنویسی بزرگ که هیچ‌وقت نمی‌رسد بهتر است.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-the-pragmatic-programmer.html" style="color:#57D9C7">خلاصه کتاب «برنامه‌نویس عمل‌گرا»</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. قاعده‌ها ابزار داوری‌اند، نه قانون</strong></p>
+<p>کتاب با فهرستی از «بوها و قاعده‌های سرانگشتی» تمام می‌شود: نشانه‌هایی که می‌گویند جایی از کد احتمالاً مشکل دارد، مثل تکرار، نام گنگ یا تابعی با ورودی‌های زیاد.</p>
+<p>خودِ نویسنده هم در گفت‌وگو با منتقدش می‌گوید کتاب ادعای حرف آخر ندارد. ویراست دوم بخشی درباره‌ی اخلاق حرفه‌ای و فصلی درباره‌ی کار با ابزارهای هوش مصنوعی هم دارد.</p>
+<p><strong>نکته‌ی درس:</strong> قاعده را یاد بگیریم تا بدانیم کجا باید از آن بگذریم.</p>
+<h2 data-sh><span class="check-number">4.</span> دو ویراست در یک جدول</h2>
+<div class="tw"><table><tr><th></th><th>ویراست نخست</th><th>ویراست دوم</th></tr><tr><td>انتشار</td><td>اوت ۲۰۰۸</td><td>سپتامبر ۲۰۲۵</td></tr><tr><td>ناشر</td><td>Prentice Hall (گروه Pearson)</td><td>Addison-Wesley Professional</td></tr><tr><td>زبان مثال‌ها</td><td>جاوا</td><td>جاوا، جاوااسکریپت، گو، پایتون، کلوژر، سی‌شارپ و سی</td></tr><tr><td>ساختار</td><td>۱۷ فصل، از نام‌گذاری تا بوهای کد</td><td>چهار بخش: کد، طراحی، معماری، استادکاری</td></tr><tr><td>تازه‌ها</td><td>ــ</td><td>آزمون گسترده‌تر، اصول SOLID، معماری، هوش مصنوعی، اخلاق حرفه‌ای</td></tr><tr><td>پاسخ به نقدها</td><td>ــ</td><td>پیوستی با عنوان «بحث کد تمیز»</td></tr></table></div>
+<h2 data-sh><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h2>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده‌ی کتاب.</blockquote>
+<p>اول، برنامه‌نویسی مهارتی است که مرز نمی‌شناسد. کسی که در تهران، تبریز یا زاهدان کد می‌نویسد، می‌تواند در پروژه‌ای کار کند که تیمش در چند کشور پخش است. در چنین تیمی، دیگران ما را از روی کدمان می‌شناسند. کد خوانا، کارنامه‌ی ماست.</p>
+<p>دوم، برای کسب‌وکارها. نرم‌افزاری که فقط نویسنده‌اش از آن سر درمی‌آورد، یک ریسک است: با رفتن یک نفر، کار می‌خوابد. کد مرتب و آزمون‌دار، دارایی شرکت را از حافظه‌ی آدم‌ها به خودِ محصول منتقل می‌کند.</p>
+<p>سوم، هوش مصنوعی. حالا که ابزارها بخش بزرگی از کد را می‌نویسند، مهارتِ خواندن، سنجیدن و مرتب کردن کد باارزش‌تر شده است، نه کم‌ارزش‌تر. کسی که می‌داند کد خوب چه شکلی است، از این ابزارها بهتر کار می‌کشد.</p>
+<p>و چهارم، این ایده فقط مال برنامه‌نویس‌ها نیست. یک فایل اکسل، یک قرارداد یا یک گزارش هم وقتی خوب است که نفر بعدی بتواند آن را بفهمد.</p>
+<p>برای تازه‌کارها یک پیشنهاد: این کتاب را کنار یک نگاه دیگر بخوانیم، نه به‌عنوان تنها مرجع.</p>
+<h2 data-sh><span class="check-number">6.</span> نقدها و محدودیت‌ها</h2>
+<ul>
+<li><strong>خرد کردن بیش از حد:</strong> جان اوسترهاوت، نویسنده‌ی A Philosophy of Software Design، در گفت‌وگویی مکتوب با مارتین (سپتامبر ۲۰۲۴ تا فوریه‌ی ۲۰۲۵) می‌گوید توصیه‌ی کتاب درباره‌ی طول تابع افراطی است و تابع‌های خیلی ریز به هم گره می‌خورند. مارتین پاسخ می‌دهد که ترجیح می‌دهد در خرد کردن زیاده‌روی کند تا برعکس، و می‌گوید در ویراست دوم متعادل‌تر نوشته است</li>
+</ul>
+<ul>
+<li><strong>توضیح و آزمون:</strong> در همان گفت‌وگو، اوسترهاوت برای توضیح‌نویسی، به‌ویژه توصیف رابط‌ها، ارزش بیشتری قائل است و توسعه‌ی آزمون‌محور را مشوق کار کوتاه‌مدت می‌داند؛ مارتین با هر دو نظر مخالف است</li>
+</ul>
+<ul>
+<li><strong>کیفیت مثال‌ها:</strong> نویسنده‌ای با نام قلمی qntm در مقاله‌ای پرخواننده در سال ۲۰۲۰ نوشت که بسیاری از نمونه‌کدهای کتاب خودشان کد خوبی نیستند، هرچند برخی توصیه‌های آن را درست می‌داند</li>
+</ul>
+<ul>
+<li><strong>ویراست نخست کهنه شده است:</strong> مثال‌هایش فقط جاوا و به سبک آن سال‌هاست. ناشر، ویراست ۲۰۲۵ را بازنویسی کامل با چند زبان معرفی می‌کند؛ اگر قرار است امروز خوانده شود، ویراست دوم انتخاب بهتری است</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما معرفی و فهرست ناشر، گفت‌وگوی نویسنده با منتقدش و نقدهای منتشرشده را مبنا گذاشته‌ایم، نه متن کامل کتاب را. نمونه‌کدها را هم خودمان نسنجیده‌ایم</li>
+</ul>
+<h2 data-sh><span class="check-number">7.</span> برای چه کسی مفید است؟</h2>
+<ul>
+<li>برنامه‌نویسی که از مرحله‌ی «کار می‌کند» گذشته و می‌خواهد کدش در تیم قابل‌استفاده باشد</li>
+</ul>
+<ul>
+<li>سرپرست فنی که می‌خواهد برای بازبینی کد، زبان مشترکی با تیمش داشته باشد</li>
+</ul>
+<ul>
+<li>مدیر یا بنیان‌گذاری که می‌خواهد بفهمد «بدهی فنی» از کجا می‌آید</li>
+</ul>
+<ul>
+<li>برای کسی که تازه برنامه‌نویسی را شروع کرده، بهتر است بعد از یک کتاب آموزش پایه خوانده شود</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> لازم نیست همه‌ی قاعده‌های این کتاب را بپذیریم تا از پرسش اصلی‌اش سود ببریم: آیا نفر بعدی می‌تواند این کد را بفهمد؟ نام خوب، بخش‌های کوچک و روشن، آزمون و مرتب کردن پیوسته، تقریباً در هر مکتبی ارزش دارد. درباره‌ی اندازه‌ی دقیق هر کدام، بحث میان اهل فن ادامه دارد و با هم دنبال می‌کنیم.</p>
+<p><strong>پرسش پایانی:</strong> آخرین چیزی که نوشتی، چه کد، چه گزارش و چه یک جدول، اگر شش ماه بعد دوباره بازش کنی، خودت آن را می‌فهمی؟</p>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-the-pragmatic-programmer.html">خلاصه کتاب «برنامه‌نویس عمل‌گرا»</a></li><li><a href="book-grokking-algorithms.html">خلاصه کتاب «الگوریتم‌ها به زبان ساده»</a></li><li><a href="lesson28.html">اتریوم و قرارداد هوشمند: برنامه‌ای که خودش اجرا می‌شود</a></li><li><a href="learn.html">مسیر آموزش دیتومان</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h2 data-sh>منابع</h2><ul class="sources"><li><a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239" target="_blank" rel="noopener">Pearson: Clean Code, A Handbook of Agile Software Craftsmanship, 2nd Edition (Addison-Wesley Professional, 2025; description and table of contents)</a></li><li><a href="https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" target="_blank" rel="noopener">InformIT: Clean Code, 1st edition (published 1 August 2008, 464 pages; table of contents)</a></li><li><a href="https://github.com/johnousterhout/aposd-vs-clean-code" target="_blank" rel="noopener">John Ousterhout and Robert C. Martin: written discussion on A Philosophy of Software Design and Clean Code (September 2024 to February 2025)</a></li><li><a href="https://www.goodreads.com/author_blog_posts/20045870-it-s-probably-time-to-stop-recommending-clean-code" target="_blank" rel="noopener">qntm: It's probably time to stop recommending Clean Code (28 June 2020)</a></li><li><a href="https://en.wikipedia.org/wiki/Robert_C._Martin" target="_blank" rel="noopener">Wikipedia: Robert C. Martin</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۱۴ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h2 data-sh><span class="check-number">1.</span> At a glance</h2>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Clean Code: A Handbook of Agile Software Craftsmanship</td></tr><tr><td>Author</td><td>Robert C. Martin, known as "Uncle Bob"; an author and signatory of the Agile Manifesto</td></tr><tr><td>First edition</td><td>August 2008, Prentice Hall (Pearson), 464 pages, 17 chapters</td></tr><tr><td>Latest edition</td><td>Second edition, September 2025, Addison-Wesley Professional; a comprehensive rewrite, according to the publisher</td></tr><tr><td>Subject</td><td>How to write code the next person can read, understand and change</td></tr></table></div>
+<p><strong>The idea in one line:</strong> Code that works is not finished yet; it is finished when the next person can read it and change it without fear.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's descriptions and tables of contents for both editions, the author's published written discussion with John Ousterhout, and published critiques of the book. The ten lessons, the examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h2 data-sh><span class="check-number">2.</span> What this book is, and why we picked it</h2>
+<p>Clean Code is one of the most cited books in the programming trade. Its author has spent decades as a programmer and teacher, and the SOLID principles are credited to him.</p>
+<p>The first edition has 17 chapters. It starts with names, functions and comments, moves on to error handling, tests and classes, and ends with several real cases of code being cleaned up step by step and a list of code smells. Its examples are in Java.</p>
+<p>The book has devoted fans and serious critics. We put both side by side.</p>
+<p>We picked it because programming is one of the skills that lets a person work for anywhere in the world, and in a team, writing readable code is worth as much as writing correct code.</p>
+<h2 data-sh><span class="check-number">3.</span> Ten lessons for code that gets read</h2>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's chapter topics and main ideas, not quotations from it.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.en.html">Lesson 1</a>. We write code for people</strong></p>
+<p>A computer runs any correct code, tidy or messy. People feel the difference: the colleague who opens the same file tomorrow, or we ourselves six months from now.</p>
+<p>The book starts here: most of a programmer's time goes into reading existing code, not writing new code. Making reading easier makes all the work faster.</p>
+<p><strong>The takeaway:</strong> the reader of the code is its main customer.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.en.html">Lesson 2</a>. A good name is half the work</strong></p>
+<p>The second chapter of the first edition is only about names. The name of a variable or function should say what the thing is and why it is there, without sending the reader off to search the rest of the code.</p>
+<p>A simple example: a variable called d says nothing; "days until due date" says everything.</p>
+<p><strong>The takeaway:</strong> if a name needs a comment to be understood, change the name.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.en.html">Lesson 3</a>. Small functions that do one job</strong></p>
+<p>The book's best-known advice is that each function should be short and do one thing, and that work at different levels, business logic and storage details for instance, should not be mixed in one function.</p>
+<p>It is also the book's most disputed advice. Critics say that splitting too far leaves the reader lost among dozens of tiny pieces. We come back to this in the critique section.</p>
+<p><strong>The takeaway:</strong> the goal is clarity, not shortness; a good function is one you can understand at a glance.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.en.html">Lesson 4</a>. Comments do not make up for bad code</strong></p>
+<p>The book is strict about comments inside code: first try to make the code speak for itself. A comment that has gone stale and no longer matches the code is worse than none.</p>
+<p>But comments are not always bad. The reason for a decision, a warning about a consequence and the description of an interface's contract are things code alone does not say.</p>
+<p><strong>The takeaway:</strong> code says what; a good comment says why.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.en.html">Lesson 5</a>. Tidy layout is a form of respect</strong></p>
+<p>Consistent formatting, meaning spacing, ordering and line length, is not decoration. When the whole team follows one rule, the eye can focus on meaning instead of shape.</p>
+<p><strong>The takeaway:</strong> the team's rule matters more than any one person's taste; agree once and let a tool apply it.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.en.html">Lesson 6</a>. Errors are part of the design</strong></p>
+<p>The book gives a full chapter to error handling and another to boundaries, the places where our code meets someone else's library or service.</p>
+<p>Both carry the same message: keep the error path separate and clear so the main logic is not buried under checks, and keep outside code behind a thin layer of our own so that a change there does not ripple everywhere.</p>
+<p><strong>The takeaway:</strong> a program can be trusted when it also has a plan for the bad day.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson28.html" style="color:#57D9C7">Ethereum and smart contracts: a program that runs itself</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.en.html">Lesson 7</a>. Tests are the safety net for change</strong></p>
+<p>Without automated tests every change is a risk, and people slowly become afraid to touch the code. With tests, the code can be tidied with confidence.</p>
+<p>The book says test code should be as clean as the main code. The author is a well-known advocate of test-driven development, tests first and code second. That method has its own critics too.</p>
+<p><strong>The takeaway:</strong> tests are not a cost; they are the permit to change things.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.en.html">Lesson 8</a>. One responsibility per class</strong></p>
+<p>The same logic as functions, at a larger scale: each class or module should have only one reason to change. A class that does everything shakes with every small change.</p>
+<p>The second edition expands this part, with chapters on the SOLID principles, simple design and architecture.</p>
+<p><strong>The takeaway:</strong> good organisation means every change has its own obvious place.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.en.html">Lesson 9</a>. Clean code is not written in one go</strong></p>
+<p>Several closing chapters of the first edition clean up real programs step by step. The message is that a first version is almost always messy; the professional part is tidying it after it works.</p>
+<p>And not everything has to be fixed at once. It is enough to close each file a little tidier than we found it.</p>
+<p><strong>The takeaway:</strong> small, steady improvements beat a big rewrite that never arrives.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-the-pragmatic-programmer.html" style="color:#57D9C7">Book summary: The Pragmatic Programmer</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.en.html">Lesson 10</a>. Rules are aids to judgement, not laws</strong></p>
+<p>The book ends with a list of smells and heuristics: signs that something in the code is probably wrong, such as duplication, vague names or a function with too many inputs.</p>
+<p>The author himself, in his discussion with a critic, says the book claimed no final authority. The second edition also has a part on professional ethics and a chapter on working with AI tools.</p>
+<p><strong>The takeaway:</strong> learn the rule so you know where to set it aside.</p>
+<h2 data-sh><span class="check-number">4.</span> The two editions in one table</h2>
+<div class="tw"><table><tr><th></th><th>First edition</th><th>Second edition</th></tr><tr><td>Published</td><td>August 2008</td><td>September 2025</td></tr><tr><td>Publisher</td><td>Prentice Hall (Pearson)</td><td>Addison-Wesley Professional</td></tr><tr><td>Example languages</td><td>Java</td><td>Java, JavaScript, Go, Python, Clojure, C# and C</td></tr><tr><td>Structure</td><td>17 chapters, from names to code smells</td><td>Four parts: code, design, architecture, craftsmanship</td></tr><tr><td>New</td><td>n/a</td><td>More on testing, SOLID, architecture, AI, professional ethics</td></tr><tr><td>Answer to critics</td><td>n/a</td><td>An appendix titled The Clean Code Debate</td></tr></table></div>
+<h2 data-sh><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h2>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>First, programming is a skill without borders. Someone writing code in Tehran, Tabriz or Zahedan can work on a project whose team is spread over several countries. In such a team, others know us by our code. Readable code is our track record.</p>
+<p>Second, for businesses. Software that only its author understands is a risk: when one person leaves, the work stops. Tidy, tested code moves the company's asset out of people's memories and into the product itself.</p>
+<p>Third, artificial intelligence. Now that tools write a large share of code, the skill of reading, judging and tidying code is worth more, not less. Someone who knows what good code looks like gets more out of these tools.</p>
+<p>Fourth, the idea is not only for programmers. A spreadsheet, a contract or a report is also good when the next person can understand it.</p>
+<p>One suggestion for beginners: read this book next to another point of view, not as the only reference.</p>
+<h2 data-sh><span class="check-number">6.</span> Critique and limits</h2>
+<ul>
+<li><strong>Splitting too far:</strong> John Ousterhout, author of A Philosophy of Software Design, argues in a written discussion with Martin (September 2024 to February 2025) that the book's advice on function length is extreme and that very small functions become entangled. Martin replies that he would rather err on the side of decomposition, and says he has been more balanced in the second edition</li>
+</ul>
+<ul>
+<li><strong>Comments and tests:</strong> in the same discussion Ousterhout places more value on comments, especially for describing interfaces, and sees test-driven development as encouraging short-term work; Martin disagrees on both</li>
+</ul>
+<ul>
+<li><strong>Quality of the examples:</strong> a writer who publishes as qntm argued in a widely read 2020 essay that much of the book's example code is itself not good code, while agreeing with some of its advice</li>
+</ul>
+<ul>
+<li><strong>The first edition has aged:</strong> its examples are Java only, in the style of those years. The publisher presents the 2025 edition as a comprehensive rewrite in several languages; for a reader today the second edition is the better choice</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we worked from the publisher's descriptions and contents, the author's discussion with his critic and published critiques, not the full text. We have not assessed the code examples ourselves</li>
+</ul>
+<h2 data-sh><span class="check-number">7.</span> Who is it for?</h2>
+<ul>
+<li>Programmers who are past "it works" and want their code to be usable in a team</li>
+</ul>
+<ul>
+<li>Technical leads who want a shared vocabulary with their team for code review</li>
+</ul>
+<ul>
+<li>Managers and founders who want to understand where technical debt comes from</li>
+</ul>
+<ul>
+<li>For someone just starting to program, it is better read after a basic tutorial book</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> we do not have to accept every rule in this book to benefit from its main question: can the next person understand this code? Good names, small clear parts, tests and steady tidying have value in almost every school of thought. On the exact dose of each, the debate among practitioners continues, and we follow it together.</p>
+<p><strong>A closing question:</strong> the last thing you wrote, whether code, a report or a spreadsheet, would you understand it yourself if you opened it again in six months?</p>
+<h2 data-sh>Read more</h2><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="book-the-pragmatic-programmer.html">Book summary: The Pragmatic Programmer</a></li><li><a href="book-grokking-algorithms.html">Book summary: Grokking Algorithms</a></li><li><a href="lesson28.html">Ethereum and smart contracts: a program that runs itself</a></li><li><a href="learn.html">The Ditoman learning path</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li><a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239" target="_blank" rel="noopener">Pearson: Clean Code, A Handbook of Agile Software Craftsmanship, 2nd Edition (Addison-Wesley Professional, 2025; description and table of contents)</a></li><li><a href="https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" target="_blank" rel="noopener">InformIT: Clean Code, 1st edition (published 1 August 2008, 464 pages; table of contents)</a></li><li><a href="https://github.com/johnousterhout/aposd-vs-clean-code" target="_blank" rel="noopener">John Ousterhout and Robert C. Martin: written discussion on A Philosophy of Software Design and Clean Code (September 2024 to February 2025)</a></li><li><a href="https://www.goodreads.com/author_blog_posts/20045870-it-s-probably-time-to-stop-recommending-clean-code" target="_blank" rel="noopener">qntm: It's probably time to stop recommending Clean Code (28 June 2020)</a></li><li><a href="https://en.wikipedia.org/wiki/Robert_C._Martin" target="_blank" rel="noopener">Wikipedia: Robert C. Martin</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 5 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en">Tags</span></span><a href="books.html"><span class="i-fa" lang="fa">خلاصه کتاب</span><span class="i-en" lang="en">Book summaries</span></a><a class="i-fa" lang="fa" href="posts.html?q=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C">فناوری</a><a class="i-en" lang="en" href="posts.html?q=Technology">Technology</a><a class="i-fa" lang="fa" href="posts.html?q=%D8%A2%D8%A8">آب</a><a class="i-en" lang="en" href="posts.html?q=Water">Water</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
