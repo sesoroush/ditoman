@@ -5,7 +5,8 @@ import re, sys, urllib.request, urllib.error, html
 
 BASE = "https://ditoman.com/"
 PAGES = sys.argv[1:] or ["", "index.en.html", "index.de.html", "index.ar.html",
-                         "bitcoin-50k-trust-or-new-era.html", "xdrive-personalized-cancer-treatment.html", "markets.html", "technology.html"]
+                         "bitcoin-50k-trust-or-new-era.html", "xdrive-personalized-cancer-treatment.html", "markets.html", "technology.html",
+                         "learn.html", "lesson31.html", "lesson50.en.html", "companies.html", "iran-khodro.html"]
 
 def get(url, method="GET"):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": "DitomanLiveCheck/1.0"})

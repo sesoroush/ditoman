@@ -489,6 +489,10 @@ def directory(companies):
         if s["name"]["id"] == "knowledge":
             note = "<p class=\"k-how\">" + t(KB_NOTE) + "</p>"
         blocks.append(f'<section class="k-sector" id="{e(s["name"]["id"])}"><h2>{t(s["name"])}</h2>{note}{cards}</section>')
+    # a plain line of links to each sector (5 Dec 2026, SEO audit: directory grouped by sector)
+    fa_n = lambda n: str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+    jump = " · ".join(f'<a href="#{e(s["name"]["id"])}">{t({"fa": s["name"]["fa"] + " (" + fa_n(len(s["items"])) + ")", "en": s["name"]["en"] + " (" + str(len(s["items"])) + ")"})}</a>' for s in ordered)
+    blocks.insert(0, f'<p class="k-how">{jump}</p>')
     heading = {"fa": "معرفی شرکت‌های ایرانی", "en": "Meet Iran's companies"}
     intro = {
         "fa": "پرونده‌ی شرکت‌های ایرانی به فارسی و انگلیسی: سابقه، محصول، مدیران، آمار و منبع هر عدد.",
