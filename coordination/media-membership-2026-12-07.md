@@ -1,0 +1,4 @@
+# 7 December 2026 — media literacy and membership (Issue #27)
+Manager approved article, homepage lead, fact-check and account development. No Telegram push requested.
+
+FA/EN article + public guide/account explainer, no personal data collected. Homepage pin expires 8 Dec 08:00 UTC. Source ranking is dated secondary reproduction, original not accessible. Image is temporary 320x180 AI editorial preview from the approved artwork; full square cover and full-resolution editorial images still need upload. Eight translations still needed. Existing manual Learn & Earn untouched pending real authentication and secure server-side scoring. Do not collect PII in public repo. Account and engine deployment require provisioned authentication, database, SMTP, Google fact-check key and approved privacy notice; newsletter consent separate, revocable. Backup: backup-2026-12-07-media-membership.

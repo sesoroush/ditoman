@@ -74,7 +74,7 @@ MORE = [
                                         (None, "ورزش", "Sports", "health")]),
     (("داده و ابزار", "Data & tools"), [("prices.html", "قیمت‌ها", "Prices", "prices"), ("calendar.html", "تقویم بازار", "Market calendar", "calendar"),
                                       ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
-                                      ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper")]),
+                                      ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper"), ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper"), ("account.html", "عضویت", "Membership", "learn")]),
     (("یادگیری", "Learning"), [("learn-earn.html", "یاد بگیر، توکن بگیر", "Learn and earn", "tmn"),
                                ("guides-emergency.html" if GUIDES_PUBLIC else None, "اتفاقی افتاده؟", "Something happened?", "calendar")]),
     (("دیتومان", "Ditoman"), [("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper"),
@@ -377,7 +377,7 @@ def dek(x, lang):
 
 
 def tools():
-    items = [("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
+    items = [("fact-check.html", "راستی‌آزمایی", "Fact check", "منبع و شواهد خبر", "Check news sources", "M4 12l5 5 11-11"), ("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
              ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای امروز", "Today's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
              ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
              ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
