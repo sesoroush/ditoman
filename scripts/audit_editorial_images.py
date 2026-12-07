@@ -1,5 +1,5 @@
 """Audit all indexed articles, including published language twins. Reports only; no mass deletion."""
-import json,re,datetime
+import json,re,datetime,subprocess,sys
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -51,4 +51,32 @@ def audit():
     result=dict(checked=datetime.datetime.now(datetime.timezone.utc).isoformat(),article_pages=total,no_verified_cover=invalid,flagged_pages=len(rows),issues=rows)
     (ROOT/"data/editorial-image-audit.json").write_text(json.dumps(result,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
     print(f"Audited {total} article editions; {invalid} lack a verified cover; {len(rows)} flagged. Visual relevance still needs editorial review.")
-if __name__=="__main__":audit()
+def article_gate(base):
+    """Stop new reports or changed article image sets when no specific local cover passes.
+    Existing unchanged legacy images are audited separately, so metadata-only maintenance is not blocked.
+    """
+    paths=subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",base,"HEAD","--","*.html"],cwd=ROOT,text=True).splitlines()
+    index=json.loads((ROOT/"search-index.json").read_text(encoding="utf-8"))
+    stories={e["u"] for e in index if e.get("k")=="story"}
+    def is_article(name,s):
+        canonical=re.sub(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$",".html",name)
+        return canonical in stories or bool(re.search(r'"@type"\s*:\s*"(?:NewsArticle|Article)"',s))
+    def images(s):
+        p=MainImages();p.feed(s);return p.images
+    failed=[]
+    for name in paths:
+        path=ROOT/name
+        if not path.is_file() or "/" in name:continue
+        src=path.read_text(encoding="utf-8")
+        if not is_article(name,src):continue
+        old=subprocess.run(["git","show",base+":"+name],cwd=ROOT,text=True,capture_output=True)
+        if old.returncode==0 and is_article(name,old.stdout) and images(old.stdout)==images(src):
+            continue
+        err,details=check(path)
+        if err:failed.append((name,err,details))
+    for name,err,details in failed:print("STOP:",name,err,details)
+    if failed:raise SystemExit(1)
+    print("New articles and modified article image sets passed the technical cover check.")
+if __name__=="__main__":
+    if len(sys.argv)==3 and sys.argv[1]=="--gate":article_gate(sys.argv[2])
+    else:audit()

@@ -2,6 +2,9 @@ name: Editorial cover quality gate
 on:
   pull_request:
     paths:
+      - "*.html"
+      - "photos/**"
+      - "scripts/audit_editorial_images.py"
       - "social/**"
       - "editorial/**"
       - "scripts/image_quality.py"
@@ -10,6 +13,9 @@ on:
   push:
     branches: [main]
     paths:
+      - "*.html"
+      - "photos/**"
+      - "scripts/audit_editorial_images.py"
       - "social/**"
       - "editorial/**"
       - "scripts/image_quality.py"
@@ -29,4 +35,6 @@ jobs:
       - name: Verify changed cover images
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 scripts/image_quality.py "$BASE"
+        run: |
+          python3 scripts/image_quality.py "$BASE"
+          python3 scripts/audit_editorial_images.py --gate "$BASE"

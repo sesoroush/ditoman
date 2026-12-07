@@ -51,7 +51,7 @@ def valid(path, role="cover"):
     return bool(path) and problem(path, role) is None
 
 def changed(base):
-    paths = subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",base,"HEAD","--","social","editorial"],cwd=ROOT,text=True).splitlines()
+    paths = subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",base,"HEAD","--","social","editorial","photos"],cwd=ROOT,text=True).splitlines()
     errors = []
     for path in paths:
         name = Path(path).name
@@ -59,7 +59,7 @@ def changed(base):
             role = "wide"
         elif name in {"card.webp","en-card.webp","tg.png","tg.webp","post.webp"}:
             role = "square"
-        elif name in {"16x9-800.webp","16x9-1600.webp","og.jpg"}:
+        elif name in {"16x9-800.webp","16x9-1600.webp","og.jpg","photo-800.webp","photo-1600.webp"}:
             role = "cover"
         else:
             continue
