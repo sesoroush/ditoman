@@ -164,9 +164,9 @@ def main():
         # Prefer the validated in-article image for search and homepage cards.
         if kind == "story" and (not image or image == "og-site.jpg" or image.startswith("editorial/_desk-")):
             from image_quality import valid
-            main_match = re.search(r"<main\\b[^>]*>(.*?)</main>", src, re.S)
+            main_match = re.search(r"<main\b[^>]*>(.*?)</main>", src, re.S)
             main_src = main_match.group(1) if main_match else ""
-            for candidate in re.findall(r'<img\\b[^>]*\\bsrc="([^"]+)"', main_src):
+            for candidate in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main_src):
                 if candidate.startswith(("social/", "editorial/", "photos/")) and not candidate.startswith("editorial/_desk-") and valid(candidate):
                     image = candidate
                     break
