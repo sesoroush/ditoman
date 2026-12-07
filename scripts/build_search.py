@@ -160,6 +160,16 @@ def main():
         else:
             cat_fa, cat_en, kind = "بخش سایت", "Section", "page"
 
+        # Old reports may still have the site's general OG image even though their own cover is present.
+        # Prefer the validated in-article image for search and homepage cards.
+        if kind == "story" and (not image or image == "og-site.jpg" or image.startswith("editorial/_desk-")):
+            from image_quality import valid
+            main_match = re.search(r"<main\\b[^>]*>(.*?)</main>", src, re.S)
+            main_src = main_match.group(1) if main_match else ""
+            for candidate in re.findall(r'<img\\b[^>]*\\bsrc="([^"]+)"', main_src):
+                if candidate.startswith(("social/", "editorial/", "photos/")) and not candidate.startswith("editorial/_desk-") and valid(candidate):
+                    image = candidate
+                    break
         m_img = re.search(r'<img lang="en" src="([^"]+)"', src)
         image_en = m_img.group(1) if m_img else ""
         entries.append({
