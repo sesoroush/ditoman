@@ -213,10 +213,10 @@ def load():
                 else:
                     print("Skipped report with invalid cover:", x["u"])
                     continue
-            if x["i"] == "og-site.jpg" and not ph and not valid_image(wide, "wide"):
+            if (x["i"] == "og-site.jpg" or x["i"].startswith("editorial/_desk-")) and not ph and not valid_image(wide, "wide"):
                 print("Skipped report without an editorial cover:", x["u"])
                 continue
-            if x.get("ie") and not valid_image(x["ie"]):
+            if x.get("ie") and (not valid_image(x["ie"]) or x["ie"].startswith("editorial/_desk-")):
                 x["ie"] = ""
         src = (ROOT / x["u"]).read_text(encoding="utf-8")
         m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
@@ -1425,7 +1425,7 @@ def credits_page(items):
             f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
             f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
             f'<div><dt>{t("منبع", "Source")}</dt><dd><a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{keep("Wikimedia Commons")}</a></dd></div>'
-            f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{t("۲ دسامبر ۲۰۲۶", "2 Dec 2026")}</dd></div></dl></div></div>')
+            f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{keep(ph.get("retrieved") or "2026-12-02")}</dd></div></dl></div></div>')
     body = f"""
     <section class="hub-hero" style="--dk:#090909">
       <h1>{t("منابع تصاویر", "Photo credits")}</h1>

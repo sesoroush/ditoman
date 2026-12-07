@@ -1,0 +1,46 @@
+name: Repair editorial photos and audit
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/repair_editorial_photos_20261207.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-upkeep
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pillow
+      - name: Retrieve and validate both exact licensed sources before publishing
+        run: python3 scripts/repair_editorial_photos_20261207.py
+      - name: Rebuild metadata, search and homepages
+        run: |
+          python3 scripts/build_seo.py
+          python3 scripts/build_search.py
+          python3 scripts/audit_editorial_images.py
+          python3 scripts/publish_check.py
+      - name: Confirm images present in both article editions and both homepages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for slug in ("christine-lagarde-wef-chair","who-owns-the-news"):
+              for suffix in (".html",".en.html"):
+                  s=Path(slug+suffix).read_text()
+                  assert f'photos/{slug}/photo-800.webp' in s, slug+suffix
+              for name in ("index.html","index.en.html"):
+                  s=Path(name).read_text()
+                  assert f'photos/{slug}/photo-800.webp' in s,(name,slug)
+          PY
+      - name: Commit only validated output
+        run: |
+          git config user.name ditoman-bot
+          git config user.email bot@ditoman.com
+          git add -A -- '*.html' 'photos/christine-lagarde-wef-chair' 'photos/who-owns-the-news' data/photos.json data/front.json data/editorial-image-audit.json data/publish-log.json search-index.json sitemap.xml news-sitemap.xml
+          git commit -m "Publish licensed editorial photos for Lagarde and media ownership, audit all article editions" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

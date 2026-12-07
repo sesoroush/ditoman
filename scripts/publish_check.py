@@ -21,6 +21,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from image_quality import valid as valid_image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINK = re.compile(r"https://ditoman\.com/([A-Za-z0-9_./-]*)")
@@ -137,7 +138,7 @@ def report(days=7):
             continue
         age_h = (now - t).total_seconds() / 3600
         r = {"page": name, "published": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
-             "cover": bool(e.get("i")) and (ROOT / e["i"]).exists(),
+             "cover": bool(e.get("i")) and valid_image(e["i"]) and not e["i"].startswith("editorial/_desk-") and e["i"] != "og-site.jpg",
              "sitemap": f"https://ditoman.com/{name}<" in sitemap,
              "news_sitemap": f"https://ditoman.com/{name}<" in news,
              "homepage": f'href="{name}"' in home,

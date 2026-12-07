@@ -46,6 +46,8 @@ jobs:
         run: python3 scripts/build_search.py
       - name: Cross-links in the text
         run: python3 scripts/build_links.py
+      - name: Audit article images across languages
+        run: python3 scripts/audit_editorial_images.py
       - name: SEO check (warnings only)
         run: python3 scripts/seo/check.py
       - name: Publishing check, site and Telegram (warnings only, written to data/publish-log.json)
@@ -54,7 +56,7 @@ jobs:
         run: |
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json data/publish-log.json 'social/*/thumb.webp' 'social/*/card.webp'
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp'
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop quietly: the run queued for that newer push redoes all of this from the newer tree.
