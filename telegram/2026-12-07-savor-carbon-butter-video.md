@@ -8,6 +8,9 @@ video-first: https://www.instagram.com/reel/Dgpa6zUgrVC/
 
 این فناوری در صورت توسعه صنعتی می‌تواند مصرف آب و زمین را کاهش دهد، وابستگی تولید چربی به شرایط آب‌وهوایی را کمتر کند و زنجیره تأمین صنایع غذایی و آرایشی را تغییر دهد. مزیت اقلیمی آن به منبع کربن و انرژی بستگی دارد.
 
+📖 مقاله کامل دیتومان، بخش سلامت و پزشکی:
+https://ditoman.com/savor-carbon-butter.html
+
 🎥 ویدیو: مجمع جهانی اقتصاد و Savor
 https://www.instagram.com/reel/Dgpa6zUgrVC/
 

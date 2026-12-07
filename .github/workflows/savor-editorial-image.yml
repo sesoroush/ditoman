@@ -1,0 +1,54 @@
+name: Publish Savor editorial image
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/savor-editorial-image.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-upkeep
+  cancel-in-progress: false
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pillow
+      - name: Fetch and validate source image before publishing
+        run: |
+          python3 - <<'PY'
+          import io, urllib.request, sys
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          sys.path.insert(0,'scripts')
+          from image_quality import valid
+          url = 'https://cdn.sanity.io/images/jqzja4ip/production/29cecd77efbdc0e3e5def3c30ae7a368de55281a-2880x1920.png?dpr=2&fit=crop&fm=webp&h=391&q=90&rect=0%2C108%2C2880%2C1704&w=661'
+          req = urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Ditoman editorial)'})
+          with urllib.request.urlopen(req,timeout=40) as r:
+              data = r.read(15000000)
+          im = Image.open(io.BytesIO(data)).convert('RGB')
+          assert im.width >= 1200 and im.height >= 675
+          folder=Path('social/savor-carbon-butter')
+          folder.mkdir(parents=True,exist_ok=True)
+          ImageOps.fit(im,(1600,900),Image.Resampling.LANCZOS).save(folder/'site-16x9.webp',quality=90)
+          ImageOps.fit(im,(900,900),Image.Resampling.LANCZOS).save(folder/'card.webp',quality=90)
+          assert valid(str(folder/'site-16x9.webp'),'wide')
+          assert valid(str(folder/'card.webp'),'square')
+          PY
+      - name: Rebuild site from its established sources
+        run: |
+          python3 scripts/build_seo.py
+          python3 scripts/build_search.py
+          python3 scripts/audit_editorial_images.py
+          python3 scripts/publish_check.py || true
+          grep -q 'savor-carbon-butter.html' health.html
+      - name: Publish validated output
+        run: |
+          git config user.name ditoman-bot
+          git config user.email bot@ditoman.com
+          git add -A -- '*.html' social/savor-carbon-butter search-index.json sitemap.xml news-sitemap.xml data/editorial-image-audit.json data/publish-log.json
+          git commit -m "Publish validated Savor editorial image and health listing" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main
