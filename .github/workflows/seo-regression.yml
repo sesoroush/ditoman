@@ -1,0 +1,31 @@
+name: SEO regression (read-only)
+on:
+  pull_request:
+    paths:
+      - "scripts/build_en_pages.py"
+      - "scripts/build_seo.py"
+      - "scripts/seo/check_independent.py"
+      - ".github/workflows/seo-regression.yml"
+      - "who-owns-the-news*.html"
+      - "account*.html"
+      - "fact-check*.html"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 -m py_compile scripts/build_en_pages.py scripts/build_seo.py scripts/seo/check_independent.py
+      - name: Rebuild without publishing
+        run: |
+          python3 scripts/build_chrome.py
+          python3 scripts/build_nav.py
+          python3 scripts/build_en_pages.py
+          python3 scripts/build_ar_pages.py
+          python3 scripts/build_lang_pages.py
+          python3 scripts/build_seo.py
+          python3 scripts/seo/check_independent.py
