@@ -1,0 +1,20 @@
+name: Membership beta tests
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - "member-beta*.js"
+      - ".github/workflows/membership-beta-test.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: node --check member-beta.js && node --check member-beta-config.js
+      - run: deno check supabase/functions/fact-check/index.ts
+      - run: deno test supabase/functions/fact-check/core_test.ts
