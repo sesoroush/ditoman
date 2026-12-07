@@ -17,7 +17,10 @@ def check():
         for lang in ("fa","en"):
             name=stem+(".en" if lang=="en" else "")+".html"
             s=(ROOT/name).read_text(encoding="utf-8")
-            parser=Main();parser.feed(s)
+            # A native-language switch label is intentional, not untranslated article content.
+            # Exempt only the exact Persian switch to this page; all other Persian text still fails.
+            text_source=s.replace(f'<a href="{stem}.html" hreflang="fa">فارسی</a>', f'<a href="{stem}.html" hreflang="fa">Persian</a>') if lang=="en" else s
+            parser=Main();parser.feed(text_source)
             body=" ".join(parser.text)
             assert len(body)>100,name
             if lang=="en":
