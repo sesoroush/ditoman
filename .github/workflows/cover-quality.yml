@@ -1,0 +1,32 @@
+name: Editorial cover quality gate
+on:
+  pull_request:
+    paths:
+      - "social/**"
+      - "editorial/**"
+      - "scripts/image_quality.py"
+      - "scripts/build_front.py"
+      - ".github/workflows/cover-quality.yml"
+  push:
+    branches: [main]
+    paths:
+      - "social/**"
+      - "editorial/**"
+      - "scripts/image_quality.py"
+      - "scripts/build_front.py"
+      - ".github/workflows/cover-quality.yml"
+permissions:
+  contents: read
+jobs:
+  cover-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 -m py_compile scripts/image_quality.py scripts/build_front.py
+      - name: Verify changed cover images
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/image_quality.py "$BASE"

@@ -16,6 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from image_quality import valid as valid_image
 
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FA_MONTH = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -197,6 +198,26 @@ def load():
     for x in items:
         if x["k"] not in ("story", "lesson") or not x.get("i") or x["u"] in HUBS:
             continue
+        if x["k"] == "story":
+            if x["u"] in set(FRONT.get("image_quarantine", [])):
+                print("Image quarantine:", x["u"])
+                continue
+            ph = photo_of(x)
+            folder = x["i"].rsplit("/", 1)[0]
+            wide = f"{folder}/site-16x9.webp"
+            if not valid_image(x["i"]):
+                if ph:
+                    x["i"] = ph["file"] + "-800.webp"
+                elif valid_image(wide, "wide"):
+                    x["i"] = wide
+                else:
+                    print("Skipped report with invalid cover:", x["u"])
+                    continue
+            if x["i"] == "og-site.jpg" and not ph and not valid_image(wide, "wide"):
+                print("Skipped report without an editorial cover:", x["u"])
+                continue
+            if x.get("ie") and not valid_image(x["ie"]):
+                x["ie"] = ""
         src = (ROOT / x["u"]).read_text(encoding="utf-8")
         m = re.search(r'"datePublished":\s*"(\d{4}-\d\d-\d\d)', src)
         x["date"] = m.group(1) if m else (first_added(x["u"]) or datetime.date.today().isoformat())
@@ -215,7 +236,10 @@ KIND = {"archive": ("عکس آرشیوی", "Archive photo"), "related": ("تصو
 
 
 def photo_of(x):
-    return PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
+    ph = PHOTOS.get(x["u"][:-5]) if THEME == "o" else None
+    if ph and valid_image(ph["file"] + "-800.webp") and valid_image(ph["file"] + "-1600.webp"):
+        return ph
+    return None
 
 
 # how wide each kind of picture is drawn on the homepage, so the browser fetches the smallest file that is sharp
@@ -228,7 +252,7 @@ SIZES = {"lead": ("(max-width: 960px) 100vw, 460px", "(max-width: 960px) 56vw, 3
 def _small(path):
     """The 240-pixel copy next to a cover (social/<slug>/card.webp -> thumb.webp, en-card.webp -> en-thumb.webp)."""
     thumb = re.sub(r"(^|/)(en-|ar-)?card\.webp$", r"\1\2thumb.webp", path)
-    return thumb if thumb != path and (ROOT / thumb).exists() else None
+    return thumb if thumb != path and valid_image(thumb, "thumb") else None
 
 
 def cover(x, cls="", eager=False, kind="std"):
@@ -242,7 +266,9 @@ def cover(x, cls="", eager=False, kind="std"):
         pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
         return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
                 f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
-    en = x.get("ie") or x["i"]
+    if not valid_image(x["i"]):
+        return '<span class="fp-no-image" aria-hidden="true"></span>'
+    en = x["ie"] if valid_image(x.get("ie")) else x["i"]
 
     def src(path):
         small = _small(path)
@@ -256,8 +282,8 @@ def cover(x, cls="", eager=False, kind="std"):
         # whole, and the space beside it is filled with a soft blur of the same picture, so no empty bands and no cut text.
         folder = x["i"].rsplit("/", 1)[0]
         wide_fa, wide_en = f"{folder}/site-16x9.webp", f"{folder}/en-site-16x9.webp"
-        if (ROOT / wide_fa).exists():
-            wen = wide_en if (ROOT / wide_en).exists() else wide_fa
+        if valid_image(wide_fa, "wide"):
+            wen = wide_en if valid_image(wide_en, "wide") else wide_fa
             return (f'<img class="i-fa is-wide {cls}" lang="fa" src="{esc(wide_fa)}" alt="{esc(x["f"])}" width="1600" height="900"{load_attr} />'
                     f'<img class="i-en is-wide {cls}" lang="en" src="{esc(wen)}" alt="{esc(x["t"])}" width="1600" height="900"{other} />')
         fill = _small(x["i"]) or x["i"]
@@ -319,6 +345,8 @@ def lead_items(pool):
     the next three newest are the editors' picks. Stories in data/front.json "not_lead" are left out of both
     (4 Dec 2026: before, the newest story with an editorial photo led, so a two-day-old report could stay on top)."""
     ok = [x for x in pool if x["u"] not in set(FRONT.get("not_lead", []))]
+    if not ok:
+        return []
     pins = [x for u in pinned() for x in ok if x["u"] == u]
     main = pins[0] if pins else ok[0]
     return [main] + [x for x in ok if x is not main][:3]
@@ -1673,7 +1701,7 @@ def front(items):
     lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    body = (banner() + quick() + lead(lead_pool) + latest(rest)
+    body = (banner() + quick() + (lead(lead_pool) if lead_pool else "") + latest(rest)
             + f'<div class="fp-pair">{guides_band()}{living()}</div>'
             + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
             + desk_band("lights", rest, 5, layout="feature")

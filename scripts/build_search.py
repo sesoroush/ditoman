@@ -200,4 +200,4 @@ if __name__ == "__main__":
     import subprocess, sys
     front = ROOT / "scripts" / "build_front.py"
     if front.exists() and (ROOT / "classic.html").exists():
-        subprocess.run([sys.executable, str(front), "--live"], check=False)
+        subprocess.run([sys.executable, str(front), "--live"], check=True)
