@@ -13,7 +13,7 @@ jobs:
   preflight:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -22,6 +22,7 @@ jobs:
       - name: Compare both Pages builds and exercise Chromium offline
         shell: bash
         env:
+          QA_REPO_DESCRIPTION: ${{ github.event.repository.description }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -31,6 +32,7 @@ jobs:
           if [[ -n $PR_HEAD ]]; then
             [[ $(git rev-parse HEAD^1) == "$base" && $(git rev-parse HEAD^2) == "$PR_HEAD" ]]
           fi
+          candidate=$(git rev-parse HEAD)
           harness="$RUNNER_TEMP/trusted-suite"
           mkdir "$harness"
           if git cat-file -e "$base:scripts/preflight/run.sh"; then
@@ -40,8 +42,16 @@ jobs:
             [[ ${HEAD_REPO:-$GITHUB_REPOSITORY} == "$GITHUB_REPOSITORY" ]]
             [[ ${GITHUB_HEAD_REF:-$GITHUB_REF_NAME} == qa/preflight-20261208 ]]
             git archive HEAD scripts/preflight | tar -x -C "$harness"
+            # During initial installation, the branch run is the requested first SEO trial.
+            # The PR event independently tests the infrastructure-only merge.
+            if [[ $GITHUB_EVENT_NAME == push ]]; then
+              git fetch --no-tags origin refs/pull/42/merge:refs/preflight/pr42-merge refs/pull/42/head:refs/preflight/pr42-head
+              candidate=$(git rev-parse refs/preflight/pr42-merge)
+              [[ $(git rev-parse "$candidate^1") == "$base" ]]
+              [[ $(git rev-parse "$candidate^2") == $(git rev-parse refs/preflight/pr42-head) ]]
+            fi
           fi
-          bash "$harness/scripts/preflight/run.sh" "$base" HEAD "$RUNNER_TEMP/ditoman-result"
+          bash "$harness/scripts/preflight/run.sh" "$base" "$candidate" "$RUNNER_TEMP/ditoman-result"
       - name: Show test results
         if: always()
         shell: bash

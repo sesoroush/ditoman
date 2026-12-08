@@ -8,12 +8,25 @@ from lxml import html
 
 root, out = map(Path, sys.argv[1:3])
 pages = sys.argv[3:]
-files = {}
+files, stable = {}, {}
+revision=(out/"revision").read_text().strip().encode()
+theme_key=b"/assets/css/style.css?v="+revision
 for path in sorted(root.rglob("*")):
     if path.is_file():
         with path.open("rb") as stream:
-            files[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+            name = path.relative_to(root).as_posix()
+            files[name] = hashlib.file_digest(stream, "sha256").hexdigest()
+        stable[name] = files[name]
+        if name.endswith(".html"):
+            data = path.read_bytes()
+            if theme_key in data:
+                stable[name] = hashlib.sha256(data.replace(theme_key,b"/assets/css/style.css?v=BUILD")).hexdigest()
+        elif name in ("data/publish-log.json", "data/editorial-image-audit.json"):
+            data = json.loads(path.read_bytes())
+            data.pop("checked",None)
+            stable[name] = hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 (out / "files.json").write_text(json.dumps(files))
+(out / "stable-files.json").write_text(json.dumps(stable))
 drift = []
 snapshots = {}
 for page in pages:

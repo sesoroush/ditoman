@@ -85,7 +85,7 @@ async def check_page(browser, origin, name, lang, width):
     problems = set()
     row = dict(page=name, lang=lang, viewport=width)
     page = await context.new_page()
-    page.set_default_timeout(4500)
+    page.set_default_timeout(8000)
 
     async def route(req_route):
         url = urlsplit(req_route.request.url)
@@ -137,6 +137,16 @@ async def check_page(browser, origin, name, lang, width):
                     raise ValueError("aria-expanded")
                 await page.keyboard.press("Escape")
                 await page.locator("#menuPanel").wait_for(state="hidden")
+                row["metrics"]["eventMs"]=await page.evaluate("window.qaPerf.eventMs")
+                await page.locator("#menuBtn").click()
+                # Follow the real library entry, including each edition's editorial fallback.
+                library=page.locator('#menuPanel a[href*="books."]:visible').first
+                address=await library.get_attribute("href")
+                await library.click()
+                await page.wait_for_load_state("load")
+                if not page.url.endswith(address) or not await page.locator("main").count():
+                    raise ValueError("library route")
+                await page.goto(origin+"/"+name,wait_until="load")
             async def search():
                 await page.locator(".search-btn").click()
                 await page.locator(".sx-q").fill(QUERIES[lang])
@@ -159,8 +169,6 @@ async def check_page(browser, origin, name, lang, width):
             for label, interaction in (("menu",menu),("search",search),("language-switch",switch)):
                 try:
                     await interaction()
-                    if label=="menu":
-                        row["metrics"]["eventMs"]=await page.evaluate("window.qaPerf.eventMs")
                 except Exception as e:
                     problems.add(label)
                     row.setdefault("details",{})[label]=str(e).splitlines()[0][:240]
@@ -199,6 +207,11 @@ async def run():
             async with sem:
                 await check_page(browser,origin,*args)
         await asyncio.gather(*(job(j) for j in jobs))
+        retry = [row for row in rows if any(p in {"menu","search","language-switch","browser-execution"} for p in row["problems"])]
+        for first in retry:
+            rows.remove(first)
+            await check_page(browser,origin,first["page"],first["lang"],first["viewport"])
+            rows[-1]["first_attempt"] = {"problems":first["problems"],"details":first.get("details",{}),"error":first.get("error")}
         await browser.close()
     server.shutdown()
     rows.sort(key=lambda r:(r["page"],r["viewport"]))

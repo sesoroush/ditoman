@@ -46,10 +46,12 @@ for side in base candidate; do
         "${app[@]}" python3 scripts/image_quality.py "$base"
         "${app[@]}" python3 scripts/audit_editorial_images.py --gate "$base"
     fi
+    python3 "$harness/pages_config.py" "$work" "$tmp/pages-config.yml"
     docker run "${common[@]}" -e HOME=/tmp -e GITHUB_REPOSITORY=sesoroush/ditoman \
         -e GITHUB_WORKSPACE=/github/workspace -e INPUT_SOURCE=source -e INPUT_DESTINATION=output \
         -e INPUT_BUILD_REVISION="$rev" -e INPUT_VERBOSE=false -e INPUT_FUTURE=false \
-        -v "$work:/github/workspace/source:ro" -v "$tmp/site:/github/workspace/output" "$pages_image"
+        -v "$work:/github/workspace/source:ro" -v "$tmp/pages-config.yml:/github/workspace/source/_config.yml:ro" \
+        -v "$tmp/site:/github/workspace/output" "$pages_image"
     "${app[@]}" python3 /qa/inspect_build.py /site /out "${pages[@]}"
     "${app[@]}" python3 /qa/audit.py /site /out
     "${app[@]}" python3 /qa/browser.py /site /out "${pages[@]}"
