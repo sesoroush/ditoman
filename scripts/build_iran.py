@@ -646,11 +646,13 @@ def tourism_heritage():
     nature = t({"fa": "دو اثر طبیعی ایران در این فهرست", "en": "Iran’s two natural World Heritage sites"})
     full_list = t({"fa": "راهنمای همه آثار ایران", "en": "Explore every Iranian site"})
     source = t({"fa": "فهرست رسمی یونسکو برای ایران", "en": "UNESCO’s official list for Iran"})
+    atlas = t({"fa": "اطلس بازارهای ایران و جهان", "en": "Iran and World Markets Atlas"})
     return f'''<section class="ir-sec" id="world-heritage">
       <h2>{heading}</h2><p>{counts}</p>
       <ul><li>{cities} · {destination("yazd")} · {destination("naqsh-e-jahan")}</li>
       <li>{archaeology} · {destination("persepolis")} · {destination("alamut")}</li>
       <li>{nature} · {destination("lut")} · {destination("hyrcanian")}</li></ul>
+      <p><a href="markets-atlas.html">{atlas}</a></p>
       <p><a href="iran-unesco.html">{full_list}</a> · <a href="https://whc.unesco.org/en/statesparties/ir/">{source}</a></p>
     </section>'''
 

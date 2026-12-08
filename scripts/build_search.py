@@ -306,6 +306,8 @@ def main():
             cat_fa, cat_en, kind = "آموزش", "Learn", "lesson"
         elif "| Iranian Companies |" in src[:src.find("</title>")] or (ROOT / "data" / "companies" / (name[:-5] + ".json")).exists():
             cat_fa, cat_en, kind = "شرکت‌ها", "Companies", "company"
+        elif 'data-markets-atlas=""' in src:
+            cat_fa, cat_en, kind = "اطلس بازارها", "Markets Atlas", "page"
         elif name in iran_pages or name == "iran.html":
             cat_fa, cat_en, kind = "ایران چه دارد", "What Iran has", "iran"
         else:

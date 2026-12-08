@@ -294,6 +294,18 @@ def graph_for(name, title, desc, image, text):
         return [art, crumbs(*trail)]
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": page_lang(name),
             "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG}
+    if 'data-markets-atlas=""' in text:
+        from build_markets_atlas import INDEX, atlas_title, markets_by_route, structured_market, url as atlas_url
+        lang = page_lang(name)
+        atlas = atlas_url(INDEX, lang)
+        trail = [home, (atlas_title(lang), atlas)]
+        if name == atlas:
+            page["@type"] = "CollectionPage"
+        else:
+            market = markets_by_route()[base[:-5]]
+            page["mainEntity"] = structured_market(market, lang, url)
+            trail.append((short, name))
+        return [page, crumbs(*trail)]
     art = ART_SCHEMA.get(base)
     if art or base.startswith("art-"):   # the art encyclopedia (5 Dec 2026): the record as the page's main entity
         section = {"artist-": ("Artists", "art-artists.html"), "artwork": ("Artworks", "art-works.html"), "museum-": ("Museums", "art-museums.html")}
@@ -391,10 +403,17 @@ def process(path):
 
 def sitemap(pages):
     today = datetime.date.today().isoformat()
+    from build_markets_atlas import INDEX, SOURCE, markets_by_route
+    atlas_files = {f"{slug}.html" for slug in (INDEX, *markets_by_route())} if SOURCE.is_file() else set()
+    atlas_stamp = (any_date(str(SOURCE.relative_to(ROOT))) or today) if atlas_files else ""
     rows = []
+
     def add(rel, loc):
-        sources = DATA_SOURCES.get(rel)
-        stamp = max(filter(None, [human_date(rel), *(any_date(s) for s in sources or [])]), default=today)
+        if base_of(rel) in atlas_files:
+            stamp = atlas_stamp
+        else:
+            sources = DATA_SOURCES.get(rel)
+            stamp = max(filter(None, [human_date(rel), *(any_date(s) for s in sources or [])]), default=today)
         rows.append(f"  <url><loc>{loc}</loc><lastmod>{stamp}</lastmod></url>")
     for p in pages:
         add(p.name, BASE + ("" if p.name == "index.html" else p.name))
