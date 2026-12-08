@@ -1575,9 +1575,32 @@ def _svg_d(d):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
+def auto_bucket(x):
+    """Classify explicitly labelled automotive reports; retain legacy curated membership."""
+    for key, _, _, _, _, slugs, _ in AUTO_CATS:
+        if x["u"] in slugs:
+            return key
+    if x.get("k") != "story":
+        return None
+    cat = (x.get("ce") or "").casefold()
+    fa = x.get("c") or ""
+    if not (re.search(r"\b(automotive|cars?|carmaking|motor vehicles?)\b", cat) or "خودرو" in fa):
+        return None
+    if "classic" in cat or "کلاسیک" in fa:
+        return "cl"
+    if "iranian-built" in cat or "domestic" in cat or "خودروی ایرانی" in fa or "تولید داخل" in fa:
+        return "ir"
+    return "im"
+
+
+def automotive_reports(items, key=None):
+    """New reports are discovered from their editorial category, not a fixed URL list."""
+    return [x for x in items if (auto_bucket(x) == key if key else auto_bucket(x) or x["u"] in AUTO_STORIES)]
+
+
 def auto_band(items):
     by = {x["u"]: x for x in items}
-    mine = [by[u] for u in AUTO_STORIES if u in by]
+    mine = automotive_reports(items)[:6]
     if len(mine) < 3:
         return ""
     return f"""
@@ -1594,7 +1617,7 @@ def automotive(items):
 
     cats = ""
     for key, fa, en, dfa, den, slugs, links in AUTO_CATS:
-        mine = [by[u] for u in slugs if u in by]
+        mine = automotive_reports(items, key)
         if mine:
             inner = f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>'
         else:
