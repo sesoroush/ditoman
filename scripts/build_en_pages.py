@@ -218,6 +218,8 @@ def static_english(s):
     scripts = []
     body = re.sub(r"<(script|style)\b.*?</\1>", lambda m: scripts.append(m.group(0)) or f"<!--KEEP{len(scripts) - 1}-->", body, flags=re.S | re.I)
     body = re.sub(r'(<body\b[^>]*?)\s+lang="fa"', r'\1 lang="en"', body, count=1)
+    # Legacy Navigator styles read the language from the body before JavaScript runs.
+    body = re.sub(r'(<body\b[^>]*?\sdata-lang=")fa(")', r'\1en\2', body, count=1)
     open_tag = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
     out, pos = [], 0
     while True:

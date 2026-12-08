@@ -167,7 +167,8 @@ def drop_english(s):
 
 
 def make_ar(src, name):
-    s = src
+    # The Persian header has its own dated quotes. Arabic retains its localized price panel.
+    s = re.sub(r"<!-- persian-quote-summary -->.*?<!-- /persian-quote-summary -->", "", src, flags=re.S) if name == "prices.html" else src
     s = re.sub(r"<html[^>]*>", '<html lang="ar" dir="rtl" data-lang="fa" data-lang-lock="fa" data-site-lang="ar">', s, count=1)
     # the Persian page's early script switches to English from a saved choice; not wanted here
     s = re.sub(r"<script>try\{if\(localStorage\.getItem\(\"ditoman-lang\"\)===\"en\"\).*?</script>\s*", "", s, count=1, flags=re.S)

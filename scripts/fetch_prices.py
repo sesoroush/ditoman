@@ -4,6 +4,7 @@ Runs on GitHub Actions (open internet). Every value records its source and
 fetch time; anything that fails is recorded under "errors" instead of guessed.
 """
 import json, re, sys, time, datetime, pathlib, urllib.request
+from zoneinfo import ZoneInfo
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
       "Accept": "application/json,text/html;q=0.9,*/*;q=0.8"}
@@ -99,6 +100,14 @@ try:
             chg = float(dp) * (-1 if dt == "low" else 1)
         result["iran"][k] = {"value_rial": rial, "value_toman": rial / 10 if rial else None, "chg": chg,
                              "updated": item.get("t") or item.get("ts"), "source": f"TGJU {code}"}
+        # TGJU supplies a Tehran-local calendar date as well as a display-only clock.
+        stamp = item.get("ts")
+        if isinstance(stamp, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", stamp):
+            try:
+                local = datetime.datetime.fromisoformat(stamp).replace(tzinfo=ZoneInfo("Asia/Tehran"))
+                result["iran"][k]["quoted_at"] = local.isoformat()
+            except ValueError:
+                pass
 except Exception as e:
     result["errors"]["tgju"] = repr(e)[:300]
 
