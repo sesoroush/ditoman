@@ -419,6 +419,7 @@ def tools():
 def latest(items):
     cards = "".join(card(x, "slide") for x in items[:10])   # the caller leaves out what the lead already shows
     return f"""
+    <span id="stories" aria-hidden="true"></span>
     <section class="fp-sec" id="latest">
       {head("تازه‌ها", "Latest", "posts.html")}
       <div class="fp-swipe" data-swipe>
