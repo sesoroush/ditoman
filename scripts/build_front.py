@@ -1708,12 +1708,16 @@ def topics_band(items):
     return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
 
 
+def markets_atlas_news():
+    return '<section class="fp-sec" id="markets-atlas-news"><div class="ld-row"><div class="ld-rt"><h2><span class="i-fa" lang="fa"><a href="markets-atlas.html?country=%D8%A7%DB%8C%D8%B1%D8%A7%D9%86">از فرش تبریز تا مبلمان یافت\u200cآباد؛ راهنمای ۱۰۰ بازار ایران</a></span><span class="i-en" lang="en"><a href="markets-atlas.en.html?country=%D8%A7%DB%8C%D8%B1%D8%A7%D9%86">From Tabriz carpets to Yaftabad furniture: a guide to 100 Iranian markets</a></span></h2><p><span class="i-fa" lang="fa">نوع خرید، راه دسترسی و زمان پیشنهادی بازدید را برای هر بازار ببینید.</span><span class="i-en" lang="en">Explore what each market sells, how to get there and when to visit.</span></p><small><span class="i-fa" lang="fa">تصویرسازی با هوش مصنوعی برای دیتومان</span><span class="i-en" lang="en">AI illustration for Ditoman</span></small></div><span class="ld-th"><img src="social/markets-atlas/card.webp" width="800" height="800" alt="" loading="lazy"></span></div></section>'
+
+
 def front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    body = (banner() + quick() + (lead(lead_pool) if lead_pool else "") + latest(rest)
+    body = (banner() + quick() + (lead(lead_pool) if lead_pool else "") + markets_atlas_news() + latest(rest)
             + f'<div class="fp-pair">{guides_band()}{living()}</div>'
             + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
             + desk_band("lights", rest, 5, layout="feature")
