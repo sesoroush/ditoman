@@ -889,17 +889,36 @@ def hub_page(branches):
     s = DATA["section"]
     body = f"""  <main class="k-main wrap">
     {toggle(t(UI["section"]))}
-    {G.top()}
-    <!--full:start-->
-    {top_section(branches)}
-    {private_section(branches)}
-    <!--full:end-->
-    {G.bank_alt()}
-    <p class="ir-note">{t(s["method"])} <a href="companies.html">{t(UI["all"])}</a></p>
-    <div class="ir-notice"><span>{t(UI["notice"])}</span><span>{t(UI["reviewed"])}</span></div>
+    <div class="ng-layout">
+      {G.section_menu()}
+      <div class="ng-content">
+        {G.top()}
+        <!--full:start-->
+        {top_section(branches)}
+        {private_section(branches)}
+        <!--full:end-->
+        {G.bank_alt()}
+        <p class="ir-note">{t(s["method"])} <a href="companies.html">{t(UI["all"])}</a></p>
+        <div class="ir-notice"><span>{t(UI["notice"])}</span><span>{t(UI["reviewed"])}</span></div>
+      </div>
+    </div>
   </main>
 <script>
 (function () {{
+  var layout = document.querySelector(".ng-layout");
+  var menu = layout && layout.querySelector(".ng-menu-box");
+  var header = document.querySelector("body > header");
+  if (menu && header) {{
+    var mobile = matchMedia("(max-width: 820px)");
+    function sizeMenu() {{ layout.style.setProperty("--ng-header-offset", (header.offsetHeight + 8) + "px"); }}
+    function setMenu() {{ menu.open = !mobile.matches; }}
+    sizeMenu(); setMenu();
+    if (window.ResizeObserver) new ResizeObserver(sizeMenu).observe(header);
+    mobile.addEventListener("change", setMenu);
+    menu.addEventListener("click", function (event) {{
+      if (mobile.matches && event.target.closest('a[href^="#"]')) menu.open = false;
+    }});
+  }}
   var i = document.querySelector(".ng-search input"); if (!i) return;
   function set() {{ i.placeholder = i.getAttribute(document.body.getAttribute("data-lang") === "en" ? "data-en" : "data-fa"); }}
   set(); new MutationObserver(set).observe(document.body, {{ attributes: true, attributeFilter: ["data-lang"] }});
