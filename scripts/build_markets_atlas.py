@@ -15,6 +15,7 @@ from build_iran import chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/iran/ditoman-markets-atlas-v3-2.json"
+PHOTO_CREDITS = ROOT / "data/iran/markets-atlas-photos.json"
 BASE = "https://ditoman.com/"
 INDEX = "markets-atlas"
 HERITAGE = "caravanserais"
@@ -124,6 +125,31 @@ KINDS = {
     "border": ("بازار مرزی یا منطقهٔ آزاد", "Border market or free zone"),
     "caravanserai": ("کاروانسرا", "Caravanserai"),
     "market": ("بازار و سایر مراکز تجاری", "Other market or commercial venue"),
+}
+CARD_KINDS_EN = {
+    "bazaar": "Traditional market", "mall": "Shopping center", "wholesale": "Wholesale market",
+    "street": "Shopping district", "store": "Store", "specialist": "Specialist market",
+    "border": "Border market", "caravanserai": "Caravanserai", "market": "Market",
+}
+# Specific merchandise or attractions from the visitor notes where the sector is broad.
+CARD_HIGHLIGHTS = {
+    "IR-001": ("فروشگاه‌های متنوع، کتابخانه و باغ ماهان", "Shops, a library and Mahan Garden"),
+    "IR-002": ("خرید خانوادگی، سرگرمی و کافه‌های تراس", "Family shopping, entertainment and terrace cafés"),
+    "IR-003": ("فروشگاه‌های متنوع و بخش‌های سرگرمی", "A wide range of shops and entertainment areas"),
+    "IR-004": ("پوشاک، کالاهای روزمره و سوغات", "Clothing, everyday goods and souvenirs"),
+    "IR-007": ("پوشاک، سینما و فودکورت", "Clothing, a cinema and a food court"),
+    "IR-010": ("فروشگاه‌های تخصصی با طبقه‌بندی بر اساس کالا", "Specialist shops grouped by floor and product"),
+    "IR-012": ("هایپرمارکت، فروشگاه‌های زنجیره‌ای و سینما", "A hypermarket, chain stores and a cinema"),
+    "IR-016": ("راسته‌های طلا، پارچه، لوازم‌التحریر و پوشاک", "Lanes for gold, textiles, stationery and clothing"),
+    "IR-053": ("چاقو، ظروف مسی، ملیله و چاروق", "Knives, copperware, filigree and traditional shoes"),
+    "IR-064": ("پوشاک، هایپرمارکت و سینما", "Clothing, a hypermarket and a cinema"),
+    "IR-080": ("خرید خانوادگی و شهربازی", "Family shopping and an amusement park"),
+    "IR-092": ("کاغذ، مقوا و خدمات چاپ", "Paper, cardboard and printing services"),
+    "GLB-001": ("فروشگاه‌های لوکس و رستوران‌های مشرف به آب‌نما", "Luxury shops and restaurants overlooking the fountain"),
+    "GLB-008": ("هایپرمارکت و سرگرمی خانوادگی", "A hypermarket and family entertainment"),
+    "GLB-026": ("محصولات تازه و غذاهای سنتی", "Fresh produce and traditional dishes"),
+    "GLB-042": ("ادویه، خوراکی‌های محلی و بین‌المللی و رستوران", "Spices, local and international foods, and restaurants"),
+    "GLB-088": ("کالاهای مصرفی در بخش‌های تخصصی", "Consumer goods grouped in specialist districts"),
 }
 STATUS = {
     "Yes": ("بله، طبق گزارش منبع", "Reported yes"),
@@ -272,10 +298,17 @@ def market_name(market, lang):
     return readable(market[f"name_{lang}"])
 
 
-def native_name(market, lang):
+def native_name(market, lang, compact=False):
     native = readable(market["name_local"])
-    if native in {market_name(market, lang), ""}:
+    title = market_name(market, lang)
+    if not native or native == title:
         return ""
+    if compact:
+        def normalize(name):
+            return " ".join(name.casefold().replace("\u200c", " ").split())
+
+        if normalize(native) in {normalize(part) for part in re.split(r"[()]", title)}:
+            return ""
     return f'<bdi class="ma-native" translate="no">{e(native)}</bdi>'
 
 
@@ -308,7 +341,7 @@ def page(slug, lang, title, description, body, identifier=""):
 <link rel="stylesheet" href="fonts.css?v=1" />
 <link rel="stylesheet" href="site.css?v=20261203" />
 <link rel="stylesheet" href="theme.css?v=20261203b" />
-<link rel="stylesheet" href="markets-atlas.css?v=1" />
+<link rel="stylesheet" href="markets-atlas.css?v={3 if slug == INDEX else 1}" />
 <script src="lang.js?v=20261208ma" defer></script>
 <script src="search.js?v=20261203" defer></script>
 <script src="markets-atlas.js?v=1" defer></script>
@@ -366,21 +399,60 @@ def filters(markets, lang):
             ("B2B_B2C", localized(lang, MODELS["B2B_B2C"])),
         ]),
         options(lang, "price", tr(lang, "سطح قیمت", "Price tier"),
-                [(k, f'{k} · {localized(lang, v)}') for k, v in PRICE.items()]),
+                [(k, localized(lang, v)) for k, v in PRICE.items()]),
         options(lang, "tax", tr(lang, "استرداد مالیات", "Tax refund"), reported),
         options(lang, "bargain", tr(lang, "چانه‌زنی", "Bargaining"), reported),
     ))
 
 
+@lru_cache(maxsize=1)
+def market_photos():
+    if not PHOTO_CREDITS.exists():
+        return {}
+    return json.loads(PHOTO_CREDITS.read_text(encoding="utf-8"))
+
+
+def market_photo(market, lang):
+    identifier = market["id"]
+    photo = market_photos().get(identifier)
+    if not photo:
+        return ""
+    filename = f"img/markets-atlas/{identifier.lower()}.webp"
+    caption = photo.get("caption", {}).get(lang, "")
+    description = caption or tr(lang, f"عکس {market_name(market, lang)}", f"Photo of {market_name(market, lang)}")
+    loading = "eager" if identifier in {"IR-001", "IR-002", "IR-003"} else "lazy"
+    priority = ' fetchpriority="high"' if identifier == "IR-001" else ""
+    return f'''<figure class="ma-photo">
+    <img src="{filename}" width="720" height="480" loading="{loading}" decoding="async"{priority} alt="{e(description)}" />
+    <figcaption>{f'<span class="ma-photo-caption">{e(caption)}</span>' if caption else ''}
+      <a href="{e(photo["source"])}"><bdi>{e(photo["author"])}</bdi></a> ·
+      <a href="{e(photo["license_url"])}"><bdi>{e(photo["license"])}</bdi></a>
+      <span class="ma-photo-edit"> · {tr(lang, "برش عکس", "Cropped")}</span>
+    </figcaption>
+  </figure>'''
+
+
+def card_highlight(market, lang):
+    if market["id"] in CARD_HIGHLIGHTS:
+        return localized(lang, CARD_HIGHLIGHTS[market["id"]])
+    if lang == "fa":
+        sector = readable(market["primary_sector"])
+        specific = [part for part in sector.split(" و ") if part != "عمومی"]
+        return " و ".join(specific) or sector
+    labels = sectors(market)
+    return " · ".join(SECTORS[key][1] for key in labels if key != "general" or len(labels) == 1)
+
+
 def market_card(market, lang):
     details = market["visit_details"]
+    highlight = card_highlight(market, lang)
     labels = " ".join(
         text for key in sectors(market) for text in SECTORS[key][:2])
     search = " ".join(str(value or "") for value in (
         market["name_fa"], market["name_en"], market["name_local"], market["slug_en"],
         market["country"], country(market, "en"), market["city"], market["province_or_state"],
         PLACES.get(readable(market["city"])), PLACES.get(readable(market["province_or_state"])),
-        market["primary_sector"], labels))
+        market["primary_sector"], labels, highlight))
     coords = market["coordinates"]
     attributes = {
         "id": market["id"], "search": search, "country": market["country"],
@@ -391,14 +463,18 @@ def market_card(market, lang):
         "lat": coords["lat"], "lng": coords["lng"],
     }
     attrs = " ".join(f'data-{key}="{e(value if value is not None else "")}"' for key, value in attributes.items())
-    sector = (e(market["primary_sector"]) if lang == "fa" else
-              " · ".join(e(SECTORS[key][1]) for key in sectors(market)))
-    return f'''<li class="ma-card" {attrs}>
-  <p class="ma-place">{place(market, lang)}</p>
-  <h2><a href="{url(market['route_slug'], lang)}">{e(market_name(market, lang))}</a></h2>
-  {native_name(market, lang)}
-  <p class="ma-sector">{sector}</p>
-  <p class="ma-tags"><span>{e(localized(lang, MODELS[market['business_model_code']]))}</span><bdi>{e(details['price_tier'])}</bdi></p>
+    kind = market["category"] if lang == "fa" else CARD_KINDS_EN[classification(market)]
+    photo = market_photo(market, lang)
+    card_class = "ma-card ma-card--photo" if photo else "ma-card"
+    return f'''<li class="{card_class}" {attrs}>
+  {photo}
+  <div class="ma-card-content">
+    <p class="ma-place">{place(market, lang)}</p>
+    <h2><a href="{url(market['route_slug'], lang)}">{e(market_name(market, lang))}</a></h2>
+    {native_name(market, lang, compact=True)}
+    <p class="ma-type">{e(kind)}</p>
+    <p class="ma-sector">{e(highlight)}</p>
+  </div>
 </li>'''
 
 
@@ -653,11 +729,20 @@ def main():
     args = parser.parse_args()
     data = source()
     shared = verify(data)
+    photos = market_photos()
+    if not photos.keys() <= {market["id"] for market in data["markets"]}:
+        raise ValueError("Photo credits reference an unknown market")
+    for identifier, credit in photos.items():
+        if not (ROOT / f"img/markets-atlas/{identifier.lower()}.webp").is_file():
+            raise ValueError(f"{identifier} has photo credits but no local image")
+        if not all(credit.get(key) for key in ("author", "license", "license_url", "source")):
+            raise ValueError(f"{identifier} has incomplete photo attribution")
     for (lat, lng), ids in shared.items():
         print(f"Shared coordinates {lat}, {lng}: {', '.join(ids)}")
     if args.check:
         print(f"{len(data['markets'])} markets, {len(data['caravanserais'])} caravanserais and all visit fields validated")
         print(f"{data['meta']['unesco_1668_matched_components']} matching UNESCO components")
+        print(f"{len(photos)} market photos with attribution")
         return
     records = markets_by_route()
     markets = list(records.values())

@@ -66,19 +66,22 @@ body[data-lang="fa"] .ng-hero h1 { font: 400 clamp(3rem, 10vw, 6.4rem)/1.2 var(-
 .ng-sub { color: #F2F0E9; font-size: clamp(1.02rem, 2vw, 1.2rem); margin-top: 6px; line-height: 1.7; }
 .ng-intro { color: var(--muted); max-width: 46em; margin-top: 16px; line-height: 1.95; font-size: 1.05rem; }
 body[data-lang="en"] .ng-intro { line-height: 1.7; }
-.ng-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.ng-jump a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 700; font-size: 0.92rem; color: #F2F0E9; }
-.ng-jump a:hover { border-color: var(--mint); color: var(--mint); }
-.ng-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
-.ng-ribbon a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #192B2E; border: 1px solid var(--line); border-bottom: 3px solid var(--g); transition: transform .15s, border-color .15s; }
-.ng-ribbon a:hover { transform: translateY(-2px); border-color: var(--g); }
-.ng-rib-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-.ng-rib-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
-.ng-ribbon a:hover img { transform: scale(1.06); }
-.ng-rib-cap { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px 10px; font-weight: 800; font-size: 0.98rem; line-height: 1.5; color: #F2F0E9; }
-.ng-rib-cap > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
-.ng-rib-cap b { color: var(--g); font: 800 0.95rem var(--en); direction: ltr; flex: none; }
-body[data-lang="fa"] .ng-rib-cap b { font-family: var(--fa); }
+.ng-layout { --ng-header-offset: 118px; --ng-anchor-offset: calc(var(--ng-header-offset) + 16px); display: grid; grid-template-columns: minmax(175px, 218px) minmax(0, 1fr); align-items: start; gap: clamp(16px, 3vw, 36px); }
+.ng-content { min-width: 0; }
+.ng-directory { position: sticky; top: var(--ng-header-offset); z-index: 20; min-width: 0; margin-top: 30px; }
+.ng-menu-box { padding: 0; margin: 0; border: 1px solid #c9b9a6; border-radius: 14px; background: #fffaf3; color: #192b26; }
+.ng-menu-box summary { cursor: pointer; margin: 0; padding: .8rem 1rem; color: #192b26; font-size: .96rem; font-weight: 800; }
+.ng-menu-box summary:hover, .ng-menu-box a:hover { background: #e8eee6; }
+.ng-menu-box :is(a, summary):focus-visible { outline: 2px solid #366d5b; outline-offset: -2px; }
+.ng-menu-items { display: grid; padding: 0 .45rem .45rem; max-height: max(180px, calc(100dvh - var(--ng-header-offset) - 74px)); overflow: auto; }
+.ng-menu-items a { display: block; padding: .55rem .65rem; border-radius: 7px; color: #253e35; font-size: .9rem; line-height: 1.55; }
+.ng-menu-items a[href^="markets-atlas"] { font-weight: 800; }
+.ng-menu-sub { margin: 0; padding: 0; border: 0; }
+.ng-menu-sub summary { padding: .6rem .65rem; font-size: .9rem; border-radius: 7px; }
+.ng-menu-sub .ng-menu-areas { border-inline-start: 1px solid #c6d1c5; margin-inline-start: .65rem; padding-inline-start: .35rem; }
+.ng-menu-sub a { padding-block: .4rem; }
+.ng-layout :is(.ng-sec, .ng-card, .ir-sec)[id] { scroll-margin-top: var(--ng-anchor-offset); }
+.ng-content .ng-card:target { outline: 2px solid #366d5b; outline-offset: 3px; }
 .ng-sec { margin-top: 64px; }
 .ng-sec > h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.25; font-weight: 800; color: #F2F0E9; }
 .ng-sec > .ng-lead { color: var(--muted); max-width: 46em; margin-top: 8px; line-height: 1.85; }
@@ -144,8 +147,11 @@ a.ng-stat-go { color: var(--g); font-weight: 700; font-size: 0.82rem; }
 @media (max-width: 900px) {
   .ng-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ng-band { grid-template-columns: 1fr; }
-  .ng-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .ng-rib-cap { flex-direction: column; gap: 0; padding: 7px 9px 8px; font-size: 0.84rem; }
+}
+@media (max-width: 820px) {
+  .ng-layout { --ng-anchor-offset: calc(var(--ng-header-offset) + 74px); grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ng-directory { margin-top: 8px; }
+  .ng-menu-items { max-height: min(60dvh, calc(100dvh - var(--ng-header-offset) - 72px)); }
 }
 @media (max-width: 600px) {
   .ng-cards { grid-template-columns: 1fr; }
@@ -227,22 +233,51 @@ def img(p, small=True):
     return f'<img class="i-fa" lang="fa" {attrs} alt="{e(s["fa"])}" /><img class="i-en" lang="en" {attrs} alt="{e(s["en"])}" />'
 
 
+def section_menu():
+    def link(href, label):
+        return f'<a href="{href}">{t(label)}</a>'
+
+    intro = link("#glance", UI["jump_glance"]) + link("#map", UI["map_title"])
+    areas = link("#pillars", UI["pillars_title"]) + "".join(
+        link(f'#p{p["n"]:02d}', p["name"]) for p in NAV["pillars"]
+    )
+    resources = "".join(link(href, label) for href, label in (
+        ("markets-atlas.html", {"fa": "اطلس بازارها", "en": "Markets Atlas"}),
+        ("iran-services.html", {"fa": "سامانه‌های ایران", "en": "Iran Services Directory"}),
+        ("#top100", UI["jump_bank"]),
+    ))
+    private = link("#private", {"fa": "شرکت‌های خصوصی", "en": "Private companies"})
+    more = "".join(link(href, label) for href, label in (
+        ("#compare", UI["compare_title"]),
+        ("#updates", UI["updates_title"]),
+        ("#search", UI["jump_search"]),
+    ))
+    return f'''<aside class="ng-directory">
+      <nav aria-labelledby="ng-menu-title">
+        <details class="ng-menu-box" open>
+          <summary id="ng-menu-title">{t({"fa": "بخش‌های ایران نویگیتر", "en": "Iran Navigator sections"})}</summary>
+          <div class="ng-menu-items">
+            {intro}
+            <details class="ng-menu-sub">
+              <summary>{t(UI["jump_pillars"])}</summary>
+              <div class="ng-menu-areas">{areas}</div>
+            </details>
+            {resources}
+            <!--full:start-->{private}<!--full:end-->
+            {more}
+          </div>
+        </details>
+      </nav>
+    </aside>'''
+
+
 def hero():
-    ribbon = "".join(
-        f'<a href="#p{p["n"]:02d}" style="--g:{group_of(p)["color"]}">'
-        f'<span class="ng-rib-img"><img src="iran/pillars/{p["n"]:02d}-s.webp" width="640" height="480" alt="" loading="lazy" /></span>'
-        f'<span class="ng-rib-cap"><span>{t(p["name"])}</span></span></a>'
-        for p in NAV["pillars"])
-    jumps = "".join(f'<a href="#{i}">{t(UI[k])}</a>' for i, k in
-                    (("glance", "jump_glance"), ("pillars", "jump_pillars"), ("top100", "jump_bank"), ("search", "jump_search")))
     return f'''<section class="ng-hero">
       <span class="ng-kicker" translate="no">{keep("IRAN NAVIGATOR")}</span>
       <h1>{t(NAV["title"])}</h1>
       <p class="ng-tagline">{t(NAV["tagline"])}</p>
       <p class="ng-sub">{t(NAV["subtitle"])}</p>
       <p class="ng-intro">{t(NAV["intro"])}</p>
-      <nav class="ng-jump" aria-label="Sections">{jumps}</nav>
-      <div class="ng-ribbon">{ribbon}</div>
     </section>'''
 
 
