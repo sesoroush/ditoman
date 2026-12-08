@@ -1,0 +1,67 @@
+name: Prepare automotive report image (branch only)
+on:
+  push:
+    branches: [editorial/automotive-routing-2026-12-08]
+    paths: ['.github/workflows/automotive-cover-prepare.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/editorial/automotive-routing-2026-12-08'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pillow
+      - name: Fetch licensed historical photograph and verify exact original
+        run: |
+          python3 - <<'PY'
+          from PIL import Image,ImageOps
+          import hashlib,urllib.request,urllib.parse,io
+          from pathlib import Path
+          name='1886_Benz_Patent_Motorwagen_(29744182207).jpg'
+          h=hashlib.md5(name.encode()).hexdigest()
+          url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+          req=urllib.request.Request(url,headers={'User-Agent':'DitomanEditorial/1.0 (https://ditoman.com)'})
+          with urllib.request.urlopen(req,timeout=45) as r:
+              data=r.read(8*1024*1024)
+          assert hashlib.sha1(data).hexdigest()=='43eb01a0775f6eb06f97dd4f80726cbc6c230786'
+          with Image.open(io.BytesIO(data)) as original:
+              original.load()
+              assert original.width>=1600 and original.height>=900
+              im=ImageOps.fit(ImageOps.exif_transpose(original).convert('RGB'),(1600,900),Image.Resampling.LANCZOS)
+          folder=Path('photos/automotive-germany-china-iran/photo').parent
+          folder.mkdir(parents=True,exist_ok=True)
+          for w in (800,1600):
+              path=folder/f'photo-{w}.webp'
+              im.resize((w,w*9//16),Image.Resampling.LANCZOS).save(path,'WEBP',quality=90,method=6)
+              assert path.stat().st_size>=8000
+          PY
+      - name: Rebuild and verify routing
+        run: |
+          python3 scripts/build_chrome.py
+          python3 scripts/build_nav.py
+          python3 scripts/build_en_pages.py
+          python3 scripts/build_seo.py
+          python3 scripts/build_search.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'scripts')
+          from image_quality import valid
+          assert valid('photos/automotive-germany-china-iran/photo-1600.webp','wide')
+          for file in ('automotive.html','automotive.en.html','index.html','index.en.html'):
+              s=Path(file).read_text()
+              assert 'automotive-germany-china-iran' in s,file
+              assert 'photos/automotive-germany-china-iran/photo-800.webp' in s,file
+          assert 'photos/automotive-germany-china-iran/photo-800.webp' in Path('automotive-germany-china-iran.html').read_text()
+          assert 'photos/automotive-germany-china-iran/photo-800.webp' in Path('automotive-germany-china-iran.en.html').read_text()
+          PY
+      - name: Commit only on preparation branch
+        run: |
+          git config user.name ditoman-bot
+          git config user.email bot@ditoman.com
+          git add 'photos/automotive-germany-china-iran' 'automotive-germany-china-iran.html' 'automotive-germany-china-iran.en.html' automotive.html automotive.en.html index.html index.en.html
+          git commit -m "Prepare validated automotive photo and route report to Cars"
+          git push origin HEAD:refs/heads/editorial/automotive-routing-2026-12-08
