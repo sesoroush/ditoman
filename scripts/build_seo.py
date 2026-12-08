@@ -62,7 +62,7 @@ def first_time(path):
     global _ADDED
     if _ADDED is None:
         _ADDED = {}
-        out = git("log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html")
+        out = git("log", "--no-renames", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html")
         when = ""
         for line in out.splitlines():
             if line.startswith("@"):
@@ -251,6 +251,14 @@ def book_entity(b, lang):
     return book
 
 
+def is_news_article(name, text):
+    base = base_of(name)
+    if base in BOOKS or base == "books.html" or base.startswith("book-") or re.fullmatch(r"lesson\d+\.html", base):
+        return False
+    head = text.partition("</head>")[0]
+    return base in ARTICLES or bool(re.search(r'<meta\s+property="og:type"\s+content="article"', head))
+
+
 def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
@@ -271,7 +279,7 @@ def graph_for(name, title, desc, image, text):
                 "inLanguage": page_lang(name), "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG,
                 "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}
         return [page, crumbs(home, (short, name))]
-    if is_lesson or base in ARTICLES:
+    if is_lesson or base in ARTICLES or is_news_article(name, text):
         short = re.sub(r"^(Ditoman Learn\s*\|\s*)?(Lesson \d+\s*\|\s*)?", "", short)
         kind = "Article" if is_lesson or base in BOOKS else "NewsArticle"   # reports and news; lessons and book summaries stay Article
         art = {"@type": kind, "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
@@ -335,7 +343,7 @@ def process(path):
     title = find(r"<title>(.*?)</title>", bare)
     desc = find(r'<meta\s+name="description"\s+content="(.*?)"', bare)
     url = BASE + ("" if name == "index.html" else name)
-    is_article = base_of(name) in ARTICLES or re.fullmatch(r"lesson\d+\.html", base_of(name))
+    is_article = base_of(name) in ARTICLES or re.fullmatch(r"lesson\d+\.html", base_of(name)) or is_news_article(name, bare)
     existing_img = find(r'property="og:image"\s+content="(.*?)"', bare).replace(BASE, "")
     if existing_img.startswith("brand/"):   # a header logo picked up by mistake after the V4.0 header (fixed 4 Dec 2026, Issue #11)
         existing_img = ""
@@ -409,16 +417,23 @@ def sitemap(pages):
 
 def news_sitemap(pages):
     """Google News sitemap: news articles (not books or lessons) first published in the last two days."""
-    since = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    since = now - datetime.timedelta(days=2)
     rows = []
     for p in pages:
         base = base_of(p.name)
-        if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
+        text = p.read_text(encoding="utf-8")
+        if not is_news_article(p.name, text):
             continue
         published = first_time(base) or first_time(p.name) or first_date(base) or first_date(p.name)
-        if not published or published[:10] < since:
+        if not published:
             continue
-        title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
+        timestamp = datetime.datetime.fromisoformat(published)
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=datetime.timezone.utc)
+        if not since <= timestamp <= now:
+            continue
+        title = clean(find(r"<title>(.*?)</title>", text))
         loc = BASE + p.name
         rows.append(f"  <url><loc>{loc}</loc><news:news><news:publication><news:name>Ditoman</news:name>"
                     f"<news:language>{page_lang(p.name)}</news:language></news:publication>"

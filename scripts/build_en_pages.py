@@ -20,6 +20,8 @@ import re
 import sys
 from pathlib import Path
 
+from i18n.hl import remove_unmanaged
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
@@ -325,6 +327,7 @@ def hreflang_block(name):
 
 
 def put_hreflang(src, name):
+    src = remove_unmanaged(src)
     block = hreflang_block(name)
     if HSTART in src:
         return re.sub(re.escape(HSTART) + r".*?" + re.escape(HEND), block, src, flags=re.S)

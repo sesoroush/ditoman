@@ -28,7 +28,20 @@ def block(name):
     return HSTART + "\n" + "\n".join(rows) + "\n  " + HEND
 
 
+def remove_unmanaged(src):
+    """Remove old language tags outside the generated block, leaving RSS links alone."""
+    head, sep, body = src.partition("</head>")
+    if not sep:
+        return src
+    blocks = re.split(f"({re.escape(HSTART)}.*?{re.escape(HEND)})", head, flags=re.S)
+    alternate = r"""<link\b(?=[^>]*\bhreflang\s*=)(?=[^>]*\brel\s*=\s*["']alternate["'])[^>]*>"""
+    for i in range(0, len(blocks), 2):
+        blocks[i] = re.sub(alternate, "", blocks[i], flags=re.I)
+    return "".join(blocks) + sep + body
+
+
 def put(src, name):
+    src = remove_unmanaged(src)
     bl = block(name)
     if HSTART in src:
         return re.sub(re.escape(HSTART) + r".*?" + re.escape(HEND), lambda m: bl, src, flags=re.S)

@@ -102,7 +102,7 @@ def story_nav(items):
         older = items[i + 1] if i + 1 < len(items) else None
         parts = []
         parts.append(story_link("newer", newer) if newer else
-                     '<a class="sn sn-newer sn-all" href="./#stories"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span>'
+                     '<a class="sn sn-newer sn-all" href="posts.html#reports"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span>'
                      '<span lang="en">This is the newest story</span></small><b><span lang="fa" dir="rtl">همه‌ی مطالب</span>'
                      '<span lang="en">All stories</span></b></span></a>')
         if older:
