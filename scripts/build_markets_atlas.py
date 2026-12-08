@@ -15,6 +15,7 @@ from build_iran import chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/iran/ditoman-markets-atlas-v3-2.json"
+PHOTO_CREDITS = ROOT / "data/iran/markets-atlas-photos.json"
 BASE = "https://ditoman.com/"
 INDEX = "markets-atlas"
 HERITAGE = "caravanserais"
@@ -308,7 +309,7 @@ def page(slug, lang, title, description, body, identifier=""):
 <link rel="stylesheet" href="fonts.css?v=1" />
 <link rel="stylesheet" href="site.css?v=20261203" />
 <link rel="stylesheet" href="theme.css?v=20261203b" />
-<link rel="stylesheet" href="markets-atlas.css?v=1" />
+<link rel="stylesheet" href="markets-atlas.css?v={2 if slug == INDEX else 1}" />
 <script src="lang.js?v=20261208ma" defer></script>
 <script src="search.js?v=20261203" defer></script>
 <script src="markets-atlas.js?v=1" defer></script>
@@ -372,6 +373,33 @@ def filters(markets, lang):
     ))
 
 
+@lru_cache(maxsize=1)
+def market_photos():
+    if not PHOTO_CREDITS.exists():
+        return {}
+    return json.loads(PHOTO_CREDITS.read_text(encoding="utf-8"))
+
+
+def market_photo(market, lang):
+    identifier = market["id"]
+    photo = market_photos().get(identifier)
+    if not photo:
+        return ""
+    filename = f"img/markets-atlas/{identifier.lower()}.webp"
+    caption = photo.get("caption", {}).get(lang, "")
+    description = caption or tr(lang, f"عکس {market_name(market, lang)}", f"Photo of {market_name(market, lang)}")
+    loading = "eager" if identifier in {"IR-001", "IR-002", "IR-003"} else "lazy"
+    priority = ' fetchpriority="high"' if identifier == "IR-001" else ""
+    return f'''<figure class="ma-photo">
+    <img src="{filename}" width="720" height="480" loading="{loading}" decoding="async"{priority} alt="{e(description)}" />
+    <figcaption>{f'<span class="ma-photo-caption">{e(caption)}</span>' if caption else ''}
+      <a href="{e(photo["source"])}"><bdi>{e(photo["author"])}</bdi></a> ·
+      <a href="{e(photo["license_url"])}"><bdi>{e(photo["license"])}</bdi></a>
+      <span class="ma-photo-edit"> · {tr(lang, "برش عکس", "Cropped")}</span>
+    </figcaption>
+  </figure>'''
+
+
 def market_card(market, lang):
     details = market["visit_details"]
     labels = " ".join(
@@ -393,12 +421,17 @@ def market_card(market, lang):
     attrs = " ".join(f'data-{key}="{e(value if value is not None else "")}"' for key, value in attributes.items())
     sector = (e(market["primary_sector"]) if lang == "fa" else
               " · ".join(e(SECTORS[key][1]) for key in sectors(market)))
-    return f'''<li class="ma-card" {attrs}>
-  <p class="ma-place">{place(market, lang)}</p>
-  <h2><a href="{url(market['route_slug'], lang)}">{e(market_name(market, lang))}</a></h2>
-  {native_name(market, lang)}
-  <p class="ma-sector">{sector}</p>
-  <p class="ma-tags"><span>{e(localized(lang, MODELS[market['business_model_code']]))}</span><bdi>{e(details['price_tier'])}</bdi></p>
+    photo = market_photo(market, lang)
+    card_class = "ma-card ma-card--photo" if photo else "ma-card"
+    return f'''<li class="{card_class}" {attrs}>
+  {photo}
+  <div class="ma-card-content">
+    <p class="ma-place">{place(market, lang)}</p>
+    <h2><a href="{url(market['route_slug'], lang)}">{e(market_name(market, lang))}</a></h2>
+    {native_name(market, lang)}
+    <p class="ma-sector">{sector}</p>
+    <p class="ma-tags"><span>{e(localized(lang, MODELS[market['business_model_code']]))}</span><bdi>{e(details['price_tier'])}</bdi></p>
+  </div>
 </li>'''
 
 
@@ -653,11 +686,20 @@ def main():
     args = parser.parse_args()
     data = source()
     shared = verify(data)
+    photos = market_photos()
+    if not photos.keys() <= {market["id"] for market in data["markets"]}:
+        raise ValueError("Photo credits reference an unknown market")
+    for identifier, credit in photos.items():
+        if not (ROOT / f"img/markets-atlas/{identifier.lower()}.webp").is_file():
+            raise ValueError(f"{identifier} has photo credits but no local image")
+        if not all(credit.get(key) for key in ("author", "license", "license_url", "source")):
+            raise ValueError(f"{identifier} has incomplete photo attribution")
     for (lat, lng), ids in shared.items():
         print(f"Shared coordinates {lat}, {lng}: {', '.join(ids)}")
     if args.check:
         print(f"{len(data['markets'])} markets, {len(data['caravanserais'])} caravanserais and all visit fields validated")
         print(f"{data['meta']['unesco_1668_matched_components']} matching UNESCO components")
+        print(f"{len(photos)} market photos with attribution")
         return
     records = markets_by_route()
     markets = list(records.values())
