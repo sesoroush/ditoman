@@ -267,7 +267,7 @@
             <div class="live-time" id="liveTime" style="font-size:.85rem;color:#b9d6d2"></div>
           </div>
           <div class="live-grid" id="liveGrid"></div>
-          <p class="live-note"><span lang="fr">Le tether, le bitcoin, l'ether et l'or mondial se mettent à jour depuis le marché toutes les 30 secondes. Le prix de l'or 18 carats est une estimation : or mondial multiplié par le cours du tether. Le dollar et la pièce d'or du marché libre viennent du dernier rapport quotidien de Ditoman. Rien ici n'est une recommandation d'achat ou de vente.</span></p>
+          <p class="live-note"><span lang="fr">Le tether, le bitcoin, l'ether et l'or mondial se mettent à jour depuis le marché toutes les 30 secondes. Le prix de l'or 18 carats est une estimation : or mondial multiplié par le cours du tether. Le dollar et la pièce d'or du marché libre viennent du dernier rapport quotidien de Ditoman. Rien ici n'est une recommandation d'achat ou de vente.</span> <span translate="no" dir="ltr">PAXG/USD · CoinGecko</span></p>
         </div>
       </div>
     </section>
@@ -746,35 +746,75 @@
       if(ir.cny&&ir.cny.value_toman){daily.cny=ir.cny.value_toman;daily.cnyEst=false}
       else if(fx&&fx.value&&(daily.usd_free||daily.dollar||daily.usd)){daily.cny=(daily.usd_free||daily.dollar||daily.usd)/fx.value;daily.cnyEst=true}
       daily.at=j.fetched_utc; draw();}).catch(function(){});
-    var live={};
-    function card(fk,ek,val,chg,unit){
-      var c=(chg==null||isNaN(chg))?'':'<div class="c '+(chg>=0?'up':'dn')+'">'+(chg>=0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'% · 24h</div>';
-      return '<div class="lv"><div class="k"><span lang="fa">'+fk+'</span><span lang="fr">'+ek+'</span></div><div class="v">'+val+' <small style="font-size:.6em;color:#b9d6d2">'+(fa()?unit[0]:unit[1])+'</small></div>'+c+'</div>';
+    var quotes = {};
+    var clock = new Intl.DateTimeFormat(document.documentElement.lang || 'fa', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+
+    function quote(key, value, change, timestamp) {
+      value = Number(value);
+      if (!(value > 0) || !Number.isFinite(value) || !Number.isFinite(timestamp) || timestamp <= 0 || timestamp > 8.64e15) return;
+      if (quotes[key] && quotes[key].time > timestamp) return;
+      quotes[key] = {value: value, change: change == null ? null : Number(change), time: timestamp};
     }
-    function draw(){
-      var h='';
-      if(live.usdt) h+=card('تتر (USDT)','Tether (USDT)',nf(live.usdt),live.usdtC,['تومان','toman']);
-      var d=daily.usd_free||daily.dollar||daily.usd; if(d) h+=card('دلار آزاد (گزارش روزانه)','Free-market dollar (daily)',nf(d),null,['تومان','toman']);
-      if(daily.cny) h+=card(daily.cnyEst?'یوان چین (محاسبه از دلار)':'یوان چین (گزارش روزانه)',daily.cnyEst?'Chinese yuan (from the dollar rate)':'Chinese yuan (daily)',nf(daily.cny),null,['تومان','toman']);
-      if(live.btc) h+=card('بیت‌کوین','Bitcoin',nf(live.btc),live.btcC,['دلار','USD']);
-      if(live.btcT) h+=card('بیت‌کوین به تومان','Bitcoin in toman',nf(live.btcT/1e6,1),null,['میلیون تومان','M toman']);
-      if(live.eth) h+=card('اتریوم','Ether',nf(live.eth),live.ethC,['دلار','USD']);
-      if(live.xau) h+=card('اونس طلای جهانی','Gold, per ounce',nf(live.xau),live.xauC,['دلار','USD']);
-      if(live.xau&&live.usdt) h+=card('طلای ۱۸ عیار (تخمینی)','18k gold per gram (est.)',nf(live.xau/31.1035*0.75*live.usdt/1e6,2),null,['میلیون تومان','M toman']);
-      var c=daily.coin_emami||daily.coin; if(c) h+=card('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(c/1e6,1),null,['میلیون تومان','M toman']);
-      grid.innerHTML=h||'<p class="live-note">…</p>';
-      if(live.at) tm.textContent=(fa()?'به‌روزرسانی: ':'Updated: ')+live.at.toLocaleTimeString(fa()?'fa-IR':'en-GB');
+
+    function card(fk, ek, value, change, unit, timestamp, source) {
+      var movement = '';
+      if (Number.isFinite(change)) {
+        movement = '<div class="c ' + (change >= 0 ? 'up' : 'dn') + '">' +
+          (change >= 0 ? '▲ ' : '▼ ') + Math.abs(change).toFixed(2) + '% · 24h</div>';
+      }
+      var stamp = Number.isFinite(timestamp) ?
+        ' · <time datetime="' + new Date(timestamp).toISOString() + '">' + clock.format(timestamp) + '</time>' : '';
+      return '<div class="lv"><div class="k"><span lang="fa">' + fk + '</span><span lang="fr">' + ek +
+        '</span></div><div class="v">' + value + ' <small style="font-size:.6em;color:#b9d6d2">' +
+        (fa() ? unit[0] : unit[1]) + '</small></div>' + movement + '<small>' + source + stamp + '</small></div>';
     }
-    function pull(){
-      var done=0, fin=function(){if(++done>=2){live.at=new Date();draw();}};
-      fetch('https://api.nobitex.ir/market/stats?srcCurrency=usdt,btc&dstCurrency=rls',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-        var s=j.stats||{}; if(s['usdt-rls']){live.usdt=+s['usdt-rls'].latest/10; live.usdtC=+s['usdt-rls'].dayChange;}
-        if(s['btc-rls']) live.btcT=+s['btc-rls'].latest/10; }).catch(function(){}).then(fin);
-      fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold,tether&vs_currencies=usd&include_24hr_change=true',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-        if(j.bitcoin){live.btc=j.bitcoin.usd; live.btcC=j.bitcoin.usd_24h_change;}
-        if(j.ethereum){live.eth=j.ethereum.usd; live.ethC=j.ethereum.usd_24h_change;}
-        if(j['pax-gold']){live.xau=j['pax-gold'].usd; live.xauC=j['pax-gold'].usd_24h_change;}
-      }).catch(function(){}).then(fin);
+
+    function draw() {
+      var parts = [];
+      var times = [];
+      function add(fk, ek, value, change, unit, timestamp, source) {
+        parts.push(card(fk, ek, value, change, unit, timestamp, source));
+        if (Number.isFinite(timestamp)) times.push(timestamp);
+      }
+      var reported = Date.parse(daily.at);
+      var d = daily.usd_free || daily.dollar || daily.usd;
+      var coin = daily.coin_emami || daily.coin;
+      var toman = ['تومان','toman'], million = ['میلیون تومان','M toman'], usd = ['دلار','USD'];
+      var usdt = quotes.usdt, btc = quotes.btc, btcT = quotes.btcT, eth = quotes.eth, gold = quotes.gold;
+      if (usdt) add('تتر (USDT)','Tether (USDT)',nf(usdt.value),usdt.change,toman,usdt.time,'Nobitex');
+      if (d) add('دلار آزاد (گزارش روزانه)','Free-market dollar (daily)',nf(d),null,toman,reported,'Ditoman');
+      if (daily.cny) add(daily.cnyEst?'یوان چین (محاسبه از دلار)':'یوان چین (گزارش روزانه)',daily.cnyEst?'Chinese yuan (from the dollar rate)':'Chinese yuan (daily)',nf(daily.cny),null,toman,reported,'Ditoman');
+      if (btc) add('بیت‌کوین','Bitcoin',nf(btc.value),btc.change,usd,btc.time,'CoinGecko');
+      if (btcT) add('بیت‌کوین به تومان','Bitcoin in toman',nf(btcT.value/1e6,1),null,million,btcT.time,'Nobitex');
+      if (eth) add('اتریوم','Ether',nf(eth.value),eth.change,usd,eth.time,'CoinGecko');
+      if (gold) add('پکس گلد (PAXG)','PAX Gold (PAXG)',nf(gold.value),gold.change,usd,gold.time,'CoinGecko');
+      if (gold && usdt) add('طلای ۱۸ عیار (تخمینی)','18k gold per gram (est.)',nf(gold.value/31.1035*0.75*usdt.value/1e6,2),null,million,Math.min(gold.time,usdt.time),'PAXG × USDT');
+      if (coin) add('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(coin),null,million,reported,'Ditoman');
+      grid.innerHTML = parts.join('') || '<p class="live-note">…</p>';
+      tm.textContent = times.length ? (fa()?'به‌روزرسانی: ':'Updated: ') + clock.format(Math.max.apply(null,times)) : '';
+    }
+
+    function pull() {
+      var requested = Date.now();
+      fetch('https://api.nobitex.ir/market/stats?srcCurrency=usdt,btc&dstCurrency=rls',{cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw Error(r.status); return r.json(); })
+        .then(function(j){
+          var stats = j.stats || {}, tether = stats['usdt-rls'], bitcoin = stats['btc-rls'];
+          if (tether) quote('usdt',Number(tether.latest)/10,tether.dayChange,requested);
+          if (bitcoin) quote('btcT',Number(bitcoin.latest)/10,null,requested);
+          draw();
+        }).catch(function(){});
+      fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold,tether&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true',{cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw Error(r.status); return r.json(); })
+        .then(function(j){
+          [['bitcoin','btc'],['ethereum','eth'],['pax-gold','gold']].forEach(function(pair){
+            var v = j[pair[0]];
+            if (v) quote(pair[1],v.usd,v.usd_24h_change,Number(v.last_updated_at)*1000 || requested);
+          });
+          draw();
+        }).catch(function(){});
     }
     pull(); setInterval(pull,30000);
     document.addEventListener('ditoman:lang',draw);
