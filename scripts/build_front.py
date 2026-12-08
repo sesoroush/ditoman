@@ -1730,7 +1730,7 @@ def hub(key, items):
     mine = [x for x in items if x["desk"] == key]
     extra = ""
     if key == "markets":
-        extra = tools() + f'<section class="fp-sec fp-desk" style="--dk:{d["color"]}">{market_numbers()}</section>'
+        extra = tools() + f'<section class="fp-sec fp-desk" style="--dk:{d["color"]}">{market_numbers()}<p class="fp-stamp"><a href="prices.html#usd">{t("نمودار دلار آزاد و نرخ رسمی", "Free-market and official dollar chart")}</a> · <a href="prices.html#gold">{t("نمودار طلای ۱۸ عیار و سکه", "18k gold and coin chart")}</a></p></section>'
     grid = "".join(card(x) for x in mine)
     body = f"""
     <section class="hub-hero" style="--dk:{d['color']}">

@@ -356,7 +356,7 @@ def page(title, desc, path, body, extra_css=""):
   document.querySelectorAll(".k-toggle button").forEach(function (b) {{
     b.addEventListener("click", function () {{ set(b.getAttribute("data-set")); }});
   }});
-  set(saved === "en" ? "en" : "fa");
+  set(document.documentElement.getAttribute("data-lang-lock") || (saved === "en" ? "en" : "fa"));
 }})();
 </script>
 
@@ -626,6 +626,35 @@ LEADER_JS = r"""
 })();
 """
 
+def tourism_heritage():
+    heritage = json.loads((ROOT / "data/iran/unesco.json").read_text(encoding="utf-8"))
+    sites = heritage["sites"]
+    cultural = sum(site["type"] == "c" for site in sites)
+    natural = sum(site["type"] == "n" for site in sites)
+    total = len(sites)
+    digits = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+    heading = t({"fa": "ایران چند اثر ثبت‌شده در میراث جهانی یونسکو دارد؟",
+                 "en": "How many UNESCO World Heritage sites are in Iran?"})
+    counts = t({"fa": f"در ۱۷ آذر ۱۴۰۵ (۸ دسامبر ۲۰۲۶)، فهرست یونسکو {total} اثر ایران را در بر می‌گرفت. از این تعداد، {cultural} اثر فرهنگی و {natural} اثر طبیعی بودند.".translate(digits),
+                "en": f"On 8 December 2026, UNESCO listed {total} World Heritage properties in Iran, including {cultural} cultural and {natural} natural sites."})
+    listings = {s["id"]: s for s in sites}
+    def destination(site_id):
+        site = listings[site_id]
+        return f'<a href="iran-unesco.html#{site_id}">{t(site)}</a>'
+    cities = t({"fa": "برای آشنایی با شهرسازی و معماری ایران", "en": "Cities and architecture"})
+    archaeology = t({"fa": "برای آشنایی با تاریخ باستان و قلعه‌های ایران", "en": "Archaeology and fortifications"})
+    nature = t({"fa": "دو اثر طبیعی ایران در این فهرست", "en": "Iran’s two natural World Heritage sites"})
+    full_list = t({"fa": "راهنمای همه آثار ایران", "en": "Explore every Iranian site"})
+    source = t({"fa": "فهرست رسمی یونسکو برای ایران", "en": "UNESCO’s official list for Iran"})
+    return f'''<section class="ir-sec" id="world-heritage">
+      <h2>{heading}</h2><p>{counts}</p>
+      <ul><li>{cities} · {destination("yazd")} · {destination("naqsh-e-jahan")}</li>
+      <li>{archaeology} · {destination("persepolis")} · {destination("alamut")}</li>
+      <li>{nature} · {destination("lut")} · {destination("hyrcanian")}</li></ul>
+      <p><a href="iran-unesco.html">{full_list}</a> · <a href="https://whc.unesco.org/en/statesparties/ir/">{source}</a></p>
+    </section>'''
+
+
 def branch_page(b, companies):
     art, is_photo = hero_art(b)
     caption = "" if is_photo else f'<figcaption>{t(UI["art"])}</figcaption>'
@@ -678,6 +707,7 @@ def branch_page(b, companies):
       <span class="ir-tagline">{t(b["tag"])}</span>
     </div>
     <p class="ir-lead">{t(b["intro"])}</p>
+    {tourism_heritage() if b["slug"] == "tourism" else ""}
 
     <dl class="ir-official">
       <div><dt>{t(UI["authority"])}</dt><dd>{t(b["authority"])}<a href="navigator.html#map">{t(UI["guide"])}</a></dd></div>
