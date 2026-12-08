@@ -29,7 +29,10 @@ mapfile -d '' -t pages < <(git diff --name-only -z --diff-filter=AMR "$base" "$c
 pages_image='ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041'
 docker pull "$pages_image"
 docker build -t ditoman-preflight - < "$harness/Dockerfile"
-common=(--rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges
+# Docker may copy a private upstream DNS address into a network=none namespace.
+# Ruby's metadata plugin expects an ordinary offline DNS miss, not an unroutable upstream.
+printf 'nameserver 127.0.0.1\noptions attempts:1 timeout:1\n' > "$tmp/resolv.conf"
+common=(--rm --network none -v "$tmp/resolv.conf:/etc/resolv.conf:ro" --read-only --cap-drop ALL --security-opt no-new-privileges
         --user "$(id -u):$(id -g)" --shm-size=512m --tmpfs /tmp:rw,exec,nosuid,size=1g)
 gitdir=$(git rev-parse --path-format=absolute --git-common-dir)
 for side in base candidate; do
