@@ -1629,8 +1629,10 @@ def automotive(items):
     body = f"""
     <section class="hub-hero" style="--dk:#C44B27">
       <h1>{t("خودرو", "Cars")}</h1>
-      <p>{t("ایرانی، وارداتی و کلاسیک؛ به اضافه‌ی قوانین و بازار. مرجع اطلاعاتی و تحلیلی، نه آگهی و نه توصیه‌ی خرید.",
-            "Iranian-built, imported and classic, plus the rules and the market. A reference and analysis, not listings or buying advice.")}</p>
+      <p>{t("در دیتومان خودرو را از دریچهٔ اقتصاد می‌بینیم. ظرفیت کارخانه‌ها را در کنار تولید واقعی می‌سنجیم، جایگاه صنعت ایران را در بازار جهانی دنبال می‌کنیم و می‌پرسیم فناوری‌های تازه، از خودروهای برقی تا سامانه‌های ایمنی، چه تغییری در صنعت و زندگی ما ایجاد می‌کنند.",
+            "Ditoman looks at cars through the lens of economics. We compare factory capacity with actual output, follow Iran’s place in the global auto industry and examine how new technology, from electric cars to safety systems, is changing the industry and everyday life.")}</p>
+      <p>{t("در زندگی روزمره، خودرو هم وسیلهٔ رفت‌وآمد است، هم بخشی از دارایی خانواده و گاهی ابزار کار. هزینهٔ تعمیر یک تاکسی می‌تواند درآمد راننده و دسترسی مسافر به حمل‌ونقل را تغییر دهد. از همین زاویه به فرهنگ خرید و فروش و اثر تصمیم‌های خانوادگی بر بازار می‌پردازیم. قیمت‌های به‌روز را هرجا دادهٔ معتبر داشته باشیم، با منبع و تاریخ منتشر می‌کنیم.",
+            "A car can get a family around, hold part of its savings or help someone earn a living. The cost of repairing a taxi can affect both a driver’s income and passengers’ access to transport. We look at how people buy and sell cars and how household decisions shape the market. When reliable current prices are available, we publish them with the source and date.")}</p>
     </section>{cats}
     <section class="fp-sec au-rules au-plan"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
       <p class="au-note">{t("هر مورد با تاریخ می‌آید، و روشن می‌کنیم که نقل‌قول مقام است یا متن مصوبه. متن رسمی فارسی ملاک است.",
