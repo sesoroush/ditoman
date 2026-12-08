@@ -127,6 +127,127 @@ def build_local_indexes(entries):
         )
 
 
+ARCHIVE_START = "<!-- report-archive:start -->"
+ARCHIVE_END = "<!-- report-archive:end -->"
+
+
+def update_report_archive(entries):
+    """Keep the news hub usable without the channel feed or JavaScript."""
+    reports = [
+        entry for entry in entries
+        if entry["k"] == "story" and not re.fullmatch(r"book(?:s|-.*)\.html", entry["u"])
+    ]
+    editorial_sizes = (400, 800, 1600)
+    covered_reports = [
+        path.parent.name for path in sorted((ROOT / "editorial").glob("*/16x9-800.webp"))
+        if all((path.parent / f"16x9-{width}.webp").is_file() for width in editorial_sizes)
+    ]
+    cover_catalog = json.dumps(covered_reports, separators=(",", ":")).replace("<", "\\u003c")
+    for lang in ("fa", "en"):
+        english = lang == "en"
+        path = ROOT / ("posts.en.html" if english else "posts.html")
+        if not path.is_file():
+            continue
+        def name(fa, en):
+            return en if english else fa
+        def href(slug):
+            twin = f"{slug}.en.html"
+            return twin if english and (ROOT / twin).is_file() else f"{slug}.html"
+        def report_link(entry):
+            target = href(entry["u"][:-5])
+            title = entry["t"] if english and target.endswith(".en.html") else entry["f"]
+            return f'<li><a href="{html.escape(target)}" dir="auto">{html.escape(title or entry["t"])}</a></li>'
+        tools = [
+            ("press", "خلاصه اخبار ایران", "Iran press review"),
+            ("world", "خلاصه اخبار جهان", "World news digest"),
+            ("prices", "قیمت‌ها و گزارش بازار", "Prices and market reports"),
+            ("learn", "آموزش", "Lessons"),
+            ("books", "کتابخانه", "Library"),
+            ("iran", "ایران نویگیتر", "Iran Navigator"),
+        ]
+        shortcuts = "\n          ".join(
+            f'<a href="{href(slug)}">{name(fa, en)}</a>'
+            for slug, fa, en in tools if (ROOT / (slug + ".html")).is_file()
+        )
+        links = [report_link(entry) for entry in reports if (ROOT / entry["u"]).is_file()]
+        visible_links = "\n          ".join(links[:12])
+        more_links = "\n            ".join(links[12:])
+        older = ""
+        if more_links:
+            older = (
+                f'<details><summary>{name("گزارش‌های بیشتر", "More reports")}</summary>'
+                f'<ul>\n            {more_links}\n          </ul></details>'
+            )
+        section = f"""    {ARCHIVE_START}
+    <section class="block" id="reports" aria-labelledby="report-archive-title">
+      <div class="wrap">
+        <h2 id="report-archive-title">{name("گزارش‌ها و آرشیو دیتومان", "Ditoman reports and archives")}</h2>
+        <nav aria-label="{name("بخش‌های آرشیو", "Archive sections")}">
+          {shortcuts}
+        </nav>
+        <ul>
+          {visible_links}
+        </ul>
+        {older}
+      </div>
+    </section>
+    <script type="application/json" id="post-editorial-images">{cover_catalog}</script>
+    {ARCHIVE_END}
+"""
+        source = path.read_text(encoding="utf-8")
+        pattern = rf"    {re.escape(ARCHIVE_START)}.*?{re.escape(ARCHIVE_END)}\n"
+        if ARCHIVE_START in source:
+            updated = re.sub(pattern, lambda _: section, source, count=1, flags=re.S)
+        else:
+            anchor = '    <section class="block" style="padding-top:8px">'
+            if anchor not in source:
+                raise ValueError(f"{path.name}: feed section missing")
+            updated = source.replace(anchor, section + anchor, 1)
+        if updated != source:
+            path.write_text(updated, encoding="utf-8")
+
+
+def update_digest_archives():
+    """Render a few archived digests into the HTML before the full feed loads."""
+    start = "<!-- digest-preview:start -->"
+    end = "<!-- digest-preview:end -->"
+    for slug in ("press", "world"):
+        index = ROOT / slug / "index.json"
+        if not index.is_file():
+            continue
+        days = sorted(json.loads(index.read_text(encoding="utf-8")), key=lambda day: day["date"], reverse=True)
+        for lang in ("fa", "en"):
+            english = lang == "en"
+            path = ROOT / f"{slug}{'.en' if english else ''}.html"
+            if not path.is_file():
+                continue
+            rows = []
+            for day in days[:7]:
+                date = html.escape(day["date"])
+                label = html.escape(day["date"] if english else day["jalali"])
+                headline = html.escape(day.get(f"lead_{lang}", ""))
+                image = day.get("post_en" if english else "post")
+                link = ""
+                if image and image.startswith(slug + "/") and (ROOT / image).is_file():
+                    caption = "Open digest image" if english else "تصویر خلاصه"
+                    link = f'<p><a href="{html.escape(image)}">{caption}</a></p>'
+                rows.append(f'<article class="day" id="d{date}"><div class="day-body"><h2><time datetime="{date}">{label}</time></h2>'
+                            f'<p class="lead">{headline}</p>{link}</div></article>')
+            source = path.read_text(encoding="utf-8")
+            anchor = re.search(r'(<div class="pr-list" id="press">)(.*?)(</div></div>\s*</section>)', source, re.S)
+            if not anchor:
+                raise ValueError(f"{path.name}: digest feed section missing")
+            inner = anchor.group(2)
+            preview = start + "".join(rows) + end
+            if start in inner:
+                inner = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: preview, inner, count=1, flags=re.S)
+                updated = source[:anchor.start(2)] + inner + source[anchor.end(2):]
+            else:
+                updated = source[:anchor.start(2)] + preview + source[anchor.end(2):]
+            if updated != source:
+                path.write_text(updated, encoding="utf-8")
+
+
 def main():
     index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
     sec = index_src[index_src.index('id="stories"'):]
@@ -234,6 +355,8 @@ def main():
     out = ROOT / "search-index.json"
     out.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_local_indexes(entries)
+    update_report_archive(entries)
+    update_digest_archives()
     print(f"{len(entries)} pages, {out.stat().st_size // 1024} KB")
 
 

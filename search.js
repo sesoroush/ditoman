@@ -9,7 +9,7 @@
 
   var INDEX_URL = "search-index.json?v=20261111b";
   var root = document.documentElement;
-  var data = null, loading = null;
+  var data = null, loading = null, loadFailed = false;
   var edition = root.getAttribute("data-site-lang") || root.lang;
   var localPages = {};
 
@@ -34,6 +34,7 @@
   function load() {
     if (data) return Promise.resolve(data);
     if (loading) return loading;
+    loadFailed = false;
     var catalog = fetch(INDEX_URL).then(function (r) {
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
@@ -59,7 +60,7 @@
       });
       return data;
     });
-    loading.catch(function () { loading = null; });
+    loading.catch(function () { loading = null; loadFailed = true; });
     return loading;
   }
 
@@ -105,7 +106,7 @@
   function snippet(e, toks) {
     var src = e.d || e.x;
     var raw = e.x || "";
-    var n = norm(raw);
+    var n = e._x;
     for (var j = 0; j < toks.length; j++) {
       var at = n.indexOf(toks[j]);
       if (at > -1 && e._d.indexOf(toks[j]) < 0) {
@@ -167,16 +168,26 @@
 
   var SUGGEST = [["چراغ روشن", "Lights On"], ["بیت‌کوین", "Bitcoin"], ["تورم", "inflation"], ["هوش مصنوعی", "AI"], ["انرژی", "energy"], ["زعفران", "saffron"]];
 
+  function archiveLink() {
+    return '<p class="sx-sugg"><a href="' + esc(resultUrl("posts.html")) + '#reports">' +
+      t("مرور آرشیو و گزارش‌ها", "Browse reports and archives") + "</a></p>";
+  }
+
   function idle() {
     var h = '<p class="sx-hint">' + t("چند پیشنهاد:", "Try:") + "</p><p class=\"sx-sugg\">";
     SUGGEST.forEach(function (p) { var w = t(p[0], p[1]); h += '<button type="button" data-q="' + esc(w) + '">' + esc(w) + "</button>"; });
-    body.innerHTML = h + "</p>";
+    body.innerHTML = h + "</p>" + archiveLink();
   }
 
   function render() {
     var q = input.value.trim();
     if (!q) return idle();
-    if (!data) { body.innerHTML = '<p class="sx-hint">' + t("در حال بارگذاری…", "Loading…") + "</p>"; return; }
+    if (!data) {
+      body.innerHTML = '<p class="sx-hint">' + (loadFailed ?
+        t("جستجو فعلاً در دسترس نیست.", "Search is temporarily unavailable.") :
+        t("در حال بارگذاری…", "Loading…")) + "</p>" + archiveLink();
+      return;
+    }
     var res = search(q);
     if (!res.length) {
       body.innerHTML =
@@ -187,7 +198,7 @@
         '<a href="' + esc(resultUrl('learn.html')) + '">' + t("آموزش", "Learn") + "</a>" +
         '<a href="' + esc(resultUrl('iran.html')) + '">' + t("ایران چه دارد", "What Iran has") + "</a>" +
         '<a href="' + esc(resultUrl('companies.html')) + '">' + t("شرکت‌ها", "Companies") + "</a>" +
-        '<a href="' + esc(resultUrl('posts.html')) + '">' + t("یادداشت‌ها", "Posts") + "</a></p></div>";
+        "</p>" + archiveLink() + "</div>";
       return;
     }
     var en = isEn();
@@ -250,9 +261,7 @@
     btn.setAttribute("aria-expanded", "true");
     input.focus();
     render();
-    load().then(render, function () {
-      body.innerHTML = '<p class="sx-hint">' + t("جستجو فعلاً در دسترس نیست. کمی بعد دوباره امتحان کن.", "Search is not available right now. Please try again shortly.") + "</p>";
-    });
+    load().then(render, render);
   }
   function close() {
     box.hidden = true;
@@ -284,8 +293,8 @@
     markCurrent();
     document.body.appendChild(box);
     // A link with ?q= opens search with that query
-    var m = /[?&]q=([^&]+)/.exec(location.search);
-    if (m) { open(); input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); render(); }
+    var query = new URLSearchParams(location.search).get("q");
+    if (query) { input.value = query; open(); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
