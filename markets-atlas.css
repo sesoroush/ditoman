@@ -111,15 +111,12 @@ html[data-markets-atlas] body .ma-shell .ma-edition { display: inline !important
 .ma-card h2 a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .ma-card p { margin: .3rem 0; }
 .ma-native { display: block; color: #4b665a; font-size: .88rem; }
-.ma-card .ma-sector { margin-bottom: 1rem; }
-.ma-card .ma-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem .7rem;
-  margin-top: auto;
+.ma-card .ma-type {
   color: #225d4b;
-  font-size: .83rem;
+  font-size: .85rem;
+  font-weight: 600;
 }
+.ma-card .ma-sector { margin: .35rem 0 0; line-height: 1.55; }
 #ma-map {
   position: relative;
   background: #102329;
@@ -191,4 +188,68 @@ html[data-markets-atlas] body .ma-shell .ma-edition { display: inline !important
   .ma-grid, .ma-heritage-grid, .ma-summary, .ma-visit-grid { grid-template-columns: minmax(0, 1fr); }
   .ma-guide dl { columns: auto; }
   .ma-intro { border-radius: 14px; }
+}
+
+.ma-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+  width: 100%;
+}
+.ma-card--photo {
+  padding: 0;
+  overflow: clip;
+}
+.ma-card--photo .ma-card-content { padding: .8rem 1rem 1rem; }
+.ma-photo {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: #e5e9dd;
+}
+.ma-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.ma-photo figcaption {
+  padding: .25rem .55rem;
+  color: #28443a;
+  background: #e5e9dd;
+  font-size: .66rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ma-photo figcaption a { text-underline-offset: .15em; }
+.ma-photo-caption { display: block; font-weight: 600; }
+.ma-photo-edit { white-space: nowrap; }
+.ma-card--photo:focus-within .ma-photo a:focus-visible { outline-offset: 0; }
+
+@media (max-width: 540px) {
+  .ma-card--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 38%);
+    align-items: stretch;
+  }
+  .ma-card--photo .ma-photo {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .ma-card--photo .ma-card-content {
+    grid-column: 1;
+    grid-row: 1;
+    padding: .75rem .8rem;
+  }
+  .ma-photo img {
+    flex: 1;
+    min-height: 6rem;
+    height: 0;
+    aspect-ratio: auto;
+  }
 }
