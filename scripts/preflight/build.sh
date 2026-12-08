@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run only in a disposable checkout, with external network disabled by the caller.
+set -euo pipefail
+out=${1:?absolute results directory required}
+[[ "$(git rev-parse --is-shallow-repository)" == false ]]
+git rev-parse HEAD > "$out/revision"
+for script in build_chrome build_nav build_en_pages build_ar_pages build_lang_pages build_seo make_thumbs build_search build_links audit_editorial_images seo/check; do
+    echo "Building $script"
+    python3 "scripts/$script.py" > "$out/${script//\//-}.log" 2>&1 || { tail -30 "$out/${script//\//-}.log"; exit 1; }
+    tail -1 "$out/${script//\//-}.log"
+done
+# This no-argument invocation only reads the local post files and writes a diagnostic JSON.
+python3 scripts/publish_check.py > "$out/publish-check.log" 2>&1 || { rc=$?; echo "publish-check diagnostic exit $rc"; }
+git diff --name-only > "$out/regenerated-files.txt"

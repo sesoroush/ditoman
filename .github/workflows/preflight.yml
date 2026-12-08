@@ -1,0 +1,57 @@
+name: Pre-publication QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['qa/**', 'test/**']
+permissions:
+  contents: read
+concurrency:
+  group: preflight-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  preflight:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare both Pages builds and exercise Chromium offline
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          base=${PR_BASE:-$(git rev-parse origin/main)}
+          if [[ -n $PR_HEAD ]]; then
+            [[ $(git rev-parse HEAD^1) == "$base" && $(git rev-parse HEAD^2) == "$PR_HEAD" ]]
+          fi
+          harness="$RUNNER_TEMP/trusted-suite"
+          mkdir "$harness"
+          if git cat-file -e "$base:scripts/preflight/run.sh"; then
+            git archive "$base" scripts/preflight | tar -x -C "$harness"
+          else
+            # Initial installation, only from the registered same-repository QA branch.
+            [[ ${HEAD_REPO:-$GITHUB_REPOSITORY} == "$GITHUB_REPOSITORY" ]]
+            [[ ${GITHUB_HEAD_REF:-$GITHUB_REF_NAME} == qa/preflight-20261208 ]]
+            git archive HEAD scripts/preflight | tar -x -C "$harness"
+          fi
+          bash "$harness/scripts/preflight/run.sh" "$base" HEAD "$RUNNER_TEMP/ditoman-result"
+      - name: Show test results
+        if: always()
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/ditoman-result/candidate/comparison.json"
+          if [[ -f $report ]]; then
+            jq '{base,candidate,passed,base_cases,candidate_cases,missing,
+                 browser_findings:(.browser_fail|length),new_seo:(.seo_new|length),
+                 core_seo:(.core_seo|length),visual_changes:(.visual|length),
+                 changed_public_files:(.export_changes|length),candidate_lab}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Comparison incomplete. See the failed build or test step.' >> "$GITHUB_STEP_SUMMARY"
+          fi
