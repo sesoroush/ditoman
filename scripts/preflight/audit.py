@@ -64,6 +64,16 @@ for path in ("sitemap.xml", "news-sitemap.xml"):
         if not robots.can_fetch(url, "Googlebot"):
             issue("sitemap-robots", path, url)
 
+def schema_nodes(value):
+    nodes = value if isinstance(value, list) else [value]
+    for node in nodes:
+        if isinstance(node, dict):
+            if "@type" in node:
+                yield node
+            if isinstance(node.get("@graph"),list):
+                yield from schema_nodes(node["@graph"])
+
+
 for file in sorted(root.rglob("*.html")):
     page = file.relative_to(root).as_posix()
     doc = html.fromstring(file.read_bytes(), parser=html.HTMLParser(encoding="utf-8"))
@@ -105,6 +115,23 @@ for file in sorted(root.rglob("*.html")):
             nodes = value if isinstance(value, list) else [value]
             if not nodes or not all(isinstance(n, dict) and ("@type" in n or n.get("@graph")) for n in nodes):
                 issue("jsonld-shape", page)
+            for node in schema_nodes(value):
+                types = node.get("@type", [])
+                types = types if isinstance(types,list) else [types]
+                if "BreadcrumbList" in types:
+                    items=node.get("itemListElement",[])
+                    if not isinstance(items,list) or not items or not all(isinstance(item,dict) and
+                        item.get("position")==i and item.get("name") for i,item in enumerate(items,1)):
+                        issue("jsonld-breadcrumb",page)
+                if any(t in ("WebPage","CollectionPage","AboutPage") for t in types):
+                    if node.get("url") and node["url"] != self_url(page):
+                        issue("jsonld-page-url",page)
+                    if node.get("inLanguage") and node["inLanguage"] != doc.get("lang"):
+                        issue("jsonld-page-language",page)
+                if any(t in ("Article","NewsArticle","BlogPosting") for t in types):
+                    for key in ("headline","datePublished","image","author"):
+                        if not node.get(key):
+                            issue("jsonld-article-field",page,key)
         except ValueError:
             issue("jsonld-invalid", page)
     if len(doc.xpath("//h1")) != 1:
@@ -156,7 +183,10 @@ while queue:
     if page not in reachable:
         reachable.add(page)
         queue.extend(edges[page] - reachable)
+linked = {dest for targets in edges.values() for dest in targets}
 for page, indexable in docs.items():
+    if indexable and page != "index.html" and page not in linked:
+        issue("no-incoming-page-link", page)
     if indexable and page not in reachable:
         issue("unreachable-from-home", page)
 for page in ("index.html", "prices.html", "learn.html", "iran.html", "books.html"):

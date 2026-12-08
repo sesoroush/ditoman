@@ -30,7 +30,7 @@ for page, snap in source_b.items():
 seo_before,seo_after = (set(map(tuple,d["issues"])) for d in (seo_a,seo_b))
 a,b = ({page_key(row):row for row in rep["rows"]} for rep in (web_a,web_b))
 lost=sorted(a.keys()-b.keys())
-visual=[[*k,f] for k in sorted(a.keys()&b.keys()) for f in ("logo","style","fonts")
+visual=[[*k,f] for k in sorted(a.keys()&b.keys()) for f in ("logo","style","renderedFonts")
         if a[k].get(f)!=b[k].get(f)]
 output_diff=sorted(p for p in files_a.keys()|files_b.keys() if files_a.get(p)!=files_b.get(p))
 substantive=sorted(p for p in stable_a.keys()|stable_b.keys() if stable_a.get(p)!=stable_b.get(p))

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Run only in a disposable checkout, with external network disabled by the caller.
 set -euo pipefail
+# The language builders assign shared missing strings to the first visited page in a set.
+export PYTHONHASHSEED=0
 out=${1:?absolute results directory required}
 [[ "$(git rev-parse --is-shallow-repository)" == false ]]
 git rev-parse HEAD > "$out/revision"

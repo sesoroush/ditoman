@@ -78,6 +78,35 @@ for (const [type,key] of [['largest-contentful-paint','lcpMs'],['layout-shift','
 }"""
 
 
+async def rendered_heading_fonts(context, page):
+    """Ask Chromium which faces actually drew a visible headline text node."""
+    session = await context.new_cdp_session(page)
+    try:
+        await session.send("DOM.enable")
+        await session.send("CSS.enable")
+        await session.send("DOM.getDocument",{"depth":1})
+        expression = """(() => {
+            for (const h of document.querySelectorAll('h1')) {
+                const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+                while (walk.nextNode()) {
+                    const text = walk.currentNode;
+                    if (!text.textContent.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(text);
+                    if (range.getBoundingClientRect().width) return text.parentElement;
+                }
+            }
+        })()"""
+        obj = await session.send("Runtime.evaluate", {"expression":expression})
+        if "objectId" not in obj["result"]:
+            return []
+        node = await session.send("DOM.requestNode",{"objectId":obj["result"]["objectId"]})
+        result = await session.send("CSS.getPlatformFontsForNode",{"nodeId":node["nodeId"]})
+        return sorted({face["familyName"] for face in result["fonts"] if face["glyphCount"]})
+    finally:
+        await session.detach()
+
+
 async def check_page(browser, origin, name, lang, width):
     context = await browser.new_context(viewport={"width":width,"height":900}, locale=lang,
                                         timezone_id="Europe/Lisbon", service_workers="block")
@@ -113,6 +142,9 @@ async def check_page(browser, origin, name, lang, width):
         await page.evaluate("new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)))")
         data = await asyncio.wait_for(page.evaluate(MEASURE),timeout=30)
         row.update(data)
+        row["renderedFonts"] = await rendered_heading_fonts(context,page)
+        if data["heading"] and not row["renderedFonts"]:
+            problems.add("headline-font-observation")
         if data["lang"] != lang or data["dir"] != ("rtl" if lang in ("ar","fa") else "ltr"):
             problems.add("edition-direction-or-language")
         if not data["heading"] or not data["main"] or not data["title"]:
