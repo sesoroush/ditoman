@@ -69,7 +69,7 @@ def run(lang, names):
             return D.get(t)
         if not t or not LAT.search(t):
             return None
-        out = lang_rules.apply(lang, t) or D.get(t) or shortened(t)
+        out = D.get(f"{where}: {t}") or lang_rules.apply(lang, t) or D.get(t) or shortened(t)
         if out is None:
             missing.setdefault(t, where)
         return out
