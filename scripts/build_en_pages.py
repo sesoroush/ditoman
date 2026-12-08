@@ -407,6 +407,9 @@ def make_en(src, name, names, static=True):
         attr, target, rest = m.group(1), m.group(2), m.group(3)
         if target == "" and rest.startswith("#"):
             return m.group(0)  # a link to a section of the same page stays on the page
+        # Keep links that explicitly select an edition, including the full English edition.
+        if re.search(r"\.[a-z]{2}\.html$", target):
+            return m.group(0)
         if target in ("./", "/", ""):
             return f'{attr}"index.en.html{rest}"'
         if target in names:
