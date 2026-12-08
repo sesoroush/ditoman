@@ -6,6 +6,11 @@ export PYTHONHASHSEED=0
 out=${1:?absolute results directory required}
 [[ "$(git rev-parse --is-shallow-repository)" == false ]]
 git rev-parse HEAD > "$out/revision"
+# The harness also rebuilds the comparison base, which may predate the atlas.
+if [[ -f scripts/build_markets_atlas.py ]]; then
+    python3 scripts/build_markets_atlas.py > "$out/build_markets_atlas.log" 2>&1 || { tail -30 "$out/build_markets_atlas.log"; exit 1; }
+    tail -1 "$out/build_markets_atlas.log"
+fi
 for script in build_chrome build_nav build_en_pages build_ar_pages build_lang_pages build_seo make_thumbs build_search build_links audit_editorial_images seo/check; do
     echo "Building $script"
     python3 "scripts/$script.py" > "$out/${script//\//-}.log" 2>&1 || { tail -30 "$out/${script//\//-}.log"; exit 1; }
