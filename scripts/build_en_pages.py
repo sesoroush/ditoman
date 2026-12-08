@@ -26,6 +26,8 @@ from build_links import strip  # noqa: E402  (cross-links are re-added by build_
 import h1fix as H1  # noqa: E402
 BASE = "https://ditoman.com/"
 SKIP = {"404.html"}
+# Independent translations are complete documents, not bilingual source clones.
+INDEPENDENT = {"who-owns-the-news.html", "account.html", "fact-check.html"}
 FA = re.compile(r"[؀-ۿ]")
 HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 
@@ -439,6 +441,18 @@ def main():
     pages = sorted(p for p in ROOT.glob("*.html") if not p.name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")) and p.name not in SKIP)
     names = {p.name for p in pages}
     for p in pages:
+        if p.name in INDEPENDENT:
+            for edition in (p, ROOT / en_name(p.name)):
+                if not edition.exists():
+                    raise RuntimeError(f"Missing independently translated page: {edition.name}")
+                old_src = edition.read_text(encoding="utf-8")
+                # Remove legacy duplicate hreflang tags and rebuild one reciprocal block.
+                clean_src = re.sub(re.escape(HSTART) + r".*?" + re.escape(HEND), "", old_src, flags=re.S)
+                clean_src = re.sub(r'<link\b(?=[^>]*\bhreflang=)[^>]*>\s*', "", clean_src, flags=re.I)
+                updated = put_hreflang(clean_src, p.name)
+                if updated != old_src:
+                    edition.write_text(updated, encoding="utf-8")
+            continue
         src = strip(p.read_text(encoding="utf-8"))
         fa_meta = META.get(p.name, {}).get("fa", {})
         new = set_meta(src, fa_meta.get("title"), fa_meta.get("desc"))
