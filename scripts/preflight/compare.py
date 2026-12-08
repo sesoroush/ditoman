@@ -19,6 +19,13 @@ seo_a,seo_b = (read(side,"seo") for side in (base,candidate))
 web_a,web_b = (read(side,"browser") for side in (base,candidate))
 files_a,files_b = (read(side,"files") for side in (base,candidate))
 drift_a,drift_b = (set(map(tuple,read(side,"drift"))) for side in (base,candidate))
+source_a,source_b = (read(side,"signals") for side in (base,candidate))
+lost_edits=[]
+for page, snap in source_b.items():
+    for field, authored in snap["committed"].items():
+        old=source_a.get(page,{}).get("committed",{}).get(field)
+        if old != authored and snap["exported"][field] != authored:
+            lost_edits.append([page,field])
 seo_before,seo_after = (set(map(tuple,d["issues"])) for d in (seo_a,seo_b))
 a,b = ({page_key(row):row for row in rep["rows"]} for rep in (web_a,web_b))
 lost=sorted(a.keys()-b.keys())
@@ -32,7 +39,7 @@ report=dict(base=(base/"revision").read_text().strip(),candidate=(candidate/"rev
     base_cases=len(a),candidate_cases=len(b),lost=lost,missing=web_b["missing"],browser_fail=browser_fail,
     introduced_browser=sorted(problems(web_b)-problems(web_a)),visual=visual,
     seo_new=regressions,seo_fixed=sorted(seo_before-seo_after),core_seo=core_seo,
-    export_changes=output_diff,drift_new=sorted(drift_b-drift_a),candidate_drift=sorted(drift_b))
+    export_changes=output_diff,drift_new=sorted(drift_b-drift_a),lost_edits=lost_edits,candidate_drift=sorted(drift_b))
 for tag,rep in (("base",web_a),("candidate",web_b)):
     stats={}
     for metric in ("lcpMs","cls","eventMs","loadMs","domMs"):
@@ -41,12 +48,12 @@ for tag,rep in (("base",web_a),("candidate",web_b)):
             stats[metric]=dict(samples=len(values),median=round(statistics.median(values),3))
     report[tag+"_lab"]=stats
 print("Baseline / candidate browser cases:",len(a),len(b))
-for key in ("lost","missing","browser_fail","introduced_browser","visual","seo_new","seo_fixed","core_seo","export_changes","drift_new"):
+for key in ("lost","missing","browser_fail","introduced_browser","visual","seo_new","seo_fixed","core_seo","export_changes","drift_new","lost_edits"):
     print(key,len(report[key]),json.dumps(report[key][:12],ensure_ascii=False))
 print("Candidate lab medians:",report["candidate_lab"])
 print("Candidate SEO inventory:",dict(Counter(i[0] for i in seo_after)))
 print("Candidate Core Web Vitals are lab observations. Real-user INP and field percentiles require field data.")
 report["passed"]=bool(a and b and seo_b["indexable"]) and not any(report[k] for k in
-    ("lost","missing","browser_fail","visual","seo_new","core_seo","drift_new"))
+    ("lost","missing","browser_fail","visual","seo_new","core_seo","drift_new","lost_edits"))
 (candidate/"comparison.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 raise SystemExit(0 if report["passed"] else 1)

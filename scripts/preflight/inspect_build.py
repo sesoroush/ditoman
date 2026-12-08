@@ -15,6 +15,7 @@ for path in sorted(root.rglob("*")):
             files[path.relative_to(root).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
 (out / "files.json").write_text(json.dumps(files))
 drift = []
+snapshots = {}
 for page in pages:
     committed = subprocess.run(["git","show","HEAD:"+page],capture_output=True)
     if committed.returncode:
@@ -35,8 +36,13 @@ for page in pages:
             "links":tree.xpath("//a/@href"), "images":tree.xpath("//img/@src|//source/@srcset")
         }
     before, after = signals(committed.stdout), signals((root/page).read_bytes())
+    def hashes(fields):
+        return {key:hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+                for key,value in fields.items()}
+    snapshots[page] = {"committed":hashes(before),"exported":hashes(after)}
     for key in before:
         if before[key] != after[key]:
             drift.append([page,key])
+(out/"signals.json").write_text(json.dumps(snapshots))
 (out/"drift.json").write_text(json.dumps(drift))
 print("Exported files",len(files),"changed-page build drift",drift[:30])

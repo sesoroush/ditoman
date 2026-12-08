@@ -9,15 +9,15 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
-from urllib.robotparser import RobotFileParser
+from protego import Protego
 
 from lxml import html
 
 root, out = map(Path, sys.argv[1:3])
 origin = "https://ditoman.com/"
-robots = RobotFileParser()
 robots_text = (root / "robots.txt").read_text()
-robots.parse(robots_text.splitlines())
+robots = Protego.parse(robots_text)
+sitemaps = set(robots.sitemaps)
 issues, external = set(), Counter()
 docs, edges, anchors, ids, alternates = {}, defaultdict(set), [], {}, {}
 groups = defaultdict(lambda: defaultdict(list))
@@ -44,7 +44,7 @@ def self_url(page):
 
 maps = {}
 for path in ("sitemap.xml", "news-sitemap.xml"):
-    if origin + path not in (robots.site_maps() or []):
+    if origin + path not in sitemaps:
         issue("robots-sitemap", path)
     tree = ET.parse(root / path)
     if tree.getroot().tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
@@ -61,7 +61,7 @@ for path in ("sitemap.xml", "news-sitemap.xml"):
         if dest in maps[path]:
             issue("sitemap-duplicate", path, url)
         maps[path].add(dest)
-        if not robots.can_fetch("Googlebot", url):
+        if not robots.can_fetch(url, "Googlebot"):
             issue("sitemap-robots", path, url)
 
 for file in sorted(root.rglob("*.html")):
@@ -69,7 +69,7 @@ for file in sorted(root.rglob("*.html")):
     doc = html.fromstring(file.read_bytes(), parser=html.HTMLParser(encoding="utf-8"))
     directives = " ".join(doc.xpath('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="robots" or @name="googlebot"]/@content')).lower()
     redirect = bool(doc.xpath('//meta[translate(@http-equiv,"REFSH","refsh")="refresh"]'))
-    indexable = (robots.can_fetch("Googlebot", self_url(page)) and not re.search(r'\b(noindex|none)\b', directives)
+    indexable = (robots.can_fetch(self_url(page), "Googlebot") and not re.search(r'\b(noindex|none)\b', directives)
                  and not redirect and page != "404.html")
     docs[page] = indexable
     if not indexable:
