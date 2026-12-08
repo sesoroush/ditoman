@@ -97,6 +97,36 @@ def linked_from(page):
     return set(re.findall(r'href="([a-z0-9-]+\.html)"', p.read_text(encoding="utf-8")))
 
 
+def build_local_indexes(entries):
+    """Build the reader-facing search text for each additional published edition."""
+    folder = ROOT / "search-local"
+    folder.mkdir(exist_ok=True)
+    for lang in ("ar", "de", "es", "fr", "pt", "ru", "tr", "zh"):
+        pages = {}
+        for entry in entries:
+            base = entry["u"]
+            filename = "index.html" if base == "./" else base
+            path = ROOT / (filename[:-5] + "." + lang + ".html")
+            if not path.is_file():
+                continue
+            src = path.read_text(encoding="utf-8")
+            if "noindex" in meta(src, "robots").lower():
+                continue
+            title = re.search(r"<title>(.*?)</title>", src, re.S)
+            main = re.search(r"<main\b[^>]*>.*?</main>", src, re.S)
+            body = Text()
+            body.feed("<body>" + main.group() + "</body>" if main else src)
+            pages[base] = {
+                "u": path.name,
+                "t": clean(title.group(1)) if title else " ".join(body.h1),
+                "d": meta(src, "description"),
+                "x": " ".join("".join(body.parts).split())[:650],
+            }
+        (folder / (lang + ".json")).write_text(
+            json.dumps(pages, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+
+
 def main():
     index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
     sec = index_src[index_src.index('id="stories"'):]
@@ -201,6 +231,7 @@ def main():
     entries.sort(key=lambda e: (order[e["k"]], story_order.index(e["u"]) if e["u"] in stories else 0, e["u"]))
     out = ROOT / "search-index.json"
     out.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    build_local_indexes(entries)
     print(f"{len(entries)} pages, {out.stat().st_size // 1024} KB")
 
 

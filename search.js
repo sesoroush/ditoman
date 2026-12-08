@@ -10,6 +10,8 @@
   var INDEX_URL = "search-index.json?v=20261111b";
   var root = document.documentElement;
   var data = null, loading = null;
+  var edition = root.getAttribute("data-site-lang") || root.lang;
+  var localPages = {};
 
   function isEn() { return root.getAttribute("data-lang") === "en"; }
   function t(fa, en) { return isEn() ? en : fa; }
@@ -32,11 +34,23 @@
   function load() {
     if (data) return Promise.resolve(data);
     if (loading) return loading;
-    loading = fetch(INDEX_URL).then(function (r) {
+    var catalog = fetch(INDEX_URL).then(function (r) {
       if (!r.ok) throw new Error("index " + r.status);
       return r.json();
-    }).then(function (rows) {
-      data = rows.map(function (e) {
+    });
+    var hasEdition = /^(ar|de|es|fr|pt|ru|tr|zh)$/.test(edition);
+    var local = hasEdition ? fetch("search-local/" + edition + ".json").then(function (r) {
+      return r.ok ? r.json() : {};
+    }).catch(function () { return {}; }) : Promise.resolve({});
+    loading = Promise.all([catalog, local]).then(function (parts) {
+      localPages = parts[1];
+      data = parts[0].map(function (e) {
+        var entry = localPages[e.u];
+        if (entry) {
+          e._localTitle = norm(entry.t);
+          e._localDesc = norm(entry.d);
+          e._localText = norm(entry.x);
+        }
         e._t = norm(e.f + " " + e.t);
         e._c = norm(e.c + " " + e.ce);
         e._d = norm(e.d);
@@ -50,7 +64,7 @@
   }
 
   function search(q) {
-    var toks = norm(q).split(" ").filter(function (w) { return w.length > 1 || /\d/.test(w); });
+    var toks = norm(q).split(" ").filter(function (w) { return w.length > 1 || /\d/.test(w) || (edition === "zh" && /[\u3400-\u9fff]/.test(w)); });
     if (!toks.length) return [];
     var out = [];
     for (var i = 0; i < data.length; i++) {
@@ -61,6 +75,11 @@
         if (e._c.indexOf(w) > -1) s += 6;
         if (e._d.indexOf(w) > -1) s += 3;
         if (e._x.indexOf(w) > -1) s += 1;
+        if (e._localTitle) {
+          if (e._localTitle.indexOf(w) > -1) s += 20;
+          if (e._localDesc.indexOf(w) > -1) s += 8;
+          if (e._localText.indexOf(w) > -1) s += 2;
+        }
         if (!s) { ok = false; break; }
         score += s;
       }
@@ -77,6 +96,12 @@
   }
 
   // A short excerpt around the first match, taken from the raw text so it reads naturally.
+  function resultUrl(base) {
+    if (localPages[base]) return localPages[base].u;
+    if (!isEn()) return base;
+    return base === "./" ? "index.en.html" : base.replace(/\.html$/, ".en.html");
+  }
+
   function snippet(e, toks) {
     var src = e.d || e.x;
     var raw = e.x || "";
@@ -159,27 +184,28 @@
         "<p>" + t("واژه‌ی کوتاه‌تر یا املای دیگری را امتحان کن، فارسی یا انگلیسی. یا از این بخش‌ها شروع کن:",
                   "Try a shorter word or another spelling, in English or Persian. Or start from:") + "</p>" +
         '<p class="sx-sugg">' +
-        '<a href="learn.html">' + t("آموزش", "Learn") + "</a>" +
-        '<a href="iran.html">' + t("ایران چه دارد", "What Iran has") + "</a>" +
-        '<a href="companies.html">' + t("شرکت‌ها", "Companies") + "</a>" +
-        '<a href="posts.html">' + t("یادداشت‌ها", "Posts") + "</a></p></div>";
+        '<a href="' + esc(resultUrl('learn.html')) + '">' + t("آموزش", "Learn") + "</a>" +
+        '<a href="' + esc(resultUrl('iran.html')) + '">' + t("ایران چه دارد", "What Iran has") + "</a>" +
+        '<a href="' + esc(resultUrl('companies.html')) + '">' + t("شرکت‌ها", "Companies") + "</a>" +
+        '<a href="' + esc(resultUrl('posts.html')) + '">' + t("یادداشت‌ها", "Posts") + "</a></p></div>";
       return;
     }
     var en = isEn();
     var h = '<p class="sx-count">' + (en ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") + "</p><ol class=\"sx-list\">";
     res.forEach(function (r) {
       var e = r.e;
-      var title = en ? (e.t || e.f) : (e.f || e.t);
+      var local = localPages[e.u];
+      var title = local ? local.t : (en ? (e.t || e.f) : (e.f || e.t));
       var sub = en ? e.f : e.t;
       var cat = en ? e.ce : e.c;
       var light = e.c === "چراغ روشن" ? " is-light" : "";
-      var href = en ? (e.u === "./" ? "index.en.html" : e.u.replace(/\.html$/, ".en.html")) : e.u;
+      var href = resultUrl(e.u);
       h += '<li><a href="' + esc(href) + '">' +
         ((en && e.ie) || e.i ? '<img src="' + esc((en && e.ie) || e.i) + '" alt="" loading="lazy" width="56" height="56" />' : '<span class="sx-noimg"></span>') +
         '<span class="sx-txt"><span class="sx-cat' + light + '">' + esc(cat) + "</span>" +
         '<b class="sx-title">' + esc(title) + "</b>" +
         (sub && sub !== title ? '<span class="sx-sub" dir="auto">' + esc(sub) + "</span>" : "") +
-        '<span class="sx-snip" dir="auto">' + esc(snippet(e, r.toks)) + "</span></span></a></li>";
+        '<span class="sx-snip" dir="auto">' + esc(local ? (local.d || local.x.slice(0, 200)) : snippet(e, r.toks)) + "</span></span></a></li>";
     });
     body.innerHTML = h + "</ol>";
   }
