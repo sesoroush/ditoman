@@ -442,6 +442,8 @@ def main():
     names = {p.name for p in pages}
     for p in pages:
         src = strip(p.read_text(encoding="utf-8"))
+        if 'data-markets-atlas=""' in src:
+            continue  # the atlas generator builds both editions from the source
         fa_meta = META.get(p.name, {}).get("fa", {})
         new = set_meta(src, fa_meta.get("title"), fa_meta.get("desc"))
         old, fa_title, _ = titles(new, p.name)

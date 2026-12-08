@@ -233,7 +233,7 @@
   // inside the site, or is a crawler or link preview.
   (function () {
     try {
-      if (/[?&]lang=/.test(location.search) || location.protocol === "file:") return;
+      if (root.hasAttribute("data-markets-atlas") || /[?&]lang=/.test(location.search) || location.protocol === "file:") return;
       if (localStorage.getItem(KEY) || sessionStorage.getItem("ditoman-auto")) return;
       var ua = navigator.userAgent || "", ref = document.referrer || "";
       if (/bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp|telegram|pingdom|gtmetrix/i.test(ua)) return;
@@ -483,7 +483,10 @@
     try { localStorage.setItem(KEY, to); } catch (e) {}
     if (alt && alt.href) {
       var target = alt.href.replace(/^https:\/\/ditoman\.com\//, location.protocol === "file:" ? "" : location.origin + "/");
-      if (target.split("#")[0] !== location.href.split("#")[0]) { location.href = target + location.hash; return; }
+      if (target.split("#")[0] !== location.href.split("#")[0]) {
+        location.href = target + (root.hasAttribute("data-markets-atlas") ? location.search : "") + location.hash;
+        return;
+      }
     }
     apply(to);
   }
