@@ -137,6 +137,12 @@ def update_report_archive(entries):
         entry for entry in entries
         if entry["k"] == "story" and not re.fullmatch(r"book(?:s|-.*)\.html", entry["u"])
     ]
+    editorial_sizes = (400, 800, 1600)
+    covered_reports = [
+        path.parent.name for path in sorted((ROOT / "editorial").glob("*/16x9-800.webp"))
+        if all((path.parent / f"16x9-{width}.webp").is_file() for width in editorial_sizes)
+    ]
+    cover_catalog = json.dumps(covered_reports, separators=(",", ":")).replace("<", "\\u003c")
     for lang in ("fa", "en"):
         english = lang == "en"
         path = ROOT / ("posts.en.html" if english else "posts.html")
@@ -185,6 +191,7 @@ def update_report_archive(entries):
         {older}
       </div>
     </section>
+    <script type="application/json" id="post-editorial-images">{cover_catalog}</script>
     {ARCHIVE_END}
 """
         source = path.read_text(encoding="utf-8")
