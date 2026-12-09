@@ -130,7 +130,8 @@ fit(document.querySelector('.au2'), 500, 19);
 </body></html>"""
 
 
-def make(slug):
+def make_legacy(slug):
+    """The previous portrait template (1080x1440), kept for reference."""
     data = ROOT / "scripts" / "books" / "data" / slug
     meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
     cat = json.loads((ROOT / "data" / "books" / "catalog.json").read_text(encoding="utf-8"))
@@ -172,6 +173,12 @@ def make(slug):
     for line in problems:
         print("COVER TEXT DOES NOT FIT:", line)
     return 2 if problems else 0
+
+
+def make(slug):
+    """Since 9 Dec 2026 every banner is built with the 16:9 template (cover_v2.py)."""
+    import cover_v2
+    return cover_v2.make(slug)
 
 
 if __name__ == "__main__":
