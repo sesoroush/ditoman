@@ -41,7 +41,15 @@
     /* the one 16:9 frame of the site (Universal Image Display Standard V1.0): same rules as .dm-frame in the home page */
     .dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); }
     .dm-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; }
-    .post-body { padding: 24px 26px 22px; }
+    .post-body { padding: 24px 26px 22px; min-width: 0; }
+    /* Post Picture Rule (9 Dec 2026): every post shows a picture, beside the text on wide screens, above it on phones */
+    .post-pic { display: block; position: relative; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); aspect-ratio: var(--ar, 16 / 9); }
+    .post-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    @media (min-width: 720px) {
+      .post.pic { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+      .post-pic { margin-block: 22px; margin-inline: 22px 0; border: 1px solid var(--line); border-radius: 16px; }
+      .post.pic .post-body { padding-inline-start: 22px; }
+    }
     .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
     .post-meta .fa-date { font-family: var(--fa); }
     .post-text p { white-space: pre-line; line-height: 1.95; margin-bottom: 14px; font-size: 1.04rem; unicode-bidi: plaintext; }
@@ -383,12 +391,19 @@
           (own ? '<a class="open" href="' + own + '"><span lang="fa">خواندن گزارش ←</span><span lang="en">Read the report →</span></a>' : "");
         // A post with no English at all is shown in the Persian version only.
         var hasEn = blocks.some(isEnglish);
-        // Image Display Standard V1.0 (4 Dec 2026): the picture of a post is the 16:9 editorial picture of the report it links
-        // (no text, no logo). The square social cover of the post is not shown here; a post without a report picture has none.
-        var slug = own.replace(/^.*\//, "").replace(/\.html$/, "");
-        var edImg = coveredReports.has(slug) ? '<span class="dm-frame"><img loading="lazy" src="editorial/' + slug + '/16x9-800.webp" srcset="editorial/' + slug + '/16x9-400.webp 400w, editorial/' + slug + '/16x9-800.webp 800w, editorial/' + slug + '/16x9-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" alt="" width="800" height="450" onerror="this.parentNode.remove()" /></span>' : "";
-        return '<article class="post' + (long ? " collapsed" : "") + '" id="' + esc(it.id) + '"' + (hasEn ? "" : ' lang="fa"') + ">" +
-          edImg +
+        // Post Picture Rule (9 Dec 2026, coordination/DESIGN_SYSTEM.md): every post shows a picture. scripts/build_feed.py
+        // picks it ("thumb"): the report's 16:9 editorial picture, else a light copy of the post's own image, else the desk picture.
+        var pic = "";
+        if (it.thumb) {
+          var w = it.thumb_w || 16, h = it.thumb_h || 9, ar = Math.min(Math.max(w / h, 0.8), 16 / 9);
+          var ed = /^editorial\/[^\/]+\/16x9-800\.webp$/.test(it.thumb);
+          var first = (blocks[0] ? blocks[0].t : "").replace(/\*\*|https?:\/\/\S+/g, "").replace(/^[^\p{L}\p{N}]+/u, "").trim().slice(0, 120);
+          pic = '<span class="post-pic" style="--ar:' + ar.toFixed(3) + '"><img loading="lazy" decoding="async" src="' + esc(it.thumb) + '"' +
+            (ed ? ' srcset="' + it.thumb.replace("-800.", "-400.") + " 400w, " + it.thumb + ' 800w" sizes="(min-width: 720px) 260px, 100vw"' : "") +
+            ' alt="' + (it.thumb_src === "desk" ? "" : esc(first)) + '" width="' + w + '" height="' + h + '" onerror="this.parentNode.remove()" /></span>';
+        }
+        return '<article class="post' + (pic ? " pic" : "") + (long ? " collapsed" : "") + '" id="' + esc(it.id) + '"' + (hasEn ? "" : ' lang="fa"') + ">" +
+          pic +
           '<div class="post-body"><div class="post-meta"><span lang="en">' + p[2] + " " + EN_M[p[1] - 1] + " " + p[0] + '</span><span class="fa-date" dir="rtl" lang="fa">' + fd(j[2]) + " " + FA_M[j[1] - 1] + " " + fd(j[0]) + "</span></div>" +
           '<div class="post-text">' + paras + "</div>" +
           (actions ? '<div class="post-actions">' + actions + "</div>" : "") +
