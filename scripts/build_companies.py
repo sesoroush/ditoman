@@ -217,7 +217,8 @@ def shot(photo, slug, cls=""):
         caption = t(alt)
         if photo.get("credit"):
             cr = photo["credit"]
-            link = f' <a href="{e(cr["url"])}" target="_blank" rel="noopener noreferrer">↗</a>' if cr.get("url") else ""
+            # a link only on the profile page: directory cards are links themselves, and links cannot nest
+            link = f' <a href="{e(cr["url"])}" target="_blank" rel="noopener noreferrer">↗</a>' if cr.get("url") and cls == "main" else ""
             caption += f'<small class="k-credit">{t(cr)}{link}</small>'
     else:
         inner = ART[photo["art"]]
