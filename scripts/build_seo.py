@@ -162,7 +162,7 @@ def crumbs(*items):
 
 
 # share picture overrides (a wide 1200x630 picture where the page leads with a 16:9 illustration instead of a square cover)
-OG_OVERRIDE = {"ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
+OG_OVERRIDE = {"starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
 
 
 def hero_image(text):
