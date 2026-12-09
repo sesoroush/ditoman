@@ -17,6 +17,7 @@ on:
       - "scripts/build_chrome.py"
       - "scripts/skin.css"
       - "social/**/*.webp"
+      - "pdf/*.pdf"
   schedule:
     # every four hours: the homepage lead moves on when a pinned report's time is up, even on a day with no push
     - cron: "40 3,7,11,15,19,23 * * *"
@@ -54,11 +55,13 @@ jobs:
         run: python3 scripts/seo/check.py
       - name: Publishing check, site and Telegram (warnings only, written to data/publish-log.json)
         run: python3 scripts/publish_check.py || true
+      - name: PDF list for the download button (share.js reads pdf/index.json)
+        run: python3 -c "import json,pathlib; d=pathlib.Path('pdf'); d.mkdir(exist_ok=True); (d/'index.json').write_text(json.dumps(sorted(p.stem for p in d.glob('*.pdf')),ensure_ascii=False,indent=1)+'\\n',encoding='utf-8')"
       - name: Commit result
         run: |
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp'
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop quietly: the run queued for that newer push redoes all of this from the newer tree.
