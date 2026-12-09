@@ -1466,7 +1466,7 @@ def credits_page(items):
 
 
 # ---------- stage B homepage (3 Dec 2026): banner, quick paths, cost of living, guides, cars ----------
-AUTO_STORIES = ["iran-car-import-rules-and-prices.html", "iran-vehicles.html", "ford-cologne-end-of-car-production.html",
+AUTO_STORIES = ["rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "iran-vehicles.html", "ford-cologne-end-of-car-production.html",
                 "tesla-emag-german-engineering-robots.html", "china-iran-rail-trade-routes.html"]
 
 # The cars hub is organised the way a reader thinks about a car, not the way the industry files it:
@@ -1480,7 +1480,7 @@ AUTO_CATS = [
     ("im", "خودروی وارداتی", "Imported",
      "سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید",
      "The three import routes, the conditions on each, and the world market they come from",
-     ["iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
+     ["rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
       "tesla-emag-german-engineering-robots.html"],
      [("china-iran-rail-trade-routes.html", "مسیرهای تجاری و ترانزیت", "Trade routes and transit")]),
     ("cl", "خودروی کلاسیک", "Classic",
