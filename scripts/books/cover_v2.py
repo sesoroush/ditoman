@@ -43,6 +43,25 @@ def make_linen():
     Image.fromarray(np.clip(arr, 0, 255).astype("uint8")).convert("RGB").filter(ImageFilter.GaussianBlur(0.8)).save(LINEN, quality=92)
 
 
+# the site's standard desk colours, one per book field
+DESK = {"red": "#E5383B", "orange": "#F5A100", "blue": "#2F6BFF", "green": "#1FA463", "violet": "#7B4DFF",
+        "teal": "#0B8F88", "brick": "#C44B27"}
+FIELD_DESK = {"crypto": "orange", "investing": "orange", "trade": "orange", "fintech": "violet", "philosophy": "violet",
+              "future": "violet", "economics": "teal", "science": "teal", "water": "teal", "development": "green",
+              "clean-energy": "green", "technology": "blue", "programming": "blue", "law": "blue",
+              "resources": "brick", "culture": "brick", "political-economy": "red"}
+
+
+def facts(meta):
+    """The most useful book-specific fact for the footer: the first stat that is not the year, the 10-lesson frame or the
+    reading time (those are the same for every book and say nothing)."""
+    for v, _en, label, *_ in meta.get("stats", []):
+        if any(w in label for w in ("سال انتشار", "چاپ اول", "نخست", "درس", "خلاصه")) or "دقیقه" in v or "درس" in v:
+            continue
+        return v, label
+    return None
+
+
 def e(s):
     return html.escape(str(s))
 
@@ -65,7 +84,9 @@ def page_html(slug, meta, book, cat):
     authors = " و ".join(a.strip() for a in (book["authors_fa"].replace("،", ",").split(",")))if book else c.get("author", "")
     hook = c.get("hook") or (c.get("bullets") or [c.get("teal", "")])[0]
     en = book["en"] if book else ""
-    mins = meta.get("read_min", 10)
+    accent = DESK[FIELD_DESK.get(book["cat"], "orange")] if book else DESK["orange"]
+    fact = facts(meta)
+    fact_html = f'<b>{e(fact[0])}</b><span>{e(fact[1])}</span>' if fact else ""
     t2 = f'<span class="w">{e(c["white"])}</span>' if c.get("white") else ""
     return f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>
 @font-face{{font-family:Y;src:url({F}/IRANYekanXFaNum-Regular.woff2);font-weight:400}}
@@ -86,16 +107,17 @@ body{{width:1600px;height:900px;overflow:hidden;background:#f6f4ee;font-family:Y
 .R{{position:absolute;left:720px;right:0;top:109px;height:686px;padding:0 52px 0 56px;direction:rtl}}
 .f1{{display:flex;justify-content:space-between;align-items:center;margin-top:44px;font-size:29px;font-weight:700;color:#525950}}
 .f1 b{{display:flex;align-items:center;gap:16px;font-weight:700}}
-.f1 b:after{{content:"";width:9px;height:32px;background:#e9b23e;order:2}}
+.f1 b:after{{content:"";width:9px;height:32px;background:{accent};order:2}}
 .f1 span{{font-weight:500;font-size:27px;color:#6b6a66}}
 .t{{margin-top:44px;font-size:130px;font-weight:900;line-height:1.14;letter-spacing:-.01em}}
 .t .w{{display:block}}
 .au{{margin-top:6px;font-size:40px;font-weight:800}}
 .hr{{margin:26px 0 24px;height:2px;background:#cfcdc6}}
 .hk{{font-size:39px;font-weight:500;line-height:1.55;color:#101313}}
-.foot{{position:absolute;left:0;right:0;bottom:0;height:105px;border-top:2px solid #101313;background:#f6f4ee;display:flex;align-items:center;justify-content:space-between;padding:0 54px;direction:rtl}}
-.foot .l{{font-size:32px;font-weight:800;display:flex;align-items:center;gap:18px}}
-.foot .l i{{width:9px;height:9px;border-radius:50%;background:#e9b23e;display:inline-block}}
+.foot{{position:absolute;left:0;right:0;bottom:10px;height:95px;border-top:2px solid #101313;background:#f6f4ee;display:flex;align-items:center;justify-content:space-between;padding:0 54px;direction:rtl}}
+.foot .l{{display:flex;align-items:baseline;gap:16px}}
+.foot .l b{{font-size:36px;font-weight:900}} .foot .l span{{font-size:28px;font-weight:500;color:#525950}}
+.stripe{{position:absolute;left:0;right:0;bottom:0;height:10px;background:{accent}}}
 .foot .e{{display:flex;align-items:center;gap:22px;direction:ltr}}
 .foot .e img{{width:62px;height:62px}}
 .foot .e em{{font-family:Pf;font-style:italic;font-size:34px;color:#525950}}
@@ -108,8 +130,8 @@ body{{width:1600px;height:900px;overflow:hidden;background:#f6f4ee;font-family:Y
  <div class="au">{e(authors)}</div><div class="hr"></div>
  <div class="hk">{e(hook)}</div>
 </div>
-<div class="foot"><div class="l">{fa(10)} درس <i></i> {fa(mins)} دقیقه مطالعه</div><div class="e"><img src="{DMARK}"><em>{e(en)}</em></div></div>
-</body></html>"""
+<div class="foot"><div class="l">{fact_html}</div><div class="e"><img src="{DMARK}"><em>{e(en)}</em></div></div>
+<div class="stripe"></div></body></html>"""
 
 
 def make(slug, out=None):
