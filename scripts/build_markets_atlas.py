@@ -417,7 +417,15 @@ def market_photo(market, lang, hero=False):
     identifier = market["id"]
     photo = market_photos().get(identifier)
     if not photo:
-        return ""
+        # a page without a sourced photo shows a Ditoman illustration, labelled as such (9 Dec 2026); cards stay text-only
+        drawn = f"img/markets-atlas/ill/{identifier.lower()}.webp"
+        if not hero or not (ROOT / drawn).is_file():
+            return ""
+        label = tr(lang, "طرح دیتومان؛ تصویر مستند نیست", "Ditoman illustration; not a documentary image")
+        return f'''<figure class="ma-photo ma-hero ma-drawn">
+    <img src="{drawn}" width="720" height="480" loading="eager" decoding="async" fetchpriority="high" alt="" />
+    <figcaption>{label}</figcaption>
+  </figure>'''
     filename = f"img/markets-atlas/{identifier.lower()}.webp"
     caption = photo.get("caption", {}).get(lang, "")
     description = caption or tr(lang, f"عکس {market_name(market, lang)}", f"Photo of {market_name(market, lang)}")
@@ -681,7 +689,8 @@ def detail(market, data, lang, heritage):
 </section>
 {related}
 '''
-    image = f"img/markets-atlas/{market['id'].lower()}.webp" if market["id"] in market_photos() else ""
+    image = (f"img/markets-atlas/{market['id'].lower()}.webp" if market["id"] in market_photos()
+             else f"img/markets-atlas/ill/{market['id'].lower()}.webp")
     return page(market["route_slug"], lang, title, description, body, market["id"], image)
 
 
