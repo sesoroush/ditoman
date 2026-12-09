@@ -1,11 +1,19 @@
 name: Daily market report
 
-# Started once per night at 20:00 Tehran by the "Ditoman nightly Instagram story" scheduled task
-# (it dispatches this workflow): fetch prices -> render the report image -> post it to Telegram
-# -> save image + data in the repo.
-# The GitHub cron was removed on 2026-11-05: it fired hours late and caused a second Telegram post every night.
-# Can also be started by editing market/trigger-report.txt.
+# Two reports a day (about 06:00 and 18:00 Tehran): fetch prices -> render the report image -> post it to
+# Telegram -> save image + data in the repo.
+# Started by the "Ditoman price report" scheduled task (dispatch) AND by GitHub's own cron below, so the
+# report no longer depends on Claude usage limits (it was missed on 6-9 Dec 2026 when every scheduled
+# task failed with "usage limit reached"). The cron was removed on 2026-11-05 because it fired late and
+# caused a second Telegram post; the gate job below fixes that: each slot (date + am/pm, Tehran time) is
+# posted to Telegram once, whoever starts the run first. A late cron run only posts inside its slot window
+# (05:00-10:59 and 17:00-21:59 Tehran). Can also be started by editing market/trigger-report.txt.
 on:
+  schedule:
+    - cron: "20 2 * * *"    # 05:50 Tehran, morning
+    - cron: "55 3 * * *"    # 07:25 Tehran, morning catch-up if the first run failed
+    - cron: "20 14 * * *"   # 17:50 Tehran, evening
+    - cron: "55 15 * * *"   # 19:25 Tehran, evening catch-up
   push:
     branches: [main]
     paths:
@@ -25,7 +33,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.slot.outputs.run }}
+      key: ${{ steps.slot.outputs.key }}
+      posted: ${{ steps.slot.outputs.posted }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: market/telegram-response.json
+          sparse-checkout-cone-mode: false
+      - id: slot
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          D="$(TZ=Asia/Tehran date +%F)"; H=$((10#$(TZ=Asia/Tehran date +%H)))
+          if [ "$H" -lt 12 ]; then S=am; else S=pm; fi
+          KEY="$D-$S"
+          POSTED=false
+          if [ -s market/telegram-response.json ] && jq -e --arg k "$KEY" 'select(.slot==$k and .telegram.ok==true)' market/telegram-response.json > /dev/null 2>&1; then POSTED=true; fi
+          RUN=true
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$POSTED" = "true" ]; then RUN=false
+            elif { [ "$H" -ge 5 ] && [ "$H" -le 10 ]; } || { [ "$H" -ge 17 ] && [ "$H" -le 21 ]; }; then RUN=true
+            else RUN=false; fi
+          fi
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"; echo "posted=$POSTED" >> "$GITHUB_OUTPUT"; echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "slot=$KEY posted=$POSTED run=$RUN event=$EVENT"
+
   report:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,8 +111,9 @@ jobs:
           if [ "$D" = "2026-11-25" ] && [ "$((10#$H))" -lt 12 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Skipping the Telegram photo this once"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Post to Telegram
-        if: steps.tgskip.outputs.skip != 'true'
+        if: steps.tgskip.outputs.skip != 'true' && needs.gate.outputs.posted != 'true'
         env:
+          SLOT_KEY: ${{ needs.gate.outputs.key }}
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
         run: |
@@ -87,7 +128,7 @@ jobs:
             --form-string "caption=$(cat market/caption.txt)" > resp.json 2> curl-err.txt
           CODE=$?
           set -e
-          { echo "{\"curl_exit\": $CODE, \"png\": \"$PNG\", \"curl_err\": $(jq -Rs . < curl-err.txt), \"telegram\": $( [ -s resp.json ] && jq '{ok, error_code, description, message_id: .result.message_id}' resp.json || echo null )}"; } > market/telegram-response.json
+          { echo "{\"slot\": \"$SLOT_KEY\", \"curl_exit\": $CODE, \"png\": \"$PNG\", \"curl_err\": $(jq -Rs . < curl-err.txt), \"telegram\": $( [ -s resp.json ] && jq '{ok, error_code, description, message_id: .result.message_id}' resp.json || echo null )}"; } > market/telegram-response.json
           cat market/telegram-response.json
           git add market/telegram-response.json
           git commit -m "Telegram response $(date -u +%Y-%m-%dT%H:%MZ)" || true
