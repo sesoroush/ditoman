@@ -154,7 +154,8 @@ def site_card(s, ph):
     thumbs = ""
     if len(ph) > 1:
         thumbs = '<div class="un-thumbs">' + "".join(
-            f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-src="{e(p[0])}" '
+            f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{e(s["fa"])}، عکس {fa_digits(i + 1)}" '
+            f'data-en-label="{e(s["en"])}, photo {i + 1}" data-src="{e(p[0])}" '
             f'data-credit="{e("Photo: " + p[1] + " · <a href=\"" + p[2] + "\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>")}">'
             f'<img src="{e(p[0])}" alt="" loading="lazy" /></button>' for i, p in enumerate(ph)) + "</div>"
     year = t({"fa": fa_digits(s["year"]), "en": str(s["year"])})

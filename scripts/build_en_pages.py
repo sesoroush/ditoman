@@ -184,6 +184,24 @@ except FileNotFoundError:
     STATIC_SKIP = set()
 
 
+# Pages whose English twin has a hand-written English body (scripts/en_handwritten.json). The twin is still rebuilt
+# from the Persian page for its head, header, menu and footer, but its <main> keeps the English written for it.
+# Without this, each run replaced those bodies with the Persian text (who-owns-the-news, fact-check, account; Dec 2026).
+try:
+    HANDWRITTEN = set(json.loads((ROOT / "scripts" / "en_handwritten.json").read_text(encoding="utf-8")))
+except FileNotFoundError:
+    HANDWRITTEN = set()
+MAIN = re.compile(r"<main\b.*?</main>", re.S)
+
+
+def keep_main(new, old):
+    """new with its <main> element replaced by the one in old (both must have exactly one)."""
+    a, b = MAIN.findall(new), MAIN.findall(old)
+    if len(a) != 1 or len(b) != 1:
+        return new
+    return new.replace(a[0], b[0], 1)
+
+
 class _AllBut:
     def __contains__(self, name):
         return name not in STATIC_SKIP
@@ -458,6 +476,8 @@ def main():
             p.write_text(new, encoding="utf-8")
         en = make_en(new, p.name, names)
         target = ROOT / en_name(p.name)
+        if p.name in HANDWRITTEN and target.exists():
+            en = keep_main(en, target.read_text(encoding="utf-8"))
         if not target.exists() or target.read_text(encoding="utf-8") != en:
             target.write_text(en, encoding="utf-8")
     print(f"{len(pages)} pages, {len(pages)} English twins")
