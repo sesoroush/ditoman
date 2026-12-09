@@ -1,19 +1,19 @@
 name: Daily market report
 
-# Two reports a day (about 06:00 and 18:00 Tehran): fetch prices -> render the report image -> post it to
+# Two reports a day (12:00 and 20:00 Tehran, from 9 Dec 2026: the Iranian open-market rates are published by about 11:30): fetch prices -> render the report image -> post it to
 # Telegram -> save image + data in the repo.
 # Started by the "Ditoman price report" scheduled task (dispatch) AND by GitHub's own cron below, so the
 # report no longer depends on Claude usage limits (it was missed on 6-9 Dec 2026 when every scheduled
 # task failed with "usage limit reached"). The cron was removed on 2026-11-05 because it fired late and
 # caused a second Telegram post; the gate job below fixes that: each slot (date + am/pm, Tehran time) is
 # posted to Telegram once, whoever starts the run first. A late cron run only posts inside its slot window
-# (05:00-10:59 and 17:00-21:59 Tehran). Can also be started by editing market/trigger-report.txt.
+# (12:00-15:59 and 20:00-23:59 Tehran). Can also be started by editing market/trigger-report.txt.
 on:
   schedule:
-    - cron: "20 2 * * *"    # 05:50 Tehran, morning
-    - cron: "55 3 * * *"    # 07:25 Tehran, morning catch-up if the first run failed
-    - cron: "20 14 * * *"   # 17:50 Tehran, evening
-    - cron: "55 15 * * *"   # 19:25 Tehran, evening catch-up
+    - cron: "35 8 * * *"    # 12:05 Tehran, midday
+    - cron: "35 9 * * *"    # 13:05 Tehran, midday catch-up if the first run failed
+    - cron: "35 16 * * *"   # 20:05 Tehran, evening
+    - cron: "35 17 * * *"   # 21:05 Tehran, evening catch-up
   push:
     branches: [main]
     paths:
@@ -50,14 +50,14 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           D="$(TZ=Asia/Tehran date +%F)"; H=$((10#$(TZ=Asia/Tehran date +%H)))
-          if [ "$H" -lt 12 ]; then S=am; else S=pm; fi
+          if [ "$H" -lt 16 ]; then S=am; else S=pm; fi
           KEY="$D-$S"
           POSTED=false
           if [ -s market/telegram-response.json ] && jq -e --arg k "$KEY" 'select(.slot==$k and .telegram.ok==true)' market/telegram-response.json > /dev/null 2>&1; then POSTED=true; fi
           RUN=true
           if [ "$EVENT" = "schedule" ]; then
             if [ "$POSTED" = "true" ]; then RUN=false
-            elif { [ "$H" -ge 5 ] && [ "$H" -le 10 ]; } || { [ "$H" -ge 17 ] && [ "$H" -le 21 ]; }; then RUN=true
+            elif { [ "$H" -ge 12 ] && [ "$H" -le 15 ]; } || { [ "$H" -ge 20 ] && [ "$H" -le 23 ]; }; then RUN=true
             else RUN=false; fi
           fi
           echo "key=$KEY" >> "$GITHUB_OUTPUT"; echo "posted=$POSTED" >> "$GITHUB_OUTPUT"; echo "run=$RUN" >> "$GITHUB_OUTPUT"

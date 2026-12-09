@@ -29,7 +29,7 @@ def chg(pct, fa=False):
     if fa: return f'<span class="chg {cls} fa" dir="ltr">{arrow} {n.replace(".", "٫").translate(FA_DIG)}٪</span>'
     return f'<span class="chg {cls}" dir="ltr">{arrow} {n}%</span>'
 
-def render(data, out_png, theme="ft", sample=False):
+def render_legacy(data, out_png, theme="ft", sample=False):
     T = THEMES[theme]
     d = datetime.date.fromisoformat(data["date"])
     jy, jm, jd = g2j(d.year, d.month, d.day)
@@ -201,6 +201,8 @@ def from_latest(path):
         {"en":"Corn · CBOT","fa":"ذرت","value":g["corn"]["value"]/100/0.0254012,"dp":1,"unit_pre":"$","chg":g["corn"]["chg"]},
         {"en":"Soybeans · CBOT","fa":"سویا","value":g["soybeans"]["value"]/100/0.0272155,"dp":1,"unit_pre":"$","chg":g["soybeans"]["chg"]}],
       "forex": [{"en":k,"value":v["value"],"dp":2 if k in ("USD/JPY","USD/TRY") else 4,"chg":v["chg"]} for k,v in f.items()],
+      "src_markets": "شبکهٔ اطلاع‌رسانی طلا و ارز و یاهو فاینانس",
+      "iran_updated": "نرخ " + i["usd"].get("updated", ""),
       "sources": "Sources: Yahoo Finance (global, COMEX metals, CBOT grains, forex) · LME zinc via " + (g.get("zinc",{}).get("source","n/a").split(" ")[0]) + " · TGJU (Iran open market) · " + L["fetched_utc"][:16].replace("T"," ") + " UTC",
     }
 
@@ -222,7 +224,7 @@ def caption(data, L):
         return f' ({"▲" if c > 0 else "▼"} {abs(c):.2f}'.replace(".", "٫").translate(FA_NUM) + '٪)'
     def toman(x): return f'{x["value"]:,.0f}'.translate(FA_NUM)
     lines = [
-        "📊 قیمت‌های صبح | دیتومان" if data.get("slot") == "morning" else "📊 قیمت‌های امشب | دیتومان",
+        "📊 قیمت‌های ظهر | دیتومان" if data.get("slot") == "morning" else "📊 قیمت‌های امشب | دیتومان",
         fa_date,
         "",
         f'💵 دلار آزاد: {toman(i["دلار آزاد"])} تومان{ch(i["دلار آزاد"])}',
@@ -285,12 +287,19 @@ if __name__ == "__main__":
     day = t.date() - datetime.timedelta(days=1) if t.hour < 4 else t.date()   # after midnight still counts as "tonight"
     data["date"] = day.isoformat()
     data["time_fa"] = f"{t:%H:%M}".translate(FA_NUM) + " تهران"
-    data["slot"] = "morning" if 4 <= t.hour < 14 else "evening"   # 06:00 report = morning, 18:00 = tonight
+    data["slot"] = "morning" if 4 <= t.hour < 16 else "evening"   # 12:00 report = midday edition, 20:00 = tonight
+    data["fa_date"] = f"{FA_DAYS[day.weekday()]} {str(g2j(day.year, day.month, day.day)[2]).translate(FA_DIG)} {FA_MONTHS[g2j(day.year, day.month, day.day)[1]-1]} {str(g2j(day.year, day.month, day.day)[0]).translate(FA_DIG)}"
+    data["time_fa"] = f"{t:%H:%M}".translate(FA_DIG) + " به وقت تهران"
+    data["title_fa"] = "بازار ظهر" if data["slot"] == "morning" else "بازار شب"
+    data["title_en"] = "Midday markets" if data["slot"] == "morning" else "Evening markets"
     out = ROOT / "market" / "reports" / f"{day.isoformat()}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    fit = render(data, out, theme="ft")
-    if fit[0] > fit[1]:
-        print(f"WARNING: content overlaps footer {fit}", file=sys.stderr)
+    import layout
+    st = json.loads((ROOT / "market" / "staples.json").read_text(encoding="utf-8"))
+    st["show"] = bool(st.get("verified"))
+    data["staples"] = st
+    data["src_food"] = st["src_food"]
+    layout.render(data, out)
     (ROOT / "market" / "caption.txt").write_text(caption(data, L), encoding="utf-8")
     hist = ROOT / "market" / "history" / f"{day.isoformat()}.json"
     hist.parent.mkdir(parents=True, exist_ok=True)
