@@ -60,15 +60,29 @@ def render(data, out_png, sample=False):
         ir, fr = S["rice_iran"], S["rice_foreign"]
         diff = (ir - fr) * 5 / 1e6
         diff_t = f"{diff:.2f}".replace(".", "/").translate(FA)
+        M = S.get("market") or {}
+        def rng(lo, hi, mill=False):
+            if mill:
+                f = lambda v: f"{v / 1e6:.2f}".replace(".", "/").translate(FA)
+                return f"{f(lo)}–{f(hi)} میلیون"
+            g = lambda v: str(round(v / 1000)).translate(FA)
+            return f"{g(lo)}–{g(hi)} هزار"
+        row2 = ""
+        if M:
+            row2 = f'''
+ <div class="trio t2"><div><b>تخم‌مرغ<small>شانه ۳۰ عددی</small></b><i>{rng(M["egg_tray_low"], M["egg_tray_high"])}</i></div>
+ <div><b>چای ایرانی<small>بسته ۴۵۰ گرمی</small></b><i>{rng(M["tea_iran_low"], M["tea_iran_high"])}</i></div>
+ <div><b>چای خارجی<small>بسته ۵۰۰ گرمی</small></b><i>{rng(M["tea_foreign_low"], M["tea_foreign_high"], True)}</i></div></div>
+ <p class="note2">{M["label"]}</p>'''
         basket = f'''
 <section class="blk b2"><div class="bh"><h2>سبد خرید خانوار</h2><span class="sub">میانگین ماهانه<i class="sep"></i>{S["period"]}</span></div>
- <div class="sub2">مناطق شهری ایران<i class="sep"></i>قیمت تقریبی هر کیلو به تومان</div>
+ <div class="sub2">مناطق شهری ایران<i class="sep"></i>قیمت تقریبی به تومان، هر کیلو مگر واحد دیگری نوشته شده باشد</div>
  <div class="rice"><div class="rc ir"><b>برنج ایرانی درجه‌یک</b><i>{fa_int(ir)}</i><u></u></div>
  <div class="rc fo"><b>برنج خارجی درجه‌یک</b><i>{fa_int(fr)}</i><u></u></div></div>
  <p class="note">برای ۵ کیلو، برنج ایرانی حدود {diff_t} میلیون تومان بیشتر هزینه دارد.</p>
- <div class="trio"><div><b>مرغ</b><i>{fa_int(S["chicken"])}</i></div>
- <div><b>تخم‌مرغ</b><i>{fa_int(S["eggs"])}</i></div>
- <div><b>گوشت گوسفندی</b><i>{fa_int(S["lamb"])}</i></div></div></section>'''
+ <div class="trio"><div><b>مرغ<small>هر کیلو</small></b><i>{fa_int(S["chicken"])}</i></div>
+ <div><b>تخم‌مرغ<small>هر کیلو</small></b><i>{fa_int(S["eggs"])}</i></div>
+ <div><b>گوشت گوسفندی<small>هر کیلو</small></b><i>{fa_int(S["lamb"])}</i></div></div>{row2}</section>'''
 
     css = f'''{fonts}
 @font-face{{font-family:Pf;font-weight:400 900;src:url(data:font/ttf;base64,{b64(FONTS / "PlayfairDisplay.ttf")})}}
@@ -86,7 +100,7 @@ main{{padding:0 40px}}
 .title h1{{font-size:64px;font-weight:900;line-height:1.1}}
 .title em{{font-family:Pf,serif;font-style:italic;font-size:42px;color:#525950;direction:ltr;font-weight:400}}
 .blk{{border-bottom:3px solid #101313;position:relative;overflow:hidden}}
-.b1{{height:422px}} .b2{{height:483px}} .b3{{height:462px}} .b4{{height:205px}} .b5{{height:262px}}
+.b1{{height:422px}} .b2{{height:auto;padding-bottom:6px;border-bottom:3px solid #101313}} .b3{{height:462px}} .b4{{height:205px}} .b5{{height:262px}}
 .bh{{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}}
 .bh h2{{font-size:46px;font-weight:900;line-height:1.2}}
 .sub{{font-size:26px;color:#525950;font-weight:500}}
@@ -111,9 +125,9 @@ main{{padding:0 40px}}
 .rc u{{display:block;height:6px;margin-top:6px}}
 .rc.ir u{{background:#2f6bff}} .rc.fo u{{background:linear-gradient(to left,#636e66 0,#636e66 57%,#c7cbbe 57%,#c7cbbe 100%)}}
 .note{{font-size:31px;font-weight:700;color:#213d76;margin:12px 0 6px;text-align:right}}
-.trio{{display:grid;grid-template-columns:repeat(3,1fr);height:92px}}
+.trio{{display:grid;grid-template-columns:repeat(3,1fr);height:auto;padding:6px 0 8px}}
 .trio div{{padding:0 20px;border-left:1px solid #cfcdc6}} .trio div:last-child{{border-left:0}}
-.trio b{{display:block;font-size:33px;font-weight:800;line-height:1.4}} .trio i{{display:block;font-style:normal;font-size:46px;font-weight:900;line-height:1.1}}
+.trio b{{display:block;font-size:33px;font-weight:800;line-height:1.25;white-space:nowrap}} .trio small{{display:block;font-size:23px;font-weight:500;color:#525950;line-height:1.25;white-space:nowrap}} .trio.t2{{margin-top:6px;border-top:1px solid #cfcdc6;padding-top:6px}} .trio.t2 i{{font-size:35px;white-space:nowrap}} .note2{{font-size:22px;color:#525950;margin:4px 0 10px;text-align:right;line-height:1.5}} .trio i{{display:block;font-style:normal;font-size:46px;font-weight:900;line-height:1.1}}
 .gl{{margin-top:14px}}
 .gr{{display:grid;grid-template-columns:365px 225px 240px 150px;height:50px;align-items:center;border-bottom:1px solid #cfcdc6}}
 .gr:last-child{{border-bottom:0}}
@@ -158,11 +172,11 @@ main{{padding:0 40px}}
 <section class="blk b1"><div class="bh"><h2>ارز و طلای ایران</h2><span class="sub">تومان{SEP}{data["iran_updated"]}</span></div>
 <div class="iran">{ucol([("دلار آزاد", "هر دلار"), ("یورو", "هر یورو"), ("درهم امارات", "هر درهم")])}
 {ucol([("طلای ۱۸ عیار · گرمی", "هر گرم"), ("سکه امامی", "هر قطعه"), ("یوان چین", "هر یوان")])}</div></section>
-{basket}
 <section class="blk b3"><div class="bh"><h2>بازار جهانی</h2><span class="sub">دلار آمریکا</span></div><div class="gl">{gh}</div></section>
+<section class="blk b5"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
 <section class="blk b4"><div class="bh"><h2>غلات و دانه‌های روغنی</h2><span class="sub">بورس شیکاگو{SEP}دلار برای هر تن</span></div>
 <div class="cmg">{cmh}</div></section>
-<section class="blk b5" style="border-bottom:3px solid #101313"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
+{basket}
 </main>
 <footer class="foot"><img src="data:image/png;base64,{dmark}" alt="D"><span class="url">ditoman.com/prices.html</span>
 <div class="src"><span class="l1"><b>بازارها:</b> {data["src_markets"]}</span><br>{data["src_food"]}</div></footer>
