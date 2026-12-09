@@ -55,6 +55,15 @@ def first_date(path):
     return out.splitlines()[-1] if out else ""
 
 
+def _full_history():
+    """A shallow clone sees every page as 'added' at its oldest commit, which stamped 2026-12-07 as the publication date of
+    ~1000 pages (9 Dec 2026). Deepen the history first; if that is impossible, stop instead of writing wrong dates."""
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        git("fetch", "--unshallow", "--quiet")
+        if git("rev-parse", "--is-shallow-repository") == "true":
+            raise SystemExit("build_seo: shallow git clone - refusing to compute publication dates. Run: git fetch --unshallow")
+
+
 _ADDED = None
 
 
@@ -63,6 +72,7 @@ def first_time(path):
     (4 Dec 2026: datePublished and the news sitemap carried only the day)."""
     global _ADDED
     if _ADDED is None:
+        _full_history()
         _ADDED = {}
         out = git("log", "--diff-filter=A", "--name-only", "--format=@%cI", "--", "*.html")
         when = ""
@@ -86,6 +96,7 @@ def _edit_map():
     count as an edit of each page (3 Dec 2026: lastmod and dateModified had become "today" for every page)."""
     global _EDITS
     if _EDITS is None:
+        _full_history()
         _EDITS = {}
         out = git("log", "--format=@@%cs|%an", "--name-only", "--no-renames")
         for chunk in out.split("@@")[1:]:
