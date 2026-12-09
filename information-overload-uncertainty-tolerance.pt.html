@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Por que saber mais nem sempre traz tranquilidade | Ditoman</title>
+<meta name="description" content="Um estudo de trinta e um anos, quatro tipos de informação e uma habilidade que se pode treinar" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/information-overload-uncertainty-tolerance.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/information-overload-uncertainty-tolerance.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/information-overload-uncertainty-tolerance.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/information-overload-uncertainty-tolerance.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/information-overload-uncertainty-tolerance.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/information-overload-uncertainty-tolerance.ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/information-overload-uncertainty-tolerance.html" />
+  <!-- hreflang:end -->
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/information-overload-uncertainty-tolerance.pt.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="pt_PT" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Por que saber mais nem sempre traz tranquilidade | Ditoman" />
+<meta property="og:description" content="Um estudo de trinta e um anos, quatro tipos de informação e uma habilidade que se pode treinar" />
+<meta property="og:url" content="https://ditoman.com/information-overload-uncertainty-tolerance.pt.html" />
+<meta property="og:image" content="https://ditoman.com/social/information-overload-uncertainty-tolerance/en-card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="Por que saber mais nem sempre traz tranquilidade | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Por que saber mais nem sempre traz tranquilidade | Ditoman" />
+<meta name="twitter:description" content="Um estudo de trinta e um anos, quatro tipos de informação e uma habilidade que se pode treinar" />
+<meta name="twitter:image" content="https://ditoman.com/social/information-overload-uncertainty-tolerance/en-card.webp" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/information-overload-uncertainty-tolerance.pt.html#article",
+   "mainEntityOfPage": "https://ditoman.com/information-overload-uncertainty-tolerance.pt.html",
+   "headline": "Por que saber mais nem sempre traz tranquilidade",
+   "description": "Um estudo de trinta e um anos, quatro tipos de informação e uma habilidade que se pode treinar",
+   "image": "https://ditoman.com/social/information-overload-uncertainty-tolerance/en-card.webp",
+   "inLanguage": "pt",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   },
+   "datePublished": "2026-12-07T08:26:15Z",
+   "dateModified": "2026-12-07T08:26:15Z",
+   "keywords": "Science and research, Health and medicine, United States"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Por que saber mais nem sempre traz tranquilidade",
+     "item": "https://ditoman.com/information-overload-uncertainty-tolerance.pt.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.pt.html" aria-label="Ditoman"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">Mais recentes</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">Economia e Mercados</span></a>
+        <a href="automotive.en.html"><span class="i-en" lang="en">Automóveis</span></a>
+        <a href="technology.en.html"><span class="i-en" lang="en">Ciência e Tecnologia</span></a>
+        <a href="iran.pt.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Luzes acesas</span></a>
+        <a href="learn.pt.html" class="active"><span class="i-en" lang="en">Aprender</span></a>
+        <a href="navigator.en.html"><span class="i-en" lang="en">Guias</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Abrir menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-en" lang="en">Todas as secções</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Secções</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Mais recentes</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Economia e Mercados</span></span></a><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Automóveis</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Ciência e Tecnologia</span></span></a><a class="menu-tile" href="iran.pt.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Luzes acesas</span></span></a><a class="menu-tile" href="learn.pt.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Aprender</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Guias</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Mais secções</span></p><div class="menu-grid"><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Biblioteca</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Arte e cultura</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Saúde e medicina</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Dados e ferramentas</span></p><div class="menu-grid"><a class="menu-tile" href="prices.pt.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Preços</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Calendário dos mercados</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Resumo da imprensa</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Banco de empresas</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Guia de licenças</span></span></a><a class="menu-tile" href="fact-check.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Verificação de factos</span></span></a><a class="menu-tile" href="account.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Associação</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Aprendizagem</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.pt.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Aprender e ganhar</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.pt.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Token TMN</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Sobre</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Política editorial</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Contacto</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-en" lang="en">Canais</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="pt" src="social/information-overload-uncertainty-tolerance/en-card.webp" srcset="social/information-overload-uncertainty-tolerance/en-card.webp 900w, social/information-overload-uncertainty-tolerance/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Por que saber mais nem sempre traz tranquilidade" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="pt">Aprender · Alfabetização midiática</span></div>
+<!--/h1-->
+<h1 lang="pt">Por que saber mais nem sempre traz tranquilidade</h1>
+
+<p class="subtitle" lang="pt">Um estudo de trinta e um anos, quatro tipos de informação e uma habilidade que se pode treinar</p>
+<div class="stats">
+<div class="stat"><b lang="pt">137 estudos</b><span lang="pt">reunidos na metanálise do JAMA Psychiatry, publicada em 18 de novembro de 2026</span></div>
+<div class="stat"><b lang="pt">37,298</b><span lang="pt">Universitários dos EUA e do Canadá, 1992 a 2023</span></div>
+<div class="stat"><b lang="pt">3×</b><span lang="pt">mais rápido depois de 2012: de 0,02 para 0,06 DP por ano</span></div>
+<div class="stat"><b lang="pt">Zero</b><span lang="pt">novos diagnósticos aqui; isto é um traço, não uma doença</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">Persa</button><button class="lang-button" onclick="showLanguage('en')">Inglês</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>Nenhuma geração teve tanto acesso à informação. Um novo artigo no JAMA Psychiatry mostra que, em pelo menos uma população, a capacidade de conviver com o não saber diminuiu nesses mesmos anos. Eis o que o estudo disse, o que não disse e o que isso significa para quem confere preços e manchetes todos os dias.</blockquote>
+<h2 data-sh>Em resumo</h2>
+<ul>
+<li>Publicado em 18 de novembro de 2026 no JAMA Psychiatry: uma metanálise de 137 estudos e 37.298 universitários dos EUA e do Canadá, de 1992 a 2023</li>
+</ul>
+<ul>
+<li>A intolerância à incerteza aumentou no período e quase triplicou o ritmo de aumento depois de 2012: de 0,02 para 0,06 desvio padrão por ano</li>
+</ul>
+<ul>
+<li>Esse número não é uma taxa de prevalência de ansiedade. É um traço psicológico, não uma doença</li>
+</ul>
+<ul>
+<li>O estudo não acompanhou as mesmas pessoas ao longo do tempo; compara coortes sucessivas de estudantes</li>
+</ul>
+<ul>
+<li>A explicação do smartphone é uma hipótese, não um achado. Os próprios autores dizem isso</li>
+</ul>
+<ul>
+<li>A amostra é de universitários norte-americanos, então generalizar para todos não é respaldado</li>
+</ul>
+<h2 data-sh><span class="check-number">1.</span> O que o estudo disse e o que não disse</h2>
+<p>Uma equipe da Universidade de Boston e da Columbia examinou cerca de trezentos artigos e chegou a 137 estudos que usaram o mesmo instrumento padrão: a Escala de Intolerância à Incerteza, em sua versão de 27 ou de 12 itens.</p>
+<p>O resultado em uma linha: as pontuações entre universitários norte-americanos subiram de forma constante de 1992 a 2023.</p>
+<div class="tw"><table><tr><th>Período</th><th>Ritmo de aumento</th></tr><tr><td>1992 a 2023, período completo</td><td>0,04 desvio padrão por ano</td></tr><tr><td>1992 a 2011</td><td>0,02 desvio padrão por ano</td></tr><tr><td>2012 a 2023</td><td>0,06 desvio padrão por ano</td></tr></table></div>
+<p>Assim, a inclinação depois de 2012 é cerca de três vezes a anterior. Na forma longa da escala, que vai de 27 a 135, isso dá cerca de 0,66 ponto por ano.</p>
+<p>Agora as três coisas que o artigo não disse e que se perdem nos recontos.</p>
+<p>Primeiro, isto não é um número de prevalência de ansiedade. Katherine Keyes, a autora sênior, disse claramente que a intolerância à incerteza “não é, por si só, um desfecho de saúde nem uma causa raiz de doença”, mas um processo intermediário. Transformar isso em manchete sobre ansiedade triplicando é uma distorção.</p>
+<p>Segundo, o estudo não acompanhou um mesmo grupo de pessoas por trinta anos. Ele reúne estudos de coortes diferentes. Portanto, diz que a população estudantil de hoje difere da de trinta anos atrás, não que um indivíduo se torna menos tolerante ao longo da vida.</p>
+<p>Terceiro, os próprios números são instrutivos. O comunicado de imprensa desta pesquisa dá 138 estudos e 35.296 participantes, enquanto o resumo do artigo revisado por pares dá 137 e 37.298. Usamos os números do artigo. Essa pequena diferença é, por si só, uma lição de alfabetização midiática: um comunicado de imprensa e um artigo de periódico são dois documentos diferentes.</p>
+<h2 data-sh><span class="check-number">2.</span> O que significa intolerância à incerteza</h2>
+<p>Na psicologia, intolerância à incerteza significa dificuldade de lidar com uma situação cujo resultado é desconhecido.</p>
+<p>Não é medo de um mau resultado. É medo de não saber.</p>
+<p>A distinção é sutil e importa. Quem teme um mau resultado se acalma com boas notícias. Quem sofre por não saber não se acalma nem com boas notícias, porque sempre há a próxima manchete.</p>
+<p>No dia a dia, isso parece familiar:</p>
+<ul>
+<li>Olhar o preço dez vezes por dia sem nenhuma operação em vista</li>
+</ul>
+<ul>
+<li>Adiar uma decisão até que as coisas “fiquem mais claras”</li>
+</ul>
+<ul>
+<li>Ler dez análises contraditórias e se sentir menos tranquilo, não mais</li>
+</ul>
+<p>Preocupar-se com o futuro é normal. O problema começa quando a necessidade de saber todas as respostas impede de decidir.</p>
+<h2 data-sh><span class="check-number">3.</span> Por que 2012?</h2>
+<p>Esta é a pergunta que todos querem ver respondida, e não há resposta definitiva.</p>
+<p>A inflexão de 2012 coincide com os smartphones e as redes sociais se tornarem quase universais entre os jovens. É tentador chamar um de causa do outro. Mas Jeroen van Baar, um dos autores do artigo, diz que a hipótese precisa de mais investigação.</p>
+<p>A lógica é esta: quando a resposta a qualquer pergunta está disponível na hora, o músculo que espera fica sem uso. O celular o isola dos momentos de não saber, e quem nunca pratica o não saber fica mais frágil diante dele.</p>
+<p>Mark Freeston, psicólogo da Universidade de Newcastle que não participou do estudo, expressa a mesma ideia de outro modo: as pessoas passaram a ter acesso a mais informação e a confiar menos na própria experiência.</p>
+<p>E uma frase dele que resume tudo: não dá para sair da incerteza com informação.</p>
+<p>Mas sejamos precisos. Isso são conjecturas. Há outros fatores em jogo também, da pressão econômica e das perspectivas de emprego à maior consciência sobre a saúde mental.</p>
+<h2 data-sh><span class="check-number">4.</span> Os quatro tipos de informação que consumimos</h2>
+<p>Em entrevista à TIME, Freeston divide a informação cotidiana em quatro categorias. Isso não é uma conclusão do estudo; é um referencial que ele mesmo propõe. É um referencial útil.</p>
+<div class="tw"><table><tr><th>Categoria</th><th>O que é</th><th>O que faz</th></tr><tr><td>Necessários</td><td>O que você precisa hoje: um horário de voo, uma data de pagamento, um prazo de contrato</td><td>Realmente reduz a incerteza</td></tr><tr><td>Contexto</td><td>Análises de economia, tecnologia e política</td><td>Deixa você mais bem informado e menos seguro ao mesmo tempo; nas palavras dele, isso tem um custo</td></tr><tr><td>Ganchos</td><td>Manchetes alarmantes, previsões infladas, caça-cliques</td><td>Serve ao produtor, não a você</td></tr><tr><td>Rebalanceamento</td><td>Notícias próximas da vida real, do trabalho, do aprendizado e das pessoas ao seu redor</td><td>Devolve o chão sob os seus pés</td></tr></table></div>
+<p>O mais surpreendente é o segundo. Em geral, supomos que ler mais análises nos deixa mais certos. Freeston diz que o oposto pode acontecer: você pode se sentir mais informado e menos certo. Ele não trata isso como defeito da informação, apenas como um custo que vale saber que você está pagando.</p>
+<h2 data-sh><span class="check-number">5.</span> O que isso significa para quem acompanha um mercado</h2>
+<p>É aqui que a psicologia se conecta com a educação financeira.</p>
+<p>Nos mercados, nenhum volume de informação leva a incerteza a zero. O preço de amanhã depende de coisas que ainda não aconteceram. Você pode ler gráficos e análises por horas e ainda assim não decidir, e esse é exatamente o padrão: mais informação não produz uma decisão melhor, e sim um atraso maior.</p>
+<p>Quem cai nisso tende a cometer dois erros opostos. Ou espera pela certeza até a oportunidade passar, ou, exausto de não saber, decide de repente e sem plano.</p>
+<p>A saída não é mais informação. É um plano: saber de antemão o que você faz em quais condições, quanto risco aceita e onde para. Um plano não elimina a incerteza. Ele elimina a necessidade de encontrar certeza antes de poder agir.</p>
+<h2 data-sh>Sete hábitos</h2>
+<p>1. Dê às notícias um horário fixo, não o dia inteiro.</p>
+<p>2. Antes de ler, pergunte que decisão real isso ajuda a tomar.</p>
+<p>3. Mantenha uma linha entre fato, análise e previsão. São três coisas diferentes.</p>
+<p>4. Gaste sua energia onde você realmente pode ter algum efeito.</p>
+<p>5. Pratique pequenas decisões com informação incompleta. A tolerância é um músculo.</p>
+<p>6. Mantenha vários cenários para o futuro em vez de uma única previsão.</p>
+<p>7. Reserve parte do dia para aprender, se exercitar e conviver com pessoas de verdade.</p>
+<p>E se a preocupação persistente está atrapalhando a vida diária, isso é uma questão médica, e nenhuma lista substitui um profissional de saúde mental.</p>
+<h2 data-sh>Quando o consumo em 2027... </h2>
+<p>Dois pontos.</p>
+<p>Primeiro, sobre esta própria história. A grande tentação foi transformar uma medida psicológica em uma catástrofe geracional: “a ansiedade dos jovens triplicou”. O estudo não diz isso. O que triplicou foi a inclinação do aumento de um traço, em uma população, em um questionário. Saber enxergar essa diferença é justamente a alfabetização midiática de que o texto trata.</p>
+<p>Segundo, sobre nós. Uma publicação que produz dez manchetes urgentes por dia está, na prática, enfraquecendo esse mesmo músculo. Se esta reportagem nos deixa uma única instrução, é esta: menos itens, checados com mais cuidado, e uma distância saudável de quem vende certeza.</p>
+<p>Não precisamos saber tudo para decidir bem.</p>
+<h2 data-sh>Nota editorial</h2>
+<p>Os números do estudo são citados do resumo do artigo revisado por pares no JAMA Psychiatry, publicado em 18 de novembro de 2026. O comunicado de imprensa da mesma pesquisa traz números ligeiramente diferentes, indicados no texto.</p>
+<p>O referencial de quatro categorias e as falas citadas de Mark Freeston vêm da reportagem da TIME de 25 de novembro de 2026. Freeston não participou do estudo e ofereceu sua opinião como conjectura.</p>
+<p>A hipótese do smartphone é apresentada aqui como hipótese, porque os próprios pesquisadores não a tratam como estabelecida.</p>
+<p>A população do estudo é de universitários dos EUA e do Canadá, e generalizar seus resultados para outras populações não é respaldado por este artigo.</p>
+<p>A seção sobre tomada de decisão nos mercados é análise da Ditoman e não faz parte dos achados do estudo.</p>
+<p>As imagens são ilustrações conceituais, não fotografias documentais da pesquisa.</p>
+<p>Esta é uma reportagem e uma análise, não aconselhamento médico nem recomendação de investimento.</p>
+<h2 data-sh>Leia mais</h2><ul><li><a href="learn-to-think-10-skills-10-books.en.html">Dez habilidades de pensamento em dez livros</a></li><li><a href="cobra-effect-when-solutions-become-the-problem.en.html">O efeito cobra</a></li><li><a href="discipline-first-condition-of-progress.en.html">Disciplina, a primeira condição do progresso</a></li><li><a href="universities-in-the-age-of-ai.pt.html">O futuro das universidades na era da IA</a></li></ul>
+<h2 data-sh>Fontes</h2><ul class="sources"><li><a href="https://jamanetwork.com/journals/jamapsychiatry/article-abstract/2856463" target="_blank" rel="noopener">JAMA Psychiatry: Intolerância à incerteza entre jovens adultos universitários dos EUA e do Canadá, 1992-2023 (18 de novembro de 2026)</a></li><li><a href="https://time.com/article/2026/11/25/people-getting-worse-at-handling-uncertainty/" target="_blank" rel="noopener">TIME: As pessoas estão ficando piores em lidar com a incerteza (25 de novembro de 2026)</a></li><li><a href="https://www.eurekalert.org/news-releases/1152163" target="_blank" rel="noopener">EurekAlert: aumento acentuado de um importante fator de risco psicológico pode ajudar a explicar a ansiedade crescente entre jovens adultos</a></li><li><a href="https://medicalxpress.com/news/2026-11-sharp-key-psychological-factor-anxiety.html" target="_blank" rel="noopener">Medical Xpress: aumento acentuado de um fator de risco psicológico importante</a></li><li><a href="https://www.news-medical.net/news/20261119/Rising-intolerance-of-uncertainty-drives-anxiety-in-young-adults.aspx" target="_blank" rel="noopener">News-Medical: o aumento da intolerância à incerteza alimenta a ansiedade em jovens adultos</a></li><li><a href="https://neurosciencenews.com/anxiety-uncertainty-psychology-32427/" target="_blank" rel="noopener">Neuroscience News: a intolerância à incerteza aumentou 3 vezes mais rápido desde 2012</a></li><li><a href="https://www.ncl.ac.uk/psychology/people/profile/markfreeston.html" target="_blank" rel="noopener">Universidade de Newcastle: perfil de Mark Freeston</a></li><li><a href="https://resolve.cambridge.org/core/journals/the-cognitive-behaviour-therapist/article/towards-a-model-of-uncertainty-distress-in-the-context-of-coronavirus-covid19/A8B3CEAB50F66F1C85282488CF686453" target="_blank" rel="noopener">The Cognitive Behaviour Therapist: rumo a um modelo de angústia diante da incerteza</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Última revisão em 4 de dezembro de 2026. Os números são citados do resumo do artigo revisado por pares do JAMA Psychiatry e diferem um pouco do comunicado de imprensa da mesma pesquisa. Não são taxas de prevalência de ansiedade. A hipótese do smartphone não está comprovada. Isto não é aconselhamento médico.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="pt">Acompanhe</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Entrar no Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.pt.html">Início</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="Etiquetas" data-en-label="Etiquetas"><span class="tg-h"><span class="i-en" lang="en">Etiquetas</span></span><a class="i-en" lang="en" href="posts.en.html?q=Science%20and%20research">Ciência e investigação</a><a href="health.en.html"><span class="i-en" lang="en">Saúde e medicina</span></a><a class="i-en" lang="en" href="posts.en.html?q=United%20States">Estados Unidos</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Matérias"><a class="sn sn-newer" href="book-the-price-of-time.en.html"><span class="sn-t"><small><span lang="pt">História mais recente</span></small><b><span lang="pt">O Preço do Tempo: dez lições</span></b></span></a><a class="sn sn-older" href="medicine-beyond-earth-iss-research.pt.html"><span class="sn-t"><small><span lang="pt">História mais antiga</span></small><b><span lang="pt">Medicina além da Terra</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.pt.html" aria-label="Ditoman"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">Media</span></h3><a href="posts.en.html"><span class="i-en" lang="en">Mais recentes</span></a><a href="markets.en.html"><span class="i-en" lang="en">Economia e Mercados</span></a><a href="automotive.en.html"><span class="i-en" lang="en">Automóveis</span></a><a href="technology.en.html"><span class="i-en" lang="en">Ciência e Tecnologia</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Luzes acesas</span></a><a href="culture.en.html"><span class="i-en" lang="en">Arte e cultura</span></a><a href="health.en.html"><span class="i-en" lang="en">Saúde e medicina</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Conhecimento</span></h3><a href="learn.pt.html"><span class="i-en" lang="en">Aprender</span></a><a href="books.en.html"><span class="i-en" lang="en">Biblioteca</span></a><a href="iran.pt.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.pt.html"><span class="i-en" lang="en">Preços</span></a><a href="calendar.en.html"><span class="i-en" lang="en">Calendário dos mercados</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Negócios</span></h3><a href="companies.en.html"><span class="i-en" lang="en">Banco de empresas</span></a><a href="navigator.en.html"><span class="i-en" lang="en">Guia de licenças</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Participação</span></h3><a href="tmn.pt.html"><span class="i-en" lang="en">Token TMN</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Confiança</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">Créditos das fotos</span></a><a href="about.en.html"><span class="i-en" lang="en">Sobre a Ditoman</span></a><a href="editorial.en.html"><span class="i-en" lang="en">Política editorial</span></a><a href="contact.en.html"><span class="i-en" lang="en">Contacto</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Canais</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="i18n-pt.js?v=20261121a"></script>
+</body>
+</html>
