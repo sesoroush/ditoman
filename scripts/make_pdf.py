@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""Ditoman article PDF (Persian). One layout for every report: black cover with the logo, RTL body in IRANYekan,
+tables, optional extras, glossary and sources taken from the page itself, closing page.
+
+  python3 scripts/make_pdf.py gulf-shared-economic-security [more slugs]
+
+Reads <slug>.html (the #fa-content block, h1, subtitle, badge, hero image, ld+json date), writes pdf/<slug>.pdf.
+Optional extras: scripts/pdf_extras/<slug>.html, first line  <!-- before: some opening words of a paragraph -->
+puts the rest of the file right before the first <p> that starts with those words (used for charts).
+share.js shows the download button only when pdf/<slug>.pdf exists. Needs Playwright with Chromium and pypdf.
+"""
+import base64, io, pathlib, re, sys, tempfile
+from PIL import Image
+from playwright.sync_api import sync_playwright
+from pypdf import PdfReader, PdfWriter
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "pdf"
+
+
+def b64(p, mime):
+    return f"data:{mime};base64," + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
+
+
+def jpeg_data(path, width, q=80):
+    im = Image.open(path).convert("RGB")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=q, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+FONTS = "".join(
+    "@font-face{font-family:'IY';font-weight:%d;src:url('%s') format('woff2')}" % (w, b64(ROOT / "fonts/iranyekanx" / f, "font/woff2"))
+    for w, f in [(400, "IRANYekanXFaNum-Regular.woff2"), (500, "IRANYekanXFaNum-Medium.woff2"), (700, "IRANYekanXFaNum-Bold.woff2"), (900, "IRANYekanXFaNum-Black.woff2")])
+
+CSS = FONTS + """
+@page{size:A4;margin:20mm 18mm 18mm 18mm}
+*{box-sizing:border-box}
+html{font-family:'IY',Tahoma,sans-serif;color:#1c1c1a;font-size:10.6pt;line-height:1.95}
+body{margin:0;direction:rtl}
+h2{font-size:15.5pt;font-weight:900;margin:9mm 0 3mm;line-height:1.6;border-bottom:2.2px solid #111;padding-bottom:1.5mm;break-after:avoid}
+h3{font-size:12pt;font-weight:700;margin:6mm 0 2mm;break-after:avoid}
+.check-number{color:#b88a00}
+p{margin:0 0 3.4mm;text-align:justify;orphans:3;widows:3}
+.lead{font-size:12.4pt;font-weight:500;border-right:3px solid #f2b705;padding-right:4mm;margin:0 0 6mm}
+ul,ol{margin:0 0 4mm;padding-right:5.5mm}li{margin-bottom:1.6mm}
+a{color:#0b4f8a;text-decoration:none;border-bottom:.5px solid #9bb8d3}
+.tw{margin:3mm 0 5mm;break-inside:avoid;overflow:visible}
+table{width:100%;border-collapse:collapse;font-size:8.8pt;line-height:1.7}
+th{background:#111;color:#fff;font-weight:700;padding:1.8mm 2mm;text-align:right;vertical-align:bottom}
+td{padding:1.6mm 2mm;border-bottom:.6px solid #cfc8bb;vertical-align:top}
+tr:nth-child(even) td{background:#f6f1e7}
+img{max-width:100%;height:auto}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0 6mm;break-inside:avoid}
+.chart{margin:0;padding:4mm;border:.8px solid #d8d1c2;background:#fbf8f1}
+.chart figcaption b{display:block;font-size:10pt}
+.chart figcaption span{display:block;font-size:7.6pt;color:#6b665b;line-height:1.5;margin-bottom:3mm}
+.row{display:grid;grid-template-columns:17mm 1fr 14mm;align-items:center;gap:2mm;font-size:8.2pt;line-height:2.1}
+.bar{display:block;height:3.2mm;background:#e9e2d2;position:relative}
+.bar i{position:absolute;right:0;top:0;bottom:0;background:#8f9aa3;display:block}
+.row.iran .bar i{background:#d49a00}.row.iran .nm,.row.iran .val{font-weight:900}
+.val{text-align:left;direction:ltr}.unit{font-size:7.4pt;color:#6b665b;margin-top:2mm}
+.hero{margin:0 0 6mm}.hero img{width:100%;display:block}.hero small{display:block;font-size:7.8pt;color:#6b665b;margin-top:1.4mm}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0 0 6mm}
+.stat{border:.8px solid #d8d1c2;background:#fbf8f1;padding:3mm 4mm;break-inside:avoid}
+.stat b{display:block;font-size:13pt;font-weight:900}.stat span{display:block;font-size:8pt;color:#5b564c;line-height:1.7}
+dl{margin:0 0 4mm}dt{font-weight:700;margin-top:2mm}dd{margin:0 0 1mm}
+.sources li{font-size:8.6pt;line-height:1.7;word-break:break-all}
+.end{break-before:page;height:240mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5mm}
+.end img{height:22mm}.end .t{font-size:14pt;font-weight:900}.end .s{font-size:10pt;color:#555;max-width:130mm;line-height:1.9}
+.end .u{direction:ltr;font-weight:700;letter-spacing:.08em}
+"""
+COVER_CSS = """
+@page{size:A4;margin:0}html,body{margin:0;padding:0}
+.cover{height:296.5mm;width:210mm;position:relative;color:#fff;background:#0c0c0c;overflow:hidden}
+.cover .img{position:absolute;inset:0;background-size:cover;background-position:62% 50%}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.25) 34%,rgba(8,8,8,.15) 52%,rgba(8,8,8,.92) 100%)}
+.cover .top{position:absolute;top:16mm;right:16mm;left:16mm;display:flex;justify-content:space-between;align-items:center}
+.cover .top img{height:15mm}.cover .top span{font-size:9pt;letter-spacing:.04em;opacity:.85}
+.cover .bot{position:absolute;right:16mm;left:16mm;bottom:18mm}
+.cover .kick{display:inline-block;background:#f2b705;color:#111;font-weight:700;font-size:9.5pt;padding:1mm 4mm;margin-bottom:6mm}
+.cover h1{font-size:28pt;line-height:1.5;font-weight:900;margin:0 0 5mm}
+.cover p{font-size:12pt;line-height:1.9;margin:0;max-width:150mm;opacity:.95}
+.cover .meta{margin-top:9mm;font-size:9pt;opacity:.8;border-top:1px solid rgba(255,255,255,.35);padding-top:3mm;display:flex;justify-content:space-between}
+"""
+
+
+def build(slug, play):
+    page = ROOT / f"{slug}.html"
+    pg = play.new_page(viewport={"width": 1000, "height": 900})
+    pg.goto("file://" + str(page)); pg.wait_for_timeout(500)
+    d = pg.evaluate("""()=>{
+      const q=s=>document.querySelector(s), c=q('#fa-content')||q('.lesson-content.fa');
+      if(!c) return null;
+      const h=q('h1[lang=fa]')||q('h1'), sub=q('p.subtitle[lang=fa]')||q('p.subtitle'), bd=q('.lesson-badge [lang=fa]');
+      const ld=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>s.textContent).join(' ');
+      const m=ld.match(/"datePublished"\\s*:\\s*"([^"]+)"/);
+      let date=''; if(m){try{date=new Date(m[1]).toLocaleDateString('fa-IR',{day:'numeric',month:'long',year:'numeric'})}catch(e){}}
+      c.querySelectorAll('script,style').forEach(e=>e.remove());
+      c.querySelectorAll('a[href]').forEach(a=>{a.setAttribute('href',a.href)});
+      const img=q('.hero-image img');
+      return {title:h?h.innerText.trim():'',sub:sub?sub.innerText.trim():'',badge:bd?bd.innerText.trim():'',date:date,body:c.innerHTML,
+              hero:img?img.currentSrc||img.src:'', alt:'', ldDate:m?m[1]:''};
+    }""")
+    pg.close()
+    if not d:
+        print("skip (no #fa-content):", slug); return None
+    body = d["body"]
+    body = re.sub(r"<blockquote>(.*?)</blockquote>", r'<p class="lead">\1</p>', body, count=1, flags=re.S)
+    body = re.sub(r"≈\s*([۰-۹])", r"حدود \1", body)
+    ex = ROOT / "scripts/pdf_extras" / f"{slug}.html"
+    if ex.exists():
+        t = ex.read_text(encoding="utf-8"); m = re.match(r"<!-- before: (.*?) -->\n", t)
+        if m:
+            key = "<p>" + m.group(1)
+            if key in body: body = body.replace(key, t[m.end():] + key, 1)
+            else: print("extras marker not found:", m.group(1))
+    cover_src = None
+    for c in (ROOT / "editorial" / slug / "16x9-1600.webp", ROOT / "social" / slug / "post.webp", ROOT / "social" / slug / "site-16x9-1600.webp", ROOT / "social" / slug / "card.webp"):
+        if c.exists(): cover_src = c; break
+    cover = jpeg_data(cover_src, 1600) if cover_src else ""
+    mid = jpeg_data(cover_src, 1200, 82) if cover_src else ""
+    logo_dark = b64(ROOT / "brand/logo/ditoman-fa-v2-dark.png", "image/png")
+    logo_light = b64(ROOT / "brand/logo/ditoman-fa-v2-light.png", "image/png")
+    title = d["title"]
+    cover_html = (f'<section class="cover"><div class="img" style="background-image:url({cover})"></div><div class="shade"></div>'
+                  f'<div class="top"><img src="{logo_dark}" alt="دیتومان"><span>DITOMAN · LEARN · CONNECT · EVOLVE</span></div>'
+                  f'<div class="bot"><span class="kick">{d["badge"] or "گزارش دیتومان"}</span><h1>{title}</h1><p>{d["sub"]}</p>'
+                  f'<div class="meta"><span>{d["date"]}</span><span>ditoman.com/{slug}.html</span></div></div></section>')
+    hero = (f'<div class="hero"><img src="{mid}"><small>تصویرسازی مفهومی دیتومان؛ عکس مستند نیست.</small></div>' if mid else "")
+    first = body.find("</p>") + 4 if '<p class="lead">' in body else 0
+    if first and hero:
+        i = body.index('<p class="lead">'); j = body.index("</p>", i) + 4
+        body = body[:j] + hero + body[j:]
+    end = (f'<section class="end"><img src="{logo_light}"><div class="t">{title}</div>'
+           f'<div class="s">دیتومان تلاش می‌کند زمینهٔ شناخت، پرسشگری و تصمیم‌گیری آگاهانه‌تر را فراهم کند. نسخهٔ برخط و به‌روز این گزارش در سایت موجود است.</div>'
+           f'<div class="u">ditoman.com/{slug}.html</div><div class="s">یادگیری · ارتباط · تکامل</div></section>')
+    wrap = lambda css, inner: f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>{title} | دیتومان</title><base href="file://{ROOT}/"><style>{css}</style></head><body>{inner}</body></html>'
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    (tmp / "c.html").write_text(wrap(COVER_CSS, cover_html), encoding="utf-8")
+    (tmp / "b.html").write_text(wrap(CSS, f"<main>{body}</main>{end}"), encoding="utf-8")
+    p = play.new_page()
+    p.goto("file://" + str(tmp / "c.html")); p.wait_for_timeout(500)
+    p.pdf(path=str(tmp / "c.pdf"), width="210mm", height="297mm", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+    p.goto("file://" + str(tmp / "b.html")); p.wait_for_timeout(700)
+    foot = '<div style="width:100%;font-size:8px;font-family:Tahoma;color:#777;padding:0 18mm;display:flex;justify-content:space-between;direction:ltr"><span>ditoman.com</span><span class="pageNumber"></span></div>'
+    p.pdf(path=str(tmp / "b.pdf"), format="A4", print_background=True, display_header_footer=True, header_template="<span></span>", footer_template=foot,
+          margin={"top": "20mm", "bottom": "18mm", "left": "18mm", "right": "18mm"})
+    p.close()
+    w = PdfWriter()
+    for f in ("c.pdf", "b.pdf"):
+        for x in PdfReader(str(tmp / f)).pages: w.add_page(x)
+    w.add_metadata({"/Title": f"{title} | دیتومان", "/Author": "Ditoman", "/Subject": d["badge"], "/Keywords": "ditoman"})
+    OUT.mkdir(exist_ok=True)
+    dest = OUT / f"{slug}.pdf"; w.write(str(dest))
+    print(f"{slug}: {len(w.pages)} pages, {dest.stat().st_size // 1024} KB")
+    return dest
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for s in sys.argv[1:]: build(s, b)
+        b.close()
