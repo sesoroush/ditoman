@@ -66,8 +66,8 @@ def render(data, out_png, sample=False):
  <div class="rice"><div class="rc ir"><b>برنج ایرانی درجه‌یک</b><i>{fa_int(ir)}</i><u></u></div>
  <div class="rc fo"><b>برنج خارجی درجه‌یک</b><i>{fa_int(fr)}</i><u></u></div></div>
  <p class="note">برای ۵ کیلو، برنج ایرانی حدود {diff_t} میلیون تومان بیشتر هزینه دارد.</p>
- <div class="trio"><div><b>مرغ ماشینی</b><i>{fa_int(S["chicken"])}</i></div>
- <div><b>تخم‌مرغ ماشینی</b><i>{fa_int(S["eggs"])}</i></div>
+ <div class="trio"><div><b>مرغ</b><i>{fa_int(S["chicken"])}</i></div>
+ <div><b>تخم‌مرغ</b><i>{fa_int(S["eggs"])}</i></div>
  <div><b>گوشت گوسفندی</b><i>{fa_int(S["lamb"])}</i></div></div></section>'''
 
     css = f'''{fonts}
