@@ -101,7 +101,7 @@ body{{width:1600px;height:900px;overflow:hidden;background:#f6f4ee;font-family:Y
 .top .k{{font-size:30px;font-weight:700;width:420px}}
 .top img{{height:58px}}
 .top .u{{font-family:Pf;font-style:italic;font-size:30px;color:#c9c8c2;width:420px;direction:ltr}}
-.desk{{position:absolute;left:0;top:109px;width:720px;height:686px;background:url({desk.as_uri()}) center/cover}}
+.desk{{position:absolute;left:0;top:109px;width:720px;height:686px;background:url({desk.as_uri()}) -398px 0/1205px 686px no-repeat}}
 .bk{{position:absolute;left:92px;top:104px;width:{{BW}}px;transform:rotate(-6deg);box-shadow:-4px 14px 26px rgba(40,28,10,.45),0 2px 4px rgba(0,0,0,.35)}}
 .bk img{{display:block;width:100%}}
 .R{{position:absolute;left:720px;right:0;top:109px;height:686px;padding:0 52px 0 56px;direction:rtl}}
