@@ -61,8 +61,8 @@ def render(data, out_png, sample=False):
         diff = (ir - fr) * 5 / 1e6
         diff_t = f"{diff:.2f}".replace(".", "/").translate(FA)
         basket = f'''
-<section class="blk"><div class="bh"><h2>سبد خرید خانوار</h2><span class="sub">میانگین ماهانه ▪ {S["period"]}</span></div>
- <div class="sub2">مناطق شهری ایران ▪ قیمت تقریبی هر کیلو به تومان</div>
+<section class="blk b2"><div class="bh"><h2>سبد خرید خانوار</h2><span class="sub">میانگین ماهانه<i class="sep"></i>{S["period"]}</span></div>
+ <div class="sub2">مناطق شهری ایران<i class="sep"></i>قیمت تقریبی هر کیلو به تومان</div>
  <div class="rice"><div class="rc ir"><b>برنج ایرانی درجه‌یک</b><i>{fa_int(ir)}</i><u></u></div>
  <div class="rc fo"><b>برنج خارجی درجه‌یک</b><i>{fa_int(fr)}</i><u></u></div></div>
  <p class="note">برای ۵ کیلو، برنج ایرانی حدود {diff_t} میلیون تومان بیشتر هزینه دارد.</p>
@@ -71,55 +71,71 @@ def render(data, out_png, sample=False):
  <div><b>گوشت گوسفندی</b><i>{fa_int(S["lamb"])}</i></div></div></section>'''
 
     css = f'''{fonts}
+@font-face{{font-family:Pf;font-weight:400 900;src:url(data:font/ttf;base64,{b64(FONTS / "PlayfairDisplay.ttf")})}}
+@font-face{{font-family:Pf;font-style:italic;font-weight:400 900;src:url(data:font/ttf;base64,{b64(FONTS / "PlayfairDisplay-Italic.ttf")})}}
+@font-face{{font-family:Br;font-weight:200 800;src:url(data:font/ttf;base64,{b64(FONTS / "BricolageGrotesque.ttf")})}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;background:{PAPER};color:{INK};font-family:Vz,sans-serif;direction:rtl}}
-.top{{background:#0c0c0c;color:#f2f0ea;height:108px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:6px solid {GOLD}}}
-.top span{{font-size:25px;font-weight:500;width:300px}}
-.top .tm{{text-align:left;direction:rtl}}
-.top img{{height:72px}}
-main{{padding:0 50px}}
-.title{{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 8px;border-bottom:3px solid {INK}}}
-.title h1{{font-size:62px;font-weight:900;line-height:1.1}}
-.title em{{font-family:Georgia,serif;font-style:italic;font-size:42px;color:{MUTED};direction:ltr}}
-.blk{{padding:16px 0 14px;border-bottom:2px solid {RULE}}}
-.bh{{display:flex;justify-content:space-between;align-items:baseline}}
-.bh h2{{font-size:46px;font-weight:900}}
-.sub{{font-size:25px;color:{MUTED};font-weight:500}}
-.sub2{{font-size:25px;color:{MUTED};margin:2px 0 10px;text-align:right}}
-.iran{{display:grid;grid-template-columns:1fr 1fr;column-gap:46px;margin-top:12px}}
-.iran .col{{border-top:5px solid {BLUE}}}
-.ic{{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:baseline;padding:8px 0 6px;border-bottom:1px solid rgba(11,11,11,.22)}}
+body{{width:1080px;background:#101313;color:#101313;font-family:Vz,sans-serif;direction:rtl}}
+.frame{{margin:0 10px 10px;background:#f8f5ee;width:1060px}}
+.top{{margin:0 -10px;background:#101313;color:#f2f0ea;height:112px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:6px solid #e9b23e}}
+.top span{{font-size:25px;font-weight:500;width:300px;white-space:nowrap}}
+.top .tm{{text-align:left}}
+.top img{{height:70px}}
+main{{padding:0 40px}}
+.title{{display:flex;justify-content:space-between;align-items:baseline;height:105px;padding-top:18px;border-bottom:4px solid #101313}}
+.title h1{{font-size:64px;font-weight:900;line-height:1.1}}
+.title em{{font-family:Pf,serif;font-style:italic;font-size:42px;color:#525950;direction:ltr;font-weight:400}}
+.blk{{border-bottom:3px solid #101313;position:relative;overflow:hidden}}
+.b1{{height:422px}} .b2{{height:483px}} .b3{{height:462px}} .b4{{height:205px}} .b5{{height:262px}}
+.bh{{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}}
+.bh h2{{font-size:46px;font-weight:900;line-height:1.2}}
+.sub{{font-size:26px;color:#525950;font-weight:500}}
+.sep{{display:inline-block;width:6px;height:6px;border:1.5px solid #b9b8b0;margin:0 12px;vertical-align:middle}}
+.sub2{{font-size:26px;color:#525950;font-weight:500;text-align:right;margin-top:2px}}
+.iran{{display:grid;grid-template-columns:1fr 1fr;column-gap:45px;margin-top:20px;position:relative;height:316px}}
+.iran:after{{content:"";position:absolute;left:50%;margin-left:-1px;top:8px;bottom:0;border-left:1px solid #cfcdc6}}
+.iran .col{{border-top:6px solid #2f6bff;display:flex;flex-direction:column}}
+.ic{{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:baseline;height:103px;padding-top:8px;border-bottom:1px solid #cfcdc6}}
 .ic:last-child{{border-bottom:0}}
 .icl{{display:contents}}
-.icl b{{grid-column:2;grid-row:1;font-size:29px;font-weight:800;text-align:right}}
-.icl span{{grid-column:1;grid-row:1;font-size:21px;color:{MUTED};justify-self:start}}
-.icv{{grid-column:2;grid-row:2;font-size:46px;font-weight:900;text-align:right;line-height:1.1}}
-.ic .chg{{grid-column:1;grid-row:2;justify-self:start;font-size:22px}}
-.chg{{font-size:24px;font-weight:700;white-space:nowrap}}
-.chg.up{{color:{UP}}} .chg.down{{color:{DOWN}}} .chg.flat{{color:{MUTED}}}
-.rice{{display:grid;grid-template-columns:1fr 1fr;background:#e9e8e1;margin-top:4px;padding:12px 22px}}
-.rc{{padding:0 6px}} .rc b{{display:block;font-size:31px;font-weight:800}} .rc i{{display:block;font-style:normal;font-size:54px;font-weight:900;margin-top:6px}}
-.rc u{{display:block;height:6px;margin-top:10px;background:{BLUE}}} .rc.fo u{{background:#5f635c}}
-.note{{font-size:27px;font-weight:700;color:#1f3a8a;margin:10px 0 10px}}
-.trio{{display:grid;grid-template-columns:repeat(3,1fr)}}
-.trio div{{padding:0 20px;border-left:1px solid rgba(11,11,11,.25)}} .trio div:last-child{{border-left:0}}
-.trio b{{display:block;font-size:30px;font-weight:800}} .trio i{{display:block;font-style:normal;font-size:42px;font-weight:900;margin-top:4px}}
-.gr{{display:grid;grid-template-columns:330px 1fr 250px 190px;align-items:center;gap:0;padding:3px 0;border-bottom:1px solid rgba(11,11,11,.22)}}
+.icl b{{grid-column:1;grid-row:1;font-size:31px;font-weight:800;text-align:right;line-height:1.3}}
+.icl span{{grid-column:2;grid-row:1;font-size:24px;color:#525950;justify-self:start;font-weight:500}}
+.icv{{grid-column:1;grid-row:2;font-size:46px;font-weight:900;text-align:right;line-height:1.1}}
+.ic .chg{{grid-column:2;grid-row:2;justify-self:start;font-size:24px}}
+.chg{{font-size:24px;font-weight:700;white-space:nowrap;font-family:Vz}}
+.chg.up{{color:#155a4b}} .chg.down{{color:#a13831}} .chg.flat{{color:#525950}}
+.rice{{display:grid;grid-template-columns:1fr 1fr;background:#e9eae2;margin-top:16px;height:148px;position:relative}}
+.rice:after{{content:"";position:absolute;left:50%;top:18px;bottom:20px;border-left:1px solid #cfcdc6}}
+.rc{{padding:14px 22px 0}} .rc b{{display:block;font-size:31px;font-weight:800;line-height:1.4}}
+.rc i{{display:block;font-style:normal;font-size:54px;font-weight:900;line-height:1.1;margin-top:2px}}
+.rc u{{display:block;height:6px;margin-top:6px}}
+.rc.ir u{{background:#2f6bff}} .rc.fo u{{background:linear-gradient(to left,#636e66 0,#636e66 57%,#c7cbbe 57%,#c7cbbe 100%)}}
+.note{{font-size:31px;font-weight:700;color:#213d76;margin:12px 0 6px;text-align:right}}
+.trio{{display:grid;grid-template-columns:repeat(3,1fr);height:92px}}
+.trio div{{padding:0 20px;border-left:1px solid #cfcdc6}} .trio div:last-child{{border-left:0}}
+.trio b{{display:block;font-size:33px;font-weight:800;line-height:1.4}} .trio i{{display:block;font-style:normal;font-size:46px;font-weight:900;line-height:1.1}}
+.gl{{margin-top:14px}}
+.gr{{display:grid;grid-template-columns:365px 225px 240px 150px;height:50px;align-items:center;border-bottom:1px solid #cfcdc6}}
 .gr:last-child{{border-bottom:0}}
-.gr b{{font-size:32px;font-weight:800}} .gr .u{{font-size:23px;color:{MUTED}}}
-.gr .v{{font-size:38px;font-weight:900;direction:ltr;text-align:left}}
-.gr .chg{{text-align:left;direction:ltr}}
-.two{{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;margin-top:10px}}
-.cm{{padding:0 12px}} .cm b{{display:block;font-size:34px;font-weight:900}} .cm i{{display:block;font-style:normal;font-size:42px;font-weight:900;margin:2px 0}}
-.fxg{{display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;margin-top:12px}}
-.fx{{padding:4px 4px 6px;border-bottom:1px solid rgba(11,11,11,.22)}} .fx:nth-last-child(-n+3){{border-bottom:0}}
-.fx .p{{font-size:24px;font-weight:700;color:{MUTED};direction:ltr}} .fx .r{{display:flex;justify-content:space-between;align-items:baseline;padding-right:30px;font-family:Georgia,serif}}
-.fx .r b{{font-size:38px;font-weight:700}} .fx .r .chg{{font-family:Vz}}
-.foot{{display:flex;align-items:center;gap:22px;background:#0c0c0c;color:#f2f0ea;padding:16px 40px;margin-top:0;direction:rtl}}
-.foot img{{width:72px;height:72px;border-radius:6px}}
-.foot .url{{font-size:27px;font-weight:700;direction:ltr;font-family:Vz}}
-.foot .src{{margin-right:auto;text-align:right;font-size:21px;color:#cfcbc2;line-height:1.7}} .foot .src b{{color:#fff}}
-.sample{{position:absolute;top:130px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px}}
+.gr .chg{{grid-column:4;justify-self:end}}
+.gr .v{{grid-column:3;font-size:37px;font-weight:800;direction:ltr;text-align:right;justify-self:start;font-family:Vz}}
+.gr .u{{grid-column:2;font-size:25px;color:#525950;text-align:right;font-weight:500}}
+.gr b{{grid-column:1;font-size:34px;font-weight:800;text-align:right}}
+.cmg{{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;height:110px}}
+.cm{{padding:0 14px;border-left:1px solid #cfcdc6}} .cm:last-child{{border-left:0}}
+.cm b{{display:block;font-size:35px;font-weight:800;line-height:1.5}}
+.cm .row2{{display:flex;justify-content:space-between;align-items:baseline}}
+.cm i{{font-style:normal;font-size:46px;font-weight:800;line-height:1}}
+.fxg{{display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;margin-top:8px}}
+.fx{{padding:0 4px 6px;border-bottom:1px solid #cfcdc6;margin-right:12px}} .fx:nth-child(3n){{margin-right:0}} .fx:nth-last-child(-n+3){{border-bottom:0}}
+.fx .p{{line-height:1.25;font-family:Br;font-size:26px;font-weight:600;color:#525950;direction:ltr;letter-spacing:.03em}}
+.fx .r{{display:flex;justify-content:space-between;align-items:baseline;font-family:Pf,serif}}
+.fx .r b{{font-size:39px;font-weight:700;line-height:1.1;font-variant-numeric:lining-nums}} .fx .r .chg{{font-family:Vz;font-size:23px}}
+.foot{{display:flex;align-items:center;gap:16px;padding:0 40px;height:96px;direction:ltr}}
+.foot img{{width:64px;height:64px}}
+.foot .url{{font-size:25px;font-weight:700;font-family:Vz}}
+.foot .src{{margin-left:auto;text-align:right;direction:rtl;font-size:22px;color:#525950;line-height:1.55}} .foot .src b{{color:#101313;font-weight:700;font-size:23px}} .foot .src .l1{{color:#101313;font-weight:700;font-size:23px}}
+.sample{{position:absolute;top:130px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px;z-index:9}}
 '''
     ucol = lambda keys: '<div class="col">' + "".join(
         iran_cell(I[k]["fa"], u, I[k]) for k, u in keys) + "</div>"
@@ -131,22 +147,26 @@ main{{padding:0 50px}}
              ("گاز طبیعی آمریکا", "میلیون BTU", "گاز طبیعی", 3)]
     gh = "".join(grow(n, u, G[k]["value"], dp, G[k].get("chg")) for n, u, k, dp in grows if k in G)
     dt_html = data["fa_date"]
+    SEP = '<i class="sep"></i>'
+    cmh = "".join(f'<div class="cm"><b>{k}</b><div class="row2"><i>{fa_dec(F[k]["value"],1)}</i>{chg(F[k].get("chg"))}</div></div>' for k in ("گندم","ذرت","سویا") if k in F)
     html = f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>
 {'<div class="sample">SAMPLE · نمونه</div>' if sample else ''}
+<div class="frame">
 <header class="top"><span>{dt_html}</span><img src="data:image/png;base64,{logo}" alt="دیتومان"><span class="tm">{data["time_fa"]}</span></header>
 <main>
 <div class="title"><h1>{data["title_fa"]}</h1><em>{data["title_en"]}</em></div>
-<section class="blk"><div class="bh"><h2>ارز و طلای ایران</h2><span class="sub">تومان ▪ {data["iran_updated"]}</span></div>
+<section class="blk b1"><div class="bh"><h2>ارز و طلای ایران</h2><span class="sub">تومان{SEP}{data["iran_updated"]}</span></div>
 <div class="iran">{ucol([("دلار آزاد", "هر دلار"), ("یورو", "هر یورو"), ("درهم امارات", "هر درهم")])}
 {ucol([("طلای ۱۸ عیار · گرمی", "هر گرم"), ("سکه امامی", "هر قطعه"), ("یوان چین", "هر یوان")])}</div></section>
 {basket}
-<section class="blk"><div class="bh"><h2>بازار جهانی</h2><span class="sub">دلار آمریکا</span></div>{gh}</section>
-<section class="blk"><div class="bh"><h2>غلات و دانه‌های روغنی</h2><span class="sub">بورس شیکاگو ▪ دلار برای هر تن</span></div>
-<div class="two" style="grid-template-columns:repeat(3,1fr)">{"".join(f'<div class="cm"><b>{k}</b><i>{fa_dec(F[k]["value"],1)}</i>{chg(F[k].get("chg"))}</div>' for k in ("گندم","ذرت","سویا") if k in F)}</div></section>
-<section class="blk" style="border-bottom:0"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
+<section class="blk b3"><div class="bh"><h2>بازار جهانی</h2><span class="sub">دلار آمریکا</span></div><div class="gl">{gh}</div></section>
+<section class="blk b4"><div class="bh"><h2>غلات و دانه‌های روغنی</h2><span class="sub">بورس شیکاگو{SEP}دلار برای هر تن</span></div>
+<div class="cmg">{cmh}</div></section>
+<section class="blk b5" style="border-bottom:3px solid #101313"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
 </main>
 <footer class="foot"><img src="data:image/png;base64,{dmark}" alt="D"><span class="url">ditoman.com/prices.html</span>
-<div class="src"><b>بازارها:</b> {data["src_markets"]}<br>{data["src_food"]}</div></footer>
+<div class="src"><span class="l1"><b>بازارها:</b> {data["src_markets"]}</span><br>{data["src_food"]}</div></footer>
+</div>
 </body></html>'''
     html_path = ROOT / "market" / ".card.html"
     html_path.write_text(html, encoding="utf-8")
