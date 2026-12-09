@@ -19,7 +19,7 @@ LOGO = pathlib.Path("tmn-logo-512.png")
 DESKS = {
     "urgent":  ("فوری",            "FLASH",      "#E5383B"),
     "check":   ("راستی‌آزمایی",    "FACT CHECK", "#F5A100"),
-    "markets": ("بازار و اقتصاد",  "MARKETS",    "#2F6BFF"),
+    "markets": ("اقتصاد و بازار",  "MARKETS",    "#2F6BFF"),
     "hope":    ("فرصت و امید",     "OPPORTUNITY","#1FA463"),
     "tech":    ("فناوری",          "TECHNOLOGY", "#7B4DFF"),
     "learn":   ("آموزش",           "LEARN",      "#0B8F88"),

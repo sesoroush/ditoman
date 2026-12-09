@@ -110,6 +110,7 @@ header .container.nav .logo-text { font-size: 1.05rem; }
 
 /* ---------- Join bar, now an inline block above the footer ---------- */
 .jb-inline {
+  box-sizing: border-box; /* pages without site.css would otherwise add the padding to the width and scroll sideways */
   width: min(1180px, 100% - 32px); margin: 40px auto 28px; padding: 22px 20px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line);
 }
@@ -1132,6 +1133,8 @@ html[data-lang="fa"] .tk-track { direction: rtl; }
 .tk-head em { width: 8px; height: 8px; border-radius: 50%; background: #6f8582; display: inline-block; }
 .tk-head em.on { background: #5fd39a; box-shadow: 0 0 0 0 rgba(95, 211, 154, 0.6); animation: tkPulse 2.4s ease-out infinite; }
 .tk-head small { font-family: var(--en); direction: ltr; unicode-bidi: isolate; }
+/* Persian pages: the same numbers in Persian digits (IRANYekanX draws 0-9 as ۰-۹), like the dates around them */
+html[data-lang="fa"] .tk-item b, html[data-lang="fa"] .tk-item i, html[data-lang="fa"] .tk-head small { font-family: "IRANYekanX", var(--en); }
 .tk-all { color: #ffad00 !important; font-weight: 800; }
 @keyframes tkPulse { 0% { box-shadow: 0 0 0 0 rgba(95, 211, 154, 0.55); } 100% { box-shadow: 0 0 0 9px rgba(95, 211, 154, 0); } }
 @media (prefers-reduced-motion: reduce) { .tk-head em.on { animation: none; } }

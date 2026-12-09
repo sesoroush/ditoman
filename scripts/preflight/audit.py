@@ -13,6 +13,26 @@ from protego import Protego
 
 from lxml import html
 
+# The languages scripts/build_seo.py lists in the sitemaps (SITEMAP_LANGS there). Pages in other languages stay
+# online but are left out on purpose, so they are not reported as missing from sitemap.xml.
+# The harness runs from its own folder with the checked-out site as the working directory, so look there first.
+def _sitemap_langs():
+    for path in (Path.cwd() / "scripts" / "build_seo.py", Path(__file__).resolve().parents[1] / "build_seo.py"):
+        try:
+            m = re.search(r"^SITEMAP_LANGS\s*=\s*\{([^}]*)\}", path.read_text(encoding="utf-8"), re.M)
+        except OSError:
+            continue
+        return set(re.findall(r'"([a-z]{2})"', m.group(1))) if m else None
+    return None   # no list: every indexable page belongs in the sitemap
+
+
+SITEMAP_LANGS = _sitemap_langs()
+
+
+def page_lang(page):
+    m = re.search(r"\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html$", page)
+    return m.group(1) if m else "fa"
+
 root, out = map(Path, sys.argv[1:3])
 origin = "https://ditoman.com/"
 robots_text = (root / "robots.txt").read_text()
@@ -86,7 +106,7 @@ for file in sorted(root.rglob("*.html")):
         if page in maps["sitemap.xml"] or page in maps["news-sitemap.xml"]:
             issue("excluded-in-sitemap", page)
         continue
-    if page not in maps["sitemap.xml"]:
+    if page not in maps["sitemap.xml"] and (SITEMAP_LANGS is None or page_lang(page) in SITEMAP_LANGS):
         issue("missing-in-sitemap", page)
     for field, query in (("title", "//head/title/text()"), ("description", '//head/meta[@name="description"]/@content')):
         vals = doc.xpath(query)
