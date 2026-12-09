@@ -255,6 +255,18 @@ def _small(path):
     return thumb if thumb != path and valid_image(thumb, "thumb") else None
 
 
+def _wide(path, sizes):
+    """A wide site picture (social/<slug>/site-16x9.webp) through its 800 and 1600 px copies from make_thumbs.py,
+    so a phone fetches ~50 KB instead of an original that can be 1.5 MB. None when the copies are missing."""
+    if not path or not path.endswith("site-16x9.webp"):
+        return None
+    base = path[:-len(".webp")]
+    s800, s1600 = f"{base}-800.webp", f"{base}-1600.webp"
+    if valid_image(s800) and valid_image(s1600):
+        return f'src="{esc(s800)}" srcset="{esc(s800)} 800w, {esc(s1600)} 1600w" sizes="{sizes}"'
+    return None
+
+
 def cover(x, cls="", eager=False, kind="std"):
     load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
     ph = photo_of(x)
@@ -271,6 +283,9 @@ def cover(x, cls="", eager=False, kind="std"):
     en = x["ie"] if valid_image(x.get("ie")) else x["i"]
 
     def src(path):
+        wide = _wide(path, size_ph)
+        if wide:
+            return wide
         small = _small(path)
         return (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
                 else f'src="{esc(path)}"')
@@ -284,8 +299,9 @@ def cover(x, cls="", eager=False, kind="std"):
         wide_fa, wide_en = f"{folder}/site-16x9.webp", f"{folder}/en-site-16x9.webp"
         if valid_image(wide_fa, "wide"):
             wen = wide_en if valid_image(wide_en, "wide") else wide_fa
-            return (f'<img class="i-fa is-wide {cls}" lang="fa" src="{esc(wide_fa)}" alt="{esc(x["f"])}" width="1600" height="900"{load_attr} />'
-                    f'<img class="i-en is-wide {cls}" lang="en" src="{esc(wen)}" alt="{esc(x["t"])}" width="1600" height="900"{other} />')
+
+            return (f'<img class="i-fa is-wide {cls}" lang="fa" {_wide(wide_fa, size_ph) or f'src="{esc(wide_fa)}"'} alt="{esc(x["f"])}" width="1600" height="900"{load_attr} />'
+                    f'<img class="i-en is-wide {cls}" lang="en" {_wide(wen, size_ph) or f'src="{esc(wen)}"'} alt="{esc(x["t"])}" width="1600" height="900"{other} />')
         fill = _small(x["i"]) or x["i"]
         fill_en = _small(en) or en
         return (f'<span class="cv-fill i-fa" lang="fa" aria-hidden="true" style="background-image:url(\'{esc(fill)}\')"></span>'
