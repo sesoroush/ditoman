@@ -173,9 +173,9 @@ main{{padding:0 40px}}
 <div class="iran">{ucol([("دلار آزاد", "هر دلار"), ("یورو", "هر یورو"), ("درهم امارات", "هر درهم")])}
 {ucol([("طلای ۱۸ عیار · گرمی", "هر گرم"), ("سکه امامی", "هر قطعه"), ("یوان چین", "هر یوان")])}</div></section>
 <section class="blk b3"><div class="bh"><h2>بازار جهانی</h2><span class="sub">دلار آمریکا</span></div><div class="gl">{gh}</div></section>
+<section class="blk b5"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
 <section class="blk b4"><div class="bh"><h2>غلات و دانه‌های روغنی</h2><span class="sub">بورس شیکاگو{SEP}دلار برای هر تن</span></div>
 <div class="cmg">{cmh}</div></section>
-<section class="blk b5"><div class="bh"><h2>جفت‌ارزهای جهانی</h2><span class="sub">ارز دوم به‌ازای یک واحد ارز اول</span></div><div class="fxg">{fx}</div></section>
 {basket}
 </main>
 <footer class="foot"><img src="data:image/png;base64,{dmark}" alt="D"><span class="url">ditoman.com/prices.html</span>
