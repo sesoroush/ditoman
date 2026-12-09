@@ -30,6 +30,17 @@
 
 ## ورودی‌ها (جدیدترین بالا)
 
+### CL-2026-12-09-03 — سئو و دکمه‌ی PDF بدون درخواست ۴۰۴
+- نوع: seo | fix
+- کامیت(ها): روی شاخه‌ی claude/are-you-working-bfbi4p (PR #60)
+- نقطه‌ی بازگشت: کامیت پیش از ادغام PR #60 روی main
+- چه تغییر کرد: حذف تگ‌های hreflang تکراری بیرون از بلوک hreflang در ۵ جفت صفحه (account، fact-check، pylon، savor، who-owns-the-news)؛ کارت آرشیو برای «بیت‌کوین زیر ۴۲ هزار دلار» (fa/en)؛ author در JSON-LD «صاحب خبر کیست»؛ حذف لینک شکسته‌ی iran-industry.html#map از منبع آن در scripts/build_front.py؛ share.js حالا به‌جای درخواست HEAD برای pdf/<slug>.pdf فهرست pdf/index.json را می‌خواند و scripts/make_pdf.py این فهرست را بعد از هر ساخت بازنویسی می‌کند.
+- چرا: درخواست پیش‌فرض PDF روی هر مقاله‌ی بدون PDF یک ۴۰۴ می‌ساخت (preflight آن را خطا می‌گیرد)؛ hreflang تکراری و لینک بی‌مقصد خطای Search Console است.
+- فایل‌ها/بخش‌ها: share.js، scripts/make_pdf.py، pdf/index.json، scripts/build_front.py، classic*.html، صفحات بالا
+- اثر روی سایت زنده: دکمه‌ی PDF مثل قبل فقط روی مقاله‌های دارای PDF؛ بدون ۴۰۴ اضافه
+- آزمون‌ها: Playwright — neuralese و gulf دکمه دارند، savor و index نه، بدون درخواست ۴۰۴
+- ریسک و نکته برای بازبین: هر PDF تازه باید با make_pdf.py ساخته شود (یا pdf/index.json دستی به‌روز شود)، وگرنه دکمه‌اش دیده نمی‌شود.
+
 ### CL-2026-12-09-02 — تصویر برای همه‌ی شرکت‌ها و بازارها؛ بررسی باگ صفحه‌ی اول (دستور مدیر، ۹ دسامبر ۲۰۲۶)
 - نوع: content-system
 - کامیت(ها): روی شاخه‌ی `claude/are-you-working-bfbi4p` (PR #60)
