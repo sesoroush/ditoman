@@ -135,7 +135,7 @@ HTML_EN = """<!doctype html><html><head><meta charset="utf-8"><style>%(css)s
 </body></html>"""
 
 
-def render(d, out_png, en_only=False, kind="iran"):
+def render_legacy(d, out_png, en_only=False, kind="iran"):
     from playwright.sync_api import sync_playwright
     fa, en, _, _ = dates(d)
     tpl = HTML_EN if en_only else HTML
@@ -143,6 +143,71 @@ def render(d, out_png, en_only=False, kind="iran"):
     tmp = out_png.with_suffix(".html"); tmp.write_text(doc, encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1254, "height": 1254})
+        pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+        pg.screenshot(path=str(out_png), full_page=False); b.close()
+    tmp.unlink()
+    from PIL import Image
+    Image.open(out_png).convert("RGB").save(out_png.with_suffix(".webp"), "WEBP", quality=88, method=6)
+
+
+# ---- Layout v2 (9 Dec 2026): the new template, the same for Iran press and world media ----
+import base64
+V2 = {
+ "iran": dict(fa_t="خلاصه روزنامه‌های ایران", fa_s="اقتصاد، فناوری، جامعه، صنعت، سلامت و ورزش",
+              en_t="Iran Press Summary", en_s="Economy, technology, society, industry, health and sport"),
+ "world": dict(fa_t="خلاصه رسانه‌های جهان", fa_s="اقتصاد، صنعت، نوآوری، هوش مصنوعی و تجارت",
+               en_t="World Media Summary", en_s="Economy, industry, innovation, AI and trade"),
+}
+def _b64(p): return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
+
+def render(d, out_png, en_only=False, kind="iran"):
+    from playwright.sync_api import sync_playwright
+    fa, en, _, _ = dates(d)
+    v = V2[kind]; rtl = not en_only
+    top = _b64(ROOT / "press" / f"art-{kind}-top.jpg"); bot = _b64(ROOT / "press" / f"art-{kind}-bottom.jpg")
+    logo = _b64(ROOT / "brand" / "logo" / ("ditoman-fa-v2-dark.png" if rtl else "ditoman-en-dark.png"))
+    dmark = _b64(ROOT / "brand" / "logo" / "ditoman-d-on-dark.png")
+    f = FONTS.as_uri()
+    title, sub = (v["fa_t"], v["fa_s"]) if rtl else (v["en_t"], v["en_s"])
+    date = fa if rtl else en
+    badge = "مرور روز" if rtl else "DAILY REVIEW"
+    tag = "یادگیری، ارتباط، تکامل" if rtl else "Learn · Connect · Evolve"
+    fam = "Yekan" if rtl else "Brico"
+    doc = f"""<!doctype html><html lang="{'fa' if rtl else 'en'}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8"><style>
+@font-face{{font-family:Yekan;src:url({f}/IRANYekanXFaNum-Medium.woff2);font-weight:500}}
+@font-face{{font-family:Yekan;src:url({f}/IRANYekanXFaNum-Bold.woff2);font-weight:700}}
+@font-face{{font-family:Yekan;src:url({f}/IRANYekanXFaNum-Black.woff2);font-weight:900}}
+@font-face{{font-family:Play;src:url({f}/PlayfairDisplay.ttf);font-weight:400 900}}
+@font-face{{font-family:PlayI;src:url({f}/PlayfairDisplay-Italic.ttf);font-weight:400 900;font-style:italic}}
+@font-face{{font-family:Brico;src:url({f}/BricolageGrotesque.ttf);font-weight:200 800}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1066px;height:1334px;background:#101212;font-family:{fam},sans-serif;overflow:hidden;position:relative}}
+.top{{height:101px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:#f3efe6;position:relative}}
+.top .u{{font-family:Play,serif;font-style:italic;font-size:29px;direction:ltr;color:#e8e4da}}
+.top .b{{font-weight:700;font-size:27px}}
+.top img{{position:absolute;left:50%;top:50%;height:58px;transform:translate(-50%,-50%)}}
+.gold{{height:4px;background:#e5b54e}}
+.art{{display:block;width:1066px;background-size:cover}}
+.mid{{height:277px;background:#f8f5ee;padding:46px 52px 0;border-top:1px solid #bfb9aa;border-bottom:1px solid #bfb9aa}}
+.dt{{display:flex;align-items:center;gap:0;color:#525950;font-weight:700;font-size:25px;direction:{'rtl' if rtl else 'ltr'}}}
+.dt i{{display:block;height:2px;background:#e9b23e;width:72px;margin:0 22px}}
+.dt u{{display:block;flex:1;height:1px;background:#b8b6ab;text-decoration:none}}
+h1{{font-weight:{900 if rtl else 800};font-size:{88 if rtl else 80}px;line-height:1.25;color:#101313;margin-top:{6 if rtl else 14}px;{'font-family:Play,serif;' if not rtl else ''}}}
+.sb{{font-weight:500;font-size:{30 if rtl else 27}px;color:#6a6e65;margin-top:{0 if rtl else 6}px}}
+.ft{{height:85px;background:#f8f5ee;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-top:1px solid #bfb9aa;border-bottom:1px solid #bfb9aa;direction:{'rtl' if rtl else 'ltr'}}}
+.ft img{{width:56px;height:56px}}
+.ft span{{font-weight:{800 if rtl else 700};font-size:26px;color:#101313}}
+</style></head><body>
+<header class="top"><span class="b">{badge}</span><img src="data:image/png;base64,{logo}"><span class="u">ditoman.com</span></header>
+<div class="gold"></div>
+<img class="art" style="height:407px" src="data:image/jpeg;base64,{top}">
+<section class="mid"><div class="dt"><span>{date}</span><i></i><u></u></div><h1>{title}</h1><p class="sb">{sub}</p></section>
+<img class="art" style="height:460px" src="data:image/jpeg;base64,{bot}">
+<footer class="ft"><span>{tag}</span><img src="data:image/png;base64,{dmark}"></footer>
+</body></html>"""
+    tmp = out_png.with_suffix(".html"); tmp.write_text(doc, encoding="utf-8")
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1066, "height": 1334}, device_scale_factor=2)
         pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
         pg.screenshot(path=str(out_png), full_page=False); b.close()
     tmp.unlink()
