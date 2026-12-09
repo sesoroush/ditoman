@@ -134,7 +134,7 @@ body{{width:1600px;height:900px;overflow:hidden;background:#f6f4ee;font-family:Y
 <div class="stripe"></div></body></html>"""
 
 
-def make(slug, out=None):
+def make(slug, out=None, english=None):
     from playwright.sync_api import sync_playwright
     meta = json.loads((ROOT / "scripts" / "books" / "data" / slug / "meta.json").read_text(encoding="utf-8"))
     cat = json.loads((ROOT / "data" / "books" / "catalog.json").read_text(encoding="utf-8"))
@@ -142,6 +142,7 @@ def make(slug, out=None):
     jacket = Image.open(ROOT / "assets" / "books" / f"{slug}.jpg")
     jw, jh = jacket.size
     bw = min(430, int(500 * jw / jh))            # jacket about 500 px tall, never cropped, never wider than 430
+    english = (out is None) if english is None else english
     out = pathlib.Path(out) if out else ROOT / "social" / slug
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "cover2.tmp.html"
@@ -159,6 +160,14 @@ def make(slug, out=None):
           const t=document.querySelector('.t').getBoundingClientRect(),R=document.querySelector('.R').getBoundingClientRect();
           return [Math.round(r.bottom),Math.round(f.top),Math.round(t.left),Math.round(R.left)]}""")
         pg.screenshot(path=str(out / "post.png"), clip={"x": 0, "y": 0, "width": 1600, "height": 900})
+        if english:   # the English set (en.webp, en-card.webp, en-thumb.webp) keeps its own square template
+            sys.path.insert(0, str(ROOT / "scripts"))
+            sys.path.insert(0, str(ROOT / "scripts" / "books"))
+            import en_covers
+            job = dict(kind="story", page=slug + ".html", folder=slug, title=meta["card_en_title"], dek=meta["sub_en"],
+                       kicker="Book summary", accent="yellow", size=(1080, 1080), out=out / "en.png")
+            en_covers.render(pg, job)
+            en_covers.finish(job)
         b.close()
     tmp.unlink()
     im = Image.open(out / "post.png").convert("RGB")
@@ -174,4 +183,5 @@ def make(slug, out=None):
 
 
 if __name__ == "__main__":
-    sys.exit(make(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sys.exit(make(args[0], args[1] if len(args) > 1 else None, english=False if "--no-en" in sys.argv else None))

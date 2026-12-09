@@ -116,7 +116,7 @@ def build(slug, cover=True):
     hero = f'''<main>
 <section class="hero">
 <div class="container">
-<div class="hero-image"><img lang="fa" src="social/{slug}/card.webp" srcset="social/{slug}/card.webp 900w, social/{slug}/post.webp 1254w" sizes="(max-width: 600px) 92vw, 760px" alt="{alt}" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/{slug}/en-card.webp" srcset="social/{slug}/en-card.webp 900w, social/{slug}/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="{alt}" onerror="this.parentElement.style.display='none'"></div>
+<div class="hero-image"><img lang="fa" src="social/{slug}/card.webp" srcset="social/{slug}/card.webp 1200w, social/{slug}/post.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" alt="{alt}" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/{slug}/en-card.webp" srcset="social/{slug}/en-card.webp 900w, social/{slug}/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="{alt}" onerror="this.parentElement.style.display='none'"></div>
 <div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
 <h1 lang="fa" dir="rtl" style="text-align:right">{e(meta["h1_fa"])}</h1>
 <h1 lang="en">{e(meta["h1_en"])}</h1>
