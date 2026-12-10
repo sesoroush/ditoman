@@ -39,15 +39,7 @@
     /* the one 16:9 frame of the site (Universal Image Display Standard V1.0): same rules as .dm-frame in the home page */
     .dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); }
     .dm-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; }
-    .post-body { padding: 24px 26px 22px; min-width: 0; }
-    /* Post Picture Rule (9 Dec 2026): every post shows a picture, beside the text on wide screens, above it on phones */
-    .post-pic { display: block; position: relative; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); aspect-ratio: var(--ar, 16 / 9); }
-    .post-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-    @media (min-width: 720px) {
-      .post.pic { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
-      .post-pic { margin-block: 22px; margin-inline: 22px 0; border: 1px solid var(--line); border-radius: 16px; }
-      .post.pic .post-body { padding-inline-start: 22px; }
-    }
+    .post-body { padding: 24px 26px 22px; }
     .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
     .post-meta .fa-date { font-family: var(--fa); }
     .post-text p { white-space: pre-line; line-height: 1.95; margin-bottom: 14px; font-size: 1.04rem; unicode-bidi: plaintext; }
