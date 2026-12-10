@@ -1476,7 +1476,7 @@ AUTO_CATS = [
      "تولید داخل، خودروسازان بورسی و تاریخ صنعتی که از پیکان شروع شد",
      "Domestic production, the listed carmakers, and an industry that began with the Paykan",
      ["iran-vehicles.html"],
-     [("iran-industry.html#map", "خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")]),
+     [("iran-industry.html", "خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")]),
     ("im", "خودروی وارداتی", "Imported",
      "سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید",
      "The three import routes, the conditions on each, and the world market they come from",

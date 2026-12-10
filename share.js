@@ -119,12 +119,13 @@
   var onScroll = function () { fab.classList.toggle("on", window.scrollY > 260); };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // PDF: shown only if pdf/<slug>.pdf exists (Persian page, not the translated twins)
+  // PDF: shown only if the slug is listed in pdf/index.json (written by scripts/make_pdf.py).
+  // One small list instead of probing pdf/<slug>.pdf, so pages without a PDF make no 404 request.
   var m = location.pathname.match(/\/([^\/]+)\.html$/);
   if (m && !/\.(en|ar|zh|tr|ru|pt|es|fr|de)$/.test(m[1]) && lang === "fa") {
     var pdf = "pdf/" + m[1] + ".pdf";
-    fetch(pdf, { method: "HEAD" }).then(function (r) {
-      if (!r.ok) return;
+    fetch("pdf/index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      if (!Array.isArray(list) || list.indexOf(m[1]) < 0) return;
       var nm = "دیتومان - " + title.replace(/\s*[|\-–]\s*دیتومان.*$/, "").replace(/[^\p{L}\p{N}\s._-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 90) + ".pdf";
       var a = document.createElement("a");
       a.className = "pdfdl"; a.href = pdf; a.setAttribute("download", nm); a.title = L[7];

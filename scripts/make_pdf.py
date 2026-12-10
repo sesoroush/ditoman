@@ -7,9 +7,9 @@ tables, optional extras, glossary and sources taken from the page itself, closin
 Reads <slug>.html (the #fa-content block, h1, subtitle, badge, hero image, ld+json date), writes pdf/<slug>.pdf.
 Optional extras: scripts/pdf_extras/<slug>.html, first line  <!-- before: some opening words of a paragraph -->
 puts the rest of the file right before the first <p> that starts with those words (used for charts).
-share.js shows the download button only when pdf/<slug>.pdf exists. Needs Playwright with Chromium and pypdf.
+share.js shows the download button only for slugs listed in pdf/index.json, which this script rewrites from the PDFs in pdf/. Needs Playwright with Chromium and pypdf.
 """
-import base64, io, pathlib, re, sys, tempfile
+import base64, io, json, pathlib, re, sys, tempfile
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -158,8 +158,16 @@ def build(slug, play):
     return dest
 
 
+def write_index():
+    """pdf/index.json: the slugs that have a PDF; share.js reads it instead of probing each file."""
+    OUT.mkdir(exist_ok=True)
+    slugs = sorted(p.stem for p in OUT.glob("*.pdf"))
+    (OUT / "index.json").write_text(json.dumps(slugs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for s in sys.argv[1:]: build(s, b)
         b.close()
+    write_index()

@@ -212,17 +212,21 @@ def chrome():
 def shot(photo, slug, cls=""):
     alt = photo["alt"]
     if photo.get("file"):
-        inner = f'<img src="companies/{e(slug)}/{e(photo["file"])}" alt="{e(alt["en"])}" loading="lazy" />'
+        eager = ' fetchpriority="high"' if cls == "main" else ' loading="lazy"'
+        inner = f'<img src="companies/{e(slug)}/{e(photo["file"])}" alt="{e(alt["en"])}"{eager} />'
         caption = t(alt)
         if photo.get("credit"):
-            caption += f'<small class="k-credit">{t(photo["credit"])}</small>'
+            cr = photo["credit"]
+            # a link only on the profile page: directory cards are links themselves, and links cannot nest
+            link = f' <a href="{e(cr["url"])}" target="_blank" rel="noopener noreferrer">↗</a>' if cr.get("url") and cls == "main" else ""
+            caption += f'<small class="k-credit">{t(cr)}{link}</small>'
     else:
         inner = ART[photo["art"]]
         caption = t(UI["art"])
     return f'<figure class="k-shot {cls}">{inner}<figcaption>{caption}</figcaption></figure>'
 
 
-def page(title, desc, path, body, image=None):
+def page(title, desc, path, body, image=None, og="og-image.jpg"):
     header, footer = chrome()
     robots = '<meta name="robots" content="noindex" />' if image == "draft" else ""
     return f"""<!DOCTYPE html>
@@ -243,7 +247,7 @@ def page(title, desc, path, body, image=None):
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(desc)}" />
   <meta property="og:url" content="{BASE}{path}" />
-  <meta property="og:image" content="{BASE}og-image.jpg" />
+  <meta property="og:image" content="{BASE}{og}" />
   <meta name="theme-color" content="#04090c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -396,8 +400,10 @@ def company_page(c):
     </section>
   </main>"""
     title = f'{c["name"]["en"]} ({c["name"]["fa"]}) | Iranian Companies | Ditoman'
+    main_file = c["photos"]["main"].get("file")
     return page(title, c["tagline"]["en"], f"{slug}.html", body,
-                "draft" if c["status"] == "draft" else None)
+                "draft" if c["status"] == "draft" else None,
+                f"companies/{slug}/{main_file}" if main_file else "og-image.jpg")
 
 
 KB_NOTE = {

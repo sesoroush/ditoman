@@ -160,6 +160,7 @@ def update_report_archive(entries):
         tools = [
             ("press", "خلاصه اخبار ایران", "Iran press review"),
             ("world", "خلاصه اخبار جهان", "World news digest"),
+            ("shorts", "خبرهای کوتاه روز", "News in brief"),
             ("prices", "قیمت‌ها و گزارش بازار", "Prices and market reports"),
             ("learn", "آموزش", "Lessons"),
             ("books", "کتابخانه", "Library"),

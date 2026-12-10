@@ -321,7 +321,7 @@ def price_label(market, lang):
     return f'{value} · {localized(lang, PRICE[value])}' if value in PRICE else status_label(None, lang)
 
 
-def page(slug, lang, title, description, body, identifier=""):
+def page(slug, lang, title, description, body, identifier="", image=""):
     header, footer = chrome()
     direction = tr(lang, "rtl", "ltr")
     href = BASE + url(slug, lang)
@@ -338,10 +338,11 @@ def page(slug, lang, title, description, body, identifier=""):
 <meta name="description" content="{e(description)}" />
 <link rel="canonical" href="{href}" />
 {alternates}
+{f'<meta property="og:image" content="{BASE}{image}" />' if image else ''}
 <link rel="stylesheet" href="fonts.css?v=1" />
 <link rel="stylesheet" href="site.css?v=20261203" />
 <link rel="stylesheet" href="theme.css?v=20261203b" />
-<link rel="stylesheet" href="markets-atlas.css?v={3 if slug == INDEX else 1}" />
+<link rel="stylesheet" href="markets-atlas.css?v={3 if slug == INDEX else 2}" />
 <script src="lang.js?v=20261208ma" defer></script>
 <script src="search.js?v=20261203" defer></script>
 <script src="markets-atlas.js?v=1" defer></script>
@@ -412,17 +413,25 @@ def market_photos():
     return json.loads(PHOTO_CREDITS.read_text(encoding="utf-8"))
 
 
-def market_photo(market, lang):
+def market_photo(market, lang, hero=False):
     identifier = market["id"]
     photo = market_photos().get(identifier)
     if not photo:
-        return ""
+        # a page without a sourced photo shows a Ditoman illustration, labelled as such (9 Dec 2026); cards stay text-only
+        drawn = f"img/markets-atlas/ill/{identifier.lower()}.webp"
+        if not hero or not (ROOT / drawn).is_file():
+            return ""
+        label = tr(lang, "طرح دیتومان؛ تصویر مستند نیست", "Ditoman illustration; not a documentary image")
+        return f'''<figure class="ma-photo ma-hero ma-drawn">
+    <img src="{drawn}" width="720" height="480" loading="eager" decoding="async" fetchpriority="high" alt="" />
+    <figcaption>{label}</figcaption>
+  </figure>'''
     filename = f"img/markets-atlas/{identifier.lower()}.webp"
     caption = photo.get("caption", {}).get(lang, "")
     description = caption or tr(lang, f"عکس {market_name(market, lang)}", f"Photo of {market_name(market, lang)}")
-    loading = "eager" if identifier in {"IR-001", "IR-002", "IR-003"} else "lazy"
-    priority = ' fetchpriority="high"' if identifier == "IR-001" else ""
-    return f'''<figure class="ma-photo">
+    loading = "eager" if hero or identifier in {"IR-001", "IR-002", "IR-003"} else "lazy"
+    priority = ' fetchpriority="high"' if hero or identifier == "IR-001" else ""
+    return f'''<figure class="ma-photo{' ma-hero' if hero else ''}">
     <img src="{filename}" width="720" height="480" loading="{loading}" decoding="async"{priority} alt="{e(description)}" />
     <figcaption>{f'<span class="ma-photo-caption">{e(caption)}</span>' if caption else ''}
       <a href="{e(photo["source"])}"><bdi>{e(photo["author"])}</bdi></a> ·
@@ -651,6 +660,7 @@ def detail(market, data, lang, heritage):
   {native_name(market, lang)}
   {f'<p class="ma-lead" lang="en">{e(market["seo"]["description_en"])}</p>' if lang == 'en' else ''}
 </section>
+{market_photo(market, lang, hero=True)}
 <div class="ma-summary">
   <dl><dt>{tr(lang, 'کالای اصلی', 'Main products')}</dt><dd>{sector}</dd></dl>
   <dl><dt>{tr(lang, 'مدل معامله', 'Trade model')}</dt><dd>{e(model)}</dd></dl>
@@ -679,7 +689,9 @@ def detail(market, data, lang, heritage):
 </section>
 {related}
 '''
-    return page(market["route_slug"], lang, title, description, body, market["id"])
+    image = (f"img/markets-atlas/{market['id'].lower()}.webp" if market["id"] in market_photos()
+             else f"img/markets-atlas/ill/{market['id'].lower()}.webp")
+    return page(market["route_slug"], lang, title, description, body, market["id"], image)
 
 
 @lru_cache

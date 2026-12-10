@@ -40,7 +40,7 @@
 
 | کار | روش |
 |---|---|
-| پست تازه | فایل تازه‌ی `telegram/YYYY-MM-DD-NN-<slug>.md` (قالب پست‌های موجود؛ خط اول اختیاری `image: <path>`). push = ارسال فوری به کانال (`telegram.yml`). |
+| پست تازه | فایل تازه‌ی `telegram/YYYY-MM-DD-NN-<slug>.md` (قالب پست‌های موجود؛ خط اول `image: <path>`، برای تصویر پست در «تازه‌ها»). push = ارسال فوری به کانال (`telegram.yml`). در سایت هر پست تصویر دارد: DESIGN_SYSTEM.md، بخش «قاعده‌ی تصویر پست‌ها در تازه‌ها». |
 | نام، توضیح، پین، حذف پیام، ویرایش متن پست | فایل `telegram/admin/requests/<id>.json` (`telegram-admin.yml`؛ قالب در سر `scripts/tg_admin.py`). |
 
 قواعد مسیر admin:

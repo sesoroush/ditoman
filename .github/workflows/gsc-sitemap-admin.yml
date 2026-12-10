@@ -3,11 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Verify permission or submit the news sitemap
+        description: Verify permission, or submit the news sitemap, the main sitemap, or both
         type: choice
         options:
           - verify
           - submit-news-sitemap
+          - submit-main-sitemap
+          - submit-all-sitemaps
         default: verify
         required: true
 permissions: {}
@@ -19,7 +21,7 @@ jobs:
     steps:
       - name: Install Google authentication library
         run: python3 -m pip install --quiet google-auth requests
-      - name: Verify access or submit fixed news sitemap
+      - name: Verify access or submit sitemaps
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           OPERATION: ${{ inputs.operation }}
@@ -31,13 +33,15 @@ jobs:
           from google.auth.transport.requests import AuthorizedSession
 
           operation = os.environ["OPERATION"]
-          if operation not in {"verify", "submit-news-sitemap"}:
+          if operation not in {"verify", "submit-news-sitemap", "submit-main-sitemap", "submit-all-sitemaps"}:
               raise SystemExit("Unsupported operation")
           key = os.environ.get("GSC_SERVICE_ACCOUNT")
           if not key:
               raise SystemExit("Search Console credential is not configured")
           site = "https://ditoman.com/"
           sitemap = site + "news-sitemap.xml"
+          wanted = {"submit-news-sitemap": ["news-sitemap.xml"], "submit-main-sitemap": ["sitemap.xml"],
+                    "submit-all-sitemaps": ["sitemap.xml", "news-sitemap.xml"]}.get(operation, [])
           root = "https://www.googleapis.com/webmasters/v3/sites/" + quote(site, safe="")
           scope = "https://www.googleapis.com/auth/webmasters"
           if operation == "verify":
@@ -57,11 +61,15 @@ jobs:
               else:
                   if permission not in {"siteFullUser", "siteOwner"}:
                       raise SystemExit("Full permission required")
-                  target = root + "/sitemaps/" + quote(sitemap, safe="")
-                  response = session.put(target, timeout=30)
-                  response.raise_for_status()
-                  print("Google accepted the news sitemap submission.")
-                  response = session.get(target, timeout=30)
-                  response.raise_for_status()
-                  print("News sitemap registration verified:", response.json().get("path") == sitemap)
+                  for name in wanted:
+                      path = site + name
+                      target = root + "/sitemaps/" + quote(path, safe="")
+                      response = session.put(target, timeout=30)
+                      response.raise_for_status()
+                      print("Google accepted the submission of", path)
+                      response = session.get(target, timeout=30)
+                      response.raise_for_status()
+                      info = response.json()
+                      print(" registered:", info.get("path") == path, "| last submitted:", info.get("lastSubmitted"),
+                            "| last downloaded:", info.get("lastDownloaded"), "| pending:", info.get("isPending"))
           PY
