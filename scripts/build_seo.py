@@ -17,6 +17,7 @@ ARTICLES = {"book-the-big-fix.html", "book-the-prize.html", "book-the-scout-mind
 ARTICLES.add("hormuz-oil-household-economy.html")
 ARTICLES.add("gulf-shared-economic-security.html")
 ARTICLES.add("rare-earth-free-motor-ornl-borgwarner.html")
+ARTICLES.add("urban-night-economy-interactive-lighting.html")
 ARTICLES.add("philosophy-art-of-living-stoicism-descartes-existentialism.html")
 ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
 
@@ -166,7 +167,7 @@ def crumbs(*items):
 
 
 # share picture overrides (a wide 1200x630 picture where the page leads with a 16:9 illustration instead of a square cover)
-OG_OVERRIDE = {"rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
+OG_OVERRIDE = {"urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
 
 
 def hero_image(text):
