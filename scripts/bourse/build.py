@@ -40,7 +40,8 @@ def pct(p):
 
 
 def load(sample):
-    mw = json.load(open(ROOT / "data/iran/tse/marketwatch.json"))["marketwatch"]
+    import os
+    mw = json.load(open(os.environ.get("BOURSE_MW") or ROOT / "data/iran/tse/marketwatch.json"))["marketwatch"]
     st = {c["insCode"]: c for c in json.load(open(ROOT / "data/iran/tse/stocks.json"))["companies"]}
     rows = []
     for r in mw:
@@ -68,30 +69,30 @@ def card(top, ups, downs, active, adv, dec, flat, total_val, idx, notes, date, s
     dmark = b64(ROOT / "brand/logo/ditoman-d-on-dark.png")
     css = fonts + """
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;background:#101313;color:#101313;font-family:Vz,sans-serif;direction:rtl}
-.frame{margin:0 10px 10px;background:#f8f5ee;width:1060px}
-.top{margin:0 -10px;background:#101313;color:#f2f0ea;height:112px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:6px solid #e9b23e}
+body{width:1080px;background:#000;color:#f2f0ea;font-family:Vz,sans-serif;direction:rtl}
+.frame{margin:0 10px 10px;background:#171a1a;width:1060px}
+.top{margin:0 -10px;background:#000;color:#f2f0ea;height:112px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:6px solid #e9b23e}
 .top span{font-size:25px;font-weight:500;width:300px;white-space:nowrap}.top .tm{text-align:left}.top img{height:70px}
 main{padding:0 40px}
-.title{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:4px solid #101313}
-.title h1{font-size:58px;font-weight:900;line-height:1.15}.title em{font-size:26px;color:#525950;font-style:normal;font-weight:500}
-.blk{border-bottom:3px solid #101313;padding-bottom:14px}
-.bh{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px}.bh h2{font-size:42px;font-weight:900}.sub{font-size:24px;color:#525950;font-weight:500}
+.title{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:4px solid #f2f0ea}
+.title h1{font-size:58px;font-weight:900;line-height:1.15}.title em{font-size:26px;color:#a9ada7;font-style:normal;font-weight:500}
+.blk{border-bottom:3px solid #f2f0ea;padding-bottom:14px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px}.bh h2{font-size:42px;font-weight:900}.sub{font-size:24px;color:#a9ada7;font-weight:500}
 .kpi{display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:14px;border-top:6px solid #2f6bff}
-.kpi div{padding:10px 14px 4px;border-left:1px solid #cfcdc6}.kpi div:last-child{border-left:0}
-.kpi b{display:block;font-size:24px;font-weight:600;color:#525950}.kpi i{display:block;font-style:normal;font-size:44px;font-weight:900;line-height:1.25}
+.kpi div{padding:10px 14px 4px;border-left:1px solid #3b403e}.kpi div:last-child{border-left:0}
+.kpi b{display:block;font-size:24px;font-weight:600;color:#a9ada7}.kpi i{display:block;font-style:normal;font-size:44px;font-weight:900;line-height:1.25}
 .kpi .chg{font-size:24px}
-.chg{font-size:24px;font-weight:700;white-space:nowrap}.chg.up{color:#155a4b}.chg.down{color:#a13831}.chg.flat{color:#525950}
+.chg{font-size:24px;font-weight:700;white-space:nowrap}.chg.up{color:#35d0a5}.chg.down{color:#ff4d45}.chg.flat{color:#a9ada7}
 table{width:100%;border-collapse:collapse;margin-top:10px}
-th{font-size:21px;color:#525950;font-weight:500;text-align:right;padding:4px 6px;border-bottom:1px solid #101313}
-td{font-size:28px;font-weight:700;padding:6px 6px;border-bottom:1px solid #d9d6cd;white-space:nowrap}
-td.s{font-weight:900;font-size:30px}td.n{font-weight:500;font-size:22px;color:#525950;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+th{font-size:21px;color:#a9ada7;font-weight:500;text-align:right;padding:4px 6px;border-bottom:1px solid #f2f0ea}
+td{font-size:28px;font-weight:700;padding:6px 6px;border-bottom:1px solid #2d3231;white-space:nowrap}
+td.s{font-weight:900;font-size:30px}td.n{font-weight:500;font-size:22px;color:#a9ada7;max-width:300px;overflow:hidden;text-overflow:ellipsis}
 td.l{text-align:left}
 .two{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
 .two table td{font-size:26px}.two h3{font-size:30px;font-weight:900;margin-top:16px}
 .notes li{font-size:26px;font-weight:600;line-height:1.7;margin-right:26px}
 .foot{display:flex;align-items:center;gap:16px;padding:0 40px;height:96px;direction:ltr}.foot img{width:64px;height:64px}
-.foot .url{font-size:25px;font-weight:700}.foot .src{margin-left:auto;text-align:right;direction:rtl;font-size:21px;color:#525950;line-height:1.55}
+.foot .url{font-size:25px;font-weight:700}.foot .src{margin-left:auto;text-align:right;direction:rtl;font-size:21px;color:#a9ada7;line-height:1.55}
 .sample{position:absolute;top:128px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px;z-index:9}
 """
     def tbl(rows, cols):
@@ -148,12 +149,24 @@ def main():
     label = "ساعت ۱۴:۰۰ به وقت تهران"
     html = card(top, ups, downs, active, adv, dec, flat, total, idx, notes, date, sample, label)
     OUT.mkdir(parents=True, exist_ok=True)
+    jy, jm, jd = g2j(date.year, date.month, date.day)
+    L = lambda r: f"{r['sym']} {r['chg']:+.1f}٪".replace("+", "▲ ").replace("-", "▼ ").translate(FA)
+    cap = (f"📊 بورس تهران · گزارش میان‌روز\n{FA_DAYS[date.weekday()]} {jd} {FA_MONTHS[jm-1]} {jy}".translate(FA) + "\n\n"
+           + (f"شاخص کل: {n0(idx['value'])} ({idx.get('pct', 0):+.2f}٪)\n".translate(FA) if idx else "")
+           + f"ارزش معاملات سهام: {n0(total)} میلیارد تومان\nنمادهای مثبت {n0(adv)} · منفی {n0(dec)}\n\n"
+           + "🟢 بیشترین رشد: " + "، ".join(L(r) for r in ups[:4]) + "\n🔴 بیشترین افت: " + "، ".join(L(r) for r in downs[:4])
+           + "\n💰 بیشترین ارزش معاملات: " + "، ".join(r["sym"] for r in active[:4])
+           + ("\n\n" + "\n".join("• " + x for x in notes) if notes else "")
+           + "\n\nمنبع: TSETMC · اطلاعات آماری است و توصیه سرمایه‌گذاری نیست.\nیادگیری • ارتباط • تکامل\nLearn • Connect • Evolve\n@Ditoman_tm")
+    (OUT / "caption.txt").write_text(cap, encoding="utf-8")
     (OUT / ".card.html").write_text(html, encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 2000})
         pg.goto((OUT / ".card.html").as_uri()); pg.wait_for_timeout(400)
         pg.screenshot(path=str(OUT / "latest.png"), full_page=True); b.close()
+    if total < 1000 and "--sample" not in a:
+        print("SKIP: market closed or no trades"); sys.exit(3)
     print("rows", len(rows), "adv", adv, "dec", dec, "value bn", round(total))
     print("top1", top[0]["sym"], "ups", [r["sym"] for r in ups], "downs", [r["sym"] for r in downs])
 

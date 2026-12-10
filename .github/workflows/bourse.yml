@@ -1,0 +1,47 @@
+name: Tehran exchange midday summary
+
+# 14:00 Tehran, Saturday to Wednesday (10:30 UTC). The cron stays OFF until Soroush approves the first live run;
+# start by hand with Run workflow (skip_telegram=true to only build the card). The website is not touched.
+on:
+  # schedule:
+  #   - cron: "30 10 * * 0-3,6"
+  workflow_dispatch:
+    inputs:
+      skip_telegram:
+        description: "true = build the card but do not post"
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  bourse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install renderer
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Fetch live data
+        env: { BOURSE_MW: /tmp/mw.json }
+        run: python3 scripts/bourse/fetch.py
+      - name: Build card
+        env: { BOURSE_MW: /tmp/mw.json }
+        run: |
+          D="$(TZ=Asia/Tehran date +%F)"
+          python3 scripts/bourse/build.py --date "$D"
+      - name: Post to Telegram
+        if: ${{ github.event.inputs.skip_telegram != 'true' }}
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" -F "chat_id=$CHAT_ID" \
+            -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)" | jq '{ok, description, message_id: .result.message_id}'
+      - name: Save card
+        run: |
+          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
+          git add market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json || true
+          git commit -m "Bourse summary $(date -u +%F)" || exit 0
+          git pull --rebase origin main; git push origin HEAD:main
