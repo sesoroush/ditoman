@@ -10,7 +10,7 @@
 
 ## ساختار سایت
 - سایت ایستا: فایل‌های HTML ساخته‌شده در ریشه‌ی مخزن، به‌علاوه‌ی CSS و JS ساده (بدون فریم‌ورک و بدون سرور).
-- نام‌گذاری زبان: `page.html` فارسی (پایه)، `page.en.html` انگلیسی، `page.<ar|zh|tr|ru|pt|es|fr|de>.html` برای زبان‌های دیگر. همه‌ی صفحه‌ها هنوز در هر ده زبان نیستند؛ ترجمه به‌تدریج و روزانه انجام می‌شود (صف: `data/i18n/translation-queue.json`).
+- نام‌گذاری زبان: `page.html` فارسی (پایه)، `page.en.html` انگلیسی، `page.<ar|zh|tr|ru|pt|es|fr|de>.html` برای زبان‌های دیگر. از ۱۰ دسامبر ۲۰۲۶ فقط fa و en فعال‌اند (`SITEMAP_LANGS` در `scripts/build_seo.py`): صفحه‌های هشت زبان دیگر به‌جز `index.<lang>.html` برچسب `noindex, follow` دارند و در sitemap نیستند. ترجمه‌ی روزانه متوقف است (صف `data/i18n/translation-queue.json` سر جایش مانده). بازگرداندن یک زبان: افزودن کدش به `SITEMAP_LANGS` و ساخت دوباره.
 - پوشه‌ها:
   - `assets/`، `img/`، `photos/`، `social/` — تصویرها، جلدها، کاورهای شبکه‌های اجتماعی (WebP برای سایت).
   - `data/` — داده‌ی ساختاریافته: `front.json` (تنظیم صفحه‌ی اول)، `tags.json` و `tags-assigned.json`، `companies/`، `books/`، `iran/`، `guides/`، `i18n/`، `photos.json`، `seo/`.

@@ -1825,8 +1825,8 @@ def edition(lang):
   <section class="ed-hero">
     <div class="wrap">
       <h1>{t("اقتصاد، فناوری و ایران، به زبان ساده", "Economy, technology and Iran, explained")}</h1>
-      <p>{t("دیتومان رسانه و پلتفرم دانش ده‌زبانه است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", "Ditoman is a ten-language media and knowledge platform: how the world economy works, and where Iran stands in it.")}</p>
-      <p class="ed-note">{t("صفحه‌های زیر به زبان شما هم هست. کل سایت به فارسی و انگلیسی است.", "The pages below are available in your language. The full site is in Persian and English.")}</p>
+      <p>{t("دیتومان رسانه و پلتفرم دانش است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", "Ditoman is a media and knowledge platform: how the world economy works, and where Iran stands in it.")}</p>
+      <p class="ed-note">{t("نسخه‌ی کامل دیتومان به زبان شما پیش از پایان ۲۰۲۷ فعال می‌شود. تا آن زمان، کل سایت به فارسی و انگلیسی در دسترس است.", "The full Ditoman edition in your language will launch before the end of 2027. Until then, the whole site is available in Persian and English.")}</p>
       <div class="ed-act"><a class="fp-cta" href="iran.html">{t("ایران نویگیتر", "Iran Navigator")}</a><a class="btn-ghost" href="{full}">{t("نسخه‌ی کامل انگلیسی", "Full English edition")}</a></div>
     </div>
   </section>
@@ -1840,7 +1840,7 @@ def edition(lang):
 .ed-hero h1 {{ font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.15; color: #090909; max-width: 22ch; }}
 html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit; font-weight: 800; line-height: 1.4; }}
 .ed-hero p {{ font-size: 1.12rem; line-height: 1.8; color: #3b332c; margin-top: 12px; max-width: 62ch; }}
-.ed-hero .ed-note {{ font-size: 0.95rem; color: #5c5248; }}
+.ed-hero .ed-note {{ font-size: 1.05rem; font-weight: 800; color: #101F22; }}
 .ed-act {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }}
 .ed-sec {{ margin-top: 40px; }}
 .ed-sec h2 {{ font-size: 1.4rem; font-weight: 600; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 16px; }}

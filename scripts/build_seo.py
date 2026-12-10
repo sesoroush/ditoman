@@ -401,7 +401,14 @@ def process(path):
     want('og:image:alt', f'<meta property="og:image:alt" content="{e(title)}" />')
     # indexable pages: search may show the large picture (Google Discover, image results); noindex pages
     # already carry their own robots tag and are left alone
-    want('name="robots"', '<meta name="robots" content="max-image-preview:large" />')
+    if page_lang(name) not in SITEMAP_LANGS and base_of(name) != "index.html":
+        # the other eight editions keep only their homepage in search until they are expanded (10 Dec 2026, manager):
+        # the pages stay online for readers who arrive on them, but search engines are asked not to index them.
+        # Add the language to SITEMAP_LANGS to bring it back (this tag then returns to the normal one).
+        bare = re.sub(r'<meta\s+name="robots"[^>]*>\s*', "", bare)
+        tags.append('<meta name="robots" content="noindex, follow" />')
+    else:
+        want('name="robots"', '<meta name="robots" content="max-image-preview:large" />')
     want('twitter:card', '<meta name="twitter:card" content="summary_large_image" />')
     # X/Twitter reads og: tags too, but some clients (and validators) want their own (3 Dec 2026)
     want('twitter:title', f'<meta name="twitter:title" content="{e(title)}" />')
