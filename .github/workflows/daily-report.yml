@@ -122,22 +122,8 @@ jobs:
           PNG="$(ls -t market/reports/*.png | head -n 1)"
           echo "Sending $PNG"
           set +e
-          # Tall card -> pages of at most 1.2 x width (Telegram crops taller previews around the middle), sent as one album
-          python3 scripts/report/split.py "$PNG" > split.log 2>&1; cat split.log
-          N=$(ls market/pages/p*.png 2>/dev/null | wc -l)
-          if [ "$N" -ge 2 ]; then
-            MEDIA='['; ARGS=()
-            for i in $(seq 1 "$N"); do
-              ITEM="{\"type\":\"photo\",\"media\":\"attach://p$i\""
-              [ "$i" = 1 ] && ITEM="$ITEM,\"caption\":$(jq -Rs . < market/caption.txt)"
-              MEDIA="$MEDIA$ITEM}"; [ "$i" -lt "$N" ] && MEDIA="$MEDIA,"
-              ARGS+=(-F "p$i=@market/pages/p$i.png;type=image/png")
-            done
-            MEDIA="$MEDIA]"
-            curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMediaGroup" \
-              --form-string "chat_id=$CHAT_ID" --form-string "media=$MEDIA" "${ARGS[@]}" > resp.json 2> curl-err.txt
-            if jq -e '.ok' resp.json > /dev/null 2>&1; then jq '{ok, result: .result[0] | {message_id}}' resp.json | jq '{ok, message_id: .result.message_id}' > /dev/null; jq '.result = (.result[0])' resp.json > resp1.json && mv resp1.json resp.json; else echo "album failed, falling back to one photo" >&2; N=1; fi
-          fi
+          # One single photo (Soroush, 10 Dec 2026: not an album of pages)
+          N=1
           if [ "$N" -lt 2 ]; then
             curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
               --form-string "chat_id=$CHAT_ID" \
