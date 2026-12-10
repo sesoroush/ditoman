@@ -2,7 +2,7 @@
 
 Ditoman's library is a list of books in ten fields (`data/books/catalog.json`): the original 100 plus titles added later (101 onward). Every book gets a
 bilingual summary page on ditoman.com, a banner in the fixed book template, and a short Telegram post.
-One summary goes to Telegram every day at 10:00 Tehran, picked at random from the prepared ones.
+One summary goes to Telegram every day at 08:00 Tehran (and 22:00), picked at random from the prepared ones.
 
 ## Files
 
@@ -155,7 +155,7 @@ Soroush asked for the library to keep growing by itself and for two posts a day.
 
 | Time | Task | What it does |
 |---|---|---|
-| 09:40 → 10:03 | Ditoman book of the day | posts one prepared book (slot "am") |
+| 07:40 → 08:03 | Ditoman book of the day | posts one prepared book (slot "am"): a hopeful, planning, work or production book from data/books/morning.json, a good start to the morning (`pick.py post am`) |
 | 12:47 | Ditoman books: find 10 new books | adds 10 new best-selling / most-read books in our fields, with reviewed jackets |
 | 14:17, 17:17, 01:17, 04:17 | Ditoman books: prepare summaries | each run claims 3 books and publishes their summaries (site only) |
 | 21:40 → 22:03 | Ditoman book of the day | posts one prepared book (slot "pm") |
