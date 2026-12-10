@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang="en" data-lang-lock="en" data-site-lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite | Ditoman</title>
+<meta name="description" content="Comment fonctionne l’internet par satellite, ce qu’il peut et ne peut pas offrir, et pourquoi la résilience et la responsabilité comptent pour l’avenir de la connectivité" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/starlink-dual-use-connectivity.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/starlink-dual-use-connectivity.en.html" />
+  <link rel="alternate" hreflang="ar" href="https://ditoman.com/starlink-dual-use-connectivity.ar.html" />
+  <link rel="alternate" hreflang="zh" href="https://ditoman.com/starlink-dual-use-connectivity.zh.html" />
+  <link rel="alternate" hreflang="tr" href="https://ditoman.com/starlink-dual-use-connectivity.tr.html" />
+  <link rel="alternate" hreflang="ru" href="https://ditoman.com/starlink-dual-use-connectivity.ru.html" />
+  <link rel="alternate" hreflang="pt" href="https://ditoman.com/starlink-dual-use-connectivity.pt.html" />
+  <link rel="alternate" hreflang="es" href="https://ditoman.com/starlink-dual-use-connectivity.es.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/starlink-dual-use-connectivity.html" />
+  <!-- hreflang:end -->
+  <link rel="stylesheet" href="i18n.css?v=20261121a" />
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/starlink-dual-use-connectivity.fr.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite | Ditoman" />
+<meta property="og:description" content="Comment fonctionne l’internet par satellite, ce qu’il peut et ne peut pas offrir, et pourquoi la résilience et la responsabilité comptent pour l’avenir de la connectivité" />
+<meta property="og:url" content="https://ditoman.com/starlink-dual-use-connectivity.fr.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/starlink-dual-use-connectivity/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite | Ditoman" />
+<meta name="twitter:description" content="Comment fonctionne l’internet par satellite, ce qu’il peut et ne peut pas offrir, et pourquoi la résilience et la responsabilité comptent pour l’avenir de la connectivité" />
+<meta name="twitter:image" content="https://ditoman.com/editorial/starlink-dual-use-connectivity/og.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://ditoman.com/starlink-dual-use-connectivity.fr.html#page",
+   "url": "https://ditoman.com/starlink-dual-use-connectivity.fr.html",
+   "name": "Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite | Ditoman",
+   "description": "Comment fonctionne l’internet par satellite, ce qu’il peut et ne peut pas offrir, et pourquoi la résilience et la responsabilité comptent pour l’avenir de la connectivité",
+   "inLanguage": "fr",
+   "isPartOf": {
+    "@id": "https://ditoman.com/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite",
+     "item": "https://ditoman.com/starlink-dual-use-connectivity.fr.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.fr.html" aria-label="Ditoman"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.en.html"><span class="i-en" lang="en">Dernières</span></a>
+        <a href="markets.en.html"><span class="i-en" lang="en">Économie et marchés</span></a>
+        <a href="automotive.en.html"><span class="i-en" lang="en">Automobile</span></a>
+        <a href="technology.en.html" class="active"><span class="i-en" lang="en">Sciences et technologies</span></a>
+        <a href="iran.fr.html"><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.en.html"><span class="i-en" lang="en">Lumières allumées</span></a>
+        <a href="learn.fr.html"><span class="i-en" lang="en">Apprendre</span></a>
+        <a href="navigator.en.html"><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Ouvrir le menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-en" lang="en">Toutes les rubriques</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Rubriques</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Dernières</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Économie et marchés</span></span></a><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Automobile</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Sciences et technologies</span></span></a><a class="menu-tile" href="iran.fr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Lumières allumées</span></span></a><a class="menu-tile" href="learn.fr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Apprendre</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Autres rubriques</span></p><div class="menu-grid"><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Bibliothèque</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Arts et culture</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Santé et médecine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Données et outils</span></p><div class="menu-grid"><a class="menu-tile" href="prices.fr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Prix</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Calendrier des marchés</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Revue de presse</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Base d'entreprises</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Guide des licences</span></span></a><a class="menu-tile" href="fact-check.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Vérification des faits</span></span></a><a class="menu-tile" href="account.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Adhésion</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Apprentissage</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.fr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Apprendre et gagner</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.fr.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Token TMN</span></span></a><span class="mp-wp"><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Livre blanc</span></a></span><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">À propos</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Charte éditoriale</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-en" lang="en">Chaînes</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fr" src="editorial/starlink-dual-use-connectivity/16x9-800.webp" srcset="editorial/starlink-dual-use-connectivity/16x9-400.webp 400w, editorial/starlink-dual-use-connectivity/16x9-800.webp 800w, editorial/starlink-dual-use-connectivity/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="Illustration conceptuelle de Ditoman : connectivité satellitaire reliant l’orbite terrestre et les communautés, fond sombre avec des touches de turquoise" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fr">Illustration éditoriale de Ditoman, ni photographie documentaire</span></p></div>
+<div class="lesson-badge"><span lang="fr">Science et technologie · Infrastructure numérique</span></div>
+<!--/h1-->
+<h1 lang="fr">Starlink et l’avenir de la connectivité : le dilemme du double usage de l’internet par satellite</h1>
+
+<p class="subtitle" lang="fr">Comment fonctionne l’internet par satellite, ce qu’il peut et ne peut pas offrir, et pourquoi la résilience et la responsabilité comptent pour l’avenir de la connectivité</p>
+<div class="stats">
+<div class="stat"><b lang="fr">6,3 milliards</b><span lang="fr">personnes en ligne dans le monde, 76 % de la population (estimation de l’UIT, 2026)</span></div>
+<div class="stat"><b lang="fr">Environ 2 milliards</b><span lang="fr">toujours hors ligne ; ce n’est pas la même chose que des clients payants</span></div>
+<div class="stat"><b lang="fr">≈550 contre ≈35 786</b><span lang="fr">km : altitudes représentatives des orbites LEO et géostationnaire</span></div>
+<div class="stat"><b lang="fr">348</b><span lang="fr">satellites dans le plan actualisé d’IRIS² ; premiers lancements prévus en 2029</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">Persan</button><button class="lang-button" onclick="showLanguage('en')">Anglais</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>Le haut débit par satellite peut réduire la distance entre une école rurale et l’économie mondiale. Pourtant, un réseau qui relie foyers, entreprises et services essentiels soulève aussi des questions de sécurité, de propriété et de responsabilité. Ce rapport examine l’internet par satellite sous l’angle de la technologie, de l’économie et des infrastructures.</blockquote>
+<h2 data-sh><span class="check-number">1.</span> Pourquoi l’orbite basse compte</h2>
+<p>Les satellites géostationnaires classiques évoluent à environ 35 786 km. Starlink indique une altitude orbitale représentative d’environ 550 km et compare une latence d’environ 25 ms à 600 ms ou plus pour le service satellitaire classique. <sup class="rf">[<a href="#s1">1</a>]</sup> Ce sont des illustrations des fournisseurs, non des garanties de service. La capacité, les équipements, les conditions locales et la disponibilité du réseau déterminent la performance réelle. La connectivité satellitaire complète la fibre et les réseaux mobiles, sans nécessairement les remplacer. Une architecture distribuée ne rend pas le service à l’abri des perturbations.</p>
+<h2 data-sh><span class="check-number">2.</span> Le fossé mondial d’accès</h2>
+<p>Les estimations 2026 de l’UIT, publiées le 3 novembre, évaluent à 6,3 milliards de personnes (76 %) l’usage mondial d’internet, ce qui laisse environ 2 milliards de personnes hors ligne. La part estimée est de 93 % dans les pays à revenu élevé et de 32 % dans les pays à faible revenu ; les taux urbain et rural sont respectivement de 82 % et 63 %. <sup class="rf">[<a href="#s2">2</a>]</sup> La population hors ligne n’est pas un marché payant accessible. L’accessibilité financière, l’électricité, les compétences, les autorisations locales et la qualité de service comptent autant que la couverture nominale. Pour savoir ce que signifie concrètement une perte de connectivité, voir <a href="https://ditoman.com/internet-down-digital-resilience.en.html">Si internet tombait en panne demain</a>.</p>
+<h2 data-sh><span class="check-number">3.</span> Une technologie à double usage</h2>
+<p>Les systèmes à double usage ont des applications civiles et militaires. La navigation, la télédétection et les communications présentent cette caractéristique de longue date. SpaceX distingue Starlink grand public et commercial de Starshield, destiné aux clients gouvernementaux. <sup class="rf">[<a href="#s3">3</a>]</sup> La distinction repose sur la description que l’entreprise donne d’elle-même. Les équipements et utilisateurs civils ne devraient pas être automatiquement qualifiés de militaires du seul fait qu’une technologie a plusieurs applications possibles.</p>
+<h2 data-sh><span class="check-number">4.</span> La chaîne de valeur de la connectivité spatiale</h2>
+<p>De la valeur est créée dans la fabrication des engins spatiaux, l’électronique, les antennes, les lancements, le spectre et la gestion de réseau, les équipements utilisateurs, les logiciels, les abonnements et le support. Les recettes récurrentes de service se distinguent des recettes de matériel. Les besoins en capital comprennent le remplacement des satellites vieillissants et l’extension de la capacité.</p>
+<p>Les applications civiles potentielles comprennent l’éducation à distance, la télésanté, l’agriculture, le transport maritime commercial, la surveillance industrielle et la continuité d’activité. La valeur de la connectivité se mesure aussi bien aux heures d’interruption évitées, à la productivité accrue et à l’accès aux clients qu’aux débits de données.</p>
+<p>Prenons une entreprise hypothétique qui perd 200 EUR par heure d’interruption évitable. Éviter 30 heures par an représenterait 6 000 EUR de pertes brutes évitées. Si le coût annuel du service de secours était de 2 000 EUR, la différence simple serait de 4 000 EUR. Il s’agit d’un exemple pédagogique, non d’un prix de Starlink, d’une estimation de marché ou d’un rendement garanti.</p>
+<h2 data-sh><span class="check-number">5.</span> Concurrence et diversité des infrastructures</h2>
+<div class="tw"><table><thead><tr><th>Réseau</th><th>Statut et orientation</th></tr></thead><tbody><tr><td>Starlink</td><td>Réseau commercial LEO opérationnel ; altitude représentative d’environ 550 km</td></tr><tr><td>Eutelsat OneWeb</td><td>Réseau LEO opérationnel de plus de 600 satellites à environ 1 200 km, selon son opérateur ; connectivité pour les entreprises</td></tr><tr><td>Amazon Leo</td><td>Réseau LEO en développement pour les foyers et les organisations</td></tr><tr><td>IRIS²</td><td>Programme multi-orbite de l’UE ; 348 satellites dans le plan actualisé, premiers lancements prévus en 2029</td></tr></tbody></table></div>
+<p>Sources <sup class="rf">[<a href="#s1">1</a>]</sup>, <sup class="rf">[<a href="#s4">4</a>]</sup>–<sup class="rf">[<a href="#s6">6</a>]</sup>Il ne faut pas confondre capacité planifiée, capacité opérationnelle et couverture autorisée localement. Les réseaux ne sont pas directement comparables en matière de prix ou de qualité sans conditions de mesure équivalentes. La concurrence dépend du capital, de la capacité, de la qualité de service, de la facilité à changer d’opérateur, de l’accès réglementaire et de l’intégration des réseaux terrestres. Pour le contexte de l’investissement européen, voir <a href="https://ditoman.com/eu-50-billion-sovereign-tech-fund.en.html">Le fonds technologique européen de 50 milliards d’euros</a>.</p>
+<h2 data-sh><span class="check-number">6.</span> Opportunités et menaces</h2>
+<p>Des communications fiables peuvent soutenir les services à distance, la productivité et l’accès aux marchés. Les risques comprennent la concentration sur un fournisseur, les coûts élevés, les interruptions de service, la sécurité des données, l’incompatibilité réglementaire et la dépendance à l’égard de prestataires extérieurs. Les organisations devraient évaluer la disponibilité, le temps de rétablissement, les pertes dues aux interruptions, les engagements contractuels et la capacité à changer de fournisseur. Des services de communication redondants et des plans de continuité testés sont de bonnes pratiques civiles pour les entreprises.</p>
+<h2 data-sh><span class="check-number">7.</span> Protéger les services civils essentiels</h2>
+<p>Le CICR a souligné les risques humanitaires créés par la dépendance des civils à l’égard de systèmes spatiaux pouvant aussi servir à des fins militaires. <sup class="rf">[<a href="#s7">7</a>]</sup> Les perturbations peuvent avoir des conséquences pour les soins de santé, les secours, l’approvisionnement en eau et les communications familiales. Une gouvernance responsable devrait se concentrer sur la protection des services civils et sur la responsabilité.</p>
+<h2 data-sh><span class="check-number">8.</span> Durabilité orbitale</h2>
+<p>Le rapport 2026 de l’ESA sur l’environnement spatial note plus de 4 000 nouvelles charges utiles placées en orbite en 2025 et souligne l’aggravation des risques de congestion et de débris. <sup class="rf">[<a href="#s8">8</a>]</sup> Le coût environnemental de l’infrastructure spatiale n’est pas nécessairement reflété dans le prix des abonnements. La coordination du trafic spatial, l’élimination responsable et la réduction des débris comptent pour les générations futures.</p>
+<h2 data-sh><span class="check-number">9.</span> L’opportunité civile de l’Iran</h2>
+<p>Pour l’Iran, l’opportunité dépasse une seule marque étrangère. Une connectivité fiable et licite compte pour l’éducation, la santé, l’industrie, l’agriculture et le commerce. La fibre, les réseaux mobiles, les centres de données et les services satellitaires autorisés peuvent se compléter. Sur le plan intérieur, des opérateurs tels que <a href="https://ditoman.com/hamrah-aval.en.html">Hamrah-e Avval</a>, <a href="https://ditoman.com/irancell.en.html">Irancell</a> et <a href="https://ditoman.com/rightel.en.html">Rightel</a> font partie de l’épine dorsale nationale des communications ; voir le <a href="https://ditoman.com/companies.en.html">Annuaire des entreprises</a> et le résumé du livre <a href="https://ditoman.com/book-computer-networking.en.html">Computer Networking</a> pour le contexte technique. Les opportunités civiles pour l’ingénierie iranienne comprennent l’électronique, les logiciels réseau, la cybersécurité défensive, la surveillance de la fiabilité, les systèmes d’alimentation et la maintenance. Ce sont des domaines de développement potentiels, et non l’affirmation qu’un équivalent national de Starlink existe déjà. Tout service de communications par satellite, dans n’importe quel pays, est soumis aux licences et aux règles de ce pays. Vérifiez les exigences officielles en vigueur avant tout déploiement commercial ; ceci n’est pas un guide d’acquisition ou d’activation.</p>
+<p>La croissance de la connectivité peut créer une demande d’ingénieurs en télécommunications, de développeurs de logiciels, de techniciens, de spécialistes de la sécurité, de personnel de support client et de chefs de projet commerciaux. L’emploi réel dépend de l’investissement, de l’accès au marché, des compétences et de la viabilité des entreprises.</p>
+<h2 data-sh><span class="check-number">10.</span> Trois scénarios conditionnels, 2027–2035</h2>
+<p>Un marché hybride concurrentiel pourrait émerger si les réseaux gagnent en maturité, si les coûts baissent et si l’interopérabilité progresse. Une couverture plus abordable et des services de secours fiables en seraient les principaux bénéfices. Un marché fragmenté pourrait apparaître si les exigences d’autorisation et de sécurité des données divergent, augmentant les coûts de duplication et créant un accès inégal. Un marché freiné par les contraintes de durabilité pourrait survenir si la congestion, le coût du capital et les risques de fiabilité dépassent les mesures d’atténuation. Ce sont des scénarios illustratifs, non des estimations de probabilité ni des prévisions définitives.</p>
+<p>À surveiller : l’accessibilité financière par rapport aux revenus, les concurrents opérationnels, la couverture et la qualité réelles, l’investissement durable, la portabilité entre fournisseurs et les indicateurs de durabilité orbitale.</p>
+<h2 data-sh>Le point de vue de Ditoman</h2>
+<p>La promesse de l’internet par satellite est de réduire les barrières géographiques à la connaissance et aux opportunités. Le défi est de préserver la connectivité civile, le choix concurrentiel, la responsabilité et la capacité à développer des compétences et des infrastructures locales. La technologie crée des possibilités ; les bénéfices réels dépendent d’une mise en œuvre responsable et de l’accès.</p>
+<h2 data-sh>Petit glossaire</h2><dl><dt>Orbite basse (LEO)</dt><dd>Une orbite située à quelques centaines et jusqu’à environ deux mille kilomètres d’altitude ; plus proche que l’orbite géostationnaire, d’où un délai de signal plus court.</dd><dt>Orbite géostationnaire (GEO)</dt><dd>Une orbite à environ 35 786 km où un satellite paraît fixe au-dessus d’un point de la Terre.</dd><dt>Latence</dt><dd>Le temps d’aller-retour d’un paquet de données ; il compte pour les appels vidéo, les jeux et le travail en direct. Les chiffres des entreprises sont des illustrations, non des garanties.</dd><dt>Double usage</dt><dd>Technologie ou infrastructure à la fois civile et militaire, comme la navigation ou les communications par satellite.</dd><dt>Starshield</dt><dd>Description par SpaceX de sa gamme de services destinée aux clients gouvernementaux et de sécurité, distincte de Starlink grand public et commercial.</dd><dt>UIT</dt><dd>L’Union internationale des télécommunications, l’agence de l’ONU pour les TIC et éditrice des statistiques mondiales sur internet.</dd></dl>
+<h2 data-sh>En savoir plus</h2><ul><li><a href="iran.fr.html">Iran Navigator</a></li><li><a href="technology.en.html">Science et technologie</a></li><li><a href="internet-down-digital-resilience.en.html">Si internet tombait en panne demain</a></li><li><a href="eu-50-billion-sovereign-tech-fund.en.html">Le fonds technologique européen de 50 milliards d’euros</a></li><li><a href="ai-neuralese-human-oversight.en.html">Le « Neuralese » et la supervision humaine</a></li><li><a href="hamrah-aval.en.html">Hamrah-e Avval (MCI)</a></li><li><a href="irancell.en.html">Irancell</a></li><li><a href="rightel.en.html">Rightel</a></li><li><a href="companies.en.html">Annuaire des entreprises</a></li><li><a href="iran-industry.en.html">Industrie de l’Iran</a></li><li><a href="markets.en.html">Économie et marchés</a></li><li><a href="book-computer-networking.en.html">Résumé de livre : Computer Networking</a></li></ul>
+<h2 data-sh>Sources</h2><ul class="sources"><li id="s1"><a href="https://starlink.com/technology" target="_blank" rel="noopener">Starlink | page technologique (description du fournisseur, non garantie de performance)</a></li><li id="s2"><a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx" target="_blank" rel="noopener">UIT | Faits et chiffres 2026, 3 nov. 2026</a></li><li id="s3"><a href="https://new.spacex.com/starshield" target="_blank" rel="noopener">SpaceX | Starshield</a></li><li id="s4"><a href="https://www.eutelsat.com/satellite-network/oneweb-leo-constellation" target="_blank" rel="noopener">Eutelsat | Constellation OneWeb (description de l’opérateur)</a></li><li id="s5"><a href="https://www.amazon.jobs/content/en/teams/devices-services/leo" target="_blank" rel="noopener">Amazon | Page de l’équipe Amazon Leo (en développement)</a></li><li id="s6"><a href="https://www.euspa.europa.eu/newsroom-events/news/iris2-puts-secure-connectivity-heart-europes-resilience" target="_blank" rel="noopener">EUSPA | Point sur le programme IRIS², 2026</a></li><li id="s7"><a href="https://www.icrc.org/en/publication/icrc-observations-consultants-report-protecting-essential-civilian-services-earth" target="_blank" rel="noopener">CICR | protéger les services civils essentiels et les systèmes spatiaux (25 juin 2024)</a></li><li id="s8"><a href="https://www.esa.int/articles/esa-space-environment-report-2026" target="_blank" rel="noopener">ESA | Rapport 2026 sur l’environnement spatial (14 sept. 2026)</a></li></ul>
+<p>L’illustration en tête de page est conceptuelle ; ce n’est ni une photographie, ni une image de laboratoire, ni l’affichage de données mesurées.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fr">Suivez-nous</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Rejoindre sur Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.fr.html">Accueil</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Articles"><a class="sn sn-newer" href="gulf-shared-economic-security.fr.html"><span class="sn-t"><small><span lang="fr">Histoire récente</span></small><b><span lang="fr">Le golfe Persique : d’une dépendance coûteuse à une sécurité économique partagée</span></b></span></a><a class="sn sn-older" href="ai-neuralese-human-oversight.en.html"><span class="sn-t"><small><span lang="fr">Histoire plus ancienne</span></small><b><span lang="fr">Quand l’IA cesse de parler notre langue : le Neuralese et l’avenir de la supervision humaine</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.fr.html" aria-label="Ditoman"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="Ditoman" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-en" lang="en">Médias</span></h3><a href="posts.en.html"><span class="i-en" lang="en">Dernières</span></a><a href="markets.en.html"><span class="i-en" lang="en">Économie et marchés</span></a><a href="automotive.en.html"><span class="i-en" lang="en">Automobile</span></a><a href="technology.en.html"><span class="i-en" lang="en">Sciences et technologies</span></a><a href="lights-on.en.html"><span class="i-en" lang="en">Lumières allumées</span></a><a href="culture.en.html"><span class="i-en" lang="en">Arts et culture</span></a><a href="health.en.html"><span class="i-en" lang="en">Santé et médecine</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Savoir</span></h3><a href="learn.fr.html"><span class="i-en" lang="en">Apprendre</span></a><a href="books.en.html"><span class="i-en" lang="en">Bibliothèque</span></a><a href="iran.fr.html"><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.fr.html"><span class="i-en" lang="en">Prix</span></a><a href="calendar.en.html"><span class="i-en" lang="en">Calendrier des marchés</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Entreprises</span></h3><a href="companies.en.html"><span class="i-en" lang="en">Base d'entreprises</span></a><a href="navigator.en.html"><span class="i-en" lang="en">Guide des licences</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Participation</span></h3><a href="tmn.fr.html"><span class="i-en" lang="en">Token TMN</span></a><span class="fo-wp"><a href="whitepaper-v5.pdf" class="i-en" lang="en">Livre blanc</a></span></div><div class="fo-col"><h3><span class="i-en" lang="en">Confiance</span></h3><a href="photo-credits.en.html"><span class="i-en" lang="en">Crédits photo</span></a><a href="about.en.html"><span class="i-en" lang="en">À propos de Ditoman</span></a><a href="editorial.en.html"><span class="i-en" lang="en">Charte éditoriale</span></a><a href="contact.en.html"><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-en" lang="en">Chaînes</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="i18n-fr.js?v=20261121a"></script>
+</body>
+</html>

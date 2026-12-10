@@ -35,6 +35,7 @@ AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses
 AR_PAGES += [f"{n}.html" for n in ["bitcoin-50k-trust-or-new-era", "xdrive-personalized-cancer-treatment", "eco-summit-tehran-regional-trade"]]
 AR_PAGES += ["iran-solar-528mw-dec-2026.html"]
 AR_PAGES += [f"{n}.html" for n in ["creative-destruction-schumpeter-economic-progress", "information-overload-uncertainty-tolerance", "medicine-beyond-earth-iss-research"]]
+AR_PAGES += [f"{n}.html" for n in ['rolls-royce-zeekr-ultra-luxury-redefined', 'gulf-shared-economic-security', 'starlink-dual-use-connectivity']]
 FA = re.compile(r"[؀-ۿ]")
 # pages whose own scripts read the English markup keep it (same list as the English twins: scripts/static_en_skip.json)
 SKIP_DROP = set(json.loads((ROOT / "scripts" / "static_en_skip.json").read_text(encoding="utf-8")))
