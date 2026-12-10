@@ -90,7 +90,7 @@ def render(data, out_png, sample=False):
 @font-face{{font-family:Br;font-weight:200 800;src:url(data:font/ttf;base64,{b64(FONTS / "BricolageGrotesque.ttf")})}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;background:#101313;color:#101313;font-family:Vz,sans-serif;direction:rtl}}
-.frame{{margin:0 10px 10px;background:#f8f5ee;width:1060px}}
+.frame{{margin:0 10px 10px;background:#fffefb;width:1060px}}
 .top{{margin:0 -10px;background:#101313;color:#f2f0ea;height:112px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:6px solid #e9b23e}}
 .top span{{font-size:25px;font-weight:500;width:300px;white-space:nowrap}}
 .top .tm{{text-align:left}}
@@ -98,57 +98,57 @@ body{{width:1080px;background:#101313;color:#101313;font-family:Vz,sans-serif;di
 main{{padding:0 40px}}
 .title{{display:flex;justify-content:space-between;align-items:baseline;height:105px;padding-top:18px;border-bottom:4px solid #101313}}
 .title h1{{font-size:64px;font-weight:900;line-height:1.1}}
-.title em{{font-family:Pf,serif;font-style:italic;font-size:42px;color:#525950;direction:ltr;font-weight:400}}
+.title em{{font-family:Pf,serif;font-style:italic;font-size:42px;color:#3a403a;direction:ltr;font-weight:400}}
 .blk{{border-bottom:3px solid #101313;position:relative;overflow:hidden}}
 .b1{{height:422px}} .b2{{height:auto;padding-bottom:6px;border-bottom:3px solid #101313}} .b3{{height:462px}} .b4{{height:205px}} .b5{{height:262px}}
 .bh{{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}}
 .bh h2{{font-size:46px;font-weight:900;line-height:1.2}}
-.sub{{font-size:26px;color:#525950;font-weight:500}}
+.sub{{font-size:26px;color:#3a403a;font-weight:500}}
 .sep{{display:inline-block;width:6px;height:6px;border:1.5px solid #b9b8b0;margin:0 12px;vertical-align:middle}}
-.sub2{{font-size:26px;color:#525950;font-weight:500;text-align:right;margin-top:2px}}
+.sub2{{font-size:26px;color:#3a403a;font-weight:500;text-align:right;margin-top:2px}}
 .iran{{display:grid;grid-template-columns:1fr 1fr;column-gap:45px;margin-top:20px;position:relative;height:316px}}
-.iran:after{{content:"";position:absolute;left:50%;margin-left:-1px;top:8px;bottom:0;border-left:1px solid #cfcdc6}}
+.iran:after{{content:"";position:absolute;left:50%;margin-left:-1px;top:8px;bottom:0;border-left:1px solid #b8b6ad}}
 .iran .col{{border-top:6px solid #2f6bff;display:flex;flex-direction:column}}
-.ic{{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:baseline;height:103px;padding-top:8px;border-bottom:1px solid #cfcdc6}}
+.ic{{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:baseline;height:103px;padding-top:8px;border-bottom:1px solid #b8b6ad}}
 .ic:last-child{{border-bottom:0}}
 .icl{{display:contents}}
 .icl b{{grid-column:1;grid-row:1;font-size:31px;font-weight:800;text-align:right;line-height:1.3}}
-.icl span{{grid-column:2;grid-row:1;font-size:24px;color:#525950;justify-self:start;font-weight:500}}
+.icl span{{grid-column:2;grid-row:1;font-size:24px;color:#3a403a;justify-self:start;font-weight:500}}
 .icv{{grid-column:1;grid-row:2;font-size:46px;font-weight:900;text-align:right;line-height:1.1}}
 .ic .chg{{grid-column:2;grid-row:2;justify-self:start;font-size:24px}}
 .chg{{font-size:24px;font-weight:700;white-space:nowrap;font-family:Vz}}
-.chg.up{{color:#155a4b}} .chg.down{{color:#a13831}} .chg.flat{{color:#525950}}
-.rice{{display:grid;grid-template-columns:1fr 1fr;background:#e9eae2;margin-top:16px;height:148px;position:relative}}
-.rice:after{{content:"";position:absolute;left:50%;top:18px;bottom:20px;border-left:1px solid #cfcdc6}}
+.chg.up{{color:#0b6a52}} .chg.down{{color:#b32c25}} .chg.flat{{color:#3a403a}}
+.rice{{display:grid;grid-template-columns:1fr 1fr;background:#e3e9e0;margin-top:16px;height:148px;position:relative}}
+.rice:after{{content:"";position:absolute;left:50%;top:18px;bottom:20px;border-left:1px solid #b8b6ad}}
 .rc{{padding:14px 22px 0}} .rc b{{display:block;font-size:31px;font-weight:800;line-height:1.4}}
 .rc i{{display:block;font-style:normal;font-size:54px;font-weight:900;line-height:1.1;margin-top:2px}}
 .rc u{{display:block;height:6px;margin-top:6px}}
 .rc.ir u{{background:#2f6bff}} .rc.fo u{{background:linear-gradient(to left,#636e66 0,#636e66 57%,#c7cbbe 57%,#c7cbbe 100%)}}
 .note{{font-size:31px;font-weight:700;color:#213d76;margin:12px 0 6px;text-align:right}}
 .trio{{display:grid;grid-template-columns:repeat(3,1fr);height:auto;padding:6px 0 8px}}
-.trio div{{padding:0 20px;border-left:1px solid #cfcdc6}} .trio div:last-child{{border-left:0}}
-.trio b{{display:block;font-size:33px;font-weight:800;line-height:1.25;white-space:nowrap}} .trio small{{display:block;font-size:23px;font-weight:500;color:#525950;line-height:1.25;white-space:nowrap}} .trio.t2{{margin-top:6px;border-top:1px solid #cfcdc6;padding-top:6px}} .trio.t2 i{{font-size:35px;white-space:nowrap}} .note2{{font-size:22px;color:#525950;margin:4px 0 10px;text-align:right;line-height:1.5}} .trio i{{display:block;font-style:normal;font-size:46px;font-weight:900;line-height:1.1}}
+.trio div{{padding:0 20px;border-left:1px solid #b8b6ad}} .trio div:last-child{{border-left:0}}
+.trio b{{display:block;font-size:33px;font-weight:800;line-height:1.25;white-space:nowrap}} .trio small{{display:block;font-size:23px;font-weight:500;color:#3a403a;line-height:1.25;white-space:nowrap}} .trio.t2{{margin-top:6px;border-top:1px solid #b8b6ad;padding-top:6px}} .trio.t2 i{{font-size:35px;white-space:nowrap}} .note2{{font-size:22px;color:#3a403a;margin:4px 0 10px;text-align:right;line-height:1.5}} .trio i{{display:block;font-style:normal;font-size:46px;font-weight:900;line-height:1.1}}
 .gl{{margin-top:14px}}
-.gr{{display:grid;grid-template-columns:365px 225px 240px 150px;height:50px;align-items:center;border-bottom:1px solid #cfcdc6}}
+.gr{{display:grid;grid-template-columns:365px 225px 240px 150px;height:50px;align-items:center;border-bottom:1px solid #b8b6ad}}
 .gr:last-child{{border-bottom:0}}
 .gr .chg{{grid-column:4;justify-self:end}}
 .gr .v{{grid-column:3;font-size:37px;font-weight:800;direction:ltr;text-align:right;justify-self:start;font-family:Vz}}
-.gr .u{{grid-column:2;font-size:25px;color:#525950;text-align:right;font-weight:500}}
+.gr .u{{grid-column:2;font-size:25px;color:#3a403a;text-align:right;font-weight:500}}
 .gr b{{grid-column:1;font-size:34px;font-weight:800;text-align:right}}
 .cmg{{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;height:110px}}
-.cm{{padding:0 14px;border-left:1px solid #cfcdc6}} .cm:last-child{{border-left:0}}
+.cm{{padding:0 14px;border-left:1px solid #b8b6ad}} .cm:last-child{{border-left:0}}
 .cm b{{display:block;font-size:35px;font-weight:800;line-height:1.5}}
 .cm .row2{{display:flex;justify-content:space-between;align-items:baseline}}
 .cm i{{font-style:normal;font-size:46px;font-weight:800;line-height:1}}
 .fxg{{display:grid;grid-template-columns:repeat(3,1fr);direction:ltr;margin-top:8px}}
-.fx{{padding:0 4px 6px;border-bottom:1px solid #cfcdc6;margin-right:12px}} .fx:nth-child(3n){{margin-right:0}} .fx:nth-last-child(-n+3){{border-bottom:0}}
-.fx .p{{line-height:1.25;font-family:Br;font-size:26px;font-weight:600;color:#525950;direction:ltr;letter-spacing:.03em}}
+.fx{{padding:0 4px 6px;border-bottom:1px solid #b8b6ad;margin-right:12px}} .fx:nth-child(3n){{margin-right:0}} .fx:nth-last-child(-n+3){{border-bottom:0}}
+.fx .p{{line-height:1.25;font-family:Br;font-size:26px;font-weight:600;color:#3a403a;direction:ltr;letter-spacing:.03em}}
 .fx .r{{display:flex;justify-content:space-between;align-items:baseline;font-family:Pf,serif}}
 .fx .r b{{font-size:39px;font-weight:700;line-height:1.1;font-variant-numeric:lining-nums}} .fx .r .chg{{font-family:Vz;font-size:23px}}
 .foot{{display:flex;align-items:center;gap:16px;padding:0 40px;height:96px;direction:ltr}}
 .foot img{{width:64px;height:64px}}
 .foot .url{{font-size:25px;font-weight:700;font-family:Vz}}
-.foot .src{{margin-left:auto;text-align:right;direction:rtl;font-size:22px;color:#525950;line-height:1.55}} .foot .src b{{color:#101313;font-weight:700;font-size:23px}} .foot .src .l1{{color:#101313;font-weight:700;font-size:23px}}
+.foot .src{{margin-left:auto;text-align:right;direction:rtl;font-size:22px;color:#3a403a;line-height:1.55}} .foot .src b{{color:#101313;font-weight:700;font-size:23px}} .foot .src .l1{{color:#101313;font-weight:700;font-size:23px}}
 .sample{{position:absolute;top:130px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px;z-index:9}}
 '''
     ucol = lambda keys: '<div class="col">' + "".join(
@@ -191,6 +191,8 @@ main{{padding:0 40px}}
         pg.goto(html_path.as_uri())
         pg.wait_for_timeout(400)
         h = pg.evaluate("document.documentElement.scrollHeight")
+        cuts = pg.evaluate("[...document.querySelectorAll('.blk')].map(b=>Math.round(b.getBoundingClientRect().bottom+window.scrollY+3))")
+        (ROOT / "market" / ".cuts.json").write_text(__import__("json").dumps({"height": h, "cuts": cuts}))
         pg.screenshot(path=str(out_png), full_page=True)
         b.close()
     return h
