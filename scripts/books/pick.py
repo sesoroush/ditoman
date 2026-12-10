@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pick books at random.
 
-  python3 scripts/books/pick.py post          one prepared book that has not gone to Telegram yet, from a different field
+  python3 scripts/books/pick.py post [am|pm]  one prepared book that has not gone to Telegram yet, from a different field
                                               than the last post: the field that has waited longest goes next
-  python3 scripts/books/pick.py slot          "am" (10:00 Tehran post) or "pm" (22:00) for the current Tehran time, then
+  python3 scripts/books/pick.py slot          "am" (08:00 Tehran post) or "pm" (22:00) for the current Tehran time, then
                                               "done" if that slot's book already went out today, else "open"
   python3 scripts/books/pick.py prepare [N]   N books (default 3) that have a reviewed jacket but no summary yet;
                                               the ones in data/books/priority.json first, then random
@@ -28,6 +28,9 @@ def when(slug):
 
 if mode == "post":
     pool = [b for b in prepared if not state[b["slug"]].get("posted")]
+    if len(sys.argv) > 2 and sys.argv[2] == "am":   # 08:00 post: hopeful / planning / work books first (data/books/morning.json)
+        am = set(load(ROOT / "data" / "books" / "morning.json", {}).get("slugs", []))
+        pool = [b for b in pool if b["slug"] in am] or pool
     posted = sorted((b for b in prepared if state[b["slug"]].get("posted")), key=lambda b: when(b["slug"]))
     last_cat = posted[-1]["cat"] if posted else None
     last_seen = {}
