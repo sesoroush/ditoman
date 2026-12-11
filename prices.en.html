@@ -158,19 +158,6 @@
     .pw-res .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #2c2c2c;padding-bottom:7px}
     .pw-res .r:last-child{border-bottom:0}.pw-res .k{color:#c9c3bb;font-size:.85rem}.pw-res .v{font-weight:900;font-size:1.1rem}
     .pw-res .big{font-size:1.7rem;color:#FFD000}
-    .rp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .rp-sub{grid-column:1/-1;font-size:.78rem;font-weight:900;color:#5c5248;margin-top:6px;border-top:1px dashed #e2d5c5;padding-top:10px}
-    .rp-seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
-    .rp-seg button{border:1px solid #cdbfae;background:#fff;color:#090909;border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
-    .rp-seg button[aria-pressed="true"]{background:#090909;color:#FFD000;border-color:#090909}
-    .rp-verdict{border-radius:10px;padding:12px 14px;font-weight:800;line-height:1.8;margin-bottom:2px}
-    .rp-verdict.bad{background:#3a1212;color:#ffd6d6}.rp-verdict.ok{background:#10301c;color:#d4f5df}.rp-verdict.warn{background:#3a2c05;color:#FFE27A}
-    .pw-res .v.neg{color:#ff8a8a}.pw-res .v.pos{color:#7fe0a0}
-    .rp-lbl{margin:12px 0 0;font-size:.8rem;font-weight:800;color:#5c5248}
-    .rp-2{grid-column:span 2}
-    .rp-grid [hidden]{display:none!important}
-    .rp-more{display:inline-block;margin-top:10px;font-weight:800;color:#192B78;text-decoration:underline}
-    @media (max-width:620px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .pr-food{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
     .pr-food li{background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
     #gallery:not(.all) .month:nth-child(n+2){display:none}
@@ -354,47 +341,6 @@
           </div>
           <div class="pw-res" id="pwRes" aria-live="polite"></div>
           <p class="note"><span lang="fa">منبع: قیمت‌های پایانی روزانه‌ی TGJU که دیتومان نگه می‌دارد. اگر برای ماهی داده‌ای نباشد، صریحاً گفته می‌شود.</span><span lang="en">Source: TGJU daily closing prices kept by Ditoman. A month without data is reported as unavailable.</span></p>
-        </article>
-      </div>
-    </section>
-    <section class="block" id="profit" style="padding-top:8px">
-      <div class="wrap">
-        <article class="chart-card wide pr-when">
-          <div class="cc-head"><div>
-            <h2><span lang="fa">ترازوی دیتومان: سود واقعی به دلار و طلا</span><span lang="en">Ditoman Tarazu: real profit in dollars and gold</span></h2>
-            <p><span lang="fa">هر چیزی که خریده‌اید، از جنس مغازه تا خانه، خودرو یا پس‌انداز بانکی: قیمت خرید و قیمت فروش یا ارزش امروزش را به تومان بنویسید. ترازو هر دو را با نرخ همان روزها می‌سنجد و نشان می‌دهد سود تومانی شما سود واقعی هم هست یا فقط تورم را جبران کرده است.</span><span lang="en">Anything you bought, from shop stock to a home, a car or bank savings: enter the purchase price and the sale price or today's value in toman. Tarazu weighs both at the rates of those days and shows whether your toman profit is a real profit or only kept up with inflation.</span></p>
-          </div></div>
-          <div class="rp-seg" id="rpMode" role="group" aria-label="چه چیزی را می‌سنجید؟ | What are you weighing?">
-            <button type="button" data-m="goods" aria-pressed="true"><span lang="fa">کالا و فروش</span><span lang="en">Goods for sale</span></button>
-            <button type="button" data-m="home" aria-pressed="false"><span lang="fa">خانه و ملک</span><span lang="en">Home and property</span></button>
-            <button type="button" data-m="car" aria-pressed="false"><span lang="fa">خودرو</span><span lang="en">Car</span></button>
-            <button type="button" data-m="cash" aria-pressed="false"><span lang="fa">پس‌انداز و سپرده</span><span lang="en">Savings and deposits</span></button>
-          </div>
-          <p class="rp-lbl"><span lang="fa">معیار سنجش</span><span lang="en">Yardstick</span></p>
-          <div class="rp-seg" id="rpBench" role="group" aria-label="معیار | Yardstick">
-            <button type="button" data-k="usd_free" aria-pressed="true"><span lang="fa">دلار آزاد</span><span lang="en">Free-market dollar</span></button>
-            <button type="button" data-k="usdt" aria-pressed="false"><span lang="fa">تتر</span><span lang="en">Tether</span></button>
-            <button type="button" data-k="gold18_gram" aria-pressed="false"><span lang="fa">طلای ۱۸ عیار</span><span lang="en">18k gold</span></button>
-            <button type="button" data-k="coin_emami" aria-pressed="false"><span lang="fa">سکه امامی</span><span lang="en">Emami coin</span></button>
-          </div>
-          <div class="pw-form rp-grid">
-            <span class="rp-sub" id="rpBuyH"></span>
-            <label><span lang="fa">سال</span><span lang="en">Year</span><select id="rpBY"></select></label>
-            <label><span lang="fa">ماه</span><span lang="en">Month</span><select id="rpBM"></select></label>
-            <label><span lang="fa">روز</span><span lang="en">Day</span><select id="rpBD"></select></label>
-            <label id="rpQtyW"><span id="rpQtyL"></span><input id="rpQty" inputmode="decimal" autocomplete="off" /></label>
-            <label class="rp-2"><span id="rpCostL"></span><input id="rpCost" inputmode="numeric" autocomplete="off" /></label>
-            <label class="pw-full" id="rpExtraW"><span id="rpExtraL"></span><input id="rpExtra" inputmode="numeric" autocomplete="off" placeholder="0" /></label>
-            <span class="rp-sub" id="rpSellH"></span>
-            <label><span lang="fa">سال</span><span lang="en">Year</span><select id="rpSY"></select></label>
-            <label><span lang="fa">ماه</span><span lang="en">Month</span><select id="rpSM"></select></label>
-            <label><span lang="fa">روز</span><span lang="en">Day</span><select id="rpSD"></select></label>
-            <label class="rp-2"><span id="rpPriceL"></span><input id="rpPrice" inputmode="numeric" autocomplete="off" /></label>
-            <label id="rpMarginW"><span lang="fa">حاشیه سود هدف (٪)</span><span lang="en">Target margin (%)</span><input id="rpMargin" inputmode="numeric" autocomplete="off" /></label>
-          </div>
-          <div class="pw-res" id="rpRes" aria-live="polite"></div>
-          <p class="note"><span lang="fa">نرخ هر روز، قیمت پایانی TGJU در همان روز است؛ اگر آن روز تعطیل بوده، آخرین قیمت پیش از آن به کار می‌رود و تاریخش نوشته می‌شود. تاریخ فروش را امروز بگذارید تا ارزش امروز سنجیده شود. ترازو حسابداری مالیاتی یا قیمت‌گذاری رسمی ملک و خودرو نیست، توصیه خرید و فروش هم نیست و چیزی از شما ذخیره نمی‌کند.</span><span lang="en">Each day's rate is the TGJU closing price for that day; on a day without trading the last earlier close is used and its date is shown. Set the sale date to today to weigh today's value. Tarazu is not tax accounting or an official valuation of property or cars, not advice to buy or sell, and it stores nothing you type.</span></p>
-          <a class="rp-more" href="real-profit-toman-dollar-gold.html"><span lang="fa">چرا سود تومانی گول‌زننده است؟ مقاله را بخوانید ←</span><span lang="en">Why toman profit can mislead: read the article →</span></a>
         </article>
       </div>
     </section>
@@ -964,7 +910,7 @@
   (function () {
     var en = function () { return document.documentElement.getAttribute("data-lang") === "en"; };
     var FD = function (x) { return en() ? String(x) : String(x).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
-    var nf = function (v, d) { return FD(Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 })).replace(/[,.]/g, function (s) { return en() ? s : (s === "," ? "٬" : "٫"); }); };
+    var nf = function (v, d) { return FD(Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 })).replace(/,/g, en() ? "," : "٬"); };
     var put = function (id, fa, e) { var el = document.getElementById(id); if (el) el.innerHTML = '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
     var MFA = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
     var MEN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
@@ -984,7 +930,7 @@
       if (u && u.value_toman) put("tv-gold", "دلار آزاد " + nf(u.value_toman) + " تومان · " + t[0], "US dollar " + nf(u.value_toman) + " toman · " + t[1]);
       if (b && b.value) put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t[0], "Bitcoin $" + nf(b.value) + " · " + t[1]);
     }).catch(function () {});
-    put("tv-calc", "قیمت در تاریخ خرید · سود واقعی فروش", "Purchase-date price · Real profit");
+    put("tv-calc", "قیمت در تاریخ خرید", "Price on your purchase date");
     put("tv-car", "اخبار، قوانین و قیمت‌های خودرو", "Car news, rules and prices");
 
     // food: monthly averages, with their period and source
@@ -1049,125 +995,6 @@
     fill(); run();
     [selI, selY, selM].forEach(function (e) { e.addEventListener("change", run); });
     amt.addEventListener("input", run);
-
-    // Tarazu (ترازوی دیتومان): real profit on goods, a home, a car or savings, in dollars, tether, gold or coin at each day's close (11 Dec 2026)
-    (function () {
-      var out = document.getElementById("rpRes"); if (!out) return;
-      function j2g(jy, jm, jd) {
-        jy += 1595; var days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
-        var gy = 400 * Math.floor(days / 146097); days %= 146097;
-        if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
-        gy += 4 * Math.floor(days / 1461); days %= 1461;
-        if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
-        var gd = days + 1, sal = [0, 31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], gm = 0;
-        for (gm = 0; gm < 13 && gd > sal[gm]; gm++) gd -= sal[gm];
-        return gy + "-" + (gm < 10 ? "0" : "") + gm + "-" + (gd < 10 ? "0" : "") + gd;
-      }
-      var B = { usd_free: ["دلار", "USD", 2], usdt: ["تتر", "USDT", 2], gold18_gram: ["گرم طلا", "g of gold", 2], coin_emami: ["سکه امامی", "Emami coins", 3] };
-      // each mode: labels [fa, en], whether quantity, extra costs and margin apply, and example values
-      var M = {
-        goods: { buy: ["خرید", "Purchase"], sell: ["فروش", "Sale"], qty: ["تعداد", "Quantity"], cost: ["قیمت خرید هر واحد (تومان)", "Purchase price per unit (toman)"],
-          extra: ["هزینه‌های جانبی کل، مثل حمل و کارمزد (تومان، اختیاری)", "Total extra costs, such as shipping and fees (toman, optional)"],
-          price: ["قیمت فروش هر واحد (تومان)", "Sale price per unit (toman)"], unit: ["هر واحد", "per unit"], margin: true,
-          ex: { b: [1405, 7, 1], qty: "10", cost: "2,000,000", extra: "", price: "2,300,000", mg: "20" } },
-        home: { buy: ["خرید خانه", "Purchase"], sell: ["فروش یا ارزش امروز", "Sale or today's value"], qty: ["متراژ (متر مربع)", "Floor area (m²)"], cost: ["قیمت خرید هر متر (تومان)", "Purchase price per m² (toman)"],
-          extra: ["هزینه‌های جانبی کل، مثل کمیسیون، مالیات و بازسازی (تومان، اختیاری)", "Total extra costs, such as agency fee, tax and renovation (toman, optional)"],
-          price: ["قیمت فروش یا ارزش امروز هر متر (تومان)", "Sale price or today's value per m² (toman)"], unit: ["هر متر", "per m²"], margin: false,
-          ex: { b: [1404, 1, 15], qty: "85", cost: "60,000,000", extra: "", price: "140,000,000" } },
-        car: { buy: ["خرید خودرو", "Purchase"], sell: ["فروش یا ارزش امروز", "Sale or today's value"], qty: null, cost: ["قیمت خرید خودرو (تومان)", "Purchase price of the car (toman)"],
-          extra: ["هزینه‌های جانبی کل، مثل بیمه، تعمیر و نقل‌وانتقال (تومان، اختیاری)", "Total extra costs, such as insurance, repairs and transfer (toman, optional)"],
-          price: ["قیمت فروش یا ارزش امروز خودرو (تومان)", "Sale price or today's value of the car (toman)"], unit: null, margin: false,
-          ex: { b: [1404, 1, 15], qty: "", cost: "1,500,000,000", extra: "", price: "2,700,000,000" } },
-        cash: { buy: ["شروع سپرده", "Start"], sell: ["امروز یا روز برداشت", "Today or withdrawal day"], qty: null, cost: ["مبلغ اولیه (تومان)", "Starting amount (toman)"], extra: null,
-          price: ["موجودی امروز با سود (تومان)", "Balance today with interest (toman)"], unit: null, margin: false,
-          ex: { b: [1404, 7, 1], qty: "", cost: "500,000,000", extra: "", price: "650,000,000" } }
-      };
-      var mode = "goods", bench = "usd_free", cache = {}, seq = 0, ids = ["rpBY", "rpBM", "rpBD", "rpSY", "rpSM", "rpSD", "rpCost", "rpPrice", "rpQty", "rpMargin", "rpExtra"], el = {};
-      ids.forEach(function (i) { el[i] = document.getElementById(i); });
-      var num = function (s) { return +String(s).replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); }).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }).replace(/٫/g, ".").replace(/[^0-9.]/g, "") || 0; };
-      function L(p) { return '<span lang="fa">' + p[0] + '</span><span lang="en">' + p[1] + "</span>"; }
-      function load(k) {
-        if (!cache[k]) cache[k] = fetch("market/series/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return (j.data || []).filter(function (p) { return p[1]; }); });
-        return cache[k];
-      }
-      function at(d, iso) {   // last close on or before the day, within 10 days
-        var lo = 0, hi = d.length - 1, f = -1;
-        while (lo <= hi) { var m = (lo + hi) >> 1; if (d[m][0] <= iso) { f = m; lo = m + 1; } else hi = m - 1; }
-        if (f < 0) return null; var gap = (Date.parse(iso) - Date.parse(d[f][0])) / 864e5;
-        return gap > 10 ? null : d[f];
-      }
-      function fillDates(y, m, d, v) {
-        var keep = v || [+y.value, +m.value, +d.value], ys = "";
-        for (var k = 1405; k >= 1392; k--) ys += '<option value="' + k + '">' + FD(k) + "</option>";
-        y.innerHTML = ys; m.innerHTML = (en() ? MEN : MFA).map(function (n, i) { return '<option value="' + (i + 1) + '">' + n + "</option>"; }).join("");
-        var ds = ""; for (var k2 = 1; k2 <= 31; k2++) ds += '<option value="' + k2 + '">' + FD(k2) + "</option>";
-        d.innerHTML = ds; y.value = keep[0]; m.value = keep[1]; d.value = keep[2];
-      }
-      function iso(y, m, d) { var dd = Math.min(+d.value, +m.value <= 6 ? 31 : 30); return j2g(+y.value, +m.value, dd); }
-      function row(k, v, cls) { return '<div class="r"><span class="k">' + k + '</span><span class="v' + (cls ? " " + cls : "") + '">' + v + "</span></div>"; }
-      function sgn(v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), Math.abs(v) >= 1000 ? 0 : d); }
-      function nq(v, d) { return nf(v, Math.abs(v) >= 1000 ? 0 : d); }
-      function round(v) { var s = v >= 1e9 ? 1e6 : v >= 1e7 ? 1e5 : 1e3; return Math.round(v / s) * s; }
-      function setMode(m, fresh) {
-        mode = m; var c = M[m], x = c.ex;
-        document.getElementById("rpBuyH").innerHTML = L(c.buy); document.getElementById("rpSellH").innerHTML = L(c.sell);
-        document.getElementById("rpCostL").innerHTML = L(c.cost); document.getElementById("rpPriceL").innerHTML = L(c.price);
-        document.getElementById("rpQtyW").hidden = !c.qty; if (c.qty) document.getElementById("rpQtyL").innerHTML = L(c.qty);
-        document.getElementById("rpExtraW").hidden = !c.extra; if (c.extra) document.getElementById("rpExtraL").innerHTML = L(c.extra);
-        document.getElementById("rpMarginW").hidden = !c.margin;
-        if (fresh) { el.rpQty.value = x.qty; el.rpCost.value = x.cost; el.rpExtra.value = x.extra; el.rpPrice.value = x.price; if (x.mg) el.rpMargin.value = x.mg; fillDates(el.rpBY, el.rpBM, el.rpBD, x.b); }
-        [].forEach.call(document.querySelectorAll("#rpMode button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false"); });
-      }
-      function run() {
-        var my = ++seq, b = B[bench], u = en() ? b[1] : b[0], dec = b[2], c = M[mode];
-        var q = c.qty ? (num(el.rpQty.value) || 0) : 1, cost = num(el.rpCost.value), price = num(el.rpPrice.value), extra = c.extra ? num(el.rpExtra.value) : 0, mg = c.margin ? num(el.rpMargin.value) : 0;
-        var bi = iso(el.rpBY, el.rpBM, el.rpBD), si = iso(el.rpSY, el.rpSM, el.rpSD);
-        if (!cost || !price || !q) { out.innerHTML = row(en() ? "Fill in the amounts above." : "مقدارهای بالا را وارد کنید.", ""); return; }
-        if (si < bi) { out.innerHTML = row(en() ? "The sale date is before the purchase date." : "تاریخ فروش پیش از تاریخ خرید است.", ""); return; }
-        load(bench).then(function (d) {
-          if (my !== seq) return;
-          var last = d[d.length - 1][0], rb = at(d, bi), rs = at(d, si > last ? last : si);
-          if (!rb || !rs) { out.innerHTML = row(en() ? "No rate was recorded near this date. Try another date." : "برای این تاریخ نرخی ثبت نشده است. تاریخ دیگری را امتحان کنید.", ""); return; }
-          var cT = cost * q + extra, sT = price * q, pT = sT - cT, cX = cT / rb[1], sX = sT / rs[1], pX = sX - cX, pct = (sX / cX - 1) * 100, pctT = (sT / cT - 1) * 100;
-          var r = rs[1] / rb[1], move = (r - 1) * 100, tb = jtxt(rb[0]), ts = jtxt(rs[0]);
-          var T = en() ? " toman" : " تومان", P = en() ? "%" : "٪", h = "", unit = c.unit ? (en() ? c.unit[1] : c.unit[0]) : "";
-          var verb = mode === "cash" ? (en() ? "Your balance today" : "موجودی امروز شما") : mode === "goods" ? (en() ? "The money from the sale" : "پولی که از فروش گرفتید") : (en() ? "Its sale price or value today" : "قیمت فروش یا ارزش امروز آن");
-          if (pT > 0 && pX < 0) h += '<div class="rp-verdict bad">' + (en() ? "Profit in toman, loss in real terms. " + verb + " buys less " + b[1] + " than the money you put in." : "سود تومانی، زیان واقعی. " + verb + " کمتر از پولی که گذاشتید " + b[0] + " می‌خرد.") + "</div>";
-          else if (pX < 0) h += '<div class="rp-verdict bad">' + (en() ? "A loss in toman and in real terms." : "هم به تومان و هم به معیار واقعی زیان کرده‌اید.") + "</div>";
-          else if (pct < pctT / 2) h += '<div class="rp-verdict warn">' + (en() ? "A real profit, but most of the toman gain was eaten by the rate." : "سود واقعی دارید، اما بیشتر سود تومانی را رشد نرخ خورده است.") + "</div>";
-          else h += '<div class="rp-verdict ok">' + (en() ? "A real profit: you beat the rise in the rate." : "سود واقعی: از رشد نرخ جلو زده‌اید.") + "</div>";
-          h += row(en() ? "Rate on the first day (" + tb[1] + ")" : (mode === "cash" ? "نرخ روز شروع (" : "نرخ روز خرید (") + tb[0] + ")", nf(rb[1]) + T);
-          h += row(en() ? "Rate on the second day (" + ts[1] + ")" : "نرخ روز فروش یا امروز (" + ts[0] + ")", nf(rs[1]) + T + ' <small><bdi dir="ltr">(' + sgn(move, 1) + P + ")</bdi></small>");
-          h += row(en() ? "Total paid" : "کل پرداختی", nf(cT) + T);
-          h += row(en() ? (mode === "goods" ? "Total received" : "Total received or value today") : (mode === "goods" ? "کل دریافتی" : (mode === "cash" ? "موجودی امروز" : "کل دریافتی یا ارزش امروز")), nf(sT) + T);
-          h += row(en() ? "Profit in toman" : "سود تومانی", '<bdi dir="ltr">' + sgn(pT) + "</bdi>" + T + ' <small><bdi dir="ltr">(' + sgn(pctT, 1) + P + ")</bdi></small>", pT >= 0 ? "pos" : "neg");
-          h += row(en() ? "Paid, in " + b[1] + " of that day" : "پرداختی به " + b[0] + " (نرخ روز خرید)", nq(cX, dec) + " " + u);
-          h += row(en() ? "Received or value today, in " + b[1] : "دریافتی یا ارزش امروز به " + b[0] + " (نرخ روز فروش)", nq(sX, dec) + " " + u);
-          h += row(en() ? "Real profit" : "سود واقعی", '<bdi dir="ltr">' + sgn(pX, dec) + "</bdi> " + u + ' <small><bdi dir="ltr">(' + sgn(pct, 1) + P + ")</bdi></small>", pX >= 0 ? "pos big" : "neg big");
-          h += row(en() ? "Real profit at today's toman" : "سود واقعی به تومانِ روز فروش", '<bdi dir="ltr">' + sgn(pX * rs[1]) + "</bdi>" + T, pX >= 0 ? "pos" : "neg");
-          if (c.qty) {
-            h += row(en() ? "Value " + unit + " in " + b[1] + ", purchase day" : "ارزش " + unit + " به " + b[0] + "، روز خرید", nq(cost / rb[1], dec) + " " + u);
-            h += row(en() ? "Value " + unit + " in " + b[1] + ", sale day or today" : "ارزش " + unit + " به " + b[0] + "، روز فروش یا امروز", nq(price / rs[1], dec) + " " + u);
-            h += row(en() ? "Break-even " + unit + " (keeps the value)" : "قیمت سربه‌سر " + unit + " (حفظ ارزش)", nf(round((cT / q) * r)) + T);
-          } else h += row(en() ? "Value needed today to keep the value" : (mode === "cash" ? "موجودی لازم برای حفظ ارزش" : "قیمت سربه‌سر (حفظ ارزش)"), nf(round(cT * r)) + T);
-          if (mg) h += row(en() ? "Suggested price for a " + nf(mg) + "% real margin" : "قیمت پیشنهادی برای " + nf(mg) + "٪ سود واقعی", nf(round((cT / q) * r * (1 + mg / 100))) + T);
-          if (mode === "cash") { var yrs = (Date.parse(rs[0]) - Date.parse(rb[0])) / 3156e7; if (yrs > 0.05) { var need = (Math.pow(r, 1 / yrs) - 1) * 100; h += row(en() ? "Yearly interest needed just to keep up" : "سود سالانه لازم فقط برای عقب نماندن", nf(need, 1) + P); } }
-          out.innerHTML = h;
-        }).catch(function () { if (my === seq) out.innerHTML = row(en() ? "The rate history could not be loaded." : "تاریخچه‌ی نرخ بارگذاری نشد.", ""); });
-      }
-      fillDates(el.rpBY, el.rpBM, el.rpBD, [1405, 7, 1]);
-      var t = g2j.apply(null, new Date().toISOString().slice(0, 10).split("-").map(Number));
-      fillDates(el.rpSY, el.rpSM, el.rpSD, t);
-      setMode("goods", true);
-      document.getElementById("rpMode").addEventListener("click", function (e) { var bt = e.target.closest("button"); if (!bt) return; setMode(bt.getAttribute("data-m"), true); run(); });
-      document.getElementById("rpBench").addEventListener("click", function (e) {
-        var bt = e.target.closest("button"); if (!bt) return; bench = bt.getAttribute("data-k");
-        [].forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === bt ? "true" : "false"); }); run();
-      });
-      ids.forEach(function (i) { el[i].addEventListener(el[i].tagName === "SELECT" ? "change" : "input", run); });
-      new MutationObserver(function () { fillDates(el.rpBY, el.rpBM, el.rpBD); fillDates(el.rpSY, el.rpSM, el.rpSD); run(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
-      run();
-    })();
   })();
   </script>
 <!--/nav2:js-->  <script src="lang.js?v=20261121c"></script>
