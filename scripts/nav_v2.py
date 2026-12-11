@@ -160,7 +160,7 @@ def apply(s, name, names):
     if name in ("index.html", "index.en.html"):
         s = home_order(s)
     if name in PRICES:
-        s = prices_apply(s)
+        s = prices_apply(s, en_page)
     return s
 
 
@@ -183,14 +183,14 @@ TILES = [  # key, fa, en, href or None, colour
  ("food", "مواد غذایی", "Food", "#food", "#8A5A2B"),
  ("crypto", "رمزارز", "Crypto", "#live", "#D9730D"),
  ("mobile", "موبایل و دیجیتال", "Mobile & digital", None, "#192B78"),
- ("car", "خودرو", "Cars", None, "#C8102E"),
+ ("car", "خودرو", "Cars", "automotive.html", "#C8102E"),
  ("appliance", "لوازم خانگی", "Home appliances", None, "#1b7a34"),
  ("home", "مسکن و زمین", "Housing & land", None, "#3E7CB1"),
  ("calc", "ماشین‌حساب‌ها", "Calculators", "#when", "#090909"),
 ]
 def tile(k, fa, en, href, col):
     svg = f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
-    head = f'<span class="pr-ic" style="color:{col}">{svg}</span><b><span lang="fa">{fa}</span><span lang="en">{en}</span></b>'
+    head = f'<span class="pr-ic">{svg}</span><b><span lang="fa">{fa}</span><span lang="en">{en}</span></b>'
     if href:
         return f'<a class="pr-tile" href="{href}">{head}<span class="pr-v" id="tv-{k}"></span></a>'
     return f'<div class="pr-tile soon">{head}<span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div>'
@@ -252,7 +252,8 @@ PRICES_CSS = """
     .pr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .pr-tile{display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px;background:#fff;border:1px solid #E2D5C5;border-radius:12px;color:#090909!important;text-decoration:none}
     a.pr-tile:hover,a.pr-tile:focus-visible{border-color:#090909}
-    .pr-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#F5EBE1;margin-bottom:4px}
+    .pr-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#090909;color:#FFD000;margin-bottom:4px}
+    .pr-tile.soon .pr-ic{background:#F5EBE1;color:#5C5248}
     .pr-ic svg{width:28px;height:28px}
     .pr-tile b{font-size:1.02rem;font-weight:900;line-height:1.4}
     .pr-v{font-size:.82rem;font-weight:700;color:#3d3832;line-height:1.6}
@@ -302,6 +303,7 @@ PRICES_JS = r"""
       if (b && b.value) put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t[0], "Bitcoin $" + nf(b.value) + " · " + t[1]);
     }).catch(function () {});
     put("tv-calc", "قیمت در تاریخ خرید", "Price on your purchase date");
+    put("tv-car", "اخبار، قوانین و قیمت‌های خودرو", "Car news, rules and prices");
 
     // food: monthly averages, with their period and source
     var FOOD = [["rice_iran", "برنج ایرانی", "Iranian rice"], ["rice_foreign", "برنج خارجی", "Imported rice"], ["chicken", "مرغ", "Chicken"], ["eggs", "تخم‌مرغ", "Eggs"], ["lamb", "گوشت گوسفندی", "Lamb"]];
@@ -374,7 +376,7 @@ def _blk(name, html):
     return f"<!--nav2:{name}-->{html}<!--/nav2:{name}-->"
 
 
-def prices_apply(s):
+def prices_apply(s, en_page=False):
     if "<!--nav2:tiles-->" in s:
         return s
     m = re.search(r'<article class="chart-card wide" id="compare">.*?</article>', s, re.S)
@@ -386,7 +388,8 @@ def prices_apply(s):
     s = s.replace(compare, "<!--nav2:compare-at-->", 1)
     s = s.replace(live.group(0), "<!--nav2:live-at-->", 1)
     hero_end = s.index("</section>", hero) + len("</section>")
-    moved = (TILES_HTML + '\n    <section class="block" style="padding-top:8px">\n      <div class="wrap ph-grid">\n        ' + _blk("compare", compare)
+    tiles_html = TILES_HTML.replace('href="automotive.html"', 'href="automotive.en.html"') if en_page else TILES_HTML
+    moved = (tiles_html + '\n    <section class="block" style="padding-top:8px">\n      <div class="wrap ph-grid">\n        ' + _blk("compare", compare)
              + '\n      </div>\n    </section>\n' + WHEN_HTML + "\n    " + _blk("live", live.group(0)) + "\n" + FOOD_HTML)
     s = s[:hero_end] + _blk("tiles", moved) + s[hero_end:]
     s = s.replace('<div id="gallery"><p class="empty">Loading…</p></div>', '<div id="gallery"><p class="empty">Loading…</p></div>' + _blk("more",
@@ -457,11 +460,14 @@ body[data-nav="2"][data-fp="o"] .fp > .fp-banner, body[data-nav="2"][data-fp="o"
 body[data-nav="2"][data-fp="o"] .fp > .fp-banner { margin-top: 26px; }
 /* phones: the centred wordmark and the controls share the bar without overlapping */
 @media (max-width: 520px) {
-  header.hd2 .hd2-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 10px !important; }
-  body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 118px !important; max-width: 118px !important; height: auto !important; }
-  header.hd2 .hd2-bar .nav-right { gap: 2px; }
-  header.hd2 .hd2-bar .nav-right > * { width: 32px !important; min-width: 32px !important; height: 32px !important; padding: 0 !important; }
+  header.hd2 .hd2-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 8px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; }
+  body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 150px !important; max-width: 150px !important; height: auto !important; }
+  header.hd2 .hd2-bar .nav-right { gap: 3px; }
+  header.hd2 .hd2-bar .nav-right > * { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; border-radius: 50% !important; }
   header.hd2 .hd2-bar .menu-word, header.hd2 .hd2-bar .sb-word { display: none !important; }
+}
+@media (max-width: 400px) {
+  body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 132px !important; max-width: 132px !important; }
 }
 @media (max-width: 360px) {
   body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 96px !important; max-width: 96px !important; }
