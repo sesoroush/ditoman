@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
+import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: other languages keep it)
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -173,10 +174,10 @@ def run(lang, names):
             continue
         if not p.exists():
             continue
-        src = strip(p.read_text(encoding="utf-8"))
+        src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         if f"{name}.html" in build_en_pages.STATIC_EN:
             # the English twin is plain English text in the HTML; the translation keys come from the script-swapped form
-            fa_src = strip((ROOT / f"{name}.html").read_text(encoding="utf-8"))
+            fa_src = strip(NAV2.restore((ROOT / f"{name}.html").read_text(encoding="utf-8")))
             src = strip(build_en_pages.make_en(fa_src, f"{name}.html", set(), static=False))
         out = make(src, name)
         built.append((name, out))
@@ -217,3 +218,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # the language builders have read every page with its old header; now the Persian and English pages get
+    # navigation v2 (owner's decision, 11 Dec 2026: the other languages keep their header for now)
+    print(f"navigation v2 on {NAV2.run()} Persian and English pages")

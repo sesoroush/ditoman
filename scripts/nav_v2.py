@@ -1,0 +1,505 @@
+"""Ditoman navigation v2 (approved 11 Dec 2026): the four-row header, for the Persian and English pages only.
+
+Rows, in reading order: market prices and stock exchange; the account spot, the wordmark, search and the menu;
+two tabs, Home and Inside Iran; the moving price strip (ticker.js). Every other section lives in the menu,
+which opens as a side drawer. On the Persian home page the brand banner moves below the lead news.
+
+The other languages keep their current header on purpose (owner's decision, 11 Dec 2026): build_chrome still
+writes the old header on every Persian page, the Arabic and other language builders copy it from there, and this
+script runs after them and turns only the Persian pages and their English twins (*.en.html) into the new header.
+It runs again at the end of build_front.py for the pages that script writes. Safe to run twice.
+Run from the repo root:  python3 scripts/nav_v2.py
+"""
+import base64
+import pathlib
+import re
+import sys
+import zlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_front as F  # noqa: E402
+
+OTHER = re.compile(r"\.(ar|de|es|fr|pt|ru|tr|zh)\.html$")
+SKIP = {"404.html"}
+CSS_START, CSS_END = "/* nav-v2:start */", "/* nav-v2:end */"
+
+SVG_PRICES = ('<svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" '
+              'stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+SVG_BOURSE = ('<svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" '
+              'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+# the drawer: markets first, then the sections that left the top menu, then the existing groups of build_front.MORE
+LABEL = {"iran.html": ("درون ایران", "Inside Iran")}   # Iran Navigator keeps its address, with its new name
+MARKETS = [("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets")]
+
+
+def stretched(fa, plain):
+    """Persian label drawn with kashida (owner's request); screen readers and search engines read the plain word."""
+    return f'<span aria-hidden="true">{fa}</span><span class="hd2-sr">{plain}</span>'
+
+
+def link(href, en_page, names):
+    """English pages link to the English twin when it exists."""
+    if not en_page or href.startswith(("http", "#")) or href in ("whitepaper",):
+        return href
+    twin = href.replace(".html", ".en.html")
+    return twin if twin in names else href
+
+
+def panel(en_page, names):
+    def tile(h, fa, en, k):
+        if h is None:
+            return ""
+        fa, en = LABEL.get(h, (fa, en))
+        if h == "whitepaper":
+            return F._tile(h, fa, en, k)
+        return f'<a class="menu-tile" href="{link(h, en_page, names)}"><span class="mt-icon">{F._svg(k)}</span><span class="mt-l">{F.t(fa, en)}</span></a>'
+    groups = [(("بازارها", "Markets"), MARKETS + [m for m in F.MENU if m[3] in ("markets", "auto")]),
+              (("بخش‌ها", "Sections"), [m for m in F.MENU if m[3] not in ("markets", "auto")])]
+    seen = {h for _, items in groups for h, *_ in items}
+    for head, items in F.MORE:
+        items = [m for m in items if m[0] not in seen]
+        if any(m[0] for m in items):
+            groups.append((head, items))
+    cols = "".join(f'<section class="mp-col"><p class="mp-h">{F.t(*h)}</p><div class="menu-grid">{"".join(tile(*m) for m in items)}</div></section>'
+                   for h, items in groups)
+    ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
+          ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+          ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+    chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{F.t(fa, en)}</a>' for h, fa, en in ch)
+    return (f'<div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">\n'
+            f'      <div class="wrap">\n        <div class="mp-cols">{cols}</div>\n'
+            f'        <p class="mp-h">{F.t("کانال‌ها", "Channels")}</p>\n        <div class="mp-ch">{chans}</div>\n      </div>\n    </div>')
+
+
+def header(name, en_page, names):
+    base = name.replace(".en.html", ".html")
+    home = "index.en.html" if en_page else "index.html"
+    iran = link("iran.html", en_page, names)
+    tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
+    top = lambda href, svg, fa, fa_plain, en, on: (
+        f'<a class="hd2-tl{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
+        f'<span class="i-fa" lang="fa">{stretched(fa, fa_plain)}</span><span class="i-en" lang="en">{en}</span></a>')
+    return (
+        '<header class="hd2">\n'
+        f'    <nav class="hd2-top" aria-label="بازارها | Markets">'
+        f'{top(link("prices.html", en_page, names), SVG_PRICES, "قیمت‌هـای بـــازار", "قیمت‌های بازار", "Market prices", base == "prices.html")}'
+        f'{top(link("bourse.html", en_page, names), SVG_BOURSE, "بـــورس", "بورس", "Stock exchange", base == "bourse.html")}</nav>\n'
+        f'    <div class="wrap nav hd2-bar">\n      <div class="hd2-acc"></div>\n      {F.brand_link(home)}\n'
+        f'      <div class="nav-right">{F.MENU_BTN}</div>\n    </div>\n'
+        f'    <nav class="hd2-tabs" aria-label="اصلی | Main">{tab(home, "خانه", "Home", base == "index.html")}'
+        f'{tab(iran, "درون ایران", "Inside Iran", base == "iran.html")}</nav>\n'
+        f'    {panel(en_page, names)}\n  </header>')
+
+
+def home_order(s):
+    """Home opens with the lead story and the editors' picks; the brand banner and quick links follow the news."""
+    m = re.search(r'(\s*)<section class="fp-banner".*?</section>(\s*<nav class="fp-quick".*?</nav>)?', s, re.S)
+    if not m or "data-nav2-moved" in s:
+        return s
+    block = m.group(0)
+    s = s.replace(block, "", 1)
+    block = block.replace('<section class="fp-banner"', '<section class="fp-banner" data-nav2-moved', 1)
+    main = s.find('<main class="fp">')
+    pair = re.compile(r'<div class="fp-pair"').search(s, main if main > -1 else 0)
+    at = pair.start() if pair else s.find("\n  </main>")
+    return s[:at] + block + s[at:]
+
+
+STASH = re.compile(r"<!--nav1:([A-Za-z0-9+/=]*)-->")
+TK_NEW = '\n  <div class="tk" data-ph aria-hidden="true" data-nav2></div>'
+
+
+def pack(old):
+    return base64.b64encode(zlib.compress(old.encode("utf-8"), 9)).decode("ascii")
+
+
+def unpack(b):
+    return zlib.decompress(base64.b64decode(b)).decode("utf-8")
+
+
+def restore(s):
+    """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
+    every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
+    s = prices_restore(s)
+    m = STASH.search(s)
+    if not m or 'class="hd2"' not in s:
+        return s
+    old = unpack(m.group(1))
+    s = s.replace(m.group(0), "", 1)
+    s = re.sub(r'<header class="hd2">.*?</header>', lambda _: old, s, count=1, flags=re.S)
+    s = s.replace(TK_NEW, "", 1)
+    s = re.sub(r'(<body[^>]*?) data-nav="2"', r"\1", s, count=1)
+    mb = re.search(r'(\s*)<section class="fp-banner" data-nav2-moved.*?</section>(\s*<nav class="fp-quick".*?</nav>)?', s, re.S)
+    if mb:
+        block = mb.group(0)
+        s = s.replace(block, "", 1)
+        block = block.replace(" data-nav2-moved", "", 1)
+        at = s.find('\n    <section class="ld"')
+        if at < 0:
+            at = s.find('<main class="fp">') + len('<main class="fp">')
+        s = s[:at] + block + s[at:]
+    return s
+
+
+def apply(s, name, names):
+    if "<header" not in s or "<body" not in s:
+        return s
+    en_page = name.endswith(".en.html")
+    if 'class="hd2"' not in s:
+        m = re.search(r"<header>.*?</header>", s, re.S)
+        if not m:
+            return s
+        s = s.replace(m.group(0), m.group(0) + "<!--nav1:" + pack(m.group(0)) + "-->", 1)
+    s = re.sub(r'<header(?: class="hd2")?>.*?</header>', lambda m: header(name, en_page, names), s, count=1, flags=re.S)
+    if 'class="tk"' not in s:   # the strip's place under the header, so nothing moves when ticker.js fills it
+        s = s.replace("</header>", "</header>" + TK_NEW, 1)
+    if 'data-nav="2"' not in s:
+        s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-nav="2">', s, count=1)
+    if name in ("index.html", "index.en.html"):
+        s = home_order(s)
+    if name in PRICES:
+        s = prices_apply(s)
+    return s
+
+
+# ---------- Market prices page (prices.html, prices.en.html): eight category tiles, comparison first, purchase-date tool ----------
+# Only the Persian and English pages change; prices.ar/de/... are built from the untouched page, so every change here is
+# reversible: restore() puts the page back exactly as it was (price_summary.py and other writers keep working on it).
+PRICES = {"prices.html", "prices.en.html"}
+ICON = {
+ "gold": '<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.6 10.1c0-1 1-1.7 2.4-1.7s2.4.6 2.4 1.6c0 2.4-4.8 1.4-4.8 3.8 0 1 1 1.6 2.4 1.6s2.4-.7 2.4-1.7"/>',
+ "food": '<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5M9 13v4M15 13v4M12 13v4"/>',
+ "crypto": '<path d="M8 6h5.5a2.5 2.5 0 010 5H8zM8 11h6.5a2.5 2.5 0 010 5H8zM8 6v10M10 4v2M13 4v2M10 16v2M13 16v2"/>',
+ "mobile": '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ "car": '<path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v2M17 19v2"/>',
+ "appliance": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14"/><circle cx="12" cy="14" r="4"/>',
+ "home": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+ "calc": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M15 12h1M8 16h1M12 16h0M15 16h1"/>',
+}
+TILES = [  # key, fa, en, href or None, colour
+ ("gold", "طلا و ارز", "Gold & currency", "#live", "#B8860B"),
+ ("food", "مواد غذایی", "Food", "#food", "#8A5A2B"),
+ ("crypto", "رمزارز", "Crypto", "#live", "#D9730D"),
+ ("mobile", "موبایل و دیجیتال", "Mobile & digital", None, "#192B78"),
+ ("car", "خودرو", "Cars", None, "#C8102E"),
+ ("appliance", "لوازم خانگی", "Home appliances", None, "#1b7a34"),
+ ("home", "مسکن و زمین", "Housing & land", None, "#3E7CB1"),
+ ("calc", "ماشین‌حساب‌ها", "Calculators", "#when", "#090909"),
+]
+def tile(k, fa, en, href, col):
+    svg = f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
+    head = f'<span class="pr-ic" style="color:{col}">{svg}</span><b><span lang="fa">{fa}</span><span lang="en">{en}</span></b>'
+    if href:
+        return f'<a class="pr-tile" href="{href}">{head}<span class="pr-v" id="tv-{k}"></span></a>'
+    return f'<div class="pr-tile soon">{head}<span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div>'
+tiles = "".join(tile(*t) for t in TILES)
+
+TILES_HTML = f'''
+    <section class="block pr-top" style="padding-top:4px">
+      <div class="wrap">
+        <nav class="pr-tiles" aria-label="دسته‌های قیمت | Price categories">{tiles}</nav>
+      </div>
+    </section>
+'''
+
+WHEN_HTML = '''
+    <section class="block" id="when" style="padding-top:8px">
+      <div class="wrap">
+        <article class="chart-card wide pr-when">
+          <div class="cc-head"><div>
+            <h2><span lang="fa">قیمت در تاریخ خرید</span><span lang="en">Price on your purchase date</span></h2>
+            <p><span lang="fa">کالا و ماهی را که خریده‌اید انتخاب کنید: قیمت آن ماه، قیمت امروز و درصد تغییر را ببینید. عدد گذشته میانگین قیمت پایانی روزانه‌ی همان ماه است.</span><span lang="en">Choose an item and the month you bought it: see that month's price, today's price and the change. The past figure is the average of that month's daily closing prices.</span></p>
+          </div></div>
+          <div class="pw-form">
+            <label class="pw-full"><span lang="fa">کالا</span><span lang="en">Item</span><select id="pwItem"></select></label>
+            <label><span lang="fa">سال</span><span lang="en">Year</span><select id="pwYear"></select></label>
+            <label><span lang="fa">ماه</span><span lang="en">Month</span><select id="pwMonth"></select></label>
+            <label class="pw-full"><span lang="fa">مبلغی که پرداخت کردید، به تومان (اختیاری)</span><span lang="en">Amount you paid, in toman (optional)</span><input id="pwAmt" inputmode="numeric" autocomplete="off" /></label>
+          </div>
+          <div class="pw-res" id="pwRes" aria-live="polite"></div>
+          <p class="note"><span lang="fa">منبع: قیمت‌های پایانی روزانه‌ی TGJU که دیتومان نگه می‌دارد. اگر برای ماهی داده‌ای نباشد، صریحاً گفته می‌شود.</span><span lang="en">Source: TGJU daily closing prices kept by Ditoman. A month without data is reported as unavailable.</span></p>
+        </article>
+      </div>
+    </section>
+'''
+
+FOOD_HTML = '''
+    <section class="block" id="food" style="padding-top:8px">
+      <div class="wrap">
+        <article class="chart-card wide">
+          <div class="cc-head"><div>
+            <h2><span lang="fa">مواد غذایی</span><span lang="en">Food</span></h2>
+            <p id="foodNote"></p>
+          </div></div>
+          <ul class="pr-food" id="foodList"></ul>
+        </article>
+      </div>
+    </section>
+'''
+
+NOTICE = '''
+    <section class="block" style="padding-top:0">
+      <div class="wrap">
+        <p class="pr-notice"><span lang="fa">قیمت‌ها میانگین‌های تقریبی‌اند و فقط برای اطلاع‌رسانی و مقایسه ارائه می‌شوند. دیتومان تعهدی نسبت به این قیمت‌ها ندارد.</span><span lang="en">Prices are approximate averages, shown for information and comparison only. Ditoman accepts no obligation in respect of them.</span></p>
+      </div>
+    </section>
+'''
+
+PRICES_CSS = """
+    /* price categories, purchase-date tool, food and notice (navigation v2, 11 Dec 2026) */
+    .pr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .pr-tile{display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px;background:#fff;border:1px solid #E2D5C5;border-radius:12px;color:#090909!important;text-decoration:none}
+    a.pr-tile:hover,a.pr-tile:focus-visible{border-color:#090909}
+    .pr-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#F5EBE1;margin-bottom:4px}
+    .pr-ic svg{width:28px;height:28px}
+    .pr-tile b{font-size:1.02rem;font-weight:900;line-height:1.4}
+    .pr-v{font-size:.82rem;font-weight:700;color:#3d3832;line-height:1.6}
+    .pr-soon{align-self:flex-start;font-size:.75rem;background:#F5EBE1;border-radius:999px;padding:1px 10px;color:#5C5248}
+    .pr-tile.soon b{color:#3d3832}
+    @media (max-width:820px){.pr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .pw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .pw-form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}
+    .pw-form .pw-full{grid-column:1/-1}
+    .pw-form select,.pw-form input{height:46px;border:1px solid #cdbfae;border-radius:8px;padding:0 10px;background:#fff;color:#090909;font:inherit;font-size:16px}
+    .pw-res{background:#090909;color:#fff;border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+    .pw-res .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #2c2c2c;padding-bottom:7px}
+    .pw-res .r:last-child{border-bottom:0}.pw-res .k{color:#c9c3bb;font-size:.85rem}.pw-res .v{font-weight:900;font-size:1.1rem}
+    .pw-res .big{font-size:1.7rem;color:#FFD000}
+    .pr-food{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+    .pr-food li{background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+    #gallery:not(.all) .month:nth-child(n+2){display:none}
+    #gallery.all + .pr-more{display:none}
+    .pr-more{margin-top:12px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #090909;background:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .pr-notice{font-size:.85rem;line-height:1.9;color:#3d3832;background:#FBF6EF;border:1px dashed #cdbfae;border-radius:10px;padding:12px 14px;margin:0}
+"""
+
+PRICES_JS = r"""
+  <script>
+  /* price categories, purchase-date tool and food list (navigation v2, 11 Dec 2026) */
+  (function () {
+    var en = function () { return document.documentElement.getAttribute("data-lang") === "en"; };
+    var FD = function (x) { return en() ? String(x) : String(x).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+    var nf = function (v, d) { return FD(Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 })).replace(/,/g, en() ? "," : "٬"); };
+    var put = function (id, fa, e) { var el = document.getElementById(id); if (el) el.innerHTML = '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
+    var MFA = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+    var MEN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
+    function g2j(gy, gm, gd) {
+      var gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], gy2 = gm > 2 ? gy + 1 : gy;
+      var days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + gdm[gm - 1];
+      var jy = -1595 + 33 * Math.floor(days / 12053); days %= 12053; jy += 4 * Math.floor(days / 1461); days %= 1461;
+      if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+      return days < 186 ? [jy, 1 + Math.floor(days / 31), 1 + days % 31] : [jy, 7 + Math.floor((days - 186) / 30), 1 + (days - 186) % 30];
+    }
+    var jd = function (iso) { var p = iso.slice(0, 10).split("-").map(Number); return g2j(p[0], p[1], p[2]); };
+    var jtxt = function (iso) { var j = jd(iso); return [FD(j[2]) + " " + MFA[j[1] - 1] + " " + FD(j[0]), j[2] + " " + MEN[j[1] - 1] + " " + j[0]]; };
+
+    // tiles: the headline number of each category that has a verified source, with its date
+    fetch("market/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+      var u = (j.iran || {}).usd, b = (j.global || {}).btc, t = j.fetched_utc ? jtxt(j.fetched_utc) : ["", ""];
+      if (u && u.value_toman) put("tv-gold", "دلار آزاد " + nf(u.value_toman) + " تومان · " + t[0], "US dollar " + nf(u.value_toman) + " toman · " + t[1]);
+      if (b && b.value) put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t[0], "Bitcoin $" + nf(b.value) + " · " + t[1]);
+    }).catch(function () {});
+    put("tv-calc", "قیمت در تاریخ خرید", "Price on your purchase date");
+
+    // food: monthly averages, with their period and source
+    var FOOD = [["rice_iran", "برنج ایرانی", "Iranian rice"], ["rice_foreign", "برنج خارجی", "Imported rice"], ["chicken", "مرغ", "Chicken"], ["eggs", "تخم‌مرغ", "Eggs"], ["lamb", "گوشت گوسفندی", "Lamb"]];
+    fetch("market/staples.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
+      if (!s.verified) return;
+      var li = FOOD.filter(function (f) { return s[f[0]]; }).map(function (f) {
+        return '<li><span><span lang="fa">' + f[1] + '</span><span lang="en">' + f[2] + '</span></span><span>' + nf(s[f[0]]) + ' <small><span lang="fa">تومان/کیلو</span><span lang="en">toman/kg</span></small></span></li>';
+      }).join("");
+      document.getElementById("foodList").innerHTML = li;
+      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + s.period + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
+      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + s.period + " average");
+    }).catch(function () {});
+
+    // the report archive: the latest month first, the rest on request
+    var all = document.getElementById("galAll");
+    if (all) all.addEventListener("click", function () { document.getElementById("gallery").classList.add("all"); });
+    var jump = document.getElementById("jumpDate");
+    if (jump) jump.addEventListener("change", function () { document.getElementById("gallery").classList.add("all"); }, true);
+
+    // price on your purchase date: monthly average of daily closes from market/series
+    var ITEMS = [["usd_free", "دلار آزاد", "Free-market dollar", "toman"], ["eur", "یورو", "Euro", "toman"], ["aed", "درهم امارات", "UAE dirham", "toman"],
+      ["gold18_gram", "طلای ۱۸ عیار (گرم)", "18k gold (gram)", "toman"], ["coin_emami", "سکه امامی", "Emami coin", "toman"],
+      ["coin_half", "نیم‌سکه", "Half coin", "toman"], ["coin_quarter", "ربع‌سکه", "Quarter coin", "toman"], ["usdt", "تتر", "Tether", "toman"],
+      ["btc", "بیت‌کوین", "Bitcoin", "usd"], ["gold_oz", "انس جهانی طلا", "Gold, ounce", "usd"]];
+    var selI = document.getElementById("pwItem"), selY = document.getElementById("pwYear"), selM = document.getElementById("pwMonth"),
+        amt = document.getElementById("pwAmt"), out = document.getElementById("pwRes"), cache = {};
+    if (!selI) return;
+    function fill() {
+      var keepI = selI.value || "usd_free", keepY = selY.value || "1402", keepM = selM.value || "1";
+      selI.innerHTML = ITEMS.map(function (i) { return '<option value="' + i[0] + '">' + (en() ? i[2] : i[1]) + "</option>"; }).join("");
+      var ys = ""; for (var y = 1405; y >= 1389; y--) ys += '<option value="' + y + '">' + FD(y) + "</option>";
+      selY.innerHTML = ys;
+      selM.innerHTML = (en() ? MEN : MFA).map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + "</option>"; }).join("");
+      selI.value = keepI; selY.value = keepY; selM.value = keepM;
+    }
+    function load(k) {
+      if (!cache[k]) cache[k] = fetch("market/series/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var m = {}; (j.data || []).forEach(function (p) { if (!p[1]) return; var x = jd(p[0]), key = x[0] + "-" + x[1]; (m[key] = m[key] || []).push(p[1]); });
+        return { m: m, last: (j.data || []).filter(function (p) { return p[1]; }).pop() };
+      });
+      return cache[k];
+    }
+    var seq = 0;
+    function run() {
+      var my = ++seq, it = ITEMS.filter(function (i) { return i[0] === selI.value; })[0], key = selY.value + "-" + selM.value;
+      var lbl = (en() ? MEN : MFA)[selM.value - 1] + " " + FD(selY.value);
+      out.innerHTML = '<div class="r"><span class="k">' + (en() ? "Loading…" : "در حال بارگذاری…") + "</span></div>";
+      load(it[0]).then(function (d) {
+        if (my !== seq) return;   // a newer choice replaced this one
+        var vals = d.m[key], u = it[3] === "usd" ? (en() ? "USD" : "دلار") : (en() ? "toman" : "تومان"), dec = it[3] === "usd" ? 2 : 0;
+        if (!vals || !d.last) { out.innerHTML = '<div class="r"><span class="k">' + (en() ? "No data was recorded for " + lbl + "." : "برای " + lbl + " داده‌ای ثبت نشده است.") + "</span></div>"; return; }
+        var then = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length, now = d.last[1], pct = (now / then - 1) * 100, lt = jtxt(d.last[0]);
+        var h = '<div class="r"><span class="k">' + (en() ? it[2] + ", " + lbl + " (monthly average)" : it[1] + " در " + lbl + " (میانگین ماه)") + '</span><span class="v">' + nf(then, dec) + " " + u + "</span></div>" +
+          '<div class="r"><span class="k">' + (en() ? "Latest close (" + lt[1] + ")" : "آخرین قیمت پایانی (" + lt[0] + ")") + '</span><span class="v">' + nf(now, dec) + " " + u + "</span></div>" +
+          '<div class="r"><span class="k">' + (en() ? "Change since then" : "تغییر از آن زمان") + '</span><span class="v big" dir="ltr">' + (pct >= 0 ? "+" : "") + nf(pct, 0) + "%</span></div>";
+        var a = +String(amt.value).replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); }).replace(/[^0-9.]/g, "");
+        if (a && it[3] === "toman") h += '<div class="r"><span class="k">' + (en() ? nf(a) + " toman paid then is worth, in this item, today" : nf(a) + " تومانی که آن موقع پرداختید، با همین کالا امروز می‌ارزد") + '</span><span class="v">' + nf(a * now / then) + " " + u + "</span></div>";
+        out.innerHTML = h;
+      }).catch(function () { if (my === seq) out.innerHTML = '<div class="r"><span class="k">' + (en() ? "The price history could not be loaded." : "تاریخچه‌ی قیمت بارگذاری نشد.") + "</span></div>"; });
+    }
+    fill(); run();
+    [selI, selY, selM].forEach(function (e) { e.addEventListener("change", run); });
+    amt.addEventListener("input", run);
+  })();
+  </script>
+"""
+
+
+def _blk(name, html):
+    return f"<!--nav2:{name}-->{html}<!--/nav2:{name}-->"
+
+
+def prices_apply(s):
+    if "<!--nav2:tiles-->" in s:
+        return s
+    m = re.search(r'<article class="chart-card wide" id="compare">.*?</article>', s, re.S)
+    live = re.search(r'<section class="block" id="live".*?</section>', s, re.S)
+    hero = s.find('<section class="page-hero">')
+    if not m or not live or hero < 0 or "</style>" not in s:
+        return s
+    compare = m.group(0)
+    s = s.replace(compare, "<!--nav2:compare-at-->", 1)
+    s = s.replace(live.group(0), "<!--nav2:live-at-->", 1)
+    hero_end = s.index("</section>", hero) + len("</section>")
+    moved = (TILES_HTML + '\n    <section class="block" style="padding-top:8px">\n      <div class="wrap ph-grid">\n        ' + _blk("compare", compare)
+             + '\n      </div>\n    </section>\n' + WHEN_HTML + "\n    " + _blk("live", live.group(0)) + "\n" + FOOD_HTML)
+    s = s[:hero_end] + _blk("tiles", moved) + s[hero_end:]
+    s = s.replace('<div id="gallery"><p class="empty">Loading…</p></div>', '<div id="gallery"><p class="empty">Loading…</p></div>' + _blk("more",
+        '\n        <button type="button" class="pr-more" id="galAll"><span lang="fa">نمایش همه‌ی گزارش‌ها</span><span lang="en">Show all reports</span></button>'), 1)
+    s = s.replace("  </main>", _blk("notice", NOTICE) + "  </main>", 1)
+    s = s.replace("</style>", "/*nav2:css*/" + PRICES_CSS + "/*/nav2:css*/</style>", 1)
+    s = s.replace('  <script src="lang.js', _blk("js", PRICES_JS) + '  <script src="lang.js', 1)
+    return s
+
+
+def prices_restore(s):
+    if "<!--nav2:tiles-->" not in s:
+        return s
+    grab = lambda name: re.search(r"<!--nav2:%s-->(.*?)<!--/nav2:%s-->" % (name, name), s, re.S).group(1)
+    compare, live = grab("compare"), grab("live")
+    for name in ("tiles", "more", "notice", "js"):
+        s = re.sub(r"<!--nav2:%s-->.*?<!--/nav2:%s-->" % (name, name), "", s, count=1, flags=re.S)
+    s = re.sub(r"/\*nav2:css\*/.*?/\*/nav2:css\*/", "", s, count=1, flags=re.S)
+    return s.replace("<!--nav2:compare-at-->", compare, 1).replace("<!--nav2:live-at-->", live, 1)
+
+
+CSS = r"""
+/* nav-v2:start */
+/* Navigation v2 (11 Dec 2026), Persian and English pages only: written by scripts/nav_v2.py */
+body[data-nav="2"] .hd2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+header.hd2 { position: relative !important; top: auto !important; background: #090909 !important; border: 0 !important; z-index: 60; }
+header.hd2::before { display: none !important; }
+header.hd2 .hd2-top { display: flex; background: #1f2427; height: 40px; }
+header.hd2 .hd2-tl { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff !important; font-weight: 800; font-size: 15px; position: relative; text-decoration: none; }
+header.hd2 .hd2-tl + .hd2-tl { border-inline-start: 1px solid #3d4448; }
+header.hd2 .hd2-tl .hd2-i { width: 17px; height: 17px; flex: none; }
+header.hd2 .hd2-tl:first-child .hd2-i { color: #FFD000; }
+header.hd2 .hd2-tl:last-child .hd2-i { color: #57D9C7; }
+header.hd2 .hd2-tl.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 18%; height: 3px; background: #FFD000; }
+header.hd2 .hd2-tl:hover, header.hd2 .hd2-tl:focus-visible { color: #FFD000 !important; }
+header.hd2 .hd2-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 62px !important; gap: 8px; }
+header.hd2 .hd2-bar .brand { justify-self: center; }
+header.hd2 .hd2-bar .nav-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
+header.hd2 .hd2-acc { justify-self: start; }
+header.hd2 .hd2-tabs { display: flex; background: #FBF6EF; height: 46px; border-bottom: 1px solid #E2D5C5; }
+header.hd2 .hd2-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #5C5248 !important; position: relative; text-decoration: none; }
+header.hd2 .hd2-tabs a.active { color: #090909 !important; }
+header.hd2 .hd2-tabs a.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 22%; height: 4px; background: #FFD000; }
+header.hd2 .hd2-tabs a:focus-visible, header.hd2 .hd2-tl:focus-visible { outline: 2px solid #FFD000; outline-offset: -4px; }
+@media (min-width: 900px) { header.hd2 .hd2-tabs a { flex: 0 0 220px; } header.hd2 .hd2-tabs { justify-content: center; gap: 24px; } }
+/* the menu: a side drawer at the far end of the bar (left in Persian, right in English) */
+header.hd2 .menu-panel.mp { position: fixed !important; top: 0 !important; bottom: 0 !important; inset-inline-end: 0 !important; inset-inline-start: auto !important;
+  width: min(400px, 88vw) !important; height: 100% !important; overflow-y: auto; overscroll-behavior: contain; z-index: 120 !important;
+  background: #0e1012 !important; box-shadow: 0 0 40px rgba(0,0,0,.45); padding: 18px 0 60px !important; opacity: 1 !important;
+  transform: translateX(-100%) !important; transition: transform .22s ease !important; }
+html[dir="ltr"] header.hd2 .menu-panel.mp, html[data-lang="en"] header.hd2 .menu-panel.mp { transform: translateX(100%) !important; }
+header.hd2 .menu-panel.mp.show { transform: none !important; }
+header.hd2 .mp .mp-cols { display: block !important; }
+header.hd2 .mp .menu-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+body[data-nav="2"].menu-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 110; }
+body[data-nav="2"].menu-open { overflow: hidden; }
+/* the price strip under the tabs moves by itself (ticker.js adds .tk-run); a finger or the pointer holds it */
+body[data-nav="2"] .tk.tk-run .tk-track { overflow: hidden !important; }
+body[data-nav="2"] .tk.tk-run .tk-belt { display: flex; width: max-content; animation: tk-run var(--tk-dur, 60s) linear infinite; }
+body[data-nav="2"] .tk.tk-run:hover .tk-belt, body[data-nav="2"] .tk.tk-run:focus-within .tk-belt { animation-play-state: paused; }
+body[data-nav="2"] .tk.tk-run .tk-belt > div { display: flex; flex: none; }
+@keyframes tk-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+html[data-lang="en"] body[data-nav="2"] .tk.tk-run .tk-belt, html[dir="ltr"] body[data-nav="2"] .tk.tk-run .tk-belt { animation-name: tk-run-ltr; }
+@keyframes tk-run-ltr { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { body[data-nav="2"] .tk.tk-run .tk-belt { animation: none; } body[data-nav="2"] .tk.tk-run .tk-track { overflow-x: auto !important; } }
+/* home: the lead news first, the brand banner and quick links after the latest stories (their place in the markup) */
+body[data-nav="2"][data-fp="o"] .fp > .fp-banner, body[data-nav="2"][data-fp="o"] .fp > .fp-quick { order: 3 !important; }
+body[data-nav="2"][data-fp="o"] .fp > .fp-banner { margin-top: 26px; }
+/* phones: the centred wordmark and the controls share the bar without overlapping */
+@media (max-width: 520px) {
+  header.hd2 .hd2-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 10px !important; }
+  body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 118px !important; max-width: 118px !important; height: auto !important; }
+  header.hd2 .hd2-bar .nav-right { gap: 2px; }
+  header.hd2 .hd2-bar .nav-right > * { width: 32px !important; min-width: 32px !important; height: 32px !important; padding: 0 !important; }
+  header.hd2 .hd2-bar .menu-word, header.hd2 .hd2-bar .sb-word { display: none !important; }
+}
+@media (max-width: 360px) {
+  body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 96px !important; max-width: 96px !important; }
+  header.hd2 .hd2-bar .nav-right > * { width: 30px !important; min-width: 30px !important; height: 30px !important; }
+  header.hd2 .hd2-bar { padding-inline: 4px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; gap: 2px; }
+  header.hd2 .hd2-bar .nav-right { gap: 1px; }
+}
+@media (min-width: 900px) { header.hd2 .search-btn { width: auto !important; padding: 0 16px !important; } header.hd2 .search-btn .sb-word { display: inline !important; } }
+/* search: kind of each result, the row chosen with the arrow keys */
+body[data-nav="2"] .sx .sx-kind { display: inline-block; margin-inline-end: 6px; padding: 0 6px; border-radius: 4px; background: #FFD000; color: #090909; font-size: 0.7rem; font-weight: 800; line-height: 1.6; }
+body[data-nav="2"] .sx .sx-list a.is-act { outline: 2px solid #FFD000; outline-offset: -2px; background: rgba(255, 208, 0, 0.08); }
+/* nav-v2:end */
+"""
+
+
+def write_css():
+    p = ROOT / "theme.css"
+    s = p.read_text(encoding="utf-8")
+    s = re.sub(re.escape(CSS_START) + r".*?" + re.escape(CSS_END) + r"\n?", "", s, flags=re.S).rstrip() + "\n"
+    p.write_text(s + CSS.strip("\n").replace("/* nav-v2:start */\n", CSS_START + "\n", 1) + "\n", encoding="utf-8")
+
+
+def run(files=None):
+    names = {p.name for p in ROOT.glob("*.html")} | {"bourse.html", "bourse.en.html"}   # built by build_front.py later in the same run
+    files = files or [p for p in sorted(ROOT.glob("*.html")) if not OTHER.search(p.name) and p.name not in SKIP]
+    n = 0
+    for p in files:
+        p = pathlib.Path(p)
+        if OTHER.search(p.name) or p.name in SKIP or not p.exists():
+            continue
+        s = p.read_text(encoding="utf-8")
+        out = apply(s, p.name, names)
+        if out != s:
+            p.write_text(out, encoding="utf-8")
+            n += 1
+    write_css()
+    return n
+
+
+if __name__ == "__main__":
+    print(f"navigation v2 on {run()} Persian and English pages")

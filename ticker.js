@@ -12,7 +12,9 @@
   if (!header || (document.querySelector(".tk") && !ph)) return;
   var en = document.documentElement.getAttribute("data-lang-lock") === "en";
   var pricesUrl = en ? "prices.en.html" : "prices.html";
-  if (/(^|\/)prices(\.[a-z]{2})?\.html$/.test(location.pathname)) { if (ph) ph.remove(); return; } // the prices page already shows all of this
+  // navigation v2 (Persian and English pages, 11 Dec 2026): the strip is one of the four header rows, on every page, and moves by itself
+  var run = document.body && document.body.getAttribute("data-nav") === "2", t0 = Date.now();
+  if (!run && /(^|\/)prices(\.[a-z]{2})?\.html$/.test(location.pathname)) { if (ph) ph.remove(); return; } // the prices page already shows all of this
 
   var bar = ph || document.createElement("div");
   bar.className = "tk";
@@ -49,6 +51,15 @@
     if (d.brent) h += item("brent", "نفت برنت", "Brent oil", nf(d.brent.v, 1), "دلار", "USD", d.brent.c);
     if (d.eur) h += item("eur", "یورو", "Euro", nf(d.eur.v), "تومان", "toman", d.eur.c);
     h += '<a class="tk-item tk-all" href="' + pricesUrl + '">' + both("همه‌ی قیمت‌ها و نمودارها ←", "All prices and charts →") + "</a>";
+    if (run) {   // two copies on one belt: when the belt has moved by one copy, it starts again without a jump
+      bar.classList.add("tk-run");
+      track.innerHTML = '<div class="tk-belt"><div>' + h + '</div><div aria-hidden="true">' + h.replace(/<a /g, '<a tabindex="-1" ') + "</div></div>";
+      var w = track.firstChild.firstChild.scrollWidth || 1200, dur = Math.max(25, Math.round(w / 45));
+      track.firstChild.style.setProperty("--tk-dur", dur + "s");
+      // a refresh of the numbers keeps the belt where it was
+      track.firstChild.style.animationDelay = -(((Date.now() - t0) / 1000) % dur).toFixed(2) + "s";
+      return;
+    }
     var keep = track.scrollLeft;
     track.innerHTML = h;
     track.scrollLeft = keep;

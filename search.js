@@ -13,6 +13,9 @@
   var edition = root.getAttribute("data-site-lang") || root.lang;
   var localPages = {};
 
+  // navigation v2 (Persian and English pages, 11 Dec 2026): Ditoman suggestions, one-letter search, result types, arrow keys
+  var NAV2 = !!(document.body && document.body.getAttribute("data-nav") === "2");
+  var KIND = { story: ["خبر", "News"], lesson: ["درس", "Lesson"], company: ["شرکت", "Company"], iran: ["درون ایران", "Inside Iran"], page: ["بخش", "Section"] };
   function isEn() { return root.getAttribute("data-lang") === "en"; }
   function t(fa, en) { return isEn() ? en : fa; }
 
@@ -65,11 +68,12 @@
   }
 
   function search(q) {
-    var toks = norm(q).split(" ").filter(function (w) { return w.length > 1 || /\d/.test(w) || (edition === "zh" && /[\u3400-\u9fff]/.test(w)); });
+    var toks = norm(q).split(" ").filter(function (w) { return w.length > 1 || (NAV2 && w.length === 1) || /\d/.test(w) || (edition === "zh" && /[\u3400-\u9fff]/.test(w)); });
     if (!toks.length) return [];
-    var out = [];
+    var out = [], seen = {};
     for (var i = 0; i < data.length; i++) {
       var e = data[i], score = 0, ok = true;
+      if (NAV2) { if (seen[e.u]) continue; }
       for (var j = 0; j < toks.length; j++) {
         var w = toks[j], s = 0;
         if (e._t.indexOf(w) > -1) s += (e._t.indexOf(w) === 0 || e._t.indexOf(" " + w) > -1) ? 14 : 10;
@@ -85,6 +89,7 @@
         score += s;
       }
       if (!ok) continue;
+      if (NAV2) seen[e.u] = 1;
       if (e.k === "story" || e.k === "lesson") score += 1;
       out.push({ e: e, s: score, toks: toks });
     }
@@ -161,7 +166,8 @@
   function chrome() {
     box.dir = isEn() ? "ltr" : "rtl";
     box.querySelector("#sx-label").textContent = t("جستجو در دیتومان", "Search Ditoman");
-    input.placeholder = t("جستجو در مطالب، درس‌ها، شرکت‌ها…", "Search stories, lessons, companies…");
+    input.placeholder = NAV2 ? t("جست‌وجوی خبر، شرکت، استان یا قیمت…", "Search news, companies, provinces or prices…") :
+      t("جستجو در مطالب، درس‌ها، شرکت‌ها…", "Search stories, lessons, companies…");
     var c = box.querySelector(".sx-close");
     c.textContent = t("بستن", "Close");
   }
@@ -173,7 +179,34 @@
       t("مرور آرشیو و گزارش‌ها", "Browse reports and archives") + "</a></p>";
   }
 
+  var SUGGEST2 = [["قیمت خودرو", "car prices"], ["قیمت مواد غذایی", "food prices"], ["دلار آزاد", "free-market dollar"], ["استان‌های ایران", "Iran's provinces"]];
+
+  function kindLabel(e) { var k = KIND[e.k] || KIND.page; return '<span class="sx-kind">' + esc(t(k[0], k[1])) + "</span>"; }
+
+  function item(e, snip) {
+    var en = isEn(), local = localPages[e.u];
+    var title = local ? local.t : (en ? (e.t || e.f) : (e.f || e.t));
+    var cat = en ? e.ce : e.c;
+    return '<li role="none"><a role="option" href="' + esc(resultUrl(e.u)) + '">' +
+      ((en && e.ie) || e.i ? '<img src="' + esc((en && e.ie) || e.i) + '" alt="" loading="lazy" width="56" height="56" />' : '<span class="sx-noimg"></span>') +
+      '<span class="sx-txt"><span class="sx-cat">' + (NAV2 ? kindLabel(e) : "") + esc(cat) + "</span>" +
+      '<b class="sx-title">' + esc(title) + "</b>" + (snip ? '<span class="sx-snip" dir="auto">' + esc(snip) + "</span>" : "") + "</span></a></li>";
+  }
+
   function idle() {
+    if (NAV2) {
+      var h2 = '<p class="sx-hint">' + t("پیشنهاد دیتومان", "Ditoman suggests") + '</p><p class="sx-sugg">';
+      SUGGEST2.forEach(function (p) { var w = t(p[0], p[1]); h2 += '<button type="button" data-q="' + esc(w) + '">' + esc(w) + "</button>"; });
+      h2 += "</p>";
+      if (data) {
+        var picks = data.filter(function (e) { return e.k === "story"; }).slice(0, 3);
+        if (picks.length) h2 += '<p class="sx-hint">' + t("تازه از دیتومان", "New on Ditoman") + '</p><ol class="sx-list" role="listbox" id="sx-list">' +
+          picks.map(function (e) { return item(e, ""); }).join("") + "</ol>";
+      }
+      body.innerHTML = h2 + archiveLink();
+      act = -1;
+      return;
+    }
     var h = '<p class="sx-hint">' + t("چند پیشنهاد:", "Try:") + "</p><p class=\"sx-sugg\">";
     SUGGEST.forEach(function (p) { var w = t(p[0], p[1]); h += '<button type="button" data-q="' + esc(w) + '">' + esc(w) + "</button>"; });
     body.innerHTML = h + "</p>" + archiveLink();
@@ -202,6 +235,15 @@
       return;
     }
     var en = isEn();
+    act = -1;
+    if (NAV2) {
+      body.innerHTML = '<p class="sx-count">' + (isEn() ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") +
+        '</p><ol class="sx-list" role="listbox" id="sx-list">' + res.map(function (r) {
+          var local = localPages[r.e.u];
+          return item(r.e, local ? (local.d || local.x.slice(0, 200)) : snippet(r.e, r.toks));
+        }).join("") + "</ol>";
+      return;
+    }
     var h = '<p class="sx-count">' + (en ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") + "</p><ol class=\"sx-list\">";
     res.forEach(function (r) {
       var e = r.e;
@@ -226,7 +268,24 @@
     clearTimeout(timer);
     timer = setTimeout(render, 90);
   });
+  var act = -1;
+  function move(d) {
+    var opts = body.querySelectorAll(".sx-list a");
+    if (!opts.length) return;
+    if (act > -1 && opts[act]) { opts[act].classList.remove("is-act"); opts[act].removeAttribute("aria-selected"); }
+    act = (act + d + opts.length) % opts.length;
+    opts[act].classList.add("is-act"); opts[act].setAttribute("aria-selected", "true");
+    opts[act].id = "sx-opt-" + act;
+    input.setAttribute("aria-activedescendant", opts[act].id);
+    opts[act].scrollIntoView({ block: "nearest" });
+  }
   input.addEventListener("keydown", function (ev) {
+    if (NAV2 && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) { ev.preventDefault(); move(ev.key === "ArrowDown" ? 1 : -1); return; }
+    if (NAV2 && ev.key === "Enter") {
+      var sel = body.querySelectorAll(".sx-list a")[act > -1 ? act : 0];
+      if (sel) { ev.preventDefault(); location.href = sel.getAttribute("href"); }
+      return;
+    }
     if (ev.key === "Enter") {
       var first = body.querySelector(".sx-list a");
       if (first) { ev.preventDefault(); location.href = first.getAttribute("href"); }
@@ -256,6 +315,7 @@
   function open() {
     lastFocus = document.activeElement;
     chrome();
+    if (NAV2) { input.setAttribute("role", "combobox"); input.setAttribute("aria-controls", "sx-list"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-expanded", "true"); }
     box.hidden = false;
     document.body.classList.add("sx-open");
     btn.setAttribute("aria-expanded", "true");

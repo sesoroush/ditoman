@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
+import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: other languages keep it)
 import h1fix as H1  # noqa: E402
 BASE = "https://ditoman.com/"
 SKIP = {"404.html"}
@@ -459,7 +460,7 @@ def main():
     pages = sorted(p for p in ROOT.glob("*.html") if not p.name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")) and p.name not in SKIP)
     names = {p.name for p in pages}
     for p in pages:
-        src = strip(p.read_text(encoding="utf-8"))
+        src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         if 'data-markets-atlas=""' in src:
             continue  # the atlas generator builds both editions from the source
         fa_meta = META.get(p.name, {}).get("fa", {})

@@ -201,7 +201,8 @@ def refs(ids):
 
 def chrome():
     """Header and footer from posts.html, with its active nav state removed."""
-    page = (ROOT / "posts.html").read_text(encoding="utf-8")
+    import nav_v2
+    page = nav_v2.restore((ROOT / "posts.html").read_text(encoding="utf-8"))
     header = re.search(r"<header>.*?</header>", page, re.S).group(0)
     footer = re.search(r"<footer[^>]*>.*?</footer>", page, re.S).group(0)
     header = header.replace('<a href="posts.html" class="active">', '<a href="posts.html">')

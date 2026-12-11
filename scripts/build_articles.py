@@ -127,7 +127,8 @@ def figure(ph):
 
 def build(x, items):
     name = x["u"]
-    s = re.sub(r'\s*data-sk="\w"', "", pristine(name), count=1)
+    import nav_v2
+    s = re.sub(r'\s*data-sk="\w"', "", nav_v2.restore(pristine(name)), count=1)
     color = F.desk_color(x["desk"])
     s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-fp="o" style="--dk:{color};--dki:{F.ink(color)}">', s, count=1)
     s = s.replace("</head>", ("" if F.LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{F.CSS}{F.OBS}{ART}</style>\n</head>', 1)
