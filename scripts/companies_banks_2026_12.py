@@ -391,6 +391,12 @@ def main():
         if timeline:
             rec["timeline"] = [{"year": x["year"], "text": x["text"]} for x in timeline]
             rec["timeline_src"] = sorted({s for x in timeline for s in x["src"]})
+        old = OUT / f"{slug}.json"
+        if old.exists():   # keep pictures added later by apply_bank_images.py
+            prev = json.loads(old.read_text(encoding="utf-8"))
+            for k in ("photos", "logo", "logo_fa_only", "logo_credit"):
+                if k in prev:
+                    rec[k] = prev[k]
         (OUT / f"{slug}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("wrote", len(SLUGS), "bank records")
 

@@ -1,0 +1,109 @@
+"""Logos and photos for the 29 bank records (manager's request, 11 Dec 2026).
+
+Input: data/iran/wiki/bank-media/picks.json and pick/<slug>/, downloaded from Wikimedia Commons by
+scripts/wiki/fetch.py (phase 5) from the hand-picked files in scripts/wiki/bank_media_pick.json.
+Output, following apply_company_images.py: companies/<slug>/cover.webp (16:9, 1600 px), card.webp (square) and
+logo.webp, with author and licence in the record. A bank with a logo but no photo gets its logo, centred on a plain
+background, as the cover, captioned as the logo (not a photo). Then rebuild the pages with build_companies.
+"""
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from apply_company_images import cut, save_pair  # noqa: E402
+
+MEDIA = ROOT / "data/iran/wiki/bank-media"
+BG = (246, 244, 239)
+
+# what each chosen photo shows (alt text and caption)
+SHOWS = {
+    "bank-parsian": ("تابلوی شعبه‌ی بانک پارسیان", "A Parsian Bank branch sign"),
+    "bank-pasargad": ("شعبه‌ی بانک پاسارگاد", "A Bank Pasargad branch"),
+    "bank-tejarat": ("ساختمان مرکزی بانک تجارت، تهران", "Bank Tejarat headquarters, Tehran"),
+    "bank-tosee-saderat": ("ساختمان بانک توسعه صادرات ایران", "Export Development Bank of Iran building"),
+    "bank-khavarmianeh": ("ساختمان بانک خاورمیانه", "Middle East Bank building"),
+    "bank-refah": ("شعبه‌ی بانک رفاه کارگران", "A Refah Kargaran Bank branch"),
+    "bank-saman": ("شعبه‌ی بانک سامان در کامرانیه، تهران", "Saman Bank branch in Kamraniyeh, Tehran"),
+    "bank-sepah": ("شعبه‌ی مرکزی بانک سپه", "Bank Sepah central branch"),
+    "bank-sarmayeh": ("شعبه‌ی بانک سرمایه", "A Sarmayeh Bank branch"),
+    "bank-sina": ("شعبه‌ی بانک سینا در کازرون", "Sina Bank branch in Kazerun"),
+    "bank-shahr": ("باجه‌ی شهرنت بانک شهر", "A Bank Shahr 'Shahr Net' kiosk"),
+    "bank-saderat": ("شعبه‌ی بانک صادرات ایران", "A Bank Saderat Iran branch"),
+    "bank-karafarin": ("شعبه‌ی تابان بانک کارآفرین", "Karafarin Bank's Taban branch"),
+    "bank-keshavarzi": ("ساختمان مرکزی بانک کشاورزی", "Bank Keshavarzi headquarters"),
+    "central-bank-of-iran": ("ساختمان بانک مرکزی در خیابان فردوسی، تهران", "Central Bank building on Ferdowsi Street, Tehran"),
+    "bank-maskan": ("شعبه‌ی بانک مسکن", "A Bank Maskan branch"),
+    "bank-mellat": ("برج بانک ملت، تهران", "Bank Mellat tower, Tehran"),
+    "bank-melli": ("شعبه‌ی بانک ملی ایران در تبریز", "Bank Melli Iran branch in Tabriz"),
+}
+FOCUS = {"bank-mellat": (0.5, 0.35), "bank-tejarat": (0.5, 0.4), "bank-tosee-saderat": (0.5, 0.35),
+         "bank-khavarmianeh": (0.5, 0.45), "bank-keshavarzi": (0.5, 0.4)}
+FA_ONLY = {"bank-tosee-taavon", "bank-sepah", "bank-saderat", "bank-maskan", "bank-sina", "central-bank-of-iran", "bank-melli"}
+
+
+def who(m):
+    a = (m.get("artist") or "").strip()
+    return a if a and a.lower() not in ("myself", "unknown author") and len(a) < 80 else "Wikimedia Commons"
+
+
+def logo_canvas(im, w, h, scale):
+    im = im.convert("RGBA")
+    bg = Image.new("RGBA", (w, h), BG + (255,))
+    lim = im.copy()
+    lim.thumbnail((int(w * scale), int(h * scale)), Image.LANCZOS)
+    bg.alpha_composite(lim, ((w - lim.width) // 2, (h - lim.height) // 2))
+    return bg.convert("RGB")
+
+
+def main():
+    picks = json.loads((MEDIA / "picks.json").read_text(encoding="utf-8"))
+    n_ph = n_lo = n_lc = 0
+    for slug, p in sorted(picks.items()):
+        f = ROOT / "data/companies" / f"{slug}.json"
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        d = ROOT / "companies" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        name = rec["name"]
+        lo = p.get("logo")
+        if lo:
+            im = Image.open(MEDIA / lo["file"]).convert("RGBA")
+            # flatten onto white so transparent logos stay legible on the dark site theme
+            flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im)
+            flat.thumbnail((320, 320), Image.LANCZOS)
+            flat.convert("RGB").save(d / "logo.webp", "WEBP", quality=90, method=6)
+            rec["logo"] = "logo.webp"
+            rec["logo_fa_only"] = slug in FA_ONLY
+            rec["logo_credit"] = {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است.",
+                                  "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner.", "url": lo["page"]}
+            n_lo += 1
+        ph = p.get("photo")
+        if ph and slug in SHOWS:
+            im = Image.open(MEDIA / ph["file"]).convert("RGB")
+            fx, fy = FOCUS.get(slug, (0.5, 0.5))
+            save_pair(slug, cut(im, 16 / 9, fx, fy))
+            if im.height > im.width * 1.1:   # tall photo: square card from the full frame keeps the sign in view
+                cut(im, 1, fx, fy).resize((600, 600), Image.LANCZOS).save(d / "card.webp", "WEBP", quality=80, method=6)
+            fa, en = SHOWS[slug]
+            rec["photos"]["main"] = {"file": "cover.webp", "art": "office", "alt": {"fa": fa, "en": en},
+                                     "credit": {"fa": f"عکس: {who(ph)}، ویکی‌مدیا کامنز ({ph['license']})",
+                                                "en": f"Photo: {who(ph)}, Wikimedia Commons ({ph['license']})", "url": ph["page"]}}
+            n_ph += 1
+        elif lo:
+            im = Image.open(MEDIA / lo["file"])
+            logo_canvas(im, 1600, 900, 0.55).save(d / "cover.webp", "WEBP", quality=85, method=6)
+            logo_canvas(im, 600, 600, 0.7).save(d / "card.webp", "WEBP", quality=85, method=6)
+            rec["photos"]["main"] = {"file": "cover.webp", "art": "office",
+                                     "alt": {"fa": f"لوگوی {name['fa']}", "en": f"{name['en']} logo"},
+                                     "credit": {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است",
+                                                "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner", "url": lo["page"]}}
+            n_lc += 1
+        f.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{n_ph} photos, {n_lo} logos, {n_lc} logo covers")
+
+
+if __name__ == "__main__":
+    main()
