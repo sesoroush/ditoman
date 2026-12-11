@@ -17,6 +17,7 @@ ARTICLES = {"book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorfl
 ARTICLES.add("hormuz-oil-household-economy.html")
 ARTICLES.add("gulf-shared-economic-security.html")
 ARTICLES.add("rare-earth-free-motor-ornl-borgwarner.html")
+ARTICLES.add("laser-grid-vegetation-iran.html")
 ARTICLES.add("dubai-abu-dhabi-capital-security-mirage.html")
 ARTICLES.add("digital-euro-deal-december-2026.html")
 ARTICLES.add("cost-of-non-expert-decisions.html")
@@ -170,7 +171,7 @@ def crumbs(*items):
 
 
 # share picture overrides (a wide 1200x630 picture where the page leads with a 16:9 illustration instead of a square cover)
-OG_OVERRIDE = {"dubai-abu-dhabi-capital-security-mirage.html": "editorial/dubai-abu-dhabi-capital-security-mirage/og.jpg", "digital-euro-deal-december-2026.html": "editorial/digital-euro-deal-december-2026/og.jpg", "cost-of-non-expert-decisions.html": "editorial/cost-of-non-expert-decisions/og.jpg", "urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
+OG_OVERRIDE = {"laser-grid-vegetation-iran.html": "editorial/laser-grid-vegetation-iran/og.jpg", "dubai-abu-dhabi-capital-security-mirage.html": "editorial/dubai-abu-dhabi-capital-security-mirage/og.jpg", "digital-euro-deal-december-2026.html": "editorial/digital-euro-deal-december-2026/og.jpg", "cost-of-non-expert-decisions.html": "editorial/cost-of-non-expert-decisions/og.jpg", "urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
 
 
 def hero_image(text):

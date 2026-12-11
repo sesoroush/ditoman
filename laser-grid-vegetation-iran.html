@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>وقتی نور به کمک شبکه برق می‌آید | دیتومان</title>
+<meta name="description" content="لیزر صنعتی، مدیریت پوشش گیاهی و نگهداری شبکه برق ایران؛ چه چیزی تأیید شده، چه چیزی ادعای سازنده است و کجا معنا دارد. با سرانه و منابع." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/laser-grid-vegetation-iran.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/laser-grid-vegetation-iran.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/laser-grid-vegetation-iran.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/laser-grid-vegetation-iran.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="وقتی نور به کمک شبکه برق می‌آید | دیتومان" />
+<meta property="og:description" content="لیزر صنعتی، مدیریت پوشش گیاهی و نگهداری شبکه برق ایران؛ چه چیزی تأیید شده، چه چیزی ادعای سازنده است و کجا معنا دارد. با سرانه و منابع." />
+<meta property="og:url" content="https://ditoman.com/laser-grid-vegetation-iran.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/laser-grid-vegetation-iran/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="وقتی نور به کمک شبکه برق می‌آید | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="وقتی نور به کمک شبکه برق می‌آید | دیتومان" />
+<meta name="twitter:description" content="لیزر صنعتی، مدیریت پوشش گیاهی و نگهداری شبکه برق ایران؛ چه چیزی تأیید شده، چه چیزی ادعای سازنده است و کجا معنا دارد. با سرانه و منابع." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/laser-grid-vegetation-iran/og.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/laser-grid-vegetation-iran.html#article",
+   "mainEntityOfPage": "https://ditoman.com/laser-grid-vegetation-iran.html",
+   "headline": "وقتی نور به کمک شبکه برق می‌آید",
+   "description": "لیزر صنعتی، مدیریت پوشش گیاهی و نگهداری شبکه برق ایران؛ چه چیزی تأیید شده، چه چیزی ادعای سازنده است و کجا معنا دارد. با سرانه و منابع.",
+   "image": "https://ditoman.com/editorial/laser-grid-vegetation-iran/og.jpg",
+   "inLanguage": "fa",
+   "author": {
+    "@id": "https://ditoman.com/#organization"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "وقتی نور به کمک شبکه برق می‌آید",
+     "item": "https://ditoman.com/laser-grid-vegetation-iran.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/laser-grid-vegetation-iran/16x9-800.webp" srcset="editorial/laser-grid-vegetation-iran/16x9-400.webp 400w, editorial/laser-grid-vegetation-iran/16x9-800.webp 800w, editorial/laser-grid-vegetation-iran/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="تصویر مفهومی: کارگر شبکه برق کنار درختی بلند و خطوط برق" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/laser-grid-vegetation-iran/16x9-800.webp" srcset="editorial/laser-grid-vegetation-iran/16x9-400.webp 400w, editorial/laser-grid-vegetation-iran/16x9-800.webp 800w, editorial/laser-grid-vegetation-iran/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="Concept image: a grid worker beside a tall tree and power lines" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">تصویرسازی مفهومی با هوش مصنوعی؛ عکس مستند نیست</span><span lang="en">AI-generated concept illustration; not a documentary photograph</span></p></div>
+<div class="lesson-badge"><span lang="en">Technology · Energy</span><span lang="fa">فناوری · انرژی</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">وقتی نور به کمک شبکه برق می‌آید</h1>
+<div data-h1 lang="en">When light helps the power grid: industrial lasers and the future of grid maintenance</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">لیزر صنعتی، مدیریت پوشش گیاهی و آینده نگهداری شبکه برق ایران</p>
+<p class="subtitle" lang="en">Industrial lasers, vegetation management and the future of maintenance on Iran's power grid</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۴ متر</b><b lang="en">24 m</b><span lang="fa">شبکه برق برای هر مشترک (بیش از ۱ میلیون کیلومتر برای حدود ۴۲ میلیون مشترک؛ توانیر)</span><span lang="en">of grid per subscriber (over 1m km for about 42m subscribers; Tavanir)</span></div>
+<div class="stat"><b lang="fa">۳۱٫۹۵ میلیارد دلار</b><b lang="en">$31.95bn</b><span lang="fa">برآورد بازار جهانی مدیریت پوشش گیاهی ۲۰۲۶ (Fortune Business Insights)</span><span lang="en">estimated 2026 global vegetation-management market (Fortune Business Insights)</span></div>
+<div class="stat"><b lang="fa">۳٫۹ دلار</b><b lang="en">$3.9</b><span lang="fa">سرانه جهانی همان بازار (جمعیت تقریبی ۸٫۲ میلیارد)</span><span lang="en">the same market per person worldwide (about 8.2bn people)</span></div>
+<div class="stat"><b lang="fa">۲۰۲۳</b><b lang="en">2023</b><span lang="fa">دست‌کم از این سال کاربرد لیزر کنار خطوط برق در چین گزارش شده است</span><span lang="en">at least since this year, laser use near power lines has been reported in China</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>یک ریل کوتاه، لیزری را نشان می‌دهد که از روی زمین شاخه‌های نزدیک سیم برق را برمی‌دارد. این تصویر جذاب است، ولی پرسش جدی‌تر این است: آیا ابزارهای تازه می‌توانند بخشی از خاموشی‌های قابل پیشگیری را کم کنند، و در ایران، با شبکه‌ای بیش از یک میلیون کیلومتر، این فناوری کجا معنا دارد و کجا نه؟ نگاه دیتومان این است که ارزش فناوری را باید با خاموشی کمتر، هزینه کمتر و ایمنی بیشتر سنجید، نه با زیبایی ویدیو.</blockquote>
+<h2 data-sh>در یک نگاه</h2>
+<ul><li><strong>فناوری واقعی است، ولی محدود.</strong> لیزر فیبری برای برداشتن موانع گیاهی و اجسام مزاحم کنار خطوط برق در چین دست‌کم از ۲۰۲۳ گزارش شده است (<a href="https://stdaily.com/web/English/2023-12/29/content_1947610.html" rel="noopener">Science and Technology Daily</a>) و یک شرکت برق در کلمبیا نیز از ۲۰۲۴ آن را به‌کار گرفته است (<a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" rel="noopener">T&amp;D World</a>).</li><li><strong>آمار سازنده مستقل نیست.</strong> ادعای «بیش از ۱۲۰۰ مشتری» و «بیش از ده هزار مأموریت» از خود شرکت RedCoast Laser می‌آید و حسابرسی مستقل ندارد.</li><li><strong>بازار بزرگ‌تر از لیزر است.</strong> بازار جهانی مدیریت پوشش گیاهی زیرساخت‌ها حدود ۳۱٫۹۵ میلیارد دلار در ۲۰۲۶ برآورد شده؛ یعنی حدود ۳٫۹ دلار به‌ازای هر نفر در جهان. لیزر فقط یک ابزار کوچک در این بازار است.</li><li><strong>سرانه در ایران:</strong> حدود ۲۴ متر شبکه برای هر مشترک (بیش از یک میلیون کیلومتر برای حدود ۴۲ میلیون مشترک)؛ مقیاسی که نگهداری هدفمند را مهم می‌کند.</li><li><strong>هشدار ایمنی:</strong> لیزر پرتوان می‌تواند چشم، پوست و تجهیزات را آسیب بزند و برای هوانوردی خطرناک است. کار میدانی فقط با مجوز بهره‌بردار و آموزش تخصصی.</li></ul>
+<h2 data-sh>خبر چیست و تا چه حد تأیید شده است؟</h2>
+<p>ریل منتشرشده از Interesting Engineering نمونه‌ای از کاربرد لیزر صنعتی برای برداشتن موانع کنار خطوط برق را نشان می‌دهد. این رسانه در گزارش ۲۷ سپتامبر ۲۰۲۶ می‌نویسد شرکت RedCoast Laser (چنگدو، تأسیس ۲۰۱۷) دستگاه‌هایی دارد که اپراتور از روی زمین با آن‌ها شاخه، لانه و اشیای افتاده روی خطوط را برمی‌دارد (<a href="https://interestingengineering.com/videos/these-lasers-can-cut-trees-clear-kites-and-nests-from-hundred-of-feet-away" rel="noopener">Interesting Engineering</a>). بر پایه همان گزارش، مدل جدید یک لیزر فیبری ۱۰۰۰ واتی است که تنه‌های تا ۳۰ سانتی‌متر را در چند ثانیه تا چند دقیقه می‌برد؛ این ارقام را خود شرکت اعلام کرده است.</p>
+<p>این خبر نشانه ورود یک روش خاص به جعبه‌ابزار نگهداری شبکه است، نه کشف تازه‌ای در فیزیک. گزارش دسامبر ۲۰۲۳ در Science and Technology Daily از دستگاهی به نام «رفع‌کننده مانع لیزری» می‌گوید که از چند ده متر فاصله کار می‌کند و با ورود انسان یا حیوان به مسیر پرتو قطع می‌شود؛ همان گزارش تأکید می‌کند اپراتور باید آموزش دیده باشد.</p>
+<div class="tw"><table><thead><tr><th>ادعا</th><th>وضعیت</th></tr></thead><tbody><tr><td>وجود فناوری و کاربرد در چین</td><td>سابقه گزارش‌شده؛ گزارش ۲۰۲۳ و اظهار سازنده</td></tr><tr><td>کاربرد در شرکت برق کلمبیا</td><td>گزارش نوشته‌ی مدیران خود شرکت EPM در ۲۰۲۵؛ ارزیابی مستقل نیست</td></tr><tr><td>کاهش زمان و هزینه</td><td>در گزارش‌ها مطرح است، ولی EPM هم فقط از «صرفه‌جویی ممکن» می‌گوید؛ نیازمند آزمون مستقل</td></tr><tr><td>حذف همه خاموشی‌ها یا رفع خرابی‌های جنگ</td><td>نادرست؛ دامنه فناوری محدود است</td></tr><tr><td>اصالت ریل، تاریخ ضبط و محل عملیات</td><td>مستقلاً تأیید نشده؛ تصویر ریل در این مقاله به‌کار نرفته است</td></tr></tbody></table></div>
+<p>ویدیو یک نمونه معرفی فناوری است و به‌تنهایی ثابت نمی‌کند همه عملیات بدون خاموشی، آسیب یا خطر انجام می‌شوند.</p>
+<h2 data-sh>فناوری چگونه کار می‌کند؟</h2>
+<p>لیزر فیبری منبع نوری صنعتی است که انرژی را در یک محیط فیبری تقویت می‌کند. وقتی این انرژی به ماده برسد، اثر حرارتی ایجاد می‌کند. در کاربرد مورد بحث، این اصل برای برداشتن موانع غیرفلزی (شاخه، لانه، اشیای سبک) از فاصله به‌کار می‌رود. این مقاله سازوکار کلی را توضیح می‌دهد، نه دستور ساخت، تنظیم یا کار میدانی.</p>
+<p>چرخه‌ی درست نگهداری از چهار گام ساده تشکیل می‌شود: شناخت نوع مانع و ارزیابی خطر؛ انتخاب روش مجاز توسط بهره‌بردار شبکه؛ رفع مانع با تجهیزات تخصصی و تیم آموزش‌دیده؛ بازرسی سلامت شبکه و ثبت نتیجه.</p>
+<h3>چرا روش سنتی هنوز لازم است؟</h3>
+<p>تماس درخت با خط برق می‌تواند اتصال کوتاه، قطع خدمت یا آتش‌سوزی ایجاد کند. نهاد ناظر برق آمریکا (FERC) مدیریت دوره‌ای پوشش گیاهی را بخشی از قابلیت اطمینان شبکه می‌داند (<a href="https://www.ferc.gov/transmission-line-vegetation-management" rel="noopener">FERC</a>). لیزر جای این کارها را نمی‌گیرد:</p>
+<div class="tw"><table><thead><tr><th>روش</th><th>نقش و محدودیت</th></tr></thead><tbody><tr><td>هرس مکانیکی و تیم‌های تخصصی</td><td>برای کارهای حجیم و نگهداری دوره‌ای؛ نیاز به دسترسی و کنترل خطر برق</td></tr><tr><td>پایش ماهواره‌ای و لیدار</td><td>شناسایی و برنامه‌ریزی؛ خودِ مانع را حذف نمی‌کند</td></tr><tr><td>رفع مانع با لیزر صنعتی</td><td>فقط برای کاربردهای تأییدشده؛ ریسک نوری و حرارتی مستقل دارد</td></tr><tr><td>تعمیرات شبکه و تعویض تجهیزات</td><td>ضروری برای کابل، تیر، ترانس و اجزای آسیب‌دیده</td></tr></tbody></table></div>
+<p>ادعای آسیب‌ندیدن هادی فلزی در همه شرایط قابل تعمیم نیست. برخورد انرژی با تجهیزات، روکش‌ها و محیط اطراف می‌تواند خطرآفرین باشد.</p>
+<h2 data-sh>تجربه‌های دیگر کشورها</h2>
+<p>شرکت برق EPM در مدلین کلمبیا گزارش داده است که از ۲۰۲۴ از «رفع‌کننده مانع لیزری» استفاده می‌کند و مزیت اصلی را ایمنی می‌داند: کارگر به سیم زنده نزدیک نمی‌شود و زمان کار در ارتفاع کم می‌شود. همین گزارش می‌گوید صرفه‌جویی هزینه «ممکن است» رخ دهد و عدد مشخصی برای ایمنی یا هزینه نمی‌دهد. چون نویسندگان از کارکنان خود شرکت‌اند، باید آن را گزارش تجربه دانست، نه ارزیابی مستقل (<a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" rel="noopener">T&amp;D World</a>).</p>
+<p>در کنار لیزر، ابزارهای دیگری مثل لیدار، تصویر ماهواره‌ای و تحلیل داده در این صنعت به‌کار می‌روند. شرکت‌هایی مانند <a href="https://asplundh.com/vegetation-management/" rel="noopener">Asplundh</a>، <a href="https://www.davey.com/portfolio/dus_baltimore-gas-and-electric_vm_0624/" rel="noopener">Davey Resource Group</a> و <a href="https://www.overstory.com/" rel="noopener">Overstory</a> در حلقه‌های مختلف زنجیره ارزش فعال‌اند. این‌ها نمونه‌اند، نه رتبه‌بندی؛ داده مستقل سهم بازار و آزمون مقایسه‌ای برای اعلام «بهترین» سازنده پیدا نشد.</p>
+<h2 data-sh>بازار جهانی؛ بزرگ‌تر از لیزر</h2>
+<p>مدیریت پوشش گیاهی زیرساخت‌ها مجموعه‌ای از پایش، هرس، کنترل گیاهان و رفع مانع است. برآوردها یکی نیستند:</p>
+<div class="tw"><table><thead><tr><th>منبع</th><th>۲۰۲۵</th><th>۲۰۲۶</th><th>۲۰۳۴</th><th>رشد مرکب</th></tr></thead><tbody><tr><td>Fortune Business Insights</td><td>۲۹٫۸۳</td><td>۳۱٫۹۵</td><td>۵۵٫۳</td><td>۷٫۱٪</td></tr><tr><td>Market Research Future (گزارش T&amp;D World)</td><td>۲۹٫۰۶</td><td></td><td>۴۶٫۹۷</td><td>۵٫۴۸٪</td></tr></tbody></table></div>
+<p>ارقام به میلیارد دلار آمریکا هستند. ارقام Fortune (<a href="https://www.fortunebusinessinsights.com/utility-vegetation-management-market-107247" rel="noopener">صفحه گزارش</a>) از پرونده ارسالی آمده و صفحه را در این بازبینی مستقیم باز نکردیم؛ ارقام Market Research Future از <a href="https://www.tdworld.com/vegetation-management/news/55303849/utility-vegetation-management-market-to-reach-us4697-billion-by-2034-rising-at-548-cagr" rel="noopener">T&amp;D World</a> است. فاصله‌ی دو برآورد یادآوری می‌کند که پیش‌بینی بازار قطعی نیست. هر دو برآورد کل خدمات این صنعت را می‌سنجند، نه فروش دستگاه لیزری.</p>
+<p>سرانه: با جمعیت حدود ۸٫۲ میلیارد نفر (تقریبی)، برآورد ۳۱٫۹۵ میلیارد دلار حدود ۳٫۹ دلار برای هر نفر در جهان می‌شود؛ هزینه‌ای کوچک که قطعی‌های بزرگ را هدف می‌گیرد.</p>
+<p>فرصت اصلی بازار فقط فروش ابزار نیست؛ قرارداد پایش، خدمات نگهداری، آموزش تخصصی، بازرسی و تضمین کیفیت هم ارزش می‌سازند.</p>
+<h2 data-sh>ایران؛ فرصت نگهداری هوشمند</h2>
+<p>بر پایه سخنان مدیرعامل توانیر در ۱۲ اردیبهشت ۱۴۰۵ (<a href="https://www.tasnimnews.ir/fa/news/1405/02/12/3580376" rel="noopener">تسنیم</a>)، شبکه اصلی برق ایران بیش از یک میلیون کیلومتر، کابل‌های سرویس بیش از ۶۰۰ هزار کیلومتر و تعداد مشترکان حدود ۴۲ میلیون است. گزارش‌های دیگر نیز از شبکه‌ای بیش از یک میلیون کیلومتر خبر داده‌اند (<a href="https://ana.ir/en/news/6534/iran’s-national-power-grid-length-reaches-to-over-1-million-km" rel="noopener">ANA</a>).</p>
+<p>سرانه: یک میلیون کیلومتر تقسیم بر ۴۲ میلیون مشترک، حدود ۲۴ متر شبکه برای هر مشترک است. طول کل شبکه با طول خطوط هوایی در معرض پوشش گیاهی یکی نیست و تعداد نقاط مناسب برای فناوری جدید مشخص نشده است.</p>
+<p>در ۲۹ اوت ۲۰۲۶ نیز مدیرعامل توانیر از برنامه ترمیم خسارت زیرساخت انرژی و توسعه شبکه برای زمستان خبر داد (<a href="https://www.tasnimnews.ir/en/news/2026/08/29/3683486/iran-preparing-power-grid-for-winter" rel="noopener">تسنیم</a>). وقتی منابع انسانی، زمان و تجهیزات کم است، نگهداری هدفمند و جلوگیری از قطعی‌های قابل اجتناب اهمیت بیشتری پیدا می‌کند.</p>
+<div class="tw"><table><thead><tr><th>نوع محیط</th><th>نیاز و فرصت احتمالی</th></tr></thead><tbody><tr><td>اقلیم مرطوب شمال</td><td>رشد سریع پوشش گیاهی و نیاز مستمر به هرس اصولی</td></tr><tr><td>محیط کوهستانی و روستایی</td><td>دشواری دسترسی و هزینه اعزام تیم</td></tr><tr><td>فضاهای شهری و گردشگری</td><td>حفظ درختان، دسترسی عمومی و کنترل خطر</td></tr><tr><td>مناطق بادخیز و پس از طوفان</td><td>رفع موانع غیرسازه‌ای فقط پس از ارزیابی ایمنی و مجوز بهره‌بردار</td></tr></tbody></table></div>
+<h3>مرز کاربرد</h3>
+<p>این فناوری نمی‌تواند شبکه آسیب‌دیده را بازسازی کند، ترانس معیوب را تعمیر کند یا کمبود ظرفیت تولید و سوخت را جبران کند. نقش احتمالی آن در بخش محدودی از نگهداری غیرسازه‌ای و پیشگیری از اختلال است. در محل‌های دارای خطر انفجار، مهمات عمل‌نکرده یا سازه‌های ناپایدار، هر کار باید به مرجع تخصصی سپرده شود.</p>
+<h2 data-sh>اقتصاد پروژه؛ ارزش بازار ایران چگونه سنجیده شود؟</h2>
+<p>آمار مستند مخارج مدیریت پوشش گیاهی شبکه ایران و سهم لیزر در آن پیدا نشد. جدول زیر فقط یک سناریوی آموزشی برای خدمات نگهداری یکپارچه (پایش، هرس اصولی، بازرسی) است؛ نه قیمت تجهیزات، نه برآورد قراردادهای واقعی.</p>
+<div class="tw"><table><thead><tr><th>سناریو (سالانه)</th><th>قرارداد فرضی</th><th>ارزش فرضی هر قرارداد</th><th>ارزش کل</th><th>به‌ازای هر مشترک</th></tr></thead><tbody><tr><td>محدود</td><td>۱۰</td><td>۵۰ هزار دلار</td><td>۰٫۵ میلیون دلار</td><td>حدود ۱ سنت</td></tr><tr><td>توسعه متوسط</td><td>۳۰</td><td>۱۰۰ هزار دلار</td><td>۳ میلیون دلار</td><td>حدود ۷ سنت</td></tr><tr><td>برنامه گسترده</td><td>۶۰</td><td>۱۵۰ هزار دلار</td><td>۹ میلیون دلار</td><td>حدود ۲۱ سنت</td></tr></tbody></table></div>
+<p>فرمول: تعداد قرارداد ضرب در متوسط ارزش فرضی؛ سرانه بر پایه حدود ۴۲ میلیون مشترک. دلار اسمی، بدون تبدیل به ریال یا تومان و بدون ادعای قیمت روز یا تقاضای واقعی. فرض‌ها آموزشی‌اند.</p>
+<p><strong>نمونه آموزشی ارزش برق تحویل‌نشده.</strong> فرض کنیم یک وقفه قابل پیشگیری در یک مصرف‌کننده صنعتی به از دست رفتن ۱٬۰۰۰ کیلوواتساعت منجر شود و ارزش اقتصادی هر کیلوواتساعت تحویل‌نشده در این مثال ۲ دلار باشد. زیان فرضی ۲٬۰۰۰ دلار می‌شود. این ارزش با تعرفه فروش برق فرق دارد و در صنایع مختلف تغییر می‌کند.</p>
+<p>صرفه‌جویی خالص باید با هزینه نیروی کار، توقف خدمت، خسارت، نگهداری، بیمه و هزینه اجرای روش ایمن سنجیده شود. جلوگیری از خاموشی ارزش اجتماعی دارد، اما این ارزش نباید دو بار در محاسبه منافع مالی بیاید.</p>
+<div class="tw"><table><thead><tr><th>شاخص</th><th>معیار سنجش</th></tr></thead><tbody><tr><td>SAIDI / SAIFI</td><td>مدت و تعداد متوسط وقفه‌های مشترکان؛ با تفکیک علت</td></tr><tr><td>هزینه و زمان رفع مانع</td><td>مقایسه روش‌ها در شرایط مشابه با احتساب هزینه کل</td></tr><tr><td>ایمنی و محیط زیست</td><td>حوادث، شبه‌حادثه، آسیب به درختان و تجهیزات</td></tr><tr><td>درآمد و اشتغال</td><td>تعداد خدمات واقعی، ارزش قرارداد و نیروی تخصصی</td></tr></tbody></table></div>
+<h2 data-sh>ایمنی، مقررات و فرصت‌های صنعتی</h2>
+<p>لیزر صنعتی پرتوان حتی از راه بازتاب می‌تواند به چشم آسیب شدید و دائمی بزند و سوختگی یا آتش‌سوزی ایجاد کند. خطر برای هوانوردی هم جدی است. راهنمای <a href="https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments" rel="noopener">FDA</a>، استاندارد <a href="https://webstore.iec.ch/en/publication/3587" rel="noopener">IEC 60825-1</a> و راهنمای <a href="https://www.faa.gov/about/initiatives/lasers" rel="noopener">FAA</a> نشان می‌دهند کاربرد لیزر در فضای باز کنترل تخصصی و بررسی مقررات می‌خواهد.</p>
+<div class="tw"><table><thead><tr><th>حوزه</th><th>مسئله‌ای که باید ارزیابی شود</th></tr></thead><tbody><tr><td>ایمنی عمومی</td><td>حفاظت از کارگران، مردم، حیوانات و وسایل نقلیه</td></tr><tr><td>حریق و محیط زیست</td><td>احتمال اشتعال، آسیب گیاهی و محدودیت‌های اقلیمی</td></tr><tr><td>ایمنی شبکه برق</td><td>خطر برق‌گرفتگی و آسیب احتمالی تجهیزات</td></tr><tr><td>مسئولیت و مجوز</td><td>استانداردهای معتبر، مسئولیت بهره‌بردار و مقررات محلی</td></tr></tbody></table></div>
+<p>بخش بزرگی از فرصت به دستگاه لیزری وابسته نیست. شرکت‌های نرم‌افزاری، نقشه‌برداری و خدمات مهندسی می‌توانند با ثبت و تحلیل داده خرابی، برنامه‌ریزی هرس، نگهداری پیشگیرانه و آموزش ایمنی هزینه‌ها را کم کنند. دانشگاه‌ها هم می‌توانند اثربخشی، اثر زیست‌محیطی و هزینه کل مالکیت فناوری‌ها را مستقل ارزیابی کنند.</p>
+<h2 data-sh>نگاه دیتومان</h2>
+<p>الگوی درست تصمیم‌گیری، مقایسه راه‌حل‌ها بر پایه کیفیت خدمت و ایمنی است، نه سرعتی که در ویدیو دیده می‌شود. فناوری وقتی واقعی می‌شود که خاموشی کمتر، هزینه کمتر، محیط سالم‌تر و ایمنی بیشتر برای مردم و کارکنان بیاورد.</p>
+<p>پیشنهاد دیتومان: سرمایه‌گذاری روی سامانه جامع نگهداری پیشگیرانه، آموزش ایمنی و ثبت علت خاموشی‌ها، و ارزیابی مستقل فناوری‌های جدید در محیط کنترل‌شده پیش از هر تصمیم گسترده.</p>
+<p>توسعه زیرساخت فقط ساخت تأسیسات تازه نیست؛ بهتر نگه داشتن دارایی‌های موجود هم خلق ثروت است.</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>لیزر فیبری</dt><dd>منبع نور صنعتی که انرژی را در یک محیط فیبری تقویت می‌کند و در برش و حذف مواد کاربرد دارد.</dd><dt>مدیریت پوشش گیاهی</dt><dd>پایش، هرس و کنترل گیاهان اطراف خطوط برق برای جلوگیری از اتصال کوتاه، قطعی و آتش‌سوزی.</dd><dt>لیدار</dt><dd>حسگر لیزری که فاصله و شکل اجسام را اندازه می‌گیرد و برای نقشه‌برداری از درختان و خطوط به‌کار می‌رود.</dd><dt>SAIDI / SAIFI</dt><dd>شاخص‌های میانگین مدت و تعداد قطعی برای هر مشترک؛ پایه سنجش بهبود قابلیت اطمینان شبکه.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="hormuz-oil-household-economy.html">از تنگه هرمز تا سفره مردم</a></li><li><a href="farre-iran-2026-technology-industry.html">فرّ ایران؛ ۱۰۰ فناوری ایرانی</a></li><li><a href="navigator.html">ایران نویگیتر</a></li><li><a href="markets.html">اقتصاد و بازار</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://stdaily.com/web/English/2023-12/29/content_1947610.html" target="_blank" rel="noopener">Science and Technology Daily</a></li><li><a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" target="_blank" rel="noopener">T&amp;D World</a></li><li><a href="https://interestingengineering.com/videos/these-lasers-can-cut-trees-clear-kites-and-nests-from-hundred-of-feet-away" target="_blank" rel="noopener">Interesting Engineering</a></li><li><a href="https://www.ferc.gov/transmission-line-vegetation-management" target="_blank" rel="noopener">FERC</a></li><li><a href="https://asplundh.com/vegetation-management/" target="_blank" rel="noopener">Asplundh</a></li><li><a href="https://www.davey.com/portfolio/dus_baltimore-gas-and-electric_vm_0624/" target="_blank" rel="noopener">Davey Resource Group</a></li><li><a href="https://www.overstory.com/" target="_blank" rel="noopener">Overstory</a></li><li><a href="https://www.fortunebusinessinsights.com/utility-vegetation-management-market-107247" target="_blank" rel="noopener">صفحه گزارش</a></li><li><a href="https://www.tdworld.com/vegetation-management/news/55303849/utility-vegetation-management-market-to-reach-us4697-billion-by-2034-rising-at-548-cagr" target="_blank" rel="noopener">T&amp;D World</a></li><li><a href="https://www.tasnimnews.ir/fa/news/1405/02/12/3580376" target="_blank" rel="noopener">تسنیم</a></li><li><a href="https://ana.ir/en/news/6534/iran’s-national-power-grid-length-reaches-to-over-1-million-km" target="_blank" rel="noopener">ANA</a></li><li><a href="https://www.tasnimnews.ir/en/news/2026/08/29/3683486/iran-preparing-power-grid-for-winter" target="_blank" rel="noopener">تسنیم</a></li><li><a href="https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments" target="_blank" rel="noopener">FDA</a></li><li><a href="https://webstore.iec.ch/en/publication/3587" target="_blank" rel="noopener">IEC 60825-1</a></li><li><a href="https://www.faa.gov/about/initiatives/lasers" target="_blank" rel="noopener">FAA</a></li></ul>
+<p>تصویر بالای صفحه تصویرسازی مفهومی با هوش مصنوعی است، نه عکس مستند عملیات. این گزارش تحلیل و نگاه دیتومان است و راهنمای کار میدانی یا ساخت و استفاده از لیزر نیست. ارقام سازنده خوداظهاری‌اند و مستقل حسابرسی نشده‌اند؛ ارقام جدول سناریوی اقتصادی فرضی و آموزشی‌اند، نه قیمت یا قرارداد واقعی. ارقام سرانه از تقسیم ارقام منبع بر جمعیت یا تعداد مشترک (تقریبی) محاسبه شده‌اند. این گزارش توصیه سرمایه‌گذاری یا مهندسی نیست.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>A short reel shows a laser removing branches near a power line from the ground. The image is striking, but the serious question is a different one: can new tools cut some of the preventable outages, and in Iran, with a grid of more than a million kilometres, where does this technology make sense and where does it not? Ditoman's view is that technology should be judged by fewer outages, lower cost and more safety, not by how good the video looks.</blockquote>
+<h2 data-sh>At a glance</h2>
+<ul><li><strong>The technology is real, but narrow.</strong> Fibre-laser removal of vegetation and debris near power lines has been reported in China since at least 2023 (<a href="https://stdaily.com/web/English/2023-12/29/content_1947610.html" rel="noopener">Science and Technology Daily</a>), and a Colombian utility has used it since 2024 (<a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" rel="noopener">T&amp;D World</a>).</li><li><strong>The maker's numbers are not independent.</strong> The claims of "more than 1,200 customers" and "more than ten thousand missions" come from RedCoast Laser itself and have no independent audit.</li><li><strong>The market is bigger than lasers.</strong> Global utility vegetation management is estimated at about $31.95 billion in 2026, roughly $3.9 per person in the world. Lasers are one small tool inside it.</li><li><strong>Per capita in Iran:</strong> about 24 metres of grid per subscriber (more than a million kilometres for about 42 million subscribers), a scale that makes targeted maintenance matter.</li><li><strong>Safety warning:</strong> a high-power laser can injure eyes, skin and equipment, and is dangerous to aviation. Field work only with the operator's permission and specialist training.</li></ul>
+<h2 data-sh>What is the news and how far is it confirmed?</h2>
+<p>The reel published by Interesting Engineering shows an industrial laser removing obstacles near power lines. In its 27 September 2026 report the outlet says RedCoast Laser (Chengdu, founded 2017) makes devices with which an operator on the ground removes branches, nests and debris from lines (<a href="https://interestingengineering.com/videos/these-lasers-can-cut-trees-clear-kites-and-nests-from-hundred-of-feet-away" rel="noopener">Interesting Engineering</a>). According to the same report the newest model is a 1,000-watt fibre laser that cuts trunks up to 30 cm thick in seconds to minutes; those figures are the company's own.</p>
+<p>The news marks one specific method entering the maintenance toolbox, not a discovery in physics. A December 2023 Science and Technology Daily report describes a "laser obstacle remover" that works from tens of metres and stops emitting when a person or animal enters the beam path; the same report stresses that operators must be trained.</p>
+<div class="tw"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody><tr><td>The technology exists and is used in China</td><td>Reported since 2023; manufacturer statements</td></tr><tr><td>Used by a Colombian utility</td><td>Report written by the utility's own managers (EPM, 2025); not an independent evaluation</td></tr><tr><td>Lower time and cost</td><td>Raised in reports, but EPM itself says only that savings "could" follow; needs independent testing</td></tr><tr><td>It removes all outages or fixes war damage</td><td>False; the technology's scope is narrow</td></tr><tr><td>Authenticity, recording date and location of the reel</td><td>Not independently confirmed; the reel's image is not used in this article</td></tr></tbody></table></div>
+<p>The video is a technology showcase and does not by itself prove that every operation is free of outages, damage or risk.</p>
+<h2 data-sh>How does it work?</h2>
+<p>A fibre laser is an industrial light source that amplifies energy in a fibre medium. When that energy reaches a material it produces a thermal effect. In the use discussed here, the principle is applied to remove non-metallic obstacles (branches, nests, light debris) from a distance. This article explains the general mechanism, not build instructions, settings or field procedure.</p>
+<p>A sound maintenance cycle has four plain steps: identify the obstacle and assess the risk; the grid operator selects an approved method; the obstacle is removed with specialist equipment and a trained crew; the line is inspected and the result recorded.</p>
+<h3>Why traditional methods are still needed</h3>
+<p>Contact between a tree and a power line can cause a short circuit, loss of service or fire. The US regulator FERC treats periodic vegetation management as part of grid reliability (<a href="https://www.ferc.gov/transmission-line-vegetation-management" rel="noopener">FERC</a>). Lasers do not replace these jobs:</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Role and limits</th></tr></thead><tbody><tr><td>Mechanical pruning and specialist crews</td><td>Bulk work and periodic maintenance; needs access and electrical hazard control</td></tr><tr><td>Satellite and lidar monitoring</td><td>Identification and planning; does not remove the obstacle</td></tr><tr><td>Industrial-laser removal</td><td>Approved uses only; carries its own optical and thermal risk</td></tr><tr><td>Grid repair and equipment replacement</td><td>Essential for cables, poles, transformers and damaged parts</td></tr></tbody></table></div>
+<p>The claim that a metal conductor is never damaged cannot be generalised. Energy striking equipment, insulation and surroundings can be hazardous.</p>
+<h2 data-sh>Experience elsewhere</h2>
+<p>The utility EPM in Medellín, Colombia, reports using a laser obstacle remover since 2024 and names safety as the main gain: workers stay away from live wires and spend less time at height. The same report says cost savings "could" occur and gives no figures for safety or cost. Because the authors are the utility's own staff, it is an account of experience, not an independent evaluation (<a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" rel="noopener">T&amp;D World</a>).</p>
+<p>Alongside lasers the industry uses lidar, satellite imagery and data analysis. Companies such as <a href="https://asplundh.com/vegetation-management/" rel="noopener">Asplundh</a>, <a href="https://www.davey.com/portfolio/dus_baltimore-gas-and-electric_vm_0624/" rel="noopener">Davey Resource Group</a> and <a href="https://www.overstory.com/" rel="noopener">Overstory</a> work at different links of the value chain. These are examples, not a ranking; we found no independent market-share data or comparative test that would support naming a "best" maker.</p>
+<h2 data-sh>The global market: bigger than lasers</h2>
+<p>Infrastructure vegetation management is a set of monitoring, pruning, plant control and obstacle removal. Estimates differ:</p>
+<div class="tw"><table><thead><tr><th>Source</th><th>2025</th><th>2026</th><th>2034</th><th>CAGR</th></tr></thead><tbody><tr><td>Fortune Business Insights</td><td>29.83</td><td>31.95</td><td>55.3</td><td>7.1%</td></tr><tr><td>Market Research Future (via T&amp;D World)</td><td>29.06</td><td></td><td>46.97</td><td>5.48%</td></tr></tbody></table></div>
+<p>Figures are in US$ billion. The Fortune figures (<a href="https://www.fortunebusinessinsights.com/utility-vegetation-management-market-107247" rel="noopener">report page</a>) come from the supplied brief and we did not open the page directly in this review; the Market Research Future figures are from <a href="https://www.tdworld.com/vegetation-management/news/55303849/utility-vegetation-management-market-to-reach-us4697-billion-by-2034-rising-at-548-cagr" rel="noopener">T&amp;D World</a>. The gap between the two reminds us that market forecasts are not certain. Both estimate the whole services industry, not sales of laser devices.</p>
+<p>Per capita: with a world population of about 8.2 billion (approximate), $31.95 billion is roughly $3.9 per person; a small cost set against large outages.</p>
+<p>The main opportunity is not only selling tools; monitoring contracts, maintenance services, specialist training, inspection and quality assurance also create value.</p>
+<h2 data-sh>Iran: an opportunity for smart maintenance</h2>
+<p>According to the head of Tavanir on 2 May 2026 (12 Ordibehesht 1405, <a href="https://www.tasnimnews.ir/fa/news/1405/02/12/3580376" rel="noopener">Tasnim</a>), Iran's main grid is more than one million kilometres, service cables more than 600,000 km, and there are about 42 million subscribers. Other reports also describe a grid of more than a million kilometres (<a href="https://ana.ir/en/news/6534/iran’s-national-power-grid-length-reaches-to-over-1-million-km" rel="noopener">ANA</a>).</p>
+<p>Per capita: one million km divided by 42 million subscribers is about 24 metres of grid per subscriber. Total grid length is not the same as the length of overhead lines exposed to vegetation, and the number of sites suited to the new technology is not known.</p>
+<p>On 29 August 2026 Tavanir's head also announced a programme to repair damage to energy infrastructure and expand the grid for winter (<a href="https://www.tasnimnews.ir/en/news/2026/08/29/3683486/iran-preparing-power-grid-for-winter" rel="noopener">Tasnim</a>). When people, time and equipment are short, targeted maintenance and avoiding preventable outages matter more.</p>
+<div class="tw"><table><thead><tr><th>Environment</th><th>Need and possible opportunity</th></tr></thead><tbody><tr><td>Humid north</td><td>Fast vegetation growth and a constant need for proper pruning</td></tr><tr><td>Mountain and rural areas</td><td>Hard access and the cost of sending crews</td></tr><tr><td>Urban and tourist areas</td><td>Preserving trees, public access and hazard control</td></tr><tr><td>Windy areas and after storms</td><td>Non-structural obstacle removal only after a safety assessment and operator permission</td></tr></tbody></table></div>
+<h3>Where it stops</h3>
+<p>This technology cannot rebuild a damaged grid, repair a faulty transformer or make up for a shortage of generation capacity or fuel. Its possible role is a limited part of non-structural maintenance and disruption prevention. Where there is explosion risk, unexploded ordnance or unstable structures, any work must go to a specialist authority.</p>
+<h2 data-sh>Project economics: how to size Iran's market</h2>
+<p>We found no documented spending figure for vegetation management on Iran's grid, or lasers' share of it. The table is only a teaching scenario for integrated maintenance services (monitoring, proper pruning, inspection); it is not equipment prices and not an estimate of real contracts.</p>
+<div class="tw"><table><thead><tr><th>Scenario (annual)</th><th>Hypothetical contracts</th><th>Hypothetical value each</th><th>Total value</th><th>Per subscriber</th></tr></thead><tbody><tr><td>Limited</td><td>10</td><td>$50,000</td><td>$0.5 million</td><td>about 1 cent</td></tr><tr><td>Medium expansion</td><td>30</td><td>$100,000</td><td>$3 million</td><td>about 7 cents</td></tr><tr><td>Wide programme</td><td>60</td><td>$150,000</td><td>$9 million</td><td>about 21 cents</td></tr></tbody></table></div>
+<p>Formula: contracts times hypothetical average value; per-subscriber figure assumes about 42 million subscribers. Nominal dollars, no conversion into rial or toman, and no claim about current prices or real demand. The assumptions are illustrative.</p>
+<p><strong>A teaching example of undelivered electricity.</strong> Suppose a preventable interruption at an industrial consumer loses 1,000 kWh and, for this example, each undelivered kWh is worth $2. The assumed loss is $2,000. That value differs from the retail tariff and varies by industry.</p>
+<p>Net savings must be weighed against labour, service downtime, damage, maintenance, insurance and the cost of running a safe method. Preventing outages has social value, but it should not be counted twice in the financial benefit.</p>
+<div class="tw"><table><thead><tr><th>Indicator</th><th>Measure</th></tr></thead><tbody><tr><td>SAIDI / SAIFI</td><td>Average duration and number of customer interruptions, split by cause</td></tr><tr><td>Cost and time of removal</td><td>Compare methods in like conditions, using total cost</td></tr><tr><td>Safety and environment</td><td>Accidents, near misses, damage to trees and equipment</td></tr><tr><td>Revenue and jobs</td><td>Real services delivered, contract value and specialist staff</td></tr></tbody></table></div>
+<h2 data-sh>Safety, rules and industrial opportunities</h2>
+<p>A high-power industrial laser can cause severe, permanent eye damage, burns or fire even through reflection. The risk to aviation is also serious. The <a href="https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments" rel="noopener">FDA</a> guidance, the <a href="https://webstore.iec.ch/en/publication/3587" rel="noopener">IEC 60825-1</a> standard and <a href="https://www.faa.gov/about/initiatives/lasers" rel="noopener">FAA</a> guidance show that outdoor laser use needs specialist control and a check of regulations.</p>
+<div class="tw"><table><thead><tr><th>Area</th><th>Issue to assess</th></tr></thead><tbody><tr><td>Public safety</td><td>Protecting workers, the public, animals and vehicles</td></tr><tr><td>Fire and environment</td><td>Ignition risk, damage to plants and climate limits</td></tr><tr><td>Grid safety</td><td>Risk of electric shock and possible equipment damage</td></tr><tr><td>Liability and permits</td><td>Valid standards, operator responsibility and local rules</td></tr></tbody></table></div>
+<p>A large part of the opportunity does not depend on a laser device. Software, surveying and engineering services can lower costs by recording and analysing outage data, planning pruning, preventive maintenance and safety training. Universities can independently assess effectiveness, environmental impact and total cost of ownership.</p>
+<h2 data-sh>Ditoman's view</h2>
+<p>The right way to decide is to compare solutions on service quality and safety, not on the speed shown in a video. A technology becomes real when it brings fewer outages, lower cost, a healthier environment and more safety for people and workers.</p>
+<p>Ditoman's suggestion: invest in a comprehensive preventive-maintenance system, safety training and recording the cause of every outage, and test new technologies independently in a controlled setting before any broad decision.</p>
+<p>Developing infrastructure is not only building new plants; keeping existing assets in better shape also creates wealth.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Fibre laser</dt><dd>An industrial light source that amplifies energy in a fibre medium, used for cutting and removing material.</dd><dt>Vegetation management</dt><dd>Monitoring, pruning and controlling plants around power lines to prevent short circuits, outages and fires.</dd><dt>Lidar</dt><dd>A laser sensor that measures distance and shape, used to map trees and lines.</dd><dt>SAIDI / SAIFI</dt><dd>Indices for the average duration and number of interruptions per customer; the base measure of grid reliability.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="hormuz-oil-household-economy.en.html">From the Strait of Hormuz to the household budget</a></li><li><a href="farre-iran-2026-technology-industry.en.html">Farre Iran: 100 Iranian technologies</a></li><li><a href="navigator.en.html">Iran Navigator</a></li><li><a href="markets.en.html">Economy and markets</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://stdaily.com/web/English/2023-12/29/content_1947610.html" target="_blank" rel="noopener">Science and Technology Daily</a></li><li><a href="https://tdworld.com/vegetation-management/article/55296412/columbian-utility-adopts-laser-trimming-technology" target="_blank" rel="noopener">T&amp;D World</a></li><li><a href="https://interestingengineering.com/videos/these-lasers-can-cut-trees-clear-kites-and-nests-from-hundred-of-feet-away" target="_blank" rel="noopener">Interesting Engineering</a></li><li><a href="https://www.ferc.gov/transmission-line-vegetation-management" target="_blank" rel="noopener">FERC</a></li><li><a href="https://asplundh.com/vegetation-management/" target="_blank" rel="noopener">Asplundh</a></li><li><a href="https://www.davey.com/portfolio/dus_baltimore-gas-and-electric_vm_0624/" target="_blank" rel="noopener">Davey Resource Group</a></li><li><a href="https://www.overstory.com/" target="_blank" rel="noopener">Overstory</a></li><li><a href="https://www.fortunebusinessinsights.com/utility-vegetation-management-market-107247" target="_blank" rel="noopener">report page</a></li><li><a href="https://www.tdworld.com/vegetation-management/news/55303849/utility-vegetation-management-market-to-reach-us4697-billion-by-2034-rising-at-548-cagr" target="_blank" rel="noopener">T&amp;D World</a></li><li><a href="https://www.tasnimnews.ir/fa/news/1405/02/12/3580376" target="_blank" rel="noopener">Tasnim</a></li><li><a href="https://ana.ir/en/news/6534/iran’s-national-power-grid-length-reaches-to-over-1-million-km" target="_blank" rel="noopener">ANA</a></li><li><a href="https://www.tasnimnews.ir/en/news/2026/08/29/3683486/iran-preparing-power-grid-for-winter" target="_blank" rel="noopener">Tasnim</a></li><li><a href="https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments" target="_blank" rel="noopener">FDA</a></li><li><a href="https://webstore.iec.ch/en/publication/3587" target="_blank" rel="noopener">IEC 60825-1</a></li><li><a href="https://www.faa.gov/about/initiatives/lasers" target="_blank" rel="noopener">FAA</a></li></ul>
+<p>The image at the top is an AI-generated concept illustration, not a documentary photograph of an operation. This is Ditoman's analysis and viewpoint, and not a guide to field work or to building or using lasers. The maker's figures are self-reported and not independently audited; the table figures are a hypothetical teaching scenario, not real prices or contracts. Per-capita figures divide the source figures by population or subscriber counts (approximate). This is not investment or engineering advice.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer sn-all" href="posts.html#reports"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span><span lang="en">This is the newest story</span></small><b><span lang="fa" dir="rtl">همه‌ی مطالب</span><span lang="en">All stories</span></b></span></a><a class="sn sn-older" href="dubai-abu-dhabi-capital-security-mirage.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">Older story</span></small><b><span lang="fa" dir="rtl">ابوظبی و دبی؛ وقتی برج‌ها جای امنیت و نهاد را نمی‌گیرند</span><span lang="en">Dubai and Abu Dhabi: why towers cannot replace security and institutions</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

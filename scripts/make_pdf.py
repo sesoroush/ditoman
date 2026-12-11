@@ -35,53 +35,53 @@ FONTS = "".join(
     for w, f in [(400, "IRANYekanXFaNum-Regular.woff2"), (500, "IRANYekanXFaNum-Medium.woff2"), (700, "IRANYekanXFaNum-Bold.woff2"), (900, "IRANYekanXFaNum-Black.woff2")])
 
 CSS = FONTS + """
-@page{size:A4;margin:20mm 18mm 18mm 18mm}
+@page{size:A4;margin:22mm 20mm 20mm 20mm}
 *{box-sizing:border-box}
-html{font-family:'IY',Tahoma,sans-serif;color:#1c1c1a;font-size:10.6pt;line-height:1.95}
+html{font-family:'IY',Tahoma,sans-serif;color:#222;font-size:10pt;line-height:1.95;font-weight:400}
 body{margin:0;direction:rtl}
-h2{font-size:15.5pt;font-weight:900;margin:9mm 0 3mm;line-height:1.6;border-bottom:2.2px solid #111;padding-bottom:1.5mm;break-after:avoid}
-h3{font-size:12pt;font-weight:700;margin:6mm 0 2mm;break-after:avoid}
-.check-number{color:#b88a00}
-p{margin:0 0 3.4mm;text-align:justify;orphans:3;widows:3}
-.lead{font-size:12.4pt;font-weight:500;border-right:3px solid #f2b705;padding-right:4mm;margin:0 0 6mm}
-ul,ol{margin:0 0 4mm;padding-right:5.5mm}li{margin-bottom:1.6mm}
-a{color:#0b4f8a;text-decoration:none;border-bottom:.5px solid #9bb8d3}
+h2{font-size:13.5pt;font-weight:900;margin:9mm 0 3mm;line-height:1.6;border-bottom:.8px solid #8a8a85;padding-bottom:1.4mm;break-after:avoid;color:#111}
+h3{font-size:11.2pt;font-weight:900;margin:6mm 0 2mm;break-after:avoid;color:#111}
+.check-number{color:inherit;font-weight:900;margin-left:1.5mm}
+p{margin:0 0 3.2mm;text-align:right;orphans:3;widows:3}
+.lead{font-size:11pt;font-weight:500;margin:0 0 6mm;line-height:2}
+strong,b{font-weight:700}
+ul,ol{margin:0 0 4mm;padding-right:5mm}li{margin-bottom:1.5mm;text-align:right}
+a{color:#1d3f66;text-decoration:none;border-bottom:.4px solid #aab4c0}
 .tw{margin:3mm 0 5mm;break-inside:avoid;overflow:visible}
-table{width:100%;border-collapse:collapse;font-size:8.8pt;line-height:1.7}
-th{background:#111;color:#fff;font-weight:700;padding:1.8mm 2mm;text-align:right;vertical-align:bottom}
-td{padding:1.6mm 2mm;border-bottom:.6px solid #cfc8bb;vertical-align:top}
-tr:nth-child(even) td{background:#f6f1e7}
+table{width:100%;border-collapse:collapse;font-size:8.6pt;line-height:1.7}
+th{background:#eceae4;color:#111;font-weight:900;padding:1.8mm 2mm;text-align:right;vertical-align:bottom;border-top:.8px solid #6b6b66;border-bottom:.8px solid #6b6b66}
+td{padding:1.6mm 2mm;border-bottom:.5px solid #d6d3cb;vertical-align:top;text-align:right}
 img{max-width:100%;height:auto}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0 6mm;break-inside:avoid}
-.chart{margin:0;padding:4mm;border:.8px solid #d8d1c2;background:#fbf8f1}
-.chart figcaption b{display:block;font-size:10pt}
+.chart{margin:0;padding:4mm;border:.6px solid #d6d3cb;background:#fff}
+.chart figcaption b{display:block;font-size:9.6pt}
 .chart figcaption span{display:block;font-size:7.6pt;color:#6b665b;line-height:1.5;margin-bottom:3mm}
 .row{display:grid;grid-template-columns:17mm 1fr 14mm;align-items:center;gap:2mm;font-size:8.2pt;line-height:2.1}
-.bar{display:block;height:3.2mm;background:#e9e2d2;position:relative}
+.bar{display:block;height:3.2mm;background:#e9e6de;position:relative}
 .bar i{position:absolute;right:0;top:0;bottom:0;background:#8f9aa3;display:block}
-.row.iran .bar i{background:#d49a00}.row.iran .nm,.row.iran .val{font-weight:900}
+.row.iran .bar i{background:#9a6f00}.row.iran .nm,.row.iran .val{font-weight:900}
 .val{text-align:left;direction:ltr}.unit{font-size:7.4pt;color:#6b665b;margin-top:2mm}
-.hero{margin:0 0 6mm}.hero img{width:100%;display:block}.hero small{display:block;font-size:7.8pt;color:#6b665b;margin-top:1.4mm}
+.hero{margin:0 0 6mm}.hero img{width:100%;display:block}.hero small{display:block;font-size:7.6pt;color:#6b665b;margin-top:1.4mm}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0 0 6mm}
-.stat{border:.8px solid #d8d1c2;background:#fbf8f1;padding:3mm 4mm;break-inside:avoid}
-.stat b{display:block;font-size:13pt;font-weight:900}.stat span{display:block;font-size:8pt;color:#5b564c;line-height:1.7}
-dl{margin:0 0 4mm}dt{font-weight:700;margin-top:2mm}dd{margin:0 0 1mm}
-.sources li{font-size:8.6pt;line-height:1.7;word-break:break-all}
+.stat{border-top:.8px solid #6b6b66;padding:2mm 0 2mm;break-inside:avoid}
+.stat b{display:block;font-size:12pt;font-weight:900}.stat span{display:block;font-size:8pt;color:#55524a;line-height:1.7}
+dl{margin:0 0 4mm}dt{font-weight:900;margin-top:2mm}dd{margin:0 0 1mm}
+.sources{padding-right:0;list-style:none;columns:2;column-gap:8mm}.sources li{font-size:8.2pt;line-height:1.6;margin-bottom:.6mm;break-inside:avoid;word-break:break-all;text-align:right;direction:rtl}
 .end{break-before:page;height:240mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5mm}
-.end img{height:22mm}.end .t{font-size:14pt;font-weight:900}.end .s{font-size:10pt;color:#555;max-width:130mm;line-height:1.9}
-.end .u{direction:ltr;font-weight:700;letter-spacing:.08em}
+.end img{height:20mm}.end .t{font-size:13pt;font-weight:900}.end .s{font-size:9.6pt;color:#555;max-width:130mm;line-height:1.9;text-align:center}
+.end .u{direction:ltr;font-weight:700;letter-spacing:.06em;font-size:9.6pt}
 """
 COVER_CSS = """
 @page{size:A4;margin:0}html,body{margin:0;padding:0}
 .cover{height:296.5mm;width:210mm;position:relative;color:#fff;background:#0c0c0c;overflow:hidden}
 .cover .img{position:absolute;inset:0;background-size:cover;background-position:62% 50%}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.25) 34%,rgba(8,8,8,.15) 52%,rgba(8,8,8,.92) 100%)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.12) 30%,rgba(8,8,8,.12) 50%,rgba(8,8,8,.9) 100%)}
 .cover .top{position:absolute;top:16mm;right:16mm;left:16mm;display:flex;justify-content:space-between;align-items:center}
 .cover .top img{height:15mm}.cover .top span{font-size:9pt;letter-spacing:.04em;opacity:.85}
 .cover .bot{position:absolute;right:16mm;left:16mm;bottom:18mm}
-.cover .kick{display:inline-block;background:#f2b705;color:#111;font-weight:700;font-size:9.5pt;padding:1mm 4mm;margin-bottom:6mm}
-.cover h1{font-size:28pt;line-height:1.5;font-weight:900;margin:0 0 5mm}
-.cover p{font-size:12pt;line-height:1.9;margin:0;max-width:150mm;opacity:.95}
+.cover .kick{display:block;color:#fff;font-weight:700;font-size:9.5pt;margin-bottom:4mm;opacity:.92}
+.cover h1{font-size:23pt;line-height:1.55;font-weight:900;margin:0 0 4mm}
+.cover p{font-size:11pt;line-height:1.9;margin:0;max-width:150mm;opacity:.92;font-weight:400}
 .cover .meta{margin-top:9mm;font-size:9pt;opacity:.8;border-top:1px solid rgba(255,255,255,.35);padding-top:3mm;display:flex;justify-content:space-between}
 """
 
@@ -109,6 +109,7 @@ def build(slug, play):
     body = d["body"]
     body = re.sub(r"<blockquote>(.*?)</blockquote>", r'<p class="lead">\1</p>', body, count=1, flags=re.S)
     body = re.sub(r"≈\s*([۰-۹])", r"حدود \1", body)
+    body = re.sub(r'(<span class="check-number">)([0-9۰-۹]+)\.(</span>)', r"\1\2 –\3", body)
     ex = ROOT / "scripts/pdf_extras" / f"{slug}.html"
     if ex.exists():
         t = ex.read_text(encoding="utf-8"); m = re.match(r"<!-- before: (.*?) -->\n", t)
@@ -144,9 +145,9 @@ def build(slug, play):
     p.goto("file://" + str(tmp / "c.html")); p.wait_for_timeout(500)
     p.pdf(path=str(tmp / "c.pdf"), width="210mm", height="297mm", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
     p.goto("file://" + str(tmp / "b.html")); p.wait_for_timeout(700)
-    foot = '<div style="width:100%;font-size:8px;font-family:Tahoma;color:#777;padding:0 18mm;display:flex;justify-content:space-between;direction:ltr"><span>ditoman.com</span><span class="pageNumber"></span></div>'
+    foot = '<style>@font-face{font-family:IY;font-weight:500;src:url(' + b64(ROOT / "fonts/iranyekanx/IRANYekanXFaNum-Medium.woff2", "font/woff2") + ') format("woff2")}</style><div style="width:100%;font-size:8px;font-family:IY,Tahoma;color:#777;padding:0 20mm;display:flex;justify-content:space-between;direction:ltr"><span>ditoman.com</span><span class="pageNumber"></span></div>'
     p.pdf(path=str(tmp / "b.pdf"), format="A4", print_background=True, display_header_footer=True, header_template="<span></span>", footer_template=foot,
-          margin={"top": "20mm", "bottom": "18mm", "left": "18mm", "right": "18mm"})
+          margin={"top": "22mm", "bottom": "20mm", "left": "20mm", "right": "20mm"})
     p.close()
     w = PdfWriter()
     for f in ("c.pdf", "b.pdf"):
