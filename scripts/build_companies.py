@@ -20,6 +20,7 @@ EVIDENCE = {
     "press": {"fa": "گزارش رسانه", "en": "Press report"},
     "independent": {"fa": "آمار مستقل تجارت", "en": "Independent trade data"},
     "wiki": {"fa": "ویکی‌پدیا", "en": "Wikipedia"},
+    "official": {"fa": "آمار رسمی", "en": "Official statistics"},
 }
 
 ART = {
@@ -92,6 +93,8 @@ body[data-lang="fa"] .k-num { letter-spacing: 0; }
 .k-where { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
 .k-tag { color: var(--mint); font-weight: 700; }
 .k-tag.independent { background: var(--mint); color: #04261f; padding: 1px 8px; border-radius: 6px; }
+.k-tag.official { border: 1px solid var(--mint); padding: 0 7px; border-radius: 6px; }
+.k-related a { font-weight: 700; }
 
 .k-time { list-style: none; position: relative; padding-inline-start: 22px; max-width: 46em; }
 .k-time::before { content: ""; position: absolute; inset-block: 8px; inset-inline-start: 4px; width: 2px; background: var(--line-strong); }
@@ -181,6 +184,7 @@ UI = {
     "checked": {"fa": "آخرین بررسی:", "en": "Last checked:"},
     "art": {"fa": "تصویرسازی", "en": "Illustration"},
     "open_card": {"fa": "دیدن پرونده", "en": "View the record"},
+    "related": {"fa": "گروه و پرونده‌های مرتبط", "en": "Group and related records"},
 }
 
 
@@ -307,6 +311,14 @@ def company_page(c):
       <h2>{t(UI["record"])}</h2>
       <ul class="k-ledger">{ledger}</ul>
     </section>''' if c.get("record") else ""
+    # optional (11 Dec 2026): links to other records and pages, each with the documented relation and its source
+    related = "".join(
+        f'<li><a href="{e(r["href"])}">{t(r["name"])}</a> <span class="k-where">{t(r["note"])}{refs(r["src"]) if r.get("src") else ""}</span></li>'
+        for r in c.get("related", []))
+    related_sec = f'''<section class="k-sec">
+      <h2>{t(UI["related"])}</h2>
+      <ul class="k-open k-related">{related}</ul>
+    </section>''' if related else ""
     timeline_sec = f'''<section class="k-sec">
       <h2>{t(UI["timeline"])}{refs(c.get("timeline_src", []))}</h2>
       <ol class="k-time">{timeline}</ol>
@@ -386,6 +398,8 @@ def company_page(c):
     {record_sec}
 
     {timeline_sec}
+
+    {related_sec}
 
     {exports_html}
 

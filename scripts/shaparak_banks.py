@@ -30,6 +30,7 @@ SYM = {1: "ونوین", 3: "وپارس", 4: "وپاسار", 5: "وتجارت", 8
 MARKET = {"bourse": ("بورس تهران", "Tehran Stock Exchange"), "farabourse": ("فرابورس", "Iran Fara Bourse"),
           "base": ("بازار پایه فرابورس", "Fara Bourse base market")}
 CBI = 23
+from companies_banks_2026_12 import SLUGS  # record page of each report row (data/companies/<slug>.json)
 
 
 def rd(name):
@@ -120,7 +121,7 @@ def section(lang, rows, hhi):
             t("گردش (همت)", "Turnover (trillion toman)"), t("خالص ورود و خروج (همت)", "Net flow (trillion toman)")]
     body = []
     for k, r in enumerate(rows, 1):
-        nm = t(html.escape(r["fa"]), html.escape(r["en"]))
+        nm = f'<a href="{SLUGS[r["id"] - 1]}{".en" if lang == "en" else ""}.html">{t(html.escape(r["fa"]), html.escape(r["en"]))}</a>'
         if r["id"] == CBI:
             nm += f' <small style="color:var(--muted)">· {t("بانک تجاری نیست", "not a commercial bank")}</small>'
         if r["sym"]:
