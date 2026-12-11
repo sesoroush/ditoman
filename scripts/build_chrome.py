@@ -21,6 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
+import nav_v2 as NAV2  # noqa: E402
 F.LIVE = True
 import build_articles as A  # noqa: E402
 import h1fix as H1  # noqa: E402
@@ -170,7 +171,7 @@ def sized(s):
 
 
 def fix(path, desk):
-    s = path.read_text(encoding="utf-8")
+    s = NAV2.restore(path.read_text(encoding="utf-8"))   # navigation v2 is put back on by scripts/nav_v2.py after the language builders
     if "<body" not in s or "<header>" not in s:
         return False
     orig = s

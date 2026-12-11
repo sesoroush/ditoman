@@ -1415,7 +1415,8 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 
 def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, show_editions=False):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
-    d = (ROOT / "posts.html").read_text(encoding="utf-8")
+    import nav_v2
+    d = nav_v2.restore((ROOT / "posts.html").read_text(encoding="utf-8"))
     hd = d[:d.index("</head>")]
     hd = re.sub(r"<title>.*?</title>", f"<title>{title_fa}</title>", hd, flags=re.S)
     hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc_fa)}"', hd)
@@ -1880,6 +1881,11 @@ def main():
     en_titles["photo-credits.html"] = "Photo credits | Ditoman"
     pages["automotive.html"] = automotive(items)
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
+    import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
+    pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
+                                 "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
+                                 bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
+    en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
@@ -1900,6 +1906,9 @@ def main():
             for f in (ROOT / name, ROOT / name.replace(".html", ".en.html")):
                 f.write_text(hl.put(f.read_text(encoding="utf-8"), f.name), encoding="utf-8")   # every language this page exists in
                 build_seo.process(f)
+    if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
+        import nav_v2
+        nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 

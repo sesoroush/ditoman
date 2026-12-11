@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
+import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: other languages keep it)
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import ar_rules  # noqa: E402
 import hl  # noqa: E402
@@ -218,7 +219,7 @@ def main():
             import build_front
             src = strip(build_front.edition("ar"))
         else:
-            src = strip(p.read_text(encoding="utf-8"))
+            src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         (ROOT / ar_name(name)).write_text(make_ar(src, name), encoding="utf-8")
         for twin in (p, ROOT / (name[:-5] + ".en.html")):
             if twin.exists():
