@@ -266,6 +266,7 @@
   var timer = null;
   input.addEventListener("input", function () {
     clearTimeout(timer);
+    if (NAV2 && data) { render(); return; }   // results in the same frame: no stale list under the pointer
     timer = setTimeout(render, 90);
   });
   var act = -1;

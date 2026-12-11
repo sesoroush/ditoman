@@ -441,11 +441,12 @@ header.hd2 .menu-panel.mp { position: fixed !important; top: 0 !important; botto
   background: #0e1012 !important; box-shadow: 0 0 40px rgba(0,0,0,.45); padding: 18px 0 60px !important; opacity: 1 !important;
   transform: translateX(-100%) !important; transition: transform .22s ease !important; }
 html[dir="ltr"] header.hd2 .menu-panel.mp, html[data-lang="en"] header.hd2 .menu-panel.mp { transform: translateX(100%) !important; }
-header.hd2 .menu-panel.mp.show { transform: none !important; }
+header.hd2 .menu-panel.mp.show, html[dir="ltr"] header.hd2 .menu-panel.mp.show, html[data-lang="en"] header.hd2 .menu-panel.mp.show { transform: none !important; }
 header.hd2 .mp .mp-cols { display: block !important; }
 header.hd2 .mp .menu-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
 body[data-nav="2"].menu-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 110; }
 body[data-nav="2"].menu-open { overflow: hidden; }
+body[data-nav="2"].menu-open header.hd2 { z-index: 115; }
 /* the price strip under the tabs moves by itself (ticker.js adds .tk-run); a finger or the pointer holds it */
 body[data-nav="2"] .tk.tk-run .tk-track { overflow: hidden !important; }
 body[data-nav="2"] .tk.tk-run .tk-belt { display: flex; width: max-content; animation: tk-run var(--tk-dur, 60s) linear infinite; }

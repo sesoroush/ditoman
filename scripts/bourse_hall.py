@@ -266,7 +266,7 @@ CSS = """
 .bh-lh{display:grid;grid-template-columns:1fr 90px 84px;font-size:.7rem;color:#5C5248;padding-bottom:4px;border-bottom:1px solid #E2D5C5}
 .bh-lh span:not(:first-child){text-align:end}
 .bh-ml{list-style:none;margin:0;padding:0}
-.bh-ml li{display:grid;grid-template-columns:1fr 90px 84px;align-items:center;padding:8px 0;border-bottom:1px solid #f0e7dc;min-height:44px}
+.bh-ml li{display:grid;grid-template-columns:minmax(0,1fr) 90px 84px;align-items:center;padding:8px 0;border-bottom:1px solid #f0e7dc;min-height:44px}
 .bh-ml li:last-child{border-bottom:0} .bh-links li{grid-template-columns:1fr}
 .bh b{font-weight:900} .bh .nm{display:block;font-size:.72rem;color:#5C5248;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .bh .px,.bh .nu{text-align:end;font-weight:700;font-size:.85rem} .bh .c{text-align:end;font-weight:700;font-size:.8rem;display:block}
@@ -281,5 +281,6 @@ CSS = """
 .bh-tl p{margin:2px 0 0;font-size:.88rem;line-height:1.75;color:#3d3832}
 .bh-src{font-size:.72rem;color:#5C5248}
 .bh-disc{margin-top:26px;font-size:.8rem;color:#5C5248;border-top:1px solid #E2D5C5;padding-top:12px}
+@media (max-width:1020px){.bh-grid3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.bh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-kpi.wide{grid-column:1/-1}.bh-grid3,.bh-two{grid-template-columns:minmax(0,1fr)}.bh h1{font-size:1.7rem}.bh .nm{max-width:150px}}
 """
