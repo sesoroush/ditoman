@@ -50,6 +50,8 @@ ARTICLES |= STORIES
 
 # Pages whose content comes from data files that robots update.
 DATA_SOURCES = {"posts.html": ["telegram/feed.json"], "prices.html": ["market"], "calendar.html": ["calendar"]}
+# one page per price (scripts/build_price_pages.py): dated by the price data, rewritten twice a day
+DATA_SOURCES.update({p.name: ["market/series"] for p in ROOT.glob("*-price*.html")})
 PDFS = ["whitepaper-v5.pdf", "whitepaper-v5-fa.pdf"]
 
 ORG = {
@@ -330,6 +332,16 @@ def _desks():
 DESK_OF = _desks()
 
 
+def AUTHOR(name):
+    """The named editor of the page's desk (data/authors.json, scripts/build_authors.py), else the organisation."""
+    try:
+        import build_authors
+        pid = build_authors.author_of(name)[0]
+        return build_authors.person_ld(pid, page_lang(name))
+    except Exception:
+        return {"@id": BASE + "#organization"}
+
+
 def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
@@ -355,7 +367,7 @@ def graph_for(name, title, desc, image, text):
         kind = "Article" if is_lesson or base in BOOKS else "NewsArticle"   # reports and news; lessons and book summaries stay Article
         art = {"@type": kind, "@id": url + "#article", "mainEntityOfPage": url, "headline": short[:110],
                "description": desc, "image": BASE + image, "inLanguage": page_lang(name),
-               "author": {"@id": BASE + "#organization"}, "publisher": ORG}
+               "author": AUTHOR(name), "publisher": ORG}
         published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
         if published:
             art["datePublished"] = published
