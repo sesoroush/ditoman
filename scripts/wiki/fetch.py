@@ -257,6 +257,35 @@ if bf.exists() and bm_src.exists():
             allc[slug] = items
             print("media", slug, len(items))
         (BM / "candidates.json").write_text(json.dumps(allc, ensure_ascii=False, indent=1), encoding="utf-8")
+    more_f = ROOT / "bank_media_more.json"   # second round: extra Commons searches for banks still missing a logo or photo
+    if more_f.exists() and not (BM / "candidates-more.json").exists():
+        allm = {}
+        for slug, qs in json.loads(more_f.read_text(encoding="utf-8")).items():
+            found = {}
+            for q in qs:
+                d = cm(action="query", list="search", srsearch=q, srnamespace="6", srlimit="15")
+                for x in d.get("query", {}).get("search", []):
+                    found.setdefault(x["title"], "search: " + q)
+                time.sleep(0.4)
+            meta = info(list(found)[:60], 330)
+            items, pdir = [], BM / "preview-more" / slug
+            pdir.mkdir(parents=True, exist_ok=True)
+            for t, how in found.items():
+                m = meta.get(t)
+                if not m or not m.get("thumb") or not (m.get("mime") or "").startswith("image/"):
+                    continue
+                m["how"], m["n"] = how, len(items)
+                b = get(m["thumb"], binary=True)
+                if b:
+                    ext = ".png" if m["thumb"].lower().endswith(".png") else ".jpg"
+                    (pdir / f"{m['n']:02d}{ext}").write_bytes(b)
+                    m["preview"] = f"preview-more/{slug}/{m['n']:02d}{ext}"
+                items.append(m)
+                time.sleep(0.25)
+                if len(items) >= 25:
+                    break
+            allm[slug] = items
+        (BM / "candidates-more.json").write_text(json.dumps(allm, ensure_ascii=False, indent=1), encoding="utf-8")
     if pick_f.exists():
         picks = json.loads(pick_f.read_text(encoding="utf-8"))   # {"slug": {"logo": "File:..", "photo": "File:.."}}
         done = {}
