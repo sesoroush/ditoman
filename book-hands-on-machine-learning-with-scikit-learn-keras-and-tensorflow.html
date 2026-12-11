@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Book Summary: Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow | خلاصه کتاب یادگیری ماشین عملی با سایکیت‌لرن، کراس و تنسورفلو | Ditoman</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow نوشته‌ی اورلین ژرون (ویراست سوم، ۲۰۲۲): ده درس یادگیری ماشین به زبان ساده. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow.html" />
+  <!-- hreflang:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"></div>
+      <a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="index.html"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازارها</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/card.webp" srcset="social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/card.webp 1200w, social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/post.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow" onerror="this.parentElement.style.display='none'"><img lang="en" src="social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/en-card.webp" srcset="social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/en-card.webp 900w, social/book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow/en.webp 1080w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow" onerror="this.parentElement.style.display='none'"></div>
+<div class="lesson-badge"><span lang="en">Book summary</span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «یادگیری ماشین عملی»؛ ده درس برای ساختن مدل از داده</h1>
+<h1 lang="en">Book summary: Hands-On Machine Learning, ten lessons for building models from data</h1>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب پرخواننده‌ی اورلین ژرون یادگیری ماشین را با کد و پروژه یاد می‌دهد: از یک مدل خطی ساده با سایکیت‌لرن تا شبکه‌های عصبی عمیق با کراس و تنسورفلو. این‌جا ایده‌هایش را به زبان ساده مرور می‌کنیم.</p>
+<p class="subtitle" lang="en">Aurélien Géron's widely read book teaches machine learning through code and projects: from a simple linear model in Scikit-Learn to deep neural networks in Keras and TensorFlow. Here we go through its ideas in plain words.</p>
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۷</b><b lang="en">2017</b><span lang="fa">چاپ نخست</span><span lang="en">first edition</span></div>
+<div class="stat"><b lang="fa">۸۶۴ صفحه</b><b lang="en">864 pages</b><span lang="fa">ویراست سوم</span><span lang="en">third edition</span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en">10 lessons</b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en">Ditoman's teaching frame</span></div>
+<div class="stat"><b lang="fa">۱۲ دقیقه</b><b lang="en">12 min</b><span lang="fa">خلاصه‌ی کامل</span><span lang="en">full summary</span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h3><span class="check-number">1.</span> در یک نگاه</h3>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</td></tr><tr><td>ترجمه‌ی عنوان</td><td>یادگیری ماشین عملی با سایکیت‌لرن، کراس و تنسورفلو</td></tr><tr><td>نویسنده</td><td>اورلین ژرون، مشاور و مدرس یادگیری ماشین؛ پیش‌تر در گوگل، سرپرست تیم دسته‌بندی ویدئوهای یوتیوب (۲۰۱۳ تا ۲۰۱۶)</td></tr><tr><td>ناشر</td><td>O'Reilly Media</td></tr><tr><td>چاپ نخست</td><td>مارس ۲۰۱۷ (آن زمان بدون نام کراس در عنوان)</td></tr><tr><td>ویراست‌ها</td><td>دوم: سپتامبر ۲۰۱۹؛ سوم: اکتبر ۲۰۲۲، ۸۶۴ صفحه</td></tr><tr><td>ساختار</td><td>نوزده فصل در دو بخش: پایه‌های یادگیری ماشین؛ شبکه‌های عصبی و یادگیری عمیق</td></tr><tr><td>نسخه‌ی تازه</td><td>در اکتبر ۲۰۲۵ نویسنده نسخه‌ای با پای‌تورچ منتشر کرد: Hands-On Machine Learning with Scikit-Learn and PyTorch</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> یادگیری ماشین را با ساختن یاد می‌گیریم؛ با مثال واقعی، کد کوتاه و کمترین نظریه‌ی لازم، از یک مدل ساده شروع می‌کنیم و قدم‌به‌قدم به شبکه‌های عصبی می‌رسیم.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن صفحه‌های ناشر برای سه ویراست کتاب و نسخه‌ی تازه‌ی پای‌تورچ، فهرست کامل فصل‌ها و معرفی نویسنده در خود کتاب است؛ از نقد مستقل استفاده نکرده‌ایم. ده درس، مثال‌های روزمره و بخش «نگاه دیتومان» از ماست، نه از نویسنده.</blockquote>
+<h3><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h3>
+<p>این کتاب یکی از شناخته‌شده‌ترین کتاب‌های عملی یادگیری ماشین است. رمان نیست و خواندنش با مداد و لپ‌تاپ است: هر فصل ایده‌ای را توضیح می‌دهد، با کد پایتون نشانش می‌دهد و با تمرین تمام می‌شود.</p>
+<p>بخش اول با کتابخانه‌ی سایکیت‌لرن کار می‌کند و مدل‌های کلاسیک را یاد می‌دهد. بخش دوم با کراس و تنسورفلو سراغ شبکه‌های عصبی می‌رود: تصویر، متن، مدل‌های مولد و یادگیری تقویتی.</p>
+<p>به گفته‌ی ناشر، برای شروع فقط تجربه‌ی برنامه‌نویسی لازم است؛ هرچند خود ناشر سطح کتاب را «متوسط تا پیشرفته» ثبت کرده است.</p>
+<p>سراغش رفتیم چون یادگیری ماشین پشت بسیاری از چیزهایی است که هر روز با آن‌ها سروکار داریم: پیشنهاد فیلم، تشخیص تقلب بانکی، ترجمه‌ی ماشینی و دستیارهای هوشمند. در این صفحه کد نمی‌نویسیم؛ ایده‌های اصلی را طوری مرور می‌کنیم که بدون پیش‌زمینه هم قابل‌فهم باشد.</p>
+<h3><span class="check-number">3.</span> ده درس برای ساختن مدل از داده</h3>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی فهرست فصل‌ها و معرفی کتاب است، نه نقل مستقیم از آن. مثال‌های روزمره از ماست.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱. ماشین از مثال یاد می‌گیرد، نه از دستور</strong></p>
+<p>در برنامه‌نویسی معمولی، ما قاعده را می‌نویسیم: «اگر در ایمیل این کلمه بود، هرزنامه است.» در یادگیری ماشین، هزاران ایمیلِ برچسب‌خورده به برنامه می‌دهیم و خودش قاعده را پیدا می‌کند.</p>
+<p>فصل نخست کتاب نقشه‌ی این سرزمین است: یادگیری با برچسب، بدون برچسب و با پاداش، و دردسرهای رایج هر کدام.</p>
+<p><strong>نکته‌ی درس:</strong> هر جا قاعده را نمی‌توانیم بنویسیم ولی مثال فراوان داریم، جای یادگیری ماشین است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۲. پروژه از پرسش شروع می‌شود و بیشترش داده است</strong></p>
+<p>فصل دوم یک پروژه را از اول تا آخر می‌رود: تعریف مسئله، گرفتن داده، نگاه کردن به آن، تمیزکاری، انتخاب مدل، تنظیم و در آخر راه‌اندازی.</p>
+<p>انتخاب الگوریتم فقط یکی از این قدم‌هاست. بخش بزرگی از کار، فهمیدن و آماده کردن داده است؛ مثل آشپزی که بیشتر وقتش صرف خرید و شستن و خرد کردن می‌شود.</p>
+<p><strong>نکته‌ی درس:</strong> داده‌ی به‌دردنخور را هیچ مدل هوشمندی نجات نمی‌دهد.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۳. امتحان را با سؤال ندیده بگیریم</strong></p>
+<p>مدلی که فقط همان مثال‌های تمرین را از بر کرده باشد، در دنیای واقعی کم می‌آورد. به این می‌گویند بیش‌برازش.</p>
+<p>برای همین، بخشی از داده را از اول کنار می‌گذاریم و هیچ‌وقت به مدل نمی‌دهیم تا در پایان با آن امتحان بگیریم؛ مثل معلمی که سؤال امتحان را از جزوه‌ی حل‌شده نمی‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> نمره‌ی مدل روی داده‌ای که قبلاً دیده، چیزی را ثابت نمی‌کند.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۴. «چند درصد درست» همیشه معیار خوبی نیست</strong></p>
+<p>فصل دسته‌بندی به سنجش می‌پردازد. فرض کنیم از هر هزار تراکنش بانکی فقط یکی تقلب باشد. مدلی که همیشه بگوید «سالم است»، ۹۹٫۹ درصد درست می‌گوید و هیچ تقلبی را نمی‌گیرد.</p>
+<p>پس باید جدا بپرسیم: چند مورد واقعی را پیدا کرد؟ و از آن‌هایی که هشدار داد، چندتا درست بود؟ این دو معمولاً با هم بده‌بستان دارند.</p>
+<p><strong>نکته‌ی درس:</strong> پیش از ساختن مدل، معلوم کنیم کدام اشتباه برایمان گران‌تر تمام می‌شود.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۵. اول مدل ساده</strong></p>
+<p>کتاب پیش از شبکه‌های عصبی، چند فصل را به مدل‌های ساده‌تر می‌دهد: مدل خطی، ماشین بردار پشتیبان و درخت تصمیم.</p>
+<p>درخت تصمیم مثل بازی «بیست‌سؤالی» است: با چند پرسش بله و خیر به جواب می‌رسد و می‌شود دید چرا آن جواب را داده است. برای داده‌های جدولی، مثل فهرست مشتریان یا فروش، همین مدل‌ها اغلب کافی‌اند.</p>
+<p><strong>نکته‌ی درس:</strong> مدل ساده‌ای که می‌فهمیم، نقطه‌ی شروع بهتری است از مدل پیچیده‌ای که نمی‌فهمیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۶. چند مدل متوسط، با هم، از یک مدل خوب بهترند</strong></p>
+<p>فصل هفتم درباره‌ی یادگیری گروهی است. اگر از صد نفر با نگاه‌های متفاوت نظر بخواهیم و رأی بگیریم، جواب معمولاً از نظر تک‌تکشان دقیق‌تر است.</p>
+<p>«جنگل تصادفی» همین است: تعداد زیادی درخت تصمیم که هر کدام بخشی از داده را دیده‌اند و با هم رأی می‌دهند.</p>
+<p><strong>نکته‌ی درس:</strong> تنوع خطاها را خنثی می‌کند؛ در مدل، در تیم و در تصمیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۷. بدون برچسب هم می‌شود الگو پیدا کرد</strong></p>
+<p>همیشه کسی نیست که داده را برچسب بزند. دو فصل آخر بخش اول درباره‌ی همین است: خوشه‌بندی، یعنی گروه کردن چیزهای شبیه به هم؛ تشخیص مورد غیرعادی؛ و کاهش بُعد، یعنی خلاصه کردن صدها ستون در چند ستون مهم.</p>
+<p>یک فروشگاه می‌تواند با خوشه‌بندی ببیند مشتریانش چند دسته‌اند، بی‌آنکه از پیش دسته‌ها را بداند.</p>
+<p><strong>نکته‌ی درس:</strong> گاهی اولین کار مفید، فقط دیدن شکل داده است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۸. شبکه‌ی عصبی: لایه‌هایی که ذره‌ذره تنظیم می‌شوند</strong></p>
+<p>بخش دوم با شبکه‌ی عصبی شروع می‌شود. شبکه مجموعه‌ای از لایه‌هاست؛ هر لایه عددها را می‌گیرد، کمی تغییر می‌دهد و به لایه‌ی بعد می‌فرستد.</p>
+<p>آموزش یعنی این: شبکه حدس می‌زند، خطایش را حساب می‌کنیم و همه‌ی پیچ‌های تنظیمش را کمی به سمت خطای کمتر می‌چرخانیم؛ میلیون‌ها بار. کتاب یک فصل کامل را به فوت‌وفن‌های آموزش شبکه‌های عمیق داده است، چون این کار در عمل ساده پیش نمی‌رود.</p>
+<p><strong>نکته‌ی درس:</strong> شبکه‌ی عصبی جادو نیست؛ تکرار صبورانه‌ی حدس و اصلاح است.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۹. هر جنس داده، معماری خودش را دارد</strong></p>
+<p>فصل‌های بعدی هر کدام سراغ یک نوع داده می‌روند. برای تصویر، شبکه‌های پیچشی که اول لبه و بافت و بعد شکل را می‌بینند. برای متن و هر چیز پشت‌سرهم، شبکه‌های بازگشتی و سازوکار «توجه». بعد مدل‌های مولد که خودشان تصویر می‌سازند، و یادگیری تقویتی که با پاداش و آزمون‌وخطا یاد می‌گیرد.</p>
+<p>ویراست سوم مدل‌های انتشاری و ترنسفورمرها را هم دارد؛ همان خانواده‌ای که پایه‌ی ابزارهای تازه‌ی هوش مصنوعی است.</p>
+<p><strong>نکته‌ی درس:</strong> ابزار را به شکل مسئله انتخاب کنیم، نه برعکس.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="lesson21.html" style="color:#57D9C7">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">درس ۱۰. مدل توی لپ‌تاپ هنوز محصول نیست</strong></p>
+<p>فصل آخر درباره‌ی آموزش و راه‌اندازی مدل در مقیاس بزرگ است: مدل باید به هزاران درخواست جواب بدهد، به‌روز شود و زیر نظر بماند.</p>
+<p>یک درس دیگر را هم تاریخچه‌ی خود کتاب می‌دهد. عنوان هر ویراست با ابزارهای روز عوض شده و نویسنده در ۲۰۲۵ نسخه‌ای با پای‌تورچ نوشته است؛ اما بخش اول، یعنی پایه‌ها، تقریباً همان مانده است.</p>
+<p><strong>نکته‌ی درس:</strong> ابزارها عوض می‌شوند، اصول می‌مانند؛ وقتمان را بیشتر روی اصول بگذاریم.</p>
+<h3><span class="check-number">4.</span> نقشه‌ی کتاب در یک جدول</h3>
+<div class="tw"><table><tr><th>بخش کتاب</th><th>به زبان ساده</th><th>مثال روزمره</th></tr><tr><td>نمای کلی و پروژه‌ی کامل</td><td>از پرسش تا مدلِ در حال کار</td><td>برآورد قیمت خانه از روی ویژگی‌هایش</td></tr><tr><td>دسته‌بندی و سنجش</td><td>این مورد از کدام دسته است و چقدر مطمئنیم</td><td>هرزنامه یا ایمیل سالم</td></tr><tr><td>مدل‌های خطی، درخت و جنگل</td><td>مدل‌های ساده و قابل توضیح</td><td>اعتبارسنجی یک مشتری</td></tr><tr><td>خوشه‌بندی و کاهش بُعد</td><td>پیدا کردن الگو بدون برچسب</td><td>دسته‌بندی مشتریان یک فروشگاه</td></tr><tr><td>شبکه‌ی عصبی و آموزش آن</td><td>لایه‌هایی که با حدس و اصلاح یاد می‌گیرند</td><td>خواندن دست‌خط</td></tr><tr><td>تصویر، متن، مدل مولد</td><td>معماری مناسب هر نوع داده</td><td>تشخیص عکس، ترجمه، ساخت تصویر</td></tr><tr><td>راه‌اندازی در مقیاس</td><td>از آزمایش تا محصول</td><td>سرویسی که به کاربران واقعی جواب می‌دهد</td></tr></table></div>
+<h3><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h3>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسنده.</blockquote>
+<p>اول، یک مهارت جهانی. یادگیری ماشین از مهارت‌هایی است که مرز نمی‌شناسد: ابزارهایش رایگان و متن‌باز است و نمونه‌کارش را می‌شود از هر جای دنیا نشان داد. برای یک برنامه‌نویس یا دانشجوی ایرانی، این راهی به بازار کار جهانی و فریلنسری است.</p>
+<p>دوم، لازم نیست همه مدل بسازند. مدیر، حسابدار یا صاحب فروشگاهی که فقط درس‌های ۲ تا ۴ را بفهمد، سؤال‌های بهتری از تیم فنی یا فروشنده‌ی نرم‌افزار می‌پرسد: داده از کجا آمده؟ مدل را با چه چیزی امتحان کرده‌اید؟ کدام اشتباهش گران‌تر است؟</p>
+<p>سوم، برای کسب‌وکار کوچک. داده‌ی فروش، انبار و مشتری بیشتر کسب‌وکارها جدولی است و مدل‌های ساده‌ی بخش اول برای پیش‌بینی فروش یا پیدا کردن مشتریان در حال رفتن کافی است. شروع کار، ثبت منظم و تمیز داده است؛ نه خرید سخت‌افزار گران.</p>
+<p>چهارم، ترتیب یادگیری. اگر تازه‌کاریم، اول پایتون، بعد بخش اول این کتاب، بعد شبکه‌های عصبی. پریدن از روی پایه‌ها وقت را هدر می‌دهد.</p>
+<p style="color:#9fb6b9">در دیتومان: <a href="book-python-crash-course.html" style="color:#57D9C7">خلاصه کتاب «دوره‌ی فشرده‌ی پایتون»</a> و <a href="book-ai-engineering.html" style="color:#57D9C7">خلاصه کتاب «مهندسی هوش مصنوعی»</a></p>
+<h3><span class="check-number">6.</span> نقدها و محدودیت‌ها</h3>
+<ul>
+<li><strong>ابزارهای بخش دوم دیگر انتخاب اول همه نیست:</strong> این کتاب بر کراس و تنسورفلو بنا شده، در حالی که بخش بزرگی از پژوهش و صنعت با پای‌تورچ کار می‌کند. خود نویسنده در ۲۰۲۵ نسخه‌ی پای‌تورچ را منتشر کرده است. کسی که امروز شروع می‌کند، خوب است پیش از خرید این دو را مقایسه کند</li>
+</ul>
+<ul>
+<li><strong>پیش از موج مدل‌های زبانی بزرگ نوشته شده:</strong> ویراست سوم در اکتبر ۲۰۲۲ بیرون آمد. ترنسفورمر و مدل انتشاری را دارد، اما کار با مدل‌های زبانی آماده و تنظیم آن‌ها موضوع نسخه‌ی تازه‌تر است</li>
+</ul>
+<ul>
+<li><strong>کد زود کهنه می‌شود:</strong> کتابخانه‌ها هر چند ماه تغییر می‌کنند و بخشی از کد هر کتاب چاپی با نسخه‌های تازه بی‌تغییر اجرا نمی‌شود. اصول بخش اول از این مشکل دور است</li>
+</ul>
+<ul>
+<li><strong>«فقط برنامه‌نویسی بلد باشید» خوش‌بینانه است:</strong> ناشر پیش‌نیاز را تجربه‌ی برنامه‌نویسی می‌داند، اما سطح کتاب را متوسط تا پیشرفته ثبت کرده و حجم آن ۸۶۴ صفحه است. بدون آشنایی با پایتون و کمی ریاضی دبیرستانی، راه سختی است</li>
+</ul>
+<ul>
+<li><strong>نظریه کم است:</strong> کتاب عمداً نظریه را کوتاه نگه داشته است. برای کسی که می‌خواهد چرایی ریاضی روش‌ها را عمیق بفهمد، به‌تنهایی کافی نیست</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> ما متن کامل را نخوانده‌ایم و کدی از کتاب را اجرا نکرده‌ایم. مبنای ما صفحه‌های ناشر و فهرست فصل‌هاست و نقد مستقلی را مبنا نگذاشته‌ایم</li>
+</ul>
+<h3><span class="check-number">7.</span> برای چه کسی مفید است؟</h3>
+<ul>
+<li>برنامه‌نویسی که پایتون می‌داند و می‌خواهد وارد یادگیری ماشین شود</li>
+</ul>
+<ul>
+<li>دانشجوی مهندسی، آمار یا اقتصاد که می‌خواهد درس‌های نظری را با کد واقعی ببیند</li>
+</ul>
+<ul>
+<li>تحلیلگر داده‌ای که با اکسل و گزارش کار می‌کند و می‌خواهد یک قدم جلوتر برود</li>
+</ul>
+<ul>
+<li>مدیری که نمی‌خواهد کد بنویسد اما می‌خواهد زبان تیم داده را بفهمد؛ برای او فصل‌های اول و همین خلاصه شروع خوبی است</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> این کتاب یک کارگاه است، نه سخنرانی. ارزش ماندگارش در بخش اول است: پرسش روشن، داده‌ی تمیز، امتحان منصفانه و مدل ساده. ابزارهای بخش دوم عوض شده‌اند و باز هم عوض می‌شوند؛ کسی که پایه را بلد باشد، ابزار تازه را زود یاد می‌گیرد.</p>
+<p><strong>پرسش پایانی:</strong> در کار خودت چه چیزی هست که قاعده‌اش را نمی‌شود نوشت، اما مثال‌های زیادی از آن داری؟</p>
+<h3>بیشتر بخوانید</h3><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-python-crash-course.html">خلاصه کتاب «دوره‌ی فشرده‌ی پایتون»</a></li><li><a href="book-ai-engineering.html">خلاصه کتاب «مهندسی هوش مصنوعی»</a></li><li><a href="book-prediction-machines.html">خلاصه کتاب «ماشین‌های پیش‌بینی»</a></li><li><a href="lesson21.html">هوش مصنوعی چطور آینده‌ی پول ما را تغییر می‌دهد؟</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h3>منابع</h3><ul class="sources"><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/" target="_blank" rel="noopener">O'Reilly: Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow, 3rd Edition (2022)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/colophon01.html" target="_blank" rel="noopener">O'Reilly: author note (colophon of the 3rd edition)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine/9781492032632/" target="_blank" rel="noopener">O'Reilly: 2nd Edition (2019)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781491962282" target="_blank" rel="noopener">O'Reilly: first edition, Hands-On Machine Learning with Scikit-Learn and TensorFlow (2017)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/" target="_blank" rel="noopener">O'Reilly: Hands-On Machine Learning with Scikit-Learn and PyTorch (2025)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۲۰ آذر ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h3><span class="check-number">1.</span> At a glance</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr><tr><td>Title</td><td>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</td></tr><tr><td>Author</td><td>Aurélien Géron, machine learning consultant and lecturer; formerly at Google, where he led YouTube's video classification team (2013 to 2016)</td></tr><tr><td>Publisher</td><td>O'Reilly Media</td></tr><tr><td>First edition</td><td>March 2017 (then without Keras in the title)</td></tr><tr><td>Editions</td><td>Second: September 2019; third: October 2022, 864 pages</td></tr><tr><td>Structure</td><td>Nineteen chapters in two parts: the fundamentals of machine learning; neural networks and deep learning</td></tr><tr><td>Newer version</td><td>In October 2025 the author published a PyTorch version: Hands-On Machine Learning with Scikit-Learn and PyTorch</td></tr></table></div>
+<p><strong>The idea in one line:</strong> machine learning is learned by building; with real examples, short code and as little theory as needed, we start from a simple model and work step by step up to neural networks.</p>
+<blockquote>This page is Ditoman's summary and analysis, not the book's text. It rests on the publisher's pages for the book's three editions and for the newer PyTorch version, the full table of contents and the author note in the book itself; we did not use independent reviews. The ten lessons, the everyday examples and the Ditoman's view section are ours, not the author's.</blockquote>
+<h3><span class="check-number">2.</span> What this book is, and why we picked it</h3>
+<p>This is one of the best-known practical books on machine learning. It is not a novel; it is read with a pencil and a laptop. Each chapter explains an idea, shows it in Python code and ends with exercises.</p>
+<p>Part one works with the Scikit-Learn library and teaches the classic models. Part two uses Keras and TensorFlow for neural networks: images, text, generative models and reinforcement learning.</p>
+<p>According to the publisher, programming experience is all that is needed to start, although the publisher itself lists the book's level as intermediate to advanced.</p>
+<p>We picked it because machine learning sits behind much of what we meet every day: film suggestions, bank fraud detection, machine translation and smart assistants. On this page we write no code; we go through the main ideas so that they can be followed with no background.</p>
+<h3><span class="check-number">3.</span> Ten lessons for building models from data</h3>
+<blockquote>These ten lessons are Ditoman's teaching frame built on the book's table of contents and description, not quotations from it. The everyday examples are ours.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 1. A machine learns from examples, not from instructions</strong></p>
+<p>In ordinary programming we write the rule: "if the email contains this word, it is spam." In machine learning we hand the program thousands of labelled emails and it finds the rule itself.</p>
+<p>The book's first chapter is a map of this territory: learning with labels, without labels and from rewards, and the usual troubles of each.</p>
+<p><strong>The takeaway:</strong> wherever we cannot write the rule but have plenty of examples, machine learning has a place.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 2. A project starts with a question, and most of it is data</strong></p>
+<p>Chapter two walks through one project from start to finish: defining the problem, getting the data, looking at it, cleaning it, choosing a model, tuning it and finally launching it.</p>
+<p>Choosing the algorithm is only one of these steps. A large part of the work is understanding and preparing the data, like a cook who spends most of the time shopping, washing and chopping.</p>
+<p><strong>The takeaway:</strong> no clever model rescues useless data.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 3. Set the exam with unseen questions</strong></p>
+<p>A model that has merely memorised its practice examples falls short in the real world. This is called overfitting.</p>
+<p>So we put part of the data aside from the start and never show it to the model, in order to test with it at the end, like a teacher who does not set the exam from the solved handout.</p>
+<p><strong>The takeaway:</strong> a model's score on data it has already seen proves nothing.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 4. "Per cent correct" is not always a good measure</strong></p>
+<p>The classification chapter deals with measurement. Suppose only one in every thousand bank transactions is fraud. A model that always says "fine" is right 99.9 per cent of the time and catches no fraud at all.</p>
+<p>So we must ask separately: how many of the real cases did it find? And of those it flagged, how many were right? The two usually trade off against each other.</p>
+<p><strong>The takeaway:</strong> before building a model, decide which mistake costs us more.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 5. Simple models first</strong></p>
+<p>Before neural networks, the book gives several chapters to simpler models: linear models, support vector machines and decision trees.</p>
+<p>A decision tree is like a game of twenty questions: it reaches an answer through a few yes-or-no questions, and we can see why it gave that answer. For tabular data, such as a list of customers or sales, these models are often enough.</p>
+<p><strong>The takeaway:</strong> a simple model we understand is a better starting point than a complex one we do not.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 6. Several average models together beat one good model</strong></p>
+<p>Chapter seven is about ensemble learning. If we ask a hundred people with different viewpoints and take a vote, the answer is usually more accurate than any one of them.</p>
+<p>A random forest is just that: a large number of decision trees, each of which has seen part of the data, voting together.</p>
+<p><strong>The takeaway:</strong> variety cancels errors, in models, in teams and in decisions.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 7. Patterns can be found without labels</strong></p>
+<p>There is not always someone to label the data. The last two chapters of part one cover this: clustering, which groups similar things; spotting unusual cases; and dimensionality reduction, which condenses hundreds of columns into a few important ones.</p>
+<p>A shop can use clustering to see how many kinds of customers it has, without knowing the kinds in advance.</p>
+<p><strong>The takeaway:</strong> sometimes the first useful job is simply to see the shape of the data.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 8. A neural network: layers adjusted bit by bit</strong></p>
+<p>Part two opens with neural networks. A network is a stack of layers; each takes numbers, changes them a little and passes them to the next.</p>
+<p>Training means this: the network guesses, we compute its error and turn all its adjustment knobs slightly towards a smaller error, millions of times. The book gives a whole chapter to the craft of training deep networks, because in practice it does not go smoothly.</p>
+<p><strong>The takeaway:</strong> a neural network is not magic; it is patient repetition of guess and correction.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 9. Each kind of data has its own architecture</strong></p>
+<p>The following chapters each take one kind of data. For images, convolutional networks that see edges and textures first and shapes later. For text and anything sequential, recurrent networks and the attention mechanism. Then generative models that produce images themselves, and reinforcement learning, which learns from rewards and trial and error.</p>
+<p>The third edition also covers diffusion models and transformers, the family behind the newest AI tools.</p>
+<p><strong>The takeaway:</strong> choose the tool to fit the problem, not the other way round.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="lesson21.html" style="color:#57D9C7">How will AI change the future of our money?</a></p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em">Lesson 10. A model on a laptop is not yet a product</strong></p>
+<p>The last chapter is about training and deploying models at scale: a model has to answer thousands of requests, be updated and stay under watch.</p>
+<p>The book's own history teaches one more lesson. Each edition's title changed with the tools of the day, and in 2025 the author wrote a PyTorch version; yet part one, the fundamentals, stayed almost the same.</p>
+<p><strong>The takeaway:</strong> tools change, principles stay; spend more of your time on principles.</p>
+<h3><span class="check-number">4.</span> The book's map in one table</h3>
+<div class="tw"><table><tr><th>Part of the book</th><th>In plain words</th><th>Everyday example</th></tr><tr><td>Overview and a full project</td><td>From a question to a working model</td><td>Estimating a house price from its features</td></tr><tr><td>Classification and measurement</td><td>Which class is this, and how sure are we</td><td>Spam or a proper email</td></tr><tr><td>Linear models, trees and forests</td><td>Simple, explainable models</td><td>Scoring a customer's credit</td></tr><tr><td>Clustering and dimensionality reduction</td><td>Finding patterns without labels</td><td>Grouping a shop's customers</td></tr><tr><td>Neural networks and their training</td><td>Layers that learn by guess and correction</td><td>Reading handwriting</td></tr><tr><td>Images, text, generative models</td><td>The right architecture for each kind of data</td><td>Recognising photos, translating, making images</td></tr><tr><td>Deploying at scale</td><td>From experiment to product</td><td>A service that answers real users</td></tr></table></div>
+<h3><span class="check-number">5.</span> Ditoman's view: what is in it for us?</h3>
+<blockquote>This section is Ditoman's analysis, not the author's view.</blockquote>
+<p>First, a global skill. Machine learning is a skill that knows no borders: its tools are free and open source, and a portfolio can be shown from anywhere in the world. For an Iranian programmer or student it is a route to the world job market and to freelancing.</p>
+<p>Second, not everyone needs to build models. A manager, accountant or shop owner who understands only lessons 2 to 4 will ask better questions of a technical team or a software vendor: where did the data come from? What did you test the model on? Which of its mistakes costs more?</p>
+<p>Third, for a small business. Most businesses' sales, stock and customer data are tabular, and the simple models of part one are enough to forecast sales or spot customers who are drifting away. The first step is keeping data regularly and cleanly, not buying costly hardware.</p>
+<p>Fourth, the order of learning. For a beginner: Python first, then part one of this book, then neural networks. Skipping the foundations wastes time.</p>
+<p style="color:#9fb6b9">On Ditoman: <a href="book-python-crash-course.html" style="color:#57D9C7">Book summary: Python Crash Course</a> and <a href="book-ai-engineering.html" style="color:#57D9C7">Book summary: AI Engineering</a></p>
+<h3><span class="check-number">6.</span> Critique and limits</h3>
+<ul>
+<li><strong>Part two's tools are no longer everyone's first choice:</strong> the book is built on Keras and TensorFlow, while much of research and industry works in PyTorch. The author himself published the PyTorch version in 2025. Anyone starting today would do well to compare the two before buying</li>
+</ul>
+<ul>
+<li><strong>It was written before the wave of large language models:</strong> the third edition came out in October 2022. It covers transformers and diffusion models, but working with ready-made language models and fine-tuning them belongs to the newer version</li>
+</ul>
+<ul>
+<li><strong>Code ages fast:</strong> libraries change every few months, and part of any printed book's code will not run unchanged on newer versions. The principles of part one do not have this problem</li>
+</ul>
+<ul>
+<li><strong>"Programming experience is all you need" is optimistic:</strong> the publisher names programming experience as the requirement, but lists the level as intermediate to advanced, and the book runs to 864 pages. Without Python and some school mathematics it is a hard road</li>
+</ul>
+<ul>
+<li><strong>Light on theory:</strong> the book deliberately keeps theory short. For someone who wants the mathematical reasons behind the methods in depth, it is not enough by itself</li>
+</ul>
+<ul>
+<li><strong>Limits of this summary:</strong> we have not read the full text and have not run the book's code. We worked from the publisher's pages and the table of contents, and did not rely on an independent review</li>
+</ul>
+<h3><span class="check-number">7.</span> Who is it for?</h3>
+<ul>
+<li>Programmers who know Python and want to move into machine learning</li>
+</ul>
+<ul>
+<li>Students of engineering, statistics or economics who want to see theory in real code</li>
+</ul>
+<ul>
+<li>Data analysts who work with spreadsheets and reports and want to go one step further</li>
+</ul>
+<ul>
+<li>Managers who do not want to write code but want to understand the data team's language; for them the first chapters and this summary are a good start</li>
+</ul>
+<p><strong>Ditoman's conclusion:</strong> this book is a workshop, not a lecture. Its lasting value is in part one: a clear question, clean data, a fair test and a simple model. The tools of part two have changed and will change again; someone who knows the foundations picks up a new tool quickly.</p>
+<p><strong>A closing question:</strong> what is there in your own work whose rule cannot be written down, but of which you have many examples?</p>
+<h3>Read more</h3><ul><li><a href="books.html">All Ditoman book summaries</a></li><li><a href="book-python-crash-course.html">Book summary: Python Crash Course</a></li><li><a href="book-ai-engineering.html">Book summary: AI Engineering</a></li><li><a href="book-prediction-machines.html">Book summary: Prediction Machines</a></li><li><a href="lesson21.html">How will AI change the future of our money?</a></li><li><a href="prices.html">Live prices: Tether, Bitcoin and gold</a></li></ul>
+<h3>Sources</h3><ul class="sources"><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/" target="_blank" rel="noopener">O'Reilly: Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow, 3rd Edition (2022)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/colophon01.html" target="_blank" rel="noopener">O'Reilly: author note (colophon of the 3rd edition)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine/9781492032632/" target="_blank" rel="noopener">O'Reilly: 2nd Edition (2019)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781491962282" target="_blank" rel="noopener">O'Reilly: first edition, Hands-On Machine Learning with Scikit-Learn and TensorFlow (2017)</a></li><li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/" target="_blank" rel="noopener">O'Reilly: Hands-On Machine Learning with Scikit-Learn and PyTorch (2025)</a></li></ul><p style="color:#9fb6b9;margin-top:10px">Last reviewed 11 December 2026. A Ditoman summary and analysis, not a substitute for the book; the cover image identifies the book and remains the publisher's.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en">Tags</span></span><a href="books.html"><span class="i-fa" lang="fa">خلاصه کتاب</span><span class="i-en" lang="en">Book summaries</span></a><a class="i-fa" lang="fa" href="posts.html?q=%D8%A7%D9%86%D8%B1%DA%98%DB%8C">انرژی</a><a class="i-en" lang="en" href="posts.html?q=Energy">Energy</a><a class="i-fa" lang="fa" href="posts.html?q=%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87%E2%80%8C%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C">سرمایه‌گذاری</a><a class="i-en" lang="en" href="posts.html?q=Investing">Investing</a></nav><!-- tags:end -->
+<!-- storynav:start -->
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
