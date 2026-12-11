@@ -42,8 +42,11 @@ SHOWS = {
     "bank-mehr-iran": ("ساختمان بانک قرض‌الحسنه مهر ایران، تهران", "Mehr Iran Gharz-al-Hasaneh Bank building, Tehran"),
     "bank-day": ("تابلوی شعبه‌ی بانک دی", "A Bank Day branch sign"),
 }
-FOCUS = {"bank-mellat": (0.5, 0.35), "bank-tejarat": (0.5, 0.4), "bank-tosee-saderat": (0.5, 0.35),
-         "bank-khavarmianeh": (0.5, 0.45), "bank-keshavarzi": (0.5, 0.4)}
+FOCUS = {"bank-mellat": (0.5, 0.06), "bank-tejarat": (0.5, 0.3), "bank-tosee-saderat": (0.5, 0.2),
+         "bank-khavarmianeh": (0.5, 0.35), "bank-keshavarzi": (0.5, 0.4), "bank-mehr-iran": (0.5, 0.85),
+         "bank-refah": (0.5, 0.3), "bank-sepah": (0.5, 0.3), "bank-melli": (0.5, 0.35)}
+# explicit crop box (fractions of width/height) where the frame holds something the record must not show
+BOX = {"bank-mehr-iran": (0.30, 0.62, 1.0, 0.92)}   # the bank's sign only; leaves out a poster at the left edge
 FA_ONLY = {"bank-tosee-taavon", "bank-sepah", "bank-saderat", "bank-maskan", "bank-sina", "central-bank-of-iran", "bank-melli"}
 
 
@@ -57,7 +60,7 @@ def logo_canvas(im, w, h, scale):
     bg = Image.new("RGBA", (w, h), BG + (255,))
     lim = im.copy()
     lim.thumbnail((int(w * scale), int(h * scale)), Image.LANCZOS)
-    bg.alpha_composite(lim, ((w - lim.width) // 2, (h - lim.height) // 2))
+    bg.alpha_composite(lim, ((w - lim.width) // 2, int(h * 0.42 - lim.height / 2)))   # above the caption
     return bg.convert("RGB")
 
 
@@ -85,6 +88,9 @@ def main():
         ph = p.get("photo")
         if ph and slug in SHOWS:
             im = Image.open(MEDIA / ph["file"]).convert("RGB")
+            if slug in BOX:
+                x0, y0, x1, y1 = BOX[slug]
+                im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
             fx, fy = FOCUS.get(slug, (0.5, 0.5))
             save_pair(slug, cut(im, 16 / 9, fx, fy))
             if im.height > im.width * 1.1:   # tall photo: square card from the full frame keeps the sign in view
@@ -96,7 +102,7 @@ def main():
             n_ph += 1
         elif lo:
             im = Image.open(MEDIA / lo["file"])
-            logo_canvas(im, 1600, 900, 0.55).save(d / "cover.webp", "WEBP", quality=85, method=6)
+            logo_canvas(im, 1600, 900, 0.46).save(d / "cover.webp", "WEBP", quality=85, method=6)
             logo_canvas(im, 600, 600, 0.7).save(d / "card.webp", "WEBP", quality=85, method=6)
             rec["photos"]["main"] = {"file": "cover.webp", "art": "office",
                                      "alt": {"fa": f"لوگوی {name['fa']}", "en": f"{name['en']} logo"},
