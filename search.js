@@ -67,8 +67,52 @@
     return loading;
   }
 
+  // Smart search (11 Dec 2026): results from the first letter (a one-letter word matches word
+  // beginnings in titles only), one typo forgiven in words of four letters or more, and a query typed
+  // with the wrong keyboard layout (English keys for Persian, or the reverse) is read the right way.
+  var E2F = { q: "ض", w: "ص", e: "ث", r: "ق", t: "ف", y: "غ", u: "ع", i: "ه", o: "خ", p: "ح", "[": "ج", "]": "چ", a: "ش", s: "س", d: "ی", f: "ب", g: "ل", h: "ا", j: "ت", k: "ن", l: "م", ";": "ک", "'": "گ", z: "ظ", x: "ط", c: "ز", v: "ر", b: "ذ", n: "د", m: "پ", ",": "و", "\\": "پ" };
+  var F2E = {}; Object.keys(E2F).forEach(function (k) { if (k !== "\\") F2E[E2F[k]] = k; }); F2E["ي"] = "d"; F2E["ك"] = ";"; F2E["ئ"] = "m";
+  function swapLayout(q) {
+    var fa = /[\u0600-\u06ff]/.test(q), la = /[a-z]/i.test(q);
+    if (fa === la) return "";
+    var m = la ? E2F : F2E, o = "", hit = 0;
+    for (var i = 0; i < q.length; i++) { var c = q[i], r = m[c.toLowerCase()]; if (r) { o += r; hit++; } else o += c; }
+    return hit ? o : "";
+  }
+  function lev1(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++d > 1) return false;
+      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+    }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  function fuzzyIn(text, w) {
+    if (w.length < 4) return false;
+    var ws = text.split(" ");
+    for (var i = 0; i < ws.length; i++) {
+      var y = ws[i];
+      if (lev1(w, y.slice(0, w.length)) || lev1(w, y.slice(0, w.length + 1)) || lev1(w, y.slice(0, w.length - 1))) return true;
+    }
+    return false;
+  }
+  var fixedQuery = "";
   function search(q) {
-    var toks = norm(q).split(" ").filter(function (w) { return w.length > 1 || (NAV2 && w.length === 1) || /\d/.test(w) || (edition === "zh" && /[\u3400-\u9fff]/.test(w)); });
+    fixedQuery = "";
+    var r = search1(q, false);
+    if (r.length) return r;
+    var alt = swapLayout(q);
+    if (alt) { r = search1(alt, false); if (r.length) { fixedQuery = alt; return r; } }
+    r = search1(q, true);
+    if (r.length) return r;
+    if (alt) { r = search1(alt, true); if (r.length) fixedQuery = alt; }
+    return r;
+  }
+  function search1(q, fuzzy) {
+    var toks = norm(q).split(" ").filter(function (w, i, a) { return w.length > 1 || i === a.length - 1 || /\d/.test(w) || (edition === "zh" && /[\u3400-\u9fff]/.test(w)); });
     if (!toks.length) return [];
     var out = [], seen = {};
     for (var i = 0; i < data.length; i++) {
@@ -76,6 +120,12 @@
       if (NAV2) { if (seen[e.u]) continue; }
       for (var j = 0; j < toks.length; j++) {
         var w = toks[j], s = 0;
+        if (w.length === 1 && !/\d/.test(w)) {   // one letter: word beginnings in the title only
+          if (e._t.indexOf(w) === 0 || e._t.indexOf(" " + w) > -1) s = 14;
+          else if (e._localTitle && (e._localTitle.indexOf(w) === 0 || e._localTitle.indexOf(" " + w) > -1)) s = 20;
+          if (!s) { ok = false; break; }
+          score += s; continue;
+        }
         if (e._t.indexOf(w) > -1) s += (e._t.indexOf(w) === 0 || e._t.indexOf(" " + w) > -1) ? 14 : 10;
         if (e._c.indexOf(w) > -1) s += 6;
         if (e._d.indexOf(w) > -1) s += 3;
@@ -85,6 +135,7 @@
           if (e._localDesc.indexOf(w) > -1) s += 8;
           if (e._localText.indexOf(w) > -1) s += 2;
         }
+        if (!s && fuzzy) { if (fuzzyIn(e._t, w)) s = 7; else if (fuzzyIn(e._c, w)) s = 3; else if (fuzzyIn(e._d, w)) s = 2; else if (e._localTitle && fuzzyIn(e._localTitle, w)) s = 9; }
         if (!s) { ok = false; break; }
         score += s;
       }
@@ -236,15 +287,16 @@
     }
     var en = isEn();
     act = -1;
+    var fixNote = fixedQuery ? '<p class="sx-hint">' + t("نتیجه‌ها برای «", "Results for “") + "<b>" + esc(fixedQuery) + "</b>" + t("»", "”") + "</p>" : "";
     if (NAV2) {
-      body.innerHTML = '<p class="sx-count">' + (isEn() ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") +
+      body.innerHTML = fixNote + '<p class="sx-count">' + (isEn() ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") +
         '</p><ol class="sx-list" role="listbox" id="sx-list">' + res.map(function (r) {
           var local = localPages[r.e.u];
           return item(r.e, local ? (local.d || local.x.slice(0, 200)) : snippet(r.e, r.toks));
         }).join("") + "</ol>";
       return;
     }
-    var h = '<p class="sx-count">' + (en ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") + "</p><ol class=\"sx-list\">";
+    var h = fixNote + '<p class="sx-count">' + (en ? res.length + (res.length === 30 ? "+" : "") + " results" : (res.length === 30 ? "۳۰+" : res.length.toLocaleString("fa-IR")) + " نتیجه") + "</p><ol class=\"sx-list\">";
     res.forEach(function (r) {
       var e = r.e;
       var local = localPages[e.u];
@@ -266,7 +318,7 @@
   var timer = null;
   input.addEventListener("input", function () {
     clearTimeout(timer);
-    if (NAV2 && data) { render(); return; }   // results in the same frame: no stale list under the pointer
+    if (data) { render(); return; }   // results in the same frame, from the first letter: no stale list under the pointer
     timer = setTimeout(render, 90);
   });
   var act = -1;
