@@ -9,6 +9,8 @@ on:
       - "*.html"
       - "data/companies/**"
       - "data/front.json"
+      - "data/authors.json"
+      - "scripts/build_authors.py"
       - "data/iran/ditoman-markets-atlas-v3-2.json"
       - "scripts/build_front.py"
       - "scripts/build_markets_atlas.py"
@@ -42,7 +44,7 @@ jobs:
       - name: Install image validation dependency
         run: python3 -m pip install --quiet pillow
       - name: Build metadata and sitemap
-        run: python3 scripts/build_markets_atlas.py && python3 scripts/build_chrome.py && python3 scripts/build_nav.py && python3 scripts/build_en_pages.py && python3 scripts/build_ar_pages.py && python3 scripts/build_lang_pages.py && python3 scripts/build_seo.py
+        run: python3 scripts/build_markets_atlas.py && python3 scripts/build_chrome.py && python3 scripts/build_nav.py && python3 scripts/build_authors.py && python3 scripts/build_en_pages.py && python3 scripts/build_ar_pages.py && python3 scripts/build_lang_pages.py && python3 scripts/build_seo.py
       - name: Story cover thumbnails
         run: pip install --quiet pillow && python3 scripts/make_thumbs.py
       - name: Build site search index

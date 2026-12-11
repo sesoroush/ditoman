@@ -87,6 +87,9 @@ jobs:
       - name: Update price history
         run: python scripts/history.py > /dev/null || echo "history update failed"
 
+      - name: Price pages (one page per asset, from market/series)
+        run: python scripts/build_price_pages.py || echo "price pages failed"
+
       - name: Build report image
         id: build
         run: echo "png=$(python scripts/report/build.py)" >> "$GITHUB_OUTPUT"
@@ -96,7 +99,7 @@ jobs:
         run: |
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add prices.html market/latest.json market/reports market/history market/series market/caption.txt || true
+          git add prices.html prices.en.html '*-price.html' '*-price.en.html' scripts/meta.json market/latest.json market/reports market/history market/series market/caption.txt || true
           git commit -m "Daily market report $(date -u +%Y-%m-%d)" || echo "nothing to commit"
           git pull --rebase origin main
           git push origin HEAD:main
