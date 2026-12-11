@@ -142,3 +142,140 @@ if bf.exists():
         time.sleep(0.5)
     (OUT / "banks.json").write_text(json.dumps({"banks": out, "labels": labels}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("banks", sum(1 for v in out.values() if v.get("wikidata")), "of", len(out), "with Wikidata")
+
+
+# Phase 5 (11 Dec 2026): logos and photos for the bank records, from Wikimedia Commons only (free licences).
+# 5a, once: candidates per bank (Wikidata logo/image/Commons category, category files, Commons search for
+#     the bank's name and its branches, the Wikipedia infobox image when it lives on Commons), with licence,
+#     author and a 330px preview, in data/iran/wiki/bank-media/candidates.json and preview/<slug>/.
+# 5b, when scripts/wiki/bank_media_pick.json exists: the chosen files at full use size in bank-media/pick/<slug>/.
+import re, html as _html
+bm_src = OUT / "banks.json"
+BM = OUT / "bank-media"
+if bf.exists() and bm_src.exists():
+    BM.mkdir(exist_ok=True)
+
+    def get(url, binary=False):
+        for i in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                    b = r.read()
+                    return b if binary else json.loads(b)
+            except Exception:  # noqa
+                time.sleep(4 * (i + 1))
+        return None
+
+    def cm(**p):
+        p["format"] = "json"
+        return get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)) or {}
+
+    def plain(s):
+        return _html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()[:400]
+
+    def info(titles, width):
+        res = {}
+        for i in range(0, len(titles), 40):
+            d = cm(action="query", titles="|".join(titles[i:i + 40]), prop="imageinfo", iiprop="url|size|mime|extmetadata",
+                   iiurlwidth=str(width), iiextmetadatafilter="LicenseShortName|Artist|ImageDescription|Credit|DateTimeOriginal|ObjectName")
+            for pg in d.get("query", {}).get("pages", {}).values():
+                ii = (pg.get("imageinfo") or [None])[0]
+                if not ii:
+                    continue
+                m = ii.get("extmetadata", {})
+                res[pg["title"]] = {"title": pg["title"], "page": ii.get("descriptionurl"), "orig": ii.get("url"), "thumb": ii.get("thumburl"),
+                                    "w": ii.get("width"), "h": ii.get("height"), "mime": ii.get("mime"),
+                                    "license": plain(m.get("LicenseShortName", {}).get("value")), "artist": plain(m.get("Artist", {}).get("value")),
+                                    "credit": plain(m.get("Credit", {}).get("value")), "desc": plain(m.get("ImageDescription", {}).get("value")),
+                                    "date": plain(m.get("DateTimeOriginal", {}).get("value"))}
+            time.sleep(0.4)
+        return res
+
+    bdata = json.loads(bm_src.read_text(encoding="utf-8"))["banks"]
+    pick_f = ROOT / "bank_media_pick.json"
+    if not (BM / "candidates.json").exists():
+        allc = {}
+        for slug, rec in bdata.items():
+            wdr = rec.get("wikidata") or {}
+            qid, lab = wdr.get("id"), wdr.get("labels", {})
+            found = {}   # title -> how it was found
+
+            def add(t, how):
+                if t and t.startswith("File:") and t not in found:
+                    found[t] = how
+            if qid:
+                e = (get("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(
+                    {"action": "wbgetentities", "ids": qid, "props": "claims", "format": "json"})) or {}).get("entities", {}).get(qid, {})
+                cl = e.get("claims", {})
+                pv = lambda p: [c["mainsnak"]["datavalue"]["value"] for c in cl.get(p, []) if c.get("mainsnak", {}).get("datavalue")]
+                for f in pv("P154") + pv("P8972"):
+                    add("File:" + f, "wikidata logo")
+                for f in pv("P18"):
+                    add("File:" + f, "wikidata image")
+                for cat in pv("P373"):
+                    d = cm(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="file", cmlimit="30")
+                    for x in d.get("query", {}).get("categorymembers", []):
+                        add(x["title"], "category " + cat)
+                    d = cm(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="subcat", cmlimit="8")
+                    for sc in d.get("query", {}).get("categorymembers", []):
+                        d2 = cm(action="query", list="categorymembers", cmtitle=sc["title"], cmtype="file", cmlimit="12")
+                        for x in d2.get("query", {}).get("categorymembers", []):
+                            add(x["title"], sc["title"])
+                        time.sleep(0.3)
+                time.sleep(0.4)
+            for lang in ("en", "fa"):
+                w = rec.get(lang)
+                if w:
+                    d = api(lang, action="query", titles=w["title"], prop="pageimages", piprop="name")
+                    for pg in d.get("query", {}).get("pages", {}).values():
+                        if pg.get("pageimage"):
+                            add("File:" + pg["pageimage"].replace("_", " "), f"{lang} wikipedia infobox")
+            qs = [q for q in (lab.get("en"), lab.get("fa"), (lab.get("en") or "") + " branch", (lab.get("fa") or "") + " شعبه",
+                              (lab.get("fa") or "") + " لوگو", (lab.get("en") or "") + " logo") if q and q.strip()]
+            for q in qs:
+                d = cm(action="query", list="search", srsearch=q, srnamespace="6", srlimit="12")
+                for x in d.get("query", {}).get("search", []):
+                    add(x["title"], "search: " + q)
+                time.sleep(0.4)
+            meta = info(list(found)[:60], 330)
+            items = []
+            pdir = BM / "preview" / slug
+            pdir.mkdir(parents=True, exist_ok=True)
+            for n, (t, how) in enumerate(found.items()):
+                m = meta.get(t)
+                if not m or not m.get("thumb") or not (m.get("mime") or "").startswith("image/"):
+                    continue
+                m["how"], m["n"] = how, len(items)
+                b = get(m["thumb"], binary=True)
+                if b:
+                    ext = ".png" if m["thumb"].lower().endswith(".png") else ".jpg"
+                    (pdir / f"{m['n']:02d}{ext}").write_bytes(b)
+                    m["preview"] = f"preview/{slug}/{m['n']:02d}{ext}"
+                items.append(m)
+                time.sleep(0.25)
+                if len(items) >= 30:
+                    break
+            allc[slug] = items
+            print("media", slug, len(items))
+        (BM / "candidates.json").write_text(json.dumps(allc, ensure_ascii=False, indent=1), encoding="utf-8")
+    if pick_f.exists():
+        picks = json.loads(pick_f.read_text(encoding="utf-8"))   # {"slug": {"logo": "File:..", "photo": "File:.."}}
+        done = {}
+        for slug, p in picks.items():
+            out_d = BM / "pick" / slug
+            out_d.mkdir(parents=True, exist_ok=True)
+            for role, t in p.items():
+                if not t:
+                    continue
+                m = info([t], 1600 if role == "photo" else 600).get(t)
+                if not m:
+                    continue
+                url = m["thumb"] if (m.get("w") or 0) > 1600 or (m.get("mime") or "").endswith("svg+xml") or role == "logo" else m["orig"]
+                b = get(url or m["orig"], binary=True)
+                if b:
+                    ext = ".png" if (url or "").lower().endswith(".png") else ".jpg"
+                    (out_d / f"{role}{ext}").write_bytes(b)
+                    m["file"] = f"pick/{slug}/{role}{ext}"
+                    done.setdefault(slug, {})[role] = m
+                time.sleep(0.4)
+        (BM / "picks.json").write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("picked", sum(len(v) for v in done.values()))
