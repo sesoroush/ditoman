@@ -1,7 +1,8 @@
 """Logos for company records that had none (manager's request, 11 Dec 2026).
 
 Input: data/company-logos/<slug>.png, cut from the logo sheet the manager sent ("Ditoman-76-Company-Logos.pdf"),
-and data/company-logos/sources.json, the page each logo was taken from as linked in that sheet.
+and, for kerman-motor, tajalli-mines-metals and esfordi-phosphate, from the follow-up sheet
+("Ditoman-Four-Company-Marks.pdf"); data/company-logos/sources.json holds the page each logo was taken from as linked in that sheet.
 Output: companies/<slug>/logo.webp and the record's logo / logo_credit fields, as apply_company_images.py writes
 them. Records that already have a logo are left alone. Then rebuild the pages with build_companies.
 """
