@@ -121,11 +121,18 @@ def build(slug, play):
     for c in (ROOT / "editorial" / slug / "16x9-1600.webp", ROOT / "social" / slug / "post.webp", ROOT / "social" / slug / "site-16x9-1600.webp", ROOT / "social" / slug / "card.webp"):
         if c.exists(): cover_src = c; break
     cover = jpeg_data(cover_src, 1600) if cover_src else ""
+    pc = ROOT / "editorial" / slug / "pdf-cover.jpg"   # optional portrait cover made for the PDF only
+    if pc.exists(): cover = jpeg_data(pc, 1600)
     mid = jpeg_data(cover_src, 1200, 82) if cover_src else ""
     logo_dark = b64(ROOT / "brand/logo/ditoman-fa-v2-dark.png", "image/png")
     logo_light = b64(ROOT / "brand/logo/ditoman-fa-v2-light.png", "image/png")
     title = d["title"]
-    cover_html = (f'<section class="cover"><div class="img" style="background-image:url({cover})"></div><div class="shade"></div>'
+    try:
+        focus = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8")).get(slug, {}).get("pdf_focus", "")
+    except Exception:
+        focus = ""
+    pos = f";background-position:{focus}" if focus else ""
+    cover_html = (f'<section class="cover"><div class="img" style="background-image:url({cover}){pos}"></div><div class="shade"></div>'
                   f'<div class="top"><img src="{logo_dark}" alt="دیتومان"><span>DITOMAN · LEARN · CONNECT · EVOLVE</span></div>'
                   f'<div class="bot"><span class="kick">{d["badge"] or "گزارش دیتومان"}</span><h1>{title}</h1><p>{d["sub"]}</p>'
                   f'<div class="meta"><span>{d["date"]}</span><span>ditoman.com/{slug}.html</span></div></div></section>')
