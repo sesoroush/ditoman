@@ -638,6 +638,16 @@ body[data-nav="2"][data-fp="o"] .fp > .fp-banner { margin-top: 26px; }
 /* search: kind of each result, the row chosen with the arrow keys */
 body[data-nav="2"] .sx .sx-kind { display: inline-block; margin-inline-end: 6px; padding: 0 6px; border-radius: 4px; background: #FFD000; color: #090909; font-size: 0.7rem; font-weight: 800; line-height: 1.6; }
 body[data-nav="2"] .sx .sx-list a.is-act { outline: 2px solid #FFD000; outline-offset: -2px; background: rgba(255, 208, 0, 0.08); }
+/* the black bar: one row, logo and every control centred, the same space above and below (11 Dec 2026) */
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar { grid-template-areas: none !important; grid-template-rows: 100% !important; padding-top: 0 !important; padding-bottom: 0 !important; align-items: center !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar > * { grid-row: 1 !important; margin-top: 0 !important; margin-bottom: 0 !important; align-self: center !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar > .hd2-acc { grid-column: 1 !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar > .brand { grid-column: 2 !important; display: flex !important; align-items: center !important; justify-content: center; height: auto !important; min-height: 0 !important; padding: 0 !important; line-height: 0 !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar > .nav-right { grid-column: 3 !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .brand img { margin: 0 !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .nav-right, body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .hd2-acc { display: flex !important; align-items: center !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .lang-wrap { display: flex !important; align-items: center !important; height: auto !important; margin: 0 !important; }
+body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .lang-btn { margin: 0 !important; }
 /* footer: five columns and one quiet closing line (no editions box) */
 body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 body[data-nav="2"] .fo2 .fo-base2 { border-top: 1px solid rgba(255,255,255,0.14); padding: 16px 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; font-size: 0.82rem; color: #8b837a; }
