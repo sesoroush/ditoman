@@ -53,6 +53,12 @@ FA_ONLY = {"bank-tosee-taavon", "bank-sepah", "bank-saderat", "bank-maskan", "ba
 # logos the editor supplied for banks with nothing on Commons (manager, 11 Dec 2026): data/iran/wiki/bank-media/manual/
 MANUAL = {"melal-credit": "manual/melal-credit/logo.png", "bank-resalat": "manual/bank-resalat/logo.jpg"}
 
+# symbol logos from MehrNet's IranianBanks repository (MIT licence), found via the editor's logo sheet, 11 Dec 2026:
+# data/iran/wiki/bank-media/mehrnet/<name>.svg, rendered to .png; used for banks that have a Commons photo but no logo
+MEHRNET_REV = "eaaa56ee8a9a777271bc375df100182aab44558d"
+MEHRNET = {"bank-parsian": "parsian", "bank-pasargad": "pasargad", "bank-saman": "saman", "bank-sarmayeh": "sarmayeh",
+           "bank-shahr": "shahr", "bank-keshavarzi": "keshavarzi", "bank-khavarmianeh": "khavarmianeh", "bank-mehr-iran": "mehr-iran"}
+
 
 def trim(im):
     """Cut the empty margin around a logo (transparent or near-white)."""
@@ -85,6 +91,9 @@ def main():
     picks = json.loads((MEDIA / "picks.json").read_text(encoding="utf-8"))
     for slug, path in MANUAL.items():
         picks.setdefault(slug, {})["logo"] = {"file": path, "manual": True}
+    for slug, n in MEHRNET.items():
+        if not picks.get(slug, {}).get("logo"):
+            picks.setdefault(slug, {})["logo"] = {"file": f"mehrnet/{n}.png", "mehrnet": n}
     n_ph = n_lo = n_lc = 0
     for slug, p in sorted(picks.items()):
         f = ROOT / "data/companies" / f"{slug}.json"
@@ -102,6 +111,9 @@ def main():
             rec["logo"] = "logo.webp"
             rec["logo_fa_only"] = slug in FA_ONLY
             rec["logo_credit"] = ({"fa": "لوگو: نشان تجاری صاحب آن.", "en": "Logo: a trademark of its owner."} if lo.get("manual") else
+                                  {"fa": "لوگو: مخزن IranianBanks از MehrNet (MIT)؛ نشان تجاری صاحب آن است.",
+                                   "en": "Logo: MehrNet's IranianBanks repository (MIT); a trademark of its owner.",
+                                   "url": f"https://github.com/mehrnet/IranianBanks/blob/{MEHRNET_REV}/logos/svg/{lo['mehrnet']}.svg"} if lo.get("mehrnet") else
                                   {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است.",
                                    "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner.", "url": lo["page"]})
             n_lo += 1
