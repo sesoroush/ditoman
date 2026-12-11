@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from apply_company_images import cut, save_pair  # noqa: E402
 
 MEDIA = ROOT / "data/iran/wiki/bank-media"
-BG = (246, 244, 239)
+BG = (255, 255, 255)
 
 # what each chosen photo shows (alt text and caption)
 SHOWS = {
@@ -50,6 +50,22 @@ BOX = {"bank-mehr-iran": (0.30, 0.62, 1.0, 0.92)}   # the bank's sign only; leav
 FA_ONLY = {"bank-tosee-taavon", "bank-sepah", "bank-saderat", "bank-maskan", "bank-sina", "central-bank-of-iran", "bank-melli"}
 
 
+# logos the editor supplied for banks with nothing on Commons (manager, 11 Dec 2026): data/iran/wiki/bank-media/manual/
+MANUAL = {"melal-credit": "manual/melal-credit/logo.png", "bank-resalat": "manual/bank-resalat/logo.jpg"}
+
+
+def trim(im):
+    """Cut the empty margin around a logo (transparent or near-white)."""
+    im = im.convert("RGBA")
+    flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im)
+    mask = flat.convert("L").point(lambda v: 255 if v < 245 else 0)
+    box = mask.getbbox()
+    if not box:
+        return im
+    pad = int(0.04 * max(im.size))
+    return im.crop((max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, im.width), min(box[3] + pad, im.height)))
+
+
 def who(m):
     a = (m.get("artist") or "").strip()
     return a if a and a.lower() not in ("myself", "unknown author") and len(a) < 80 else "Wikimedia Commons"
@@ -59,13 +75,16 @@ def logo_canvas(im, w, h, scale):
     im = im.convert("RGBA")
     bg = Image.new("RGBA", (w, h), BG + (255,))
     lim = im.copy()
-    lim.thumbnail((int(w * scale), int(h * scale)), Image.LANCZOS)
+    k = min(w * scale / lim.width, h * scale / lim.height)   # scale up small logos too
+    lim = lim.resize((max(1, round(lim.width * k)), max(1, round(lim.height * k))), Image.LANCZOS)
     bg.alpha_composite(lim, ((w - lim.width) // 2, int(h * 0.42 - lim.height / 2)))   # above the caption
     return bg.convert("RGB")
 
 
 def main():
     picks = json.loads((MEDIA / "picks.json").read_text(encoding="utf-8"))
+    for slug, path in MANUAL.items():
+        picks.setdefault(slug, {})["logo"] = {"file": path, "manual": True}
     n_ph = n_lo = n_lc = 0
     for slug, p in sorted(picks.items()):
         f = ROOT / "data/companies" / f"{slug}.json"
@@ -75,15 +94,16 @@ def main():
         name = rec["name"]
         lo = p.get("logo")
         if lo:
-            im = Image.open(MEDIA / lo["file"]).convert("RGBA")
+            im = trim(Image.open(MEDIA / lo["file"]))
             # flatten onto white so transparent logos stay legible on the dark site theme
             flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im)
             flat.thumbnail((320, 320), Image.LANCZOS)
             flat.convert("RGB").save(d / "logo.webp", "WEBP", quality=90, method=6)
             rec["logo"] = "logo.webp"
             rec["logo_fa_only"] = slug in FA_ONLY
-            rec["logo_credit"] = {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است.",
-                                  "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner.", "url": lo["page"]}
+            rec["logo_credit"] = ({"fa": "لوگو: نشان تجاری صاحب آن.", "en": "Logo: a trademark of its owner."} if lo.get("manual") else
+                                  {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است.",
+                                   "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner.", "url": lo["page"]})
             n_lo += 1
         ph = p.get("photo")
         if ph and slug in SHOWS:
@@ -101,13 +121,14 @@ def main():
                                                 "en": f"Photo: {who(ph)}, Wikimedia Commons ({ph['license']})", "url": ph["page"]}}
             n_ph += 1
         elif lo:
-            im = Image.open(MEDIA / lo["file"])
+            im = trim(Image.open(MEDIA / lo["file"]))
             logo_canvas(im, 1600, 900, 0.46).save(d / "cover.webp", "WEBP", quality=85, method=6)
             logo_canvas(im, 600, 600, 0.7).save(d / "card.webp", "WEBP", quality=85, method=6)
             rec["photos"]["main"] = {"file": "cover.webp", "art": "office",
                                      "alt": {"fa": f"لوگوی {name['fa']}", "en": f"{name['en']} logo"},
-                                     "credit": {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است",
-                                                "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner", "url": lo["page"]}}
+                                     "credit": ({"fa": "لوگو: نشان تجاری صاحب آن", "en": "Logo: a trademark of its owner"} if lo.get("manual") else
+                                                {"fa": f"لوگو: ویکی‌مدیا کامنز ({lo['license']})؛ نشان تجاری صاحب آن است",
+                                                 "en": f"Logo: Wikimedia Commons ({lo['license']}); a trademark of its owner", "url": lo["page"]})}
             n_lc += 1
         f.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{n_ph} photos, {n_lo} logos, {n_lc} logo covers")
