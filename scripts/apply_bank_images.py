@@ -39,6 +39,8 @@ SHOWS = {
     "bank-maskan": ("شعبه‌ی بانک مسکن", "A Bank Maskan branch"),
     "bank-mellat": ("برج بانک ملت، تهران", "Bank Mellat tower, Tehran"),
     "bank-melli": ("شعبه‌ی بانک ملی ایران در تبریز", "Bank Melli Iran branch in Tabriz"),
+    "bank-mehr-iran": ("ساختمان بانک قرض‌الحسنه مهر ایران، تهران", "Mehr Iran Gharz-al-Hasaneh Bank building, Tehran"),
+    "bank-day": ("تابلوی شعبه‌ی بانک دی", "A Bank Day branch sign"),
 }
 FOCUS = {"bank-mellat": (0.5, 0.35), "bank-tejarat": (0.5, 0.4), "bank-tosee-saderat": (0.5, 0.35),
          "bank-khavarmianeh": (0.5, 0.45), "bank-keshavarzi": (0.5, 0.4)}
