@@ -137,7 +137,34 @@
     #price-summary dd{margin:0}#price-summary strong{display:block;font-size:1.45rem}
     #price-summary small{display:block;line-height:1.8}#price-summary a{text-decoration:underline;text-underline-offset:.18em}
     .live-note{font-size:.82rem;color:#9fb6b9;margin-top:12px;line-height:1.7}
-</style>
+/*nav2:css*/
+    /* price categories, purchase-date tool, food and notice (navigation v2, 11 Dec 2026) */
+    .pr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .pr-tile{display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px;background:#fff;border:1px solid #E2D5C5;border-radius:12px;color:#090909!important;text-decoration:none}
+    a.pr-tile:hover,a.pr-tile:focus-visible{border-color:#090909}
+    .pr-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#090909;color:#FFD000;margin-bottom:4px}
+    .pr-tile.soon .pr-ic{background:#F5EBE1;color:#5C5248}
+    .pr-ic svg{width:28px;height:28px}
+    .pr-tile b{font-size:1.02rem;font-weight:900;line-height:1.4}
+    .pr-v{font-size:.82rem;font-weight:700;color:#3d3832;line-height:1.6}
+    .pr-soon{align-self:flex-start;font-size:.75rem;background:#F5EBE1;border-radius:999px;padding:1px 10px;color:#5C5248}
+    .pr-tile.soon b{color:#3d3832}
+    @media (max-width:820px){.pr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .pw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .pw-form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}
+    .pw-form .pw-full{grid-column:1/-1}
+    .pw-form select,.pw-form input{height:46px;border:1px solid #cdbfae;border-radius:8px;padding:0 10px;background:#fff;color:#090909;font:inherit;font-size:16px}
+    .pw-res{background:#090909;color:#fff;border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+    .pw-res .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #2c2c2c;padding-bottom:7px}
+    .pw-res .r:last-child{border-bottom:0}.pw-res .k{color:#c9c3bb;font-size:.85rem}.pw-res .v{font-weight:900;font-size:1.1rem}
+    .pw-res .big{font-size:1.7rem;color:#FFD000}
+    .pr-food{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+    .pr-food li{background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+    #gallery:not(.all) .month:nth-child(n+2){display:none}
+    #gallery.all + .pr-more{display:none}
+    .pr-more{margin-top:12px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #090909;background:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .pr-notice{font-size:.85rem;line-height:1.9;color:#3d3832;background:#FBF6EF;border:1px dashed #cdbfae;border-radius:10px;padding:12px 14px;margin:0}
+/*/nav2:css*/</style>
   <link rel="stylesheet" href="theme.css?v=20261204b" />
   <!-- hreflang:start -->
   <link rel="alternate" hreflang="fa" href="https://ditoman.com/prices.html" />
@@ -225,33 +252,25 @@
 <!-- seo:end -->
 </head>
 
-<body data-sk="s">
+<body data-sk="s" data-nav="2">
 
-  <header>
-    <div class="wrap nav">
+  <header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl active" href="prices.html" aria-current="page"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"></div>
       <a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
-        <a href="markets.html" class="active"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
-        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
-        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
-        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
-        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
-        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
-        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
-      </nav>
-      <div class="nav-right">
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button>
-      </div>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
     </div>
-    <div class="menu-panel mp" id="menuPanel" hidden>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="index.html"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
       <div class="wrap">
-        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازارها</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
         <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
         <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
       </div>
     </div>
   </header>
+  <div class="tk" data-ph aria-hidden="true" data-nav2></div><!--nav1:eNrtW0Fv48YVvvdXDHTIqaQ0JEVSgb2Ad7OtA0RJkCy2x2BEjUXWFEmQFGUvemgXa68P/hW52Gu0MZzdNkgP+ztI+9Zf0veGlCzZsjxaWUGF2jDF4XDIefq+996890htuJx1efzkdwT+NrpeRhyfJclmbRiziAQsq5Wn4CQbnerELOjWiBvznc2aF3T5nuqmfb9GWOwxxWcd7m/WvvDSsM8C8heSn18d52fFUXGQnxSHtScbSQT91b38HvF7yg671a0ku/vVHV2v2+XBZi2NBxzG1XHgkw2v35sSSBn2yaiBNyRJ7FSn6kPeqXdLgeCUkmmK72VccW1DhVORGJvw9L7hhiaGE7r3eyJ1Y6LdO5JqZjlU36uRoddN3c2a1qAAL/d6LohkaACDD40bOJL6GIrbgPLggQGFG94FKA+qr2Jp96I5Hqub86C8ecs7cBwPow37NoiGfg2iblYgVmo5iV6djVUc9H0EATTh5sFuMq3WbeYFY5MQRlGaQRQmaVKawTTwntBFnwW9zRqqeX6Wn+Q/F2//89fj4m1+MotCT6BdXoJEfsVSnqS3xZ2Yvs/iXT4SYHQf5qSAzn3ynBSvQaZ/glTnpDgi+SnKB9uFjGjPnTAI+/vkM9IuJZgrJRsA+CEKJYXUT8VRfp5fFEcykjxj8fzJU+64QeiHvX2pyX8t3hQHCEjxt+IQQDrKL66OZQT53vF44HCA5MV4xrmCeaDXUiKdgP1foO2T4rA4ujq+FA5BjqgvYRLyNcu8HkvDeK48PppMooRSQl0eokj5vwnylH8oDqUUWsxAvgnmy8FZLAfMj8UBTP5z/kFqcrzt3ImDEUxSkyMjb4EQ9MqSBv3HgdflM7R1ow5Tjw8mFmN0RjGCNul6OoM0Dcdz9HkwUDopzON1y6OneJDuRxwcsRhaeTK+B9N2eRfl9xNe9YIhp3HoV3f6lgX8xoL+TcQDguduAFJODNY3e3Hx4At6490McMT1wzDu3gM0gHwg3ObVMTqpn/IPC7jQLd8nCQd/GAbXuFe7EpxrDgD3KhyaaE6QIQSOECDSj67hriArv/4sEjGimuRv8pYR4O8niEAp5PQJ6I8metz7VHJRdL6/iUz05NYX7sUeMsSmOlPP57X7VsB+qnigXdib9Ujm8eHTcG+z1iANohnwP1tvIpa6BKBtN4nhUiOj5nbzFWnbxHZt+KRauTPdZo3seD4oaBAGIEwCWrwLKu8M4pgH6TPwv/GoV6lCA6ra4y5Y47nDos1aHA4wqp3o/nPoBaN+ES5kvdkanCqrX/XHvmIOBVNRwIOSYBDacqnZtgDxTGm2qQaNl1ablh32WnCwokhHhpn5kc/SFgJmQI22qWLLp6qhGKq5pRGN4C0oaalgKQ3XUA123UnVFmzGV9QSlxFxm0xTgdxW1UJzo7radNUGbcOQUXst2P706FGG0PnR5JKEtoie6W3aFDsgwy6PxF4nLRc/aRN21BZHsBOHFrEgFcpoY9t6tRYcrSbIluHvrqB7SebAL2o0UcASlaZqiT2lDA0Tt8rwdNJwGqSp6oqwWFrtYHWDyy3VZJoKU8GGo/EaQ7Vv9oGFr4nTffikRYbfuUnM0uZJbddsUxhNXQNJ05lJTEFVQ9GRzIbaeglO2coUTaVb45MEx66FaT5QXidF1V153pI06cLmEHEfHCpYYvWJDIGtmaSVNcEOqWqBYVkEhhM9MRWqQkvRX7bWwryWSH1luJmbCi8dUzZdcyIggVZGtXFHQ9EUbdsApjRwlq5iTp6ZHgrXKpprrseat3y94Jo4kaBCR5m/rSB7xFz7HJ22nMNuhzG/nWd/SjbZCcPdlWWTlOlg7qXmQCuj+rZ93aXoiv5KhMPW5DhFhwsJOH/w/Wvhwd+JpBPZhNW3eCvnwDsxixeLpJyBnw5ivppgSmct0hrHQdR2qIpNCn5cpC8auGtLgYSHEginNHDdeAr220CeQYxq2YWEyGkoTQXGNWABoA3gV6Q9dJTcNCDwqprNUXMdWEZXkl+UITQs1XB0eS5VEIthof6MVOQtRLjLmZ+6KwqeG4liQWxrwCdtjBmkxAJSza3rY8xRyyjaVCxoig9kFStDul9qQRPWB0NoBGygEWuxPrwv3oDBHuRngtSPuLZfvpPLirYFM0Brn3c9B+T6rZaMc6ypFG9FVQVdjnRV5QuWMpA3DUN/yepj7Dl8RZUvy4dsjqDuWYqN/sF2m9lalB2L11fHqEoLlB2/FUAutgIwnwddtpoY0XSpmVFDBIIGVrGo2bZhzW5iQUrP1qT6W7zG3Lc4WLDoWJYayQjghViJYp4kKwrbqY6UTATvGKtj/cLCelRmT56AVhu7LfTNursWThhsBtNeWFcP8l/yU2j+CpSdydkPwE5ijrguZkVhH0Z5K3JiWuOl6dsK8GbhOtvy0YZsyJE1sChbEKSVBGmi1Nh0tbWwrFMMbi/fkfxDfoER7wKe7pkAfJ90WLD7P5MUWwRMxIe1Bg3MQpMygCjDNQjGqBDbNMV+XR57TSS7kErC7u9YrZB+BAZLEVZ5e5j/LkTRDnNSxXG5s/vIkQRH+fv87OoYbCf/EdgRZMlFnH8AnInAebHHYY4DoqePRb9PfGyS/wvDCbkFqc37HR4nrhf9RtkACAbZgKjzSz7NEXVJL+gtlQGIMrKyolryjFLE5KFCbXxW2nJtsbhmaxHklDxBRFpSlR8TfLv08l1xOO6TJo+woEvuqC6vJuOcfBdWKtMsX/xcSsXS/qNuSWc8pSa9aH8tww4MIynIMUt/pqaOlGE0kyNyQ4SKsqHrpTxiEY+VrAkj1Ki7UyMpi3v4gvIPHRi/W4NwXeAZRjzgMQlCuJQDnPH/edwAsRo+vhVB9UdIXz9ee4TZ6zu5wessEh4ZWICBP42Rm/KoZXNOfNUJB+nju3h3VisvRBnmYvw66cKryRYCvFDIy/FHC4Ct/1iS+cT3ufJf0A8d5B+QsbP8Hxhd4ib3aOv5CH8Shb7nLPiMKwxSyHQeLerO1f4Ak0i5qouAUiJOvH77WrwuvUh4ePkODRm2N4vUg1wWBHzqOcSdL2u7IgapnoelaZR8Xq+nap/XqzDzh7T/yWvcDHTf4AN4fCokFUtxn/di1p9W7WlZOz5Xvbg+/jXUQ4l6WryRM8enzOfzBOReypjqhH2Q8cXDyihCGjmVeI5SzBMzHnS8XVZC+cBiYgH69OoYVVlG1O+EJPNkHQ6HqhckKUPlENBWv6NTIa+pPyi+YHvvEeNF1PbLkWi3fMKcX2Zs1Kvfr/4XJwgX3g==-->
 
   <main>
     <section class="page-hero">
@@ -267,9 +286,57 @@
         <p class="hero-lede" lang="fa">این دو نرخ از بازار داخلی ایران ثبت شده‌اند. برآورد طلای بخش لحظه‌ای پایین صفحه بر پایه پکس‌گلد و نرخ تتر محاسبه می‌شود. برای مقایسه تاریخی، نمودار هر بازار را باز کنید.</p>
         <p class="hero-lede" lang="en">Iran's free-market dollar against the official rate, gold and the Emami coin, going back more than a decade. Below, every Ditoman daily market report, by date. New data is added automatically every night.</p>
       </div>
+    </section><!--nav2:tiles-->
+    <section class="block pr-top" style="padding-top:4px">
+      <div class="wrap">
+        <nav class="pr-tiles" aria-label="دسته‌های قیمت | Price categories"><a class="pr-tile" href="#live"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.6 10.1c0-1 1-1.7 2.4-1.7s2.4.6 2.4 1.6c0 2.4-4.8 1.4-4.8 3.8 0 1 1 1.6 2.4 1.6s2.4-.7 2.4-1.7"/></svg></span><b><span lang="fa">طلا و ارز</span><span lang="en">Gold & currency</span></b><span class="pr-v" id="tv-gold"></span></a><a class="pr-tile" href="#food"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5M9 13v4M15 13v4M12 13v4"/></svg></span><b><span lang="fa">مواد غذایی</span><span lang="en">Food</span></b><span class="pr-v" id="tv-food"></span></a><a class="pr-tile" href="#live"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h5.5a2.5 2.5 0 010 5H8zM8 11h6.5a2.5 2.5 0 010 5H8zM8 6v10M10 4v2M13 4v2M10 16v2M13 16v2"/></svg></span><b><span lang="fa">رمزارز</span><span lang="en">Crypto</span></b><span class="pr-v" id="tv-crypto"></span></a><div class="pr-tile soon"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><b><span lang="fa">موبایل و دیجیتال</span><span lang="en">Mobile & digital</span></b><span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div><a class="pr-tile" href="automotive.html"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v2M17 19v2"/></svg></span><b><span lang="fa">خودرو</span><span lang="en">Cars</span></b><span class="pr-v" id="tv-car"></span></a><div class="pr-tile soon"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14"/><circle cx="12" cy="14" r="4"/></svg></span><b><span lang="fa">لوازم خانگی</span><span lang="en">Home appliances</span></b><span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div><div class="pr-tile soon"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><b><span lang="fa">مسکن و زمین</span><span lang="en">Housing & land</span></b><span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div><a class="pr-tile" href="#when"><span class="pr-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M15 12h1M8 16h1M12 16h0M15 16h1"/></svg></span><b><span lang="fa">ماشین‌حساب‌ها</span><span lang="en">Calculators</span></b><span class="pr-v" id="tv-calc"></span></a></nav>
+      </div>
     </section>
 
-    <section class="block" id="live" style="padding-top:8px">
+    <section class="block" style="padding-top:8px">
+      <div class="wrap ph-grid">
+        <!--nav2:compare--><article class="chart-card wide" id="compare">
+          <div class="cc-head">
+            <div>
+              <h2>Compare markets<span lang="fa">مقایسه‌ی بازارها</span></h2>
+              <p><span lang="en">Tick the markets you want to see. In “% change” every line starts at zero, so you can see which one rose or fell more in the same period.</span><span lang="fa">بازارهایی را که می‌خواهید ببینید تیک بزنید. در حالت «درصد تغییر» همه‌ی خط‌ها از صفر شروع می‌شوند تا ببینید کدام در همان بازه بیشتر بالا یا پایین رفته است.</span></p>
+            </div>
+          </div>
+          <div class="picks" id="cmpPicks"></div>
+          <div class="controls">
+            <div class="seg" data-chart="cmp" role="group" aria-label="Range"></div>
+            <div class="seg" role="group" aria-label="Mode">
+              <button type="button" data-cmpmode="pct" aria-pressed="true"><span lang="en">% change</span><span lang="fa">درصد تغییر</span></button>
+              <button type="button" data-cmpmode="price" aria-pressed="false"><span lang="en">Price</span><span lang="fa">قیمت</span></button>
+            </div>
+          </div>
+          <div class="chart" id="cmpChart"></div>
+          <div class="readout cmp-read" id="cmpRead"></div>
+          <p class="note"><span lang="en">Toman prices and dollar prices (gold ounce, silver, oil, bitcoin) are drawn on a log scale in “Price” mode so they fit together. Source: TGJU daily closes.</span><span lang="fa">در حالت «قیمت»، قیمت‌های تومانی و دلاری (انس طلا، نقره، نفت، بیت‌کوین) روی مقیاس لگاریتمی کشیده می‌شوند تا کنار هم جا شوند. منبع: قیمت پایانی روزانه‌ی TGJU.</span></p>
+        </article><!--/nav2:compare-->
+      </div>
+    </section>
+
+    <section class="block" id="when" style="padding-top:8px">
+      <div class="wrap">
+        <article class="chart-card wide pr-when">
+          <div class="cc-head"><div>
+            <h2><span lang="fa">قیمت در تاریخ خرید</span><span lang="en">Price on your purchase date</span></h2>
+            <p><span lang="fa">کالا و ماهی را که خریده‌اید انتخاب کنید: قیمت آن ماه، قیمت امروز و درصد تغییر را ببینید. عدد گذشته میانگین قیمت پایانی روزانه‌ی همان ماه است.</span><span lang="en">Choose an item and the month you bought it: see that month's price, today's price and the change. The past figure is the average of that month's daily closing prices.</span></p>
+          </div></div>
+          <div class="pw-form">
+            <label class="pw-full"><span lang="fa">کالا</span><span lang="en">Item</span><select id="pwItem"></select></label>
+            <label><span lang="fa">سال</span><span lang="en">Year</span><select id="pwYear"></select></label>
+            <label><span lang="fa">ماه</span><span lang="en">Month</span><select id="pwMonth"></select></label>
+            <label class="pw-full"><span lang="fa">مبلغی که پرداخت کردید، به تومان (اختیاری)</span><span lang="en">Amount you paid, in toman (optional)</span><input id="pwAmt" inputmode="numeric" autocomplete="off" /></label>
+          </div>
+          <div class="pw-res" id="pwRes" aria-live="polite"></div>
+          <p class="note"><span lang="fa">منبع: قیمت‌های پایانی روزانه‌ی TGJU که دیتومان نگه می‌دارد. اگر برای ماهی داده‌ای نباشد، صریحاً گفته می‌شود.</span><span lang="en">Source: TGJU daily closing prices kept by Ditoman. A month without data is reported as unavailable.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!--nav2:live--><section class="block" id="live" style="padding-top:8px">
       <div class="wrap">
         <div class="live">
           <div class="live-head">
@@ -280,7 +347,22 @@
           <p class="live-note"><span lang="fa">تتر، بیت‌کوین، اتریوم و طلای جهانی هر ۳۰ ثانیه از بازار به‌روز می‌شوند. طلای ۱۸ عیار تخمینی است: قیمت جهانی طلا ضرب در نرخ تتر. دلار آزاد و سکه از آخرین گزارش روزانه‌ی دیتومان است. هیچ‌کدام از این‌ها توصیه‌ی خرید یا فروش نیست.</span><span lang="en">Tether, bitcoin, ether and world gold refresh from the market every 30 seconds. The 18k gold price is an estimate: world gold times the tether rate. Free-market dollar and coin come from Ditoman’s latest daily report. Nothing here is a buy or sell recommendation.</span> <span translate="no" dir="ltr">PAXG/USD · CoinGecko</span></p>
         </div>
       </div>
+    </section><!--/nav2:live-->
+
+    <section class="block" id="food" style="padding-top:8px">
+      <div class="wrap">
+        <article class="chart-card wide">
+          <div class="cc-head"><div>
+            <h2><span lang="fa">مواد غذایی</span><span lang="en">Food</span></h2>
+            <p id="foodNote"></p>
+          </div></div>
+          <ul class="pr-food" id="foodList"></ul>
+        </article>
+      </div>
     </section>
+<!--/nav2:tiles-->
+
+    <!--nav2:live-at-->
 
     <section class="block" style="padding-top:8px">
       <div class="wrap ph-grid">
@@ -333,25 +415,7 @@
           <p class="note">Source: TGJU daily closes.</p>
         </article>
 
-        <article class="chart-card wide" id="compare">
-          <div class="cc-head">
-            <div>
-              <h2>Compare markets<span lang="fa">مقایسه‌ی بازارها</span></h2>
-              <p><span lang="en">Tick the markets you want to see. In “% change” every line starts at zero, so you can see which one rose or fell more in the same period.</span><span lang="fa">بازارهایی را که می‌خواهید ببینید تیک بزنید. در حالت «درصد تغییر» همه‌ی خط‌ها از صفر شروع می‌شوند تا ببینید کدام در همان بازه بیشتر بالا یا پایین رفته است.</span></p>
-            </div>
-          </div>
-          <div class="picks" id="cmpPicks"></div>
-          <div class="controls">
-            <div class="seg" data-chart="cmp" role="group" aria-label="Range"></div>
-            <div class="seg" role="group" aria-label="Mode">
-              <button type="button" data-cmpmode="pct" aria-pressed="true"><span lang="en">% change</span><span lang="fa">درصد تغییر</span></button>
-              <button type="button" data-cmpmode="price" aria-pressed="false"><span lang="en">Price</span><span lang="fa">قیمت</span></button>
-            </div>
-          </div>
-          <div class="chart" id="cmpChart"></div>
-          <div class="readout cmp-read" id="cmpRead"></div>
-          <p class="note"><span lang="en">Toman prices and dollar prices (gold ounce, silver, oil, bitcoin) are drawn on a log scale in “Price” mode so they fit together. Source: TGJU daily closes.</span><span lang="fa">در حالت «قیمت»، قیمت‌های تومانی و دلاری (انس طلا، نقره، نفت، بیت‌کوین) روی مقیاس لگاریتمی کشیده می‌شوند تا کنار هم جا شوند. منبع: قیمت پایانی روزانه‌ی TGJU.</span></p>
-        </article>
+        <!--nav2:compare-at-->
 
       </div>
     </section>
@@ -363,10 +427,17 @@
           <label class="jump">Go to date <input type="date" id="jumpDate" /></label>
         </div>
         <p class="note" style="margin-top:0">Published every night at 20:00 Tehran time on <a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">Telegram</a> and Instagram.</p>
-        <div id="gallery"><p class="empty">Loading…</p></div>
+        <div id="gallery"><p class="empty">Loading…</p></div><!--nav2:more-->
+        <button type="button" class="pr-more" id="galAll"><span lang="fa">نمایش همه‌ی گزارش‌ها</span><span lang="en">Show all reports</span></button><!--/nav2:more-->
       </div>
     </section>
-  </main>
+<!--nav2:notice-->
+    <section class="block" style="padding-top:0">
+      <div class="wrap">
+        <p class="pr-notice"><span lang="fa">قیمت‌ها میانگین‌های تقریبی‌اند و فقط برای اطلاع‌رسانی و مقایسه ارائه می‌شوند. دیتومان تعهدی نسبت به این قیمت‌ها ندارد.</span><span lang="en">Prices are approximate averages, shown for information and comparison only. Ditoman accepts no obligation in respect of them.</span></p>
+      </div>
+    </section>
+<!--/nav2:notice-->  </main>
 
   <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Daily report">
     <div>
@@ -830,7 +901,100 @@
     document.addEventListener('ditoman:lang',draw);
   })();
   </script>
-  <script src="lang.js?v=20261121c"></script>
+<!--nav2:js-->
+  <script>
+  /* price categories, purchase-date tool and food list (navigation v2, 11 Dec 2026) */
+  (function () {
+    var en = function () { return document.documentElement.getAttribute("data-lang") === "en"; };
+    var FD = function (x) { return en() ? String(x) : String(x).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+    var nf = function (v, d) { return FD(Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 })).replace(/,/g, en() ? "," : "٬"); };
+    var put = function (id, fa, e) { var el = document.getElementById(id); if (el) el.innerHTML = '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
+    var MFA = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+    var MEN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
+    function g2j(gy, gm, gd) {
+      var gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], gy2 = gm > 2 ? gy + 1 : gy;
+      var days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + gdm[gm - 1];
+      var jy = -1595 + 33 * Math.floor(days / 12053); days %= 12053; jy += 4 * Math.floor(days / 1461); days %= 1461;
+      if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+      return days < 186 ? [jy, 1 + Math.floor(days / 31), 1 + days % 31] : [jy, 7 + Math.floor((days - 186) / 30), 1 + (days - 186) % 30];
+    }
+    var jd = function (iso) { var p = iso.slice(0, 10).split("-").map(Number); return g2j(p[0], p[1], p[2]); };
+    var jtxt = function (iso) { var j = jd(iso); return [FD(j[2]) + " " + MFA[j[1] - 1] + " " + FD(j[0]), j[2] + " " + MEN[j[1] - 1] + " " + j[0]]; };
+
+    // tiles: the headline number of each category that has a verified source, with its date
+    fetch("market/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+      var u = (j.iran || {}).usd, b = (j.global || {}).btc, t = j.fetched_utc ? jtxt(j.fetched_utc) : ["", ""];
+      if (u && u.value_toman) put("tv-gold", "دلار آزاد " + nf(u.value_toman) + " تومان · " + t[0], "US dollar " + nf(u.value_toman) + " toman · " + t[1]);
+      if (b && b.value) put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t[0], "Bitcoin $" + nf(b.value) + " · " + t[1]);
+    }).catch(function () {});
+    put("tv-calc", "قیمت در تاریخ خرید", "Price on your purchase date");
+    put("tv-car", "اخبار، قوانین و قیمت‌های خودرو", "Car news, rules and prices");
+
+    // food: monthly averages, with their period and source
+    var FOOD = [["rice_iran", "برنج ایرانی", "Iranian rice"], ["rice_foreign", "برنج خارجی", "Imported rice"], ["chicken", "مرغ", "Chicken"], ["eggs", "تخم‌مرغ", "Eggs"], ["lamb", "گوشت گوسفندی", "Lamb"]];
+    fetch("market/staples.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
+      if (!s.verified) return;
+      var li = FOOD.filter(function (f) { return s[f[0]]; }).map(function (f) {
+        return '<li><span><span lang="fa">' + f[1] + '</span><span lang="en">' + f[2] + '</span></span><span>' + nf(s[f[0]]) + ' <small><span lang="fa">تومان/کیلو</span><span lang="en">toman/kg</span></small></span></li>';
+      }).join("");
+      document.getElementById("foodList").innerHTML = li;
+      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + s.period + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
+      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + s.period + " average");
+    }).catch(function () {});
+
+    // the report archive: the latest month first, the rest on request
+    var all = document.getElementById("galAll");
+    if (all) all.addEventListener("click", function () { document.getElementById("gallery").classList.add("all"); });
+    var jump = document.getElementById("jumpDate");
+    if (jump) jump.addEventListener("change", function () { document.getElementById("gallery").classList.add("all"); }, true);
+
+    // price on your purchase date: monthly average of daily closes from market/series
+    var ITEMS = [["usd_free", "دلار آزاد", "Free-market dollar", "toman"], ["eur", "یورو", "Euro", "toman"], ["aed", "درهم امارات", "UAE dirham", "toman"],
+      ["gold18_gram", "طلای ۱۸ عیار (گرم)", "18k gold (gram)", "toman"], ["coin_emami", "سکه امامی", "Emami coin", "toman"],
+      ["coin_half", "نیم‌سکه", "Half coin", "toman"], ["coin_quarter", "ربع‌سکه", "Quarter coin", "toman"], ["usdt", "تتر", "Tether", "toman"],
+      ["btc", "بیت‌کوین", "Bitcoin", "usd"], ["gold_oz", "انس جهانی طلا", "Gold, ounce", "usd"]];
+    var selI = document.getElementById("pwItem"), selY = document.getElementById("pwYear"), selM = document.getElementById("pwMonth"),
+        amt = document.getElementById("pwAmt"), out = document.getElementById("pwRes"), cache = {};
+    if (!selI) return;
+    function fill() {
+      var keepI = selI.value || "usd_free", keepY = selY.value || "1402", keepM = selM.value || "1";
+      selI.innerHTML = ITEMS.map(function (i) { return '<option value="' + i[0] + '">' + (en() ? i[2] : i[1]) + "</option>"; }).join("");
+      var ys = ""; for (var y = 1405; y >= 1389; y--) ys += '<option value="' + y + '">' + FD(y) + "</option>";
+      selY.innerHTML = ys;
+      selM.innerHTML = (en() ? MEN : MFA).map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + "</option>"; }).join("");
+      selI.value = keepI; selY.value = keepY; selM.value = keepM;
+    }
+    function load(k) {
+      if (!cache[k]) cache[k] = fetch("market/series/" + k + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var m = {}; (j.data || []).forEach(function (p) { if (!p[1]) return; var x = jd(p[0]), key = x[0] + "-" + x[1]; (m[key] = m[key] || []).push(p[1]); });
+        return { m: m, last: (j.data || []).filter(function (p) { return p[1]; }).pop() };
+      });
+      return cache[k];
+    }
+    var seq = 0;
+    function run() {
+      var my = ++seq, it = ITEMS.filter(function (i) { return i[0] === selI.value; })[0], key = selY.value + "-" + selM.value;
+      var lbl = (en() ? MEN : MFA)[selM.value - 1] + " " + FD(selY.value);
+      out.innerHTML = '<div class="r"><span class="k">' + (en() ? "Loading…" : "در حال بارگذاری…") + "</span></div>";
+      load(it[0]).then(function (d) {
+        if (my !== seq) return;   // a newer choice replaced this one
+        var vals = d.m[key], u = it[3] === "usd" ? (en() ? "USD" : "دلار") : (en() ? "toman" : "تومان"), dec = it[3] === "usd" ? 2 : 0;
+        if (!vals || !d.last) { out.innerHTML = '<div class="r"><span class="k">' + (en() ? "No data was recorded for " + lbl + "." : "برای " + lbl + " داده‌ای ثبت نشده است.") + "</span></div>"; return; }
+        var then = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length, now = d.last[1], pct = (now / then - 1) * 100, lt = jtxt(d.last[0]);
+        var h = '<div class="r"><span class="k">' + (en() ? it[2] + ", " + lbl + " (monthly average)" : it[1] + " در " + lbl + " (میانگین ماه)") + '</span><span class="v">' + nf(then, dec) + " " + u + "</span></div>" +
+          '<div class="r"><span class="k">' + (en() ? "Latest close (" + lt[1] + ")" : "آخرین قیمت پایانی (" + lt[0] + ")") + '</span><span class="v">' + nf(now, dec) + " " + u + "</span></div>" +
+          '<div class="r"><span class="k">' + (en() ? "Change since then" : "تغییر از آن زمان") + '</span><span class="v big" dir="ltr">' + (pct >= 0 ? "+" : "") + nf(pct, 0) + "%</span></div>";
+        var a = +String(amt.value).replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); }).replace(/[^0-9.]/g, "");
+        if (a && it[3] === "toman") h += '<div class="r"><span class="k">' + (en() ? nf(a) + " toman paid then is worth, in this item, today" : nf(a) + " تومانی که آن موقع پرداختید، با همین کالا امروز می‌ارزد") + '</span><span class="v">' + nf(a * now / then) + " " + u + "</span></div>";
+        out.innerHTML = h;
+      }).catch(function () { if (my === seq) out.innerHTML = '<div class="r"><span class="k">' + (en() ? "The price history could not be loaded." : "تاریخچه‌ی قیمت بارگذاری نشد.") + "</span></div>"; });
+    }
+    fill(); run();
+    [selI, selY, selM].forEach(function (e) { e.addEventListener("change", run); });
+    amt.addEventListener("input", run);
+  })();
+  </script>
+<!--/nav2:js-->  <script src="lang.js?v=20261121c"></script>
 <script src="menu.js?v=20261204b" defer></script>
 <script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="join-bar.js?v=20261116b" defer></script>
