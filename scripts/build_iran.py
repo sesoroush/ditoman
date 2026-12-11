@@ -986,3 +986,5 @@ if __name__ == "__main__":
     main()
     import lang_unify
     lang_unify.main()
+    import shaparak_banks  # banks section from Shaparak report 137 on iran-technology
+    shaparak_banks.main()
