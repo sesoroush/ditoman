@@ -27,12 +27,35 @@ ARTICLES.add("urban-night-economy-interactive-lighting.html")
 ARTICLES.add("philosophy-art-of-living-stoicism-descartes-existentialism.html")
 ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
 
+
+def homepage_stories():
+    """The reports listed in the homepage story list (the same list build_search.py marks "story").
+    Every one is a NewsArticle and goes into news-sitemap.xml and the RSS feeds, so a report is never
+    left out because nobody added it to ARTICLES by hand (11 Dec 2026: six reports of that day were missing)."""
+    for name in ("classic.html", "index.html"):
+        f = ROOT / name
+        if not f.exists():
+            continue
+        src = f.read_text(encoding="utf-8")
+        if 'id="stories"' not in src:
+            continue
+        sec = src[src.index('id="stories"'):]
+        sec = sec[:sec.index("</section>")] if "</section>" in sec else sec
+        return {h for h in re.findall(r'<a class="co-card[^"]*"[^>]*href="([^"#?/:]+\.html)"', sec) if (ROOT / h).exists()}
+    return set()
+
+
+STORIES = homepage_stories()
+ARTICLES |= STORIES
+
 # Pages whose content comes from data files that robots update.
 DATA_SOURCES = {"posts.html": ["telegram/feed.json"], "prices.html": ["market"], "calendar.html": ["calendar"]}
 PDFS = ["whitepaper-v5.pdf", "whitepaper-v5-fa.pdf"]
 
 ORG = {
-    "@type": "Organization",
+    # a news media organisation (schema.org subtype of Organization): Google reads publishingPrinciples and the
+    # contact page as signs of who stands behind the reporting (11 Dec 2026)
+    "@type": "NewsMediaOrganization",
     "@id": BASE + "#organization",
     "name": "Ditoman",
     "alternateName": ["دیتومان", "DiToman", "Ditoman TMN"],
@@ -41,6 +64,10 @@ ORG = {
     "foundingDate": "2022",
     "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
     "sameAs": ["https://www.instagram.com/ditoman.tmn/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
+    "publishingPrinciples": BASE + "editorial.html",
+    "correctionsPolicy": BASE + "editorial.html",
+    "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": BASE + "contact.html",
+                     "availableLanguage": ["fa", "en"]},
 }
 SITE = {
     "@type": "WebSite",
@@ -279,6 +306,30 @@ def book_entity(b, lang):
     return book
 
 
+def _desks():
+    """report -> (desk name fa, desk name en, hub page), from search-index.json and build_front.desk_of."""
+    try:
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_front import DESKS, desk_of
+        entries = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
+    except Exception:   # never stop the metadata build for a breadcrumb
+        return {}
+    out = {}
+    for x in entries:
+        if x.get("k") != "story" or not x.get("u"):
+            continue
+        try:
+            d = DESKS[desk_of(x)]
+        except Exception:
+            continue
+        out[x["u"]] = (d["fa"], d["en"], d["href"])
+    return out
+
+
+DESK_OF = _desks()
+
+
 def graph_for(name, title, desc, image, text):
     url = BASE + ("" if name == "index.html" else name)
     home = ("Ditoman", "")
@@ -317,8 +368,17 @@ def graph_for(name, title, desc, image, text):
             art["keywords"] = ", ".join(t["fa"] if page_lang(name) == "fa" else t["en"] for t in kw)
         if base in BOOKS:
             art["about"] = book_entity(BOOKS[base], page_lang(name))
+        desk = DESK_OF.get(base) if kind == "NewsArticle" else None
+        if desk:   # Ditoman > Economy & Markets > the report: search results show the section, not only the site name
+            lang = page_lang(name)
+            hub = desk[2] if lang == "fa" else desk[2][:-5] + "." + lang + ".html"
+            if not (ROOT / hub).exists():
+                hub = desk[2]
+            art["articleSection"] = desk[0] if lang == "fa" else desk[1]
+        art["isAccessibleForFree"] = True
         trail = ([home, ("Learn", "learn.html"), (short, name)] if is_lesson
-                 else [home, ("Books", "books.html"), (short, name)] if base in BOOKS else [home, (short, name)])
+                 else [home, ("Books", "books.html"), (short, name)] if base in BOOKS
+                 else [home, (art["articleSection"], hub), (short, name)] if desk else [home, (short, name)])
         return [art, crumbs(*trail)]
     page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc, "inLanguage": page_lang(name),
             "isPartOf": {"@id": BASE + "#website"}, "publisher": ORG}
@@ -418,6 +478,13 @@ def process(path):
     want('twitter:title', f'<meta name="twitter:title" content="{e(title)}" />')
     want('twitter:description', f'<meta name="twitter:description" content="{e(desc)}" />')
     want('twitter:image', f'<meta name="twitter:image" content="{BASE}{image}" />')
+    lang = page_lang(name)
+    if lang in FEEDS and "application/rss+xml" not in bare:
+        # feed readers, news apps and aggregators find the latest reports from any page (11 Dec 2026)
+        tags.append(f'<link rel="alternate" type="application/rss+xml" title="{FEEDS[lang][1]}" href="{BASE}{FEEDS[lang][0]}" />')
+    if lang == "fa" and 'fonts.css' in bare and 'IRANYekanXFaNum-Regular.woff2" as="font"' not in bare:
+        # the body text font starts with the page instead of after fonts.css: less text jump on slow mobile networks
+        tags.append('<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />')
     data = {"@context": "https://schema.org", "@graph": graph_for(name, title, desc, image, bare)}
     payload = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     tags.append(f'<script type="application/ld+json">\n{payload}\n</script>')
@@ -491,12 +558,70 @@ def news_sitemap(pages):
         + "\n".join(rows) + ("\n" if rows else "") + "</urlset>\n", encoding="utf-8")
 
 
+# RSS 2.0 feeds of the latest reports, one per language in the sitemaps (11 Dec 2026)
+FEEDS = {"fa": ("feed.xml", "دیتومان — تازه‌ترین گزارش‌ها"), "en": ("feed.en.xml", "Ditoman — latest reports")}
+FEED_SIZE = 50
+
+
+def rss_date(iso):
+    d = datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")) if "T" in iso else \
+        datetime.datetime.fromisoformat(iso + "T00:00:00+00:00")
+    return d.strftime("%a, %d %b %Y %H:%M:%S +0000")
+
+
+def feeds():
+    x = lambda v: html.escape(v or "", quote=False)
+    for lang, (fname, ftitle) in FEEDS.items():
+        items = []
+        for base in STORIES | {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"}:
+            name = base if lang == "fa" else base[:-5] + "." + lang + ".html"
+            path = ROOT / name
+            if not path.exists():
+                continue
+            text = path.read_text(encoding="utf-8")
+            if 'name="robots" content="noindex' in text:
+                continue
+            published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
+            if not published:
+                continue
+            title = clean(find(r"<title>(.*?)</title>", text))
+            desc = find(r'<meta\s+name="description"\s+content="(.*?)"', text)
+            image = find(r'property="og:image"\s+content="(.*?)"', text)
+            items.append((published, name, title, desc, image))
+        items.sort(reverse=True)
+        rows = []
+        for published, name, title, desc, image in items[:FEED_SIZE]:
+            enc = ""
+            if image.startswith(BASE):
+                f = ROOT / image[len(BASE):]
+                if f.is_file():
+                    mime = "image/jpeg" if f.suffix in (".jpg", ".jpeg") else "image/png" if f.suffix == ".png" else "image/webp"
+                    enc = f'<enclosure url="{x(image)}" length="{f.stat().st_size}" type="{mime}" />'
+            desk = DESK_OF.get(base_of(name))
+            cat = f"<category>{x(desk[0] if lang == 'fa' else desk[1])}</category>" if desk else ""
+            rows.append(f"  <item><title>{x(html.unescape(title))}</title><link>{BASE}{name}</link>"
+                        f"<guid isPermaLink=\"true\">{BASE}{name}</guid><pubDate>{rss_date(published)}</pubDate>"
+                        f"<description>{x(html.unescape(desc))}</description>{cat}{enc}</item>")
+        home = BASE if lang == "fa" else f"{BASE}index.{lang}.html"
+        built = rss_date(items[0][0]) if items else rss_date(datetime.date.today().isoformat())
+        (ROOT / fname).write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+            f"  <title>{x(ftitle)}</title>\n  <link>{home}</link>\n"
+            f'  <atom:link href="{BASE}{fname}" rel="self" type="application/rss+xml" />\n'
+            f"  <description>{x(ORG['description'])}</description>\n  <language>{lang}</language>\n"
+            f"  <lastBuildDate>{built}</lastBuildDate>\n"
+            f"  <image><url>{BASE}icon-512.png</url><title>{x(ftitle)}</title><link>{home}</link></image>\n"
+            + "\n".join(rows) + ("\n" if rows else "") + "</channel>\n</rss>\n", encoding="utf-8")
+
+
 def main():
     pages = sorted((p for p in ROOT.glob("*.html") if p.name not in SKIP),
                    key=lambda p: (p.name != "index.html", p.name))
     for p in pages:
         process(p)
     sitemap([p for p in pages if 'name="robots" content="noindex' not in p.read_text(encoding="utf-8")])
+    feeds()
     print(f"{len(pages)} pages")
 
 

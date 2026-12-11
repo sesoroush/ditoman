@@ -28,6 +28,23 @@
 
 ---
 
+### CL-2026-12-11-01 — SEO: همه‌ی گزارش‌ها NewsArticle، فید RSS، breadcrumb بخش، ناشر خبری
+- نوع: seo
+- کامیت(ها): شاخه‌ی کار `claude/nice-ptolemy-26ac23`
+- نقطه‌ی بازگشت: `632c3a4`
+- چه تغییر کرد (فقط `scripts/build_seo.py` و `.github/workflows/seo.yml`؛ صفحه‌ها را Search upkeep پس از ادغام می‌سازد):
+  1. هر گزارشی که در فهرست گزارش‌های صفحه‌ی اول است خودکار به ARTICLES اضافه می‌شود. پیش از این شش گزارش ۱۱ دسامبر (استارلینک، پایلون، کره‌ی کربنی، بیت‌کوین زیر ۴۲ هزار، ترس بازار رمزارز، لاگارد) `WebPage` بودند و در news-sitemap نبودند.
+  2. ناشر در JSON-LD از `Organization` به `NewsMediaOrganization` با `publishingPrinciples` و `correctionsPolicy` (editorial.html) و `contactPoint` (contact.html).
+  3. گزارش‌ها `articleSection` و `isAccessibleForFree` می‌گیرند و breadcrumb سه‌مرحله‌ای: دیتومان › بخش (markets/technology/lights-on…) › گزارش. بخش با همان `desk_of` صفحه‌ی اول تعیین می‌شود.
+  4. فید RSS 2.0: `feed.xml` (فارسی) و `feed.en.xml` (۵۰ گزارش آخر، با تصویر و بخش) و `<link rel="alternate" type="application/rss+xml">` در همه‌ی صفحه‌های fa/en.
+  5. preload فونت IRANYekanX Regular در صفحه‌های فارسی (کاهش جابه‌جایی متن روی شبکه‌ی کند موبایل).
+- چرا: درخواست مدیر (۱۱ دسامبر): بازبینی ساختار برای سئو و رشد ارگانیک.
+- اثر روی سایت زنده: ظاهر هیچ؛ فقط head و JSON-LD و دو فایل تازه‌ی XML.
+- آزمون‌ها: اجرای کامل build_seo.py روی همه‌ی ۱۹۹۰ صفحه؛ JSON-LD و هر دو فید XML معتبر؛ مرورگر بی‌سر: فونت preload‌شده همان فایلی است که صفحه مصرف می‌کند، بدون هشدار preload و بدون خطای JS.
+- ریسک و نکته برای بازبین: breadcrumb گزارش‌های تازه از search-index.json اجرای قبلی خوانده می‌شود، پس گزارشی که همین الان منتشر شده در اجرای بعدی Search upkeep (حداکثر چهار ساعت) بخش را می‌گیرد.
+- وضعیت بازبینی: pending
+
+
 ### CL-2026-12-10-LANG — فقط فارسی و انگلیسی؛ هشت زبان دیگر فقط صفحه‌ی اول
 - نوع: seo
 - نقطه‌ی بازگشت: کامیت پیش از این تغییر روی main
