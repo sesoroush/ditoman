@@ -13,6 +13,7 @@ Run from the repo root:  python3 scripts/nav_v2.py
 import base64
 import pathlib
 import re
+import time
 import sys
 import zlib
 
@@ -79,15 +80,15 @@ def header(name, en_page, names):
     iran = link("iran.html", en_page, names)
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
-        f'<a class="hd2-tl{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
+        f'<a class="hd2-tl{" hd2-bourse" if "bourse" in href else ""}{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
         f'<span class="i-fa" lang="fa">{stretched(fa, fa_plain)}</span><span class="i-en" lang="en">{en}</span></a>')
     return (
         '<header class="hd2">\n'
         f'    <nav class="hd2-top" aria-label="بازارها | Markets">'
         f'{top(link("prices.html", en_page, names), SVG_PRICES, "قیمت‌هـای بـــازار", "قیمت‌های بازار", "Market prices", base == "prices.html")}'
         f'{top(link("bourse.html", en_page, names), SVG_BOURSE, "بـــورس", "بورس", "Stock exchange", base == "bourse.html")}</nav>\n'
-        f'    <div class="wrap nav hd2-bar">\n      <div class="hd2-acc"></div>\n      {F.brand_link(home)}\n'
-        f'      <div class="nav-right">{F.MENU_BTN}</div>\n    </div>\n'
+        f'    <div class="wrap nav hd2-bar">\n      <div class="hd2-acc">{F.MENU_BTN}</div>\n      {F.brand_link(home)}\n'
+        f'      <div class="nav-right"></div>\n    </div>\n'
         f'    <nav class="hd2-tabs" aria-label="اصلی | Main">{tab(home, "خانه", "Home", base == "index.html")}'
         f'{tab(iran, "درون ایران", "Inside Iran", base == "iran.html")}</nav>\n'
         f'    {panel(en_page, names)}\n  </header>')
@@ -122,7 +123,7 @@ def unpack(b):
 def restore(s):
     """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
     every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
-    s = prices_restore(s)
+    s = map_restore(desc_restore(h1_restore(foot_restore(prices_restore(s)))))
     m = STASH.search(s)
     if not m or 'class="hd2"' not in s:
         return s
@@ -157,11 +158,165 @@ def apply(s, name, names):
         s = s.replace("</header>", "</header>" + TK_NEW, 1)
     if 'data-nav="2"' not in s:
         s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-nav="2">', s, count=1)
+    s = foot_apply(s, en_page, names)
+    s = h1_apply(s, name, en_page, names)
+    s = desc_apply(s, name)
+    s = map_apply(s, name)
     if name in ("index.html", "index.en.html"):
         s = home_order(s)
     if name in PRICES:
         s = prices_apply(s, en_page)
     return s
+
+
+# ---------- One language per H1 (11 Dec 2026) ----------
+# A page with its own twin (X.html and X.en.html) shows only its language; the other language's half of the main
+# heading is kept in a comment, so restore() hands the language builders the bilingual heading they expect.
+HSTASH = re.compile(r"<!--nav2h:([A-Za-z0-9+/=]*)-->")
+
+
+def h1_apply(s, name, en_page, names):
+    twin = name.replace(".en.html", ".html") if en_page else name.replace(".html", ".en.html")
+    if twin not in names or HSTASH.search(s):
+        return s
+    m = re.search(r"<h1\b[^>]*>(.*?)</h1>", s, re.S)
+    if not m:
+        return s
+    other = "fa" if en_page else "en"
+    body = r'(?:(?!<span\b|</span>).)*'   # text and simple inline tags (em, b), no nested spans
+    sp = re.search(r'<span class="i-%s" lang="%s">%s</span>' % (other, other, body), m.group(1), re.S)
+    mine = "en" if en_page else "fa"
+    keep = re.search(r'<span class="i-%s" lang="%s">%s</span>' % (mine, mine, body), m.group(1), re.S)
+    if not sp or not keep:
+        return s
+    inner = m.group(1).replace(sp.group(0), "<!--nav2h:" + pack(sp.group(0)) + "-->", 1)
+    return s[:m.start(1)] + inner + s[m.end(1):]
+
+
+def h1_restore(s):
+    return HSTASH.sub(lambda m: unpack(m.group(1)), s, count=1)
+
+
+# ---------- Home description (Persian): a fuller snippet for search results, Persian home only (11 Dec 2026) ----------
+DESC = {"index.html": "دیتومان، رسانه‌ی مستقل دانش و تحلیل با ریشه‌ی ایرانی و نگاه جهانی: اخبار اقتصاد و بازار، قیمت دلار و طلا، تالار بورس، فناوری، آموزش و شناخت ایران."}
+DSTASH = re.compile(r"<!--nav2d:([A-Za-z0-9+/=]*)-->")
+DMETA = r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*"\s*/?>'
+
+
+def desc_apply(s, name):
+    if name not in DESC or DSTASH.search(s):
+        return s
+    olds = re.findall(DMETA, s)
+    if not olds:
+        return s
+    for o in olds:
+        s = s.replace(o, re.sub(r'content="[^"]*"', 'content="' + DESC[name] + '"', o), 1)
+    return s.replace("</head>", "<!--nav2d:" + pack("\n".join(olds)) + "--></head>", 1)
+
+
+def desc_restore(s):
+    m = DSTASH.search(s)
+    if not m:
+        return s
+    olds = unpack(m.group(1)).split("\n")
+    s = s.replace(m.group(0), "", 1)
+    news = re.findall(DMETA, s)
+    for n, o in zip(news, olds):
+        s = s.replace(n, o, 1)
+    return s
+
+
+# ---------- Iran Navigator: the province map replaces the placeholder (iran.html, iran.en.html; 11 Dec 2026) ----------
+MSTASH = re.compile(r"<!--nav2m:([A-Za-z0-9+/=]*)-->")
+MAP_RE = re.compile(r'<section class="ng-sec(?: pm)?" id="map">.*?</section>', re.S)
+
+
+def map_apply(s, name):
+    if name not in ("iran.html", "iran.en.html"):
+        return s
+    import iran_provinces
+    m = MAP_RE.search(s)
+    if not m:
+        return s
+    new = iran_provinces.section()
+    if MSTASH.search(s):
+        return s[:m.start()] + new + s[m.end():]
+    return s[:m.start()] + new + "<!--nav2m:" + pack(m.group(0)) + "-->" + s[m.end():]
+
+
+def map_restore(s):
+    m = MSTASH.search(s)
+    if not m:
+        return s
+    old = unpack(m.group(1))
+    s = s.replace(m.group(0), "", 1)
+    return MAP_RE.sub(lambda _: old, s, count=1)
+
+
+# ---------- Footer (Persian and English pages only, final design 11 Dec 2026) ----------
+# Five columns, then one quiet line: copyright and the other editions as plain links (no box). The page's original
+# footer travels with it in a comment, like the header, so restore() gives the language builders the page unchanged.
+FSTASH = re.compile(r"<!--nav1f:([A-Za-z0-9+/=]*)-->")
+EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru", "Русский"), ("pt", "Português"), ("es", "Español"),
+            ("fr", "Français"), ("de", "Deutsch")]
+FCOLS = [
+ (("رسانه", "Media"), [("posts.html", "تازه‌ها", "Latest"), ("markets.html", "اقتصاد و بازار", "Economy & markets"),
+   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("lights-on.html", "چراغ روشن", "Lights On"),
+   ("culture.html", "هنر و فرهنگ", "Arts & culture"), ("health.html", "سلامت و پزشکی", "Health & medicine")]),
+ (("بازار و داده", "Markets & data"), [("prices.html", "قیمت‌های بازار", "Market prices"), ("bourse.html", "تالار بورس", "Stock exchange"),
+   ("calendar.html", "تقویم بازار", "Market calendar"), ("companies.html", "بانک شرکت‌ها", "Company bank"), ("navigator.html", "راهنمای مجوزها", "Licence guide")]),
+ (("دانش", "Knowledge"), [("learn.html", "آموزش", "Learn"), ("books.html", "کتابخانه", "Library"), ("iran.html", "درون ایران", "Inside Iran")]),
+ (("درباره‌ی دیتومان", "About Ditoman"), [("about.html", "درباره‌ی ما", "About us"), ("editorial.html", "خط‌مشی تحریریه", "Editorial policy"),
+   ("photo-credits.html", "منابع تصاویر", "Photo credits"), ("contact.html", "تماس", "Contact"), ("tmn.html", "توکن TMN", "TMN token")]),
+ (("کانال‌ها", "Channels"), [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
+   ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+   ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
+]
+
+
+def footer(en_page, names, logo):
+    t = lambda fa, en: f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en">{en}</span>'
+    cols = []
+    for (hfa, hen), items in FCOLS:
+        a = []
+        for href, fa, en in items:
+            ext = href.startswith("http")
+            a.append(f'<a href="{href if ext else link(href, en_page, names)}"'
+                     f'{" target=\"_blank\" rel=\"noopener noreferrer\"" if ext else ""}>{t(fa, en)}</a>')
+        cols.append(f'<div class="fo-col"><h3>{t(hfa, hen)}</h3>{"".join(a)}</div>')
+    eds = " · ".join(f'<a href="index.{c}.html" hreflang="{c}" lang="{c}">{n}</a>' for c, n in EDITIONS)
+    year = time.gmtime().tm_year
+    return ('<footer class="fo fo2">\n    <div class="fo-in">\n'
+            f'      <div class="fo-top">{logo}<span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>\n'
+            f'      <div class="fo-cols">{"".join(cols)}</div>\n'
+            f'      <div class="fo-base2"><p class="fo-copy">{t(f"© ۲۰۲۲–{F.fa_num(str(year))} دیتومان", f"© 2022–{year} Ditoman")}</p>'
+            f'<p class="fo-eds"><span class="fo-eds-h">{t("نسخه‌های دیگر:", "Other editions:")}</span> {eds}</p></div>\n'
+            '    </div>\n  </footer>')
+
+
+def foot_apply(s, en_page, names):
+    if 'class="fo fo2"' in s:
+        old = None
+    else:
+        m = re.search(r'<footer class="fo">.*?</footer>', s, re.S)
+        if not m:
+            return s
+        old = m.group(0)
+    src = unpack(FSTASH.search(s).group(1)) if old is None else old
+    lg = re.search(r'<a class="fo-logo".*?</a>', src, re.S)
+    new = footer(en_page, names, lg.group(0) if lg else "")
+    if old is None:
+        return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: new, s, count=1, flags=re.S)
+    return s.replace(old, new + "<!--nav1f:" + pack(old) + "-->", 1)
+
+
+def foot_restore(s):
+    m = FSTASH.search(s)
+    if not m or 'class="fo fo2"' not in s:
+        return s
+    old = unpack(m.group(1))
+    s = s.replace(m.group(0), "", 1)
+    return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: old, s, count=1, flags=re.S)
 
 
 # ---------- Market prices page (prices.html, prices.en.html): eight category tiles, comparison first, purchase-date tool ----------
@@ -421,20 +576,22 @@ header.hd2 .hd2-top { display: flex; background: #1f2427; height: 40px; }
 header.hd2 .hd2-tl { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff !important; font-weight: 800; font-size: 15px; position: relative; text-decoration: none; }
 header.hd2 .hd2-tl + .hd2-tl { border-inline-start: 1px solid #3d4448; }
 header.hd2 .hd2-tl .hd2-i { width: 17px; height: 17px; flex: none; }
-header.hd2 .hd2-tl:first-child .hd2-i { color: #FFD000; }
-header.hd2 .hd2-tl:last-child .hd2-i { color: #57D9C7; }
+header.hd2 .hd2-tl .hd2-i { color: #FFD000; }
+header.hd2 .hd2-tl.hd2-bourse .hd2-i { color: #57D9C7; }
+header.hd2 .hd2-tl.hd2-bourse { color: #FFD000 !important; }
 header.hd2 .hd2-tl.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 18%; height: 3px; background: #FFD000; }
 header.hd2 .hd2-tl:hover, header.hd2 .hd2-tl:focus-visible { color: #FFD000 !important; }
 header.hd2 .hd2-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 62px !important; gap: 8px; }
 header.hd2 .hd2-bar .brand { justify-self: center; }
 header.hd2 .hd2-bar .nav-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
-header.hd2 .hd2-acc { justify-self: start; }
+header.hd2 .hd2-acc { justify-self: start; display: flex; align-items: center; }
+/* search at the far end, the language globe just inside it (final design, 11 Dec 2026) */
+header.hd2 .nav-right .lang-wrap { order: 1; } header.hd2 .nav-right .search-btn { order: 2; }
 header.hd2 .hd2-tabs { display: flex; background: #FBF6EF; height: 46px; border-bottom: 1px solid #E2D5C5; }
 header.hd2 .hd2-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #5C5248 !important; position: relative; text-decoration: none; }
 header.hd2 .hd2-tabs a.active { color: #090909 !important; }
-header.hd2 .hd2-tabs a.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 22%; height: 4px; background: #FFD000; }
+header.hd2 .hd2-tabs a.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 4px; background: #FFD000; }
 header.hd2 .hd2-tabs a:focus-visible, header.hd2 .hd2-tl:focus-visible { outline: 2px solid #FFD000; outline-offset: -4px; }
-@media (min-width: 900px) { header.hd2 .hd2-tabs a { flex: 0 0 220px; } header.hd2 .hd2-tabs { justify-content: center; gap: 24px; } }
 /* the menu: a side drawer at the far end of the bar (left in Persian, right in English) */
 header.hd2 .menu-panel.mp { position: fixed !important; top: 0 !important; bottom: 0 !important; inset-inline-end: 0 !important; inset-inline-start: auto !important;
   width: min(400px, 88vw) !important; height: 100% !important; overflow-y: auto; overscroll-behavior: contain; z-index: 120 !important;
@@ -464,22 +621,31 @@ body[data-nav="2"][data-fp="o"] .fp > .fp-banner { margin-top: 26px; }
   header.hd2 .hd2-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 8px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; }
   body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 150px !important; max-width: 150px !important; height: auto !important; }
   header.hd2 .hd2-bar .nav-right { gap: 3px; }
-  header.hd2 .hd2-bar .nav-right > * { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; border-radius: 50% !important; }
+  header.hd2 .hd2-bar .nav-right > *, header.hd2 .hd2-bar .nav-right .lang-btn { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; border-radius: 50% !important; }
   header.hd2 .hd2-bar .menu-word, header.hd2 .hd2-bar .sb-word { display: none !important; }
+  body[data-nav="2"]:not(#_) header.hd2 .hd2-acc .menu-btn { width: 40px !important; min-width: 40px !important; height: 40px !important; padding: 0 !important; border-color: transparent !important; background: none !important; justify-content: center; }
 }
 @media (max-width: 400px) {
   body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 132px !important; max-width: 132px !important; }
 }
 @media (max-width: 360px) {
   body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 96px !important; max-width: 96px !important; }
-  header.hd2 .hd2-bar .nav-right > * { width: 30px !important; min-width: 30px !important; height: 30px !important; }
+  header.hd2 .hd2-bar .nav-right > *, header.hd2 .hd2-bar .nav-right .lang-btn { width: 30px !important; min-width: 30px !important; height: 30px !important; }
   header.hd2 .hd2-bar { padding-inline: 4px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; gap: 2px; }
-  header.hd2 .hd2-bar .nav-right { gap: 1px; }
+  header.hd2 .hd2-bar .nav-right { gap: 4px; }
 }
 @media (min-width: 900px) { header.hd2 .search-btn { width: auto !important; padding: 0 16px !important; } header.hd2 .search-btn .sb-word { display: inline !important; } }
 /* search: kind of each result, the row chosen with the arrow keys */
 body[data-nav="2"] .sx .sx-kind { display: inline-block; margin-inline-end: 6px; padding: 0 6px; border-radius: 4px; background: #FFD000; color: #090909; font-size: 0.7rem; font-weight: 800; line-height: 1.6; }
 body[data-nav="2"] .sx .sx-list a.is-act { outline: 2px solid #FFD000; outline-offset: -2px; background: rgba(255, 208, 0, 0.08); }
+/* footer: five columns and one quiet closing line (no editions box) */
+body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+body[data-nav="2"] .fo2 .fo-base2 { border-top: 1px solid rgba(255,255,255,0.14); padding: 16px 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; font-size: 0.82rem; color: #8b837a; }
+body[data-nav="2"] .fo2 .fo-base2 p { margin: 0; line-height: 1.9; }
+body[data-nav="2"] .fo2 .fo-eds a { color: #c9c3bb !important; text-decoration: none; white-space: nowrap; }
+body[data-nav="2"] .fo2 .fo-eds a:hover, body[data-nav="2"] .fo2 .fo-eds a:focus-visible { color: #FFD000 !important; }
+body[data-nav="2"] .fo2 .fo-eds-h { margin-inline-end: 4px; }
+@media (max-width: 900px) { body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-nav="2"] .fo2 .fo-base2 { flex-direction: column; align-items: flex-start; } }
 /* nav-v2:end */
 """
 
