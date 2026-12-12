@@ -60,7 +60,7 @@ def ink(color):
 
 MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
         ("automotive.html", "خودرو", "Cars", "auto"),
-        ("housing.html", "مسکن و ساختمان", "Housing & building", "housing"),
+        ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing", "housing"),
         ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
         ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
         ("guides.html", "راهنماها", "Guides", "guides")]
@@ -1001,7 +1001,7 @@ def footer_o(show_editions=False):
     ext = lambda h, fa, en: f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>'
     cols = [
         (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
-                              link("automotive.html", "خودرو", "Cars"), link("housing.html", "مسکن و ساختمان", "Housing & building"),
+                              link("automotive.html", "خودرو", "Cars"), link("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing"),
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
                               link("culture.html", "هنر و فرهنگ", "Arts & culture"), link("health.html", "سلامت و پزشکی", "Health & medicine")]),
         (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn")] + ([link("guides.html", "راهنماها", "Guides")] if GUIDES_PUBLIC else []) + [link("books.html", "کتابخانه", "Library"),
@@ -1678,41 +1678,51 @@ def automotive(items):
 # ---------- housing, building and architecture (12 Dec 2026, manager's request) ----------
 # The home is most Iranian families' main asset and their hedge against inflation; building pulls in dozens of
 # industries; architecture shapes the cities people live in. Only pages the site already has; it grows with reports.
-HOUSING_CATS = [
-    ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
-     "خانه هم سرپناه است و هم بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
-     "A home is both shelter and most families' largest asset: prices, rent, mortgages and property measured against inflation",
-     ["uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
-      "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
-     [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
-      ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
+HOUSING_CATS = [   # in the order a building lives: designed, built as a landmark or a project, built by an industry, lived in
+    ("architecture", "معماری و طراحی", "Architecture and design",
+     "بُعد هنری ساختمان: معماران، سبک‌ها و معماری ایرانی؛ از تخت جمشید تا بناهای امروز. طرحی که بعد ساخته می‌شود و شهر را شکل می‌دهد",
+     "The art of building: architects, styles and Iranian architecture, from Persepolis to today. The design that is then built and shapes the city",
+     ["oldest-cities.html"],
+     [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites"),
+      ("artwork-w305-persepolis-apadana-reliefs.html", "پلکان آپادانا، تخت جمشید", "The Apadana staircase, Persepolis"),
+      ("artist-a127-zaha-hadid.html", "زاها حدید", "Zaha Hadid"), ("artist-a130-tadao-ando.html", "تادائو آندو", "Tadao Ando"),
+      ("artist-a128-norman-foster.html", "نورمن فاستر", "Norman Foster"), ("artist-a142-alvaro-siza.html", "آلوارو سیزا", "Álvaro Siza")]),
+    ("projects", "بناها و پروژه‌ها", "Buildings and projects",
+     "ساختمان‌های شاخص و یونیک، و پروژه‌های مسکونی و تجاری، از برج و مرکز خرید تا بنایی که نماد یک شهر شد: چه کسی طراحی کرد، چه کسی ساخت و چه اثری گذاشت",
+     "Landmark and one-of-a-kind buildings, and residential and commercial projects, from towers and shopping centres to buildings that became a city's symbol: who designed them, who built them and what they changed",
+     [],
+     [("iran-mall-tehran.html", "ایران‌مال، تهران", "Iran Mall, Tehran"), ("bolour-tower-tabriz.html", "برج بلور تبریز", "Bolour Tower, Tabriz"),
+      ("armitaj-golshan-mashhad.html", "برج آرمیتاژ گلشن، مشهد", "Armitaj Golshan Tower, Mashhad"),
+      ("arg-e-tajrish-mall-tehran.html", "مرکز خرید ارگ تجریش", "Arg-e Tajrish shopping centre"),
+      ("artwork-w289-church-of-the-light.html", "کلیسای نور، اوساکا", "Church of the Light, Osaka"),
+      ("artwork-w287-reichstag-dome.html", "گنبد رایشستاگ، برلین", "Reichstag dome, Berlin"),
+      ("artwork-w282-london-aquatics-centre.html", "مرکز ورزش‌های آبی لندن", "London Aquatics Centre"),
+      ("markets-atlas.html", "اطلس بازارها و مراکز خرید", "Atlas of markets and shopping centres")]),
     ("build", "ساخت‌وساز و صنعت ساختمان", "Construction and the building industry",
      "از پی تا نما: سازندگان، مصالح، فولاد و سیمان، و صنعتی که ده‌ها صنعت دیگر را با خود می‌کشد",
      "From foundations to facades: builders, materials, steel and cement, and an industry that pulls dozens of others with it",
      ["iran-built.html"],
      [("iran-industry.html", "صنعت ایران و شرکت‌های بورسی", "Iran's industry and listed companies"),
       ("mobarakeh-steel.html", "فولاد مبارکه", "Mobarakeh Steel"), ("companies.html", "بانک شرکت‌ها", "Company bank")]),
-    ("architecture", "معماری و شهر", "Architecture and the city",
-     "بناهایی که ماندند، معماران امروز و شهرهایی که هزاران سال زنده مانده‌اند",
-     "Buildings that lasted, today's architects, and cities that have lived for thousands of years",
-     ["oldest-cities.html"],
-     [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites"),
-      ("artwork-w305-persepolis-apadana-reliefs.html", "پلکان آپادانا، تخت جمشید", "The Apadana staircase, Persepolis"),
-      ("artist-a127-zaha-hadid.html", "زاها حدید", "Zaha Hadid"), ("artist-a130-tadao-ando.html", "تادائو آندو", "Tadao Ando"),
-      ("artist-a128-norman-foster.html", "نورمن فاستر", "Norman Foster"), ("artist-a142-alvaro-siza.html", "آلوارو سیزا", "Álvaro Siza"),
-      ("artwork-w289-church-of-the-light.html", "کلیسای نور", "Church of the Light"), ("artwork-w287-reichstag-dome.html", "گنبد رایشستاگ", "Reichstag dome")]),
+    ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
+     "جایی که ساختمان خانه می‌شود: سرپناه و بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
+     "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
+     ["uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
+      "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
+     [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
+      ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
 ]
 
 
 def housing(items):
-    """The housing hub: the market and the household, construction, and architecture, with an honest note on what is not open yet."""
+    """The architecture, building and housing hub, in the order a building lives, with an honest note on what is not open yet."""
     by = {x["u"]: x for x in items}
     cats = ""
     for key, fa, en, dfa, den, slugs, links in HOUSING_CATS:
         mine = [by[u] for u in slugs if u in by]
-        inner = (f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>' if mine else
-                 f'<p class="au-note">{t("هنوز گزارشی در این دسته منتشر نشده است.", "No report is published in this category yet.")}</p>')
         extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links if (ROOT / h).exists())
+        inner = (f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>' if mine else "" if extra else
+                 f'<p class="au-note">{t("هنوز گزارشی در این دسته منتشر نشده است.", "No report is published in this category yet.")}</p>')
         extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
         cats += f"""
     <section class="fp-sec au-cat" id="{key}">
@@ -1732,19 +1742,21 @@ def housing(items):
     plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
     body = f"""
     <section class="hub-hero" style="--dk:#3E7CB1">
-      <h1>{t("مسکن، ساختمان و معماری", "Housing, building and architecture")}</h1>
+      <h1>{t("معماری، ساختمان و مسکن", "Architecture, building and housing")}</h1>
+      <p>{t("هر ساختمان یک مسیر را طی می‌کند: طراحی می‌شود، ساخته می‌شود و در آن زندگی یا کار می‌کنیم. این بخش همین مسیر را دنبال می‌کند؛ از هنر معماری و بناهای شاخص، تا صنعت ساختمان و پروژه‌های مسکونی و تجاری، تا خانه‌ای که بخش بزرگی از زندگی و دارایی ما در آن است.",
+            "Every building follows one path: it is designed, it is built, and we live or work in it. This section follows that path, from the art of architecture and landmark buildings, through the building industry and residential and commercial projects, to the home that holds much of our lives and savings.")}</p>
       <p>{t("برای بیشتر خانواده‌های ایرانی خانه فقط سرپناه نیست؛ بزرگ‌ترین دارایی و پناهگاه پس‌انداز در برابر تورم است. اجاره، وام، خرید و فروش و حتی محله‌ای که در آن زندگی می‌کنیم، بخش بزرگی از تصمیم‌های اقتصادی هر خانواده را می‌سازد.",
             "For most Iranian families a home is more than shelter: it is their largest asset and the place savings go to escape inflation. Rent, mortgages, buying and selling, even the neighbourhood we live in, shape much of every household's economic life.")}</p>
-      <p>{t("ساخت‌وساز هم یکی از بزرگ‌ترین بخش‌های اقتصاد است و ده‌ها صنعت، از فولاد و سیمان تا کاشی و لوازم خانگی، را با خود حرکت می‌دهد. در این بخش بازار مسکن، صنعت ساختمان و معماری را کنار هم می‌بینیم؛ هر عدد با منبع و تاریخ.",
-            "Construction is also one of the largest parts of the economy, and it moves dozens of industries with it, from steel and cement to tiles and home appliances. Here we look at the housing market, the building industry and architecture side by side, every figure with its source and date.")}</p>
+      <p>{t("ساخت‌وساز هم یکی از بزرگ‌ترین بخش‌های اقتصاد است و ده‌ها صنعت، از فولاد و سیمان تا کاشی و لوازم خانگی، را با خود حرکت می‌دهد. هر عدد با منبع و تاریخ می‌آید.",
+            "Construction is also one of the largest parts of the economy, and it moves dozens of industries with it, from steel and cement to tiles and home appliances. Every figure comes with its source and date.")}</p>
     </section>{cats}
     <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
       <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد. دیتومان قیمت ملک را از آگهی‌ها به‌عنوان قیمت معامله منتشر نمی‌کند.",
                            "Each section opens only once its official or licensed data source, date and method are settled. Ditoman does not publish listing prices as transaction prices.")}</p>
       <ul>{plan_html}</ul></section>"""
-    return shell("housing.html", "مسکن، ساختمان و معماری | دیتومان", "Housing, building and architecture | Ditoman",
-                 "مسکن، ساختمان و معماری در دیتومان: بازار مسکن و اقتصاد خانه، صنعت ساختمان و معماری و شهر، با منبع و تاریخ.", body, active="housing",
-                 desc_en="Housing, building and architecture on Ditoman: the housing market and the household, the building industry, and architecture and the city, with sources and dates.")
+    return shell("housing.html", "معماری، ساختمان و مسکن | دیتومان", "Architecture, building and housing | Ditoman",
+                 "معماری، ساختمان و مسکن در دیتومان: هنر معماری، بناها و پروژه‌های مسکونی و تجاری، صنعت ساختمان و بازار مسکن، با منبع و تاریخ.", body, active="housing",
+                 desc_en="Architecture, building and housing on Ditoman: the art of architecture, landmark, residential and commercial buildings, the building industry and the housing market, with sources and dates.")
 
 
 # ---------- small topic hubs (3 Dec 2026): only reports and pages the site already has; they grow as reports are added ----------
@@ -1956,7 +1968,7 @@ def main():
     pages["automotive.html"] = automotive(items)
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
     pages["housing.html"] = housing(items)
-    en_titles["housing.html"] = "Housing, building and architecture | Ditoman"
+    en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
     import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
     pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
                                  "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",

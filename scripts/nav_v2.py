@@ -261,7 +261,7 @@ EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru
             ("fr", "Français"), ("de", "Deutsch")]
 FCOLS = [
  (("رسانه", "Media"), [("posts.html", "تازه‌ها", "Latest"), ("markets.html", "اقتصاد و بازار", "Economy & markets"),
-   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("housing.html", "مسکن و ساختمان", "Housing & building"), ("lights-on.html", "چراغ روشن", "Lights On"),
+   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing"), ("lights-on.html", "چراغ روشن", "Lights On"),
    ("culture.html", "هنر و فرهنگ", "Arts & culture"), ("health.html", "سلامت و پزشکی", "Health & medicine")]),
  (("بازار و داده", "Markets & data"), [("prices.html", "قیمت‌های بازار", "Market prices"), ("bourse.html", "تالار بورس", "Stock exchange"),
    ("calendar.html", "تقویم بازار", "Market calendar"), ("companies.html", "بانک شرکت‌ها", "Company bank"), ("navigator.html", "راهنمای مجوزها", "Licence guide")]),
