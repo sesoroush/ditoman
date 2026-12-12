@@ -417,12 +417,19 @@ body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-
 .pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
 @media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* TMN: black and turquoise */
-.fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
+.fp-sec.fo-tmn { display: block; background: #090909; color: #fff; border-radius: 6px; padding: 28px 30px; border-inline-start: 5px solid #57D9C7; }
+.tm-top { display: flex; align-items: center; gap: 12px; } .tm-since { color: #8b837a; font-size: 0.8rem; border: 1px solid #3a3631; border-radius: 999px; padding: 1px 10px; }
 .fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
-.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; } .fo-tmn p { color: #c9c2ba; }
-.fo-tmn-a { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .fo-tmn-a a { display: inline-block; }
-.fo-tmn-a a { border: 1px solid #57D9C7; color: #57D9C7 !important; padding: 9px 18px; border-radius: 3px; font-weight: 700; }
-.fo-tmn-a a:hover { background: #57D9C7; color: #090909 !important; }
+.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 8px 0 6px; } .fo-tmn p { color: #c9c2ba; }
+.fo-tmn .tm-lead { color: #ddd6ce; line-height: 2; max-width: 68ch; margin: 0 0 14px; font-size: 0.98rem; }
+.tm-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 22px; }
+.tm-facts li { border: 1px solid rgba(87,217,199,0.35); color: #bdeee6; border-radius: 999px; padding: 3px 12px; font-size: 0.8rem; line-height: 1.7; }
+.tm-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .tm-wp { display: contents; }
+.tm-act { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid rgba(87,217,199,0.5); border-radius: 4px; text-decoration: none !important; transition: background 0.15s; }
+.tm-act b { color: #57D9C7; font-size: 1.02rem; font-weight: 800; } .tm-act > span { color: #c9c2ba; font-size: 0.84rem; line-height: 1.8; }
+.tm-act:hover { background: rgba(87,217,199,0.1); }
+.tm-main { background: #57D9C7; border-color: #57D9C7; } .tm-main b { color: #090909; } .tm-main > span { color: #10403a; } .tm-main:hover { background: #7be4d5; }
+.fo-tmn .tm-note { color: #8b837a; font-size: 0.78rem; margin: 14px 0 0; }
 /* footer */
 footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
 footer.fo::before { display: none; }
@@ -469,7 +476,7 @@ html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-
   body[data-fp="o"] .fp-num:nth-child(3) { border-inline-start: 0; } body[data-fp="o"] .fp-num:nth-child(n+3) { border-top: 1px solid var(--line); }
   body[data-fp="o"] .fp-desk, body[data-fp="o"] .fp-nav { padding: 18px 16px; }
   .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fo-tmn { padding: 20px 18px; }
+  .fo-tmn { padding: 22px 18px; } .tm-acts { grid-template-columns: minmax(0, 1fr); } .fo-tmn h2 { font-size: 1.3rem; }
 }
 @media (max-width: 380px) {
   body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-size: 1.1rem; letter-spacing: 0.12em; }
@@ -872,11 +879,14 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
       </div>
     </section>
     <section class="fp-sec fo-tmn" id="tmn">
-      <div><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span>
-      <h2><span class="i-fa" lang="fa">توکن TMN و وایت‌پیپر</span><span class="i-en" lang="en">The TMN token and the whitepaper</span></h2>
-      <p><span class="i-fa" lang="fa">قرارداد، واقعیت‌ها و افشای صادقانه</span><span class="i-en" lang="en">Contract, facts and honest disclosure</span></p></div>
-      <div class="fo-tmn-a"><a href="tmn.html"><span class="i-fa" lang="fa">صفحه‌ی TMN</span><span class="i-en" lang="en">TMN page</span></a>
-      <span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div>
+      <div class="tm-top"><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span><span class="tm-since"><span class="i-fa" lang="fa">از ۲۰۲۲</span><span class="i-en" lang="en">Since 2022</span></span></div>
+      <h2><span class="i-fa" lang="fa">توکن جامعه‌ی دیتومان</span><span class="i-en" lang="en">The Ditoman community token</span></h2>
+      <p class="tm-lead"><span class="i-fa" lang="fa">دیتومان یک رسانه است و TMN توکن جامعه‌ی آن. این توکن از سال ۲۰۲۲ روی شبکه‌ی BNB Smart Chain ساخته شده و قرار است ابزار مشارکت خواننده‌ها در این رسانه باشد: پاداش برای یادگیری، قدردانی از کسانی که به دیتومان کمک می‌کنند و دسترسی به بخش‌هایی از جامعه. هرچه جامعه‌ی دیتومان بزرگ‌تر و فعال‌تر شود، TMN هم کاربرد بیشتری پیدا می‌کند.</span><span class="i-en" lang="en">Ditoman is a publication, and TMN is its community token. It has existed on BNB Smart Chain since 2022 and is meant to be how readers take part in the publication: rewards for learning, credit for people who help Ditoman, and access to parts of the community. The larger and more active the Ditoman community becomes, the more TMN is used for.</span></p>
+      <ul class="tm-facts"><li><span class="i-fa" lang="fa">ساخته‌شده در ۲۰۲۲</span><span class="i-en" lang="en">Created in 2022</span></li><li translate="no"><!--i18n:keep-->BNB Smart Chain · BEP-20<!--/i18n:keep--></li><li><span class="i-fa" lang="fa">مالکیت کنار گذاشته شده، ضرب جدید ممکن نیست</span><span class="i-en" lang="en">Ownership renounced, no new minting</span></li><li><span class="i-fa" lang="fa">حدود ۲۰٪ عرضه از گردش خارج شده</span><span class="i-en" lang="en">About 20% of supply removed</span></li></ul>
+      <div class="tm-acts"><a class="tm-act tm-main" href="learn-earn.html"><b><span class="i-fa" lang="fa">طرح پاداش آموزش</span><span class="i-en" lang="en">Learning rewards</span></b><span><span class="i-fa" lang="fa">ده درس بخوان، در آزمون قبول شو و ۵۰۰٬۰۰۰ TMN پاداش بگیر</span><span class="i-en" lang="en">Read ten lessons, pass the test and receive 500,000 TMN</span></span></a>
+      <a class="tm-act" href="tmn.html"><b><span class="i-fa" lang="fa">صفحه‌ی TMN</span><span class="i-en" lang="en">The TMN page</span></b><span><span class="i-fa" lang="fa">قرارداد، تاریخچه، نقشه‌ی راه و افشای کامل</span><span class="i-en" lang="en">Contract, history, roadmap and full disclosure</span></span></a>
+      <span class="tm-wp"><a class="tm-act i-fa" lang="fa" href="whitepaper-v5-fa.pdf"><b>وایت‌پیپر</b><span>منطق و مسیر پروژه، به فارسی (PDF)</span></a><a class="tm-act i-en" lang="en" href="whitepaper-v5.pdf"><b>Whitepaper</b><span>The project’s reasoning and direction (PDF)</span></a></span></div>
+      <p class="tm-note"><span class="i-fa" lang="fa">TMN ابزار مشارکت است، نه وعده‌ی سود یا توصیه‌ی خرید.</span><span class="i-en" lang="en">TMN is a way to take part, not a promise of profit or advice to buy.</span></p>
     </section>
   </main>
 
