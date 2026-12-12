@@ -1022,6 +1022,8 @@ html[data-lang="en"] .home-hero .hero-inner::after { left: auto; right: -150px; 
 html[dir="rtl"] .feat-older svg { transform: scaleX(-1); }
 html:not([dir="rtl"]) .feat-newer svg { transform: scaleX(-1); }
 .feat-dots { display: flex; align-items: center; gap: 7px; }
+/* very narrow phones (320px): the two buttons and the dots no longer fit in one row, so the dots give way */
+@media (max-width: 360px) { .feat-dots { display: none; } .feat-nav { gap: 8px; } .feat-btn { flex: 1 1 0; justify-content: center; padding: 0 10px; } }
 .feat-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(242, 240, 233, 0.28); cursor: pointer; transition: width var(--ease), background var(--ease); }
 .feat-dots button.on { width: 26px; background: var(--yellow); }
 @media (max-width: 860px) {
