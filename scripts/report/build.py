@@ -254,6 +254,23 @@ def write_thumb(png):
     im.thumbnail((360, 640))
     im.save(th, "JPEG", quality=82, optimize=True)
 
+
+def write_story(png):
+    """market/stories/DATE.png: the whole card scaled to fit a 1080x1920 Instagram story (12 Dec 2026).
+    Instagram crops anything taller than 9:16, which cut off the household basket."""
+    from PIL import Image
+    im = Image.open(png).convert("RGB")
+    W, H, top, bottom = 1080, 1920, 200, 210   # keep clear of Instagram's name bar and reply bar
+    s = min((W - 60) / im.width, (H - top - bottom) / im.height, 1.0)
+    card = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    bg = Image.new("RGB", (W, H), im.getpixel((2, 2)))
+    bg.paste(card, ((W - card.width) // 2, top + (H - top - bottom - card.height) // 2))
+    out = ROOT / "market" / "stories" / f"{png.stem}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bg.save(out, optimize=True)
+    return out
+
+
 def write_index():
     """market/reports/index.json: one entry per published report, newest first."""
     rep = ROOT / "market" / "reports"
@@ -305,5 +322,6 @@ if __name__ == "__main__":
     hist.parent.mkdir(parents=True, exist_ok=True)
     hist.write_text(json.dumps(L, ensure_ascii=False, indent=2), encoding="utf-8")
     write_thumb(out)
+    write_story(out)
     write_index()
     print(out)
