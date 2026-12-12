@@ -983,8 +983,10 @@ def tmn_band():
     <section class="fp-sec fo-tmn" id="tmn">
       <div class="tm-top"><span class="fp-kicker">{t("داستان دیتومان", "The Ditoman story")}</span><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span></div>
       <h2>{t("همه‌چیز از یک توکن شروع شد", "It all started with a token")}</h2>
-      <p class="tm-lead">{t("ایده‌ی دیتومان در سال ۲۰۲۲ با توکن TMN شروع شد. سه سال بعد، بی‌سروصدا، صرف این شد که روشن شود دیتومان واقعاً باید چه باشد؛ نتیجه، همین رسانه است. امروز TMN توکن جامعه‌ی دیتومان است: پاداش برای یادگیری، قدردانی از کسانی که به رسانه کمک می‌کنند و دسترسی به بخش‌هایی از جامعه. هرچه جامعه‌ی دیتومان بزرگ‌تر و فعال‌تر شود، TMN هم کاربرد بیشتری پیدا می‌کند.", "The idea of Ditoman began in 2022 with the TMN token. The next three years were spent, quietly, working out what Ditoman should really be; this publication is the result. Today TMN is the Ditoman community token: rewards for learning, credit for people who help the publication, and access to parts of the community. The larger and more active the Ditoman community becomes, the more TMN is used for.")}</p>
-      <ol class="tm-tl">{tl}</ol>
+      <p class="tm-lead">{t("ایده‌ی دیتومان در سال ۲۰۲۲ با توکن TMN شروع شد. امروز TMN توکن جامعه‌ی این رسانه است و هرچه جامعه‌ی دیتومان بزرگ‌تر شود، کاربرد بیشتری پیدا می‌کند.", "The idea of Ditoman began in 2022 with the TMN token. Today TMN is the community token of this publication, and the larger the Ditoman community grows, the more it is used for.")}</p>
+      <details class="tm-more"><summary><span class="tm-open">{t("داستان کامل را بخوان", "Read the full story")}</span><span class="tm-close">{t("بستن داستان", "Close the story")}</span></summary>
+      <div class="tm-story"><p>{t("سه سال بعد از ساخت توکن، بی‌سروصدا و بدون تبلیغ یا فروش توکن، صرف این شد که روشن شود دیتومان واقعاً باید چه باشد؛ نتیجه، همین رسانه است. حالا TMN ابزار مشارکت خواننده‌هاست: پاداش برای یادگیری، قدردانی از کسانی که به رسانه کمک می‌کنند و دسترسی به بخش‌هایی از جامعه.", "The three years after the token was created were spent quietly, with no promotion and no token sale, working out what Ditoman should really be; this publication is the result. Now TMN is how readers take part: rewards for learning, credit for people who help the publication, and access to parts of the community.")}</p>
+      <ol class="tm-tl">{tl}</ol></div></details>
       <div class="tm-acts"><a class="tm-act tm-main" href="learn-earn.html"><b>{t("طرح پاداش آموزش", "Learning rewards")}</b><span>{t("ده درس بخوان، در آزمون قبول شو و ۵۰۰٬۰۰۰ TMN پاداش بگیر", "Read ten lessons, pass the test and receive 500,000 TMN")}</span></a>
       <a class="tm-act" href="tmn.html"><b>{t("صفحه‌ی TMN", "The TMN page")}</b><span>{t("قرارداد، تاریخچه، نقشه‌ی راه و افشای کامل", "Contract, history, roadmap and full disclosure")}</span></a>
       {wp}</div>
@@ -1233,6 +1235,15 @@ body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-
 #tmn .tm-act:hover { border-color: #57D9C7; background: #f4fbfa; }
 #tmn .tm-main { background: #090909; border-color: #090909; } #tmn .tm-main b { color: #57D9C7; } #tmn .tm-main > span { color: #d9d2ca; } #tmn .tm-main:hover { background: #1c1c1c; border-color: #1c1c1c; }
 #tmn .tm-note { color: #8b7f73; font-size: 0.78rem; margin: 14px 0 0; }
+#tmn .tm-lead { margin-bottom: 10px; }
+#tmn .tm-more { margin: 0 0 20px; }
+#tmn .tm-more > summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; color: #192B78; font-weight: 700; font-size: 0.92rem; padding: 2px 0; border-bottom: 1px solid currentColor; }
+#tmn .tm-more > summary::-webkit-details-marker { display: none; }
+#tmn .tm-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+#tmn .tm-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+#tmn .tm-more > summary:hover { color: #0B8F88; } #tmn .tm-more .tm-close { display: none; } #tmn .tm-more[open] .tm-open { display: none; } #tmn .tm-more[open] .tm-close { display: inline; }
+#tmn .tm-story { padding-top: 16px; animation: tm-in 0.3s ease; } #tmn .tm-story p { color: #3b332c; line-height: 2; margin: 0 0 20px; max-width: 80ch; } #tmn .tm-story .tm-tl { margin-bottom: 4px; }
+@keyframes tm-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 /* footer */
 footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
 footer.fo::before { display: none; }
