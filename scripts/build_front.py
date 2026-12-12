@@ -436,7 +436,7 @@ def tools():
 def latest(items):
     cards = "".join(card(x, "slide") for x in items[:10])   # the caller leaves out what the lead already shows
     return f"""
-    <section class="fp-sec" id="latest">
+    <section class="fp-sec dm-sec" id="latest">
       {head("تازه‌ها", "Latest", "posts.html")}
       <div class="fp-swipe" data-swipe>
         <button class="fp-arrow fp-prev" type="button" aria-label="Previous"></button>
@@ -496,7 +496,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     </section>"""
     if layout == "feature":    # one wide story across the page, then four small cards
         return f"""
-    <section class="fp-sec fp-l-feature" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-l-feature dm-sec" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <a class="fp-wide" href="{esc(first['u'])}">
         <span class="fp-wide-img">{cover(first)}</span>
@@ -560,7 +560,7 @@ def learn_library(items):
                 f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
                 f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
     return f"""
-    <section class="fp-sec fp-learn" id="learn">
+    <section class="fp-sec fp-learn dm-sec" id="learn">
       {head("یادگیری امروز", "Today's learning")}
       <div class="fp-duos">
         {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
@@ -1621,7 +1621,7 @@ def automotive(items):
         extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links)
         extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
         cats += f"""
-    <section class="fp-sec au-cat" id="{key}">
+    <section class="fp-sec au-cat dm-sec" id="{key}">
       <div class="fp-head"><h2>{t(fa, en)}</h2></div>
       <p class="au-note">{t(dfa, den)}</p>
       {inner}{extra}
@@ -1653,11 +1653,11 @@ def automotive(items):
       <p>{t("در زندگی روزمره، خودرو هم وسیلهٔ رفت‌وآمد است، هم بخشی از دارایی خانواده و گاهی ابزار کار. هزینهٔ تعمیر یک تاکسی می‌تواند درآمد راننده و دسترسی مسافر به حمل‌ونقل را تغییر دهد. از همین زاویه به فرهنگ خرید و فروش و اثر تصمیم‌های خانوادگی بر بازار می‌پردازیم. قیمت‌های به‌روز را هرجا دادهٔ معتبر داشته باشیم، با منبع و تاریخ منتشر می‌کنیم.",
             "A car can get a family around, hold part of its savings or help someone earn a living. The cost of repairing a taxi can affect both a driver’s income and passengers’ access to transport. We look at how people buy and sell cars and how household decisions shape the market. When reliable current prices are available, we publish them with the source and date.")}</p>
     </section>{cats}
-    <section class="fp-sec au-rules au-plan"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
+    <section class="fp-sec au-rules au-plan dm-sec" id="rules"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
       <p class="au-note">{t("هر مورد با تاریخ می‌آید، و روشن می‌کنیم که نقل‌قول مقام است یا متن مصوبه. متن رسمی فارسی ملاک است.",
                            "Each item carries its date, and we say whether it is an official's statement or the text of a resolution. The official Persian text governs.")}</p>
       <ul>{rules_html}</ul></section>
-    <section class="fp-sec au-rules"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
+    <section class="fp-sec au-rules dm-sec" id="market"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
       <p class="au-note">{t("دیتومان جدول قیمت روزانه منتشر نمی‌کند، چون منبع داده‌ی رسمی یا دارای مجوز برای قیمت لحظه‌ای ندارد. به‌جایش توضیح می‌دهد بازار چرا حرکت می‌کند.",
                            "Ditoman does not publish a daily price table, because it has no official or licensed source for live prices. It explains why the market moves instead.")}</p>
       <div class="au-links">
@@ -1666,7 +1666,7 @@ def automotive(items):
         <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
           <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
       </div></section>
-    <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
+    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
       <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد.",
                            "Each section opens only once its official or licensed data source, date and method are settled.")}</p>
       <ul>{plan_html}</ul></section>"""
@@ -1714,22 +1714,60 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
 ]
 
 
+def dm_lead(x):
+    """A lead item: its picture beside the title and the first line of the report (section-divider brief, 12 Dec 2026)."""
+    desc = f'<span class="dm-d">{t(esc(x["d"]), "")}</span>' if x.get("d") else ""
+    return (f'<a class="dm-lead" href="{esc(x["u"])}"><span class="dm-ph">{cover(x)}</span>'
+            f'<span class="dm-tx"><span class="dm-k">{t(esc(x.get("c", "")), esc(x.get("ce", "")))}</span>'
+            f'<b>{t(esc(x["f"]), esc(x["t"]))}</b>{desc}</span></a>')
+
+
+def dm_list(links):
+    return '<ul class="dm-list">' + "".join(f'<li><a href="{h}">{t(a, b)}</a></li>' for h, a, b in links) + "</ul>"
+
+
+def dm_group(key, title, intro, stories, links, side=("مرتبط", "Related")):
+    """One group of a hub under the section divider: a lone report with its related list beside it, several reports as
+    cards with the links under them, or the links alone in two columns. An empty group is not drawn."""
+    links = [l for l in links if (ROOT / l[0].split("#")[0]).exists()]
+    if not stories and not links:
+        return ""
+    if len(stories) == 1:
+        aside = (f'<div class="dm-side"><p class="dm-sh">{t(*side)}</p>{dm_list(links)}</div>' if links else "")
+        inner = f'<div class="dm-feat{"" if links else " dm-solo"}">{dm_lead(stories[0])}{aside}</div>'
+    else:
+        inner = (f'<div class="fp-three">{"".join(card(x) for x in stories)}</div>' if stories else "")
+        inner += f'<div class="dm-links">{dm_list(links)}</div>' if links else ""
+    note = f'<p class="au-note">{t(*intro)}</p>' if intro else ""
+    return f"""
+    <section class="fp-sec au-cat dm-sec" id="{key}">
+      <div class="fp-head"><h2>{t(*title)}</h2></div>
+      {note}
+      {inner}
+    </section>"""
+
+
+def dm_jump(groups):
+    """The page's own groups as a jump list: a row on wide screens, a list that opens without JavaScript on mobile."""
+    if len(groups) < 4:
+        return ""
+    items = "".join(f'<li><a href="#{k}">{t(fa, en)}</a></li>' for k, fa, en in groups)
+    return (f'<nav class="dm-jump" aria-label="بخش‌های این صفحه" data-en-label="On this page"><ul class="dm-jump-row">{items}</ul>'
+            f'<details class="dm-jump-m"><summary>{t("بخش‌های این صفحه", "On this page")}</summary><ul>{items}</ul></details></nav>')
+
+
+HOUSING_SIDE = {"architecture": ("معماران و بناها", "Architects and buildings"), "build": ("صنعت و شرکت‌ها", "Industry and companies")}
+
+
 def housing(items):
     """The architecture, building and housing hub, in the order a building lives, with an honest note on what is not open yet."""
     by = {x["u"]: x for x in items}
-    cats = ""
+    cats, jump = "", []
     for key, fa, en, dfa, den, slugs, links in HOUSING_CATS:
-        mine = [by[u] for u in slugs if u in by]
-        extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links if (ROOT / h).exists())
-        inner = (f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>' if mine else "" if extra else
-                 f'<p class="au-note">{t("هنوز گزارشی در این دسته منتشر نشده است.", "No report is published in this category yet.")}</p>')
-        extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
-        cats += f"""
-    <section class="fp-sec au-cat" id="{key}">
-      <div class="fp-head"><h2>{t(fa, en)}</h2></div>
-      <p class="au-note">{t(dfa, den)}</p>
-      {inner}{extra}
-    </section>"""
+        g = dm_group(key, (fa, en), (dfa, den), [by[u] for u in slugs if u in by], links, HOUSING_SIDE.get(key, ("مرتبط", "Related")))
+        if g:
+            cats += g
+            jump.append((key, fa, en))
     plan = [("قیمت و اجاره", "Prices and rent", "شاخص رسمی قیمت و اجاره‌بها به تفکیک شهر، با منبع و تاریخ (بانک مرکزی، مرکز آمار)",
              "Official price and rent indices by city, with source and date (Central Bank, Statistical Centre)"),
             ("وام و تسهیلات مسکن", "Mortgages and housing loans", "سقف وام، نرخ سود و شرایط هر طرح، از متن مصوبه و بانک عامل",
@@ -1749,8 +1787,9 @@ def housing(items):
             "For most Iranian families a home is more than shelter: it is their largest asset and the place savings go to escape inflation. Rent, mortgages, buying and selling, even the neighbourhood we live in, shape much of every household's economic life.")}</p>
       <p>{t("ساخت‌وساز هم یکی از بزرگ‌ترین بخش‌های اقتصاد است و ده‌ها صنعت، از فولاد و سیمان تا کاشی و لوازم خانگی، را با خود حرکت می‌دهد. هر عدد با منبع و تاریخ می‌آید.",
             "Construction is also one of the largest parts of the economy, and it moves dozens of industries with it, from steel and cement to tiles and home appliances. Every figure comes with its source and date.")}</p>
+      {dm_jump(jump)}
     </section>{cats}
-    <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
+    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
       <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد. دیتومان قیمت ملک را از آگهی‌ها به‌عنوان قیمت معامله منتشر نمی‌کند.",
                            "Each section opens only once its official or licensed data source, date and method are settled. Ditoman does not publish listing prices as transaction prices.")}</p>
       <ul>{plan_html}</ul></section>"""
@@ -1790,14 +1829,14 @@ def topic_hub(key, items):
         live = [x for x in secs if (ROOT / x["href"].split("?")[0].split("#")[0]).exists()]
         if live:
             tiles = "".join(f'<a href="{x["href"]}"><b>{t(x["title"]["fa"], x["title"]["en"])}</b><span>{t(x["text"]["fa"], x["text"]["en"])}</span></a>' for x in live)
-            entries = (f'<section class="fp-sec"><div class="fp-head"><h2>{t("دانشنامه‌ی هنر و فرهنگ", "Art and culture encyclopedia")}</h2></div>'
+            entries = (f'<section class="fp-sec dm-sec" id="encyclopedia"><div class="fp-head"><h2>{t("دانشنامه‌ی هنر و فرهنگ", "Art and culture encyclopedia")}</h2></div>'
                        f'<section class="au-links">{tiles}</section></section>')
     body = f"""
     <section class="hub-hero" style="--dk:{d['color']}">
       <h1>{t(d['fa'], d['en'])}</h1>
       <p>{t(*d['sub'])}</p>
     </section>{entries}
-    <section class="fp-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
+    <section class="fp-sec dm-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
     {f'<section class="fp-sec au-links">{links}</section>' if links else ''}"""
     return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
 
@@ -1809,7 +1848,7 @@ def topics_band(items):
     for key in ("culture", "health"):
         d = TOPICS[key]
         rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
-        cols.append(f'<div class="tb-col" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
+        cols.append(f'<div class="tb-col dm-sec" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
     return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
 
 
