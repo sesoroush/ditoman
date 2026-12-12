@@ -48,7 +48,7 @@ def conv(md, fa):
             out.append(f"<h3>{inline(L[4:], fa)}</h3>"); i += 1; continue
         if L.startswith("## "):
             t = L[3:]; m = re.match(r"([0-9۰-۹]+)\.\s+(.*)", t)
-            out.append(f'<h2 data-sh><span class="check-number">{m.group(1)}.</span> {inline(m.group(2), fa)}</h2>' if m else f"<h2 data-sh>{inline(t, fa)}</h2>"); i += 1; continue
+            out.append(f'<h2 data-sh id="{"" if fa else "en-"}s{m.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))}"><span class="check-number">{m.group(1)}.</span> {inline(m.group(2), fa)}</h2>' if m else f"<h2 data-sh>{inline(t, fa)}</h2>"); i += 1; continue
         if L.startswith("- "):
             items = []
             while i < len(lines) and lines[i].startswith("- "): items.append(lines[i][2:].rstrip()); i += 1
