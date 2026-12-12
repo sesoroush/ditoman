@@ -1724,7 +1724,7 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
     ("projects", "بناها و پروژه‌ها", "Buildings and projects",
      "ساختمان‌های شاخص و یونیک، و پروژه‌های مسکونی و تجاری، از برج و مرکز خرید تا بنایی که نماد یک شهر شد: چه کسی طراحی کرد، چه کسی ساخت و چه اثری گذاشت",
      "Landmark and one-of-a-kind buildings, and residential and commercial projects, from towers and shopping centres to buildings that became a city's symbol: who designed them, who built them and what they changed",
-     [],
+     ["azadi-milad-towers-tehran.html"],
      [("iran-mall-tehran.html", "ایران‌مال، تهران", "Iran Mall, Tehran"), ("bolour-tower-tabriz.html", "برج بلور تبریز", "Bolour Tower, Tabriz"),
       ("armitaj-golshan-mashhad.html", "برج آرمیتاژ گلشن، مشهد", "Armitaj Golshan Tower, Mashhad"),
       ("arg-e-tajrish-mall-tehran.html", "مرکز خرید ارگ تجریش", "Arg-e Tajrish shopping centre"),
