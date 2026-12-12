@@ -50,7 +50,7 @@ FIELD_DESK = {"crypto": "orange", "investing": "orange", "trade": "orange", "fin
               "future": "violet", "economics": "teal", "science": "teal", "water": "teal", "development": "green",
               "clean-energy": "green", "technology": "blue", "programming": "blue", "law": "blue",
               "resources": "brick", "culture": "brick", "political-economy": "red",
-              "architecture": "brick", "health": "green", "household": "orange"}
+              "architecture": "brick", "health": "green", "household": "orange", "iran-mideast": "brick"}
 
 
 def facts(meta):
