@@ -489,7 +489,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     extra = market_numbers() if numbers else ""
     if layout == "grid3":      # three equal picture cards, then three plain headlines
         return f"""
-    <section class="fp-sec fp-desk fp-l-grid3" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-desk fp-l-grid3 dm-sec" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <div class="fp-three">{''.join(card(x) for x in mine[:3])}</div>
       <div class="fp-hls">{''.join(headline(x) for x in mine[3:6])}</div>
@@ -507,7 +507,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
       <div class="fp-four">{''.join(card(x) for x in rest[:4])}</div>
     </section>"""
     return f"""
-    <section class="fp-sec fp-desk" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-desk dm-sec" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       {extra}
       <div class="fp-split">{card(first, 'big')}<div class="fp-list">{''.join(row(x) for x in rest)}</div></div>
@@ -528,7 +528,7 @@ def navigator():
             comps.append(c)
     pick = comps[datetime.date.today().toordinal() % len(comps)]
     return f"""
-    <section class="fp-sec fp-nav" id="navigator">
+    <section class="fp-sec fp-nav dm-sec" id="navigator">
       <div class="fp-nav-top">
         <div>
           <span class="fp-kicker" translate="no"><!--i18n:keep-->IRAN NAVIGATOR<!--/i18n:keep--></span>
@@ -1581,7 +1581,7 @@ def living():
                     f'stroke-linecap="round" stroke-linejoin="round"/></svg><b>{t(fa, en)}</b>'
                     f'<span>{t("داده‌ی معتبر هنوز ثبت نشده", "No verified data yet")}</span></div>' for fa, en, d in GOODS)
     return f"""
-    <section class="fp-sec fp-living" id="living">
+    <section class="fp-sec fp-living dm-sec" id="living">
       {head("هزینه‌ی زندگی", "Cost of living", "prices.html")}
       <p class="lv-sub">{t("ارز و طلا", "Currency and gold")}</p>
       <div class="lv-real">{reals}</div>
@@ -1598,7 +1598,7 @@ def guides_band():
     if not GUIDES_PUBLIC:
         # until the guides are verified (claude/guides-status.md): only what is already published
         return f"""
-    <section class="fp-sec fp-guides" id="guides">
+    <section class="fp-sec fp-guides dm-sec" id="guides">
       {head("راهنماهای کاربردی", "Practical guides", "navigator.html")}
       <div class="gb-in">
         <a class="gb-main" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>
@@ -1613,7 +1613,7 @@ def guides_band():
     main = [c for c in cats if c["slug"] in GUIDE_ICONS and (ROOT / f'guides-{c["slug"]}.html').exists()][:6]
     rows = "".join(f'<a class="gb-cat" href="guides-{c["slug"]}.html"><span class="gb-ic">{_svg_d(GUIDE_ICONS[c["slug"]])}</span><b>{t(c["fa"], c["en"])}</b></a>' for c in main)
     return f"""
-    <section class="fp-sec fp-guides" id="guides">
+    <section class="fp-sec fp-guides dm-sec" id="guides">
       {head("راهنماهای کاربردی", "Practical guides", "guides.html")}
       <div class="gb-in">
         <a class="gb-urgent" href="guides-emergency.html"><b>{t("اتفاقی افتاده؛ چه کار کنم؟", "Something happened: what do I do?")}</b>
@@ -1634,7 +1634,7 @@ def auto_band(items):
     if len(mine) < 3:
         return ""
     return f"""
-    <section class="fp-sec fp-desk fp-auto" style="--dk:#C44B27" id="auto">
+    <section class="fp-sec fp-desk fp-auto dm-sec" style="--dk:#C44B27" id="auto">
       {head("خودرو و حمل‌ونقل", "Cars and transport", "automotive.html")}
       <div class="fp-three">{''.join(card(x) for x in mine)}</div>
     </section>"""
