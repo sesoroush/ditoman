@@ -2038,6 +2038,17 @@ html[data-lang="en"] .dm-list a::after { content: "→"; }
 body:not(#_) .fp-topics > .dm-sec { margin-top: 0; }
 body:not(#_) .fp-topics > .dm-sec .tb-list .fp-hl:first-child { border-top: 1px solid var(--line, #e2d5c5); }
 @media (max-width: 760px) { body:not(#_) .fp-topics > .dm-sec + .dm-sec { margin-top: 30px; } }
+/* home page, made all of a piece (manager, 12 Dec 2026): the boxed groups (economy and markets, cars, science and
+   technology, Iran Navigator, cost of living, practical guides) lose their frames and coloured top edges and open under
+   the same divider as every other group. The section colour stays on the small labels of each report. The TMN band
+   is a call to action, not a group of articles, and keeps its own dark band. */
+body:not(#_) :is(.fp-desk, .fp-nav, .fp-living).dm-sec { background: none; border: 0; border-top: 1px solid var(--line, #e2d5c5); border-radius: 0; padding: 18px 0 0; box-shadow: none; }
+body:not(#_) .fp-nav.dm-sec h2 { color: var(--ob, #090909); font-size: 30px; line-height: 1.35; }
+body:not(#_) .fp-nav.dm-sec .fp-kicker { background: #090909; color: #FFD000; }
+body:not(#_) .fp-living.dm-sec .lv-real { background: #fff; border: 1px solid var(--line, #e2d5c5); }
+body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 0; }
+@media (max-width: 960px) { body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 30px !important; } }
+@media (max-width: 600px) { body:not(#_) .fp-nav.dm-sec h2 { font-size: 25px; } }
 
 /* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */
 @property --sk1 { syntax: "<color>"; inherits: false; initial-value: #000; }
