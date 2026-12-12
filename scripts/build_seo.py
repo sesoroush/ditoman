@@ -439,9 +439,26 @@ def lazy_first(text):
     return "".join(x if x.startswith("<script") else re.sub(r"<img\s[^>]*>", fix, x) for x in parts)
 
 
+DESC_MAX = 155   # Google cuts snippets near 155-160 characters; a longer description ends mid-word in results
+
+
+def cap_description(text):
+    """Shorten any too-long description (meta, og, twitter) at a word boundary (Dec 2026)."""
+    def short(v):
+        if len(v) <= DESC_MAX:
+            return v
+        cut = v[:DESC_MAX]
+        if " " in cut[60:]:
+            cut = cut[:cut.rfind(" ")]
+        return cut.rstrip(" ،,.;:") + "…"
+    for tag in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+        text = re.sub(r'(<meta\s+' + re.escape(tag) + r'\s+content=")(.*?)(")', lambda mm: mm.group(1) + short(mm.group(2)) + mm.group(3), text, count=1, flags=re.S)
+    return text
+
+
 def process(path):
     name = path.name
-    text = path.read_text(encoding="utf-8")
+    text = cap_description(path.read_text(encoding="utf-8"))
     bare = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
     if "</head>" not in bare:
         return
