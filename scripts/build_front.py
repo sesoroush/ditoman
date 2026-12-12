@@ -60,6 +60,7 @@ def ink(color):
 
 MENU = [("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & Markets", "markets"),
         ("automotive.html", "خودرو", "Cars", "auto"),
+        ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing", "housing"),
         ("technology.html", "علم و فناوری", "Science & Technology", "technology"), ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"),
         ("lights-on.html", "چراغ روشن", "Lights On", "lights"), ("learn.html", "آموزش", "Learn", "learn"),
         ("guides.html", "راهنماها", "Guides", "guides")]
@@ -435,7 +436,7 @@ def tools():
 def latest(items):
     cards = "".join(card(x, "slide") for x in items[:10])   # the caller leaves out what the lead already shows
     return f"""
-    <section class="fp-sec" id="latest">
+    <section class="fp-sec dm-sec" id="latest">
       {head("تازه‌ها", "Latest", "posts.html")}
       <div class="fp-swipe" data-swipe>
         <button class="fp-arrow fp-prev" type="button" aria-label="Previous"></button>
@@ -495,7 +496,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     </section>"""
     if layout == "feature":    # one wide story across the page, then four small cards
         return f"""
-    <section class="fp-sec fp-l-feature" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-l-feature dm-sec" style="--dk:{desk_color(key)}" id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <a class="fp-wide" href="{esc(first['u'])}">
         <span class="fp-wide-img">{cover(first)}</span>
@@ -559,7 +560,7 @@ def learn_library(items):
                 f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
                 f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
     return f"""
-    <section class="fp-sec fp-learn" id="learn">
+    <section class="fp-sec fp-learn dm-sec" id="learn">
       {head("یادگیری امروز", "Today's learning")}
       <div class="fp-duos">
         {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
@@ -598,6 +599,7 @@ PANEL_ICONS = {
     "companies": "M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2", "prices": "M4 17l5-5 4 4 7-8M15 8h5v5",
     "calendar": "M4 6h16v14H4z M4 10h16M8 3v5M16 3v5", "press": "M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7",
     "tmn": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7", "whitepaper": "M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5",
+    "housing": "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
     "auto": "M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01",
     "guides": "M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z",
     "arts": "M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01",
@@ -999,7 +1001,7 @@ def footer_o(show_editions=False):
     ext = lambda h, fa, en: f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>'
     cols = [
         (("رسانه", "Media"), [link("posts.html", "تازه‌ها", "Latest"), link("markets.html", "اقتصاد و بازار", "Economy & Markets"),
-                              link("automotive.html", "خودرو", "Cars"),
+                              link("automotive.html", "خودرو", "Cars"), link("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing"),
                               link("technology.html", "علم و فناوری", "Science & Technology"), link("lights-on.html", "چراغ روشن", "Lights On"),
                               link("culture.html", "هنر و فرهنگ", "Arts & culture"), link("health.html", "سلامت و پزشکی", "Health & medicine")]),
         (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn")] + ([link("guides.html", "راهنماها", "Guides")] if GUIDES_PUBLIC else []) + [link("books.html", "کتابخانه", "Library"),
@@ -1619,7 +1621,7 @@ def automotive(items):
         extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links)
         extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
         cats += f"""
-    <section class="fp-sec au-cat" id="{key}">
+    <section class="fp-sec au-cat dm-sec" id="{key}">
       <div class="fp-head"><h2>{t(fa, en)}</h2></div>
       <p class="au-note">{t(dfa, den)}</p>
       {inner}{extra}
@@ -1651,11 +1653,11 @@ def automotive(items):
       <p>{t("در زندگی روزمره، خودرو هم وسیلهٔ رفت‌وآمد است، هم بخشی از دارایی خانواده و گاهی ابزار کار. هزینهٔ تعمیر یک تاکسی می‌تواند درآمد راننده و دسترسی مسافر به حمل‌ونقل را تغییر دهد. از همین زاویه به فرهنگ خرید و فروش و اثر تصمیم‌های خانوادگی بر بازار می‌پردازیم. قیمت‌های به‌روز را هرجا دادهٔ معتبر داشته باشیم، با منبع و تاریخ منتشر می‌کنیم.",
             "A car can get a family around, hold part of its savings or help someone earn a living. The cost of repairing a taxi can affect both a driver’s income and passengers’ access to transport. We look at how people buy and sell cars and how household decisions shape the market. When reliable current prices are available, we publish them with the source and date.")}</p>
     </section>{cats}
-    <section class="fp-sec au-rules au-plan"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
+    <section class="fp-sec au-rules au-plan dm-sec" id="rules"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
       <p class="au-note">{t("هر مورد با تاریخ می‌آید، و روشن می‌کنیم که نقل‌قول مقام است یا متن مصوبه. متن رسمی فارسی ملاک است.",
                            "Each item carries its date, and we say whether it is an official's statement or the text of a resolution. The official Persian text governs.")}</p>
       <ul>{rules_html}</ul></section>
-    <section class="fp-sec au-rules"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
+    <section class="fp-sec au-rules dm-sec" id="market"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
       <p class="au-note">{t("دیتومان جدول قیمت روزانه منتشر نمی‌کند، چون منبع داده‌ی رسمی یا دارای مجوز برای قیمت لحظه‌ای ندارد. به‌جایش توضیح می‌دهد بازار چرا حرکت می‌کند.",
                            "Ditoman does not publish a daily price table, because it has no official or licensed source for live prices. It explains why the market moves instead.")}</p>
       <div class="au-links">
@@ -1664,13 +1666,136 @@ def automotive(items):
         <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
           <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
       </div></section>
-    <section class="fp-sec au-plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
+    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
       <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد.",
                            "Each section opens only once its official or licensed data source, date and method are settled.")}</p>
       <ul>{plan_html}</ul></section>"""
     return shell("automotive.html", "خودرو | دیتومان", "Cars | Ditoman",
                  "خودرو در دیتومان: ایرانی، وارداتی و کلاسیک، به اضافه‌ی قوانین واردات و تحلیل بازار، با منبع و تاریخ.", body, active="auto",
                  desc_en="Cars on Ditoman: Iranian-built, imported and classic, plus import rules and market analysis, with sources and dates.")
+
+
+# ---------- housing, building and architecture (12 Dec 2026, manager's request) ----------
+# The home is most Iranian families' main asset and their hedge against inflation; building pulls in dozens of
+# industries; architecture shapes the cities people live in. Only pages the site already has; it grows with reports.
+HOUSING_CATS = [   # in the order a building lives: designed, built as a landmark or a project, built by an industry, lived in
+    ("architecture", "معماری و طراحی", "Architecture and design",
+     "بُعد هنری ساختمان: معماران، سبک‌ها و معماری ایرانی؛ از تخت جمشید تا بناهای امروز. طرحی که بعد ساخته می‌شود و شهر را شکل می‌دهد",
+     "The art of building: architects, styles and Iranian architecture, from Persepolis to today. The design that is then built and shapes the city",
+     ["oldest-cities.html"],
+     [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites"),
+      ("artwork-w305-persepolis-apadana-reliefs.html", "پلکان آپادانا، تخت جمشید", "The Apadana staircase, Persepolis"),
+      ("artist-a127-zaha-hadid.html", "زاها حدید", "Zaha Hadid"), ("artist-a130-tadao-ando.html", "تادائو آندو", "Tadao Ando"),
+      ("artist-a128-norman-foster.html", "نورمن فاستر", "Norman Foster"), ("artist-a142-alvaro-siza.html", "آلوارو سیزا", "Álvaro Siza")]),
+    ("projects", "بناها و پروژه‌ها", "Buildings and projects",
+     "ساختمان‌های شاخص و یونیک، و پروژه‌های مسکونی و تجاری، از برج و مرکز خرید تا بنایی که نماد یک شهر شد: چه کسی طراحی کرد، چه کسی ساخت و چه اثری گذاشت",
+     "Landmark and one-of-a-kind buildings, and residential and commercial projects, from towers and shopping centres to buildings that became a city's symbol: who designed them, who built them and what they changed",
+     [],
+     [("iran-mall-tehran.html", "ایران‌مال، تهران", "Iran Mall, Tehran"), ("bolour-tower-tabriz.html", "برج بلور تبریز", "Bolour Tower, Tabriz"),
+      ("armitaj-golshan-mashhad.html", "برج آرمیتاژ گلشن، مشهد", "Armitaj Golshan Tower, Mashhad"),
+      ("arg-e-tajrish-mall-tehran.html", "مرکز خرید ارگ تجریش", "Arg-e Tajrish shopping centre"),
+      ("artwork-w289-church-of-the-light.html", "کلیسای نور، اوساکا", "Church of the Light, Osaka"),
+      ("artwork-w287-reichstag-dome.html", "گنبد رایشستاگ، برلین", "Reichstag dome, Berlin"),
+      ("artwork-w282-london-aquatics-centre.html", "مرکز ورزش‌های آبی لندن", "London Aquatics Centre"),
+      ("markets-atlas.html", "اطلس بازارها و مراکز خرید", "Atlas of markets and shopping centres")]),
+    ("build", "ساخت‌وساز و صنعت ساختمان", "Construction and the building industry",
+     "از پی تا نما: سازندگان، مصالح، فولاد و سیمان، و صنعتی که ده‌ها صنعت دیگر را با خود می‌کشد",
+     "From foundations to facades: builders, materials, steel and cement, and an industry that pulls dozens of others with it",
+     ["iran-built.html"],
+     [("iran-industry.html", "صنعت ایران و شرکت‌های بورسی", "Iran's industry and listed companies"),
+      ("mobarakeh-steel.html", "فولاد مبارکه", "Mobarakeh Steel"), ("companies.html", "بانک شرکت‌ها", "Company bank")]),
+    ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
+     "جایی که ساختمان خانه می‌شود: سرپناه و بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
+     "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
+     ["uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
+      "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
+     [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
+      ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
+]
+
+
+def dm_lead(x):
+    """A lead item: its picture beside the title and the first line of the report (section-divider brief, 12 Dec 2026)."""
+    desc = f'<span class="dm-d">{t(esc(x["d"]), "")}</span>' if x.get("d") else ""
+    return (f'<a class="dm-lead" href="{esc(x["u"])}"><span class="dm-ph">{cover(x)}</span>'
+            f'<span class="dm-tx"><span class="dm-k">{t(esc(x.get("c", "")), esc(x.get("ce", "")))}</span>'
+            f'<b>{t(esc(x["f"]), esc(x["t"]))}</b>{desc}</span></a>')
+
+
+def dm_list(links):
+    return '<ul class="dm-list">' + "".join(f'<li><a href="{h}">{t(a, b)}</a></li>' for h, a, b in links) + "</ul>"
+
+
+def dm_group(key, title, intro, stories, links, side=("مرتبط", "Related")):
+    """One group of a hub under the section divider: a lone report with its related list beside it, several reports as
+    cards with the links under them, or the links alone in two columns. An empty group is not drawn."""
+    links = [l for l in links if (ROOT / l[0].split("#")[0]).exists()]
+    if not stories and not links:
+        return ""
+    if len(stories) == 1:
+        aside = (f'<div class="dm-side"><p class="dm-sh">{t(*side)}</p>{dm_list(links)}</div>' if links else "")
+        inner = f'<div class="dm-feat{"" if links else " dm-solo"}">{dm_lead(stories[0])}{aside}</div>'
+    else:
+        inner = (f'<div class="fp-three">{"".join(card(x) for x in stories)}</div>' if stories else "")
+        inner += f'<div class="dm-links">{dm_list(links)}</div>' if links else ""
+    note = f'<p class="au-note">{t(*intro)}</p>' if intro else ""
+    return f"""
+    <section class="fp-sec au-cat dm-sec" id="{key}">
+      <div class="fp-head"><h2>{t(*title)}</h2></div>
+      {note}
+      {inner}
+    </section>"""
+
+
+def dm_jump(groups):
+    """The page's own groups as a jump list: a row on wide screens, a list that opens without JavaScript on mobile."""
+    if len(groups) < 4:
+        return ""
+    items = "".join(f'<li><a href="#{k}">{t(fa, en)}</a></li>' for k, fa, en in groups)
+    return (f'<nav class="dm-jump" aria-label="بخش‌های این صفحه" data-en-label="On this page"><ul class="dm-jump-row">{items}</ul>'
+            f'<details class="dm-jump-m"><summary>{t("بخش‌های این صفحه", "On this page")}</summary><ul>{items}</ul></details></nav>')
+
+
+HOUSING_SIDE = {"architecture": ("معماران و بناها", "Architects and buildings"), "build": ("صنعت و شرکت‌ها", "Industry and companies")}
+
+
+def housing(items):
+    """The architecture, building and housing hub, in the order a building lives, with an honest note on what is not open yet."""
+    by = {x["u"]: x for x in items}
+    cats, jump = "", []
+    for key, fa, en, dfa, den, slugs, links in HOUSING_CATS:
+        g = dm_group(key, (fa, en), (dfa, den), [by[u] for u in slugs if u in by], links, HOUSING_SIDE.get(key, ("مرتبط", "Related")))
+        if g:
+            cats += g
+            jump.append((key, fa, en))
+    plan = [("قیمت و اجاره", "Prices and rent", "شاخص رسمی قیمت و اجاره‌بها به تفکیک شهر، با منبع و تاریخ (بانک مرکزی، مرکز آمار)",
+             "Official price and rent indices by city, with source and date (Central Bank, Statistical Centre)"),
+            ("وام و تسهیلات مسکن", "Mortgages and housing loans", "سقف وام، نرخ سود و شرایط هر طرح، از متن مصوبه و بانک عامل",
+             "Loan caps, interest rates and the terms of each scheme, from the resolution and the lending bank"),
+            ("پروژه‌ها و بناهای تازه", "New projects and buildings", "پروژه‌های مسکونی، تجاری و برج‌ها؛ سازنده، مجوز و وضعیت ساخت از منبع رسمی",
+             "Residential and commercial projects and towers: builder, permits and progress from official sources"),
+            ("مصالح ساختمانی", "Building materials", "سیمان، فولاد، کاشی و شیشه؛ تولید و شرکت‌های بورسی", "Cement, steel, tiles and glass: output and listed companies"),
+            ("معماری معاصر ایران", "Contemporary Iranian architecture", "بناها و معماران معاصر، با عکس آزاد و منبع", "Buildings and architects of today, with free photos and sources"),
+            ("قانون خرید، اجاره و پیش‌فروش", "Buying, renting and pre-sale rules", "قرارداد، سند و پیش‌فروش؛ متن قانون با تاریخ", "Contracts, title deeds and pre-sales: the law, dated")]
+    plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
+    body = f"""
+    <section class="hub-hero" style="--dk:#3E7CB1">
+      <h1>{t("معماری، ساختمان و مسکن", "Architecture, building and housing")}</h1>
+      <p>{t("هر ساختمان یک مسیر را طی می‌کند: طراحی می‌شود، ساخته می‌شود و در آن زندگی یا کار می‌کنیم. این بخش همین مسیر را دنبال می‌کند؛ از هنر معماری و بناهای شاخص، تا صنعت ساختمان و پروژه‌های مسکونی و تجاری، تا خانه‌ای که بخش بزرگی از زندگی و دارایی ما در آن است.",
+            "Every building follows one path: it is designed, it is built, and we live or work in it. This section follows that path, from the art of architecture and landmark buildings, through the building industry and residential and commercial projects, to the home that holds much of our lives and savings.")}</p>
+      <p>{t("برای بیشتر خانواده‌های ایرانی خانه فقط سرپناه نیست؛ بزرگ‌ترین دارایی و پناهگاه پس‌انداز در برابر تورم است. اجاره، وام، خرید و فروش و حتی محله‌ای که در آن زندگی می‌کنیم، بخش بزرگی از تصمیم‌های اقتصادی هر خانواده را می‌سازد.",
+            "For most Iranian families a home is more than shelter: it is their largest asset and the place savings go to escape inflation. Rent, mortgages, buying and selling, even the neighbourhood we live in, shape much of every household's economic life.")}</p>
+      <p>{t("ساخت‌وساز هم یکی از بزرگ‌ترین بخش‌های اقتصاد است و ده‌ها صنعت، از فولاد و سیمان تا کاشی و لوازم خانگی، را با خود حرکت می‌دهد. هر عدد با منبع و تاریخ می‌آید.",
+            "Construction is also one of the largest parts of the economy, and it moves dozens of industries with it, from steel and cement to tiles and home appliances. Every figure comes with its source and date.")}</p>
+      {dm_jump(jump)}
+    </section>{cats}
+    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
+      <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد. دیتومان قیمت ملک را از آگهی‌ها به‌عنوان قیمت معامله منتشر نمی‌کند.",
+                           "Each section opens only once its official or licensed data source, date and method are settled. Ditoman does not publish listing prices as transaction prices.")}</p>
+      <ul>{plan_html}</ul></section>"""
+    return shell("housing.html", "معماری، ساختمان و مسکن | دیتومان", "Architecture, building and housing | Ditoman",
+                 "معماری، ساختمان و مسکن در دیتومان: هنر معماری، بناها و پروژه‌های مسکونی و تجاری، صنعت ساختمان و بازار مسکن، با منبع و تاریخ.", body, active="housing",
+                 desc_en="Architecture, building and housing on Ditoman: the art of architecture, landmark, residential and commercial buildings, the building industry and the housing market, with sources and dates.")
 
 
 # ---------- small topic hubs (3 Dec 2026): only reports and pages the site already has; they grow as reports are added ----------
@@ -1704,14 +1829,14 @@ def topic_hub(key, items):
         live = [x for x in secs if (ROOT / x["href"].split("?")[0].split("#")[0]).exists()]
         if live:
             tiles = "".join(f'<a href="{x["href"]}"><b>{t(x["title"]["fa"], x["title"]["en"])}</b><span>{t(x["text"]["fa"], x["text"]["en"])}</span></a>' for x in live)
-            entries = (f'<section class="fp-sec"><div class="fp-head"><h2>{t("دانشنامه‌ی هنر و فرهنگ", "Art and culture encyclopedia")}</h2></div>'
+            entries = (f'<section class="fp-sec dm-sec" id="encyclopedia"><div class="fp-head"><h2>{t("دانشنامه‌ی هنر و فرهنگ", "Art and culture encyclopedia")}</h2></div>'
                        f'<section class="au-links">{tiles}</section></section>')
     body = f"""
     <section class="hub-hero" style="--dk:{d['color']}">
       <h1>{t(d['fa'], d['en'])}</h1>
       <p>{t(*d['sub'])}</p>
     </section>{entries}
-    <section class="fp-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
+    <section class="fp-sec dm-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div>{note}<section class="hub-grid">{''.join(card(x) for x in stories)}</section></section>
     {f'<section class="fp-sec au-links">{links}</section>' if links else ''}"""
     return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
 
@@ -1723,7 +1848,7 @@ def topics_band(items):
     for key in ("culture", "health"):
         d = TOPICS[key]
         rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
-        cols.append(f'<div class="tb-col" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
+        cols.append(f'<div class="tb-col dm-sec" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
     return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
 
 
@@ -1881,6 +2006,8 @@ def main():
     en_titles["photo-credits.html"] = "Photo credits | Ditoman"
     pages["automotive.html"] = automotive(items)
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
+    pages["housing.html"] = housing(items)
+    en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
     import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
     pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
                                  "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",

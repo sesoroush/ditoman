@@ -56,8 +56,8 @@ def panel(en_page, names):
         if h == "whitepaper":
             return F._tile(h, fa, en, k)
         return f'<a class="menu-tile" href="{link(h, en_page, names)}"><span class="mt-icon">{F._svg(k)}</span><span class="mt-l">{F.t(fa, en)}</span></a>'
-    groups = [(("بازارها", "Markets"), MARKETS + [m for m in F.MENU if m[3] in ("markets", "auto")]),
-              (("بخش‌ها", "Sections"), [m for m in F.MENU if m[3] not in ("markets", "auto")])]
+    groups = [(("بازارها", "Markets"), MARKETS + [m for m in F.MENU if m[3] in ("markets", "auto", "housing")]),
+              (("بخش‌ها", "Sections"), [m for m in F.MENU if m[3] not in ("markets", "auto", "housing")])]
     seen = {h for _, items in groups for h, *_ in items}
     for head, items in F.MORE:
         items = [m for m in items if m[0] not in seen]
@@ -261,7 +261,7 @@ EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru
             ("fr", "Français"), ("de", "Deutsch")]
 FCOLS = [
  (("رسانه", "Media"), [("posts.html", "تازه‌ها", "Latest"), ("markets.html", "اقتصاد و بازار", "Economy & markets"),
-   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("lights-on.html", "چراغ روشن", "Lights On"),
+   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing"), ("lights-on.html", "چراغ روشن", "Lights On"),
    ("culture.html", "هنر و فرهنگ", "Arts & culture"), ("health.html", "سلامت و پزشکی", "Health & medicine")]),
  (("بازار و داده", "Markets & data"), [("prices.html", "قیمت‌های بازار", "Market prices"), ("bourse.html", "تالار بورس", "Stock exchange"),
    ("calendar.html", "تقویم بازار", "Market calendar"), ("companies.html", "بانک شرکت‌ها", "Company bank"), ("navigator.html", "راهنمای مجوزها", "Licence guide")]),
@@ -340,7 +340,7 @@ TILES = [  # key, fa, en, href or None, colour
  ("mobile", "موبایل و دیجیتال", "Mobile & digital", None, "#192B78"),
  ("car", "خودرو", "Cars", "automotive.html", "#C8102E"),
  ("appliance", "لوازم خانگی", "Home appliances", None, "#1b7a34"),
- ("home", "مسکن و زمین", "Housing & land", None, "#3E7CB1"),
+ ("home", "مسکن و زمین", "Housing & land", "housing.html", "#3E7CB1"),
  ("calc", "ماشین‌حساب‌ها", "Calculators", "#when", "#090909"),
 ]
 def tile(k, fa, en, href, col):
@@ -847,7 +847,7 @@ def prices_apply(s, en_page=False):
     s = s.replace(compare, "<!--nav2:compare-at-->", 1)
     s = s.replace(live.group(0), "<!--nav2:live-at-->", 1)
     hero_end = s.index("</section>", hero) + len("</section>")
-    tiles_html = TILES_HTML.replace('href="automotive.html"', 'href="automotive.en.html"') if en_page else TILES_HTML
+    tiles_html = TILES_HTML.replace('href="automotive.html"', 'href="automotive.en.html"').replace('href="housing.html"', 'href="housing.en.html"') if en_page else TILES_HTML
     moved = (tiles_html + '\n    <section class="block" style="padding-top:8px">\n      <div class="wrap ph-grid">\n        ' + _blk("compare", compare)
              + '\n      </div>\n    </section>\n' + WHEN_HTML + TARAZU_HTML + "\n    " + _blk("live", live.group(0)) + "\n" + FOOD_HTML)
     s = s[:hero_end] + _blk("tiles", moved) + s[hero_end:]
