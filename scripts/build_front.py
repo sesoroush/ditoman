@@ -972,13 +972,27 @@ def video_band(items):
 
 
 def tmn_band():
+    """The TMN card on the front page: where Ditoman began (the token, 2022), what TMN is for now,
+    and the three ways in. Same white card and yellow kicker as the learning cards (Dec 2026).
+    Utility, not price: the card says what TMN is used for and never what it may be worth."""
+    steps = [("۲۰۲۲", "2022", "ساخت TMN روی BNB Smart Chain، با نامی برگرفته از تومان", "TMN created on BNB Smart Chain, named after the Toman"),
+             ("۲۰۲۲ تا ۲۰۲۵", "2022 to 2025", "سال‌های بی‌سروصدا: بدون تبلیغ و فروش توکن، صرف این‌که دیتومان باید چه باشد", "The quiet years: no promotion, no token sale, working out what Ditoman should be"),
+             ("۲۰۲۶", "2026", "رسانه‌ی دیتومان راه افتاد؛ مالکیت توکن کنار گذاشته شد و حدود ۲۰٪ عرضه از گردش خارج شد", "The Ditoman publication launched; token ownership renounced and about 20% of supply removed")]
+    tl = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span></li>' for a, b, c, d in steps)
+    wp = ('<span class="tm-wp"><a class="tm-act i-fa" lang="fa" href="whitepaper-v5-fa.pdf"><b>وایت‌پیپر</b><span>منطق و مسیر پروژه، به فارسی (PDF)</span></a>'
+          '<a class="tm-act i-en" lang="en" href="whitepaper-v5.pdf"><b>Whitepaper</b><span>The project’s reasoning and direction (PDF)</span></a></span>')
     return f"""
     <section class="fp-sec fo-tmn" id="tmn">
-      <div><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span>
-      <h2>{t("توکن TMN و وایت‌پیپر", "The TMN token and the whitepaper")}</h2>
-      <p>{t("قرارداد، واقعیت‌ها و افشای صادقانه", "Contract, facts and honest disclosure")}</p></div>
-      <div class="fo-tmn-a"><a href="tmn.html">{t("صفحه‌ی TMN", "TMN page")}</a>
-      <span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div>
+      <div class="tm-top"><span class="fp-kicker">{t("داستان دیتومان", "The Ditoman story")}</span><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span></div>
+      <h2>{t("همه‌چیز از یک توکن شروع شد", "It all started with a token")}</h2>
+      <p class="tm-lead">{t("ایده‌ی دیتومان در سال ۲۰۲۲ با توکن TMN شروع شد. امروز TMN توکن جامعه‌ی این رسانه است و هرچه جامعه‌ی دیتومان بزرگ‌تر شود، کاربرد بیشتری پیدا می‌کند.", "The idea of Ditoman began in 2022 with the TMN token. Today TMN is the community token of this publication, and the larger the Ditoman community grows, the more it is used for.")}</p>
+      <details class="tm-more"><summary><span class="tm-open">{t("داستان کامل را بخوان", "Read the full story")}</span><span class="tm-close">{t("بستن داستان", "Close the story")}</span></summary>
+      <div class="tm-story"><p>{t("سه سال بعد از ساخت توکن، بی‌سروصدا و بدون تبلیغ یا فروش توکن، صرف این شد که روشن شود دیتومان واقعاً باید چه باشد؛ نتیجه، همین رسانه است. حالا TMN ابزار مشارکت خواننده‌هاست: پاداش برای یادگیری، قدردانی از کسانی که به رسانه کمک می‌کنند و دسترسی به بخش‌هایی از جامعه.", "The three years after the token was created were spent quietly, with no promotion and no token sale, working out what Ditoman should really be; this publication is the result. Now TMN is how readers take part: rewards for learning, credit for people who help the publication, and access to parts of the community.")}</p>
+      <ol class="tm-tl">{tl}</ol></div></details>
+      <div class="tm-acts"><a class="tm-act tm-main" href="learn-earn.html"><b>{t("طرح پاداش آموزش", "Learning rewards")}</b><span>{t("ده درس بخوان، در آزمون قبول شو و ۵۰۰٬۰۰۰ TMN پاداش بگیر", "Read ten lessons, pass the test and receive 500,000 TMN")}</span></a>
+      <a class="tm-act" href="tmn.html"><b>{t("صفحه‌ی TMN", "The TMN page")}</b><span>{t("قرارداد، تاریخچه، نقشه‌ی راه و افشای کامل", "Contract, history, roadmap and full disclosure")}</span></a>
+      {wp}</div>
+      <p class="tm-note">{t("TMN ابزار مشارکت است، نه وعده‌ی سود یا توصیه‌ی خرید.", "TMN is a way to take part, not a promise of profit or advice to buy.")}</p>
     </section>"""
 
 
@@ -1206,12 +1220,32 @@ body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-
 .pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
 @media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* TMN: black and turquoise */
-.fo-tmn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; background: #090909; color: #fff; border-radius: 4px; padding: 26px 30px; border-inline-start: 5px solid #57D9C7; }
-.fo-tmn-k { color: #57D9C7; font-weight: 700; letter-spacing: 0.3em; font-size: 0.8rem; }
-.fo-tmn h2 { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; } .fo-tmn p { color: #c9c2ba; }
-.fo-tmn-a { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .fo-tmn-a a { display: inline-block; }
-.fo-tmn-a a { border: 1px solid #57D9C7; color: #57D9C7 !important; padding: 9px 18px; border-radius: 3px; font-weight: 700; }
-.fo-tmn-a a:hover { background: #57D9C7; color: #090909 !important; }
+#tmn.fo-tmn { display: block; background: #fff; color: #090909; border: 1px solid #e2d5c5; border-top: 4px solid #57D9C7; border-radius: 4px; padding: 24px 26px; }
+#tmn .tm-top { display: flex; align-items: center; gap: 12px; }
+#tmn .fp-kicker { display: inline-block; background: #FFD000; color: #090909; padding: 3px 12px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0; }
+#tmn .fo-tmn-k { color: #0B8F88; font-weight: 800; letter-spacing: 0.3em; font-size: 0.8rem; }
+#tmn h2 { font-size: 1.6rem; font-weight: 900; margin: 12px 0 8px; color: #090909; }
+#tmn .tm-lead { color: #3b332c; line-height: 2; max-width: 80ch; margin: 0 0 18px; font-size: 1rem; }
+#tmn .tm-tl { list-style: none; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid #57D9C7; }
+#tmn .tm-tl li { position: relative; padding: 14px 0 0; padding-inline-end: 18px; }
+#tmn .tm-tl li::before { content: ""; position: absolute; top: -7px; inset-inline-start: 0; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #0B8F88; }
+#tmn .tm-tl b { display: block; color: #0B8F88; font-weight: 800; font-size: 0.95rem; }
+#tmn .tm-tl li > span { display: block; color: #5b5047; font-size: 0.86rem; line-height: 1.8; margin-top: 2px; }
+#tmn .tm-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } #tmn .tm-wp { display: contents; }
+#tmn .tm-act { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; text-decoration: none !important; transition: background 0.15s, border-color 0.15s; }
+#tmn .tm-act b { color: #090909; font-size: 1.02rem; font-weight: 800; } #tmn .tm-act > span { color: #5b5047; font-size: 0.84rem; line-height: 1.8; }
+#tmn .tm-act:hover { border-color: #57D9C7; background: #f4fbfa; }
+#tmn .tm-main { background: #090909; border-color: #090909; } #tmn .tm-main b { color: #57D9C7; } #tmn .tm-main > span { color: #d9d2ca; } #tmn .tm-main:hover { background: #1c1c1c; border-color: #1c1c1c; }
+#tmn .tm-note { color: #8b7f73; font-size: 0.78rem; margin: 14px 0 0; }
+#tmn .tm-lead { margin-bottom: 10px; }
+#tmn .tm-more { margin: 0 0 20px; }
+#tmn .tm-more > summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; color: #192B78; font-weight: 700; font-size: 0.92rem; padding: 2px 0; border-bottom: 1px solid currentColor; }
+#tmn .tm-more > summary::-webkit-details-marker { display: none; }
+#tmn .tm-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+#tmn .tm-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+#tmn .tm-more > summary:hover { color: #0B8F88; } #tmn .tm-more .tm-close { display: none; } #tmn .tm-more[open] .tm-open { display: none; } #tmn .tm-more[open] .tm-close { display: inline; }
+#tmn .tm-story { padding-top: 16px; animation: tm-in 0.3s ease; } #tmn .tm-story p { color: #3b332c; line-height: 2; margin: 0 0 20px; max-width: 80ch; } #tmn .tm-story .tm-tl { margin-bottom: 4px; }
+@keyframes tm-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 /* footer */
 footer.fo { background: #090909; color: #cfc8c0; border-top: 2px solid #FFD000; padding: 0; margin-top: 30px; }
 footer.fo::before { display: none; }
@@ -1258,7 +1292,7 @@ html[data-lang="en"] body[data-fp="o"] .fp-big .fp-t { font-size: 1.45rem; line-
   body[data-fp="o"] .fp-num:nth-child(3) { border-inline-start: 0; } body[data-fp="o"] .fp-num:nth-child(n+3) { border-top: 1px solid var(--line); }
   body[data-fp="o"] .fp-desk, body[data-fp="o"] .fp-nav { padding: 18px 16px; }
   .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fo-tmn { padding: 20px 18px; }
+  #tmn.fo-tmn { padding: 20px 16px; } #tmn .tm-acts, #tmn .tm-tl { grid-template-columns: minmax(0, 1fr); } #tmn h2 { font-size: 1.35rem; } #tmn .tm-tl { border-top: 0; border-inline-start: 2px solid #57D9C7; margin-inline-start: 6px; } #tmn .tm-tl li { padding: 0 0 12px; padding-inline-start: 16px; } #tmn .tm-tl li::before { top: 4px; inset-inline-start: -7px; } #tmn .tm-tl li:last-child { padding-bottom: 0; }
 }
 @media (max-width: 380px) {
   body[data-fp="o"][data-fp][data-fp][data-fp] header .brand .brand-en { font-size: 1.1rem; letter-spacing: 0.12em; }
