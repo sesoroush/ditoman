@@ -8,7 +8,7 @@ nav_v2) to make the English twin, SEO, search and sitemap. See data/series/READM
 
 Markdown rules: '# ' title line is skipped; first paragraph becomes the lead quote; '## ' / '### ' headings;
 '- ' lists; '|' tables; **bold** for key words; [text](https://...) external links (collected into
-"Direct sources"); [text](page.html) or (page.html#id) internal links. No other markdown.
+"Direct sources", unless meta.json gives "sources": [[title, url], ...]); [text](page.html) or (page.html#id) internal links; a line "@@FIG <image path>|<caption>" inserts a figure. No other markdown.
 """
 import re, sys, json, pathlib, html as H
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -33,6 +33,9 @@ def conv(md, fa):
         if not L: i += 1; continue
         if L.startswith("# "): i += 1; continue
         if L.startswith(SKIP_PREFIX): i += 1; continue
+        if L.startswith("@@FIG "):
+            src, _, cap = L[6:].partition("|")
+            out.append(f'<figure style="margin:18px 0"><img src="{src.strip()}" loading="lazy" alt="{H.escape(re.sub(r"[\[\]()*]", "", cap)[:140], quote=True)}" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">{inline(cap, fa)}</figcaption></figure>'); i += 1; continue
         if L.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -68,8 +71,8 @@ def tail(fa, md):
     g = "<dl>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in gl) + "</dl>"
     more = FA_MORE if fa else EN_MORE
     m = "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in more) + "</ul>"
-    srcs = ext_sources(md, fa)
-    s = '<ul class="sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(t)}</a></li>' for t, u in srcs.values()) + "</ul>"
+    srcs = [tuple(x) for x in M["sources"]] if M.get("sources") else list(ext_sources(md, fa).values())
+    s = '<ul class="sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(t)}</a></li>' for t, u in srcs) + "</ul>"
     note = (f"<p>{M['note_fa']}</p>" if fa else f"<p>{M['note_en']}</p>")
     return (f"<h2 data-sh>{'واژه‌نامه کوتاه' if fa else 'Short glossary'}</h2>{g}\n<h2 data-sh>{'بیشتر بخوانید' if fa else 'Read more'}</h2>{m}\n"
             f"<h2 data-sh>{'منابع مستقیم' if fa else 'Direct sources'}</h2>{s}\n{note}\n")
