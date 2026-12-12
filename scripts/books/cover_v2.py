@@ -49,7 +49,8 @@ DESK = {"red": "#E5383B", "orange": "#F5A100", "blue": "#2F6BFF", "green": "#1FA
 FIELD_DESK = {"crypto": "orange", "investing": "orange", "trade": "orange", "fintech": "violet", "philosophy": "violet",
               "future": "violet", "economics": "teal", "science": "teal", "water": "teal", "development": "green",
               "clean-energy": "green", "technology": "blue", "programming": "blue", "law": "blue",
-              "resources": "brick", "culture": "brick", "political-economy": "red"}
+              "resources": "brick", "culture": "brick", "political-economy": "red",
+              "architecture": "brick", "health": "green", "household": "orange", "iran-mideast": "brick"}
 
 
 def facts(meta):
