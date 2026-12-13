@@ -83,8 +83,18 @@ def body(t, esc):
     busy = sorted(active, key=lambda c: -c['value'])
     adv = len(ups) * 100 / len(active)
     dec = len(downs) * 100 / len(active)
+    # Give each linked issuer one addressable, readable quote before JavaScript loads.
+    # A stock can be present in more than one leaderboard.
+    top = [c for c in cs if c['cap']][:100]
+    targets = {}
+    for c in top + ups[:5] + downs[:5] + busy[:5]:
+        title = t(esc(c['sym'] + ' · ' + c['fa']), esc(c['en']))
+        targets[c['id']] = (f'<div class="bh-target" id="stock-{c["id"]}">{title} · '
+                            f'<bdi dir="ltr">{c["id"]}</bdi> · {num(c["close"],1)} '
+                            f'{t("تومان", "toman")}</div>')
+
     rows = []
-    for i, c in enumerate([c for c in cs if c['cap']][:100], 1):
+    for i, c in enumerate(top, 1):
         more = ' class="bh-extra" hidden' if i > 20 else ''
         rows.append(f'<tr{more}><td class="rk">{num(i)}</td><td>{company(c)}</td><td>{num(c["cap"]/1000,2)}</td><td>{pct(c["change"])}</td></tr>')
     source = f'<a href="{esc(snap["source"])}">{t("آرشیو معاملات", "Trading archive")}</a>' if snap.get('source') else ''
@@ -100,7 +110,7 @@ def body(t, esc):
     <section class="bh">
       <div class="bh-head">
         <div><h1>{t("تالار بورس", "Stock exchange hall")}</h1>
-        <p class="bh-sub"><a class="xl" href="iran.html">{t("بورس تهران و فرابورس ایران", "Tehran Stock Exchange and Iran Fara Bourse")}</a></p></div>
+        <p class="bh-sub"><a class="bh-iran" href="iran.html">{t("بورس تهران و فرابورس ایران", "Tehran Stock Exchange and Iran Fara Bourse")}</a></p></div>
         <div class="bh-q" id="bhq">
           <label for="bh-in">{t("جست‌وجو با نماد، نام فارسی یا انگلیسی و شناسه سهم", "Search by company, ticker or ISIN")}</label>
           <div class="bh-qb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg><input id="bh-in" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bh-res" aria-autocomplete="list"></div>
@@ -127,6 +137,7 @@ def body(t, esc):
           <label>{t("گزینه دوم","Second")}<select id="bh-b"></select></label>
         </div>
         <div id="bh-pair" aria-live="polite"></div>
+        {''.join(targets.values())}
         <p class="bh-src">{t("تغییر روز نسبت به قیمت مرجع بورس است. مبالغ به میلیارد تومان است، مگر آنکه واحد دیگری ذکر شود. ارزش بازار از آخرین قیمت پایانی هر نماد محاسبه شده است. خط تیره یعنی داده کافی نیست. دوره‌های مالی را پیش از مقایسه بررسی کنید.","Daily change uses the exchange reference price. Amounts in billion toman unless specified. Capitalisation uses each stock’s last available close. A dash means insufficient data. Check reporting periods before comparing.")}</p>
       </section>
       <section class="bh-sec" id="bh-returns">
@@ -138,7 +149,7 @@ def body(t, esc):
           <label>{t("پایان","To")}<select id="bh-to"></select></label>
         </div>
         <div id="bh-result" aria-live="polite"></div>
-        <p class="bh-src">{t("این مقایسه بر پایهٔ قیمت پایانی خام است. سود نقدی و افزایش سرمایه لحاظ نشده‌اند و ممکن است تغییر قیمت را گمراه‌کننده کنند. هر دو سهم باید در دو تاریخ انتخابی معامله شده باشند. تورم از نسبت شاخص قیمت مصرف‌کننده در دو ماه متفاوت به دست می‌آید.","Unadjusted closing prices exclude dividends and capital changes. Corporate actions can distort price changes. Both stocks must trade on both dates. Inflation uses consumer price indices for two different months.")}</p>
+        <p class="bh-src">{t("این مقایسه بر پایهٔ قیمت پایانی خام است. سود نقدی و افزایش سرمایه لحاظ نشده‌اند و ممکن است تغییر قیمت را گمراه‌کننده کنند. هر دو سهم باید در دو تاریخ انتخابی معامله شده باشند. <a href='lesson12.html'>تورم</a> از نسبت شاخص قیمت مصرف‌کننده در دو ماه متفاوت به دست می‌آید.","Unadjusted closing prices exclude dividends and capital changes. Corporate actions can distort price changes. Both stocks must trade on both dates. <a href='lesson12.en.html'>Inflation</a> uses consumer price indices for two different months.")}</p>
         <p class="bh-src"><a href="https://github.com/alitamizi/tse-data/tree/b860ecf1097ffe3e995bc1240edb7097ad6821b2">{t("سابقه معاملات","Price history")}</a> · <a href="market/series/usd_free.json">{t("دلار آزاد","USD in toman")}</a> · <a href="market/series/gold18_gram.json">{t("هر گرم طلای ۱۸ عیار","18K gold per gram")}</a></p>
       </section>
       <section class="bh-sec" id="bh-top"><h2>{t("بزرگ‌ترین شرکت‌های بورس", "Largest listed companies")} <small>{t("ارزش بازار، هزار میلیارد تومان", "market value, trillion toman")}</small></h2>
@@ -248,6 +259,9 @@ html[lang=en] .bh .bh-ml .c{text-align:right}
 .bh .bh-res .nm{max-width:none;white-space:normal}
 .bh .bh-ml .nm{max-width:100%}
 .bh .bh-kpi .c{text-align:start;align-self:start}
+.bh-target{display:none}
+.bh-target:target{display:block;scroll-margin-top:100px}
+#bh-pair:not(:empty) ~ .bh-target{display:none}
 .bh .bh-ctrl{display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px;margin:12px 0}
 .bh .bh-ctrl label,.bh details{font-size:.84rem;font-weight:600}
 .bh details{margin:12px 0;line-height:1.9}

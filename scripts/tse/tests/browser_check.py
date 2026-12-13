@@ -18,6 +18,24 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def static_quotes(browser, origin, en):
+    """Test the actual links before hydration, including repeated leaderboard stocks."""
+    p = browser.new_page(java_script_enabled=False)
+    p.route('**/*', lambda route: route.continue_() if route.request.url.startswith(origin) else route.abort())
+    p.goto(origin + ('bourse.en.html' if en else 'bourse.html'))
+    links = set(p.locator('.bh a[href^="#stock-"]').evaluate_all('els => els.map(a => a.hash.slice(1))'))
+    targets = p.locator('.bh-target').evaluate_all('els => els.map(e => e.id)')
+    assert links and len(targets) == len(set(targets)) and links == set(targets)
+    first = p.locator('.bh-co').first
+    anchor = first.get_attribute('href')
+    first.click()
+    target = p.locator(anchor)
+    target.wait_for(state='visible', timeout=5000)
+    assert anchor[7:] in target.text_content()
+    print('PASS static quotes', len(links), 'en' if en else 'fa', flush=True)
+    p.close()
+
+
 def exercise(browser, origin, en, width):
     issues = []
     p = browser.new_page(viewport={'width': width, 'height': 850}, reduced_motion='reduce')
@@ -94,6 +112,8 @@ if __name__ == '__main__':
         threading.Thread(target=server.serve_forever,daemon=True).start()
         b = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
         try:
+            for english in (False, True):
+                static_quotes(b, 'http://127.0.0.1:%s/' % server.server_port, english)
             for w in (360,768,1280):
                 for english in (False,True):
                     exercise(b,'http://127.0.0.1:%s/' % server.server_port, english,w)
