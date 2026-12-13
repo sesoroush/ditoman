@@ -2028,30 +2028,15 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
     return out
 
 
-def main():
-    items = load()
-    home = "index.html" if LIVE else "front.html"
-    if LIVE:
-        keep_classic()
-    pages = {home: front(items)}
-    en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
-    for k in ("markets", "technology", "lights"):
-        pages[DESKS[k]["href"]] = hub(k, items)
-        en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
-    pages["photo-credits.html"] = credits_page(items)
-    en_titles["photo-credits.html"] = "Photo credits | Ditoman"
-    pages["automotive.html"] = automotive(items)
-    en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
-    pages["housing.html"] = housing(items)
-    en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
+def add_bourse(pages, en_titles):
     import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
     pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
                                  "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
                                  bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
     en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
-    for k, d in TOPICS.items():
-        pages[d["href"]] = topic_hub(k, items)
-        en_titles[d["href"]] = f"{d['en']} | Ditoman"
+
+
+def write_pages(pages, en_titles):
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
@@ -2072,6 +2057,36 @@ def main():
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
+
+
+def main():
+    if "--bourse-only" in sys.argv:
+        if not LIVE:
+            raise SystemExit("--bourse-only requires --live")
+        pages, en_titles = {}, {}
+        add_bourse(pages, en_titles)
+        write_pages(pages, en_titles)
+        return
+    items = load()
+    home = "index.html" if LIVE else "front.html"
+    if LIVE:
+        keep_classic()
+    pages = {home: front(items)}
+    en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
+    for k in ("markets", "technology", "lights"):
+        pages[DESKS[k]["href"]] = hub(k, items)
+        en_titles[DESKS[k]["href"]] = f"{DESKS[k]['en']} | Ditoman"
+    pages["photo-credits.html"] = credits_page(items)
+    en_titles["photo-credits.html"] = "Photo credits | Ditoman"
+    pages["automotive.html"] = automotive(items)
+    en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
+    pages["housing.html"] = housing(items)
+    en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
+    add_bourse(pages, en_titles)
+    for k, d in TOPICS.items():
+        pages[d["href"]] = topic_hub(k, items)
+        en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    write_pages(pages, en_titles)
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 
