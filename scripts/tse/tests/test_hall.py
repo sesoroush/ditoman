@@ -77,6 +77,20 @@ class HallTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'mixed'):
             refresh.validate({k:dict(v, dEven=20190101) for k,v in fixture.items()},old,old['date'])
 
+    def test_persian_artwork_stays_off_english_page(self):
+        # The text is part of the image, so browser text checks cannot see it.
+        items = {c['id']: c for c in media.catalogue(model.issuers(self.snap))}
+        for ticker in ('IRO3DIBZ0001', 'IRO1ASIA0001', 'IRO1BALB0001',
+                       'IRO1BARZ0001', 'IRO3ATAP0001', 'IRO3NGRE0001'):
+            if ticker not in items:
+                continue
+            art = items[ticker].get('art', {})
+            self.assertIn('fa', art)
+            self.assertNotEqual(art['fa']['path'], art.get('en', {}).get('path'))
+        for ticker in ('IRO1BSDR0001', 'IRO1VSIN0001'):
+            if ticker in items:
+                self.assertFalse(items[ticker]['art']['en']['path'].endswith('/cover.webp'))
+
     def test_history(self):
         row = dict(insCode='100',dEven=20261201,pClosing=357,zTotTran=7)
         data = dict(closingPriceDaily=[row,dict(row,dEven=20261202,zTotTran=0)])
