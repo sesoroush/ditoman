@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران | دیتومان</title>
+<meta name="description" content="از تاریخ پنج موج فناوری تا شواهد امروز: هوش مصنوعی با شغل‌ها و هویت حرفه‌ای ما چه می‌کند، ایران چطور می‌تواند از آن فرصت بسازد، و یک مسیر سی‌روزه‌ی عملی…" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/ai-future-of-work.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/ai-future-of-work.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/ai-future-of-work.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/ai-future-of-work.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران | دیتومان" />
+<meta property="og:description" content="از تاریخ پنج موج فناوری تا شواهد امروز: هوش مصنوعی با شغل‌ها و هویت حرفه‌ای ما چه می‌کند، ایران چطور می‌تواند از آن فرصت بسازد، و یک مسیر سی‌روزه‌ی عملی…" />
+<meta property="og:url" content="https://ditoman.com/ai-future-of-work.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/ai-future-of-work/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران | دیتومان" />
+<meta name="twitter:description" content="از تاریخ پنج موج فناوری تا شواهد امروز: هوش مصنوعی با شغل‌ها و هویت حرفه‌ای ما چه می‌کند، ایران چطور می‌تواند از آن فرصت بسازد، و یک مسیر سی‌روزه‌ی عملی…" />
+<meta name="twitter:image" content="https://ditoman.com/editorial/ai-future-of-work/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/ai-future-of-work.html#article",
+   "mainEntityOfPage": "https://ditoman.com/ai-future-of-work.html",
+   "headline": "وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران",
+   "description": "از تاریخ پنج موج فناوری تا شواهد امروز: هوش مصنوعی با شغل‌ها و هویت حرفه‌ای ما چه می‌کند، ایران چطور می‌تواند از آن فرصت بسازد، و یک مسیر سی‌روزه‌ی عملی…",
+   "image": "https://ditoman.com/editorial/ai-future-of-work/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران",
+     "item": "https://ditoman.com/ai-future-of-work.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="index.html"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازارها</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1:eNrtW89u28gZv/cpBjrsqaQ0JEVKRRzAyab1AtHuYjdIjwtKGousKVIgKToJeugGSeyDn2IvSYw2hjdpF+khz0E5tz5Jf9+QkmVblkeWta2wNixxOBxyPn2/7/8M73jC7Yr47u/udP2MdQI3STYqnShMXT8UMQvdrIJr7vhKO3bDboV5sdjeqPhhVzzRvbQfVJgb+64WuG0RbFS+9NOo74bsryw/+nyQH472Ry/z16NXlbt3kgH6y2cFPRb0tG33QreW7Dwtn+j53a4INyppPBQYV6WBd+/4/d4ZgrTdPhs36IEsiTvlpequaFe7BUG4pGWGFviZ0LyGpePSQI5NRHrVcMuQwxl/8num9GBmXDmSG3Yx1HxSYbt+N/U2KkaNg73C73kgyTLAhgCNc3xk1QkrLjJUhDfMUDzwMoaKsPwpjnElNydjTXseK88/8hI+TobxWuMiEy3zlImmXTKxFMtp7lVdCDdkfPzj0cRjw50EQs/KPwh/Ie6DKEmTQtzPMtiXMhe4YW+jQuKcH+av859He//528FoL389CypfcrW4hQB76KYiSafJujB93413hCIBr0fPQcQ/QcYRG+2z/A0RhM+xCi0PoP5R/yn7grWKKeeS5Q7B1SgFFkqUvRvt50f58WhfhZL7bjx/ci8aJn7YU5kZqvOR1Cc/hiodsPw9mu+gU1KjiElovT95O3qlQthm3PH8VHTSYSwgnUM/6IIMcKwkaC7RuM8LoyDqPVXi2MfRi9FLSeCPo1cgdp9+gQqR33d8EXYEqHo0mXEuYT60TE28wMLjgm+vRvufD06keVKTrq8wCfvazfyem0bxXHoCUuBEi5SIOnlFJOX/ZiRc+Qc1HB/KGdg34Xw6hBurMean0UtM/nP+QWlyeuzcicMxm5QmJ0T2AAhJtKLZ+dPQ74ozKnaniknHpEzHBGQaY2IXyGgP0zSaPLQvwqHWTvFgv1uc3aOT9OlAwA/IoaXzEU8wT1d0ieAgEWUvRRtxFJRP+tYNxbl44puBCBldO8eBYmLYiNm+zccv8ieHGdyQ9+9Gcfcq07EHWMmafz4gU/ou/7CAZd8MApbAUvhReMro8lAwBw3wmVgvD2fZLmkcEE9Yf3DK4ZJLxS+eBddu7A6mndj0IwdgeZDQjy7oOnsB/YOpHu8qsVuUId+fZ8bg7oUf3It9AsU905n6gahc5Yv7qeZDoKg367HMF7v3oicblRqrMcPC/2xRGbipx8DaVp1ZHrcybm/Vn7FWgzW8Br65URxsr15h234AmQyjEMQkENwdSHlnGMciTO/DxsbjXq0MRrjemHQhthAdd7BRiaMhxdFT3X+J/HDcLwOUrDdbaFNt9fHHxB7MgWBOPLIkCBbjTY/bLQccz7R6ixtoPHZavOhorAUGKwrBVJCZH5ItrSFQA261bJ1aAdctzdLtTYMZjB7BWVOHptQ8S7fc006uN/GxHnJH3sbkYzJDB7jNskXqxk297uk13sKQcXst0L5+WKsC6Jwwd0k0TcZ50NQc1mQOYVLLAB23HvNai+MJtUyzPSuz1wGD/02ArwLf/IB/SQSbzMzMFq/LA3SpUZzJo8maHn3zOg68Ic9wkKcOczwJ95bzbC1UbDV5kAp+l+VFSyIHt2bwRIMh1eq6I4+cu2RX6VPaTZPVOjVW101NGlxeHhCc4HZHt11Dx1T40Gi6x9Ib5/tgoNfEZ958XqmC79w8c2n15A3PlsaUexaBZro2syVUNc0kMGt68zF8qpNphs43JxcZjV0L1byh1FsJqstS8aX9oNQrcDyAQYUmlt+EEHTNZs2sDj3kugPFchiGMzOxNa6jpZmPm2uhXktUJ1SwmVutWDolqHv2VDyJVsaNSUdNMzRjywJSBoylp9nTV84Oxb2a4dnr4fOWL+mcAierC+go0u8VJP9UHTkio61msFtRLC5WRq5TDGhH0c7KigHcNaHuheSglXFzq3HapZma+UxmM870OM3EjQzGH7Z/LSz4W1kzIDThfUd7agYcqzLxYpFUZxhQRL2aYMp0m0hjxnEQb3S4Tk0OOy6zTwPm2tGQr3KGcMqA6aZLOG4BPItZpdtFPtupaXUN42pwALwGfGXWyse5aQ2BV9msj5trkSHBlOTHRQgNV42zkyO1ZAiO+gtWgrdY5iqw9OatKHiuJZqD2NbCN69NEOTMAaj25uk5lRiKKNpGpgtU6YtQpcKeGRRSUId/sKRE4AOJWAv/8H70Agr7Mj+UoH4i337yVi0r2pLIANa+6Pod0PVruYwjKomN9mRRjEyOclHsSzd1QW8aoXi9XPE49jtiRYVLJ0A2x0j2HK1B9qHh1bO1qBqPnn8+IFFaoGr8rWTkYh7ADUTYdVcTI6IwaWfckoGgRUVIFJEb8Nl1qiea2ZoU70fPKfdFrWOxmnFRKWZjBi+EyiAWSbKisJ2bBMlU8E6xOtUvHKpHZY3pC2i1qNsh22x6zprUHSntPab64i/5GzQ/ArJDNf0B21ksiK+LaVHUxyh/RUbMqD22g4YG3Bzys82AdKiBHNmARjUkQEYBkCFLjXXPWAvNekPB7clbln/IjyniXcDS3ZcMf8rabrjzf5MUow7hOQF8DSmYQyplASjLsxjFqIht6vK4LquWU8kuUkkc/k7VCuUVTLgiqvL2KP9dCKJtt5NqHU90dm4xUsAICyuHnw+gO/lPQEeCpRZx/hF8ZpLPi61mdjogPb0t+l1z2ST/F4UTag6pJfptESeeP/iVsgEQhmxA1vkVV3NkXXJ6Be46GYAsI2srqiXPKEVMn2pYgWvRWlxDOtdsLYKcAidEpAVUtL6K7ci0mjrpUwaPYQ8Yu6S6vJqMc3rztFKmWewUXkrE0v6tbClnPIUkPWp9rYIOhqEIsCNmyc+ZqQfa7mAmRuwcCSVku7TkP3AHItayOkbog+429jG6cY92tP/QxvidCsJ1yc8ImxLpBQlUsbcF2Bn/xuMGxGq0fCuD6k9IXz+dWoTZ/p2dw3UWCLcILIDAnyecO2NRi+ac+KodDdPbrZSXViuPZRnmeLIBeGFvskkMXijkFfSWC3gb3JZkrrkdL/+F7NDL/AMhdpj/Q24Kw0dtaevBmP9sEAV+Z8E1Lnp5rnOrUZd7e9qk916t6iJZqRAnjrfOl7vdFwkPUQl6LTeUvVikHuS5IXbgT69DXLrX3pMxSLkelqaD5A/Vaqr3RbUMM39I+9f2cTO4+4IW4GlVSCmWEoHoxW7/rGifpbUdCN2Pq5PX526K1DfY0KekjvdQ0p5HoPBT19VREwWNj26WRhnSqInEA6JiHpnxsO3vuAUrb5hMKkC/wdaLt2qkficpmUfr7u6u7odJ6pJwSNaWL17qyGuqN8pf6N574vEiYvvVmLQLNmH8KszpyelrNdXyXef/Ao6p88w=-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/ai-future-of-work/16x9-800.webp" srcset="editorial/ai-future-of-work/16x9-400.webp 400w, editorial/ai-future-of-work/16x9-800.webp 800w, editorial/ai-future-of-work/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="مردی از پشت، با کوله‌پشتی، از ارتفاعات به تهران در غروب و رشته‌کوه البرز نگاه می‌کند" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/ai-future-of-work/16x9-800.webp" srcset="editorial/ai-future-of-work/16x9-400.webp 400w, editorial/ai-future-of-work/16x9-800.webp 800w, editorial/ai-future-of-work/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A man seen from behind, with a backpack, looks over Tehran at sunset and the Alborz mountains" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">تصویر مفهومی تولیدشده با هوش مصنوعی برای دیتومان؛ عکس مستند نیست.</span><span lang="en">AI-generated concept illustration made for Ditoman; not a documentary photograph.</span></p></div>
+<div class="lesson-badge"><span lang="en">Learn</span><span lang="fa">آموزش</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران</h1>
+<div data-h1 lang="en">When Jobs Change: AI, Work, Identity and the Path Forward for Iran</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">تغییر شیوه‌ی کار پایان ارزش انسان نیست؛ دعوتی است به بازآفرینی مهارت‌ها</p>
+<p class="subtitle" lang="en">A change in how we work is not the end of human worth; it is an invitation to rebuild skills</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز اقتصاد و بازار · ویرایش: <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span><span class="i-en" lang="en">Economy &amp; Markets desk · Edited by <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۱ از ۴</b><b lang="en">1 in 4</b><span lang="fa">شاغل جهان در حرفه‌ای با درجاتی از مواجهه با هوش مصنوعی مولد (ILO، ۲۰۲۵)؛ نه حذف شغل</span><span lang="en">workers worldwide in an occupation with some exposure to generative AI (ILO, 2025); not job loss</span></div>
+<div class="stat"><b lang="fa">+۷۸ میلیون</b><b lang="en">+78 million</b><span lang="fa">خالص افزایش نقش شغلی تا ۲۰۳۰: ۱۷۰ میلیون جدید در برابر ۹۲ میلیون جابه‌جاشده (WEF)</span><span lang="en">net rise in roles by 2030: 170 million new against 92 million displaced (WEF)</span></div>
+<div class="stat"><b lang="fa">۴۰٪ و ۱۸٪</b><b lang="en">40% and 18%</b><span lang="fa">کاهش زمان و بهبود کیفیت در یک آزمایش نوشتاری با ۴۵۳ متخصص (Science، ۲۰۲۳)</span><span lang="en">less time and higher quality in a writing experiment with 453 professionals (Science, 2023)</span></div>
+<div class="stat"><b lang="fa">۸۵٪</b><b lang="en">85%</b><span lang="fa">ایرانیان اینترنت‌کاربر در ۲۰۲۴ (بانک جهانی)؛ دسترسی به ابزار هوشمند الزاماً هم‌سطح آن نیست</span><span lang="en">of Iranians used the internet in 2024 (World Bank); access to AI tools is not necessarily at that level</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>اگر ابزاری بتواند بخشی از کاری را که سال‌ها برای یاد گرفتنش وقت گذاشته‌ایم در چند ثانیه انجام دهد، چه بر سر جایگاه حرفه‌ای، درآمد و احساس ارزشمندی ما می‌آید؟</blockquote>
+<p>این پرسش دیگر فقط مال مهندس‌ها و برنامه‌نویس‌ها نیست. مترجم، حسابدار، طراح، معلم، کارمند اداری، فروشنده و دانشجو هم گاهی شب‌ها به آن فکر می‌کنند. این مقاله از تاریخ فناوری شروع می‌کند، به اقتصاد و سلامت روان می‌رسد و در پایان یک مسیر عملی سی‌روزه پیشنهاد می‌دهد. پیام اصلی‌اش ساده است: وقتی بازار برای یک مهارت قیمت تازه‌ای می‌گذارد، ارزش انسانی صاحب آن مهارت کم نمی‌شود. آینده را با دانش، تمرین، قضاوت و مسئولیت‌پذیری می‌شود ساخت.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="957" src="editorial/ai-future-of-work/five-waves.webp" alt="تصویر مفهومی تولیدشده با هوش مصنوعی از گذار ابزارهای تولید و دانش، از چاپخانه تا تراشه؛ تصویرسازی است، نه عکس مستند." style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">تصویر مفهومی تولیدشده با هوش مصنوعی از گذار ابزارهای تولید و دانش، از چاپخانه تا تراشه؛ تصویرسازی است، نه عکس مستند.</figcaption></figure>
+<h2 data-sh>وقتی مهارت و هویت به هم گره می‌خورند</h2>
+<p>شغل فقط درآمد نیست. برای بسیاری از ما کار، نظم روزانه، تعلق اجتماعی، حس توانمندی و معنا هم هست. به همین دلیل وقتی قیمت یا کمیابی یک مهارت عوض می‌شود، گاهی بی‌اختیار آن را با ارزش خودمان اشتباه می‌گیریم.</p>
+<p>سازمان جهانی بهداشت ناامنی شغلی، دستمزد ناکافی و سرمایه‌گذاری اندک روی رشد حرفه‌ای را از عوامل خطر برای سلامت روان در محیط کار می‌داند (<a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" rel="noopener">۷</a>). پس اگر این روزها دلشوره دارید، چیز عجیبی نیست. اما دلشوره یک اطلاعات است، نه حکم. می‌گوید باید بیشتر بدانیم و آماده‌تر باشیم.</p>
+<h2 data-sh>ابعاد جهانی تحول: چند عدد، با تفسیر درست</h2>
+<p>سازمان بین‌المللی کار (ILO) در بازنگری ۲۰۲۵ خود برآورد می‌کند که حدود یک نفر از هر چهار شاغل جهان در حرفه‌ای کار می‌کند که درجاتی از مواجهه با هوش مصنوعی مولد دارد، و حدود ۳٫۳ درصد از شاغلان در بالاترین گروه مواجهه‌اند (<a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" rel="noopener">۱</a>). این عدد درباره مواجهه وظایف با فناوری است. معنایش این نیست که یک‌چهارم شغل‌ها حذف می‌شوند یا یک‌چهارم مردم بیکار خواهند شد.</p>
+<p>نکته دیگر همان گزارش این است که مواجهه در کشورهای پردرآمد بسیار بیشتر است: حدود ۳۴ درصد اشتغال در کشورهای پردرآمد در برابر ۱۱ درصد در کشورهای کم‌درآمد. در بالاترین گروه، سهم زنان (۴٫۷ درصد) از مردان (۲٫۴ درصد) بیشتر است، چون کارهای دفتری و اداری بیشترین مواجهه را دارند.</p>
+<p>مجمع جهانی اقتصاد در گزارش «آینده مشاغل ۲۰۲۵» که بر داده بیش از هزار شرکت تکیه دارد، پیش‌بینی می‌کند تا ۲۰۳۰ حدود ۱۷۰ میلیون نقش شغلی تازه ساخته شود و ۹۲ میلیون نقش جابه‌جا یا حذف شود؛ یعنی خالص ۷۸ میلیون افزایش (<a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" rel="noopener">۲</a>). همین گزارش می‌گوید نزدیک به ۴۰ درصد مهارت‌های موردنیاز در کار تغییر خواهد کرد. این پیش‌بینی بر مجموعه‌ی روندهای فناوری، اقتصاد، جمعیت و گذار سبز استوار است، نه فقط هوش مصنوعی.</p>
+<ul><li>۱۷۰ میلیون: نقش جدید پیش‌بینی‌شده تا ۲۰۳۰</li><li>۹۲ میلیون: نقش جابه‌جاشده یا حذف‌شده</li><li>۷۸ میلیون: خالص افزایش</li></ul>
+<p>اما یک هشدار مهم دارد: فرصت‌های تازه لزوماً به همان آدم‌ها، شهرها و کشورهایی نمی‌رسند که کارشان را از دست می‌دهند. برای همین یادگیری و حمایت از گذار شغلی باید پیش از تغییر شروع شود، نه بعد از آن.</p>
+<h2 data-sh>پنج موج فناوری؛ تاریخ چه به ما می‌آموزد؟</h2>
+<div class="tw"><table><thead><tr><th>دوره</th><th>تغییر در شیوه‌ی کار</th><th>درس اقتصادی</th></tr></thead><tbody><tr><td>۱۷۶۰ تا ۱۸۴۰؛ صنعتی‌شدن</td><td>ماشین بخار و نساجی مکانیکی تولید دستی را تغییر داد</td><td>مهارت تازه، ماشین‌داری و سرمایه اهمیت یافت</td></tr><tr><td>۱۸۷۰ تا ۱۹۳۰؛ تولید انبوه</td><td>برق و خط مونتاژ تولید استاندارد و مقیاس‌پذیر را گسترش دادند</td><td>تخصص در فرایند، تعمیر و کیفیت ارزشمند شد</td></tr><tr><td>۱۹۶۰ تا ۱۹۹۰؛ رایانه</td><td>محاسبه، ثبت اسناد و بسیاری از کارهای دفتری دیجیتال شد</td><td>نرم‌افزار و تحلیل به مهارت پایه تبدیل شد</td></tr><tr><td>۱۹۹۰ تا ۲۰۲۰؛ اینترنت</td><td>انتقال اطلاعات، تجارت و ارتباط از راه دور گسترش یافت</td><td>کانال فروش و ارتباط با مشتری تغییر کرد</td></tr><tr><td>از ۲۰۲۲؛ هوش مصنوعی مولد</td><td>تولید متن، تصویر، تحلیل و بخشی از کارهای شناختی سریع‌تر شد</td><td>تعریف مسئله، ارزیابی، ترکیب دانش و مسئولیت مهم‌تر شد</td></tr></tbody></table></div>
+<p>درسی که کمتر گفته می‌شود: رابرت آلن، تاریخ‌نگار اقتصادی، نشان می‌دهد در بخش مهمی از نیمه‌ی نخست قرن نوزدهم در بریتانیا، رشد تولید به ازای هر کارگر از رشد دستمزد واقعی جلوتر افتاد؛ بعد از میانه‌ی قرن، دستمزد و بهره‌وری به هم نزدیک‌تر شدند (<a href="https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" rel="noopener">۳</a>). پژوهش‌های بعدی، از جمله بازبینی نیکلاس کرافتس، درباره‌ی طول و شدت این فاصله اختلاف‌نظر دارند (<a href="https://econpapers.repec.org/RePEc:oup:oxecpp:v:74:y:2022:i:1:p:1-13." rel="noopener">۴</a>).</p>
+<p>پس تاریخ به ما نمی‌گوید هر فناوری فوراً رفاه همه را بالا می‌برد. گذار می‌تواند هزینه‌دار باشد. کیفیت آموزش، امکان جابه‌جایی حرفه‌ای، دسترسی به ابزار و نحوه‌ی تقسیم منافع است که نتیجه را تعیین می‌کند. و همین‌جاست که امید واقعی شکل می‌گیرد: این چهار عامل را کمابیش می‌شود تغییر داد. آموزش، مهارت و دسترسی را می‌شود ساخت.</p>
+<h2 data-sh>این‌بار چه چیزی فرق دارد؟</h2>
+<p>ماشین صنعتی نیروی بدنی را گسترش داد، رایانه محاسبه را تند کرد و اینترنت هزینه‌ی انتقال اطلاعات را پایین آورد. ابزارهای مولد حالا در بخشی از کار شناختی هم نقش می‌گیرند. عامل‌های هوشمند می‌توانند بعضی جریان‌های چندمرحله‌ای را اجرا کنند، اما توانایی‌شان یکنواخت نیست و به کیفیت داده، ابزار، زمینه و کنترل انسانی بستگی دارد.</p>
+<p>شواهد تجربی را ببینیم، نه فقط وعده‌ی فناوری:</p>
+<ul><li>در آزمایشی که در مجله‌ی Science منتشر شد، نوی و ژانگ ۴۵۳ متخصص تحصیل‌کرده (بازاریاب، مشاور، تحلیلگر، منابع انسانی و مدیر) را در وظایف نوشتاری حرفه‌ای بررسی کردند. گروهی که از ابزار استفاده کرد، وظیفه را حدود ۴۰ درصد سریع‌تر انجام داد و کیفیت خروجی‌اش از نگاه ارزیاب‌های مستقل حدود ۱۸ درصد بهتر بود (<a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714" rel="noopener">۵</a>).</li><li>در مطالعه‌ی برینیولفسون، لی و ریموند روی ۵٬۱۷۲ کارمند پشتیبانی مشتری، تعداد مسئله‌های حل‌شده در ساعت به‌طور متوسط ۱۵ درصد بالا رفت. کارکنان کم‌تجربه‌تر در این مطالعه بیشترین بهره را بردند، و بهترین‌ها فقط سود ناچیزی گرفتند (<a href="https://digitaleconomy.stanford.edu/publication/generative-ai-at-work" rel="noopener">۶</a>).</li></ul>
+<p>این دو مطالعه درباره‌ی وظیفه‌ها و محیط‌های مشخص‌اند و ضمانتی برای همه‌ی حرفه‌ها نیستند. حتی پاسخ ظاهراً حرفه‌ای ممکن است اطلاعات نادرست، کد آسیب‌پذیر یا نتیجه‌گیری نامعتبر داشته باشد. اما یک نکته‌ی امیدبخش در آن‌ها هست: ابزار به کسی که تازه شروع کرده بیشتر کمک کرده تا به استاد. یعنی دروازه‌ی یادگیری برای تازه‌واردها می‌تواند عریض‌تر شود.</p>
+<h3>از انجام وظیفه تا حل مسئله</h3>
+<p>واحد تحلیل باید وظیفه باشد، نه صرفاً عنوان شغلی. هر حرفه از وظیفه‌های متعدد ساخته شده و ابزار معمولاً بخشی از آن‌ها را برمی‌دارد، نه همه را.</p>
+<div class="tw"><table><thead><tr><th>حوزه</th><th>وظیفه‌ی قابل واگذاری</th><th>نقش انسانی مهم</th></tr></thead><tbody><tr><td>حسابداری</td><td>ثبت، دسته‌بندی و تطبیق اولیه</td><td>حسابرسی، کنترل مالی، قانون و پاسخ‌گویی</td></tr><tr><td>برنامه‌نویسی و طراحی وب</td><td>کد پایه و نمونه‌ی اولیه</td><td>معماری، امنیت، آزمون و تجربه‌ی کاربر</td></tr><tr><td>طراحی و محتوا</td><td>طرح و پیش‌نویس</td><td>هویت برند، اصالت و کنترل کیفیت</td></tr><tr><td>مهندسی و تولید</td><td>محاسبه و مستندسازی</td><td>آزمون، ایمنی و تصمیم فنی</td></tr><tr><td>ترجمه و ویراستاری</td><td>ترجمه و اصلاح اولیه</td><td>زمینه‌ی فرهنگی، اصطلاحات و صحت</td></tr><tr><td>مشاوره‌ی مالی و حقوقی</td><td>گردآوری و خلاصه‌ی اطلاعات</td><td>شناخت زمینه، ضوابط و مسئولیت حرفه‌ای</td></tr></tbody></table></div>
+<p>ارزش یک متخصص از مجموعه‌ی توانایی‌هایش و کیفیت تصمیم‌هایش ساخته می‌شود، نه از سرعت نوشتن یک متن.</p>
+<h2 data-sh>سلامت روان، معنای کار و سازگاری</h2>
+<p>اضطراب ناشی از تغییر شغل می‌تواند به بی‌حوصلگی، مقاومت در برابر یادگیری یا مقایسه‌ی دائمی با دیگران برسد. نگران بودن در چنین وضعیتی قابل‌درک است، اما احساس بی‌معنایی را نباید خودکار یک بیماری پزشکی دانست.</p>
+<p>سه نگاه کهن و آزموده می‌توانند کمک کنند:</p>
+<ul><li>رواقی‌گری: چیزهایی که در اختیار ما نیست را از کارهایی که امروز می‌توانیم انجام دهیم جدا کنیم.</li><li>فلسفه‌ی دکارت: باورهای قبلی‌مان درباره‌ی تخصص، موفقیت و مسیر حرفه‌ای را با شواهد بیازماییم.</li><li>اگزیستانسیالیسم: ارزش‌هایمان را بشناسیم و با انتخاب‌های آگاهانه معنا بسازیم، فراتر از عنوان شغلی.</li></ul>
+<p>این سه نگاه را در گزارش <a href="philosophy-art-of-living-stoicism-descartes-existentialism.html">هنر زندگی در جهانی که همیشه مطابق میل ما پیش نمی‌رود</a> کامل‌تر بررسی کرده‌ایم.</p>
+<p>برای کاهش فشار، مقایسه‌ی خودتان با دیگران را محدود کنید، زمان مشخصی را به یادگیری اختصاص دهید، با آدم‌های مورد اعتماد درباره‌ی نگرانی‌هایتان حرف بزنید و یک فعالیت معنادار بیرون از کار حفظ کنید. اگر پریشانی یا احساس پوچی ماندگار است و زندگی روزمره را مختل می‌کند، کمک تخصصی سلامت روان ارزشمند است. آموزش فناوری جای درمان یا حمایت اقتصادی را نمی‌گیرد. برای موضوعات مرتبط به بخش <a href="health.html">سلامت</a> سر بزنید.</p>
+<h2 data-sh>ایران؛ چطور از این تحول فرصت بسازیم؟</h2>
+<p>چند داده‌ی واقعی را کنار هم بگذاریم. بانک جهانی نرخ استفاده‌ی ایرانیان از اینترنت را برای ۲۰۲۴ حدود ۸۵ درصد گزارش کرده است (<a href="https://fred.stlouisfed.org/series/ITNETUSERP2IRN" rel="noopener">۸</a>). در همان حال، چشم‌انداز اکتبر ۲۰۲۶ صندوق بین‌المللی پول برای سال ایرانی منتهی به مارس ۲۰۲۷ تورم متوسط حدود ۷۸٫۶ درصد و رشد واقعی منفی حدود ۷٫۶ درصد را پیش‌بینی کرده است (<a href="https://www.almodon.com/economy/2026/10/23/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A5%D9%84%D9%89-786" rel="noopener">۹</a>). همان منبع برای سال بعد بهبود نسبی را پیش‌بینی کرده است. این‌ها برآوردهای همان دوره‌اند، نه نتیجه‌ی قطعی پایان سال.</p>
+<p>دو نکته را صادقانه کنار هم بگذاریم. اول، در شرایط محدودیت منابع و نااطمینانی، افزایش بهره‌وری دو برابر اهمیت پیدا می‌کند: هر ساعتی که با دانش بهتر یا ابزار بهتر آزاد شود، برای خانواده و کسب‌وکار ارزش بیشتری دارد. دوم، نرخ استفاده از اینترنت به‌تنهایی نشان نمی‌دهد که دسترسی مناسب به ابزارهای هوش مصنوعی یا مهارت دیجیتال هم وجود دارد. دسترسی پایدار و قانونی به ابزار، برق و اینترنت، آموزش در حد توان خانواده‌ها، حفاظت از داده و امکان ارتباط تجاری هم لازم است.</p>
+<p>هوش مصنوعی تنها مشکل اقتصاد ایران را حل نمی‌کند. اما در کنار آموزش، سرمایه‌گذاری مولد، زیرساخت و تجربه‌ی انسانی می‌تواند ظرفیت حل مسئله را بالا ببرد. و ایران برای این بازی دست خالی نیست: جمعیتی جوان و تحصیل‌کرده، فرهنگ کارگاهی و صنعتی چندین‌ساله، و میلیون‌ها نفر که هر روز با مسئله‌های واقعی کار و زندگی روبه‌رو می‌شوند. هر کدام از این‌ها وقتی با ابزار دانش ترکیب شود، به مزیت تبدیل می‌شود. نمونه‌ی ملموسش را در مقاله‌ی <a href="ai-small-business.html">هوش مصنوعی و کسب‌وکار کوچک ایرانی</a> و <a href="ai-jobs-wrong-question.html">سؤال اشتباهی که همه درباره‌ی هوش مصنوعی می‌پرسند</a> دیده‌ایم.</p>
+<h3>فرصت‌های واقعی در زندگی و کار</h3>
+<p>در یک کارگاه صنعتی، دستیار هوشمند می‌تواند در تهیه‌ی دستورالعمل، دسته‌بندی گزارش خطا، مستندسازی و آموزش کمک کند؛ مهندس باید صحت و ایمنی را بررسی کند. یک فروشنده می‌تواند فهرست موجودی را سامان دهد، الگوی فروش را بخواند و پاسخ‌های بهتری به مشتری بنویسد. یک دانشجو می‌تواند زبان تخصصی تمرین کند، برای خودش آزمون بسازد و منبع‌ها را دقیق وارسی کند.</p>
+<p>مترجم، معمار، پزشک، کشاورز و هنرمند هم می‌توانند ابزار را به دانش حرفه‌ای خودشان اضافه کنند. برای بهره‌برداری لازم نیست همه برنامه‌نویس شوند. هدف توانمندتر شدن انسان است، نه وابستگی کامل به یک سامانه.</p>
+<h2 data-sh>اقتصاد مهارت؛ بهره‌وری، درآمد و مسئولیت</h2>
+<p>وقتی نوشتن پیش‌نویس و محاسبات اولیه ارزان‌تر می‌شود، کسب‌وکار کوچک می‌تواند کارهایی را که قبلاً زمان‌بر بود سریع‌تر انجام دهد. در عوض رقابت هم ممکن است بیشتر شود. مزیت پایدار از شناخت مشتری، کیفیت، تخصص، اتکاپذیری و ارائه‌ی نتیجه‌ی مفید می‌آید. اگر موضوع اقتصاد خانواده و بنگاه برایتان مهم است، بخش <a href="household-economy.html">اقتصاد خانوار</a> را ببینید.</p>
+<p>یک مثال آموزشی از ارزش زمان آزادشده: فرض کنید کسی هفته‌ای ۱۰ ساعت صرف کارهای تکراری می‌کند و با کنترل انسانی می‌تواند ۳۰ درصد آن را کم کند. این می‌شود ۳ ساعت در هفته، یا ۱۴۴ ساعت در ۴۸ هفته‌ی کاری. این یک محاسبه‌ی فرضی است، نه پیش‌بینی یا تضمین بهره‌وری، و هزینه‌ی اشتراک، زمان آموزش، بررسی خطا و بازکاری هم باید در سنجش بیاید.</p>
+<h3>نقش مدیران، دانشگاه‌ها و جامعه</h3>
+<p>سازمان‌ها بهتر است فرایندها را با همکاری کارکنان بازطراحی کنند، آموزش حین کار بدهند و برای سنجش کیفیت و اثر بر نیروی انسانی شاخص تعیین کنند. دانشگاه‌ها می‌توانند علاوه بر امتحان حفظی، پروژه، دفاع شفاهی، تجربه‌ی عملی و ارزیابی اعتبار منابع را تقویت کنند. دانشجو باید بتواند توضیح دهد چطور به پاسخ رسیده، نه فقط پاسخ را تحویل دهد.</p>
+<p>نهادهای آموزشی و حرفه‌ای هم باید فرصت یادگیری برای کسانی فراهم کنند که به ابزارهای گران یا دوره‌های خصوصی دسترسی ندارند. هزینه‌ی گذار نباید فقط بر دوش کسانی بیفتد که دیرتر فرصت یادگیری پیدا کرده‌اند.</p>
+<h3>پنج قاعده‌ی استفاده‌ی مسئولانه</h3>
+<ul><li>اطلاعات محرمانه‌ی مشتری، بیمار یا شرکت را بدون مجوز وارد ابزار نکنید.</li><li>منبع، تاریخ و واحد عددها را کنترل کنید.</li><li>خروجی را پیش‌نویس بدانید، نه نسخه‌ی نهایی.</li><li>تصمیم‌های حساس پزشکی، مالی، حقوقی و ایمنی را به متخصص مسئول بسپارید.</li><li>کیفیت، زمان و هزینه را پیش و پس از استفاده اندازه بگیرید.</li></ul>
+<h2 data-sh>کتابخانه‌ی دیتومان؛ سه کتاب برای فهم این تحول</h2>
+<p>این سه کتاب از قبل خلاصه‌ی فارسی و انگلیسی دارند.</p>
+<p><a href="book-co-intelligence.html">هم‌هوشی؛ زندگی و کار با هوش مصنوعی</a> (Co-Intelligence، ایتن مالیک، ۲۰۲۴) برای شروع عملی است. از همکاری روزانه با ابزارهای هوشمند، شناخت حدود توانایی‌شان و حفظ نقش انسان در تصمیم می‌گوید. چهار قاعده‌ی محوری نویسنده: هوش مصنوعی را به بررسی مسئله دعوت کنید؛ انسان را در چرخه‌ی کار نگه دارید؛ برای تعامل، نقش و زمینه‌ی روشن تعریف کنید؛ و در نظر بگیرید که توانایی مدل‌ها تغییر می‌کند. تمرین: یک کار تکراری انتخاب کنید، از ابزار بخواهید اول پرسش‌های لازم را مطرح کند و بعد خروجی را با معیار خودتان بررسی و اصلاح کنید.</p>
+<p><a href="book-power-and-progress.html">قدرت و پیشرفت</a> (Power and Progress، دارون عجم‌اوغلو و سایمون جانسون، ۲۰۲۳) برای شناخت اقتصاد فناوری است. پیشرفت فنی می‌تواند تولید را بالا ببرد، اما مسیر فناوری و سازوکارهای اقتصادی تعیین می‌کنند چه کسانی از آن بهره‌مند شوند. هوش مصنوعی هم می‌تواند به تکمیل توانایی انسان برود یا صرفاً وظیفه‌ها را خودکار کند. تمرین: هنگام بررسی یک ابزار تازه، جدا از کاهش هزینه، اثرش بر کیفیت کار، فرصت آموزش، دستمزد و اختیار کارکنان را هم بسنجید.</p>
+<p><a href="book-the-second-machine-age.html">عصر دوم ماشین</a> (The Second Machine Age، اریک برینیولفسون و اندرو مک‌آفی، ۲۰۱۴) برای فهم تغییرهای بلندمدت است. توضیح می‌دهد چرا نوآوری دیجیتال هم فراوانی اقتصادی می‌سازد و هم می‌تواند فاصله‌ی درآمد و فرصت را زیاد کند. تمرین: سه فناوری مؤثر بر حرفه‌ی خود را مشخص کنید و ببینید با ترکیب آن‌ها چه خدمت تازه‌ای می‌شود ساخت.</p>
+<p>خلاصه‌ها بازنویسی تحلیلی‌اند و جای متن کامل کتاب را نمی‌گیرند. فهرست کامل را در <a href="books.html">کتابخانه‌ی دیتومان</a> ببینید.</p>
+<h2 data-sh>یک برنامه‌ی سی‌روزه برای شروع، بی‌سردرگمی</h2>
+<p>قرار نیست در یک ماه همه‌ی فناوری‌های هوش مصنوعی را یاد بگیریم. هدف این است که یک مسئله‌ی واقعی را بهتر حل کنیم، محدودیت‌های ابزار را بشناسیم و عادت یادگیری بسازیم.</p>
+<div class="tw"><table><thead><tr><th>زمان</th><th>اقدام</th><th>خروجی قابل‌اندازه‌گیری</th></tr></thead><tbody><tr><td>روزهای ۱ تا ۷</td><td>هر روز ۲۰ تا ۳۰ دقیقه؛ مبانی، درخواست روشن، بررسی منبع و حفاظت از داده</td><td>فهرست پنج کار پرتکرار و یک نمونه‌ی اولیه</td></tr><tr><td>روزهای ۸ تا ۱۴</td><td>یک کار کم‌ریسک را اول بدون ابزار و بعد با ابزار انجام دهید</td><td>مقایسه‌ی زمان و کیفیت و ثبت خطاها</td></tr><tr><td>روزهای ۱۵ تا ۲۱</td><td>یک پروژه‌ی مرتبط با حرفه: گزارش، کاتالوگ، جدول یا برنامه‌ی آموزشی</td><td>نمونه‌کار قابل ارائه و مستند</td></tr><tr><td>روزهای ۲۲ تا ۳۰</td><td>بازبینی نتیجه با همکار، اصلاح روش، مطالعه‌ی یک کتاب و تنظیم برنامه‌ی ماه بعد</td><td>یک جریان کاری قابل تکرار</td></tr></tbody></table></div>
+<p>سه درخواست نمونه برای تمرین:</p>
+<ul><li>برای دانشجو: این موضوع را با مثال توضیح بده؛ بعد سه سؤال طرح کن و تا وقتی جواب نداده‌ام جواب را نشان نده.</li><li>برای کارمند: این متن غیرمحرمانه را خلاصه کن، ادعاهای نیازمند منبع را جدا کن و هیچ عددی را حدس نزن.</li><li>برای مدیر: این فرایند را به مرحله‌ها تقسیم کن؛ کارهای قابل واگذاری، ریسک‌ها و نقطه‌های نیازمند تأیید انسان را مشخص کن.</li></ul>
+<h3>از کجای دیتومان شروع کنیم؟</h3>
+<p>بخش <a href="learn.html">آموزش</a>، <a href="books.html">کتابخانه</a> و خلاصه‌ی کتاب هم‌هوشی مسیرهای مطالعه‌ی مرتبط‌اند. برنامه‌ی <a href="learn-earn.html">یاد بگیر، توکن بگیر</a> در حال حاضر برای آموزش رمزارز طراحی شده است، نه یک دوره‌ی پاداش‌دار هوش مصنوعی: ده درس و یک آزمون ده‌سؤالی با دست‌کم هشت پاسخ درست. پاداش تابع ضوابط جاری و ظرفیت برنامه است و وعده‌ی درآمد یا سود نیست. در این مقاله هیچ پاداش تازه‌ای وعده داده نمی‌شود.</p>
+<h2 data-sh>نگاه دیتومان</h2>
+<p>هیچ‌کس نمی‌تواند تضمین کند حرفه‌ی امروز ما ده سال دیگر به همین شکل بماند. همان‌طور که هیچ‌کس با دانستن یک ابزار تازه نمی‌تواند درآمد یا امنیت شغلی آینده را تضمین کند. اما می‌توانیم نسبت به تغییر آگاه‌تر باشیم، مهارت‌های قابل‌انتقال را قوی کنیم و یادگیری را بخشی از زندگی روزمره کنیم.</p>
+<p>ارزش انسان فقط به تعداد کارهایی که در یک ساعت انجام می‌دهد نیست. مسئولیت، همدلی، اعتماد، تجربه، تشخیص مسئله و ساختن معنا هم بخشی از زندگی انسانی‌اند. ابزار تازه را باید برای بهتر شدن کیفیت کار و زندگی به خدمت گرفت.</p>
+<p>تغییر شیوه‌ی کار، پایان ارزش انسان نیست؛ دعوتی است به بازآفرینی مهارت‌ها و استفاده‌ی هوشمندانه از تجربه.</p>
+<p>این مقاله توصیه‌ی پزشکی، روان‌درمانی، مالی یا حقوقی نیست. مدیریت تولید محتوا: SMA.</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>مواجهه‌ی شغلی</dt><dd>سهمی از وظایف یک حرفه که ابزار هوش مصنوعی می‌تواند در آن‌ها نقش بگیرد؛ نه احتمال بیکاری.</dd><dt>هوش مصنوعی مولد</dt><dd>نوعی هوش مصنوعی که متن، تصویر یا کد تازه تولید می‌کند.</dd><dt>بهره‌وری</dt><dd>مقدار تولید یا نتیجه به ازای هر ساعت کار.</dd><dt>بازآموزی</dt><dd>یادگیری مهارت تازه برای تغییر یا ارتقای مسیر شغلی.</dd><dt>وظیفه</dt><dd>یک کار مشخص درون یک شغل؛ هر شغل از چند وظیفه ساخته شده است.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="learn.html">آموزش</a></li><li><a href="book-co-intelligence.html">خلاصه کتاب «هم‌هوشی»</a></li><li><a href="ai-small-business.html">هوش مصنوعی و کسب‌وکار کوچک ایرانی</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">سازمان بین‌المللی کار (ILO) | هوش مصنوعی مولد و مشاغل: شاخص جهانی مواجهه‌ی شغلی، ۲۰۲۵</a></li><li><a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener">مجمع جهانی اقتصاد | گزارش آینده‌ی مشاغل ۲۰۲۵</a></li><li><a href="https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" target="_blank" rel="noopener">رابرت آلن | Engels&#x27; pause، Explorations in Economic History، ۲۰۰۹</a></li><li><a href="https://econpapers.repec.org/RePEc:oup:oxecpp:v:74:y:2022:i:1:p:1-13." target="_blank" rel="noopener">نیکلاس کرافتس | بازبینی رشد دستمزد واقعی در انقلاب صنعتی، Oxford Economic Papers، ۲۰۲۲</a></li><li><a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714" target="_blank" rel="noopener">MIT News | آزمایش نوی و ژانگ درباره‌ی بهره‌وری هوش مصنوعی مولد (Science، ۲۰۲۳)</a></li><li><a href="https://digitaleconomy.stanford.edu/publication/generative-ai-at-work" target="_blank" rel="noopener">Stanford Digital Economy Lab | Generative AI at Work (برینیولفسون، لی و ریموند)</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" target="_blank" rel="noopener">سازمان جهانی بهداشت | سلامت روان در محیط کار</a></li><li><a href="https://fred.stlouisfed.org/series/ITNETUSERP2IRN" target="_blank" rel="noopener">بانک جهانی (از طریق FRED) | استفاده‌کنندگان اینترنت در ایران</a></li><li><a href="https://www.almodon.com/economy/2026/10/23/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A5%D9%84%D9%89-786" target="_blank" rel="noopener">المدن | گزارش درباره‌ی چشم‌انداز اقتصاد جهانی صندوق بین‌المللی پول، اکتبر ۲۰۲۶ (ایران)</a></li></ul>
+<p>این مقاله توصیه‌ی پزشکی، روان‌درمانی، مالی یا حقوقی نیست. آمارهای مواجهه و اشتغال برآورد و پیش‌بینی‌اند، نه نتیجه‌ی قطعی. محاسبه‌ی ۱۴۴ ساعت یک مثال فرضی آموزشی است. تصویر روی جلد و تصویر داخل متن با هوش مصنوعی ساخته شده‌اند و عکس مستند نیستند.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>If a tool can do in seconds part of what we spent years learning to do, what happens to our professional standing, our income and our sense of worth?</blockquote>
+<p>This question no longer belongs only to engineers and programmers. Translators, accountants, designers, teachers, office workers, shop assistants and students think about it too, sometimes late at night. This article starts from the history of technology, moves through economics and mental health, and ends with a practical thirty-day path. Its central message is simple: when the market puts a new price on a skill, the human worth of the person who holds it does not fall. The future can be built with knowledge, practice, judgement and responsibility.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="957" src="editorial/ai-future-of-work/five-waves.webp" alt="AI-generated concept illustration of the passage of tools of production and knowledge, from the printing press to the microchip. An illustra" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">AI-generated concept illustration of the passage of tools of production and knowledge, from the printing press to the microchip. An illustration, not a documentary photograph.</figcaption></figure>
+<h2 data-sh>When skill and identity are tied together</h2>
+<p>A job is more than income. For many of us, work is daily structure, belonging, a sense of competence and meaning. So when the price or scarcity of a skill changes, we sometimes mistake it for our own worth without noticing.</p>
+<p>The World Health Organization lists job insecurity, inadequate pay and poor investment in career development among the risks to mental health at work (<a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" rel="noopener">7</a>). If you feel uneasy these days, that is not strange. But unease is information, not a verdict. It says we should learn more and be better prepared.</p>
+<h2 data-sh>The global picture: a few numbers, read correctly</h2>
+<p>The International Labour Organization (ILO), in its 2025 update, estimates that about one in four workers worldwide is in an occupation with some degree of exposure to generative AI, and that about 3.3 per cent of workers are in the highest exposure group (<a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" rel="noopener">1</a>). The figure describes the exposure of tasks to technology. It does not mean a quarter of jobs will vanish or a quarter of people will become unemployed.</p>
+<p>The same study adds that exposure is far higher in rich countries: about 34 per cent of employment in high-income countries against 11 per cent in low-income ones. In the highest group, women's share (4.7 per cent) exceeds men's (2.4 per cent), because clerical work is the most exposed.</p>
+<p>The World Economic Forum's Future of Jobs Report 2025, drawing on more than a thousand companies, projects that by 2030 about 170 million new roles will be created and 92 million displaced, a net gain of 78 million (<a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" rel="noopener">2</a>). It also expects nearly 40 per cent of the skills required on the job to change. The projection rests on technology, economic, demographic and green-transition trends together, not on AI alone.</p>
+<ul><li>170 million: new roles projected by 2030</li><li>92 million: roles displaced or removed</li><li>78 million: net increase</li></ul>
+<p>But there is an important warning: new opportunities do not necessarily reach the same people, cities and countries that lose work. That is why learning and support for career transitions have to start before the change, not after it.</p>
+<h2 data-sh>Five technology waves: what history teaches</h2>
+<div class="tw"><table><thead><tr><th>Period</th><th>Change in how work is done</th><th>Economic lesson</th></tr></thead><tbody><tr><td>1760 to 1840; industrialisation</td><td>Steam power and mechanised textiles replaced hand production</td><td>New skills, machine operation and capital gained importance</td></tr><tr><td>1870 to 1930; mass production</td><td>Electricity and the assembly line spread standardised, scalable production</td><td>Process expertise, repair and quality became valuable</td></tr><tr><td>1960 to 1990; computers</td><td>Calculation, record-keeping and much office work went digital</td><td>Software and analysis became a basic skill</td></tr><tr><td>1990 to 2020; the internet</td><td>Information, trade and remote communication expanded</td><td>Sales channels and customer contact changed</td></tr><tr><td>From 2022; generative AI</td><td>Text, images, analysis and some cognitive tasks became faster</td><td>Defining problems, judging results, combining knowledge and responsibility gained weight</td></tr></tbody></table></div>
+<p>A lesson that is told less often: the economic historian Robert Allen shows that for an important part of the first half of the nineteenth century in Britain, output per worker grew faster than real wages; after mid-century, wages and productivity moved closer together (<a href="https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" rel="noopener">3</a>). Later research, including a revision by Nicholas Crafts, disagrees about how long and how large the gap was (<a href="https://econpapers.repec.org/RePEc:oup:oxecpp:v:74:y:2022:i:1:p:1-13." rel="noopener">4</a>).</p>
+<p>So history does not say every technology instantly raises everyone's welfare. A transition can be costly. The quality of education, the chance to move between occupations, access to tools and the way gains are shared decide the outcome. And that is where real hope comes from: those four things can be changed. Education, skills and access can be built.</p>
+<h2 data-sh>What is different this time</h2>
+<p>The industrial machine extended physical power, the computer sped up calculation and the internet cut the cost of moving information. Generative tools now take part in some cognitive work too. Intelligent agents can run some multi-step workflows, but their ability is uneven and depends on the quality of data, tools, context and human oversight.</p>
+<p>Look at experimental evidence, not only technology promises:</p>
+<ul><li>In an experiment published in Science, Noy and Zhang studied 453 college-educated professionals (marketers, consultants, analysts, HR staff and managers) on realistic writing tasks. The group that used the tool finished about 40 per cent faster, and independent evaluators rated the output about 18 per cent higher in quality (<a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714" rel="noopener">5</a>).</li><li>In the study by Brynjolfsson, Li and Raymond of 5,172 customer-support agents, issues resolved per hour rose by 15 per cent on average. Less experienced workers gained the most in that study, while the very best gained little (<a href="https://digitaleconomy.stanford.edu/publication/generative-ai-at-work" rel="noopener">6</a>).</li></ul>
+<p>Both studies concern specific tasks and settings; they are no guarantee for every profession. Even a professional-looking answer can contain false information, vulnerable code or an invalid conclusion. Yet there is a hopeful point in them: the tool helped beginners more than masters. The gateway into learning may be getting wider for newcomers.</p>
+<h3>From doing a task to solving a problem</h3>
+<p>The unit of analysis should be the task, not merely the job title. Every profession is made of many tasks, and a tool usually takes some of them, not all.</p>
+<div class="tw"><table><thead><tr><th>Field</th><th>Task that can be delegated</th><th>Important human role</th></tr></thead><tbody><tr><td>Accounting</td><td>Recording, categorising, first-pass reconciliation</td><td>Audit, financial control, law and accountability</td></tr><tr><td>Programming and web design</td><td>Boilerplate code and prototypes</td><td>Architecture, security, testing and user experience</td></tr><tr><td>Design and content</td><td>Sketches and drafts</td><td>Brand identity, authenticity and quality control</td></tr><tr><td>Engineering and production</td><td>Calculation and documentation</td><td>Testing, safety and technical decisions</td></tr><tr><td>Translation and editing</td><td>First translation and correction</td><td>Cultural context, terminology and accuracy</td></tr><tr><td>Financial and legal advice</td><td>Gathering and summarising information</td><td>Understanding context, rules and professional responsibility</td></tr></tbody></table></div>
+<p>A professional's value comes from the sum of their abilities and the quality of their decisions, not from how fast they can produce a text.</p>
+<h2 data-sh>Mental health, the meaning of work and adaptation</h2>
+<p>Anxiety about job change can turn into listlessness, resistance to learning or constant comparison with others. Worry in this situation is understandable, but a feeling of meaninglessness should not automatically be read as a medical condition.</p>
+<p>Three old, well-tested ways of thinking can help:</p>
+<ul><li>Stoicism: separate what is outside our control from what we can do today.</li><li>Descartes: test our inherited beliefs about expertise, success and career against evidence.</li><li>Existentialism: know our values and make meaning through deliberate choices, beyond a job title.</li></ul>
+<p>We look at these three views in more depth in <a href="philosophy-art-of-living-stoicism-descartes-existentialism.en.html">The art of living in a world that rarely goes our way</a>.</p>
+<p>To ease the pressure, limit comparing yourself with others, set aside a fixed time for learning, talk about your worries with people you trust and keep one meaningful activity outside work. If distress or a sense of emptiness persists and disrupts daily life, professional mental-health support is valuable. Technology training is no substitute for treatment or economic support. For related topics see <a href="health.en.html">Health</a>.</p>
+<h2 data-sh>Iran: how do we turn this change into an opportunity?</h2>
+<p>Put a few real data points side by side. The World Bank reports that about 85 per cent of Iranians used the internet in 2024 (<a href="https://fred.stlouisfed.org/series/ITNETUSERP2IRN" rel="noopener">8</a>). At the same time, the IMF's October 2026 outlook projects, for the Iranian year ending March 2027, average inflation of about 78.6 per cent and real growth of about minus 7.6 per cent (<a href="https://www.almodon.com/economy/2026/10/23/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A5%D9%84%D9%89-786" rel="noopener">9</a>). The same source expects a partial improvement the following year. These are estimates for that period, not final outcomes.</p>
+<p>Two honest points. First, when resources are limited and the outlook uncertain, productivity matters twice as much: every hour freed by better knowledge or tools is worth more to a family or a business. Second, the internet-use rate alone does not show that people have proper access to AI tools or digital skills. Stable, lawful access to tools, electricity and the internet, education families can afford, data protection and the ability to trade also matter.</p>
+<p>AI alone will not solve Iran's economic problems. Alongside education, productive investment, infrastructure and human experience, though, it can raise the capacity to solve problems. And Iran does not come to this game empty-handed: a large young and educated population, a long workshop and industrial culture, and millions of people who face real work problems every day. Each of these turns into an advantage when combined with knowledge tools. We have seen concrete examples in <a href="ai-small-business.en.html">AI and Iran's small businesses</a> and <a href="ai-jobs-wrong-question.en.html">the wrong question everyone asks about AI</a>.</p>
+<h3>Real opportunities in life and work</h3>
+<p>In an industrial workshop an intelligent assistant can help prepare instructions, sort fault reports, document and train; the engineer must check accuracy and safety. A shopkeeper can organise stock lists, read sales patterns and write better replies to customers. A student can practise a technical language, build self-tests and check sources carefully.</p>
+<p>Translators, architects, doctors, farmers and artists can add the tool to their professional knowledge too. Not everyone needs to become a programmer. The aim is a more capable person, not total dependence on one system.</p>
+<h2 data-sh>The skills economy: productivity, income and responsibility</h2>
+<p>When first drafts and preliminary calculations get cheaper, a small business can do faster what used to take time. Competition may rise as well. Lasting advantage comes from knowing customers, quality, expertise, reliability and delivering useful results. If household and business economics matter to you, see <a href="household-economy.en.html">Household economy</a>.</p>
+<p>A teaching example of the value of freed time: suppose someone spends 10 hours a week on repetitive work and, with human oversight, can cut 30 per cent of it. That is 3 hours a week, or 144 hours over 48 working weeks. This is a hypothetical calculation, not a forecast or a guarantee of productivity, and the subscription cost, training time, error checking and rework must be counted too.</p>
+<h3>The role of managers, universities and society</h3>
+<p>Organisations do better when they redesign processes together with staff, give training on the job and set indicators for quality and effects on people. Universities can add projects, oral defence, practical experience and source evaluation to memory-based exams. Students should be able to explain how they reached an answer, not just hand one in.</p>
+<p>Educational and professional bodies should also open learning chances to people without access to expensive tools or private courses. The cost of the transition should not fall only on those who found the chance to learn later.</p>
+<h3>Five rules for responsible use</h3>
+<ul><li>Do not enter confidential customer, patient or company information into a tool without permission.</li><li>Check the source, date and unit of every figure.</li><li>Treat output as a draft, not a final version.</li><li>Leave sensitive medical, financial, legal and safety decisions to the responsible specialist.</li><li>Measure quality, time and cost before and after.</li></ul>
+<h2 data-sh>The Ditoman library: three books for understanding the change</h2>
+<p>All three already have Persian and English summaries.</p>
+<p><a href="book-co-intelligence.en.html">Co-Intelligence: Living and Working with AI</a> (Ethan Mollick, 2024) is the practical starting point. It is about working daily with intelligent tools, knowing their limits and keeping the human role in decisions. The author's four rules: invite AI to the table; keep the human in the loop; give it a clear role and context; and assume the abilities of models will change. Exercise: pick a repetitive task, ask the tool to put its questions first, then review and correct the output against your own standard.</p>
+<p><a href="book-power-and-progress.en.html">Power and Progress</a> (Daron Acemoglu and Simon Johnson, 2023) is for understanding the economics of technology. Technical progress can raise output, but the direction of technology and economic mechanisms decide who benefits. AI too can lean towards complementing human ability or merely automating tasks. Exercise: when assessing a new tool, look beyond cost cutting at its effect on the quality of work, learning opportunities, wages and workers' say.</p>
+<p><a href="book-the-second-machine-age.en.html">The Second Machine Age</a> (Erik Brynjolfsson and Andrew McAfee, 2014) is for long-term change. It explains why digital innovation can create abundance and also widen gaps in income and opportunity. Exercise: name three technologies affecting your profession and see what new service their combination could make.</p>
+<p>The summaries are analytical rewrites and do not replace the full books. See the whole <a href="books.en.html">Ditoman library</a>.</p>
+<h2 data-sh>A thirty-day plan to start, without confusion</h2>
+<p>We are not going to learn every AI technology in a month. The goal is to solve one real problem better, learn the tool's limits and build a learning habit.</p>
+<div class="tw"><table><thead><tr><th>When</th><th>Action</th><th>Measurable output</th></tr></thead><tbody><tr><td>Days 1 to 7</td><td>20 to 30 minutes a day; basics, clear requests, source checking and data protection</td><td>A list of five frequent tasks and one first sample</td></tr><tr><td>Days 8 to 14</td><td>Do one low-risk task first without the tool, then with it</td><td>A comparison of time and quality, and a log of errors</td></tr><tr><td>Days 15 to 21</td><td>A project related to your work: a report, catalogue, table or training plan</td><td>A presentable, documented portfolio piece</td></tr><tr><td>Days 22 to 30</td><td>Review with a colleague, refine the method, read one book and plan next month</td><td>One repeatable workflow</td></tr></tbody></table></div>
+<p>Three sample prompts to practise with:</p>
+<ul><li>For a student: explain this topic with an example; then ask me three questions and do not show the answer until I reply.</li><li>For an employee: summarise this non-confidential text, separate claims that need a source and do not guess any figure.</li><li>For a manager: break this process into steps; mark tasks that can be delegated, the risks and the points that need human approval.</li></ul>
+<h3>Where to start on Ditoman</h3>
+<p>The <a href="learn.en.html">Learn</a> section, the <a href="books.en.html">library</a> and the Co-Intelligence summary are the related reading paths. The current <a href="learn-earn.en.html">Learn and earn</a> programme is designed for crypto education, not as a rewarded AI course: ten lessons and a ten-question test with at least eight right answers. Rewards follow current rules and programme capacity and are not a promise of income or profit. This article promises no new reward.</p>
+<h2 data-sh>Ditoman's view</h2>
+<p>Nobody can guarantee that today's profession will look the same in ten years, just as nobody can secure future income or job security merely by knowing a new tool. But we can be more aware of change, strengthen transferable skills and make learning part of daily life.</p>
+<p>A person's value is not only the number of tasks they finish in an hour. Responsibility, empathy, trust, experience, spotting the right problem and making meaning are part of human life too. The new tool should be put to work to improve the quality of work and life.</p>
+<p>A change in how we work is not the end of human worth; it is an invitation to reinvent our skills and use experience wisely.</p>
+<p>This article is not medical, psychotherapeutic, financial or legal advice. Content management: SMA.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Occupational exposure</dt><dd>The share of a job's tasks where an AI tool could play a part; not the chance of unemployment.</dd><dt>Generative AI</dt><dd>AI that produces new text, images or code.</dd><dt>Productivity</dt><dd>Output or results per hour of work.</dd><dt>Reskilling</dt><dd>Learning a new skill to change or advance a career.</dd><dt>Task</dt><dd>A specific piece of work inside a job; every job is made of several tasks.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="learn.en.html">Learn</a></li><li><a href="book-co-intelligence.en.html">Book summary: Co-Intelligence</a></li><li><a href="ai-small-business.en.html">AI and Iran's small businesses</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">ILO | Generative AI and Jobs: a refined global index of occupational exposure, 2025</a></li><li><a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener">World Economic Forum | The Future of Jobs Report 2025</a></li><li><a href="https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" target="_blank" rel="noopener">Robert Allen | Engels&#x27; pause, Explorations in Economic History, 2009</a></li><li><a href="https://econpapers.repec.org/RePEc:oup:oxecpp:v:74:y:2022:i:1:p:1-13." target="_blank" rel="noopener">Nicholas Crafts | Revisiting real wage growth in the Industrial Revolution, Oxford Economic Papers, 2022</a></li><li><a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714" target="_blank" rel="noopener">MIT News | Noy and Zhang experiment on generative AI productivity (Science, 2023)</a></li><li><a href="https://digitaleconomy.stanford.edu/publication/generative-ai-at-work" target="_blank" rel="noopener">Stanford Digital Economy Lab | Generative AI at Work (Brynjolfsson, Li and Raymond)</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" target="_blank" rel="noopener">World Health Organization | Mental health at work</a></li><li><a href="https://fred.stlouisfed.org/series/ITNETUSERP2IRN" target="_blank" rel="noopener">World Bank (via FRED) | Individuals using the internet, Iran</a></li><li><a href="https://www.almodon.com/economy/2026/10/23/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D9%81%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A5%D9%84%D9%89-786" target="_blank" rel="noopener">Al-Modon | report on the IMF World Economic Outlook, October 2026 (Iran)</a></li></ul>
+<p>This article is not medical, psychotherapeutic, financial or legal advice. Exposure and employment figures are estimates and projections, not final outcomes. The 144-hour calculation is a hypothetical teaching example. The cover image and the image in the text are AI-generated and are not documentary photographs.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer sn-all" href="posts.html#reports"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span><span lang="en">This is the newest story</span></small><b><span lang="fa" dir="rtl">همه‌ی مطالب</span><span lang="en">All stories</span></b></span></a><a class="sn sn-older" href="invest-in-yourself.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">Older story</span></small><b><span lang="fa" dir="rtl">سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت</span><span lang="en">Investing in the one asset you carry everywhere</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار و داده</span><span class="i-en" lang="en">Markets & data</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></h3><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی ما</span><span class="i-en" lang="en">About us</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span><span class="i-en" lang="en">© 2022–2026 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNbWwSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBhcnzAO/02EIOJpV51MhkaET61qiQSkIXCYO3lmXGsBKVLhzs7Wq6J6DscHq3R6BZ36MYKESoyL0C+B48FqORrJtIv7rmbxGE3RqtEmTl25Ypr6xHMOM+CFHdWfDJPHuHY6nSJlMdyUQHIY12a3MkVofu5K/QsFNtY+fk7avp5Se1jnj9zC1HBMpoSeuP6ZXiDqW59YFlFprVSyuPiZPZbd9OKz+j/GmNLt-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
