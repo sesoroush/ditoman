@@ -1,26 +1,10 @@
-"""The stock exchange hall (bourse.html, approved 11 Dec 2026): Tehran Stock Exchange and Fara Bourse in one page.
-
-Built by build_front.py (main), from the TSETMC files the tse workflow already fetches (data/iran/tse/marketwatch.json
-and stocks.json). Nothing here is typed by hand except the short introduction and the history, which cite their
-sources. A number the files do not have (the total index) is said to be missing, never shown as zero.
-The page starts with a search over every listed company, from the first letter.
-"""
+"""Bilingual exchange hall. Rendering never makes a network request."""
 import json
-import pathlib
-import re
-import subprocess
-from datetime import datetime, timedelta, timezone
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-TSE = ROOT / "data" / "iran" / "tse"
+from datetime import date
+from tse.model import HERE, HISTORY, INDEX, benchmark, issuers, read, snapshot, stats
+from tse.media import catalogue
 FA_D = str.maketrans("0123456789.,", "۰۱۲۳۴۵۶۷۸۹٫٬")
 MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
-MONTHS_EN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"]
-
-
-def fix(s):
-    return " ".join((s or "").replace("ي", "ی").replace("ك", "ک").split())
-
 
 def g2j(gy, gm, gd):
     g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
@@ -35,144 +19,129 @@ def g2j(gy, gm, gd):
     return jy, 7 + (days - 186) // 30, 1 + (days - 186) % 30
 
 
-def fetched():
-    """When the TSETMC file was last fetched, Tehran time (git history; the file itself carries no date)."""
-    try:
-        iso = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "data/iran/tse/marketwatch.json"], cwd=ROOT,
-                             capture_output=True, text=True, timeout=20).stdout.strip()
-        dt = datetime.fromisoformat(iso)
-    except Exception:
-        dt = datetime.now(timezone.utc)
-    dt = dt.astimezone(timezone(timedelta(hours=3, minutes=30)))
-    y, m, d = g2j(dt.year, dt.month, dt.day)
-    return (f"{d} {MONTHS[m - 1]} {y}، ساعت {dt:%H:%M}".translate(FA_D), f"{d} {MONTHS_EN[m - 1]} {y}, {dt:%H:%M} Tehran time")
-
-
-def company_pages():
-    """Ditoman's own company pages whose facts name a Tehran Stock Exchange symbol: symbol -> page."""
-    out = {}
-    for f in sorted((ROOT / "data" / "companies").glob("*.json")):
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        for x in d.get("facts", []):
-            lab = json.dumps(x.get("label", ""), ensure_ascii=False)
-            val = x.get("value", {})
-            val = val.get("fa", "") if isinstance(val, dict) else str(val)
-            m = re.search(r"\(([^()]+)\)\s*$", val)
-            if "بورس" in lab and m and (ROOT / f"{d['slug']}.html").exists():
-                out[fix(m.group(1))] = f"{d['slug']}.html"
-    return out
-
-
-def data():
-    mw = json.loads((TSE / "marketwatch.json").read_text(encoding="utf-8"))["marketwatch"]
-    st = json.loads((TSE / "stocks.json").read_text(encoding="utf-8"))["companies"]
-    by = {r["insCode"]: r for r in mw}
-    pages = company_pages()
-    cos = []
-    for c in st:
-        r = by.get(c["insCode"])
-        traded = bool(r and r.get("py") and r.get("pcl") and r.get("flow") in (1, 2))
-        close = (r["pcl"] / 10) if r and r.get("pcl") else c["price_rial"] / 10
-        cos.append({"sym": fix(c["sym"]), "name": fix(c["name"]), "market": c["flow"], "close": close, "mcap": c["mcap"],
-                    "chg": (r["pcl"] - r["py"]) / r["py"] * 100 if traded else None,
-                    "value": r["qtc"] / 10 / 1e9 if traded else 0, "page": pages.get(fix(c["sym"]), "")})
-    cos.sort(key=lambda x: -x["mcap"])
-    return cos
-
 
 def body(t, esc):
-    """The page body; t(fa, en) and esc come from build_front so both languages share one page."""
-    cos = data()
-    traded = [c for c in cos if c["chg"] is not None]
-    if not traded:
-        return f'<section class="bh"><h1>{t("تالار بورس", "Stock exchange hall")}</h1><p>{t("داده‌ی بازار فعلاً در دسترس نیست.", "Market data is not available right now.")}</p></section>'
-    liquid = [c for c in traded if c["value"] >= 20]
-    ups, downs = sorted(liquid, key=lambda c: -c["chg"])[:5], sorted(liquid, key=lambda c: c["chg"])[:5]
-    active = sorted(traded, key=lambda c: -c["value"])[:5]
-    adv = sum(1 for c in traded if c["chg"] > 0.005)
-    dec = sum(1 for c in traded if c["chg"] < -0.005)
-    total = sum(c["value"] for c in traded)
-    mcap = sum(c["mcap"] for c in cos)
-    top10 = sum(c["mcap"] for c in cos[:10]) / mcap * 100 if mcap else 0
-    when_fa, when_en = fetched()
+    snap = snapshot()
+    cs = catalogue(issuers(snap))
+    info = stats(cs)
+    day = snap['date']
+    jy, jm, jd = g2j(*map(int, day.split('-')))
+    label = f"{jd} {MONTHS[jm-1]} {jy}".translate(FA_D)
+    when = date.fromisoformat(day).strftime('%d %b %Y')
+    pct10 = info['top10'] / info['cap'] * 100
+    usd = benchmark('usd_free')
+    fxday = max((d for d in usd if d <= day), default=None)
+    payload = dict(rows=cs, date=day, reports=snap['filings'], cpi=read(HERE/'cpi.json'),
+                   statements=read(HERE/'statements.json'), fxday=fxday, fx=usd.get(fxday))
+    data = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(',', ':')).replace('<', r'\u003c')
 
-    def num(v, d=0):
-        s = f"{v:,.{d}f}"
-        return t(s.translate(FA_D), s)
+    def num(value, digits=0, suffix=''):
+        s = f"{value:,.{digits}f}" + suffix
+        return t(s.translate(FA_D).replace('%', '٪'), s)
 
-    def pct(p):
-        if p is None:
-            return f'<span class="c">{t("بدون معامله", "No trade")}</span>'
-        if abs(p) < 0.005:
-            return f'<span class="c">{num(0, 2)}%</span>'
-        cls, ar = ("up", "▲") if p > 0 else ("dn", "▼")
-        return f'<span class="c {cls}" dir="ltr">{ar} {num(abs(p), 2)}%</span>'
+    def pct(x):
+        if x is None:
+            return '—'
+        s = f"{x:+.2f}%" if x else '0.00%'
+        color = 'up' if x > 0 else 'dn' if x < 0 else ''
+        return f'<span dir="ltr" class="c {color}">{t(s.translate(FA_D).replace("%", "٪"), s)}</span>'
 
-    def co(c):
-        inner = f'<b>{esc(c["sym"])}</b><span class="nm">{esc(c["name"])}</span>'
-        return f'<a href="{c["page"]}">{inner}</a>' if c["page"] else f"<span>{inner}</span>"
+    def company(c):
+        def link(lang):
+            art = c.get('art', {}).get(lang)
+            name = esc(c[lang])
+            symbol = c['id'][4:8] if lang == 'en' else esc(c['sym'])
+            pic = ''
+            if art:
+                alt = esc(art.get('alt', c[lang]))
+                pic = f'<img class="bh-logo" loading="lazy" src="{art["path"]}" alt="{alt}" title="{esc(art["credit"])}">'
+            return f'<a class="bh-co" href="#stock-{c["id"]}">{pic}<span><b>{symbol}</b><span class="nm">{name}</span></span></a>'
+        return t(link('fa'), link('en'))
 
-    def movers(fa, en, items, value=False):
-        last_cell = (lambda c: f'<span class="c">{num(c["value"])}</span>') if value else (lambda c: pct(c["chg"]))
-        li = "".join(f'<li>{co(c)}<span class="px">{num(c["close"])}</span>{last_cell(c)}</li>' for c in items)
-        last = t("ارزش، میلیارد تومان", "Value, bn toman") if value else t("تغییر", "Change")
-        return (f'<div class="bh-box"><h3>{t(fa, en)}</h3><div class="bh-lh"><span>{t("نماد", "Symbol")}</span>'
-                f'<span>{t("پایانی، تومان", "Close, toman")}</span><span>{last}</span></div><ul class="bh-ml">{li}</ul></div>')
+    def movers(fa, en, records, money=False):
+        items = []
+        for c in records[:5]:
+            change = f'<span class="nu">{num(c["value"],1)}</span>' if money else pct(c['change'])
+            items.append(f'<li>{company(c)}<span class="px">{num(c["close"],1)}</span>{change}</li>')
+        unit = t('میلیارد تومان', 'bn toman') if money else t('تغییر', 'Day')
+        return (f'<div class="bh-box"><h3>{t(fa, en)}</h3><div class="bh-lh"><span>{t("شرکت","Company")}</span>'
+                f'<span>{t("تومان","Toman")}</span><span>{unit}</span></div><ul class="bh-ml">{"".join(items)}</ul></div>')
 
-    rows = "".join(f'<tr><td class="rk">{num(i + 1)}</td><td>{co(c)}</td><td class="nu">{num(c["mcap"] / 1000)}</td><td>{pct(c["chg"])}</td></tr>'
-                   for i, c in enumerate(cos[:10]))
-    index_json = json.dumps([[c["sym"], c["name"], c["market"], round(c["close"]), None if c["chg"] is None else round(c["chg"], 2), c["page"]]
-                             for c in cos], ensure_ascii=False, separators=(",", ":"))
-    adv_w, dec_w = adv / len(traded) * 100, dec / len(traded) * 100
+    indices = read(HISTORY / 'raw-index.json')
+    cards = []
+    for key, title in zip(INDEX, [('شاخص کل', 'TEDPIX'), ('شاخص کل هم‌وزن', 'Equal weight'), ('شاخص فرابورس', 'IFB')]):
+        points = indices.get(key, {})
+        days = sorted(d for d in points if d < day)
+        if days and day in points:
+            x = points[day]
+            link = 'https://www.tsetmc.com/instInfo/' + INDEX[key]
+            cards.append(f'<div class="bh-kpi"><a class="l" href="{link}">{t(*title)}</a><b>{num(x,2)}</b>{pct(100*(x/points[days[-1]]-1))}</div>')
+    active = [c for c in cs if c['traded']]
+    ups = sorted([c for c in active if (c['change'] or 0) > 0], key=lambda c: -c['change'])
+    downs = sorted([c for c in active if (c['change'] or 0) < 0], key=lambda c: c['change'])
+    busy = sorted(active, key=lambda c: -c['value'])
+    adv = len(ups) * 100 / len(active)
+    dec = len(downs) * 100 / len(active)
+    rows = []
+    for i, c in enumerate([c for c in cs if c['cap']][:100], 1):
+        more = ' class="bh-extra" hidden' if i > 20 else ''
+        rows.append(f'<tr{more}><td class="rk">{num(i)}</td><td>{company(c)}</td><td>{num(c["cap"]/1000,2)}</td><td>{pct(c["change"])}</td></tr>')
+    source = f'<a href="{esc(snap["source"])}">{t("آرشیو معاملات", "Trading archive")}</a>' if snap.get('source') else ''
+    nav = ''.join(f'<a href="#bh-{k}">{t(f,e)}</a>' for k, f, e in (
+        ('market','نمای بازار','Market view'), ('compare','ابزار مقایسه شرکت‌ها و صنایع','Compare companies & sectors'),
+        ('returns','ابزار سنجش بازده','Compare returns'), ('top','۱۰۰ شرکت بزرگ','Top 100'),
+        ('learn','آموزش','Learn'), ('history','تاریخچه','History')))
     return f"""
     <style>{CSS}</style>
     <section class="bh">
       <div class="bh-head">
         <div><h1>{t("تالار بورس", "Stock exchange hall")}</h1>
-        <p class="bh-sub">{t("بورس و فرابورس تهران: نمای بازار، شرکت‌ها، آموزش و تاریخچه", "Tehran Stock Exchange and Fara Bourse: market view, companies, learning and history")}</p></div>
+        <p class="bh-sub">{t("بورس تهران و فرابورس ایران", "Tehran Stock Exchange and Iran Fara Bourse")}</p></div>
         <div class="bh-q" id="bhq">
-          <label for="bh-in">{t("جست‌وجو در شرکت‌های بورس و فرابورس", "Search listed companies")}</label>
-          <div class="bh-qb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="bh-in" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bh-res" aria-autocomplete="list"
-            placeholder="نماد یا نام شرکت، مثلاً فولاد" data-ph-en="Symbol or company name, e.g. فولاد" /></div>
+          <label for="bh-in">{t("جست‌وجو با نماد، نام فارسی یا انگلیسی و شناسه سهم", "Search by company, ticker or ISIN")}</label>
+          <div class="bh-qb"><input id="bh-in" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bh-res" aria-autocomplete="list"></div>
           <div class="bh-res" id="bh-res" role="listbox" hidden></div>
         </div>
       </div>
-      <p class="bh-stamp">{t(f"آخرین دریافت داده از سامانه‌ی معاملات (TSETMC): {when_fa} · {num(len(cos))} شرکت در جست‌وجو",
-                             f"Last TSETMC data fetch: {when_en} · {len(cos):,} companies in the search")}</p>
-
-      <div class="bh-intro">
-        <h2>{t("بورس ایران در یک نگاه", "Iran's stock market at a glance")}</h2>
-        <p>{t("بورس تهران از بهمن ۱۳۴۶ فعالیت خود را آغاز کرد و امروز بزرگ‌ترین بازار سهام ایران است. سهام شرکت‌های بزرگ کشور، از مس و فولاد و پتروشیمی تا پالایشگاه‌ها، بانک‌ها و هلدینگ‌های سرمایه‌گذاری، هر روز در آن خرید و فروش می‌شود و قیمتشان بر پایه‌ی عرضه و تقاضا شکل می‌گیرد.",
-               "The Tehran Stock Exchange began trading in February 1968 and is Iran's largest equity market. Shares of the country's big companies, from copper, steel and petrochemicals to refineries, banks and investment holdings, change hands there every day at prices set by supply and demand.")}</p>
-        <p>{t("پس از سال‌های رکود دوران جنگ، بورس از سال ۱۳۶۸ و در قالب برنامه‌ی اول توسعه دوباره فعال شد تا زمینه‌ی واگذاری شرکت‌های دولتی و جذب پس‌انداز مردم برای سرمایه‌گذاری فراهم شود. امروز بازار سرمایه‌ی ایران چهار بورس دارد: بورس تهران و فرابورس برای سهام، بورس کالا و بورس انرژی برای کالا و حامل‌های انرژی، که همه زیر نظر سازمان بورس و اوراق بهادار کار می‌کنند.",
-               "After the slump of the war years, the exchange was revived in 1989 under the First Development Plan, to make room for the sale of state companies and to channel savings into investment. Iran's capital market now has four exchanges: the Tehran Stock Exchange and Fara Bourse for shares, the Iran Mercantile Exchange and the Iran Energy Exchange for commodities and energy, all supervised by the Securities and Exchange Organization.")}</p>
-        <div class="bh-facts">
-          <div><b>{num(len(cos))}</b><span>{t("شرکت در بورس و فرابورس", "listed companies")}</span></div>
-          <div><b>{num(mcap / 1000)}</b><span>{t("هزار میلیارد تومان ارزش بازار", "trillion toman market value")}</span></div>
-          <div><b>{num(top10)}%</b><span>{t("سهم ده شرکت بزرگ از کل بازار", "share of the ten largest companies")}</span></div>
-        </div>
-      </div>
-
-      <nav class="bh-sub-nav" aria-label="{esc("بخش‌های تالار بورس")}"><a href="#bh-market">{t("نمای بازار", "Market view")}</a><a href="#bh-top">{t("بزرگ‌ترین شرکت‌ها", "Largest companies")}</a><a href="#bh-learn">{t("آموزش", "Learn")}</a><a href="#bh-history">{t("تاریخچه", "History")}</a></nav>
-
-      <section class="bh-sec" id="bh-market"><h2>{t("نمای بازار", "Market view")}</h2>
+      <p class="bh-stamp">{t("جلسهٔ معاملاتی " + label + "، جست‌وجو در " + str(len(cs)).translate(FA_D) + " شرکت", "Trading session · " + when + " · " + str(len(cs)) + " companies in search")} <a href="https://www.tsetmc.com/">TSETMC</a> {source}</p>
+      <nav class="bh-sub-nav">{nav}</nav>
+      <section class="bh-sec" id="bh-market"><h2>{t("بورس ایران در یک نگاه","Iran’s stock market at a glance")}</h2>
         <div class="bh-kpis">
-          <div class="bh-kpi na"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{t("داده‌ی شاخص هنوز وصل نشده است", "Index data is not connected yet")}</b><span class="s">{t("تا وصل شدن، عددی نشان داده نمی‌شود", "No number is shown until it is")}</span></div>
-          <div class="bh-kpi"><span class="l">{t("ارزش معاملات سهام", "Equity trading value")}</span><b>{num(total)}</b><span class="s">{t("میلیارد تومان", "billion toman")}</span></div>
-          <div class="bh-kpi wide"><span class="l">{t("نمادهای مثبت و منفی", "Advancers and decliners")}</span><b><span class="up">{num(adv)}</span> · <span class="dn">{num(dec)}</span></b>
-            <span class="bh-bar"><i style="width:{adv_w:.1f}%;background:#239F40"></i><i style="width:{100 - adv_w - dec_w:.1f}%;background:#bbb"></i><i style="width:{dec_w:.1f}%;background:#C8102E"></i></span></div>
+          {''.join(cards)}
+          <div class="bh-kpi"><span class="l">{t("ارزش معاملات سهام","Equity turnover")}</span><b>{num(info['value'],1)}</b><span class="s">{t("میلیارد تومان", "billion toman")}</span></div>
+          <div class="bh-kpi"><span class="l">{t("نمادهای معامله‌شده","Stocks traded")}</span><b>{t(f"{info['traded']} از {info['covered']}".translate(FA_D), f"{info['traded']} of {info['covered']}")}</b><span class="s">{num(info['covered']-info['traded'])} {t("بدون معامله","without trades")}</span></div>
+          <div class="bh-kpi wide"><span class="l">{t("رشد، بدون تغییر، افت", "Advancers, unchanged, decliners")}</span><b class="bh-ratio"><span class="up">{num(info['up'])}</span><span>{num(info['flat'])}</span><span class="dn">{num(info['down'])}</span></b>
+            <span class="bh-bar"><i style="width:{adv:.2f}%;background:#239F40"></i><i style="width:{100-adv-dec:.2f}%;background:#bbb"></i><i style="width:{dec:.2f}%;background:#C8102E"></i></span></div>
         </div>
-        <div class="bh-grid3">{movers("بیشترین رشد", "Top gainers", ups)}{movers("بیشترین افت", "Top losers", downs)}{movers("بیشترین ارزش معاملات", "Most traded", active, value=True)}</div>
+        <div class="bh-grid3">{movers("بیشترین رشد", "Top gainers", ups)}{movers("بیشترین افت", "Top losers", downs)}{movers("بیشترین ارزش معاملات", "Highest turnover", busy, True)}</div>
       </section>
-
+      <section class="bh-sec" id="bh-compare">
+        <h2>{t("مقایسه شرکت‌ها و صنایع","Compare companies and sectors")}</h2>
+        <div class="bh-ctrl">
+          <label>{t("مقایسه بر اساس","Compare by")}<select id="bh-mode"><option value="stocks" data-fa="شرکت" data-en="Company"></option><option value="groups" data-fa="صنعت" data-en="Sector"></option></select></label>
+          <label>{t("گزینه اول","First")}<select id="bh-a"></select></label>
+          <label>{t("گزینه دوم","Second")}<select id="bh-b"></select></label>
+        </div>
+        <div id="bh-pair" aria-live="polite"></div>
+        <p class="bh-src">{t("تغییر روز نسبت به قیمت مرجع بورس است. مبالغ به میلیارد تومان است، مگر آنکه واحد دیگری ذکر شود. ارزش بازار از آخرین قیمت پایانی هر نماد محاسبه شده است. خط تیره یعنی داده کافی نیست. دوره‌های مالی را پیش از مقایسه بررسی کنید.","Daily change uses the exchange reference price. Amounts in billion toman unless specified. Capitalisation uses each stock’s last available close. A dash means insufficient data. Check reporting periods before comparing.")}</p>
+      </section>
+      <section class="bh-sec" id="bh-returns">
+        <h2>{t("بازده قیمتی سهام در برابر دلار، طلا و تورم","Share price performance, dollar, gold and inflation")}</h2>
+        <p class="bh-sub" id="bh-series"></p>
+        <div class="bh-ctrl">
+          <label>{t("بازه","Period")}<select id="bh-period"></select></label>
+          <label>{t("شروع","From")}<select id="bh-from"></select></label>
+          <label>{t("پایان","To")}<select id="bh-to"></select></label>
+        </div>
+        <div id="bh-result" aria-live="polite"></div>
+        <p class="bh-src">{t("این مقایسه بر پایهٔ قیمت پایانی خام است. سود نقدی و افزایش سرمایه لحاظ نشده‌اند و ممکن است تغییر قیمت را گمراه‌کننده کنند. هر دو سهم باید در دو تاریخ انتخابی معامله شده باشند. تورم از نسبت شاخص قیمت مصرف‌کننده در دو ماه متفاوت به دست می‌آید.","Unadjusted closing prices exclude dividends and capital changes. Corporate actions can distort price changes. Both stocks must trade on both dates. Inflation uses consumer price indices for two different months.")}</p>
+        <p class="bh-src"><a href="https://github.com/alitamizi/tse-data/tree/b860ecf1097ffe3e995bc1240edb7097ad6821b2">{t("سابقه معاملات","Price history")}</a> · <a href="market/series/usd_free.json">{t("دلار آزاد","USD in toman")}</a> · <a href="market/series/gold18_gram.json">{t("هر گرم طلای ۱۸ عیار","18K gold per gram")}</a></p>
+      </section>
       <section class="bh-sec" id="bh-top"><h2>{t("بزرگ‌ترین شرکت‌های بورس", "Largest listed companies")} <small>{t("ارزش بازار، هزار میلیارد تومان", "market value, trillion toman")}</small></h2>
-        <div class="bh-tw"><table><thead><tr><th>#</th><th>{t("نماد و شرکت", "Symbol and company")}</th><th>{t("ارزش بازار", "Market value")}</th><th>{t("تغییر روز", "Day")}</th></tr></thead><tbody>{rows}</tbody></table></div>
+        <p>{t(("ارزش بازار نمادهای دارای قیمت " + f"{info['cap']/1000:,.1f}" + " هزار میلیارد تومان، سهم ده شرکت بزرگ " + f"{pct10:.1f}٪").translate(FA_D), f"Market cap {info['cap']/1000:,.1f} trillion toman · Top ten share {pct10:.1f}%")}</p>
+        <div class="bh-tw"><table><thead><tr><th>#</th><th>{t("نماد و شرکت", "Stock and company")}</th><th>{t("ارزش بازار", "Market value")}</th><th>{t("تغییر روز", "Day")}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+        <button id="bh-more" type="button" aria-expanded="false">{t("نمایش ۱۰۰ شرکت","Show top 100")}</button>
       </section>
-
       <div class="bh-two">
         <section class="bh-sec" id="bh-learn"><h2>{t("آموزش بورس", "Learn")}</h2>
           <ul class="bh-ml bh-links"><li><a href="lesson40.html"><b>{t("سهام، اوراق و صندوق به زبان ساده", "Shares, bonds and funds made simple")}</b></a></li>
@@ -181,7 +150,6 @@ def body(t, esc):
         </section>
         <section class="bh-sec" id="bh-history"><h2>{t("تاریخچه‌ی بورس تهران", "A short history")}</h2>
           <ul class="bh-tl">
-            <li><b>{t("دهه‌ی ۶۰", "1980s")}</b><p>{t("رکود شدید بازار در سال‌های جنگ و معاملات بسیار محدود.", "A deep slump during the war years, with very little trading.")}</p></li>
             <li><b>{t("۱۳۶۸", "1989")}</b><p>{t("تجدید فعالیت بورس در قالب برنامه‌ی اول توسعه، به‌عنوان زمینه‌ی خصوصی‌سازی.", "The exchange is revived under the First Development Plan, to prepare for privatisation.")}</p></li>
             <li><b>{t("۱۳۸۴", "2005")}</b><p>{t("تصویب قانون بازار اوراق بهادار در آذر ۱۳۸۴؛ نظارت از اداره‌ی بازار جدا شد و سازمان بورس شکل گرفت.", "The Securities Market Act (December 2005) separates supervision from operation and creates the Securities and Exchange Organization.")}</p></li>
             <li><b>{t("۱۳۸۶", "2007")}</b><p>{t("تأسیس بورس کالای ایران.", "The Iran Mercantile Exchange is founded.")}</p></li>
@@ -190,42 +158,15 @@ def body(t, esc):
             <li><b>{t("۱۳۹۹", "2020")}</b><p>{t("شاخص کل در ۱۹ مرداد به حدود ۲٫۱ میلیون واحد رسید و سپس در سه ماه بیش از ۴۰ درصد افت کرد.", "The index peaks near 2.1 million points on 9 August, then falls more than 40% in three months.")}</p></li>
             <li><b>{t("۱۴۰۲", "2023")}</b><p>{t("بورس اوراق بهادار تهران به «بورس تهران» تغییر نام داد.", "The exchange is renamed Tehran Stock Exchange (Bourse-e Tehran).")}</p></li>
           </ul>
-          <p class="bh-src">{t("منابع: همشهری آنلاین، اقتصادآنلاین، دنیای اقتصاد، فرارو", "Sources: Hamshahri Online, Eghtesad Online, Donya-e Eqtesad, Fararu")}</p>
+          <p class="bh-src"><a href="https://www.tse.ir/">{t("تاریخچهٔ بازار سرمایه", "Capital market history")}</a></p>
         </section>
       </div>
       <p class="bh-disc">{t("اطلاعات این صفحه آماری است و توصیه‌ی خرید یا فروش نیست. قیمت‌ها به تومان و از سامانه‌ی معاملات بورس تهران (TSETMC) هستند.",
                              "This page is statistical information, not advice to buy or sell. Prices are in toman, from the Tehran Stock Exchange trading system (TSETMC).")}</p>
     </section>
-    <script>
-{{
-const CO={index_json};
-const EN=document.documentElement.getAttribute("data-lang")==="en";
-const q=document.getElementById("bh-in"),box=document.getElementById("bh-res");
-if(EN)q.placeholder=q.getAttribute("data-ph-en");
-const FAD=s=>EN?String(s):String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const fmt=n=>FAD(Math.round(n).toLocaleString("en-US")).replace(/,/g,EN?",":"٬");
-const norm=s=>String(s).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[آأإ]/g,"ا").replace(/[ۀة]/g,"ه").replace(/\\u200c/g," ").replace(/\\s+/g," ").trim().toLowerCase();
-const IDX=CO.map(c=>({{c,s:norm(c[0]),n:norm(c[1])}}));
-const E=s=>String(s).replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
-let act=-1;
-function hl(t,qq){{const nt=norm(t);let i=nt.startsWith(qq)?0:nt.indexOf(" "+qq);if(i>0)i++;if(i<0&&qq.length>1)i=nt.indexOf(qq);if(i<0)return E(t);return E(t.slice(0,i))+"<mark>"+E(t.slice(i,i+qq.length))+"</mark>"+E(t.slice(i+qq.length));}}
-function run(){{const qq=norm(q.value);act=-1;
- if(!qq){{box.hidden=true;q.setAttribute("aria-expanded","false");return;}}
- const a=[],b=[],c=[];
- for(const x of IDX){{if(x.s.startsWith(qq))a.push(x.c);else if(x.n.startsWith(qq)||(qq.length>1&&x.n.split(" ").some(w=>w.startsWith(qq))))b.push(x.c);else if(qq.length>1&&(x.s.includes(qq)||x.n.includes(qq)))c.push(x.c);}}
- const res=a.concat(b,c);
- let h='<div class="bh-rh">'+(EN?res.length+" companies":FAD(res.length)+" شرکت پیدا شد")+"</div>";
- if(!res.length)h+='<div class="bh-re">'+(EN?"No listed company matches this name or symbol.":"شرکتی با این نام یا نماد پیدا نشد.")+"</div>";
- res.forEach((c,i)=>{{const ch=c[4]==null?(EN?"no trade":"بدون معامله"):((c[4]>0?"▲ ":c[4]<0?"▼ ":"")+FAD(Math.abs(c[4]).toFixed(2))+"%");
-  const cls=c[4]>0?"up":c[4]<0?"dn":"";
-  h+='<a class="bh-ri" role="option" id="bho'+i+'" href="'+(c[5]||"#bh-top")+'"><span><b>'+hl(c[0],qq)+'</b><em>'+(c[2]===1?(EN?"TSE":"بورس"):(EN?"IFB":"فرابورس"))+'</em></span><span class="px">'+fmt(c[3])+'</span><span class="nm">'+hl(c[1],qq)+'</span><span class="c '+cls+'" dir="ltr">'+ch+"</span></a>";}});
- box.innerHTML=h;box.hidden=false;q.setAttribute("aria-expanded","true");}}
-function mv(d){{const it=box.querySelectorAll(".bh-ri");if(!it.length)return;if(act>=0)it[act].classList.remove("act");act=(act+d+it.length)%it.length;it[act].classList.add("act");it[act].scrollIntoView({{block:"nearest"}});q.setAttribute("aria-activedescendant","bho"+act);}}
-q.addEventListener("input",run);q.addEventListener("focus",run);
-q.addEventListener("keydown",e=>{{if(e.key==="ArrowDown"){{e.preventDefault();mv(1)}}else if(e.key==="ArrowUp"){{e.preventDefault();mv(-1)}}else if(e.key==="Enter"&&act>=0){{e.preventDefault();box.querySelectorAll(".bh-ri")[act].click()}}else if(e.key==="Escape"){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
-document.addEventListener("click",e=>{{if(!document.getElementById("bhq").contains(e.target)){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
-}}
-    </script>"""
+    <script type="application/json" id="bh-data">{data}</script>
+    <script src="bourse-tools.js" defer></script>
+    """.rstrip()
 
 
 CSS = """
@@ -282,5 +223,62 @@ CSS = """
 .bh-src{font-size:.72rem;color:#5C5248}
 .bh-disc{margin-top:26px;font-size:.8rem;color:#5C5248;border-top:1px solid #E2D5C5;padding-top:12px}
 @media (max-width:1020px){.bh-grid3{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.bh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-kpi.wide{grid-column:1/-1}.bh-grid3,.bh-two{grid-template-columns:minmax(0,1fr)}.bh h1{font-size:1.7rem}.bh .nm{max-width:150px}}
+@media (max-width:760px){.bh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-kpi.wide{grid-column:auto}.bh-grid3,.bh-two{grid-template-columns:minmax(0,1fr)}.bh h1{font-size:1.7rem}.bh .nm{max-width:150px}}
+"""
+
+CSS += """
+.bh .bh-stamp a{margin-inline-start:.6em}
+.bh .bh-ratio{display:flex;gap:15px}
+.bh .bh-ml li,.bh .bh-lh{column-gap:8px}
+.bh .bh-ml .c{text-align:left}
+html[lang=en] .bh .bh-ml .c{text-align:right}
+.bh .bh-ml .px,.bh .bh-lh span:nth-child(2){text-align:center}
+.bh .bh-co{display:flex;align-items:center;gap:8px;min-width:0}
+.bh .bh-co>span,.bh .bh-ml li>span,.bh-ctrl label{min-width:0}
+.bh a:focus-visible,.bh button:focus-visible,.bh select:focus-visible{outline:3px solid #FFD000;outline-offset:1px}
+.bh .bh-co:hover b,.bh-src a,.bh-stamp a,.bh-pair a,.bh td a:not(.bh-co),.bh details a{text-decoration:underline;text-underline-offset:3px}
+.bh .bh-logo{width:36px;height:36px;flex:none;object-fit:contain;background:#fff}
+.bh .bh-res .bh-logo{width:32px;height:32px}
+.bh .bh-res .bh-ri{grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:start}
+.bh .bh-res .nm{max-width:none;white-space:normal}
+.bh .bh-ml .nm{max-width:100%}
+.bh .bh-kpi .c{text-align:start;align-self:start}
+.bh .bh-ctrl{display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px;margin:12px 0}
+.bh .bh-ctrl label,.bh details{font-size:.84rem;font-weight:600}
+.bh details{margin:12px 0;line-height:1.9}
+.bh details p,.bh .bh-src{font-weight:400;line-height:1.85}
+.bh summary,.bh button,.bh select{cursor:pointer}
+.bh select,.bh button{padding:7px 10px;display:block;font:inherit;background:#fff;color:#090909;border:1px solid #cdbfae;border-radius:6px;min-height:44px;margin-top:5px}
+.bh select{width:100%;text-overflow:ellipsis}
+.bh button{font-size:.88rem;font-weight:700}
+.bh button:hover{background:#FFD000}
+.bh .bh-vs table{table-layout:fixed;overflow-wrap:anywhere}
+.bh .bh-vs th,.bh .bh-vs td{vertical-align:top;line-height:1.65}
+.bh .bh-vs tr:first-child th{font-weight:800;font-size:.88rem;background:#FBF6EF}
+.bh .bh-vs .bh-logo{width:56px;height:48px;display:block;margin:0 0 6px}
+.bh .bh-vs small{display:block;color:#5C5248}
+.bh .bh-vs tr:first-child th:first-child{width:26%}
+.bh .bh-vs a{display:inline-block}
+.bh .bh-src{font-size:.8rem}
+.bh-plot{width:100%;height:auto;max-height:225px;display:block}
+.bh .bh-legend{display:flex;flex-wrap:wrap;font-size:.8rem;gap:8px 18px;margin:5px 0}
+.bh-legend span{border-inline-start:8px solid;padding-inline-start:6px}
+.bh .bh-sec{scroll-margin-top:106px}
+.bh .bh-tw .bh-extra[hidden]{display:none}
+@media(max-width:760px){
+.bh .bh-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bh .bh-ctrl label:first-child{grid-column:1/-1}
+.bh .bh-tw td,.bh .bh-tw th,.bh .bh-vs tr:first-child th{padding:8px 5px;font-size:.76rem}
+.bh .bh-kpi{padding:10px 8px}
+.bh .bh-kpi b{font-size:clamp(.95rem,4vw,1.3rem)}
+.bh #bh-top table{table-layout:fixed}
+.bh #bh-top th:first-child{width:10%}
+.bh #bh-top th:nth-child(2){width:43%}
+.bh .bh-logo{width:28px;height:28px}
+.bh .bh-ml:not(.bh-links) li,.bh .bh-lh{grid-template-columns:minmax(0,1fr) 78px 70px}
+.bh .bh-ml .px,.bh .bh-ml .nu,.bh .bh-ml .c{font-size:.75rem}
+.bh .bh-vs tr:first-child th:first-child{width:28%}
+.bh .bh-tw .nm{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.bh .bh-qb input{width:100%}
+}
 """
