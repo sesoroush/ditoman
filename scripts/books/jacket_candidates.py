@@ -80,15 +80,22 @@ def main():
         b = books[slug]
         isbns = list(dict.fromkeys([*(b.get("isbn") or []), *spec.get("isbns", [])]))
         if spec.get("lookup"):
-            q = urllib.parse.quote(f"intitle:{b['en'].split(':')[0]} inauthor:{b['authors_en'].split(',')[0]}")
-            raw = get(f"https://www.googleapis.com/books/v1/volumes?q={q}&maxResults=8&printType=books", tries=1, quiet=True)
-            try:
-                for v in json.loads(raw).get("items", []):
-                    for ident in v["volumeInfo"].get("industryIdentifiers", []):
-                        if ident["type"] == "ISBN_13" and ident["identifier"] not in isbns and len(isbns) < 10:
-                            isbns.append(ident["identifier"])
-            except Exception as e:  # noqa: BLE001
-                print("  lookup failed", e)
+            t = b["en"].split(":")[0]
+            a = b["authors_en"].split(",")[0].split(" and ")[0]
+            for api in (f"https://openlibrary.org/search.json?title={urllib.parse.quote(t)}&author={urllib.parse.quote(a)}&limit=5&fields=title,isbn",
+                        f"https://www.googleapis.com/books/v1/volumes?q={urllib.parse.quote('intitle:' + t + ' inauthor:' + a)}&maxResults=8"):
+                raw = get(api, tries=1, quiet=False)
+                try:
+                    j = json.loads(raw)
+                    found_i = [i for d in j.get("docs", []) for i in d.get("isbn", []) if len(i) == 13][:6]
+                    found_i += [x["identifier"] for v in j.get("items", []) for x in v["volumeInfo"].get("industryIdentifiers", []) if x["type"] == "ISBN_13"]
+                except Exception as e:  # noqa: BLE001
+                    print("  lookup failed", api[:40], e)
+                    continue
+                print("  lookup", len(found_i), "isbns")
+                for i in found_i:
+                    if i not in isbns and len(isbns) < 12:
+                        isbns.append(i)
         tries = [("given", u) for u in spec.get("urls", [])] + [t for i in isbns for t in isbn_urls(i)]
         folder = OUT / slug
         folder.mkdir(parents=True, exist_ok=True)
