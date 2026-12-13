@@ -96,6 +96,9 @@ td.l{text-align:left}
 .sample{position:absolute;top:128px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px;z-index:9}
 """
     import os
+    if os.environ.get("BOURSE_THEME", "dark") != "light":  # reverse of the price card: black body, white text, cream header
+        logo = b64(ROOT / "brand/logo/ditoman-fa-v2-light.png")
+        css = css.replace(".top{margin:0 -10px;background:#000;color:#f2f0ea;", ".top{margin:0 -10px;background:#f4f1ea;color:#111;")
     if os.environ.get("BOURSE_THEME") == "light":  # cream ground, black text (like the price card)
         for a, b in [("body{width:1080px;background:#000;color:#f2f0ea", "body{width:1080px;background:#f4f1ea;color:#111"),
                      (".frame{margin:0 10px 10px;background:#171a1a", ".frame{margin:0 10px 10px;background:#f4f1ea"),

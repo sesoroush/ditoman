@@ -11,8 +11,8 @@ on:
         description: "true = build the card but do not post"
         default: "true"
       theme:
-        description: "dark or light (light = cream ground, black text)"
-        default: "light"
+        description: "dark or light (dark = black ground, white text, cream header; light = cream ground)"
+        default: "dark"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         env: { BOURSE_MW: /tmp/mw.json }
         run: python3 scripts/bourse/fetch.py
       - name: Build card
-        env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'light' }}" }
+        env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
         run: |
           D="$(TZ=Asia/Tehran date +%F)"
           python3 scripts/bourse/build.py --date "$D"
