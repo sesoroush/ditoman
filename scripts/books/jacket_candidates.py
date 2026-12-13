@@ -10,7 +10,7 @@ data/books/jacket-candidates.json:
   {"<slug>": {"isbns": ["978…", …], "urls": ["https://…jpg", …], "pdf": ["https://…pdf"], "landscape": false}, …}
 The ISBNs in the catalog are always tried too. "pdf": the book's own PDF, whose first page is its cover.
 """
-import io, json, pathlib, subprocess, sys, tempfile
+import io, urllib.parse, json, pathlib, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fetch_covers import ROOT, get, is_cover, isbn10  # noqa: E402
@@ -79,6 +79,16 @@ def main():
             continue
         b = books[slug]
         isbns = list(dict.fromkeys([*(b.get("isbn") or []), *spec.get("isbns", [])]))
+        if spec.get("lookup"):
+            q = urllib.parse.quote(f"intitle:{b['en'].split(':')[0]} inauthor:{b['authors_en'].split(',')[0]}")
+            raw = get(f"https://www.googleapis.com/books/v1/volumes?q={q}&maxResults=8&printType=books", tries=1, quiet=True)
+            try:
+                for v in json.loads(raw).get("items", []):
+                    for ident in v["volumeInfo"].get("industryIdentifiers", []):
+                        if ident["type"] == "ISBN_13" and ident["identifier"] not in isbns and len(isbns) < 10:
+                            isbns.append(ident["identifier"])
+            except Exception as e:  # noqa: BLE001
+                print("  lookup failed", e)
         tries = [("given", u) for u in spec.get("urls", [])] + [t for i in isbns for t in isbn_urls(i)]
         folder = OUT / slug
         folder.mkdir(parents=True, exist_ok=True)
