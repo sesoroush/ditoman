@@ -1,10 +1,10 @@
 name: Tehran exchange midday summary
 
-# 14:00 Tehran, Saturday to Wednesday (10:30 UTC). The cron stays OFF until Soroush approves the first live run;
+# 14:00 Tehran, Saturday to Wednesday (10:30 UTC). The cron is ON since 13 Dec 2026 (approved by Soroush; cream card, black text);
 # start by hand with Run workflow (skip_telegram=true to only build the card). The website is not touched.
 on:
-  # schedule:
-  #   - cron: "30 10 * * 0-3,6"
+  schedule:
+    - cron: "30 10 * * 0-3,6"
   workflow_dispatch:
     inputs:
       skip_telegram:
