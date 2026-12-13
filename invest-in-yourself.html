@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت | دیتومان</title>
+<meta name="description" content="از ناهار مدرسه در ژاپن تا نمونه‌کار در سوئیس: چطور یک نوجوان یا جوان ایرانی با خواب، عادت، مهارت و پول کم، فردای بهتری بسازد؛ با ظرفیت‌های ایران و ده کتاب." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/invest-in-yourself.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/invest-in-yourself.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/invest-in-yourself.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/invest-in-yourself.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت | دیتومان" />
+<meta property="og:description" content="از ناهار مدرسه در ژاپن تا نمونه‌کار در سوئیس: چطور یک نوجوان یا جوان ایرانی با خواب، عادت، مهارت و پول کم، فردای بهتری بسازد؛ با ظرفیت‌های ایران و ده کتاب." />
+<meta property="og:url" content="https://ditoman.com/invest-in-yourself.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/invest-in-yourself/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت | دیتومان" />
+<meta name="twitter:description" content="از ناهار مدرسه در ژاپن تا نمونه‌کار در سوئیس: چطور یک نوجوان یا جوان ایرانی با خواب، عادت، مهارت و پول کم، فردای بهتری بسازد؛ با ظرفیت‌های ایران و ده کتاب." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/invest-in-yourself/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/invest-in-yourself.html#article",
+   "mainEntityOfPage": "https://ditoman.com/invest-in-yourself.html",
+   "headline": "سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت",
+   "description": "از ناهار مدرسه در ژاپن تا نمونه‌کار در سوئیس: چطور یک نوجوان یا جوان ایرانی با خواب، عادت، مهارت و پول کم، فردای بهتری بسازد؛ با ظرفیت‌های ایران و ده کتاب.",
+   "image": "https://ditoman.com/editorial/invest-in-yourself/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت",
+     "item": "https://ditoman.com/invest-in-yourself.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="index.html"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازارها</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1:eNrtW89u28gZv/cpBjrsqaQ0JEVKRRzAyab1AtHuYjdIjwtKGousKVIgKToJeugGSeyDn2IvSYw2hjdpF+khz0E5tz5Jf9+QkmVblkeWta2wNixxOBxyPn2/7/8M73jC7Yr47u/udP2MdQI3STYqnShMXT8UMQvdrIJr7vhKO3bDboV5sdjeqPhhVzzRvbQfVJgb+64WuG0RbFS+9NOo74bsryw/+nyQH472Ry/z16NXlbt3kgH6y2cFPRb0tG33QreW7Dwtn+j53a4INyppPBQYV6WBd+/4/d4ZgrTdPhs36IEsiTvlpequaFe7BUG4pGWGFviZ0LyGpePSQI5NRHrVcMuQwxl/8num9GBmXDmSG3Yx1HxSYbt+N/U2KkaNg73C73kgyTLAhgCNc3xk1QkrLjJUhDfMUDzwMoaKsPwpjnElNydjTXseK88/8hI+TobxWuMiEy3zlImmXTKxFMtp7lVdCDdkfPzj0cRjw50EQs/KPwh/Ie6DKEmTQtzPMtiXMhe4YW+jQuKcH+av859He//528FoL389CypfcrW4hQB76KYiSafJujB93413hCIBr0fPQcQ/QcYRG+2z/A0RhM+xCi0PoP5R/yn7grWKKeeS5Q7B1SgFFkqUvRvt50f58WhfhZL7bjx/ci8aJn7YU5kZqvOR1Cc/hiodsPw9mu+gU1KjiElovT95O3qlQthm3PH8VHTSYSwgnUM/6IIMcKwkaC7RuM8LoyDqPVXi2MfRi9FLSeCPo1cgdp9+gQqR33d8EXYEqHo0mXEuYT60TE28wMLjgm+vRvufD06keVKTrq8wCfvazfyem0bxXHoCUuBEi5SIOnlFJOX/ZiRc+Qc1HB/KGdg34Xw6hBurMean0UtM/nP+QWlyeuzcicMxm5QmJ0T2AAhJtKLZ+dPQ74ozKnaniknHpEzHBGQaY2IXyGgP0zSaPLQvwqHWTvFgv1uc3aOT9OlAwA/IoaXzEU8wT1d0ieAgEWUvRRtxFJRP+tYNxbl44puBCBldO8eBYmLYiNm+zccv8ieHGdyQ9+9Gcfcq07EHWMmafz4gU/ou/7CAZd8MApbAUvhReMro8lAwBw3wmVgvD2fZLmkcEE9Yf3DK4ZJLxS+eBddu7A6mndj0IwdgeZDQjy7oOnsB/YOpHu8qsVuUId+fZ8bg7oUf3It9AsU905n6gahc5Yv7qeZDoKg367HMF7v3oicblRqrMcPC/2xRGbipx8DaVp1ZHrcybm/Vn7FWgzW8Br65URxsr15h234AmQyjEMQkENwdSHlnGMciTO/DxsbjXq0MRrjemHQhthAdd7BRiaMhxdFT3X+J/HDcLwOUrDdbaFNt9fHHxB7MgWBOPLIkCBbjTY/bLQccz7R6ixtoPHZavOhorAUGKwrBVJCZH5ItrSFQA261bJ1aAdctzdLtTYMZjB7BWVOHptQ8S7fc006uN/GxHnJH3sbkYzJDB7jNskXqxk297uk13sKQcXst0L5+WKsC6Jwwd0k0TcZ50NQc1mQOYVLLAB23HvNai+MJtUyzPSuz1wGD/02ArwLf/IB/SQSbzMzMFq/LA3SpUZzJo8maHn3zOg68Ic9wkKcOczwJ95bzbC1UbDV5kAp+l+VFSyIHt2bwRIMh1eq6I4+cu2RX6VPaTZPVOjVW101NGlxeHhCc4HZHt11Dx1T40Gi6x9Ib5/tgoNfEZ958XqmC79w8c2n15A3PlsaUexaBZro2syVUNc0kMGt68zF8qpNphs43JxcZjV0L1byh1FsJqstS8aX9oNQrcDyAQYUmlt+EEHTNZs2sDj3kugPFchiGMzOxNa6jpZmPm2uhXktUJ1SwmVutWDolqHv2VDyJVsaNSUdNMzRjywJSBoylp9nTV84Oxb2a4dnr4fOWL+mcAierC+go0u8VJP9UHTkio61msFtRLC5WRq5TDGhH0c7KigHcNaHuheSglXFzq3HapZma+UxmM870OM3EjQzGH7Z/LSz4W1kzIDThfUd7agYcqzLxYpFUZxhQRL2aYMp0m0hjxnEQb3S4Tk0OOy6zTwPm2tGQr3KGcMqA6aZLOG4BPItZpdtFPtupaXUN42pwALwGfGXWyse5aQ2BV9msj5trkSHBlOTHRQgNV42zkyO1ZAiO+gtWgrdY5iqw9OatKHiuJZqD2NbCN69NEOTMAaj25uk5lRiKKNpGpgtU6YtQpcKeGRRSUId/sKRE4AOJWAv/8H70Agr7Mj+UoH4i337yVi0r2pLIANa+6Pod0PVruYwjKomN9mRRjEyOclHsSzd1QW8aoXi9XPE49jtiRYVLJ0A2x0j2HK1B9qHh1bO1qBqPnn8+IFFaoGr8rWTkYh7ADUTYdVcTI6IwaWfckoGgRUVIFJEb8Nl1qiea2ZoU70fPKfdFrWOxmnFRKWZjBi+EyiAWSbKisJ2bBMlU8E6xOtUvHKpHZY3pC2i1qNsh22x6zprUHSntPab64i/5GzQ/ArJDNf0B21ksiK+LaVHUxyh/RUbMqD22g4YG3Bzys82AdKiBHNmARjUkQEYBkCFLjXXPWAvNekPB7clbln/IjyniXcDS3ZcMf8rabrjzf5MUow7hOQF8DSmYQyplASjLsxjFqIht6vK4LquWU8kuUkkc/k7VCuUVTLgiqvL2KP9dCKJtt5NqHU90dm4xUsAICyuHnw+gO/lPQEeCpRZx/hF8ZpLPi61mdjogPb0t+l1z2ST/F4UTag6pJfptESeeP/iVsgEQhmxA1vkVV3NkXXJ6Be46GYAsI2srqiXPKEVMn2pYgWvRWlxDOtdsLYKcAidEpAVUtL6K7ci0mjrpUwaPYQ8Yu6S6vJqMc3rztFKmWewUXkrE0v6tbClnPIUkPWp9rYIOhqEIsCNmyc+ZqQfa7mAmRuwcCSVku7TkP3AHItayOkbog+429jG6cY92tP/QxvidCsJ1yc8ImxLpBQlUsbcF2Bn/xuMGxGq0fCuD6k9IXz+dWoTZ/p2dw3UWCLcILIDAnyecO2NRi+ac+KodDdPbrZSXViuPZRnmeLIBeGFvskkMXijkFfSWC3gb3JZkrrkdL/+F7NDL/AMhdpj/Q24Kw0dtaevBmP9sEAV+Z8E1Lnp5rnOrUZd7e9qk916t6iJZqRAnjrfOl7vdFwkPUQl6LTeUvVikHuS5IXbgT69DXLrX3pMxSLkelqaD5A/Vaqr3RbUMM39I+9f2cTO4+4IW4GlVSCmWEoHoxW7/rGifpbUdCN2Pq5PX526K1DfY0KekjvdQ0p5HoPBT19VREwWNj26WRhnSqInEA6JiHpnxsO3vuAUrb5hMKkC/wdaLt2qkficpmUfr7u6u7odJ6pJwSNaWL17qyGuqN8pf6N574vEiYvvVmLQLNmH8KszpyelrNdXyXef/Ao6p88w=-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/invest-in-yourself/16x9-800.webp" srcset="editorial/invest-in-yourself/16x9-400.webp 400w, editorial/invest-in-yourself/16x9-800.webp 800w, editorial/invest-in-yourself/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="تالار مطالعه‌ی کتابخانه‌ی مرکزی دانشگاه تهران با ردیف‌هایی از جوانان در حال مطالعه" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/invest-in-yourself/16x9-800.webp" srcset="editorial/invest-in-yourself/16x9-400.webp 400w, editorial/invest-in-yourself/16x9-800.webp 800w, editorial/invest-in-yourself/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="The University of Tehran Central Library reading room with rows of young people studying" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">تالار مطالعه‌ی کتابخانه‌ی مرکزی دانشگاه تهران، ۲۰۱۸. عکاس: Shiasun، Wikimedia Commons، CC BY-SA 4.0.</span><span lang="en">The reading room of the University of Tehran Central Library, 2018. Credit: Shiasun, Wikimedia Commons, CC BY-SA 4.0.</span></p></div>
+<div class="lesson-badge"><span lang="en">Learn</span><span lang="fa">آموزش</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">سرمایه‌گذاری روی باارزش‌ترین دارایی؛ خودت</h1>
+<div data-h1 lang="en">Investing in the one asset you carry everywhere</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">از ناهار مدرسه تا نمونه‌کار؛ امید از تصمیم‌های کوچک ساخته می‌شود</p>
+<p class="subtitle" lang="en">From a school lunch to a portfolio: hope is built from small decisions</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز اقتصاد و بازار · ویرایش: <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span><span class="i-en" lang="en">Economy &amp; Markets desk · Edited by <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۱۹٪ تا ۷۲٪</b><b lang="en">19% to 72%</b><span lang="fa">رشد نرخ ثبت‌نام ناخالص آموزش عالی ایران از ۱۹۹۹ تا ۲۰۱۵ (یونسکو)</span><span lang="en">rise in Iran's gross tertiary enrolment from 1999 to 2015 (UNESCO)</span></div>
+<div class="stat"><b lang="fa">۳۴٫۳</b><b lang="en">34.3</b><span lang="fa">میانه‌ی سنی ایران در ۲۰۲۴ (برآورد سازمان ملل)؛ حدود ۹۱٫۶ میلیون نفر</span><span lang="en">Iran's median age in 2024 (UN estimate); about 91.6 million people</span></div>
+<div class="stat"><b lang="fa">۸ تا ۱۰ ساعت</b><b lang="en">8–10 hours</b><span lang="fa">خواب توصیه‌شده برای ۱۳ تا ۱۷ سال در هر شبانه‌روز (CDC)</span><span lang="en">recommended daily sleep for ages 13–17 (CDC)</span></div>
+<div class="stat"><b lang="fa">۱۰</b><b lang="en">10</b><span lang="fa">کتاب خلاصه‌شده‌ی مرتبط در کتابخانه‌ی دیتومان</span><span lang="en">related books summarised in the Ditoman library</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>در فوکورویی ژاپن، دانش‌آموزان کلم برداشت کردند و همان کلم را در ناهار مدرسه‌شان خوردند. وزارت آموزش ژاپن این تجربه را در راهنمای تغذیه‌ی مدارس ثبت کرده است. چیزی که در پایان روز برای بچه‌ها مانده بود، فقط اسم یک سبزی نبود؛ می‌توانستند بخشی از مسیر مزرعه تا بشقاب را از تجربه‌ی خودشان تعریف کنند (<a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" rel="noopener">۱</a>).</blockquote>
+<p>در یک آشپزخانه‌ی ایرانی همین درس می‌تواند از یک قابلمه‌ی عدسی شروع شود. نوجوانی که مقدار عدس را برای چند نفر حساب می‌کند، با بزرگ‌تر خانه خرید می‌کند و دفعه‌ی بعد خودش کار را از اول تا آخر پیش می‌برد، چیزی به دست آورده که با تمام شدن غذا تمام نمی‌شود.</p>
+<p>این مقاله درباره‌ی همین است: چگونه می‌شود با امکاناتی که همین حالا داریم، بخشی از فردا را در اختیار خودمان بگیریم. برای نوجوان، جوان، والدین و هر کسی که فکر می‌کند برای شروع دیر شده است.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/tehran-library.webp" alt="تالار مطالعه‌ی کتابخانه‌ی مرکزی دانشگاه تهران، ۲۰۱۸. · Shiasun، Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 4.0https://creati" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">تالار مطالعه‌ی کتابخانه‌ی مرکزی دانشگاه تهران، ۲۰۱۸. · <a href="https://commons.wikimedia.org/" rel="noopener">Shiasun، Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<h2 data-sh>از گذشته: سرزمینی که یادگیری را جدی می‌گرفت</h2>
+<p>ریشه‌ی علم‌آموزی در این سرزمین قدیمی است. «قانون در طب» ابن‌سینا قرن‌ها در دانشگاه‌های اروپایی متن درسی پزشکی بود (<a href="https://ebsco.com/research-starters/literature-and-writing/canon-medicine" rel="noopener">۱۴</a>) (<a href="https://www.medievalists.net/2012/06/the-canon-essential-artillery-of-the-medieval-medical-student/" rel="noopener">۱۵</a>). این به ما می‌گوید ایرانی‌ها از دیرباز می‌دانستند که دانش یک سرمایه است؛ سرمایه‌ای که با خرج کردن کم نمی‌شود و با تمرین زیاد می‌شود.</p>
+<h2 data-sh>ظرفیت امروز: چند عدد امیدبخش</h2>
+<ul><li><strong>ظرفیت دانشگاهی:</strong> بر پایه‌ی داده‌ی یونسکو، نرخ ثبت‌نام ناخالص آموزش عالی در ایران از ۱۹٫۱۳٪ در ۱۹۹۹ به ۷۱٫۹٪ در ۲۰۱۵ رسید و شمار دانشجویان از ۱٫۳ میلیون به حدود ۴٫۷ میلیون (۲۰۱۴) افزایش یافت. زنان در یک دهه‌ی گذشته تقریباً نیمی از دانشجویان بوده‌اند (<a href="https://wenr.wes.org/2017/02/educating-iran-demographics-massification" rel="noopener">۱۲</a>)</li></ul>
+<ul><li><strong>جمعیت در سن کار و یادگیری:</strong> برآورد سازمان ملل برای ۲۰۲۴ نشان می‌دهد ایران حدود ۹۱٫۶ میلیون نفر جمعیت دارد، میانه‌ی سنی ۳۴٫۳ سال است، حدود ۲۲٪ زیر ۱۵ سال و حدود ۸٪ بالای ۶۵ سال‌اند. یعنی بخش بزرگی از جامعه در سنی است که می‌تواند بیاموزد و بیافریند (<a href="https://www.populationpyramid.net/iran-islamic-republic-of/2024/" rel="noopener">۱۳</a>)</li></ul>
+<ul><li><strong>نمونه‌ی الهام‌بخش:</strong> مریم میرزاخانی در ۲۰۱۴ نخستین زنی بود که مدال فیلدز، بالاترین نشان ریاضی جهان، را گرفت (<a href="https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal" rel="noopener">۱۱</a>).</li></ul>
+<p>دقت کنید: ظرفیت یعنی امکان، نه تضمین. این اعداد نشان می‌دهند زمین مناسب است؛ اینکه چه کاشته شود، با تصمیم‌های کوچک هر روز ما ساخته می‌شود. بقیه‌ی مقاله درباره‌ی همین تصمیم‌های کوچک است.</p>
+<h2 data-sh>خودت، نخستین دارایی‌ات</h2>
+<p>وقتی دنیا سریع تغییر می‌کند و فشار اقتصادی روی دوش جوانان و خانواده‌ها سنگین می‌شود، می‌شود یک اصل ساده را نگه داشت: پیش از هر سرمایه‌گذاری بیرونی، باارزش‌ترین دارایی هر انسان خودش است. سلامت جسم و ذهن، خواب کافی، ذهن روشن و مهارت، چیزهایی‌اند که در هر شرایطی با خودتان می‌آیند.</p>
+<h2 data-sh>وقتی ناهار خودش یک کلاس است</h2>
+<p>در رویکرد ژاپنی «شوکوایکو»، آموزش غذا می‌تواند وسط یک روز عادی مدرسه اتفاق بیفتد. معلم تغذیه هم در آموزش و هم در مدیریت وعده‌های مدرسه نقش دارد (<a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" rel="noopener">۱</a>).</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="675" src="editorial/invest-in-yourself/japan-lunch.webp" alt="نمایش توزیع ناهار مدرسه در فوچو، توکیو، ۲۰۰۹. · Osamu Iwasaki، Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 2.0https://creativ" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">نمایش توزیع ناهار مدرسه در فوچو، توکیو، ۲۰۰۹. · <a href="https://commons.wikimedia.org/" rel="noopener">Osamu Iwasaki، Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></figcaption></figure>
+<p>یک وعده‌ی آشنا را به نوجوان بسپارید. غذایی را انتخاب کنید که خانواده واقعاً دوست دارد؛ مثلاً عدسی، کوکو یا نان و پنیر و سبزی. پیش از خرید بپرسید «در خانه چه داریم و برای چند نفر غذا می‌خواهیم؟» و نوجوان مقدارها را بنویسد. هنگام خوردن به‌جای نمره‌دادن به مزه بپرسید: «اگر فردا یک مهمان داشتیم، چه چیزی را تغییر می‌دادی؟»</p>
+<p>نشانه‌ی پیشرفت ساده است: آیا نوجوان می‌تواند برای یک نفر بیشتر مقدار مواد و تقسیم کار را خودش پیشنهاد کند؟</p>
+<h2 data-sh>چه زمانی کار خانه به مهارت تبدیل می‌شود؟</h2>
+<p>برنامه‌ی درسی آموزش کار چین که در ۲۰۲۲ منتشر شد، پخت‌وپز و تغذیه، نظافت و نظم، پرورش گیاه و ساختن اشیا را در بر می‌گیرد؛ تکلیف‌ها بر اساس پایه‌ی تحصیلی فرق می‌کنند (<a href="https://govt.chinadaily.com.cn/s/202205/16/WS6281ac38498e6a12c122c2eb/cooking-lessons-not-just-courses-in-classrooms.html" rel="noopener">۲</a>) (<a href="https://www.sixthtone.com/news/1010274" rel="noopener">۳</a>). یک برنامه‌ی درسی می‌گوید مدرسه چه چیزی را باید آموزش دهد؛ اینکه هر کودک چه مهارتی گرفته، چیز دیگری است.</p>
+<p>تفاوت کمک‌کردن و «صاحب یک کار بودن» همین‌جاست. اگر همیشه بزرگ‌تر ناهار فردا را آماده می‌کند و نوجوان فقط ظرف را در کیف می‌گذارد، این بار از او بخواهید غذا را از میان مواد موجود انتخاب کند، مراحل را بنویسد و ببیند کدام مرحله بیشترین وقت را گرفت.</p>
+<div class="tw"><table><thead><tr><th>سن</th><th>وظیفه‌ی نوجوان</th><th>وظیفه‌ی بزرگ‌تر</th></tr></thead><tbody><tr><td>۱۲ تا ۱۴ سال</td><td>مقدارها را می‌سنجد و ترتیب کار را می‌گوید</td><td>کار گرم یا دشوار را با او همراه می‌شود</td></tr><tr><td>۱۵ تا ۱۷ سال</td><td>برای یک وعده خرید و زمان‌بندی می‌چیند</td><td>بودجه و حدود ایمنی را از قبل روشن می‌کند</td></tr><tr><td>۱۸ تا ۲۵ سال</td><td>کار یک هفته را میان هم‌خانه‌ها تقسیم می‌کند</td><td>درباره‌ی سهم زمان و هزینه توافق می‌کنند</td></tr></tbody></table></div>
+<h2 data-sh>دو کلاس نزدیک خانه: خیابان و حیاط</h2>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="797" src="editorial/invest-in-yourself/dutch-bike.webp" alt="مسیر دوطرفه‌ی دوچرخه کنار ایستگاه مرکزی اوترشت، هلند، ۲۰۱۳. · Reaperexpress، Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY 4.0http" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">مسیر دوطرفه‌ی دوچرخه کنار ایستگاه مرکزی اوترشت، هلند، ۲۰۱۳. · <a href="https://commons.wikimedia.org/" rel="noopener">Reaperexpress، Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<p><strong>هلند؛ قبل از سپردن مسیر، آن را با هم بخوانید.</strong> نوجوان می‌تواند آموخته‌هایش را در یک مسیر واقعی به کار بگیرد. در ایران قدم اول می‌تواند بسیار کوچک‌تر باشد: روی کاغذ یک مسیر کوتاه بکشید، گذرگاه و نقطه‌ی کم‌دید را مشخص کنید و در زمان مناسب با هم بررسی‌اش کنید. اگر گذر امن نیست، تمرین را در حیاط انجام دهید.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/danish-school.webp" alt="مدرسه‌ی طبیعت لوندبی نزدیک آلبورگ، دانمارک، ۲۰۰۲. · Malene Thyssen، Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 2.5https://cr" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">مدرسه‌ی طبیعت لوندبی نزدیک آلبورگ، دانمارک، ۲۰۰۲. · <a href="https://commons.wikimedia.org/" rel="noopener">Malene Thyssen، Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/" rel="noopener">CC BY-SA 2.5</a></figcaption></figure>
+<p><strong>دانمارک؛ هر بیرون‌رفتنی یک درس نمی‌شود.</strong> در پروژه‌ی TEACHOUT دانشگاه کپنهاگ، برخی کلاس‌ها به‌طور منظم بخشی از آموزش را بیرون می‌بردند (<a href="https://nexs.ku.dk/english/research/sport-individual-society/embodiment-learning-and-social-change/teachout-english/" rel="noopener">۴</a>). نتیجه‌ی پژوهش‌ها برای همه‌ی گروه‌ها یکسان نبوده (<a href="https://pmc.ncbi.nlm.nih.gov/articles/pmid/37726771" rel="noopener">۵</a>) و نباید آن را به همه‌ی مدرسه‌ها تعمیم داد؛ طراحی جلسه و فرصت مشارکت هر دانش‌آموز مهم است.</p>
+<p>یک پیشنهاد برای زنگ ریاضی: دو نفر طول سایه‌ی یک شیء را دو بار اندازه بگیرند و تفاوت را توضیح دهند؛ یکی اندازه می‌گیرد و دیگری ثبت می‌کند، بعد جا عوض می‌کنند.</p>
+<h2 data-sh>اولین نمونه‌کار از کجا می‌آید؟</h2>
+<p>در مسیر رایج آموزش حرفه‌ای سوئیس پس از دوره‌ی اول متوسطه، آموزش عملی در محیط کار با درس‌های مدرسه‌ی حرفه‌ای ترکیب می‌شود (<a href="https://www.sbfi.admin.ch/en/vocational-education-and-training-vet" rel="noopener">۶</a>). درسی که می‌شود برداشت: چیزی را یاد بگیرید، در یک کار واقعی امتحانش کنید و از کسی که می‌داند نتیجه چگونه باید باشد بازخورد بگیرید.</p>
+<p>یک سفارش کوچک با مشتری واقعی پیدا کنید. مثلاً کتابدار مدرسه می‌خواهد یک قفسه‌ی کتاب راحت‌تر پیدا شود. نوجوان برچسب یا فهرست می‌سازد؛ هم‌کلاسی دیگری بدون راهنمایی دنبال یک کتاب می‌گردد. اگر پیدا نکرد، نوجوان می‌فهمد چه چیزی باید تغییر کند. عکس قفسه، فهرست اولیه و یادداشت یک اصلاح، آغاز یک نمونه‌کار است.</p>
+<h2 data-sh>وقت یادگیری را از خواب قرض نگیریم</h2>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/garden.webp" alt="دانش‌آموزی در باغچه‌ی مدرسه، فلوریدا، ۲۰۲۱. · Preston Keres / USDA، Wikimedia Commonshttps://commons.wikimedia.org/ · Public domainhttps://c" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">دانش‌آموزی در باغچه‌ی مدرسه، فلوریدا، ۲۰۲۱. · <a href="https://commons.wikimedia.org/" rel="noopener">Preston Keres / USDA، Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener">Public domain</a></figcaption></figure>
+<p>اگر نوجوانی ساعت شش‌ونیم برای مدرسه بیدار می‌شود، پیشنهاد «یک ساعت زودتر بیدار شو تا مطالعه کنی» ممکن است چیزی را بگیرد که برای یادگیری لازم دارد. زمان بیدارشدن را بنویسید و از آن به عقب برگردید تا ببینید رفت‌وآمد، تکلیف و کار خانه چه فرصتی برای خواب مانده است.</p>
+<div class="tw"><table><thead><tr><th>سن</th><th>خواب توصیه‌شده در شبانه‌روز</th><th>فعالیت بدنی توصیه‌شده</th></tr></thead><tbody><tr><td>۱۲ سال</td><td>۹ تا ۱۲ ساعت</td><td>دست‌کم ۶۰ دقیقه در روز به‌طور میانگین</td></tr><tr><td>۱۳ تا ۱۷ سال</td><td>۸ تا ۱۰ ساعت</td><td>همان میانگین روزانه</td></tr><tr><td>۱۸ تا ۲۵ سال</td><td>۷ ساعت یا بیشتر</td><td>۱۵۰ تا ۳۰۰ دقیقه‌ی متوسط یا ۷۵ تا ۱۵۰ دقیقه‌ی شدید در هفته</td></tr></tbody></table></div>
+<p>منبع: راهنمای CDC برای خواب (<a href="https://www.cdc.gov/sleep/about/" rel="noopener">۸</a>) و راهنمای سازمان جهانی بهداشت (<a href="https://bjsm.bmj.com/content/54/24/1451" rel="noopener">۹</a>) (<a href="https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who" rel="noopener">۱۰</a>). این‌ها راهنمای عمومی‌اند. اگر مشکل خواب ادامه دارد یا خستگی در زندگی روزمره اختلال ایجاد می‌کند، کمک گرفتن از پزشک منطقی است.</p>
+<p>برای کسی که سیگار، شیشه، الکل یا مواد تعارف می‌کند، یک پاسخ از پیش انتخاب کنید: «من نمی‌خوام؛ ولی برای بازی می‌مونم.» انتخاب آگاهانه‌ی سلامت، نشانه‌ی خودآگاهی است، نه ضعف. اگر رد کردن سخت شده، با یک بزرگ‌تر مورد اعتماد یا متخصص صحبت کنید.</p>
+<h2 data-sh>پولی که واقعاً می‌ماند، وقتی که واقعاً آزاد می‌شود</h2>
+<p>تصمیمی را در نظر بگیرید که روی کاغذ به‌صرفه می‌رسد: بردن میان‌وعده از خانه. ممکن است هزینه‌ی خرید پایین بیاید، اما اگر هر شب نیم ساعت کار تازه روی دوش یکی از اعضای خانه بگذارد، بخشی از هزینه فقط جابه‌جا شده است. برای یک هفته رسید و دقیقه را کنار هم یادداشت کنید. عدد منفی هم نتیجه‌ی مفیدی است.</p>
+<div class="tw"><table><thead><tr><th>چه چیزی را بسنجیم؟</th><th>با چه چیزی مقایسه کنیم؟</th></tr></thead><tbody><tr><td>هزینه‌ی هر وعده برای یک نفر</td><td>هزینه‌ی مواد مصرف‌شده، سهم دورریز و هزینه‌ی جانبی را بر تعداد وعده‌های واقعاً خورده‌شده تقسیم کنید</td></tr><tr><td>صرفه‌جویی خالص همان هفته</td><td>خرج گزینه‌ی قبلی برای همان تعداد وعده را کم کنید؛ خریدی که قرار نبود انجام شود، پس‌انداز نیست</td></tr><tr><td>وقت آزاد نوجوان و خانواده</td><td>زمان خرید و رفت‌وآمد را با تهیه، پخت و جمع‌کردن مقایسه کنید</td></tr></tbody></table></div>
+<p>اگر پول اضافه‌ای نماند، کسی شکست نخورده است؛ شاید خانواده غذای متنوع‌تری خورده یا نوجوان حالا می‌تواند یک کار را مستقل انجام دهد. اگر مبلغی ماند، نوجوان می‌تواند بین نگه‌داشتن آن، رفت‌وآمد تا کتابخانه یا تهیه‌ی ابزار واقعاً لازم انتخاب کند. درس‌های <a href="lesson12.html">چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟</a> و بخش <a href="household-economy.html">اقتصاد خانوار</a> دیتومان برای ادامه‌ی این مسیر مفیدند.</p>
+<h2 data-sh>یک عادت، یک شاهد، یک بار دیگر</h2>
+<p>یک کار انتخاب کنید که خود نوجوان برایش دلیل دارد. در پژوهش فیلیپا لَلی و همکاران درباره‌ی بزرگسالان، سرعت عادت‌شدن رفتار بین افراد متفاوت بود و جا افتادنِ یک نوبت، روند شکل‌گیری عادت را به‌طور معناداری به هم نزد (<a href="https://doi.org/10.1002/ejsp.674" rel="noopener">۷</a>). برنامه‌ی زیر یک آزمایش چهارهفته‌ای پیشنهادی است؛ روز سی‌ام موعد عادت‌شدن نیست.</p>
+<div class="tw"><table><thead><tr><th>زمان</th><th>کاری که می‌کنیم</th><th>چیزی که نگه می‌داریم</th></tr></thead><tbody><tr><td>هفته‌ی اول</td><td>یک وعده، مسیر یا مهارت انتخاب می‌کنیم و یک بار مثل همیشه انجام می‌دهیم</td><td>یادداشتی از پول، دقیقه و کمک لازم</td></tr><tr><td>هفته‌ی دوم</td><td>کوچک‌ترین نسخه‌ی کار را بعد از یک نشانه‌ی ثابت تکرار می‌کنیم</td><td>یک نمونه یا یک جمله درباره‌ی مانع</td></tr><tr><td>هفته‌ی سوم</td><td>از کسی که نتیجه را استفاده می‌کند بازخورد می‌گیریم</td><td>یک پیشنهاد مشخص و نسخه‌ی اصلاح‌شده</td></tr><tr><td>هفته‌ی چهارم</td><td>هزینه‌ی واقعی، علاقه و میزان استقلال را مرور می‌کنیم</td><td>تصمیم برای ادامه، کوچک‌کردن یا عوض‌کردن کار</td></tr></tbody></table></div>
+<p><strong>افق ۱۲ تا ۲۴ ماه.</strong> هر سه ماه یک نمونه‌ی تاریخ‌دار نگه دارید؛ دستور غذایی که حالا برای جمع بزرگ‌تری درست می‌کنید، یک متن دوزبانه یا فهرستی که هم‌کلاسی‌ها استفاده می‌کنند. سال بعد نسخه‌ی اول و آخر را کنار هم بگذارید و بپرسید چه یاد گرفتم، کجا هنوز کمک می‌خواهم و قدم بعدی چقدر وقت یا پول می‌خواهد. این سند برای انتخاب درس، دوره یا کار بعدی به کار می‌آید؛ حتی اگر مسیرتان عوض شود.</p>
+<h2 data-sh>فردا: چرا امیدوار باشیم؟</h2>
+<p>ایران مثل بسیاری از کشورهای دیگر در دوران بازآرایی اقتصادی و فناوری است و در چنین دوره‌ای فرصت‌های تازه برای کسانی باز می‌شود که آماده‌اند. فناوری‌هایی مثل <a href="ai-health-early-detection.html">هوش مصنوعی در تشخیص زودهنگام بیماری</a> و صنعت‌های تازه، مثل آنچه در بخش <a href="iran-built.html">ساخته‌های ایران</a> می‌بینید، نیاز به آدم‌هایی دارند که مهارت واقعی دارند.</p>
+<p>کسی که بدنش فرسوده یا ذهنش آشفته نیست و در یک یا دو سال گذشته مهارت واقعی اندوخته است، در خط مقدم بهره‌برداری از آن فرصت‌ها قرار می‌گیرد. چابک و آماده نگه داشتن خود در روزهای سخت، یعنی خود را برای روزهای خوب آماده کردن.</p>
+<p>نکته‌ی دوم: برخی از بهترین مهارت‌ها، مثل تمرکز و خواب منظم و آموزش، پول نمی‌خواهند. فقط زمان و تکرار می‌خواهند. در دورانی که بسیاری چیزها از دست ما خارج است، این‌ها در اختیار خود ما هستند.</p>
+<h2 data-sh>ده کتاب برای ادامه‌ی راه</h2>
+<p>هر کتاب را در کتابخانه‌ی دیتومان خلاصه کرده‌ایم، با نقدهایش:</p>
+<ul><li><a href="book-atomic-habits.html">عادت‌های اتمی</a> (جیمز کلیر): عادت‌های کوچک و محیط</li></ul>
+<ul><li><a href="book-why-we-sleep.html">چرا می‌خوابیم</a> (متیو واکر): خواب و یادگیری، همراه با نقدها</li></ul>
+<ul><li><a href="book-make-it-stick.html">یادگیری ماندگار</a> (براون، رودیگر، مک‌دنیل): خودآزمایی و فاصله‌گذاری</li></ul>
+<ul><li><a href="book-the-self-driven-child.html">فرزند خودراهبر</a> (استیکس‌رود و جانسون): کنترل و فشار نوجوانان</li></ul>
+<ul><li><a href="book-grit.html">پشتکار</a> (آنجلا داکورث): علاقه و تلاش بلندمدت، با نقدهای پژوهشی</li></ul>
+<ul><li><a href="book-deep-work.html">کار عمیق</a> (کال نیوپورت): تمرکز</li></ul>
+<ul><li><a href="book-the-psychology-of-money.html">روان‌شناسی پول</a> (مورگان هاوزل): رفتار و پول</li></ul>
+<ul><li><a href="book-antifragile.html">پادشکننده</a> (نسیم طالب): قوی‌تر شدن از دل فشار</li></ul>
+<ul><li><a href="book-nudge.html">تلنگر</a> (تیلر و سانستین): طراحی محیط برای تصمیم بهتر</li></ul>
+<ul><li><a href="book-thinking-fast-and-slow.html">تفکر، سریع و کند</a> (دانیل کانمن): خطاهای ذهنی در تصمیم‌گیری</li></ul>
+<h2 data-sh>جمع‌بندی: یک قرارداد کوچک</h2>
+<p>این برگه را روی یک تکه کاغذ بنویسید. نوجوان اول جواب می‌دهد؛ والد، مربی یا هم‌خانه می‌گوید چه کمکی ممکن است.</p>
+<div class="tw"><table><thead><tr><th>پیش از شروع</th><th>نمونه پاسخ</th></tr></thead><tbody><tr><td>می‌خواهم چه کاری را خودم انجام دهم؟</td><td>برای دو نفر یک میان‌وعده آماده کنم و هزینه‌ی هر نفر را با رسید حساب کنم</td></tr><tr><td>کدام قسمت انتخاب خودم است؟</td><td>انتخاب خوراک از میان مواد موجود و روز انجام کار</td></tr><tr><td>چه کمکی لازم دارم؟</td><td>یک بار همراهی برای آماده‌سازی؛ بعد از آن فقط اگر خودم خواستم</td></tr><tr><td>از کجا می‌فهمم بهتر شده‌ام؟</td><td>بار دوم مقدار مناسب‌تری بردارم و بتوانم دلیلش را توضیح دهم</td></tr><tr><td>اگر هفته شلوغ شد چه می‌کنیم؟</td><td>فقط فهرست مواد را می‌نویسم و زمان بعدی را با هم پیدا می‌کنیم</td></tr></tbody></table></div>
+<p>آخر هفته هر دو طرف یک پرسش می‌پرسند. نوجوان: «کدام تصمیم را دفعه‌ی بعد تنها می‌توانم بگیرم؟» بزرگ‌تر: «کجا زودتر از لازم دخالت کردم؟» گاهی بزرگ‌تر بیشتر از همه می‌آموزد.</p>
+<h2 data-sh>نگاه دیتومان</h2>
+<p>در روزهای پیچیده و پرنوسان، امید واقعی از انتظار برای اتفاق‌های بیرونی ساخته نمی‌شود؛ از حفظ سلامت، نظم در خواب و تغذیه، پرهیز از هزینه‌های فرسایش‌دهنده و یادگیری پیوسته می‌گذرد. وقتی باارزش‌ترین دارایی، یعنی «خودمان»، سالم و آماده بماند، هر فرصت تازه‌ای که پیش بیاید، در بهترین نقطه می‌تواند به دست ما برسد.</p>
+<p>این مقاله توصیه‌ی پزشکی یا مالی نیست. برای هر مسئله‌ی سلامتی با پزشک مشورت کنید.</p>
+<p>برای ادامه، به بخش <a href="learn.html">آموزش</a> و <a href="books.html">کتابخانه‌ی دیتومان</a> سر بزنید.</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>شوکوایکو</dt><dd>رویکرد ژاپنی آموزش غذا و تغذیه که ناهار مدرسه را بخشی از درس می‌کند.</dd><dt>سرانه</dt><dd>عدد تقسیم بر جمعیت؛ برای مقایسه‌ی کشورها.</dd><dt>میانه‌ی سنی</dt><dd>سنی که نیمی از جمعیت از آن جوان‌تر و نیمی مسن‌تراند.</dd><dt>نمونه‌کار</dt><dd>مجموعه‌ی کارهای واقعی که مهارت شما را نشان می‌دهد.</dd><dt>بازخورد</dt><dd>نظر کسی که نتیجه‌ی کار شما را استفاده می‌کند.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="learn.html">آموزش</a></li><li><a href="household-economy.html">اقتصاد خانوار</a></li><li><a href="book-atomic-habits.html">خلاصه کتاب «عادت‌های اتمی»</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" target="_blank" rel="noopener">وزارت‌های ژاپن (MEXT/MAFF) | مطالعه‌ی موردی ناهار مدرسه، ۲۰۲۳</a></li><li><a href="https://govt.chinadaily.com.cn/s/202205/16/WS6281ac38498e6a12c122c2eb/cooking-lessons-not-just-courses-in-classrooms.html" target="_blank" rel="noopener">China Daily | آموزش آشپزی در برنامه‌ی درسی چین، ۲۰۲۲</a></li><li><a href="https://www.sixthtone.com/news/1010274" target="_blank" rel="noopener">Sixth Tone | کودکان چینی کشاورزی و آشپزی یاد می‌گیرند</a></li><li><a href="https://nexs.ku.dk/english/research/sport-individual-society/embodiment-learning-and-social-change/teachout-english/" target="_blank" rel="noopener">دانشگاه کپنهاگ | پروژه‌ی TEACHOUT</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/pmid/37726771" target="_blank" rel="noopener">BMC Public Health | مطالعه‌ی آموزش بیرون از کلاس (TEACHOUT)</a></li><li><a href="https://www.sbfi.admin.ch/en/vocational-education-and-training-vet" target="_blank" rel="noopener">دبیرخانه‌ی آموزش و پژوهش سوئیس | آموزش حرفه‌ای (VET)</a></li><li><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally و همکاران | شکل‌گیری عادت در دنیای واقعی (۲۰۱۰)</a></li><li><a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener">CDC | راهنمای خواب</a></li><li><a href="https://bjsm.bmj.com/content/54/24/1451" target="_blank" rel="noopener">سازمان جهانی بهداشت | راهنمای فعالیت بدنی ۲۰۲۰ (BJSM)</a></li><li><a href="https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who" target="_blank" rel="noopener">سازمان جهانی بهداشت | هر حرکتی به سلامت کمک می‌کند</a></li><li><a href="https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal" target="_blank" rel="noopener">دانشگاه استنفورد | مریم میرزاخانی، مدال فیلدز ۲۰۱۴</a></li><li><a href="https://wenr.wes.org/2017/02/educating-iran-demographics-massification" target="_blank" rel="noopener">WENR | آموزش عالی ایران: جمعیت و گسترش (داده‌ی یونسکو)</a></li><li><a href="https://www.populationpyramid.net/iran-islamic-republic-of/2024/" target="_blank" rel="noopener">PopulationPyramid | جمعیت ایران ۲۰۲۴ (برآورد سازمان ملل)</a></li><li><a href="https://ebsco.com/research-starters/literature-and-writing/canon-medicine" target="_blank" rel="noopener">EBSCO | قانون در طب ابن‌سینا</a></li><li><a href="https://www.medievalists.net/2012/06/the-canon-essential-artillery-of-the-medieval-medical-student/" target="_blank" rel="noopener">Medievalists.net | قانون ابن‌سینا در آموزش پزشکی قرون وسطا</a></li></ul>
+<p>این مقاله توصیه‌ی پزشکی یا مالی نیست. مثال‌های ژاپن، چین، هلند، دانمارک و سوئیس از پرونده‌ی تحریریه‌ی دیتومان و منابع رسمی فهرست‌شده آمده‌اند و الگوی آموزشی‌اند، نه ادعای اثربخشی. آمار ایران از یونسکو (از طریق WENR) و برآورد سازمان ملل است. عکس‌ها با نام پدیدآورنده و مجوز زیر هر تصویر آمده‌اند.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>In Fukuroi, Japan, schoolchildren harvested cabbage and ate it in their school lunch. Japan's education ministry documents the exercise in its guide to school meals. By the end of the day the pupils knew more than a vegetable's name; they could describe part of its journey to their plate from experience (<a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" rel="noopener">1</a>).</blockquote>
+<p>In an Iranian kitchen the same lesson might begin with a pot of adasi, a lentil dish. A teenager works out how much to buy, shops with an adult and then makes it again with less help. What the teenager gains outlasts the meal.</p>
+<p>This article is about that: how, with what we already have today, we can take a little more control of tomorrow. It is for teenagers, young adults, parents and anyone who thinks it is too late to start.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/tehran-library.webp" alt="The reading room of the University of Tehran Central Library, 2018. · Shiasun, Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 4." style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The reading room of the University of Tehran Central Library, 2018. · <a href="https://commons.wikimedia.org/" rel="noopener">Shiasun, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<h2 data-sh>The past: a land that took learning seriously</h2>
+<p>The tradition of learning here is old. Avicenna's Canon of Medicine served for centuries as a medical textbook in European universities (<a href="https://ebsco.com/research-starters/literature-and-writing/canon-medicine" rel="noopener">14</a>) (<a href="https://www.medievalists.net/2012/06/the-canon-essential-artillery-of-the-medieval-medical-student/" rel="noopener">15</a>). It reminds us that knowledge was long understood as a kind of capital: one that does not shrink when spent and grows with practice.</p>
+<h2 data-sh>Today's capacity: a few encouraging numbers</h2>
+<ul><li><strong>University capacity:</strong> According to UNESCO data, Iran's gross tertiary enrolment rose from 19.13% in 1999 to 71.9% in 2015, and student numbers from 1.3 million to about 4.7 million (2014). Women have made up almost half of students over the past decade (<a href="https://wenr.wes.org/2017/02/educating-iran-demographics-massification" rel="noopener">12</a>)</li></ul>
+<ul><li><strong>A population of working and learning age:</strong> The UN's 2024 estimate puts Iran at about 91.6 million people, with a median age of 34.3, about 22% under 15 and about 8% over 65. A large share of society is at an age to learn and to create (<a href="https://www.populationpyramid.net/iran-islamic-republic-of/2024/" rel="noopener">13</a>)</li></ul>
+<ul><li><strong>A source of inspiration:</strong> In 2014 Maryam Mirzakhani became the first woman to win the Fields Medal, mathematics' highest honour (<a href="https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal" rel="noopener">11</a>)</li></ul>
+<p>Capacity means possibility, not a guarantee. These numbers say the soil is good; what gets planted is built from small daily decisions. The rest of this article is about those decisions.</p>
+<h2 data-sh>Yourself, the first asset</h2>
+<p>When the world changes fast and financial pressure weighs on young people and families, one simple principle holds: before any outside investment, a person's most valuable asset is themselves. Physical and mental health, enough sleep, a clear mind and skills travel with you in any circumstances.</p>
+<h2 data-sh>When lunch is part of the lesson</h2>
+<p>In Japan's approach known as shokuiku, a school menu can become teaching material. Nutrition teachers have a role in both food education and lunch management (<a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" rel="noopener">1</a>).</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="675" src="editorial/invest-in-yourself/japan-lunch.webp" alt="A school-lunch demonstration in Fuchū, Tokyo, 2009. · Osamu Iwasaki, Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 2.0https://c" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A school-lunch demonstration in Fuchū, Tokyo, 2009. · <a href="https://commons.wikimedia.org/" rel="noopener">Osamu Iwasaki, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a></figcaption></figure>
+<p>Hand over one familiar meal. Choose something the family enjoys: lentils, a herb omelette, or bread with cheese and herbs. Before anyone shops, ask what is already in the kitchen and how many people will eat, and let the teenager write the quantities. At the table, rather than rating the taste, ask: "If a guest came tomorrow, what would you change?"</p>
+<p>A useful sign of progress: can the young cook adjust the quantities and share the work when one more person joins the meal?</p>
+<h2 data-sh>When does a household chore become a skill?</h2>
+<p>China's 2022 labour curriculum includes cooking and nutrition, cleaning and organising, growing plants and making things; the tasks change with the grade (<a href="https://govt.chinadaily.com.cn/s/202205/16/WS6281ac38498e6a12c122c2eb/cooking-lessons-not-just-courses-in-classrooms.html" rel="noopener">2</a>) (<a href="https://www.sixthtone.com/news/1010274" rel="noopener">3</a>). A curriculum sets out what schools should teach; it cannot establish what each child has mastered.</p>
+<p>That is the difference between helping and owning a job. If an adult has always prepared tomorrow's lunch while the teenager only puts it in a bag, ask the teenager this time to choose a dish from what is available, put the steps in order and see which step took longest.</p>
+<div class="tw"><table><thead><tr><th>Age</th><th>A possible role for the teenager</th><th>What the adult contributes</th></tr></thead><tbody><tr><td>12–14</td><td>Measures ingredients and says the order of work</td><td>Joins for hot or difficult tasks</td></tr><tr><td>15–17</td><td>Plans shopping and timing for one meal</td><td>Agrees budget and safety limits first</td></tr><tr><td>18–25</td><td>Shares a week's tasks with housemates</td><td>Agree together on time and cost</td></tr></tbody></table></div>
+<h2 data-sh>Two classrooms close to home: the street and the yard</h2>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="797" src="editorial/invest-in-yourself/dutch-bike.webp" alt="A two-way cycle path beside Utrecht Central Station, the Netherlands, 2013. · Reaperexpress, Wikimedia Commonshttps://commons.wikimedia.org/" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A two-way cycle path beside Utrecht Central Station, the Netherlands, 2013. · <a href="https://commons.wikimedia.org/" rel="noopener">Reaperexpress, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></figcaption></figure>
+<p><strong>The Netherlands: read the route together before handing it over.</strong> A teenager can apply what they have learned on a real route. In Iran the first step can be much smaller: draw a short route on paper, mark a crossing and a spot with poor visibility, and walk it together at a suitable time. If the street is unsafe, practise in a courtyard.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/danish-school.webp" alt="Lundby nature school near Aalborg, Denmark, 2002. · Malene Thyssen, Wikimedia Commonshttps://commons.wikimedia.org/ · CC BY-SA 2.5https://cr" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Lundby nature school near Aalborg, Denmark, 2002. · <a href="https://commons.wikimedia.org/" rel="noopener">Malene Thyssen, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/" rel="noopener">CC BY-SA 2.5</a></figcaption></figure>
+<p><strong>Denmark: not every trip outside is a lesson.</strong> In the University of Copenhagen's TEACHOUT project, some classes regularly took part of the curriculum outdoors (<a href="https://nexs.ku.dk/english/research/sport-individual-society/embodiment-learning-and-social-change/teachout-english/" rel="noopener">4</a>). Results have not been the same for every group (<a href="https://pmc.ncbi.nlm.nih.gov/articles/pmid/37726771" rel="noopener">5</a>) and should not be generalised to all schools; session design and every pupil's chance to take part matter.</p>
+<p>One idea for a maths lesson: pairs measure the shadow of the same object twice and explain the difference; one measures and the other records, then they swap.</p>
+<h2 data-sh>Where does a first portfolio piece come from?</h2>
+<p>In Switzerland's common vocational route after lower-secondary school, practical training in a company is paired with teaching at a vocational school (<a href="https://www.sbfi.admin.ch/en/vocational-education-and-training-vet" rel="noopener">6</a>). One feature travels well: learn something, try it on a real task and get feedback from somebody who knows how the result should work.</p>
+<p>Find a small commission with a real user. Imagine a school librarian who wants one shelf of books to be easier to search. A teenager makes labels or a catalogue; a second pupil tries to find a book without the designer's help. If the search fails, the designer knows what to fix. A picture of the shelf, the first list and a note on one revision are the beginnings of a portfolio.</p>
+<h2 data-sh>Do not borrow study time from sleep</h2>
+<figure style="margin:18px 0"><img loading="lazy" width="1200" height="800" src="editorial/invest-in-yourself/garden.webp" alt="A pupil in a school garden in North Lauderdale, Florida, 2021. · Preston Keres / USDA, Wikimedia Commonshttps://commons.wikimedia.org/ · Pub" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A pupil in a school garden in North Lauderdale, Florida, 2021. · <a href="https://commons.wikimedia.org/" rel="noopener">Preston Keres / USDA, Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/" rel="noopener">Public domain</a></figcaption></figure>
+<p>If a pupil must be up at half past six for school, getting up another hour earlier to study may take away time the learner needs. Start with the actual waking time and work backwards: once travel, homework and household tasks are accounted for, how much room is left for sleep?</p>
+<div class="tw"><table><thead><tr><th>Age</th><th>Recommended daily sleep</th><th>Recommended physical activity</th></tr></thead><tbody><tr><td>12</td><td>9 to 12 hours</td><td>At least 60 minutes a day on average</td></tr><tr><td>13–17</td><td>8 to 10 hours</td><td>The same daily average</td></tr><tr><td>18–25</td><td>7 hours or more</td><td>150–300 minutes moderate, or 75–150 vigorous, per week</td></tr></tbody></table></div>
+<p>Sources: CDC sleep guidance (<a href="https://www.cdc.gov/sleep/about/" rel="noopener">8</a>) and WHO physical activity guidance (<a href="https://bjsm.bmj.com/content/54/24/1451" rel="noopener">9</a>) (<a href="https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who" rel="noopener">10</a>). These are general guidelines. If sleep problems persist or fatigue interferes with everyday life, speaking with a doctor is sensible.</p>
+<p>When someone offers a cigarette, vape, alcohol or drugs, choose a sentence in advance: "I'll pass, but I'm staying for the game." Choosing health knowingly is a sign of self-awareness, not weakness. If saying no has become difficult, talk to a trusted adult or a health professional.</p>
+<h2 data-sh>The money that really stays, when time is really freed</h2>
+<p>Take a decision that looks like a saving on paper: bringing a snack from home. The bill may fall, but if an extra half-hour of work quietly falls to the same person every evening, some of the cost has only changed hands. For a week, put the minutes next to the receipts. A negative result is worth recording too.</p>
+<div class="tw"><table><thead><tr><th>What to measure</th><th>What to compare</th></tr></thead><tbody><tr><td>Cost per serving per person</td><td>Add the ingredients actually used, waste and incidental costs; divide by the servings actually eaten</td></tr><tr><td>Net saving for the week</td><td>Subtract the full replacement cost for the same number of servings; a purchase never intended is not a saving</td></tr><tr><td>Free time for the teenager and household</td><td>Compare shopping and travel time with preparation and clearing up</td></tr></tbody></table></div>
+<p>If no money is left over, no one has failed: perhaps the family ate a more varied meal or the teenager can manage a task independently. If a sum is left, the teenager can choose between saving it, using it for the trip to a library or buying a tool the project needs. Our lesson <a href="lesson12.en.html">Why does money lose purchasing power every year?</a> and the <a href="household-economy.en.html">Household economy</a> pages help continue the thread.</p>
+<h2 data-sh>One habit, one record, once more</h2>
+<p>Choose something the young person has a reason to do. In Phillippa Lally and colleagues' study of adults, the time a behaviour took to become automatic varied, and missing one opportunity did not materially interrupt the process (<a href="https://doi.org/10.1002/ejsp.674" rel="noopener">7</a>). The four weeks below are an editorial trial period; day thirty is not a deadline for becoming automatic.</p>
+<div class="tw"><table><thead><tr><th>When</th><th>What to do</th><th>What to keep</th></tr></thead><tbody><tr><td>Week one</td><td>Choose one meal, route or skill and try it once in the usual way</td><td>A note on cost, minutes and help needed</td></tr><tr><td>Week two</td><td>Attach the smallest version to a familiar cue</td><td>One sample or a sentence about an obstacle</td></tr><tr><td>Week three</td><td>Ask somebody who uses the result for feedback</td><td>One specific suggestion and a revision</td></tr><tr><td>Week four</td><td>Review the real cost, interest and independence</td><td>The decision to continue, scale down or switch</td></tr></tbody></table></div>
+<p><strong>Over the next 12 to 24 months.</strong> Every three months keep a dated example: a recipe that now serves a larger group, a bilingual paragraph or a catalogue that classmates use. Next year put the earliest and latest versions side by side. What did I learn? Where do I still need help? How much time or money does the next step need? That record can inform a course or work decision even when plans change.</p>
+<h2 data-sh>Tomorrow: why be hopeful?</h2>
+<p>Iran, like many countries, is in a period of economic and technological reshaping, and such periods open new chances for people who are prepared. Technologies such as <a href="ai-health-early-detection.en.html">AI in early disease detection</a> and new industries, like those on our <a href="iran-built.en.html">Built in Iran</a> page, need people with real skills.</p>
+<p>Someone whose body is not worn out and whose mind is not scattered, and who has gathered real skill over a year or two, is at the front of the line to use those chances. Staying agile and ready in hard times means preparing for good ones.</p>
+<p>Second: some of the best skills, such as focus, regular sleep and learning, cost no money. They cost time and repetition. At a time when many things are beyond our control, these are within ours.</p>
+<h2 data-sh>Ten books for the road ahead</h2>
+<p>Each is summarised in the Ditoman library, with its criticisms:</p>
+<ul><li><a href="book-atomic-habits.en.html">Atomic Habits</a> (James Clear): small habits and environment</li></ul>
+<ul><li><a href="book-why-we-sleep.en.html">Why We Sleep</a> (Matthew Walker): sleep and learning, with critiques</li></ul>
+<ul><li><a href="book-make-it-stick.en.html">Make It Stick</a> (Brown, Roediger, McDaniel): self-testing and spacing</li></ul>
+<ul><li><a href="book-the-self-driven-child.en.html">The Self-Driven Child</a> (Stixrud and Johnson): control and teenage stress</li></ul>
+<ul><li><a href="book-grit.en.html">Grit</a> (Angela Duckworth): passion and long effort, with research critiques</li></ul>
+<ul><li><a href="book-deep-work.en.html">Deep Work</a> (Cal Newport): focus</li></ul>
+<ul><li><a href="book-the-psychology-of-money.en.html">The Psychology of Money</a> (Morgan Housel): behaviour and money</li></ul>
+<ul><li><a href="book-antifragile.en.html">Antifragile</a> (Nassim Taleb): growing stronger under pressure</li></ul>
+<ul><li><a href="book-nudge.en.html">Nudge</a> (Thaler and Sunstein): designing surroundings for better choices</li></ul>
+<ul><li><a href="book-thinking-fast-and-slow.en.html">Thinking, Fast and Slow</a> (Daniel Kahneman): mental errors in decisions</li></ul>
+<h2 data-sh>To keep: a small agreement</h2>
+<p>Copy this onto a piece of paper. Let the young person answer first; a parent, mentor or housemate then says what help is available.</p>
+<div class="tw"><table><thead><tr><th>Before starting</th><th>One possible answer</th></tr></thead><tbody><tr><td>What do I want to do myself?</td><td>Make a snack for two and use the receipt to work out its cost per person</td></tr><tr><td>Which decision is mine?</td><td>Choosing the snack from what we already have, and the day</td></tr><tr><td>What help do I need?</td><td>Help preparing it once; after that, help when I ask</td></tr><tr><td>How will I recognise progress?</td><td>The second time I choose better quantities and explain why</td></tr><tr><td>What if the week gets busy?</td><td>I write just the list of ingredients and we agree a time to try again</td></tr></tbody></table></div>
+<p>At the end of the week, a question each. The learner asks, "Which decision could I make alone next time?" The adult asks, "Where did I step in sooner than I needed to?" Sometimes the adult learns the most.</p>
+<h2 data-sh>Ditoman's view</h2>
+<p>On complicated, unpredictable days, real hope is not built by waiting for outside events. It is built by keeping health, order in sleep and food, avoiding draining costs and learning continuously. When the most valuable asset, ourselves, stays healthy and ready, any new chance that comes can reach us at the best moment.</p>
+<p>This article is not medical or financial advice. For any health matter, consult a doctor.</p>
+<p>To continue, visit <a href="learn.en.html">Learn</a> and the <a href="books.en.html">Ditoman library</a>.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Shokuiku</dt><dd>Japan's approach to food and nutrition education that makes school lunch part of the lesson.</dd><dt>Per capita</dt><dd>A figure divided by population, for comparing countries.</dd><dt>Median age</dt><dd>The age at which half the population is younger and half older.</dd><dt>Portfolio</dt><dd>A collection of real work that shows your skill.</dd><dt>Feedback</dt><dd>The view of someone who uses the result of your work.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="learn.en.html">Learn</a></li><li><a href="household-economy.en.html">Household economy</a></li><li><a href="book-atomic-habits.en.html">Book summary: Atomic Habits</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://researchonline.lshtm.ac.uk/4671122/1/MEXT_MAAF_2023_School_Meals_Case_Study_Japan.pdf" target="_blank" rel="noopener">وزارت‌های ژاپن (MEXT/MAFF) | مطالعه‌ی موردی ناهار مدرسه، ۲۰۲۳</a></li><li><a href="https://govt.chinadaily.com.cn/s/202205/16/WS6281ac38498e6a12c122c2eb/cooking-lessons-not-just-courses-in-classrooms.html" target="_blank" rel="noopener">China Daily | آموزش آشپزی در برنامه‌ی درسی چین، ۲۰۲۲</a></li><li><a href="https://www.sixthtone.com/news/1010274" target="_blank" rel="noopener">Sixth Tone | کودکان چینی کشاورزی و آشپزی یاد می‌گیرند</a></li><li><a href="https://nexs.ku.dk/english/research/sport-individual-society/embodiment-learning-and-social-change/teachout-english/" target="_blank" rel="noopener">دانشگاه کپنهاگ | پروژه‌ی TEACHOUT</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/pmid/37726771" target="_blank" rel="noopener">BMC Public Health | مطالعه‌ی آموزش بیرون از کلاس (TEACHOUT)</a></li><li><a href="https://www.sbfi.admin.ch/en/vocational-education-and-training-vet" target="_blank" rel="noopener">دبیرخانه‌ی آموزش و پژوهش سوئیس | آموزش حرفه‌ای (VET)</a></li><li><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally و همکاران | شکل‌گیری عادت در دنیای واقعی (۲۰۱۰)</a></li><li><a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener">CDC | راهنمای خواب</a></li><li><a href="https://bjsm.bmj.com/content/54/24/1451" target="_blank" rel="noopener">سازمان جهانی بهداشت | راهنمای فعالیت بدنی ۲۰۲۰ (BJSM)</a></li><li><a href="https://www.who.int/news/item/25-11-2020-every-move-counts-towards-better-health-says-who" target="_blank" rel="noopener">سازمان جهانی بهداشت | هر حرکتی به سلامت کمک می‌کند</a></li><li><a href="https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal" target="_blank" rel="noopener">دانشگاه استنفورد | مریم میرزاخانی، مدال فیلدز ۲۰۱۴</a></li><li><a href="https://wenr.wes.org/2017/02/educating-iran-demographics-massification" target="_blank" rel="noopener">WENR | آموزش عالی ایران: جمعیت و گسترش (داده‌ی یونسکو)</a></li><li><a href="https://www.populationpyramid.net/iran-islamic-republic-of/2024/" target="_blank" rel="noopener">PopulationPyramid | جمعیت ایران ۲۰۲۴ (برآورد سازمان ملل)</a></li><li><a href="https://ebsco.com/research-starters/literature-and-writing/canon-medicine" target="_blank" rel="noopener">EBSCO | قانون در طب ابن‌سینا</a></li><li><a href="https://www.medievalists.net/2012/06/the-canon-essential-artillery-of-the-medieval-medical-student/" target="_blank" rel="noopener">Medievalists.net | قانون ابن‌سینا در آموزش پزشکی قرون وسطا</a></li></ul>
+<p>This article is not medical or financial advice. The Japanese, Chinese, Dutch, Danish and Swiss examples come from Ditoman's editorial brief and the official sources listed; they are teaching models, not claims of effectiveness. Iran's figures come from UNESCO (via WENR) and the UN estimate. Photographs carry the creator's name and licence under each image.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer sn-all" href="posts.html#reports"><span class="sn-t"><small><span lang="fa">تازه‌ترین خبر همین است</span><span lang="en">This is the newest story</span></small><b><span lang="fa" dir="rtl">همه‌ی مطالب</span><span lang="en">All stories</span></b></span></a><a class="sn sn-older" href="india-china-stock-returns.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en">Older story</span></small><b><span lang="fa" dir="rtl">یک دلار در بورس هند و چین چه شد؟</span><span lang="en">What became of one dollar in Indian and Chinese stocks?</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار و داده</span><span class="i-en" lang="en">Markets & data</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></h3><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی ما</span><span class="i-en" lang="en">About us</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span><span class="i-en" lang="en">© 2022–2026 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNbWwSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBhcnzAO/02EIOJpV51MhkaET61qiQSkIXCYO3lmXGsBKVLhzs7Wq6J6DscHq3R6BZ36MYKESoyL0C+B48FqORrJtIv7rmbxGE3RqtEmTl25Ypr6xHMOM+CFHdWfDJPHuHY6nSJlMdyUQHIY12a3MkVofu5K/QsFNtY+fk7avp5Se1jnj9zC1HBMpoSeuP6ZXiDqW59YFlFprVSyuPiZPZbd9OKz+j/GmNLt-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
