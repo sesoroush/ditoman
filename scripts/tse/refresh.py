@@ -101,6 +101,37 @@ def market():
     return equities(seen.values())
 
 
+def inactive_row(row, day):
+    """Preserve the last traded close only after confirming a zero-trade session."""
+    code = str(row["insCode"])
+    data = get(API + f"ClosingPrice/GetClosingPriceDailyList/{code}/10")["closingPriceDaily"]
+    # A missing instrument, a new board or an out-of-date response is not proof of suspension.
+    if not data or not row.get("last") or row["last"] >= day:
+        raise ValueError(f"unverified last trade for {code}")
+    current = data[0]
+    if (str(current["insCode"]) != code or iso(current["dEven"]) != day
+            or any(number(current.get(k)) != 0 for k in ("zTotTran", "qTotTran5J", "qTotCap"))):
+        raise ValueError(f"unconfirmed zero trades for {code}")
+    # Today's reference price can have changed even without trading.
+    # Retain the dated last traded close and share count, never today's synthetic return.
+    return dict(row, dEven=current["dEven"], qtc=0, ztt=0, qtj=0, py=0, eps=None, pe=None)
+
+
+def complete_watch(rows, old, day):
+    missing = old["rows"].keys() - rows.keys()
+    if not missing:
+        return
+    if len(missing) > len(old["rows"]) * .15:
+        raise ValueError("abnormally sparse watch")
+    symbols = {clean(v["lva"]) for v in rows.values()}
+    if any(clean(old["rows"][k]["lva"]) in symbols for k in missing):
+        raise ValueError("possible board transfer requires verification")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        keys = sorted(missing)
+        confirmed = list(pool.map(lambda k: inactive_row(old["rows"][k], day), keys))
+    rows.update(zip(keys, confirmed))
+
+
 def disclosures(symbol):
     args = {"Symbol": symbol, "PageNumber": 1, "LetterType": -1, "CompanyType": -1,
             "CompanyState": -1, "Category": -1, "AuditorRef": -1, "Length": -1}
@@ -119,6 +150,7 @@ def disclosures(symbol):
 
 def prepare(day, old, prior):
     rows = market()
+    complete_watch(rows, old, day)
     validate(rows, old, day)
     previous = old.get("filings", {})
     snap = dict(date=day, archive=False, rows=rows,
@@ -129,6 +161,8 @@ def prepare(day, old, prior):
             row["last"] = day
         elif past and past[max(past)] == row["pcl"] / 10:
             row["last"] = max(past)
+        elif (previous_row := old["rows"].get(key)) and previous_row["pcl"] == row["pcl"]:
+            row["last"] = previous_row.get("last")
     cs = issuers(snap)
     info = stats(cs)
     if info["traded"] < .5 * info["covered"] or info["missing"] > info["traded"] * .05:

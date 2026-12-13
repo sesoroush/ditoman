@@ -91,6 +91,26 @@ class HallTest(unittest.TestCase):
             if ticker in items:
                 self.assertFalse(items[ticker]['art']['en']['path'].endswith('/cover.webp'))
 
+    def test_missing_watch_rows_require_dated_zero_trades(self):
+        day = "2026-12-13"
+        row = dict(insCode="12345678901234", last="2026-12-10", pcl=100, ztt=5, qtc=100, qtj=1)
+        point = dict(insCode=row["insCode"], dEven=20261213, zTotTran=0, qTotTran5J=0,
+                     qTotCap=0, pClosing=90)
+        with patch.object(refresh, "get", return_value={"closingPriceDaily":[point]}):
+            out = refresh.inactive_row(row, day)
+            self.assertEqual((out["last"], out["pcl"], out["ztt"]), (row["last"], 100, 0))
+            self.assertFalse(model.quote(dict(out,flow=1,ztd=10))["traded"])
+        for bad in (dict(zTotTran=2), dict(insCode="1"), dict(dEven=20261212),
+                    dict(qTotTran5J=None), dict(qTotCap=10)):
+            with patch.object(refresh, "get", return_value={"closingPriceDaily":[point | bad]}):
+                with self.assertRaises(ValueError):
+                    refresh.inactive_row(row, day)
+
+    def test_unique_active_listings(self):
+        self.assertEqual(len(self.cs), len({c["sym"] for c in self.cs}))
+        self.assertNotIn("IRO7GKHP0001", self.snap["rows"])
+        self.assertTrue(any(c["sym"] == "غبهار" and c["id"] == "IRO3GKHP0001" for c in self.cs))
+
     def test_history(self):
         row = dict(insCode='100',dEven=20261201,pClosing=357,zTotTran=7)
         data = dict(closingPriceDaily=[row,dict(row,dEven=20261202,zTotTran=0)])

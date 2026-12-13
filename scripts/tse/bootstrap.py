@@ -13,10 +13,10 @@ import sys
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tse.model import ROOT, TSE, INDEX, clean, equities, number, read, issuers, stats
+from tse.model import HERE, ROOT, TSE, INDEX, clean, equities, number, read, issuers, stats
 from tse.refresh import save, save_history
 
-REV = "b860ecf1097ffe3e995bc1240edb7097ad6821b2"
+REV = "a79f98f09938a576e762e164baa5522cf64f1657"
 SOURCE = "https://github.com/alitamizi/tse-data/tree/" + REV
 DAY = "2026-12-13"
 # Dated issuer registry additions matched on TSETMC symbol, name, venue and instrument.
@@ -33,11 +33,15 @@ def import_archive(archive):
         raise ValueError("use the unmodified reference archive")
     data = archive / "data"
     meta = read(data / "meta.json")
-    assert meta["fetched_at_tehran"][:10] == DAY and not meta["last_error"]
+    # The corrected close was captured just after midnight in Tehran.
+    if meta["fetched_at_utc"][:10] != DAY or meta["last_error"]:
+        raise ValueError("unexpected archive date or error")
     with (data / "latest.csv").open() as f:
         watch = {r["insCode"]: r for r in csv.DictReader(f) if r["نوع"] == "سهم"}
     base = equities(read(TSE / "marketwatch.json")["marketwatch"])
     ids = {k: (clean(v["lva"]), v["insCode"], v["flow"]) for k, v in base.items()}
+    ids.update({k: (v["sym"], v["ins"], v["flow"]) for k,v in read(HERE / "additional.json").items()})
+    ids.pop("IRO7GKHP0001")  # Retired Baharan listing, replaced by IRO3GKHP0001.
     rows, history = {}, {}
     for isin, (sym, code, flow) in (ids | EXTRA).items():
         item = watch[code]
@@ -59,16 +63,21 @@ def import_archive(archive):
             raise ValueError(f"incomplete {sym}")
         rows[isin] = row
         values = {}
-        with lzma.open(archive / "history_raw" / f"{code}.csv.xz", "rt") as f:
-            for d in csv.DictReader(f):
-                if "2025-12-01" <= d["date"] < DAY and float(d["trades"]) > 0 and float(d["close"]) > 0:
-                    values[d["date"]] = float(d["close"]) / 10
+        history_file = archive / "history_raw" / f"{code}.csv.xz"
+        # This listing has a dated close but no history shard at the pinned revision.
+        if history_file.exists() or code != "57428559299738486":
+            with lzma.open(history_file, "rt") as f:
+                for d in csv.DictReader(f):
+                    if "2025-12-01" <= d["date"] < DAY and float(d["trades"]) > 0 and float(d["close"]) > 0:
+                        values[d["date"]] = float(d["close"]) / 10
         if row["ztt"]:
             values[DAY] = row["pcl"] / 10
         if values:
             history[isin] = values
     levels = read(data / "indices.json")
-    assert levels["_زمان"]["fetched_at_tehran"][:10] == DAY
+    if (len(levels["بازارها"]) < 2 or any(m["زمان"][:10] != DAY for m in levels["بازارها"])
+            or sum(bool(r["ztt"]) for r in rows.values()) != 752):
+        raise ValueError("unexpected trading session")
     for name, code in INDEX.items():
         x, = [v for v in levels["شاخص‌ها"] if v["insCode"] == code]
         # Prior session's level from same-provider point change, not rounded percentage.

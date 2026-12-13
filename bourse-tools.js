@@ -50,7 +50,7 @@
   const groups = [...sectors.keys()].slice(0,2);
   const selected = () => $('mode').value === 'groups' ? groups : pair;
   const first = $('a'), second = $('b');
-  function choose() {
+  function choose(savedDates) {
     const stocks = selected() === pair;
     const options = [...(stocks ? companies : sectors)].map(([k,c]) =>
       [k, stocks ? name(c) : c.name]).sort((a,b) => a[1].localeCompare(b[1],lang));
@@ -58,10 +58,10 @@
       el.replaceChildren(...options.map(([k,label]) => new Option(label,k)));
       el.value = selected()[i];
     });
-    drawPair();
+    drawPair(savedDates);
   }
   for (const opt of $('mode').options) opt.textContent = opt.dataset[lang];
-  $('mode').onchange = choose;
+  $('mode').onchange = () => choose();
   [first,second].forEach((el,i) => {
     el.onchange = () => {
       const current = selected();
@@ -119,7 +119,7 @@
       '</p>' + table([tr('شرکت و همتای خارجی','Company and peer'), tr('درآمد','Revenue'),
         tr('سود منتسب به سهام عادی','Income attributable to common shares')], rows) + '</details>';
   }
-  function drawPair() {
+  function drawPair(savedDates) {
     if (selected() === groups) {
       $('pair').innerHTML = drawGroups();
       return;
@@ -163,7 +163,7 @@
     if (cs.some(c => D.reports[c.id])) fields.push([tr('اطلاعیه‌های ثبت‌شده','Archived filings'),reports]);
     fields.push([tr('منابع و جزئیات','Sources and details'),sources]);
     $('pair').innerHTML = pairTable(cs,tr('شرکت','Company'),cs.map(c => art(c) + escape(name(c))), fields) + peers(cs);
-    loadReturns(cs);
+    loadReturns(cs, savedDates);
   }
 
   const search = $('in'), box = $('res');
@@ -224,7 +224,22 @@
       if (location.hash === a.hash) jump(); else location.hash = a.hash;
     }
   });
+  $('learn').querySelector('a[href="#bh-practice"]').onclick = () => { $('practice').open = true; };
   function jump() {
+    if (location.hash === '#bh-practice') {
+      $('practice').open = true;
+      $('practice').scrollIntoView({block:'start'});
+      return;
+    }
+    const saved = /^#bh-practice\/(IR[A-Z0-9]{10})\/(IR[A-Z0-9]{10})\/(\d{4}-\d{2}-\d{2})\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+    if (saved && saved[1] !== saved[2] && companies.has(saved[1]) && companies.has(saved[2])) {
+      pair.splice(0, 2, saved[1], saved[2]);
+      $('mode').value = 'stocks';
+      $('practice').open = true;
+      choose(saved.slice(3));
+      $('practice').scrollIntoView({block:'start'});
+      return;
+    }
     const id = location.hash.slice(7);
     if (!location.hash.startsWith('#stock-') || !companies.has(id)) return;
     if (pair[1] === id) pair[1] = pair[0];
@@ -263,7 +278,8 @@
     ['cpi',tr('با پوشش تورم','With CPI')],['1',tr('یک ماه','1 month')],['3',tr('سه ماه','3 months')],
     ['6',tr('شش ماه','6 months')],['12',tr('یک سال','1 year')],['all',tr('کل سابقه مشترک','All common dates')],
     ['custom',tr('انتخاب دستی','Custom')]]) period.add(new Option(label,k));
-  async function loadReturns(cs) {
+  async function loadReturns(cs, savedDates) {
+    $('case').replaceChildren();
     const id = ++generation;
     from.replaceChildren(); to.replaceChildren();
     period.disabled = from.disabled = to.disabled = true;
@@ -288,6 +304,16 @@
       const covered = days.filter(d => month(d) && valid(usd[d]) && valid(gold[d]));
       const hasCPI = covered.length > 1 && month(covered[0]) !== month(covered.at(-1));
       period.options[0].disabled = !hasCPI;
+      if (savedDates) {
+        period.value = 'custom';
+        [from.value, to.value] = savedDates;
+        if (!from.value || !to.value || from.value >= to.value) {
+          result.textContent = tr('بازهٔ ذخیره‌شده موجود نیست. بازهٔ دیگری انتخاب کنید.',
+            'Saved dates unavailable. Choose a different period.');
+        } else renderReturns();
+        $('practice').scrollIntoView({block:'start'});
+        return;
+      }
       if ((!hasCPI && period.value === 'cpi') || period.value === 'custom') period.value = 'all';
       setPeriod();
     } catch (e) {
@@ -316,6 +342,7 @@
       const iso = target.toISOString().slice(0,10);
       start = pool.find(d => d >= iso);
       if (pool[0] > iso || start === last) {
+        $('case').replaceChildren();
         from.value = ''; to.value = last;
         result.textContent = tr('سابقه برای این بازه کافی نیست. بازه کوتاه‌تر یا دستی را انتخاب کنید.',
           'Insufficient history for this period. Choose a shorter or custom range.');
@@ -354,6 +381,7 @@
   }
   function renderReturns() {
     const a = from.value, b = to.value;
+    $('case').replaceChildren();
     if (!a || !b || a >= b) {
       result.textContent = tr('تاریخ شروع باید پیش از پایان باشد.','Select a start date before the end date.');
       return;
@@ -374,6 +402,114 @@
       '<p class="bh-src">' + (infl ? tr('تغییر واقعی تقریبی از تقسیم نسبت قیمت بر نسبت شاخص قیمت مصرف‌کننده محاسبه شده است.',
         'Estimated real change divides the price ratio by the monthly CPI ratio and subtracts one.') :
         tr('برای این دو تاریخ، تورم دو ماه متمایز در دسترس نیست.','Two distinct monthly CPI observations are unavailable.')) + '</p>';
+    practice(a, b, infl);
+  }
+  // Build the exercise from the exact endpoints used by the table. No account or score storage.
+  function practice(a, b, infl) {
+    const box = $('case');
+    const [[left, p], [right, q]] = series;
+    const r = (p[b] / p[a] - 1) * 100, s = (q[b] / q[a] - 1) * 100;
+    const gap = Math.abs(r - s);
+    const spread = gap < 0.005 ? tr('کمتر از ۰٫۰۰۵ واحد درصد','Under 0.005 percentage points') :
+      n(gap,2) + tr(' واحد درصد',' percentage points');
+    const value = x => n(x,1) + tr(' تومان',' toman');
+    const question = [
+      [tr('برای محاسبهٔ بازده قیمتی ','To find the price return of ') + escape(left) +
+        tr('، تغییر قیمت را بر چه عددی تقسیم می‌کنید؟',', what should you divide the price change by?'),
+        [tr('قیمت شروع','Starting price'),tr('قیمت پایان','Ending price'),tr('میانگین دو قیمت','Average of the prices')],
+        tr('مبنای محاسبه، قیمت شروع است.','Use the starting price as the base.') + ' ' +
+        '<bdi dir="ltr">(' + n(p[b],1) + ' ÷ ' + n(p[a],1) + ' − 1) × 100 ≈ ' + pct(r) + '</bdi>'],
+      [tr('فاصلهٔ بازده قیمتی دو سهم چقدر است؟','How far apart are the two price returns?'),
+        [spread, n(gap > 0.02 ? gap/2 : gap+1,2) + tr(' واحد درصد',' percentage points'), n(gap > 0.02 ? gap*2 : gap+5,2) + tr(' واحد درصد',' percentage points')],
+        escape(left) + ' ' + pct(r) + ' · ' + escape(right) + ' ' + pct(s) + '. ' +
+        tr('قدر مطلق اختلاف دو بازده پیش از گرد کردن، ','The absolute difference before rounding is ') + spread + tr(' است.','.')],
+      infl ? [tr('برای برآورد تغییر قدرت خرید چه محاسبه‌ای لازم است؟','How can we estimate the change in purchasing power?'),
+        [tr('تقسیم نسبت قیمت سهم بر نسبت شاخص قیمت مصرف‌کننده، سپس کسر یک','Divide the stock price ratio by the CPI ratio, then subtract one'),
+         tr('جمع بازده قیمتی و نرخ تورم','Add price return and inflation'),
+         tr('تقسیم بازده درصدی سهم بر نرخ تورم','Divide the percentage return by the inflation rate')],
+        tr('با شاخص ماهانه، تغییر واقعی تقریبی برای ','Using monthly CPI, the estimated real change for ') +
+          escape(left) + ' ' + pct((p[b]/p[a]/infl-1)*100) + tr(' است.','.')]:
+        [tr('برای مقایسه با تورم چه داده‌ای کم داریم؟','What is missing for an inflation comparison?'),
+         [tr('شاخص قیمت مصرف‌کننده برای دو ماه متمایز','CPI observations for two distinct months'),
+          tr('آخرین قیمت دلار','The latest dollar rate'),tr('حجم معاملات دو سهم','Trading volume for both shares')],
+         tr('شاخص ماهانه برای هر دو ماه لازم است. تورم نامعلوم را صفر نمی‌گیریم.',
+           'Both monthly readings are needed. Missing inflation is not zero.')]
+    ];
+    const today = new Date();
+    const review = [
+      [7,tr('قیمت شروع را پیدا کنید و بازده سهم دوم را دوباره حساب کنید.','Recalculate the second return from its starting price.')],
+      [30,tr('قیمت پایانی یک روز را در سابقهٔ معاملات و سایت بورس تطبیق دهید. واحد ریال و تومان را بررسی کنید.',
+        'Cross-check one closing price in the archive and on TSETMC. Check rial and toman units.')],
+      [90,tr('دو سهم جدید انتخاب کنید و اختلاف بازده آن‌ها را در یک بازهٔ مشترک توضیح دهید.',
+        'Choose two different stocks and explain their return gap over the same dates.')]
+    ].map(([offset, task]) => {
+      const d = new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()+offset));
+      return [d.toISOString().slice(0,10),task,offset];
+    });
+    const orders = question.map(([,choices]) => {
+      const order = choices.map((_,i) => i);
+      for (let i=order.length-1;i>0;i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [order[i],order[j]] = [order[j],order[i]];
+      }
+      return order;
+    });
+    box.innerHTML = '<p><b>' + date(a) + ' – ' + date(b) + '</b><br>' +
+      series.slice(0,2).map(([label, prices]) => escape(label) + ' · ' + value(prices[a]) +
+        tr(' تا ',' to ') + value(prices[b])).join('<br>') + '</p>' +
+      '<form>' + question.map(([title, choices],i) =>
+        '<fieldset><legend>' + n(i+1) + '. ' + title + '</legend>' + orders[i].map(j =>
+          '<label><input required type="radio" name="q' + i + '" value="' + j + '"><span>' +
+          choices[j] + '</span></label>').join('') + '</fieldset>').join('') +
+      '<button type="submit">' + tr('بررسی پاسخ‌ها','Check answers') + '</button></form>' +
+      '<div id="bh-feedback" tabindex="-1" aria-live="polite"></div>';
+    const form = box.querySelector('form'), feedback = $('feedback');
+    form.onchange = () => feedback.replaceChildren();
+    form.onsubmit = event => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const correct = question.map((_,i) => answers.get('q'+i) === '0');
+      feedback.innerHTML = '<p><b>' + tr('پاسخ درست','Correct answers') + ' · ' + n(correct.filter(Boolean).length) +
+        ' / ' + n(question.length) + '</b></p>' +
+        question.map(([,choices,why],i) => '<div class="bh-answer"><b>' + n(i+1) + ' · ' +
+          (correct[i] ? tr('درست','Correct') : tr('نیاز به مرور','Review')) + '</b> · ' +
+          choices[0] + '<br>' + why + '</div>').join('') +
+        '<h3>' + tr('مرور پیشنهادی','Suggested review') + '</h3>' +
+        review.map(([d, task, offset]) => '<p><b>' + tr('روز ','Day ') + n(offset) + ' · ' + date(d) + '</b> · ' + task + '</p>').join('') +
+        '<button type="button">' + tr('دریافت سه یادآور تقویم (ICS)','Download three calendar reminders (ICS)') + '</button>';
+      feedback.querySelector('button').onclick = () => calendar(review, a, b);
+      feedback.focus();
+    };
+  }
+
+  function calendar(review, a, b) {
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z';
+    const route = 'https://ditoman.com/bourse' + (en ? '.en' : '') + '.html#bh-practice/' + pair.join('/') + '/' + a + '/' + b;
+    const rows = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ditoman//Stock practice//'+lang.toUpperCase()];
+    const context = pair.join(' / ') + ' · ' + a + ' – ' + b;
+    for (const [d, task, offset] of review) {
+      rows.push('BEGIN:VEVENT','UID:'+pair.join('-')+'-'+a+'-'+b+'-'+offset+'-'+d+'@ditoman.com',
+        'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.replace(/-/g,''),'TRANSP:TRANSPARENT',
+        'SUMMARY:'+tr('دیتومان · مرور بازده سهام','Ditoman · Review stock returns'),
+        'DESCRIPTION:'+task.replace(/[,;]/g,'\\$&')+'\\n'+context+'\\n'+route, 'URL:'+route,'END:VEVENT');
+    }
+    rows.push('END:VCALENDAR','');
+    // Keep each physical line under 75 octets, including continuation spaces.
+    const encoder = new TextEncoder();
+    const content = rows.map(row => {
+      let line = '', size = 0;
+      for (const c of row) {
+        const bytes = encoder.encode(c).length;
+        if (size+bytes > 74) { line += '\r\n '; size = 1; }
+        line += c; size += bytes;
+      }
+      return line;
+    }).join('\r\n');
+    const file = document.createElement('a');
+    file.href = URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
+    file.download = 'ditoman-stock-review.ics';
+    file.click();
+    setTimeout(() => URL.revokeObjectURL(file.href),60000);
   }
   choose();
   addEventListener('hashchange',jump);

@@ -36,6 +36,53 @@ def static_quotes(browser, origin, en):
     p.close()
 
 
+def practice(p, en):
+    p.click('#bh-learn a[href="#bh-practice"]')
+    p.wait_for_selector('#bh-case fieldset')
+    assert p.locator('#bh-case fieldset').count() == 3
+    assert p.evaluate("document.body.scrollWidth <= innerWidth")
+    start = p.locator('#bh-from').input_value()
+    end = p.locator('#bh-to').input_value()
+    tickers = [p.locator('#bh-' + x).input_value() for x in ('a','b')]
+    for i in range(3):
+        p.check(f'#bh-case input[name=q{i}][value="0"]')
+    p.click('#bh-case button[type=submit]')
+    feedback = p.locator('#bh-feedback')
+    assert ('3 / 3' if en else '۳ / ۳') in feedback.inner_text()
+    assert p.evaluate("document.body.scrollWidth <= innerWidth")
+    if en:
+        assert not re.search('[آ-ی]',p.locator('#bh-practice').inner_text())
+    with p.expect_download() as downloaded:
+        feedback.locator('button').click()
+    raw = downloaded.value.path().read_bytes()
+    assert all(len(line) <= 75 for line in raw.split(b'\r\n'))
+    ics = raw.replace(b'\r\n ',b'').decode()
+    assert ics.count('BEGIN:VEVENT') == 3
+    dates = re.findall(r'DTSTART;VALUE=DATE:(\d{8})',ics)
+    assert dates == p.evaluate("""() => [7,30,90].map(offset => {
+        const d = new Date();
+        return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()+offset))
+            .toISOString().slice(0,10).replace(/-/g,'');
+    })""")
+    fragment = ics.split('URL:https://ditoman.com/')[1].split('#')[1].split('\r')[0]
+    assert fragment == '/'.join(['bh-practice', *tickers, start, end])
+    p.check('#bh-case input[name=q0][value="1"]')
+    assert not feedback.inner_text()
+    p.click('#bh-case button[type=submit]')
+    assert ('2 / 3' if en else '۲ / ۳') in feedback.inner_text()
+    p.select_option('#bh-period','1')
+    assert not feedback.inner_text()
+    p.evaluate('hash => location.hash = hash',fragment)
+    p.wait_for_function("day => document.querySelector('#bh-from').value === day",arg=start)
+    assert p.locator('#bh-to').input_value() == end
+    p.evaluate("hash => location.hash = hash",fragment.replace(start, '1990-01-01'))
+    p.wait_for_selector('#bh-case form',state='detached')
+    assert p.locator('#bh-result svg').count() == 0
+    p.select_option('#bh-period','all')
+    p.click('#bh-practice summary')
+
+
+
 def exercise(browser, origin, en, width):
     issues = []
     p = browser.new_page(viewport={'width': width, 'height': 850}, reduced_motion='reduce')
@@ -58,12 +105,14 @@ def exercise(browser, origin, en, width):
     p.click('#bh-more')
     if en:
         assert not re.search('[آ-ی]',p.locator('.bh').inner_text())
+    practice(p, en)
     for button in ('1','3','6'):
         p.select_option('#bh-period',button)
         p.wait_for_selector('#bh-result svg')
         assert '—' not in p.locator('#bh-result tbody tr').nth(2).locator('td').nth(2).inner_text()
     p.select_option('#bh-from',p.locator('#bh-to').input_value())
     assert p.locator('#bh-result svg').count() == 0
+    assert not p.locator('#bh-case form').count()
     p.select_option('#bh-period','all')
     p.wait_for_selector('#bh-result svg')
     p.select_option('#bh-mode','groups')

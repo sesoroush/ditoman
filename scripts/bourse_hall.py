@@ -98,9 +98,9 @@ def body(t, esc):
         more = ' class="bh-extra" hidden' if i > 20 else ''
         rows.append(f'<tr{more}><td class="rk">{num(i)}</td><td>{company(c)}</td><td>{num(c["cap"]/1000,2)}</td><td>{pct(c["change"])}</td></tr>')
     source = f'<a href="{esc(snap["source"])}">{t("آرشیو معاملات", "Trading archive")}</a>' if snap.get('source') else ''
-    stamp = snap.get('fetched', '')[11:16]
+    stamp = snap.get('fetched', '')[:16].replace('T', ' ')
     if stamp:
-        source += ' · ' + t(stamp.translate(FA_D) + ' به وقت تهران', stamp + ' Tehran time')
+        source += ' · ' + t('دریافت ' + stamp.translate(FA_D) + ' به وقت تهران', 'Retrieved ' + stamp + ' Tehran time')
     nav = ''.join(f'<a href="#bh-{k}">{t(f,e)}</a>' for k, f, e in (
         ('market','نمای بازار','Market view'), ('compare','ابزار مقایسه شرکت‌ها و صنایع','Compare companies & sectors'),
         ('returns','ابزار سنجش بازده','Compare returns'), ('top','۱۰۰ شرکت بزرگ','Top 100'),
@@ -138,7 +138,7 @@ def body(t, esc):
         </div>
         <div id="bh-pair" aria-live="polite"></div>
         {''.join(targets.values())}
-        <p class="bh-src">{t("تغییر روز نسبت به قیمت مرجع بورس است. مبالغ به میلیارد تومان است، مگر آنکه واحد دیگری ذکر شود. ارزش بازار از آخرین قیمت پایانی هر نماد محاسبه شده است. خط تیره یعنی داده کافی نیست. دوره‌های مالی را پیش از مقایسه بررسی کنید.","Daily change uses the exchange reference price. Amounts in billion toman unless specified. Capitalisation uses each stock’s last available close. A dash means insufficient data. Check reporting periods before comparing.")}</p>
+        <p class="bh-src">{t("تغییر روز نسبت به قیمت مرجع بورس است. مبالغ به میلیارد تومان است، مگر آنکه واحد دیگری ذکر شود. مبنای ارزش بازار، آخرین قیمت پایانی و تعداد سهام در دسترس است. برای نمادهای متوقف، تاریخ آخرین معامله را ببینید. خط تیره یعنی داده کافی نیست. دوره‌های مالی را پیش از مقایسه بررسی کنید.","Daily change uses the exchange reference price. Amounts in billion toman unless specified. Market cap uses the last available close and share count. Check the last trading date for suspended stocks. A dash means insufficient data. Check reporting periods before comparing.")}</p>
       </section>
       <section class="bh-sec" id="bh-returns">
         <h2>{t("بازده قیمتی سهام در برابر دلار، طلا و تورم","Share price performance, dollar, gold and inflation")}</h2>
@@ -150,7 +150,16 @@ def body(t, esc):
         </div>
         <div id="bh-result" aria-live="polite"></div>
         <p class="bh-src">{t("این مقایسه بر پایهٔ قیمت پایانی خام است. سود نقدی و افزایش سرمایه لحاظ نشده‌اند و ممکن است تغییر قیمت را گمراه‌کننده کنند. هر دو سهم باید در دو تاریخ انتخابی معامله شده باشند. <a href='lesson12.html'>تورم</a> از نسبت شاخص قیمت مصرف‌کننده در دو ماه متفاوت به دست می‌آید.","Unadjusted closing prices exclude dividends and capital changes. Corporate actions can distort price changes. Both stocks must trade on both dates. <a href='lesson12.en.html'>Inflation</a> uses consumer price indices for two different months.")}</p>
-        <p class="bh-src"><a href="https://github.com/alitamizi/tse-data/tree/b860ecf1097ffe3e995bc1240edb7097ad6821b2">{t("سابقه معاملات","Price history")}</a> · <a href="market/series/usd_free.json">{t("دلار آزاد","USD in toman")}</a> · <a href="market/series/gold18_gram.json">{t("هر گرم طلای ۱۸ عیار","18K gold per gram")}</a></p>
+        <p class="bh-src"><a href="https://github.com/alitamizi/tse-data/tree/a79f98f09938a576e762e164baa5522cf64f1657">{t("سابقه معاملات","Price history")}</a> · <a href="market/series/usd_free.json">{t("دلار آزاد","USD in toman")}</a> · <a href="market/series/gold18_gram.json">{t("هر گرم طلای ۱۸ عیار","18K gold per gram")}</a></p>
+        <details id="bh-practice" class="bh-box">
+          <summary><b>{t("تمرین با دو سهم انتخابی · بازده قیمتی را چطور حساب کنیم؟","Practice with your two stocks · How do you calculate a price return?")}</b></summary>
+          <div class="caption">
+            <p>{t("تفاوت دو قیمت را بر قیمت شروع تقسیم کنید و حاصل را در ۱۰۰ ضرب کنید. برای مقایسهٔ دو سهم، تاریخ شروع و پایان هر دو باید یکسان باشد. اختلاف دو بازده را با «واحد درصد» می‌سنجیم.","Divide the change in price by the starting price and multiply by 100. Use the same start and end dates for both stocks. The difference between the two returns is measured in percentage points.")}</p>
+            <div id="bh-case"></div>
+            <p class="bh-src">{t("مطالعهٔ بیشتر","Further reading")} · <a href="lesson40.html">{t("مبانی سهام","Stock basics")}</a> · <a href="lesson12.html">{t("قدرت خرید","Purchasing power")}</a> · <a href="lesson18.html">{t("طلا و دلار","Gold and the dollar")}</a></p>
+            <p class="bh-src">{t("پاسخ‌ها فقط در همین صفحه بررسی می‌شوند. این تمرین پاداش توکنی ندارد.","Answers are checked on this page only. This exercise carries no token reward.")} <a href="learn-earn.html">{t("شرایط دورهٔ یادگیری و پاداش","Learn and Earn programme terms")}</a></p>
+          </div>
+        </details>
       </section>
       <section class="bh-sec" id="bh-top"><h2>{t("بزرگ‌ترین شرکت‌های بورس", "Largest listed companies")} <small>{t("ارزش بازار، هزار میلیارد تومان", "market value, trillion toman")}</small></h2>
         <p>{t(("ارزش بازار نمادهای دارای قیمت " + f"{info['cap']/1000:,.1f}" + " هزار میلیارد تومان، سهم ده شرکت بزرگ " + f"{pct10:.1f}٪").translate(FA_D), f"Market cap {info['cap']/1000:,.1f} trillion toman · Top ten share {pct10:.1f}%")}</p>
@@ -159,7 +168,8 @@ def body(t, esc):
       </section>
       <div class="bh-two">
         <section class="bh-sec" id="bh-learn"><h2>{t("آموزش بورس", "Learn")}</h2>
-          <ul class="bh-ml bh-links"><li><a href="lesson40.html"><b>{t("سهام، اوراق و صندوق به زبان ساده", "Shares, bonds and funds made simple")}</b></a></li>
+          <ul class="bh-ml bh-links"><li><a href="#bh-practice"><b>{t("تمرین محاسبه و مقایسهٔ بازده دو سهم", "Practise comparing two stock returns")}</b></a></li>
+          <li><a href="lesson40.html"><b>{t("سهام، اوراق و صندوق به زبان ساده", "Shares, bonds and funds made simple")}</b></a></li>
           <li><a href="lesson10.html"><b>{t("چرا قیمت یک‌دفعه می‌ریزد؟", "Why do prices suddenly fall?")}</b></a></li>
           <li><a href="book-the-intelligent-investor.html"><b>{t("خلاصه‌ی کتاب سرمایه‌گذار هوشمند", "The Intelligent Investor, summarised")}</b></a></li></ul>
         </section>
@@ -282,7 +292,21 @@ html[lang=en] .bh .bh-ml .c{text-align:right}
 .bh-plot{width:100%;height:auto;max-height:225px;display:block}
 .bh .bh-legend{display:flex;flex-wrap:wrap;font-size:.8rem;gap:8px 18px;margin:5px 0}
 .bh-legend span{border-inline-start:8px solid;padding-inline-start:6px}
-.bh .bh-sec{scroll-margin-top:106px}
+.bh .bh-sec,#bh-practice{scroll-margin-top:106px}
+#bh-practice{border-inline-start:3px solid #FFD000;padding:12px 16px}
+#bh-practice .caption{color:inherit;text-align:start;font-size:.92rem;line-height:1.9;overflow-wrap:anywhere}
+#bh-practice fieldset{min-width:0;border:none;padding:0;margin:16px 0}
+#bh-practice legend{font-weight:700;padding:0}
+#bh-practice label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+#bh-practice input{width:18px;height:18px;flex-shrink:0;accent-color:#090909}
+#bh-practice .bh-answer{border-top:1px solid #E2D5C5;padding-block:8px}
+#bh-practice summary{padding:4px 0;font-size:1rem;align-items:center}
+#bh-practice summary::after{color:#090909;flex:none;margin-inline-end:6px;transform:none}
+#bh-practice[open] summary::after{content:"−";transform:none}
+#bh-practice p{color:#3d3832;max-width:none;padding:6px 0;margin:0}
+#bh-practice a{color:inherit;text-decoration-color:currentColor}
+#bh-practice .caption{font-weight:400}
+#bh-practice summary:focus-visible{outline:2px solid #be8900}
 .bh .bh-tw .bh-extra[hidden]{display:none}
 @media(max-width:760px){
 .bh .bh-ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

@@ -95,6 +95,10 @@ def snapshot():
 
 def issuers(snap):
     catalog = {c["isin"]: c for c in read(ROOT / "data/iran/listed.json")["companies"]}
+    catalog.update(read(HERE / 'additional.json'))
+    # Baharan moved from the base market. Do not count the retired line again.
+    if 'IRO3GKHP0001' in snap["rows"] and clean(snap["rows"]['IRO3GKHP0001']["lva"]) == 'غبهار':
+        catalog.pop('IRO7GKHP0001', None)
     # Amirkabir moved markets. Only one line for the same issuer, verified by ticker.
     old, new = "IRO7PKBP0001", "IRO3PKBP0001"
     if new in snap["rows"] and old not in snap["rows"] and clean(snap["rows"][new]["lva"]) == "شکبیر":
