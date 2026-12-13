@@ -91,7 +91,10 @@
       tr('جست‌وجو در کدال','Search Codal'))];
     if (c.ins) refs.push(link('https://www.tsetmc.com/instInfo/' + c.ins,'TSETMC'));
     if (c.page) refs.push(link(c.page + tr('.html','.en.html'), tr('پرونده شرکت','Company profile')));
-    if (c.art?.[lang]) refs.push(link(c.art[lang].source, tr('منبع تصویر','Image credit')));
+    if (c.art?.[lang]) {
+      const asset = c.art[lang];
+      refs.push(link(asset.source,tr('منبع تصویر','Image credit')) + '<small>' + escape(asset.credit) + '</small>');
+    }
     return refs.join('<br>');
   }
   function reports(c) {
@@ -153,6 +156,8 @@
       }]);
     if (cs.some(c => c.sales)) fields.push([link('https://imi100.imi.ir/Ranking/p/500',
       tr('فروش ۱۴۰۳، IMI','Sales, 1403 SH · IMI')), c => n(c.sales)]);
+    if (cs.some(c => c.exports)) fields.push([tr('صادرات مستند','Reported exports'), c =>
+      c.exports ? link(c.exports.url,c.exports[lang]) : '—']);
     if (cs.some(c => c.facts)) fields.push([tr('فعالیت و تولید','Operations'), c =>
       c.facts?.map(([k,v]) => escape(k[lang]) + ' · ' + escape(v[lang])).join('<br>') || '—']);
     if (cs.some(c => D.reports[c.id])) fields.push([tr('اطلاعیه‌های ثبت‌شده','Archived filings'),reports]);
@@ -332,8 +337,9 @@
     let svg = '<svg class="bh-plot" viewBox="0 0 700 195" role="img" aria-label="' +
       tr('مسیر قیمت در روزهای معاملاتی مشترک، مبنای آغاز ۱۰۰','Price index, 100 at start, shared trading sessions') + '" dir="ltr">';
     for (const v of [low,100,high]) {
+      if (v !== 100 && Math.abs(y(v)-y(100)) < 20) continue;
       svg += '<path stroke="#ded3c6" d="M50 ' + y(v) + 'H680"/><text x="44" y="' + y(v) +
-        '" text-anchor="end" dominant-baseline="middle" font-size="13">' + v.toFixed(0) + '</text>';
+        '" text-anchor="end" dominant-baseline="middle" font-size="16">' + v.toFixed(0) + '</text>';
     }
     points.forEach((vals,j) => {
       const path = vals.map((v,i) => v == null ? '' :

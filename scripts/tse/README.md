@@ -1,0 +1,32 @@
+# Exchange hall · review for #68 and #69
+
+This draft covers the FA and EN bourse pages. Leave the separate social card and Telegram job alone. Management requires an approved company visual for every issuer and approval before any merge or release.
+
+## Build and checks
+
+From the repository root, run these offline checks. The browser check needs Playwright and Chromium. Set CHROMIUM for an existing browser executable.
+
+```sh
+python3 -m unittest discover -s scripts/tse/tests
+node --check bourse-tools.js
+python3 scripts/build_front.py --live --bourse-only
+python3 scripts/tse/tests/browser_check.py
+python3 scripts/tse/media.py --csv scripts/tse/missing-artwork.csv --require-all
+```
+
+The last command intentionally reports incomplete coverage until every company has a verified image in both languages. The CSV is a review queue in descending market value. It is excluded from Pages. The 13 December snapshot has 278 of 773 companies illustrated in FA and 204 in EN. Among the largest 100 these counts are 100 and 76. No generic icons or fabricated marks fill gaps.
+
+Add a reviewed local file under companies/exchange, map its exact ISIN and language in artwork.json, and include path, credit, source and a translated alt for photos. Keep official logos intact. Use a neutral logo or real company premises or product when the mark has Persian lettering on the English site. The profile fallback reads existing Ditoman approvals, including language restrictions. Image credits and URLs are available in the comparison. The [Iran Market Cap directory](https://iranmarketcap.com/) provided issuer marks matched by ticker and name, with the source asset recorded per row. These are trademarks of their respective owners. Source attribution does not establish a new license. Check reuse rights before publication. Commons credits link to file and license information. No remote image dependency is required.
+
+## Sources and interpretation
+
+- The initial 13 December 2026 close comes from a [dated TSETMC archive](https://github.com/alitamizi/tse-data/tree/b860ecf1097ffe3e995bc1240edb7097ad6821b2). To reproduce in an isolated checkout, run `python3 scripts/tse/bootstrap.py /path/to/that/archive` with its data and history_raw directories. Only use this for the original snapshot. The registry source is the site's original marketwatch.json and listed.json. The two unpriced issuers remain searchable. The initial prior index levels use the same provider's daily point differences.
+- The [TSETMC](https://www.tsetmc.com/) day percentage uses the exchange reference price. Two-date changes use unadjusted closing prices, with dividends and capital actions excluded. Do not mix in adjusted series. All daily trading requires both trades and turnover. Capitalisation includes the last close of inactive stocks. USD estimates disclose the observed exchange-rate date. Market value and turnover are billion toman unless specified. The ranking uses trillion toman. The groups are Ditoman classifications, not exchange sector indices.
+- Two stocks must trade on both dates. Presets prefer shared endpoints with both nominal benchmarks. With CPI selects the common span covered by sourced monthly CPI reports, initially four months. A manually selected missing benchmark remains blank. CPI is monthly and the real price change is the price ratio divided by the CPI ratio, less one. Keep the links in cpi.json current when adding releases. The USD and gold series are the existing Ditoman market histories.
+- Direct filings link to [Codal](https://www.codal.ir/). The dated interim statement extract has 91 company entries, with the Fundai source per ISIN, statement period and ending Solar Hijri date. Million rial amounts divided by 10,000 give billion toman. The 1403 sales observations use the local [IMI](https://imi100.imi.ir/Ranking/p/500) matches with two ambiguous mappings suppressed. The SEC peer examples use separate FY 2025 USD amounts. Reports, CPI, company facts and illustrations require periodic editorial updates. Only display exports, production and employment with a matching dated or attributed source.
+
+## Operation
+
+The proposed hall job is confined to main on manual selection or Saturday through Wednesday after the close. It writes the two HTML files, dated snapshot and history shards. It rejects missing leaders, missing boards, low prior-capitalisation overlap, missing session indices, stale dates and six mismatched sentinel closes. A failed fetch leaves the last committed dated snapshot intact. Existing Codal links are retained when the top-20 refresh fails. Live API reachability and a scheduled run are unverified. The old fetch.py job remains separately selectable. No external publication was requested for this draft.
+
+To withdraw before approval close the unmerged PR. After an approved deployment, pause the hall job and revert the reviewed changes together with any subsequent hall-only data commits. Preserve unrelated work and verify the scoped build before further release.

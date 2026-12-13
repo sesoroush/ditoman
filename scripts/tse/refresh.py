@@ -86,10 +86,16 @@ def validate(rows, old, day):
 
 def market():
     seen = {}
-    query = [(f"paperTypes[{i}]", i + 1) for i in range(9)]
-    for board in (0, 1, 2):
+    # Same union as the legacy importer. Validate the union, even if a redundant endpoint fails.
+    for board, count in ((0,9), (0,16), (1,16), (2,16), (3,16), (4,16)):
+        query = [(f"paperTypes[{i}]", i + 1) for i in range(count)]
         url = API + f"ClosingPrice/GetMarketWatch?market={board}&" + urlencode(query) + "&showTraded=false&withBestLimits=true"
-        for row in get(url)["marketwatch"]:
+        try:
+            records = get(url)["marketwatch"] or []
+        except (OSError, ValueError, KeyError, TypeError):
+            logging.warning("watch missing for board %s, types %s", board, count)
+            continue
+        for row in records:
             if row.get("insCode"):
                 seen.setdefault(str(row["insCode"]), {f: row.get(f) for f in FIELDS})
     return equities(seen.values())

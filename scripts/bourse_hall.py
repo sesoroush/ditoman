@@ -87,6 +87,9 @@ def body(t, esc):
         more = ' class="bh-extra" hidden' if i > 20 else ''
         rows.append(f'<tr{more}><td class="rk">{num(i)}</td><td>{company(c)}</td><td>{num(c["cap"]/1000,2)}</td><td>{pct(c["change"])}</td></tr>')
     source = f'<a href="{esc(snap["source"])}">{t("آرشیو معاملات", "Trading archive")}</a>' if snap.get('source') else ''
+    stamp = snap.get('fetched', '')[11:16]
+    if stamp:
+        source += ' · ' + t(stamp.translate(FA_D) + ' به وقت تهران', stamp + ' Tehran time')
     nav = ''.join(f'<a href="#bh-{k}">{t(f,e)}</a>' for k, f, e in (
         ('market','نمای بازار','Market view'), ('compare','ابزار مقایسه شرکت‌ها و صنایع','Compare companies & sectors'),
         ('returns','ابزار سنجش بازده','Compare returns'), ('top','۱۰۰ شرکت بزرگ','Top 100'),
@@ -96,10 +99,10 @@ def body(t, esc):
     <section class="bh">
       <div class="bh-head">
         <div><h1>{t("تالار بورس", "Stock exchange hall")}</h1>
-        <p class="bh-sub">{t("بورس تهران و فرابورس ایران", "Tehran Stock Exchange and Iran Fara Bourse")}</p></div>
+        <p class="bh-sub"><a class="xl" href="iran.html">{t("بورس تهران و فرابورس ایران", "Tehran Stock Exchange and Iran Fara Bourse")}</a></p></div>
         <div class="bh-q" id="bhq">
           <label for="bh-in">{t("جست‌وجو با نماد، نام فارسی یا انگلیسی و شناسه سهم", "Search by company, ticker or ISIN")}</label>
-          <div class="bh-qb"><input id="bh-in" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bh-res" aria-autocomplete="list"></div>
+          <div class="bh-qb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg><input id="bh-in" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bh-res" aria-autocomplete="list"></div>
           <div class="bh-res" id="bh-res" role="listbox" hidden></div>
         </div>
       </div>
