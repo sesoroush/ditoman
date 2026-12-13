@@ -54,7 +54,8 @@ def body(t, esc):
             pic = ''
             if art:
                 alt = esc(art.get('alt', c[lang]))
-                pic = f'<img class="bh-logo" loading="lazy" src="{art["path"]}" alt="{alt}" title="{esc(art["credit"])}">'
+                theme = ' bh-dark' if art.get('dark') else ''
+                pic = f'<img class="bh-logo{theme}" loading="lazy" src="{art["path"]}" alt="{alt}" title="{esc(art["credit"])}">'
             return f'<a class="bh-co" href="#stock-{c["id"]}">{pic}<span><b>{symbol}</b><span class="nm">{name}</span></span></a>'
         return t(link('fa'), link('en'))
 
@@ -241,6 +242,7 @@ html[lang=en] .bh .bh-ml .c{text-align:right}
 .bh a:focus-visible,.bh button:focus-visible,.bh select:focus-visible{outline:3px solid #FFD000;outline-offset:1px}
 .bh .bh-co:hover b,.bh-src a,.bh-stamp a,.bh-pair a,.bh td a:not(.bh-co),.bh details a{text-decoration:underline;text-underline-offset:3px}
 .bh .bh-logo{width:36px;height:36px;flex:none;object-fit:contain;background:#fff}
+.bh .bh-logo.bh-dark{background:#090909;padding:2px}
 .bh .bh-res .bh-logo{width:32px;height:32px}
 .bh .bh-res .bh-ri{grid-template-columns:38px minmax(0,1fr) auto;align-items:center;text-align:start}
 .bh .bh-res .nm{max-width:none;white-space:normal}

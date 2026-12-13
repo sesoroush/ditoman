@@ -28,6 +28,9 @@ def exercise(browser, origin, en, width):
     p.goto(origin + ('bourse.en.html' if en else 'bourse.html'))
     p.add_style_tag(content='html{scroll-behavior:auto!important}')
     p.wait_for_selector('#bh-result svg')
+    p.evaluate("document.fonts.ready")
+    assert p.eval_on_selector_all("#bh-result svg text", """labels => labels.length >= 2 &&
+      labels.every(t => t.getBBox().x + t.getBBox().width < 50)"""), "Chart labels overlap data"
     assert p.evaluate("document.body.scrollWidth <= innerWidth")
     data = json.loads(p.locator('#bh-data').text_content())
     assert len(data['rows']) == p.locator('#bh-a option').count()

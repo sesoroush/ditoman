@@ -33,7 +33,7 @@
 
   function art(c) {
     const a = c.art?.[lang];
-    return a ? '<img class="bh-logo" src="' + escape(a.path) + '" alt="' +
+    return a ? '<img class="bh-logo' + (a.dark ? ' bh-dark' : '') + '" src="' + escape(a.path) + '" alt="' +
       escape(a.alt || c[lang]) + '" title="' + escape(a.credit) + '">' : '';
   }
   function table(header, rows) {
@@ -339,7 +339,7 @@
     for (const v of [low,100,high]) {
       if (v !== 100 && Math.abs(y(v)-y(100)) < 20) continue;
       svg += '<path stroke="#ded3c6" d="M50 ' + y(v) + 'H680"/><text x="44" y="' + y(v) +
-        '" text-anchor="end" dominant-baseline="middle" font-size="16">' + v.toFixed(0) + '</text>';
+        '" direction="ltr" text-anchor="end" dominant-baseline="middle" font-size="16">' + v.toFixed(0) + '</text>';
     }
     points.forEach((vals,j) => {
       const path = vals.map((v,i) => v == null ? '' :
