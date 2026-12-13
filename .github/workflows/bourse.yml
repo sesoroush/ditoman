@@ -40,7 +40,7 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
         run: |
-          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" -F "chat_id=$CHAT_ID" \
+          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
             -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)" | jq '{ok, description, message_id: .result.message_id}'
       - name: Save card
         run: |
