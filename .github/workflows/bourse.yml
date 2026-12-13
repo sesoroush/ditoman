@@ -10,6 +10,9 @@ on:
       skip_telegram:
         description: "true = build the card but do not post"
         default: "true"
+      theme:
+        description: "dark or light (light = cream ground, black text)"
+        default: "light"
 
 permissions:
   contents: write
@@ -27,7 +30,7 @@ jobs:
         env: { BOURSE_MW: /tmp/mw.json }
         run: python3 scripts/bourse/fetch.py
       - name: Build card
-        env: { BOURSE_MW: /tmp/mw.json }
+        env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'light' }}" }
         run: |
           D="$(TZ=Asia/Tehran date +%F)"
           python3 scripts/bourse/build.py --date "$D"

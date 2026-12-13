@@ -95,6 +95,15 @@ td.l{text-align:left}
 .foot .url{font-size:25px;font-weight:700}.foot .src{margin-left:auto;text-align:right;direction:rtl;font-size:21px;color:#a9ada7;line-height:1.55}
 .sample{position:absolute;top:128px;left:50%;transform:translateX(-50%);background:#ffcc4d;color:#1a1300;font:800 22px Vz;padding:8px 22px;border-radius:999px;z-index:9}
 """
+    import os
+    if os.environ.get("BOURSE_THEME") == "light":  # cream ground, black text (like the price card)
+        for a, b in [("body{width:1080px;background:#000;color:#f2f0ea", "body{width:1080px;background:#f4f1ea;color:#111"),
+                     (".frame{margin:0 10px 10px;background:#171a1a", ".frame{margin:0 10px 10px;background:#f4f1ea"),
+                     ("border-bottom:4px solid #f2f0ea", "border-bottom:4px solid #111"), ("border-bottom:3px solid #f2f0ea", "border-bottom:3px solid #111"),
+                     ("border-bottom:1px solid #f2f0ea", "border-bottom:1px solid #111"), ("border-bottom:1px solid #2d3231", "border-bottom:1px solid #d8d2c3"),
+                     ("border-left:1px solid #3b403e", "border-left:1px solid #d8d2c3"), ("color:#a9ada7", "color:#5d625e"),
+                     (".chg.up{color:#35d0a5}", ".chg.up{color:#0d8a62}"), (".chg.down{color:#ff4d45}", ".chg.down{color:#d4281f}")]:
+            css = css.replace(a, b)
     def tbl(rows, cols):
         h = "<tr>" + "".join(f"<th>{c[0]}</th>" for c in cols) + "</tr>"
         for r in rows:
