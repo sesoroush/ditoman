@@ -45,6 +45,7 @@ jobs:
       - name: Save card
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          git add market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json || true
+          git add -f market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json || true
+          git checkout -- . 2>/dev/null || true; git clean -fdq market/bourse/.card.html 2>/dev/null || true
           git commit -m "Bourse summary $(date -u +%F)" || exit 0
           git pull --rebase origin main; git push origin HEAD:main
