@@ -1416,6 +1416,15 @@ a.xl:focus-visible { outline: 2px solid #57D9C7; outline-offset: 2px; border-rad
 .co-cat, .co-cat.cat-light { background: #090909; color: #f2a01f; }
 /* desk-labels:end */
 
+/* phones: the wordmark keeps its own proportions (width set above, height follows; never both) */
+@media (max-width: 520px) {
+  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm,
+  body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm { height: auto !important; object-fit: contain; }
+}
+@media (max-width: 520px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 176px !important; max-width: 176px !important; } }
+@media (max-width: 400px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 150px !important; max-width: 150px !important; } }
+@media (max-width: 360px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 118px !important; max-width: 118px !important; } }
+
 /* skin:start (written by scripts/build_chrome.py, do not edit here) */
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
 @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
@@ -2193,12 +2202,3 @@ body[data-nav="2"] .fo2 .fo-eds a:hover, body[data-nav="2"] .fo2 .fo-eds a:focus
 body[data-nav="2"] .fo2 .fo-eds-h { margin-inline-end: 4px; }
 @media (max-width: 900px) { body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-nav="2"] .fo2 .fo-base2 { flex-direction: column; align-items: flex-start; } }
 /* nav-v2:end */
-
-/* phones: the wordmark keeps its own proportions (width set above, height follows; never both) */
-@media (max-width: 520px) {
-  body:not(#_):not(#_) header .nav a.brand .lg img.brand-wm,
-  body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm { height: auto !important; object-fit: contain; }
-}
-@media (max-width: 520px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 176px !important; max-width: 176px !important; } }
-@media (max-width: 400px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 150px !important; max-width: 150px !important; } }
-@media (max-width: 360px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 118px !important; max-width: 118px !important; } }
