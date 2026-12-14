@@ -2,6 +2,8 @@
 
 It is your eightieth birthday. You call a music school for the first time. "Are the lessons for your grandchild?" asks the receptionist. "For me," you say. "I'd like to learn the setar."
 
+@@FIG editorial/healthy-years-eighty/setar-musician.webp|A musician in northern Iran. · [Mostafa Meraji, Wikimedia Commons](https://commons.wikimedia.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 To play this long-necked Persian instrument, your fingers must find their way along the frets. Your ears must pick out small differences in pitch. You need a way to get to class each week. And you need to believe you have time to get past the awkward business of being a beginner.
 
 When uncertainty makes it hard to plan even a month ahead, The Economist's The World Ahead 2027 suggests that treatments aimed at slowing ageing could move closer to mainstream medicine. That prospect invites a longer view. Could medicine give us more years in which to do the things that make life worth living?
