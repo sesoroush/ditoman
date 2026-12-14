@@ -94,7 +94,7 @@ STORY_CSS = """.page{width:1080px;height:1920px}
 
 MAST = ('<div class="mast" dir="ltr"><div class="brand">DITOMAN</div><div class="tag"><span>{en}</span><span class="dot"></span>'
         '<span style="font-family:Vaz;letter-spacing:0;color:var(--teal)">{fa}</span></div></div>')
-FOOT = '<div class="foot" dir="ltr"><span class="l">DITOMAN | PEOPLE • IDEAS • A FAIRER TOMORROW</span><span class="r">ditoman.com</span></div>'
+FOOT = '<div class="foot" dir="ltr"><span class="l">DITOMAN | LEARN • CONNECT • EVOLVE</span><span class="r">ditoman.com</span></div>'
 
 def build(d):
     y, m, dd = map(int, d["date"].split("-"))
