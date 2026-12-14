@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>پشت یک یونیت، فرصت یک صنعت | دیتومان</title>
+<meta name="description" content="از چراغ فخرسینا تا تصویربرداری و دیالیز: ظرفیت تولید تجهیزات پزشکی در ایران، مشتریان خارجی و فرصتی که دسترسی بهتر می‌تواند بسازد." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/iran-medtech-opportunity.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/iran-medtech-opportunity.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/iran-medtech-opportunity.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/iran-medtech-opportunity.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="پشت یک یونیت، فرصت یک صنعت | دیتومان" />
+<meta property="og:description" content="از چراغ فخرسینا تا تصویربرداری و دیالیز: ظرفیت تولید تجهیزات پزشکی در ایران، مشتریان خارجی و فرصتی که دسترسی بهتر می‌تواند بسازد." />
+<meta property="og:url" content="https://ditoman.com/iran-medtech-opportunity.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/iran-medtech-opportunity/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="پشت یک یونیت، فرصت یک صنعت | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="پشت یک یونیت، فرصت یک صنعت | دیتومان" />
+<meta name="twitter:description" content="از چراغ فخرسینا تا تصویربرداری و دیالیز: ظرفیت تولید تجهیزات پزشکی در ایران، مشتریان خارجی و فرصتی که دسترسی بهتر می‌تواند بسازد." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/iran-medtech-opportunity/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/iran-medtech-opportunity.html#article",
+   "mainEntityOfPage": "https://ditoman.com/iran-medtech-opportunity.html",
+   "headline": "پشت یک یونیت، فرصت یک صنعت",
+   "description": "از چراغ فخرسینا تا تصویربرداری و دیالیز: ظرفیت تولید تجهیزات پزشکی در ایران، مشتریان خارجی و فرصتی که دسترسی بهتر می‌تواند بسازد.",
+   "image": "https://ditoman.com/editorial/iran-medtech-opportunity/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.tmn/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "پشت یک یونیت، فرصت یک صنعت",
+     "item": "https://ditoman.com/iran-medtech-opportunity.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html" class="active"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/iran-medtech-opportunity/16x9-800.webp" srcset="editorial/iran-medtech-opportunity/16x9-400.webp 400w, editorial/iran-medtech-opportunity/16x9-800.webp 800w, editorial/iran-medtech-opportunity/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="دندان‌پزشکی با ذره‌بین جراحی در حال درمان بیمار در کلینیکی در ایران؛ چراغ و بازوی یونیت بالای سر بیمار دیده می‌شود" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/iran-medtech-opportunity/16x9-800.webp" srcset="editorial/iran-medtech-opportunity/16x9-400.webp 400w, editorial/iran-medtech-opportunity/16x9-800.webp 800w, editorial/iran-medtech-opportunity/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A dentist wearing surgical loupes treats a patient in a clinic in Iran; the unit's light and arm are above the patient" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">عکس آرشیوی؛ منشأ تجهیزات تأیید نشده است. M&Msearcher، ویکی‌مدیا کامنز، CC BY-SA 4.0.</span><span lang="en">Archive photograph; the equipment's origin is unverified. M&Msearcher, Wikimedia Commons, CC BY-SA 4.0.</span></p></div>
+<div class="lesson-badge"><span lang="en">Iranian achievement</span><span lang="fa">چراغ روشن</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">پشت یک یونیت، فرصت یک صنعت</h1>
+<div data-h1 lang="en">Beyond the dental chair: Iran's medical-device opportunity</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">سازندگان، شواهد آزمون و داده‌ی صادرات؛ و اینکه چه چیزی می‌تواند توان ساخت را به کار و بازار تبدیل کند</p>
+<p class="subtitle" lang="en">Makers, test evidence and export data, and what could turn the ability to build into work and markets</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز اقتصاد و بازار · ویرایش: <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span><span class="i-en" lang="en">Economy &amp; Markets desk · Edited by <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">حدود ۵۰ میلیون دلار</b><b lang="en">about $50 million</b><span lang="fa">برآورد مسئول وزارت صمت از صادرات تولید داخل؛ دوره و سبد کالا نامشخص</span><span lang="en">a ministry official's estimate of domestic-output exports; period and product basket not specified</span></div>
+<div class="stat"><b lang="fa">۴۰ بیمار</b><b lang="en">40 patients</b><span lang="fa">مقایسه‌ی صافی دیالیز ایرانی و ایتالیایی؛ چند شاخص تفاوت معنادار نداشت</span><span lang="en">Iranian vs Italian dialyzer comparison; several indicators did not differ significantly</span></div>
+<div class="stat"><b lang="fa">۳٫۰ میلیون دلار</b><b lang="en">$3.0 million</b><span lang="fa">صادرات HS 9018 ایران در ۲۰۲۳؛ ترکیه ۶۱۱ و پاکستان ۴۴۷ میلیون</span><span lang="en">Iran's HS 9018 exports in 2023; Türkiye 611 and Pakistan 447 million</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>گاهی یک نوشته‌ی کوچک روی بدنه‌ی دستگاه، موضوع یک گزارش بزرگ می‌شود: «ساخت ایران». تصویری از یک چراغ دندان‌پزشکی همین پرسش را پیش کشید. پشت وسایلی که هر روز در مطب و بیمارستان می‌بینیم، چه میزان دانش، کار و تجربه‌ی صنعتی وجود دارد؟</blockquote>
+<p>پشت یک دستگاه، زنجیره‌ای از کار و دانش شکل می‌گیرد؛ از قطعه‌سازی و الکترونیک تا آزمون، آموزش و تعمیر. از همین زاویه، یک عکس روزمره از مطب می‌تواند به پرسشی درباره‌ی آینده‌ی یک صنعت تبدیل شود.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="editorial/iran-medtech-opportunity/dental-clinic.webp" alt="عکس آرشیوی؛ طبق توضیح بارگذار، درمانگاهی در ایران. منشأ تجهیزات تأیید نشده و این عکس به کلینیک پست وایرال مربوط نیست. · M&amp;Msearcher، ویکی‌مد" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">عکس آرشیوی؛ طبق توضیح بارگذار، درمانگاهی در ایران. منشأ تجهیزات تأیید نشده و این عکس به کلینیک پست وایرال مربوط نیست. · [M&amp;Msearcher، ویکی‌مدیا کامنز]((<a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%88%D9%84%DB%8C%D9%86_%D9%85%D8%B7%D8%A8_%D8%AF%D9%86%D8%AF%D8%A7%D9%86_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C_%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86.jpg" rel="noopener">36</a>)) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<h2 data-sh>تصاویر تازه چه نشان می‌دهند؟</h2>
+<p>در تصاویر تکمیلی همان پست، نام «فخر سینا» روی برچسب چراغ دیده می‌شود، همراه با عبارت Made in IR و نشانی دفتری در خیابان آزادی تهران. این نشانی با وب‌سایت رسمی شرکت می‌خواند و همان سایت کارخانه را هم در تهران معرفی می‌کند ((<a href="https://fakhrsina.ir/contact-us/" rel="noopener">1</a>)). بنابراین برای اصفهانی‌خواندن این برند پشتوانه‌ی تأییدشده‌ای وجود ندارد.</p>
+<p>دو محدودیت مهم است. عدد ۱۹۹۲ کنار SN دیده می‌شود، اما بدون توضیح سازنده درباره‌ی شماره‌گذاری، نباید آن را سال ساخت دانست. دوم اینکه هویت چراغ روشن شده، نه کل یونیت؛ مدل و تاریخ ساخت یونیت پلاک جداگانه‌ی خودش را لازم دارد.</p>
+<h2 data-sh>خبر تازه از تصویربرداری</h2>
+<p>بهین‌نگاره در ۲۲ آذر ۱۴۰۵ اعلام کرد سی‌آرم دیجیتال «لونارک» را، سامانه‌ای برای تصویربرداری حین جراحی، در نمایشگاه فرّ ایران رونمایی کرده است ((<a href="https://behinnegareh.com/blog/c-arm-launch-at-farre-iran-1405/" rel="noopener">2</a>)). این اعلام سازنده درباره‌ی توسعه‌ی محصول است و مجوز یا استقرار گسترده‌ی بالینی را ثابت نمی‌کند. مقاله‌ی فنی پیشین همین مجموعه درباره‌ی میکروسی‌تی LOTUS-inVivo نشان می‌دهد پژوهش پشت چنین محصولی چگونه ساخته می‌شود ((<a href="https://doi.org/10.18502/fbt.v7i2.3860" rel="noopener">3</a>)).</p>
+<h2 data-sh>توانی که ده‌ها سال سابقه دارد</h2>
+<p>برای کل صنعت نمی‌شود یک سال آغاز تعیین کرد، اما چند شرکت سابقه‌ای چندده‌ساله اعلام می‌کنند. تاریخ‌های جدول از معرفی خود شرکت‌هاست و ثبت حقوقی همه‌ی آن‌ها جداگانه بررسی نشده است.</p>
+<div class="tw"><table><thead><tr><th>شرکت</th><th>سابقه‌ی اعلام‌شده</th><th>نمونه‌ی فعالیت</th></tr></thead><tbody><tr><td>فخر سینا</td><td>تأسیس ۱۳۶۰؛ ساخت یونیت کامل از ۱۳۶۶؛ تولید انبوه پگاه از ۱۳۷۵</td><td>یونیت و تجهیزات دندان‌پزشکی ((<a href="https://fakhrsina.ir/about-us/" rel="noopener">5</a>))</td></tr><tr><td>دنتوس</td><td>فعال از دهه‌ی ۱۳۶۰؛ منابع درباره‌ی سال دقیق اختلاف دارند</td><td>یونیت‌های Extra 3006 C و R ((<a href="https://www.dentus.ir/download/userunit.pdf" rel="noopener">4</a>)، (<a href="https://ccisv.ro/content/dentus-business-presentation/" rel="noopener">6</a>))</td></tr><tr><td>کوشافن پارس</td><td>تأسیس ۱۳۷۳؛ صادرات محصولات آزمایشگاهی از ۱۳۷۸</td><td>کوره و میز تخصصی دندان‌سازی ((<a href="https://kfp-dental.com/aboutus" rel="noopener">7</a>))</td></tr><tr><td>رخش توربین</td><td>آغاز در ۱۳۷۹ با نام دنتال تکنیک</td><td>توربین، ایرموتور و هندپیس ((<a href="https://rakhshturbine.ir/about-us/" rel="noopener">8</a>))</td></tr><tr><td>مدیتکسیس</td><td>تأسیس ژوئن ۲۰۰۱؛ خط صافی دیالیز در ۲۰۰۲</td><td>تجهیزات و صافی دیالیز ((<a href="https://www.linkedin.com/company/meditechsys" rel="noopener">9</a>))</td></tr><tr><td>آریاطب فیروز</td><td>آغاز ۱۳۹۲؛ طراحی دستگاه همودیالیز در ۱۳۹۴</td><td>دستگاه دیالیز و تصفیه‌ی آب ((<a href="https://arya-teb.com/about-us/" rel="noopener">10</a>))</td></tr></tbody></table></div>
+<p>هر ردیف ترکیب متفاوتی از مواد، مکانیک، الکترونیک، نرم‌افزار و خدمات می‌خواهد. پس صنعت را باید چند زنجیره‌ی تخصصی دید و موفقیت یک محصول را نمی‌شود به همه‌ی تجهیزات تعمیم داد.</p>
+<h2 data-sh>«دانش بومی» دقیقاً یعنی چه؟</h2>
+<p>صفحه‌ی رسمی یکی از یونیت‌های پگاه فخر سینا آن را ساخت ایران معرفی می‌کند و در کنارش قطعات خارجی را هم نام می‌برد ((<a href="https://fakhrsina.ir/product/%DB%8C%D9%88%D9%86%DB%8C%D8%AA-%D8%AF%D9%86%D8%AF%D8%A7%D9%86%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C-%D9%82%D8%A7%D8%A8%D9%84-%D9%86%D8%B5%D8%A8-%D8%B1%D9%88%DB%8C-%D8%B2%D9%85%DB%8C%D9%86-%D9%81%D8%AE%D8%B1/" rel="noopener">11</a>)). این ترکیب یادآوری می‌کند که طراحی، ساخت داخلی، انتخاب و یکپارچه‌سازی قطعه، آزمون و پشتیبانی هر کدام سهم جداگانه‌ای از ارزش صنعتی‌اند. قطعه‌ی وارداتی ارزش طراحی داخلی را از بین نمی‌برد؛ درصد ارزش افزوده‌ی داخلی هم شاخص جداست و به داده‌ی واقعی زنجیره‌ی تأمین نیاز دارد.</p>
+<p>برای سنجیدن عمق دانش یک شرکت می‌شود پرسید: آیا تیمش می‌تواند نقشه و نرم‌افزار را اصلاح کند؟ علت خرابی را پیدا کند؟ قطعه‌ی جایگزین را آزمایش کند؟ و مشخصات را در دسته‌ی بعدی هم تکرار کند؟ برچسب کشور سازنده به‌تنهایی به این پرسش‌ها جواب نمی‌دهد.</p>
+<h2 data-sh>پیشرفت را کجا می‌شود دید؟</h2>
+<p>پیشرفت وقتی روشن‌تر است که بشود محصول را تا شواهد عملکردش دنبال کرد. سه نمونه:</p>
+<ul><li><strong>صافی دیالیز.</strong> پژوهشی در ۲۰۲۳ صافی‌های ایرانی مدیتکسیس و ایتالیایی را در یک کارآزمایی متقاطع در سه مرکز مقایسه کرد. در تحلیل نهایی ۴۰ بیمار، چند شاخص کارایی دیالیز تفاوت معناداری نداشت. نتیجه به همان محصولات و شرایط مطالعه محدود است و حمایت مالی شرکتی هم اعلام شده ((<a href="https://doi.org/10.5812/numonthly-130299" rel="noopener">12</a>)).</li><li><strong>پرتودرمانی.</strong> مقاله‌ای در ۲۰۲۴ مدل محاسباتی پرتو شتاب‌دهنده‌ی «امید» را با اندازه‌گیری دوز مقایسه کرد و توافق مناسب گزارش داد. این شاهد اعتبارسنجی مهندسی است، نه نتیجه‌ی درمان بیماران؛ یکی از نویسندگان وابسته به سازنده بود ((<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11373786/" rel="noopener">13</a>)).</li><li><strong>تصویربرداری پژوهشی.</strong> اسکنر حیوانی Xtrim-PET شرکت پرتونگار پرشیا در مقاله‌ای در ۲۰۱۹ بر پایه‌ی معیار NEMA برای تصویربرداری پیش‌بالینی ارزیابی شد. این با دستگاه تشخیص انسانی یکی نیست ((<a href="https://pnpmed.com/fa/about-us" rel="noopener">14</a>)، (<a href="https://doi.org/10.1002/mp.13785" rel="noopener">15</a>)).</li></ul>
+<p>نکته‌ی امیدبخش این است که می‌شود پرسید و پاسخ را بررسی کرد. محصولی که داده‌اش منتشر می‌شود، در معرض نقد و اصلاح قرار می‌گیرد و همین اعتماد می‌سازد.</p>
+<h2 data-sh>ایران چقدر صادر کرده است؟</h2>
+<p>یکی از مسئولان وزارت صنعت، معدن و تجارت صادرات تولید داخل این حوزه را حدود ۵۰ میلیون دلار برآورد کرده است؛ حدود ۳۵ میلیون محصول نهایی و ۱۵ میلیون قطعه. دوره و سبد کالا مشخص نشده، پس این عدد را نمی‌شود رقم یک سال معین دانست ((<a href="https://tamin24.ir/news/25296" rel="noopener">16</a>)).</p>
+<p>داده‌ی گمرکی دقیق‌تر است. ایران در ۲۰۲۳ مثلاً ۱٫۹۴ میلیون دلار «سایر دستگاه‌های تشخیص الکتریکی» (کد ۹۰۱۸۱۹)، ۱٫۳۲ میلیون مبلمان پزشکی (۹۴۰۲۹۰)، ۱٫۲۶ میلیون دستگاه‌های درمان تنفسی (۹۰۱۹۲۰) و ۰٫۲۷ میلیون پانسمان (۳۰۰۵۹۰) صادر کرده ((<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901819" rel="noopener">17</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/940290" rel="noopener">18</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901920" rel="noopener">19</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/300590" rel="noopener">20</a>)). با جمعیت حدود ۹۰٫۶ میلیون نفری ۲۰۲۳ ((<a href="https://data.who.int/countries/364" rel="noopener">21</a>))، این یعنی سرانه‌ای بین ۰٫۰۰۳ تا ۰٫۰۲۱ دلار برای هر ایرانی. این چهار گروه تمام صنعت نیستند.</p>
+<p>برخی مسیرها قابل ردگیری‌اند: عراق (۲۳٪)، ترکیه (۲۲٪)، سوئد (۱۹٪) و اندونزی (۱۴٪) مقصدهای اصلی دستگاه‌های تشخیص الکتریکی بودند و بریتانیا ۹۴٪ صادرات ثبت‌شده‌ی درمان تنفسی را در آن کد گرفته بود. مقصد، سازنده یا بیمارستان نهایی را مشخص نمی‌کند و صادرات ناخالص ممکن است صادرات مجدد را هم شامل شود.</p>
+<p>یک نمونه‌ی شرکتی مراحل رشد را نشان می‌دهد. آریاطب فیروز افغانستان، پاکستان، عراق، سوریه، ونزوئلا و اندونزی را بازار خود می‌داند؛ این ادعای خود شرکت است. آنتارا در ۲۰۲۱ از توافق با یک شرکت اندونزیایی برای تأمین ۷۰۰ دستگاه همودیالیز تا ۲۰۲۵ خبر داد؛ این سند یک توافق است، نه تحویل همه‌ی دستگاه‌ها ((<a href="https://www.antaranews.com/berita/1980204/perusahaan-indonesia-iran-bermitra-untuk-pengadaan-alat-hemodialisa" rel="noopener">22</a>)).</p>
+<h2 data-sh>ایران و همسایه‌ها؛ هم‌سال و هم‌تعریف</h2>
+<p>برای گروه گمرکی HS 9018 (ابزار پزشکی، جراحی، دندان‌پزشکی و دامپزشکی)، صادرات ثبت‌شده‌ی ۲۰۲۳ این بود:</p>
+<div class="tw"><table><thead><tr><th>کشور</th><th>صادرات، میلیون دلار</th><th>سرانه، دلار</th></tr></thead><tbody><tr><td>ترکیه</td><td>۶۱۱٫۰</td><td>۷٫۰۰</td></tr><tr><td>پاکستان</td><td>۴۴۷٫۳</td><td>۱٫۸۱</td></tr><tr><td>امارات</td><td>۴۰۹٫۰</td><td>۳۸٫۴۴</td></tr><tr><td>عربستان</td><td>۲۴٫۳</td><td>۰٫۷۳</td></tr><tr><td>ایران</td><td>۳٫۰</td><td>۰٫۰۳</td></tr><tr><td>آذربایجان</td><td>۱٫۶</td><td>۰٫۱۵</td></tr></tbody></table></div>
+<p>منبع: WITS بانک جهانی (UN Comtrade) و سازمان جهانی بهداشت ((<a href="https://wits.worldbank.org/trade/comtrade/en/country/TUR/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">23</a>)، (<a href="https://wits.worldbank.org/trade/comtrade/en/country/PAK/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">24</a>)، (<a href="https://wits.worldbank.org/trade/comtrade/en/country/ARE/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">25</a>)، (<a href="https://wits.worldbank.org/trade/comtrade/en/country/SAU/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">26</a>)، (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">27</a>)، (<a href="https://wits.worldbank.org/trade/comtrade/en/country/AZE/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">28</a>)). صادرات ناخالص ممکن است صادرات مجدد را هم شامل شود و رقم امارات را نباید با تولید داخلی برابر گرفت.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="editorial/iran-medtech-opportunity/chart-hs9018.png" alt="صادرات ثبت‌شده‌ی HS 9018 در ۲۰۲۳: ارزش کل و سرانه. منبع: WITS بانک جهانی، آمار سازمان ملل و WHO؛ نمودار از دیتومان." style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">صادرات ثبت‌شده‌ی HS 9018 در ۲۰۲۳: ارزش کل و سرانه. منبع: WITS بانک جهانی، آمار سازمان ملل و WHO؛ نمودار از دیتومان.</figcaption></figure>
+<p>جدول برتری ایران را نشان نمی‌دهد؛ ترکیه و پاکستان در این سبد حضور صادراتی بزرگ‌تری ثبت کرده‌اند. این جدول اندازه‌ی بازار داخلی یا کیفیت یک دستگاه را هم نمی‌سنجد. چیزی که نشان می‌دهد این است که ترکیه، عراق و افغانستان در میان مقصدهای ایران دیده می‌شوند؛ پس پیوند تجاری منطقه‌ای نمونه‌ی مستند دارد و می‌شود رویش ساخت.</p>
+<h2 data-sh>منطقه چه می‌آموزد؟</h2>
+<p>درگاه رسمی تجارت پاکستان از انجمن تخصصی و آزمایشگاه آزمون مواد سیالکوت به‌عنوان بخشی از زیرساخت صادرات ابزار جراحی یاد می‌کند ((<a href="https://www.tipp.gov.pk/site/display/476" rel="noopener">29</a>)). امارات از سازنده‌ی فرآورده‌ی پزشکی مجوز تولید و گواهی مدیریت کیفیت ISO 13485 می‌خواهد ((<a href="https://www.ede.gov.ae/en/w/registration-of-a-manufacturer-of-medical-products" rel="noopener">30</a>)) و اسناد عربستان بر مدیریت کیفیت و مسئولیت فنی تأکید دارند ((<a href="https://www.sfda.gov.sa/sites/default/files/2026-11/SFDA26_Article2_Enabling%20Industrial%20Localisation.pdf" rel="noopener">31</a>)). درس عملی روشن است: ورود حرفه‌ای به بازار روی مدرکی که خریدار بتواند بررسی کند و خدماتی که بعد از تحویل ادامه دارد بنا می‌شود. گواهی ISO 13485 به‌تنهایی نه اجازه‌ی فروش همه‌جا است و نه اثبات برتری بالینی ((<a href="https://www.iso.org/standard/59752.html" rel="noopener">33</a>)).</p>
+<p>بیماران خارجی موضوع جداگانه‌ای‌اند. پژوهشی در ۲۰۲۴ تجربه‌ی ۵۹۶ بیمار خارجی در ۲۰۲۰ را بررسی کرد، از جمله از عراق، جمهوری آذربایجان، کویت و عمان. این اندازه‌ی نمونه است، نه شمار کل ورودی‌ها ((<a href="https://doi.org/10.1002/jtr.2770" rel="noopener">32</a>)). مراجعه‌ی یک بیمار به بیمارستان نشان نمی‌دهد تجهیزاتش کجا ساخته شده است.</p>
+<h2 data-sh>کار و سرمایه‌گذاری کجا رشد می‌کند؟</h2>
+<p>هر تیمی لازم نیست یک دستگاه پیچیده را از صفر بسازد. دور هر محصول مسئله‌های کوچک‌تر و تکرارشونده هست که می‌تواند کسب‌وکار شود. این‌ها حوزه‌هایی برای بررسی‌اند، نه ارزش‌گذاری یا وعده‌ی سود:</p>
+<ul><li><strong>قطعات تخصصی</strong> با مشخصات ثابت: ابتدا تقاضای واقعی، آزمون کیفیت و الزامات تأیید محصول را بسنجید.</li><li><strong>تعمیر و نگهداری:</strong> توقف کمتر دستگاه، به شرط دسترسی مجاز به قطعه، مستندات و مهارت.</li><li><strong>آزمون و کالیبراسیون:</strong> گزارش عملکرد قابل اتکا، که شایستگی آزمایشگاه و مشتری پرداخت‌کننده می‌خواهد.</li><li><strong>آموزش و مستندات:</strong> استفاده‌ی درست، با محتوای تأییدشده به زبان خریدار.</li><li><strong>توزیع و پشتیبانی صادراتی:</strong> شریک پاسخگو، قطعه‌ی یدکی، قرارداد خدمات و وصول پرداخت.</li></ul>
+<p>ارزیابی اقتصادی هم باید هزینه‌ی کامل استفاده را ببیند: خرید، نصب، آموزش، مصرفی‌ها، نگهداری و توقف.</p>
+<h2 data-sh>یادگیری زیر محدودیت و آنچه دسترسی بهتر می‌افزاید</h2>
+<p>مطالعه‌ی کیفی‌ای در ۲۰۲۱ بر پایه‌ی ۳۲ مصاحبه درباره‌ی تأمین تجهیزات، هم بازمهندسی و تولید داخلی برخی اقلام را ثبت کرد و هم دشواری خرید، پرداخت، قطعه و خدمات را ((<a href="https://doi.org/10.47176/mjiri.35.180" rel="noopener">34</a>)). این مطالعه سود خالصی اندازه نمی‌گیرد. برداشت ما محدودتر است: وقتی تیمی مجبور می‌شود ساختن چیزی را یاد بگیرد که قبلاً می‌خرید، آن دانش در نقشه‌ها، روش‌های آزمون و آدم‌ها می‌ماند و ارزش شناختن و ادامه‌دادن دارد.</p>
+<p>اگر دسترسی به مواد، قطعه، همکاری فنی و پرداخت‌ها روان‌تر شود، بخشی از زمان و سرمایه‌ای که صرف مشکلات روزمره می‌شود می‌تواند به محصول و بازار بعدی برسد. این سناریوی مشروط است، نه پیش‌بینی، و رشد سریع‌تر از همسایه‌ها را تضمین نمی‌کند: رقبا هم سرمایه‌گذاری می‌کنند و خریداران گزینه دارند. دانش داخلی وقتی به فروش می‌رسد که محصول در عملکرد، هزینه‌ی کل استفاده، تحویل و پشتیبانی رقابتی باشد. روال بین‌المللی هم شواهد بالینی و عملکردی متناسب با نوع دستگاه را انتظار دارد ((<a href="https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/overview_en" rel="noopener">35</a>)).</p>
+<p>مسیر عملی با یک محصول و یک بازار شروع می‌شود: مشخصات آزموده‌شده را ثابت تکرار کنید، مستندات و خدمات آن مقصد را آماده کنید، آزمایش محدود با مجوزهای لازم انجام دهید و بازخورد مشتری را ثبت کنید. پیشرفت را با نتیجه‌های قابل مشاهده بسنجید: مشتری تکراری، خرابی ثبت‌شده‌ی کمتر، سرعت پاسخ خدمات و درآمد وصول‌شده، نه تبلیغ نمایشگاهی.</p>
+<h2 data-sh>امیدی که به کار روزانه وصل می‌شود</h2>
+<p>بخشی از توان یک کشور در تجهیزاتی است که هر روز از کنارشان می‌گذریم و نمی‌پرسیم چه کسی ساخته است. برای مهندس، این دعوتی است برای حل یک مسئله‌ی مشخص؛ برای تکنسین، فرصتی برای ساختن مهارت قابل اتکا؛ برای کارآفرین، پرسشی درباره‌ی مشتری و خدمات؛ و برای سرمایه‌گذار، صنعتی که باید با شواهد بررسی‌اش کرد.</p>
+<p>یک روایت از مطب دندان‌پزشکی می‌تواند توجه جلب کند. داستان بزرگ‌تر وقتی شکل می‌گیرد که یک محصول ایرانی بارها آزموده شود، مسئولیتش روشن باشد و مشتری برگردد. فرصت در همین پیشرفت دست‌یافتنی است: از «می‌توانیم بسازیم» تا اعتمادی که خرید بعدی را می‌آورد.</p>
+<p>برای ادامه: <a href="health.html">سلامت و پزشکی</a> و <a href="sina-surgical-robot.html">ربات جراح سینا</a>.</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>یونیت دندان‌پزشکی</dt><dd>مجموعه‌ی صندلی، چراغ، ابزار و مسیرهای آب و هوا که در درمان دندان کنار هم قرار می‌گیرند.</dd><dt>HS 9018</dt><dd>گروه گمرکی ابزار و دستگاه‌های پزشکی، جراحی، دندان‌پزشکی و دامپزشکی.</dd><dt>صادرات ناخالص</dt><dd>کل کالای ثبت‌شده‌ی خروجی، که ممکن است صادرات مجدد را هم شامل شود.</dd><dt>ISO 13485</dt><dd>استاندارد مدیریت کیفیت برای تجهیزات پزشکی؛ مجوز فروش یا برتری بالینی نیست.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="health.html">سلامت</a></li><li><a href="sina-surgical-robot.html">ربات جراح سینا</a></li><li><a href="lights-on.html">چراغ روشن</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://fakhrsina.ir/contact-us/" target="_blank" rel="noopener">تماس رسمی فخرسینا</a></li><li><a href="https://behinnegareh.com/blog/c-arm-launch-at-farre-iran-1405/" target="_blank" rel="noopener">اعلام رسمی بهین‌نگاره درباره‌ی «لونارک»</a></li><li><a href="https://doi.org/10.18502/fbt.v7i2.3860" target="_blank" rel="noopener">مقاله‌ی فنی LOTUS-inVivo (۲۰۲۰)</a></li><li><a href="https://www.dentus.ir/download/userunit.pdf" target="_blank" rel="noopener">راهنمای رسمی یونیت دنتوس</a></li><li><a href="https://fakhrsina.ir/about-us/" target="_blank" rel="noopener">تاریخچه‌ی رسمی فخرسینا</a></li><li><a href="https://ccisv.ro/content/dentus-business-presentation/" target="_blank" rel="noopener">ارائه‌ی تجاری دنتوس</a></li><li><a href="https://kfp-dental.com/aboutus" target="_blank" rel="noopener">معرفی کوشافن پارس</a></li><li><a href="https://rakhshturbine.ir/about-us/" target="_blank" rel="noopener">معرفی رخش توربین</a></li><li><a href="https://www.linkedin.com/company/meditechsys" target="_blank" rel="noopener">معرفی مدیتکسیس</a></li><li><a href="https://arya-teb.com/about-us/" target="_blank" rel="noopener">معرفی رسمی آریا طب فیروز</a></li><li><a href="https://fakhrsina.ir/product/%DB%8C%D9%88%D9%86%DB%8C%D8%AA-%D8%AF%D9%86%D8%AF%D8%A7%D9%86%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C-%D9%82%D8%A7%D8%A8%D9%84-%D9%86%D8%B5%D8%A8-%D8%B1%D9%88%DB%8C-%D8%B2%D9%85%DB%8C%D9%86-%D9%81%D8%AE%D8%B1/" target="_blank" rel="noopener">صفحه‌ی مدل پگاه</a></li><li><a href="https://doi.org/10.5812/numonthly-130299" target="_blank" rel="noopener">مطالعه‌ی صافی‌های دیالیز (۲۰۲۳)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11373786/" target="_blank" rel="noopener">پژوهش مدل پرتوی شتاب‌دهنده‌ی «امید» (۲۰۲۴)</a></li><li><a href="https://pnpmed.com/fa/about-us" target="_blank" rel="noopener">معرفی پرتونگار پرشیا</a></li><li><a href="https://doi.org/10.1002/mp.13785" target="_blank" rel="noopener">ارزیابی Xtrim-PET (Medical Physics، ۲۰۱۹)</a></li><li><a href="https://tamin24.ir/news/25296" target="_blank" rel="noopener">گزارش تأمین ۲۴ (۷ آبان ۱۴۰۴)</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901819" target="_blank" rel="noopener">داده‌ی WITS: کد ۹۰۱۸۱۹</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/940290" target="_blank" rel="noopener">داده‌ی WITS: کد ۹۴۰۲۹۰</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901920" target="_blank" rel="noopener">داده‌ی WITS: کد ۹۰۱۹۲۰</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/300590" target="_blank" rel="noopener">داده‌ی WITS: کد ۳۰۰۵۹۰</a></li><li><a href="https://data.who.int/countries/364" target="_blank" rel="noopener">جمعیت ایران ۲۰۲۳ (WHO)</a></li><li><a href="https://www.antaranews.com/berita/1980204/perusahaan-indonesia-iran-bermitra-untuk-pengadaan-alat-hemodialisa" target="_blank" rel="noopener">گزارش آنتارا درباره‌ی توافق دیالیز با اندونزی</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/TUR/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: ترکیه، HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/PAK/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: پاکستان، HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/ARE/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: امارات، HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/SAU/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: عربستان، HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: ایران، HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/AZE/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">داده‌ی WITS: آذربایجان، HS 9018</a></li><li><a href="https://www.tipp.gov.pk/site/display/476" target="_blank" rel="noopener">درگاه رسمی تجارت پاکستان</a></li><li><a href="https://www.ede.gov.ae/en/w/registration-of-a-manufacturer-of-medical-products" target="_blank" rel="noopener">ثبت سازنده‌ی فرآورده‌های پزشکی در امارات</a></li><li><a href="https://www.sfda.gov.sa/sites/default/files/2026-11/SFDA26_Article2_Enabling%20Industrial%20Localisation.pdf" target="_blank" rel="noopener">سند سازمان غذا و داروی عربستان</a></li><li><a href="https://doi.org/10.1002/jtr.2770" target="_blank" rel="noopener">پژوهش گردشگری پزشکی (۲۰۲۴)</a></li><li><a href="https://www.iso.org/standard/59752.html" target="_blank" rel="noopener">استاندارد ISO 13485</a></li><li><a href="https://doi.org/10.47176/mjiri.35.180" target="_blank" rel="noopener">مطالعه‌ی کیفی تأمین تجهیزات (۲۰۲۱)</a></li><li><a href="https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/overview_en" target="_blank" rel="noopener">توضیح کمیسیون اروپا درباره‌ی بررسی بالینی</a></li><li><a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%88%D9%84%DB%8C%D9%86_%D9%85%D8%B7%D8%A8_%D8%AF%D9%86%D8%AF%D8%A7%D9%86_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C_%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86.jpg" target="_blank" rel="noopener">صفحه‌ی منبع عکس (ویکی‌مدیا کامنز)</a></li></ul>
+<p>این گزارش تحلیل صنعتی و فرصت‌های توسعه است؛ توصیه‌ی درمانی، خرید دستگاه یا سرمایه‌گذاری نیست. داده‌ی صادرات به دلار جاری ۲۰۲۳ است و پیش‌بینی بازار نیست. تاریخ‌های شرکت‌ها را خود شرکت‌ها اعلام کرده‌اند. عکس‌ها آرشیوی با نام عکاس و مجوز زیر هر عکس‌اند.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>Sometimes a small inscription on a device opens a much larger story: "Made in Iran." A photograph of a dental light raised a simple question. How much knowledge, work and industrial experience lies behind the equipment we see every day in clinics and hospitals?</blockquote>
+<p>Behind one machine there can be a whole chain of work and expertise, from component manufacturing and electronics to testing, training and repair. Seen this way, an ordinary photograph from a dental practice becomes a question about the future of an industry.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="editorial/iran-medtech-opportunity/dental-clinic.webp" alt="Archive photograph: a clinic in Iran according to the Commons uploader. The origin of the equipment is unverified, and this is not the clini" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Archive photograph: a clinic in Iran according to the Commons uploader. The origin of the equipment is unverified, and this is not the clinic in the viral post. · [M&amp;Msearcher, Wikimedia Commons]((<a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%88%D9%84%DB%8C%D9%86_%D9%85%D8%B7%D8%A8_%D8%AF%D9%86%D8%AF%D8%A7%D9%86_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C_%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86.jpg" rel="noopener">36</a>)) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+<h2 data-sh>What the new pictures show</h2>
+<p>Additional images from the post that started the discussion show the name Fakhr Sina on the label of the dental light, with "Made in IR" and an office address on Azadi Street in Tehran. The address matches the company's official website, which also places its factory in Tehran ((<a href="https://fakhrsina.ir/contact-us/" rel="noopener">1</a>)). There is therefore no verified basis for calling this brand Isfahan-based.</p>
+<p>Two limits matter. The number 1992 appears beside "SN", but without the maker's explanation of its numbering it should not be read as a manufacturing year. And the light is identified, not the whole dental unit: the unit's model and date still need their own plate.</p>
+<h2 data-sh>A fresh announcement from imaging</h2>
+<p>On 13 December 2026 Behin Negareh said it had unveiled its LUNARC digital C-arm, a system for imaging during surgery, at the Farr Iran exhibition ((<a href="https://behinnegareh.com/blog/c-arm-launch-at-farre-iran-1405/" rel="noopener">2</a>)). This is a manufacturer's announcement about product development; it does not establish regulatory clearance or widespread clinical use. The company's earlier technical paper on its LOTUS-inVivo micro-CT shows the research behind this kind of product ((<a href="https://doi.org/10.18502/fbt.v7i2.3860" rel="noopener">3</a>)).</p>
+<h2 data-sh>A capability that is decades old</h2>
+<p>There is no single starting year for the whole industry, but several company histories point to decades of activity. These dates come from the companies themselves; this report has not checked every legal registration.</p>
+<div class="tw"><table><thead><tr><th>Company</th><th>Reported history</th><th>Example of activity</th></tr></thead><tbody><tr><td>Fakhr Sina</td><td>Founded in Iranian year 1360 (1981–82); complete-unit steps from 1366; mass production of the Pegah from 1375</td><td>Dental units and equipment ((<a href="https://fakhrsina.ir/about-us/" rel="noopener">5</a>))</td></tr><tr><td>Dentus</td><td>Active since the 1360s (1981–91); sources differ on the exact year</td><td>Extra 3006 C and R units ((<a href="https://www.dentus.ir/download/userunit.pdf" rel="noopener">4</a>), (<a href="https://ccisv.ro/content/dentus-business-presentation/" rel="noopener">6</a>))</td></tr><tr><td>Koosha Fan Pars</td><td>Founded 1373; laboratory exports from 1378</td><td>Dental-laboratory furnaces and workbenches ((<a href="https://kfp-dental.com/aboutus" rel="noopener">7</a>))</td></tr><tr><td>Rakhsh Turbine</td><td>Began in 1379 as Dental Technique</td><td>Turbines, air motors and handpieces ((<a href="https://rakhshturbine.ir/about-us/" rel="noopener">8</a>))</td></tr><tr><td>Meditechsys</td><td>Founded June 2001; dialyzer line in 2002</td><td>Dialysis equipment and dialyzers ((<a href="https://www.linkedin.com/company/meditechsys" rel="noopener">9</a>))</td></tr><tr><td>Arya Teb Firouz</td><td>Activity from 1392; hemodialysis-machine design in 1394</td><td>Dialysis machines and water treatment ((<a href="https://arya-teb.com/about-us/" rel="noopener">10</a>))</td></tr></tbody></table></div>
+<p>Each line needs a different mix of materials, mechanics, electronics, software and service. The industry is several specialist chains, and one product's success cannot be stretched to every category.</p>
+<h2 data-sh>What "domestic knowledge" actually means</h2>
+<p>The official page for one Fakhr Sina Pegah unit describes it as made in Iran while also listing foreign components ((<a href="https://fakhrsina.ir/product/%DB%8C%D9%88%D9%86%DB%8C%D8%AA-%D8%AF%D9%86%D8%AF%D8%A7%D9%86%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C-%D9%82%D8%A7%D8%A8%D9%84-%D9%86%D8%B5%D8%A8-%D8%B1%D9%88%DB%8C-%D8%B2%D9%85%DB%8C%D9%86-%D9%81%D8%AE%D8%B1/" rel="noopener">11</a>)). That mix is a reminder that design, local manufacturing, component selection, integration, testing and support are separate sources of value. Imported parts do not erase domestic design work, and the share of domestic value added is a separate measure that needs real supply-chain data.</p>
+<p>A useful test for any company: can its team modify drawings and software, trace the cause of a failure, test a substitute component and reproduce the specification in the next batch? A "made in" label cannot answer that alone.</p>
+<h2 data-sh>Where progress can be seen</h2>
+<p>Progress is easiest to judge when a product can be followed to evidence about its performance. Three examples:</p>
+<ul><li><strong>Dialyzers.</strong> A 2023 crossover trial compared Iranian Meditechsys and Italian filters at three centres. Among the 40 patients in the final analysis, several measured indicators of dialysis performance did not differ significantly. The finding is limited to those products and that study, and company funding was disclosed ((<a href="https://doi.org/10.5812/numonthly-130299" rel="noopener">12</a>)).</li><li><strong>Radiotherapy.</strong> A 2024 paper compared a computational beam model for the Omid linear accelerator with dose measurements and reported good agreement. It supports engineering validation, not patient outcomes; one author was affiliated with the maker ((<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11373786/" rel="noopener">13</a>)).</li><li><strong>Research imaging.</strong> Parto Negar Persia's Xtrim-PET small-animal scanner was evaluated in a 2019 paper against NEMA criteria for preclinical imaging. That is not human diagnostic imaging ((<a href="https://pnpmed.com/fa/about-us" rel="noopener">14</a>), (<a href="https://doi.org/10.1002/mp.13785" rel="noopener">15</a>)).</li></ul>
+<p>What is encouraging is that questions can be asked and answers examined. A product that publishes its data invites scrutiny, and scrutiny builds trust.</p>
+<h2 data-sh>How much has Iran exported?</h2>
+<p>A Ministry of Industry, Mine and Trade official estimated exports of domestic output in this field at about 50 million US dollars, roughly 35 million in finished products and 15 million in components. The period and the product basket were not specified, so it cannot be treated as the figure for a particular year ((<a href="https://tamin24.ir/news/25296" rel="noopener">16</a>)).</p>
+<p>Customs data are more precise. In 2023 Iran reported, for example, 1.94 million dollars of other electrodiagnostic apparatus (code 901819), 1.32 million of medical furniture (940290), 1.26 million of respiratory-therapy apparatus (901920) and 0.27 million of dressings (300590) ((<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901819" rel="noopener">17</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/940290" rel="noopener">18</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901920" rel="noopener">19</a>) (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/300590" rel="noopener">20</a>)). Per resident of Iran, based on a 2023 population of about 90.6 million ((<a href="https://data.who.int/countries/364" rel="noopener">21</a>)), that is between 0.003 and 0.021 US dollars. These four categories are not the whole industry.</p>
+<p>Some routes are traceable. Iraq (23%), Türkiye (22%), Sweden (19%) and Indonesia (14%) were the main destinations for electrodiagnostic apparatus, while the United Kingdom took 94% of Iran's reported respiratory-therapy exports in that code. A destination does not identify the maker or the hospital, and gross exports can include re-exports.</p>
+<p>A company example shows the stages of growth. Arya Teb Firouz names Afghanistan, Pakistan, Iraq, Syria, Venezuela and Indonesia among its markets, which is the company's own statement. In 2021 Antara reported an agreement with an Indonesian firm to supply 700 hemodialysis machines by 2025; it documents an agreement, not the delivery of every machine ((<a href="https://www.antaranews.com/berita/1980204/perusahaan-indonesia-iran-bermitra-untuk-pengadaan-alat-hemodialisa" rel="noopener">22</a>)).</p>
+<h2 data-sh>Iran and its neighbours, same year and same definition</h2>
+<p>For customs group HS 9018 (medical, surgical, dental and veterinary instruments), reported 2023 exports were:</p>
+<div class="tw"><table><thead><tr><th>Country</th><th>Exports, US$ million</th><th>Per person, US$</th></tr></thead><tbody><tr><td>Türkiye</td><td>611.0</td><td>7.00</td></tr><tr><td>Pakistan</td><td>447.3</td><td>1.81</td></tr><tr><td>United Arab Emirates</td><td>409.0</td><td>38.44</td></tr><tr><td>Saudi Arabia</td><td>24.3</td><td>0.73</td></tr><tr><td>Iran</td><td>3.0</td><td>0.03</td></tr><tr><td>Azerbaijan</td><td>1.6</td><td>0.15</td></tr></tbody></table></div>
+<p>Sources: World Bank WITS (UN Comtrade) and WHO ((<a href="https://wits.worldbank.org/trade/comtrade/en/country/TUR/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">23</a>), (<a href="https://wits.worldbank.org/trade/comtrade/en/country/PAK/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">24</a>), (<a href="https://wits.worldbank.org/trade/comtrade/en/country/ARE/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">25</a>), (<a href="https://wits.worldbank.org/trade/comtrade/en/country/SAU/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">26</a>), (<a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">27</a>), (<a href="https://wits.worldbank.org/trade/comtrade/en/country/AZE/year/2023/tradeflow/Exports/partner/ALL/product/9018" rel="noopener">28</a>)). Gross exports can include re-exports, and the UAE figure should not be equated with domestic manufacturing.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="editorial/iran-medtech-opportunity/chart-hs9018.png" alt="Reported exports in HS 9018, 2023: total value and value per resident. Source: World Bank WITS, UN Comtrade and WHO; chart by Ditoman." style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Reported exports in HS 9018, 2023: total value and value per resident. Source: World Bank WITS, UN Comtrade and WHO; chart by Ditoman.</figcaption></figure>
+<p>The table does not show Iranian leadership: Türkiye and Pakistan recorded a larger export presence in this basket. It also does not measure the size of Iran's market or the quality of any machine. What it does show is that Türkiye, Iraq and Afghanistan appear among Iran's destinations, so regional trade ties exist and can be built on.</p>
+<h2 data-sh>What the region teaches</h2>
+<p>Pakistan's official trade portal points to Sialkot's specialist association and materials-testing laboratory as part of how surgical-instrument exports are supported ((<a href="https://www.tipp.gov.pk/site/display/476" rel="noopener">29</a>)). The UAE asks a medical-product manufacturer for a manufacturing licence and ISO 13485 quality certification ((<a href="https://www.ede.gov.ae/en/w/registration-of-a-manufacturer-of-medical-products" rel="noopener">30</a>)), and Saudi documents stress quality management and technical responsibility ((<a href="https://www.sfda.gov.sa/sites/default/files/2026-11/SFDA26_Article2_Enabling%20Industrial%20Localisation.pdf" rel="noopener">31</a>)). The lesson is practical: professional market entry rests on documents a buyer can examine and a service that follows delivery. ISO 13485 certification alone is neither permission to sell everywhere nor proof of clinical superiority ((<a href="https://www.iso.org/standard/59752.html" rel="noopener">33</a>)).</p>
+<p>Foreign patients are a separate subject. A 2024 study looked at 596 foreign patients' experiences in 2020, including people from Iraq, Azerbaijan, Kuwait and Oman. It is a sample, not a count of arrivals ((<a href="https://doi.org/10.1002/jtr.2770" rel="noopener">32</a>)). A hospital visit does not show where its equipment was made.</p>
+<h2 data-sh>Where work and investment could grow</h2>
+<p>Not every team has to build a complex machine from scratch. Around a product there are narrower, recurring problems that could become businesses. These are areas to investigate, not valuations or promises of returns:</p>
+<ul><li><strong>Specialist components</strong> with consistent specifications: check real demand, quality testing and approval requirements first.</li><li><strong>Repair and maintenance</strong>: less downtime, if parts, documentation and skills are authorised and available.</li><li><strong>Testing and calibration</strong>: dependable performance reports, which need laboratory competence and paying customers.</li><li><strong>Training and documentation</strong>: correct use, which needs validated content in the buyer's language.</li><li><strong>Export distribution and support</strong>: an accountable partner, spare parts, service contracts and payment collection.</li></ul>
+<p>Economic assessment should count the full cost of use: purchase, installation, training, consumables, maintenance and downtime.</p>
+<h2 data-sh>Learning under constraints, and what better access could add</h2>
+<p>A 2021 qualitative study based on 32 interviews on equipment procurement recorded re-engineering and local production of some items, alongside real difficulties with purchasing, payments, parts and service ((<a href="https://doi.org/10.47176/mjiri.35.180" rel="noopener">34</a>)). It does not measure a net benefit. Our reading is narrower: when a team has to learn how to make something it used to buy, that knowledge stays in drawings, test methods and people. It is worth understanding and building on.</p>
+<p>If access to materials, components, technical cooperation and payments becomes easier, some of the time and capital spent on everyday obstacles could go to the next product and the next market. That is a conditional scenario, not a forecast, and it does not guarantee growth faster than neighbours: competitors invest too, and buyers have choices. Domestic knowledge becomes sales when a product is competitive in performance, total cost of use, delivery and support. International practice also expects clinical and performance evidence suited to the device ((<a href="https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/overview_en" rel="noopener">35</a>)).</p>
+<p>A practical path starts with one product and one market: reproduce the tested specification consistently, prepare documentation and service for that destination, run limited authorised trials, and record customer feedback. Progress can be followed through observable outcomes such as repeat customers, fewer recorded failures, service response and collected revenue, not exhibition publicity.</p>
+<h2 data-sh>Hope attached to daily work</h2>
+<p>Some of a country's capabilities sit in the equipment we pass every day without asking who made it. For engineers this is an invitation to solve a specific problem; for technicians, a chance to build dependable expertise; for entrepreneurs, a question about customers and service; for investors, an industry worth examining through evidence.</p>
+<p>A story from a dental practice can attract attention. The larger story develops when an Iranian product is tested repeatedly, responsibility is clear and customers come back. The opportunity lies in that achievable progression: from being able to build a product to earning the trust that brings another purchase.</p>
+<p>Further reading: <a href="health.en.html">Health and medicine</a> and <a href="sina-surgical-robot.en.html">the Sina surgical robot</a>.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Dental unit</dt><dd>The chair, light, instruments and water and air lines brought together for dental treatment.</dd><dt>HS 9018</dt><dd>The customs group for medical, surgical, dental and veterinary instruments and appliances.</dd><dt>Gross exports</dt><dd>All recorded outbound goods; may include re-exports.</dd><dt>ISO 13485</dt><dd>A quality-management standard for medical devices; not permission to sell or proof of clinical superiority.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="health.en.html">Health</a></li><li><a href="sina-surgical-robot.en.html">The Sina surgical robot</a></li><li><a href="lights-on.en.html">Lights On</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://fakhrsina.ir/contact-us/" target="_blank" rel="noopener">Fakhr Sina contact page</a></li><li><a href="https://behinnegareh.com/blog/c-arm-launch-at-farre-iran-1405/" target="_blank" rel="noopener">Behin Negareh announcement of LUNARC</a></li><li><a href="https://doi.org/10.18502/fbt.v7i2.3860" target="_blank" rel="noopener">LOTUS-inVivo technical paper (2020)</a></li><li><a href="https://www.dentus.ir/download/userunit.pdf" target="_blank" rel="noopener">Official Dentus unit manual</a></li><li><a href="https://fakhrsina.ir/about-us/" target="_blank" rel="noopener">Official Fakhr Sina history</a></li><li><a href="https://ccisv.ro/content/dentus-business-presentation/" target="_blank" rel="noopener">Dentus business presentation</a></li><li><a href="https://kfp-dental.com/aboutus" target="_blank" rel="noopener">Koosha Fan Pars profile</a></li><li><a href="https://rakhshturbine.ir/about-us/" target="_blank" rel="noopener">Rakhsh Turbine profile</a></li><li><a href="https://www.linkedin.com/company/meditechsys" target="_blank" rel="noopener">Meditechsys profile</a></li><li><a href="https://arya-teb.com/about-us/" target="_blank" rel="noopener">Arya Teb Firouz official profile</a></li><li><a href="https://fakhrsina.ir/product/%DB%8C%D9%88%D9%86%DB%8C%D8%AA-%D8%AF%D9%86%D8%AF%D8%A7%D9%86%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C-%D9%82%D8%A7%D8%A8%D9%84-%D9%86%D8%B5%D8%A8-%D8%B1%D9%88%DB%8C-%D8%B2%D9%85%DB%8C%D9%86-%D9%81%D8%AE%D8%B1/" target="_blank" rel="noopener">Pegah model page</a></li><li><a href="https://doi.org/10.5812/numonthly-130299" target="_blank" rel="noopener">Dialyzer comparison study (2023)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11373786/" target="_blank" rel="noopener">Omid linear accelerator beam-model paper (2024)</a></li><li><a href="https://pnpmed.com/fa/about-us" target="_blank" rel="noopener">Parto Negar Persia profile</a></li><li><a href="https://doi.org/10.1002/mp.13785" target="_blank" rel="noopener">Xtrim-PET evaluation (Medical Physics, 2019)</a></li><li><a href="https://tamin24.ir/news/25296" target="_blank" rel="noopener">Tamin24 report (29 Oct 2025)</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901819" target="_blank" rel="noopener">WITS data: code 901819</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/940290" target="_blank" rel="noopener">WITS data: code 940290</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/901920" target="_blank" rel="noopener">WITS data: code 901920</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/300590" target="_blank" rel="noopener">WITS data: code 300590</a></li><li><a href="https://data.who.int/countries/364" target="_blank" rel="noopener">Iran population 2023 (WHO)</a></li><li><a href="https://www.antaranews.com/berita/1980204/perusahaan-indonesia-iran-bermitra-untuk-pengadaan-alat-hemodialisa" target="_blank" rel="noopener">Antara report on the Indonesia dialysis agreement</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/TUR/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: Türkiye, HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/PAK/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: Pakistan, HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/ARE/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: UAE, HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/SAU/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: Saudi Arabia, HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/IRN/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: Iran, HS 9018</a></li><li><a href="https://wits.worldbank.org/trade/comtrade/en/country/AZE/year/2023/tradeflow/Exports/partner/ALL/product/9018" target="_blank" rel="noopener">WITS data: Azerbaijan, HS 9018</a></li><li><a href="https://www.tipp.gov.pk/site/display/476" target="_blank" rel="noopener">Pakistan official trade portal</a></li><li><a href="https://www.ede.gov.ae/en/w/registration-of-a-manufacturer-of-medical-products" target="_blank" rel="noopener">UAE registration of a medical-product manufacturer</a></li><li><a href="https://www.sfda.gov.sa/sites/default/files/2026-11/SFDA26_Article2_Enabling%20Industrial%20Localisation.pdf" target="_blank" rel="noopener">Saudi SFDA localisation document</a></li><li><a href="https://doi.org/10.1002/jtr.2770" target="_blank" rel="noopener">Medical-tourism study (2024)</a></li><li><a href="https://www.iso.org/standard/59752.html" target="_blank" rel="noopener">ISO 13485 standard</a></li><li><a href="https://doi.org/10.47176/mjiri.35.180" target="_blank" rel="noopener">Qualitative procurement study (2021)</a></li><li><a href="https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/overview_en" target="_blank" rel="noopener">European Commission on clinical investigations</a></li><li><a href="https://commons.wikimedia.org/wiki/File:%D8%A7%D9%88%D9%84%DB%8C%D9%86_%D9%85%D8%B7%D8%A8_%D8%AF%D9%86%D8%AF%D8%A7%D9%86_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C_%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86.jpg" target="_blank" rel="noopener">Photo source page (Wikimedia Commons)</a></li></ul>
+<p>This report is industry and development analysis; it is not treatment advice, a device purchase recommendation or investment advice. Export data are current US dollars for 2023 and are not a market forecast. Company dates are as announced by the companies. The photographs are archive images credited with their licences.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><!-- tags:end -->
+<!-- storynav:start --><!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.tmn/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
