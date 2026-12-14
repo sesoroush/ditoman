@@ -9,6 +9,16 @@ Imagine finding one of those headlines on the cover of a book. How many pages on
 
 **Before writing the introduction to an economics book, try writing the page a reader will take to work tomorrow.**
 
+## First, impact matters more than length
+
+Even people who write for a living cannot always find time to read what others write. Put yourself in the place of a reader moving through dozens of headlines and messages in a day. That reader is deciding what not to read. An economic text has a few seconds to show what it is useful for.
+
+Length alone is not the culprit. In [Pew’s study of mobile visits](https://www.pewresearch.org/journalism/2016/05/05/long-form-reading-shows-signs-of-life-in-our-mobile-news-world/), articles of a thousand words or more earned an average of 123 seconds of active attention, against 57 for shorter ones. The better measure is what a reader can do after reading that they could not do before.
+
+There is also an open question, and we offer it as a hypothesis, not a finding. Where the number of titles or pages is part of how people are assessed, as in [one university framework that awards credit for writing or translating a book](https://www.abu.ac.ir/wp-content/uploads/2019/09/regulations.pdf#page=26), some writing may be done to be counted rather than to be used. We have no data on any author’s motives and we pass no judgement. But if the wheel of publishing turns while the wheel of learning does not turn with it, the sign should appear somewhere nobody is counting: what did readers of one chapter do with it, before the book was printed and after?
+
+**A text that cannot be used for anything wastes the reader’s time, however short or long it is.**
+
 ## What would justify another edition?
 
 In the Iranian year 1404, from March 2025 to March 2026, [Book House figures reported by Tasnim](https://www.tasnimnews.ir/fa/news/1405/01/26/3566418) put the number of titles published at 106,570. First editions accounted for 73,895, or about 69 in every 100. The figures cover all subjects. The report also puts the total number of titles 10% below the previous year.
