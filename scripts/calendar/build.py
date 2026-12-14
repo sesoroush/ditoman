@@ -42,7 +42,11 @@ def chip(it, cls="chip"):
 def page(css, body, title):
     return f'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>{e(title)}</title><link rel="stylesheet" href="base.css"><style>{css}</style></head><body>{body}</body></html>'
 
-POST_CSS = """.page{width:1080px;height:1350px}.mast{height:96px}
+POST_CSS = """.page{width:1080px;height:1350px}.mast{height:104px}
+.mast{background:#0B0B0C;border-bottom:3px solid #E8A33D;padding:0 56px;display:flex;align-items:center;justify-content:space-between}
+.mast .brand{display:flex;align-items:center}.mast .brand img{height:56px;width:auto;display:block}
+.mast .tag{color:#F2EFE6}.mast .tag span{color:#F2EFE6}.mast .tag .dot{background:#E8A33D}
+
 .head{padding:36px 56px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .head h1{font-weight:800;font-size:62px;line-height:1.25}
 .head .date{direction:ltr;display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex-shrink:0}
@@ -72,7 +76,11 @@ POST_CSS = """.page{width:1080px;height:1350px}.mast{height:96px}
 .foot{height:76px;margin-top:auto}"""
 
 STORY_CSS = """.page{width:1080px;height:1920px}
-.mast{height:110px;margin-top:120px;border-top:3px solid var(--ink)}
+.mast{height:120px;margin-top:120px}
+.mast{background:#0B0B0C;border-bottom:3px solid #E8A33D;padding:0 56px;display:flex;align-items:center;justify-content:space-between}
+.mast .brand{display:flex;align-items:center}.mast .brand img{height:62px;width:auto;display:block}
+.mast .tag{color:#F2EFE6}.mast .tag span{color:#F2EFE6}.mast .tag .dot{background:#E8A33D}
+
 .head{padding:70px 64px 50px;display:flex;flex-direction:column;gap:18px}
 .head .date{font-weight:700;font-size:32px;color:var(--teal)}
 .head .date .en{font-family:Play,serif;font-style:italic;font-weight:400;color:var(--muted);font-size:28px;margin-right:14px;direction:ltr;unicode-bidi:isolate}
@@ -92,7 +100,10 @@ STORY_CSS = """.page{width:1080px;height:1920px}
 .note{margin:70px 64px 0;font-size:36px;font-weight:700;line-height:1.7;text-align:center}
 .foot{height:90px;margin-top:auto;margin-bottom:150px}"""
 
-MAST = ('<div class="mast" dir="ltr"><div class="brand">DITOMAN</div><div class="tag"><span>{en}</span><span class="dot"></span>'
+import base64
+def _logo(n): return 'data:image/png;base64,'+base64.b64encode((ROOT/'brand'/'logo'/n).read_bytes()).decode()
+LOGO_FA=_logo('ditoman-fa-v2-dark.png'); LOGO_EN=_logo('ditoman-en-dark.png')
+MAST = ('<div class="mast" dir="ltr"><div class="brand"><img src="LOGOSRC"></div><div class="tag"><span>{en}</span><span class="dot"></span>'
         '<span style="font-family:Vaz;letter-spacing:0;color:var(--teal)">{fa}</span></div></div>')
 FOOT = '<div class="foot" dir="ltr"><span class="l">DITOMAN | LEARN • CONNECT • EVOLVE</span><span class="r">ditoman.com</span></div>'
 
@@ -106,7 +117,7 @@ def build(d):
 
     rows_today = "".join(f'<div class="row"><div class="what"><b>{e(t["fa"])}</b><span>{nums(t.get("note_fa"))}</span></div>{chip(t)}</div>' for t in d.get("today", [])[:3])
     rows_week = "".join(f'<div class="row"><div class="what"><b><span class="day">{e(w.get("day_fa"))}</span>{e(w["fa"])}</b><span>{nums(w.get("note_fa"))}</span></div>{chip(w)}</div>' for w in d.get("week", [])[:4])
-    post = ('<div class="page">' + MAST.format(en="MARKET CALENDAR", fa="تقویم بازار") +
+    post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_FA).format(en="MARKET CALENDAR", fa="تقویم بازار") +
             f'<div class="head"><h1>{h1}</h1><div class="date"><span class="fa">{fa_date}</span><span class="en">{EN_WD[wd]}, {dd} {EN_M[m-1]} {y}</span></div></div>'
             f'<div class="hero"><div class="stamp">مهم‌ترین خبر روز</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k["fa"])}</h2><p>{nums(k.get("body_fa"))}</p></div>'
             f'<div class="time"><div class="lab">به وقت تهران</div><div class="big">{e(k["tehran"])}</div><div class="sm">Lisbon {e(k["lisbon"])}</div></div></div>'
@@ -121,7 +132,7 @@ def build(d):
     items = "".join(f'<div class="item{" top" if i == 0 else ""}"><div class="n">{i+1}</div><div class="body"><b>{e(p["fa"])}</b><p>{nums(p.get("note_fa"))}</p>{chip(p)}</div></div>' for i, p in enumerate(picks))
     ahead = not d.get("today") and d.get("week_label_fa")
     s_en, s_fa = ("NEXT WEEK", "هفتهٔ آینده") if ahead else ("TODAY", "امروز")
-    story = ('<div class="page">' + MAST.format(en=s_en, fa=s_fa) +
+    story = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_FA).format(en=s_en, fa=s_fa) +
              f'<div class="head"><div class="date">{fa_date}<span class="en">{dd} {EN_M[m-1]} {y}</span></div><h1>{str(len(picks)).translate(FA_DIG)} خبر مهمِ <span class="hl">{s_fa}</span></h1></div>'
              f'<div class="items">{items}</div><div class="note">آمار قیمت‌ها: <span class="hl">امروز ساعت ۱۸:۰۰ تهران</span></div>' + FOOT + "</div>")
     return fa_date, page(POST_CSS, post, "post"), page(STORY_CSS, story, "story")
@@ -166,7 +177,7 @@ def build_en(d):
             return ""
     rows_today = "".join(row(t) for t in d.get("today", [])[:3] if t.get("en"))
     rows_week = "".join(row(w, wday(w)) for w in d.get("week", [])[:4] if w.get("en"))
-    post = ('<div class="page">' + MAST.format(en="MARKET CALENDAR", fa="").replace('<span class="dot"></span><span style="font-family:Vaz;letter-spacing:0;color:var(--teal)"></span>', "") +
+    post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_EN).format(en="MARKET CALENDAR", fa="").replace('<span class="dot"></span><span style="font-family:Vaz;letter-spacing:0;color:var(--teal)"></span>', "") +
             f'<div class="head"><h1>{head}</h1><div class="date"><span class="en">{EN_WD_LONG[wd]}, {dd} {EN_M_LONG[m-1]} {y}</span></div></div>'
             f'<div class="hero"><div class="stamp">KEY EVENT</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k.get("en") or k.get("kick_en"))}</h2>'
             + (f'<p class="exp"><b>Expected</b> {e(k["expected"])}</p>' if k.get("expected") else "") + '</div>'
