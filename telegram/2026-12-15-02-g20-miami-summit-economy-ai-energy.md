@@ -62,7 +62,7 @@ https://ditoman.com/pdf/g20-miami-summit-economy-ai-energy.pdf
 👈 https://ditoman.com/learn.html?utm_source=telegram&utm_medium=social&utm_campaign=g20-miami-summit-economy-ai-energy
 
 
-تصویر: تصویرسازی مفهومی دیتومان؛ ۲۰ گره برای ۲۰ عضو، نه عکس مستند.
+عکس: Ricardo Stuckert / PR، مجوز CC BY-SA 4.0 (برش و نشان D از دیتومان)
 
 یادگیری • ارتباط • تکامل
 @Ditoman_tm
