@@ -89,7 +89,7 @@ MORE = [
 DESK_FIX = {
     "artex-ai-cyberattacks-2026.html": "technology", "ai-jobs-wrong-question.html": "technology",
     "ai-small-business.html": "technology", "ai-tickets.html": "technology", "iran-online-media-2026.html": "technology",
-    "news-readers.html": "technology", "geothermal-energy.html": "technology", "project-faro.html": "markets",
+    "news-readers.html": "technology", "geothermal-energy.html": "technology", "harvard-pacific-spherules-interstellar-claim-2026.html": "technology", "project-faro.html": "markets",
     "kids-ai-money.html": "learn", "household-economy.html": "learn", "oldest-cities.html": "learn", "iran-economics-books-readers-inflation.html": "learn",
 }
 HUBS = {"learn.html", "index.html", "classic.html", "posts.html", "markets.html", "technology.html", "lights-on.html", "books.html", "iran.html"}
