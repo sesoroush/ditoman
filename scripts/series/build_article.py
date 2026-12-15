@@ -72,7 +72,7 @@ def tail(fa, md):
     more = FA_MORE if fa else EN_MORE
     m = "<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in more) + "</ul>"
     srcs = [tuple(x) for x in (M.get("sources_en") if (not fa and M.get("sources_en")) else M["sources"])] if M.get("sources") else list(ext_sources(md, fa).values())
-    s = '<ul class="sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(t)}</a></li>' for t, u in srcs) + "</ul>"
+    s = '<ul class="sources">' + "".join((f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(t)}</a></li>' if u else f'<li>{H.escape(t)}</li>') for t, u in srcs) + "</ul>"
     note = (f"<p>{M['note_fa']}</p>" if fa else f"<p>{M['note_en']}</p>")
     return (f"<h2 data-sh>{'واژه‌نامه کوتاه' if fa else 'Short glossary'}</h2>{g}\n<h2 data-sh>{'بیشتر بخوانید' if fa else 'Read more'}</h2>{m}\n"
             f"<h2 data-sh>{'منابع مستقیم' if fa else 'Direct sources'}</h2>{s}\n{note}\n")
