@@ -136,7 +136,13 @@ def build(slug, play):
                   f'<div class="top"><img src="{logo_dark}" alt="دیتومان"><span>DITOMAN · LEARN · CONNECT · EVOLVE</span></div>'
                   f'<div class="bot"><span class="kick">{d["badge"] or "گزارش دیتومان"}</span><h1>{title}</h1><p>{d["sub"]}</p>'
                   f'<div class="meta"><span>{d["date"]}</span><span>ditoman.com/{slug}.html</span></div></div></section>')
-    hero = (f'<div class="hero"><img src="{mid}"><small>تصویرسازی مفهومی دیتومان؛ عکس مستند نیست.</small></div>' if mid else "")
+    try:   # a real or archive photo keeps its own caption and credit; only a drawn cover is called a concept image
+        ph = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8")).get(slug)
+    except Exception:
+        ph = None
+    hero_cap = (f'{ph["caption"]["fa"]} عکس: {ph.get("author", "")}؛ {ph.get("licence", "")}.' if ph and ph.get("caption", {}).get("fa")
+                and (ROOT / "editorial" / slug / "16x9-1600.webp") == cover_src else "تصویرسازی مفهومی دیتومان؛ عکس مستند نیست.")
+    hero = (f'<div class="hero"><img src="{mid}"><small>{hero_cap}</small></div>' if mid else "")
     first = body.find("</p>") + 4 if '<p class="lead">' in body else 0
     if first and hero:
         i = body.index('<p class="lead">'); j = body.index("</p>", i) + 4
