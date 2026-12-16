@@ -1,0 +1,24 @@
+name: Price sources probe (research only)
+# PLAN-2027-Q1, manager item 3. Runs only on pushes to its own research branch. It writes nothing to the
+# repository and posts nothing: results go to a workflow artifact. Not to be merged into main.
+on:
+  push:
+    branches: [claude/q1-price-sources-probe]
+    paths: [.github/workflows/price-probe.yml, scripts/research/**]
+permissions:
+  contents: read
+concurrency: { group: price-probe, cancel-in-progress: true }
+env:
+  MINUTES: "0"     # 0 = one debug pass; 350 = about 6 hours per job
+  EVERY: "300"
+  DEBUG: "--debug"
+jobs:
+  part1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/research/price_probe.py --minutes "$MINUTES" --every "$EVERY" --out probe-1.jsonl $DEBUG
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: probe-1, path: probe-1.jsonl, retention-days: 30 }
