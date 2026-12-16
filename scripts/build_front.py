@@ -2053,14 +2053,35 @@ def main():
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
     pages["housing.html"] = housing(items)
     en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
+    bourse_page(pages, en_titles)
+    for k, d in TOPICS.items():
+        pages[d["href"]] = topic_hub(k, items)
+        en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    publish(pages, en_titles)
+    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
+    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
+
+
+def bourse_page(pages, en_titles):
     import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
     pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
                                  "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
                                  bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
     en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
-    for k, d in TOPICS.items():
-        pages[d["href"]] = topic_hub(k, items)
-        en_titles[d["href"]] = f"{d['en']} | Ditoman"
+
+
+def bourse_only():
+    """--live --bourse-only: rebuild bourse.html and bourse.en.html from data/iran/tse and nothing else, through the
+    same steps as the full live build (run daily by .github/workflows/bourse.yml; PLAN-2027-Q1, route D)."""
+    assert LIVE, "--bourse-only writes the public pages: use it with --live"
+    pages, en_titles = {}, {}
+    bourse_page(pages, en_titles)
+    publish(pages, en_titles)
+    print("bourse.html + bourse.en.html rebuilt")
+
+
+def publish(pages, en_titles):
+    """Write each page and its English twin; on the live site add hreflang, SEO tags and navigation v2."""
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
@@ -2081,9 +2102,7 @@ def main():
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
-    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
-    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 
 
 if __name__ == "__main__":
-    main()
+    bourse_only() if "--bourse-only" in sys.argv else main()

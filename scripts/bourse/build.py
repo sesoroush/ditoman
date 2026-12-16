@@ -56,6 +56,20 @@ def load(sample):
     return rows
 
 
+TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))
+
+
+def fetched_at():
+    """When the market data was fetched: $BOURSE_MW.meta.json (this run), else data/iran/tse/meta.json."""
+    import os
+    for f in ([os.environ["BOURSE_MW"] + ".meta.json"] if os.environ.get("BOURSE_MW") else []) + [str(ROOT / "data/iran/tse/meta.json")]:
+        try:
+            return datetime.datetime.fromisoformat(json.loads(pathlib.Path(f).read_text(encoding="utf-8"))["fetched_utc"])
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
 def b64(p):
     return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 
@@ -153,12 +167,17 @@ def main():
     active = sorted(rows, key=lambda r: -r["value"])[:7]
     adv = sum(1 for r in rows if r["chg"] > 0.005); dec = sum(1 for r in rows if r["chg"] < -0.005); flat = len(rows) - adv - dec
     total = sum(r["value"] for r in rows)
+    at = fetched_at()
     idx = None
     p = OUT / "index.json"
     if p.exists():
         idx = json.loads(p.read_text())
+        # an index left over from an earlier day (the index API did not answer today) is not shown
+        if not idx.get("fetched_utc") or not at or abs((datetime.datetime.fromisoformat(idx["fetched_utc"]) - at).total_seconds()) > 3600:
+            print("index.json is not from this fetch; left out"); idx = None
     notes = json.loads((OUT / "notes.json").read_text()) if (OUT / "notes.json").exists() else []
-    label = "ساعت ۱۴:۰۰ به وقت تهران"
+    # the real time of the data, never a fixed hour (PLAN-2027-Q1, route D step 4)
+    label = (f"ساعت {at.astimezone(TEHRAN):%H:%M} به وقت تهران".translate(FA) if at else "زمان داده نامعلوم")
     html = card(top, ups, downs, active, adv, dec, flat, total, idx, notes, date, sample, label)
     OUT.mkdir(parents=True, exist_ok=True)
     jy, jm, jd = g2j(date.year, date.month, date.day)

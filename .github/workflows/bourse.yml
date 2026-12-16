@@ -1,15 +1,26 @@
 name: Tehran exchange midday summary
 
-# 14:00 Tehran, Saturday to Wednesday (10:30 UTC). The cron is ON since 13 Dec 2026 (approved by Soroush; cream card, black text);
-# start by hand with Run workflow (skip_telegram=true to only build the card). The website is not touched.
+# PLAN-2027-Q1, route D (approved by Soroush, 16 Dec 2026): ONE TSETMC fetch a day feeds both bourse.html and the
+# Telegram card.
+# Start: 13:45 Tehran, Saturday to Wednesday, by the Claude scheduled task "Ditoman bourse: start the daily run"
+# (a workflow_dispatch, on time), and as a backup by GitHub's own cron below, which has run hours late or early.
+# Telegram: scripts/bourse/gate.py lets the card out once per Tehran day, only 13:45-15:59 on a trading day and only
+# with data fetched in this run; a card ready before 14:00 waits for 14:00. Any other run updates the site only.
+# Safety: an empty or partial fetch changes nothing (scripts/tse/common.py guard); the fetch has a 10-minute budget.
+# By hand: Run workflow. skip_telegram=true (default) builds the card and updates the site without posting;
+# skip_telegram=false posts if the gate allows; force=true also lifts the 13:45-15:59 window (still once a day).
 on:
   schedule:
-    - cron: "30 10 * * 0-3,6"
+    - cron: "15 10 * * 0-3,6"   # 13:45 Tehran, backup start
+    - cron: "15 11 * * 0-3,6"   # 14:45 Tehran, catch-up if the first run failed
   workflow_dispatch:
     inputs:
       skip_telegram:
-        description: "true = build the card but do not post"
+        description: "true = build the card and update the site, but do not post"
         default: "true"
+      force:
+        description: "true = post even outside 13:45-15:59 Tehran (still once a day, only with fresh data)"
+        default: "false"
       theme:
         description: "dark or light (dark = black ground, white text, cream header; light = cream ground)"
         default: "dark"
@@ -17,35 +28,87 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bourse
+  cancel-in-progress: false
+
 jobs:
   bourse:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Install renderer
-        run: pip install playwright && playwright install --with-deps chromium
-      - name: Fetch live data
+
+      - name: Fetch live data (one fetch, 10-minute budget)
+        id: fetch
+        timeout-minutes: 15
+        continue-on-error: true
         env: { BOURSE_MW: /tmp/mw.json }
         run: python3 scripts/bourse/fetch.py
+
+      - name: Refresh the site data (guarded; 0 = written, 2 = left as it was)
+        id: refresh
+        if: steps.fetch.outcome == 'success'
+        run: |
+          set +e
+          python3 scripts/tse/refresh.py /tmp/mw.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild bourse.html and bourse.en.html
+        if: steps.refresh.outputs.code == '0'
+        run: python3 scripts/build_front.py --live --bourse-only && python3 scripts/build_links.py --only bourse.html bourse.en.html
+
+      - name: Telegram gate
+        id: gate
+        env:
+          REFRESHED: ${{ steps.refresh.outputs.code }}
+          SKIP: ${{ github.event.inputs.skip_telegram }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: python3 scripts/bourse/gate.py | tee -a "$GITHUB_OUTPUT"
+
+      - name: Install renderer
+        if: steps.refresh.outputs.code == '0'
+        run: pip install playwright && playwright install --with-deps chromium
+
       - name: Build card
+        id: card
+        if: steps.refresh.outputs.code == '0'
+        continue-on-error: true
         env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
         run: |
           D="$(TZ=Asia/Tehran date +%F)"
           python3 scripts/bourse/build.py --date "$D"
+
       - name: Post to Telegram
-        if: ${{ github.event.inputs.skip_telegram != 'true' }}
+        if: steps.gate.outputs.post == 'true' && steps.card.outcome == 'success'
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
+          WAIT: ${{ steps.gate.outputs.wait }}
         run: |
-          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
-            -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)" | jq '{ok, description, message_id: .result.message_id}'
-      - name: Save card
+          if [ "${WAIT:-0}" -gt 0 ]; then echo "waiting ${WAIT}s for 14:00 Tehran"; sleep "$WAIT"; fi
+          R="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
+            -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)")"
+          echo "$R" | jq '{ok, description, message_id: .result.message_id}'
+          [ "$(echo "$R" | jq -r .ok)" = "true" ] || exit 1
+          jq -n --arg d "$(TZ=Asia/Tehran date +%F)" --argjson id "$(echo "$R" | jq .result.message_id)" \
+            --arg at "$(date -u +%FT%TZ)" '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
+
+      - name: Save
+        if: always() && steps.refresh.outputs.code == '0'
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -f market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json || true
+          for f in data/iran/tse/marketwatch.json data/iran/tse/stocks.json data/iran/tse/meta.json bourse.html bourse.en.html \
+                   market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json market/bourse/posted.json; do
+            [ -e "$f" ] && git add -f "$f"
+          done
           git checkout -- . 2>/dev/null || true; git clean -fdq market/bourse/.card.html 2>/dev/null || true
-          git commit -m "Bourse summary $(date -u +%F)" || exit 0
-          git pull --rebase origin main; git push origin HEAD:main
+          git commit -m "Bourse data and card $(TZ=Asia/Tehran date +%F)" || exit 0
+          # main moves often (bots, other sessions); on a conflict this run's own files win (-X theirs while rebasing)
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true; sleep $((i * 5))
+          done
+          exit 1

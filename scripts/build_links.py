@@ -12,6 +12,8 @@ translations are keyed by whole text nodes; running this script twice changes no
   python3 scripts/build_links.py           write the links
   python3 scripts/build_links.py --strip   remove them
   python3 scripts/build_links.py --report  print what links where, write nothing
+  python3 scripts/build_links.py --only bourse.html bourse.en.html   link only these pages (terms still come
+                                           from the whole site); used by the daily bourse workflow
 """
 import html
 import json
@@ -278,6 +280,7 @@ def link_page(src, name, rx, existing, stats):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     pages = sorted(p for p in ROOT.glob("*.html"))
+    only = set(sys.argv[2:]) if mode == "--only" else None
     if mode == "--strip":
         n = 0
         for p in pages:
@@ -294,6 +297,8 @@ def main():
     existing = {p.name for p in pages}
     stats, changed = {}, 0
     for p in pages:
+        if only is not None and p.name not in only:
+            continue
         s = p.read_text(encoding="utf-8")
         base = strip(s)
         new = base if p.name.split(".")[0] in skip else link_page(base, p.name, rx, existing, stats)
