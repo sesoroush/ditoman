@@ -77,8 +77,12 @@ def s_bonbast():
     m = (re.search(r"""\$\.post\(\s*['"]/json['"]\s*,\s*\{\s*data\s*:\s*['"]([^'"]+)['"]""", page)
          or re.search(r"""data\s*:\s*['"]([A-Za-z0-9+/=_\-]{20,})['"]""", page))
     if not m:
-        i = page.find("json")
-        raise RuntimeError(f"token not found (page {len(page)} chars) near json: {page[max(0, i - 300):i + 300]!r}")
+        bits = []
+        for kw in ("/json", "$.post", "usd1", "id=\"usd", "US Dollar", "param"):
+            i = page.find(kw)
+            if i >= 0:
+                bits.append(f"{kw}: {page[max(0, i - 250):i + 250]!r}")
+        raise RuntimeError(f"token not found (page {len(page)} chars) " + " || ".join(bits)[:2500])
     body, lat2, _ = fetch("https://bonbast.com/json", data={"data": m.group(1), "webdriver": "false"}, opener=op,
                           headers={"Referer": "https://bonbast.com/", "X-Requested-With": "XMLHttpRequest",
                                    "Origin": "https://bonbast.com"})
@@ -310,7 +314,7 @@ def sample(n, debug):
             if raw and (debug or not items):
                 row["raw"] = raw
         except Exception as e:
-            row.update(ok=False, error=repr(e)[:300])
+            row.update(ok=False, error=repr(e)[:3000] if debug else repr(e)[:300])
         rows.append(row)
     return rows
 
