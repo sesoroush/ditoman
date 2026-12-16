@@ -293,7 +293,8 @@ def html_probe(url):
     return f
 
 SOURCES = {
-    "tgju": s_tgju, "alanchand": s_alanchand, "bonbast": s_bonbast, "tetherland": s_tetherland, "nobitex": s_nobitex, "wallex": s_wallex, "bitpin": s_bitpin,
+    "tgju": s_tgju, "alanchand": s_alanchand, "html:bonbast": html_probe("https://bonbast.com/"),  # its JSON is token-protected: not read without an agreement
+    "tetherland": s_tetherland, "nobitex": s_nobitex, "wallex": s_wallex, "bitpin": s_bitpin,
     "ramzinex": s_ramzinex, "yahoo": s_yahoo, "swissquote": s_swissquote, "gold-api": s_goldapi, "stooq": s_stooq,
     "goldprice": s_goldprice, "coingecko": s_coingecko, "coinbase": s_coinbase, "kraken": s_kraken,
     "bitstamp": s_bitstamp, "binance-vision": s_binance,
