@@ -286,6 +286,56 @@ body[data-lang="en"] .nv-step ul { line-height: 1.65; }
         <a class="soon" href="#outline"><span class="i-en" lang="en">3 to 12 · coming</span></a>
       </div>
     </section>
+    <!-- secidx:start -->
+    <nav class="sidx" aria-label="On this page"><span class="sidx-t"><span class="i-en" lang="en">On this page</span></span><div class="sidx-row"><a href="#map"><span class="i-en" lang="en">The map: three lines, one route</span></a><a href="#the-six-branches-up-close"><span class="i-en" lang="en">The six branches, up close</span></a><a href="#entry"><span class="i-en" lang="en">Entry: the seven stations of line one</span></a><a href="#outline"><span class="i-en" lang="en">The twelve chapters of the Licence Guide</span></a><a href="#sources"><span class="i-en" lang="en">Sources for these two chapters</span></a></div></nav>
+    <style>
+.sidx { position: sticky; top: 0; z-index: 30; margin: 18px 0 8px; border: 1px solid #c9b9a6; border-radius: 14px; background: #fffaf3; color: #192b26;
+  display: flex; align-items: center; gap: 4px; padding: 6px; box-shadow: 0 6px 16px -14px rgba(9, 9, 9, 0.5); }
+.sidx-t { flex: none; padding: .5rem .7rem; font-size: .96rem; font-weight: 800; color: #192b26; white-space: nowrap; }
+.sidx-row { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.sidx-row::-webkit-scrollbar { display: none; }
+.sidx-row a { flex: none; display: block; padding: .5rem .7rem; border-radius: 7px; color: #253e35 !important; font-size: .9rem; line-height: 1.55;
+  white-space: nowrap; text-decoration: none !important; }
+.sidx-row a:hover, .sidx-row a[aria-current="true"] { background: #e8eee6; }
+.sidx-row a[aria-current="true"] { font-weight: 800; }
+.sidx :is(a):focus-visible { outline: 2px solid #366d5b; outline-offset: -2px; }
+@media (max-width: 600px) {
+  .sidx { margin-inline: -4px; padding: 4px; border-radius: 12px; }
+  .sidx-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+  .sidx-row a { padding: .45rem .65rem; font-size: .88rem; }
+}
+</style>
+    <script>
+(function () {
+function init() {   /* the headings come after this script, so it starts once the page is read */
+  var box = document.querySelector(".sidx"); if (!box) return;
+  var row = box.querySelector(".sidx-row"), links = [].slice.call(row.querySelectorAll("a"));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  /* a jump lands just under the box (the page's own scroll margins were set for the header, which does not stay) */
+  function pad() { var m = (box.offsetHeight + 16) + "px"; targets.forEach(function (el) { if (el) el.style.scrollMarginTop = m; }); }
+  pad(); if (window.ResizeObserver) new ResizeObserver(pad).observe(box);
+  function mark() {
+    var line = box.getBoundingClientRect().bottom + 48, cur = -1;
+    targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      if (on !== (a.getAttribute("aria-current") === "true")) {
+        if (on) {
+          a.setAttribute("aria-current", "true");
+          var r = a.getBoundingClientRect(), b = row.getBoundingClientRect();   /* keep the current link in view, sideways only */
+          if (r.left < b.left || r.right > b.right) row.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2);
+        } else a.removeAttribute("aria-current");
+      }
+    });
+  }
+  var queued = false;
+  addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; mark(); }); } }, { passive: true });
+  mark();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+    <!-- secidx:end -->
 
     <!-- ===================== Chapter 1: the map ===================== -->
     <section class="nv-sec" id="map">
@@ -333,7 +383,7 @@ body[data-lang="en"] .nv-step ul { line-height: 1.65; }
       </div>
       <p class="nv-legend"><span><i style="background:var(--mint)"></i><span class="i-en" lang="en">entry</span></span><span><i style="background:var(--cyan)"></i><span class="i-en" lang="en">six branches</span></span><span><i style="background:var(--violet)"></i><span class="i-en" lang="en">cross-cutting</span></span></p>
 
-      <h2 style="margin-top:56px;font-size:clamp(1.4rem,3vw,2rem)"><span class="i-en" lang="en">The six branches, up close</span></h2>
+      <h2 id="the-six-branches-up-close" style="margin-top:56px;font-size:clamp(1.4rem,3vw,2rem)"><span class="i-en" lang="en">The six branches, up close</span></h2>
       <p class="nv-lead"><span class="i-en" lang="en">Each branch shows three things: the licensing authority, the usual licence path, and the private-sector association of that field. Chapters 5 to 10 open each one up, and every company profile under "What Iran Has" links back to these chapters.</span></p>
       <div class="nv-branches">
         <article class="nv-b">
