@@ -48,27 +48,51 @@ def link(href, en_page, names):
     return twin if twin in names else href
 
 
+# ---------- the five columns of the full menu and the footer (manager, 17 Dec 2026; locked until 31 Mar 2027) ----------
+# (href, fa, en, icon). The organisation pages and the channels stay apart from the five columns.
+COLS5 = [
+    (("خبر و تحلیل", "News & analysis"), [
+        ("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & markets", "markets"),
+        ("technology.html", "علم و فناوری", "Science & technology", "technology"), ("lights-on.html", "چراغ روشن", "Lights On", "lights"),
+        ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper"), ("press.html", "مرور مطبوعات ایران", "Iran press review", "press"),
+        ("world.html", "خلاصه‌ی رسانه‌های جهان", "World media digest", "press"), ("shorts.html", "خبرهای کوتاه", "News in brief", "posts")]),
+    (("بازار", "Markets"), [
+        ("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets"),
+        ("calendar.html", "تقویم بازار", "Market calendar", "calendar")]),
+    (("درون ایران", "Inside Iran"), [
+        ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
+        ("markets-atlas.html", "اطلس بازارهای ایران و جهان", "Atlas of Iran and world markets", "iran"),
+        ("iran-services.html", "سامانه‌های ایران", "Iran's online services", "guides"),
+        ("navigator.html", "راهنمای مجوزهای کسب‌وکار", "Business licence guide", "whitepaper")]
+        + ([("guides.html", "راهنماها", "Guides", "guides"), ("guides-emergency.html", "اتفاقی افتاده؟", "Something happened?", "calendar")]
+           if F.GUIDES_PUBLIC else [])),
+    (("یادگیری", "Learning"), [
+        ("learn.html", "آموزش", "Learn", "learn"), ("books.html", "کتابخانه", "Library", "books"),
+        ("learn-earn.html", "یاد بگیر و توکن بگیر", "Learn and earn", "tmn"), ("tmn.html", "توکن TMN", "TMN token", "tmn"),
+        ("account.html", "عضویت", "Membership", "learn")]),
+    (("زندگی و فرهنگ", "Life & culture"), [
+        ("automotive.html", "خودرو", "Cars", "auto"), ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing", "housing"),
+        ("health.html", "سلامت و پزشکی", "Health & medicine", "health"), ("culture.html", "هنر، فرهنگ و میراث", "Arts, culture & heritage", "arts")]),
+]
+ORG = [("about.html", "درباره‌ی دیتومان", "About Ditoman", "posts"), ("editorial.html", "خط‌مشی تحریریه", "Editorial policy", "press"),
+       ("photo-credits.html", "منابع تصاویر", "Photo credits", "books"), ("contact.html", "تماس", "Contact", "posts"),
+       ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper")]
+CHANNELS = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
+            ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
+            ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+
+
 def panel(en_page, names):
     def tile(h, fa, en, k):
         if h is None:
             return ""
-        fa, en = LABEL.get(h, (fa, en))
         if h == "whitepaper":
             return F._tile(h, fa, en, k)
         return f'<a class="menu-tile" href="{link(h, en_page, names)}"><span class="mt-icon">{F._svg(k)}</span><span class="mt-l">{F.t(fa, en)}</span></a>'
-    groups = [(("بازارها", "Markets"), MARKETS + [m for m in F.MENU if m[3] in ("markets", "auto", "housing")]),
-              (("بخش‌ها", "Sections"), [m for m in F.MENU if m[3] not in ("markets", "auto", "housing")])]
-    seen = {h for _, items in groups for h, *_ in items}
-    for head, items in F.MORE:
-        items = [m for m in items if m[0] not in seen]
-        if any(m[0] for m in items):
-            groups.append((head, items))
+    groups = COLS5 + [(("دیتومان", "Ditoman"), ORG)]
     cols = "".join(f'<section class="mp-col"><p class="mp-h">{F.t(*h)}</p><div class="menu-grid">{"".join(tile(*m) for m in items)}</div></section>'
                    for h, items in groups)
-    ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
-          ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-          ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
-    chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{F.t(fa, en)}</a>' for h, fa, en in ch)
+    chans = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{F.t(fa, en)}</a>' for h, fa, en in CHANNELS)
     return (f'<div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">\n'
             f'      <div class="wrap">\n        <div class="mp-cols">{cols}</div>\n'
             f'        <p class="mp-h">{F.t("کانال‌ها", "Channels")}</p>\n        <div class="mp-ch">{chans}</div>\n      </div>\n    </div>')
@@ -96,6 +120,10 @@ def header(name, en_page, names):
 
 def home_order(s):
     """Home opens with the lead story and the editors' picks; the brand banner and quick links follow the news."""
+    # Since 17 Dec 2026 build_front.py writes the home page in its final order (ten parts marked data-fs="N",
+    # the banner is part 5): nothing is moved here any more.
+    if 'data-fs="' in s:
+        return s
     m = re.search(r'(\s*)<section class="fp-banner".*?</section>(\s*<nav class="fp-quick".*?</nav>)?', s, re.S)
     if not m or "data-nav2-moved" in s:
         return s
@@ -259,19 +287,7 @@ def map_restore(s):
 FSTASH = re.compile(r"<!--nav1f:([A-Za-z0-9+/=]*)-->")
 EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru", "Русский"), ("pt", "Português"), ("es", "Español"),
             ("fr", "Français"), ("de", "Deutsch")]
-FCOLS = [
- (("رسانه", "Media"), [("posts.html", "تازه‌ها", "Latest"), ("markets.html", "اقتصاد و بازار", "Economy & markets"),
-   ("technology.html", "علم و فناوری", "Science & technology"), ("automotive.html", "خودرو", "Cars"), ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing"), ("lights-on.html", "چراغ روشن", "Lights On"),
-   ("culture.html", "هنر و فرهنگ", "Arts & culture"), ("health.html", "سلامت و پزشکی", "Health & medicine")]),
- (("بازار و داده", "Markets & data"), [("prices.html", "قیمت‌های بازار", "Market prices"), ("bourse.html", "تالار بورس", "Stock exchange"),
-   ("calendar.html", "تقویم بازار", "Market calendar"), ("companies.html", "بانک شرکت‌ها", "Company bank"), ("navigator.html", "راهنمای مجوزها", "Licence guide")]),
- (("دانش", "Knowledge"), [("learn.html", "آموزش", "Learn"), ("books.html", "کتابخانه", "Library"), ("iran.html", "درون ایران", "Inside Iran")]),
- (("درباره‌ی دیتومان", "About Ditoman"), [("about.html", "درباره‌ی ما", "About us"), ("editorial.html", "خط‌مشی تحریریه", "Editorial policy"),
-   ("photo-credits.html", "منابع تصاویر", "Photo credits"), ("contact.html", "تماس", "Contact"), ("tmn.html", "توکن TMN", "TMN token")]),
- (("کانال‌ها", "Channels"), [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
-   ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-   ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
-]
+FCOLS = [(head, [(h, fa, en) for h, fa, en, _ in items]) for head, items in COLS5]   # the same five columns as the menu
 
 
 def footer(en_page, names, logo):
@@ -284,11 +300,18 @@ def footer(en_page, names, logo):
             a.append(f'<a href="{href if ext else link(href, en_page, names)}"'
                      f'{" target=\"_blank\" rel=\"noopener noreferrer\"" if ext else ""}>{t(fa, en)}</a>')
         cols.append(f'<div class="fo-col"><h3>{t(hfa, hen)}</h3>{"".join(a)}</div>')
+    wp = ('<a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a>'
+          '<a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a>')
+    org_links = "".join(wp if h == "whitepaper" else f'<a href="{link(h, en_page, names)}">{t(fa, en)}</a>' for h, fa, en, _ in ORG)
+    chan_links = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in CHANNELS)
+    org = (f'<p><span class="fo-org-h">{t("دیتومان", "Ditoman")}</span>{org_links}</p>'
+           f'<p><span class="fo-org-h">{t("کانال‌ها", "Channels")}</span>{chan_links}</p>')
     eds = " · ".join(f'<a href="index.{c}.html" hreflang="{c}" lang="{c}">{n}</a>' for c, n in EDITIONS)
     year = time.gmtime().tm_year
     return ('<footer class="fo fo2">\n    <div class="fo-in">\n'
             f'      <div class="fo-top">{logo}<span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>\n'
             f'      <div class="fo-cols">{"".join(cols)}</div>\n'
+            f'      <div class="fo-org">{org}</div>\n'
             f'      <div class="fo-base2"><p class="fo-copy">{t(f"© ۲۰۲۲–{F.fa_num(str(year))} دیتومان", f"© 2022–{year} Ditoman")}</p>'
             f'<p class="fo-eds"><span class="fo-eds-h">{t("نسخه‌های دیگر:", "Other editions:")}</span> {eds}</p></div>\n'
             '    </div>\n  </footer>')
@@ -961,6 +984,11 @@ body[data-nav="2"]:not(#_) header.hd2 .hd2-bar .lang-btn { margin: 0 !important;
 body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 body[data-nav="2"] .fo2 .fo-base2 { border-top: 1px solid rgba(255,255,255,0.14); padding: 16px 0 6px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; font-size: 0.82rem; color: #8b837a; }
 body[data-nav="2"] .fo2 .fo-base2 p { margin: 0; line-height: 1.9; }
+body[data-nav="2"] .fo2 .fo-org { border-top: 1px solid rgba(255,255,255,0.14); padding: 14px 0 12px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+body[data-nav="2"] .fo2 .fo-org p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; line-height: 1.9; }
+body[data-nav="2"] .fo2 .fo-org .fo-org-h { color: #8b837a; min-width: 5.5em; }
+body[data-nav="2"] .fo2 .fo-org a { color: #c9c3bb !important; text-decoration: none; }
+body[data-nav="2"] .fo2 .fo-org a:hover, body[data-nav="2"] .fo2 .fo-org a:focus-visible { color: #FFD000 !important; }
 body[data-nav="2"] .fo2 .fo-eds a { color: #c9c3bb !important; text-decoration: none; white-space: nowrap; }
 body[data-nav="2"] .fo2 .fo-eds a:hover, body[data-nav="2"] .fo2 .fo-eds a:focus-visible { color: #FFD000 !important; }
 body[data-nav="2"] .fo2 .fo-eds-h { margin-inline-end: 4px; }
