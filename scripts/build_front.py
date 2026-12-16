@@ -1445,6 +1445,8 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
 .tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
 @media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
+.fp-topics.tb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .fp-topics.tb-3 { grid-template-columns: minmax(0, 1fr); } .fp-topics.tb-3 > .dm-sec + .dm-sec { margin-top: 30px; } }
 
 /* phones (4 Dec 2026): the lead report comes straight after the banner, the quick paths right under it, so the main
    story is on the first screen; the gaps are set here because a flex column does not merge margins */
@@ -1886,15 +1888,151 @@ def topic_hub(key, items):
     return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
 
 
+def housing_col(items):
+    """Architecture, building and housing: one more column of headlines beside health and culture (same column design)."""
+    want = {u for c in HOUSING_CATS for u in c[5]}
+    rows = "".join(headline(x) for x in [x for x in items if x["u"] in want][:3])
+    if not rows:
+        return ""
+    return (f'<div class="tb-col dm-sec" style="--dk:#3E7CB1">{head("معماری، ساختمان و مسکن", "Architecture, building and housing", "housing.html")}'
+            f'<div class="tb-list">{rows}</div></div>')
+
+
 def topics_band(items):
-    """Arts and culture, health and medicine: two short columns of headlines, after the main sections."""
+    """Life and culture (home page part 8): architecture and housing, health and medicine, arts and culture,
+    short columns of headlines in the order the manager set (17 Dec 2026)."""
     by = {x["u"]: x for x in items}
-    cols = []
-    for key in ("culture", "health"):
+    cols = [housing_col(items)]
+    for key in ("health", "culture"):
         d = TOPICS[key]
         rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
         cols.append(f'<div class="tb-col dm-sec" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
-    return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
+    cols = [c for c in cols if c]
+    return f'<section class="fp-sec fp-topics{" tb-3" if len(cols) == 3 else ""}">{"".join(cols)}</section>'
+
+
+# ---------- the home page order (manager, 17 Dec 2026; locked until 31 Mar 2027): ten parts, top to bottom ----------
+# 1 lead and editors' picks, 2 latest, 3 markets, 4 inside Iran, 5 the Tehran banner and quick paths, 6 Lights On,
+# 7 science and technology, 8 life and culture, 9 learning and TMN, 10 the footer (nav_v2.py writes it). The first
+# element of each part carries data-fs="N"; HOME_JS reports to analytics how far down each visitor came.
+HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "tehran", "lights-on", "science-tech", "life-culture", "learning", "footer"]
+
+
+def part(n, block):
+    """Mark the first tag of a block as the start of home page part n."""
+    return re.sub(r"<(section|div|nav)\b", lambda m: f'<{m.group(1)} data-fs="{n}"', block, count=1) if block else ""
+
+
+def market_tools():
+    """Part 3: the stock exchange and the market calendar, in the same box as the practical guides."""
+    return f"""
+    <section class="fp-sec fp-guides dm-sec" id="market-tools">
+      {head("بورس و تقویم بازار", "Stock exchange and market calendar", "markets.html")}
+      <div class="gb-in">
+        <a class="gb-main" href="bourse.html"><b>{t("تالار بورس", "Stock exchange")}</b>
+          <span>{t("بورس و فرابورس تهران؛ نمای بازار و جست‌وجوی شرکت‌های بورسی", "Tehran Stock Exchange and Fara Bourse: market view and a search of listed companies")}</span></a>
+        <a class="gb-main" href="calendar.html"><b>{t("تقویم بازار", "Market calendar")}</b>
+          <span>{t("رویدادهایی که بازار را تکان می‌دهند، با ساعت تهران", "The events that move markets, in Tehran time")}</span></a>
+      </div>
+    </section>"""
+
+
+TEHRAN_TZ = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # no daylight saving
+
+
+def atlas_pool():
+    """Markets of the atlas with a page, an English twin and a sourced photo, in a fixed order:
+    [slug, image, name fa, name en, line fa, line en, photo credit]."""
+    try:
+        data = json.loads((ROOT / "data/iran/ditoman-markets-atlas-v3-2.json").read_text(encoding="utf-8"))["markets"]
+        photos = json.loads((ROOT / "data/iran/markets-atlas-photos.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError, KeyError):
+        return []
+    pool = []
+    for m in sorted(data, key=lambda m: m["id"]):
+        ph = photos.get(m["id"])
+        img = f"img/markets-atlas/{m['id'].lower()}.webp"
+        if not ph or not (ROOT / img).exists() or not all((ROOT / f"{m['slug_en']}{x}").exists() for x in (".html", ".en.html")):
+            continue
+        line_fa = "، ".join(x for x in (m.get("city"), m.get("country")) if x)
+        if m.get("special_status"):
+            line_fa += " · " + m["special_status"]
+        line_en = ((m.get("seo") or {}).get("description_en") or "")[:110]
+        pool.append([m["slug_en"], img, m["name_fa"], m["name_en"], line_fa[:110], line_en, f'{ph["author"]}, {ph["license"]}'])
+    return pool
+
+
+def market_day():
+    """Part 4: «بازار روز», one destination of the markets atlas a day (Tehran date), in the company-of-the-day card.
+    The page is not rebuilt every day, so HOME_JS turns the card to the day's market when the date has moved on."""
+    pool = atlas_pool()
+    if not pool:
+        return ""
+    slug, img, fa, en, lfa, len_, cr = pool[datetime.datetime.now(TEHRAN_TZ).date().toordinal() % len(pool)]
+    data = json.dumps(pool, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""
+    <section class="fp-sec fp-guides dm-sec" id="market-day">
+      {head("اطلس بازارها", "Markets atlas", "markets-atlas.html")}
+      <a class="fp-comp" href="{slug}.html" data-md>
+        <img src="{img}" alt="" loading="lazy" width="720" height="480" style="object-fit:cover" />
+        <span class="fp-comp-b"><small>{t("بازار روز", "Market of the day")}</small>
+        <b>{t(esc(fa), esc(en))}</b>
+        <span>{t(esc(lfa), esc(len_))}</span></span>
+      </a>
+      <p class="gb-note" data-md-cr>{t("عکس:", "Photo:")} <span translate="no"><!--i18n:keep-->{esc(cr)}<!--/i18n:keep--></span></p>
+      <script type="application/json" id="md-data">{data}</script>
+    </section>"""
+
+
+HOME_JS = """
+<script>
+(function () {
+  var L = document.documentElement.lang === "en" ? "en" : "fa";
+  /* «بازار روز»: the market of today's Tehran date, even when the page was built on an earlier day */
+  try {
+    var box = document.getElementById("md-data"), card = document.querySelector("[data-md]");
+    if (box && card) {
+      var pool = JSON.parse(box.textContent), d = new Date(Date.now() + 3.5 * 3600e3);
+      var day = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5) + 719163;
+      var m = pool[day % pool.length];
+      if (m && card.getAttribute("href").replace(/(\\.en)?\\.html$/, "") !== m[0]) {
+        card.setAttribute("href", m[0] + (L === "en" ? ".en.html" : ".html"));
+        card.querySelector("img").setAttribute("src", m[1]);
+        var two = function (el, fa, en) { if (!el) return; var s = el.querySelectorAll(".i-fa, .i-en"); if (s.length === 2) { s[0].textContent = fa; s[1].textContent = en; } else { el.textContent = L === "en" ? en : fa; } };
+        two(card.querySelector(".fp-comp-b > b"), m[2], m[3]);
+        two(card.querySelector(".fp-comp-b > span"), m[4], m[5]);
+        var cr = document.querySelector("[data-md-cr] [translate]"); if (cr) cr.textContent = m[6];
+      }
+    }
+  } catch (e) {}
+  /* scroll depth: each of the ten parts is reported once per visit when it comes into view (GA4 and GoatCounter) */
+  var NAMES = __PARTS__;
+  function depth() {
+  var parts = [].slice.call(document.querySelectorAll("[data-fs]"));
+  var foot = document.querySelector("footer.fo2") || document.querySelector("footer");
+  if (foot) { foot.setAttribute("data-fs", "10"); parts.push(foot); }
+  if (!("IntersectionObserver" in window) || !parts.length) return;
+  var queue = [], done = {};
+  function flush() {
+    if (!window.goatcounter || !window.goatcounter.count) return false;
+    while (queue.length) { var q = queue.shift(); try { window.goatcounter.count({ path: q, title: q, event: true }); } catch (e) {} }
+    return true;
+  }
+  function report(n) {
+    if (!n || done[n]) return; done[n] = 1;
+    var name = ("0" + n).slice(-2) + "-" + NAMES[n - 1];
+    try { if (window.gtag) window.gtag("event", "home_section", { section: name, section_index: n, page_lang: L }); } catch (e) {}
+    queue.push("home-depth-" + L + "-" + name);
+    if (!flush()) { var tries = 0, iv = setInterval(function () { if (flush() || ++tries > 30) clearInterval(iv); }, 1000); }
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { report(+e.target.getAttribute("data-fs")); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -15% 0px" });
+  parts.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", depth); else depth();   /* the footer comes after this script */
+})();
+</script>""".replace("__PARTS__", json.dumps(HOME_PARTS))
 
 
 def front(items):
@@ -1902,13 +2040,18 @@ def front(items):
     lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    body = (banner() + quick() + (lead(lead_pool) if lead_pool else "") + latest(rest)
-            + f'<div class="fp-pair">{guides_band()}{living()}</div>'
-            + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
-            + desk_band("lights", rest, 5, layout="feature")
-            + desk_band("technology", rest, 6, layout="grid3")
+    auto = auto_band(items)
+    body = (part(1, lead(lead_pool) if lead_pool else "")
+            + part(2, latest(rest))
+            + part(3, desk_band("markets", rest, 6, numbers=True)) + f'<div class="fp-pair">{living()}{market_tools()}</div>'
+            + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
+            + part(5, banner()) + quick()
+            + part(6, desk_band("lights", rest, 5, layout="feature"))
+            + part(7, desk_band("technology", rest, 6, layout="grid3"))
             + (video_band(feed) if not LIVE else "")
-            + topics_band(items) + learn_library(items) + tmn_band())
+            + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
+            + part(9, learn_library(items)) + tmn_band()
+            + HOME_JS)
     return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE)

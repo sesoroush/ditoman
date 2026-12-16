@@ -96,6 +96,10 @@ def header(name, en_page, names):
 
 def home_order(s):
     """Home opens with the lead story and the editors' picks; the brand banner and quick links follow the news."""
+    # Since 17 Dec 2026 build_front.py writes the home page in its final order (ten parts marked data-fs="N",
+    # the banner is part 5): nothing is moved here any more.
+    if 'data-fs="' in s:
+        return s
     m = re.search(r'(\s*)<section class="fp-banner".*?</section>(\s*<nav class="fp-quick".*?</nav>)?', s, re.S)
     if not m or "data-nav2-moved" in s:
         return s
