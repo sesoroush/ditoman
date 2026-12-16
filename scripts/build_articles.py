@@ -121,7 +121,7 @@ def figure(ph):
     return (f'<figure class="ar-photo"><img lang="fa" {src} alt="{esc(ph["caption"]["fa"])}"><img lang="en" {src} alt="{esc(ph["caption"]["en"])}">{badge}'
             f'<figcaption><span>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</span>'
             f'<span class="ar-credit"><span>{t("عکس:", "Photo:")} {keep(ph["author"])}</span><span>{t("مجوز:", "Licence:")} {lic}</span>'
-            f'<span>{t("منبع:", "Source:")} <a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{keep("Wikimedia Commons")}</a></span></span>'
+            f'<span>{t("منبع:", "Source:")} {(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if ph["source"].startswith("http") else keep("Wikimedia Commons")}</span></span>'
             f'</figcaption></figure>')
 
 

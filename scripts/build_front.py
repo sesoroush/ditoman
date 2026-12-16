@@ -1491,7 +1491,7 @@ def credits_page(items):
             f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
             f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
             f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
-            f'<div><dt>{t("منبع", "Source")}</dt><dd><a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{keep("Wikimedia Commons")}</a></dd></div>'
+            f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if ph["source"].startswith("http") else keep("Wikimedia Commons")}</dd></div>'
             f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{keep(ph.get("retrieved") or "2026-12-02")}</dd></div></dl></div></div>')
     body = f"""
     <section class="hub-hero" style="--dk:#090909">
