@@ -91,6 +91,7 @@ DESK_FIX = {
     "ai-small-business.html": "technology", "ai-tickets.html": "technology", "iran-online-media-2026.html": "technology",
     "news-readers.html": "technology", "geothermal-energy.html": "technology", "harvard-pacific-spherules-interstellar-claim-2026.html": "technology", "starlink-mobile-future-of-wireless.html": "technology", "global-literacy-iran-2026.html": "lights", "project-faro.html": "markets",
     "kids-ai-money.html": "learn", "household-economy.html": "learn", "oldest-cities.html": "learn", "iran-economics-books-readers-inflation.html": "learn",
+    "push-ups-at-98-never-too-late.html": "lights",
 }
 HUBS = {"learn.html", "index.html", "classic.html", "posts.html", "markets.html", "technology.html", "lights-on.html", "books.html", "iran.html"}
 
@@ -1844,7 +1845,7 @@ TOPICS = {
                           ("book-the-story-of-art.html", "خلاصه کتاب «داستان هنر»", "Book summary: The Story of Art", "گامبریچ، در کتابخانه‌ی دیتومان", "Gombrich, in the Ditoman library")]},
     "health": {"href": "health.html", "fa": "سلامت و پزشکی", "en": "Health and medicine", "color": "#0B8F88",
                "sub": ("دارو، تجهیزات پزشکی و دانش سلامت؛ دستاوردهای مستند، نه توصیه‌ی درمانی.", "Medicines, medical technology and health science: documented achievements, not medical advice."),
-               "stories": ["pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
+               "stories": ["push-ups-at-98-never-too-late.html", "pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
                            "weight-loss-drugs-economy-glp1.html", "brain-computer-interface-mental-privacy.html"],
                "links": []},
 }
