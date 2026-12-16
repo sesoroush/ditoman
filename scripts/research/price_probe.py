@@ -67,7 +67,8 @@ def s_tgju():
             continue
         out[item] = {"v": v if item in world else v / 10, "ts": tehran(it.get("ts")) if it.get("ts") else None, "code": code}
     keys = sorted(k for k in cur if re.search(r"tether|usdt|silver|oil|brent|bitcoin|ons|try|gbp|lira|pound", k))
-    return out, lat, {"candidate_codes": keys[:80]}
+    u = cur.get("price_dollar_rl") or {}
+    return out, lat, {"usd_time_fields": {k: u.get(k) for k in ("t", "ts", "t-g", "h", "l")}}
 
 def s_bonbast():
     jar = http.cookiejar.CookieJar()
@@ -76,7 +77,8 @@ def s_bonbast():
     m = (re.search(r"""\$\.post\(\s*['"]/json['"]\s*,\s*\{\s*data\s*:\s*['"]([^'"]+)['"]""", page)
          or re.search(r"""data\s*:\s*['"]([A-Za-z0-9+/=_\-]{20,})['"]""", page))
     if not m:
-        raise RuntimeError(f"token not found (page {len(page)} chars)")
+        i = page.find("json")
+        raise RuntimeError(f"token not found (page {len(page)} chars) near json: {page[max(0, i - 300):i + 300]!r}")
     body, lat2, _ = fetch("https://bonbast.com/json", data={"data": m.group(1), "webdriver": "false"}, opener=op,
                           headers={"Referer": "https://bonbast.com/", "X-Requested-With": "XMLHttpRequest",
                                    "Origin": "https://bonbast.com"})
@@ -99,7 +101,14 @@ def s_bonbast():
 def s_nobitex():
     out, lat = {}, 0
     for sym, item, div in (("USDTIRT", "usdt", 10), ("BTCUSDT", "btc", 1)):
-        body, l, _ = fetch(f"https://api.nobitex.ir/v3/orderbook/{sym}")
+        body, l, err = None, 0, None
+        for host in ("api.nobitex.ir", "apiv2.nobitex.ir", "api.nobitex.net"):
+            try:
+                body, l, _ = fetch(f"https://{host}/v3/orderbook/{sym}"); break
+            except Exception as e:
+                err = e
+        if body is None:
+            raise RuntimeError(f"all nobitex hosts failed: {err!r}")
         lat += l
         j = json.loads(body)
         v = num(j.get("lastTradePrice"))
@@ -185,7 +194,10 @@ def s_goldapi():
 def s_stooq():
     out, lat = {}, 0
     for item, sym in (("ounce", "xauusd"), ("silver", "xagusd"), ("brent", "cb.f"), ("wti", "cl.f")):
-        body, l, _ = fetch(f"https://stooq.com/q/l/?s={sym}&f=sd2t2c&h&e=csv")
+        try:
+            body, l, _ = fetch(f"https://stooq.com/q/l/?s={sym}&f=sd2t2ohlc&h&e=csv")
+        except Exception:
+            body, l, _ = fetch(f"https://stooq.pl/q/l/?s={sym}&f=sd2t2ohlc&h&e=csv")
         lat += l
         rows = list(csv.DictReader(io.StringIO(body)))
         if rows and num(rows[0].get("Close")):
@@ -235,6 +247,40 @@ def s_binance():
         out[item] = {"v": num(r["lastPrice"]), "ts": iso_ms(r["closeTime"])}
     return out, lat, None
 
+def s_alanchand():
+    """AlanChand home page (HTML). For each item: the number that recurs across the page's links to its own page."""
+    body, lat, _ = fetch("https://alanchand.com/", headers={"Accept": "text/html"})
+    paths = {"usd": "currencies-price/usd", "eur": "currencies-price/eur", "cny": "currencies-price/cny",
+             "aed": "currencies-price/aed", "try": "currencies-price/try", "gbp": "currencies-price/gbp",
+             "usdt": "crypto-price/usdt", "gold18": "gold-price/18ayar", "coin_emami": "gold-price/sekkeh",
+             "coin_half": "gold-price/nim", "coin_quarter": "gold-price/rob", "silver": "gold-price/xag",
+             "brent": "energy/brent-oil", "wti": "energy/wti-oil", "btc": "crypto-price/btc"}
+    m = re.search(r'data-live-ts="(\d+)"', body)
+    ts = iso_s(m.group(1)) if m else None
+    out = {}
+    for item, path in paths.items():
+        votes, order = {}, []
+        for occ in re.finditer(re.escape(f"alanchand.com/{path}\""), body):
+            text = re.sub(r"<[^>]+>", " | ", body[occ.end():occ.end() + 900])[:300]
+            seen = set()
+            for nm in re.finditer(r"[۰-۹][۰-۹,٫.]*(?!\s*[٪%])", text):
+                tok = nm.group(0).rstrip(",.")
+                if len(tok) < 4 or tok in seen or text[nm.end():nm.end() + 1] in "٪%":
+                    continue
+                seen.add(tok); votes[tok] = votes.get(tok, 0) + 1
+                if tok not in order: order.append(tok)
+        if votes:
+            best = max(order, key=lambda t: (votes[t], -order.index(t)))
+            out[item] = {"v": num(best.replace("٫", ".")), "ts": ts, "votes": votes[best]}
+    return out, lat, None
+
+def s_tetherland():
+    body, lat, _ = fetch("https://api.tetherland.com/currencies")
+    j = json.loads(body)
+    c = ((j.get("data") or {}).get("currencies") or {}).get("USDT") or {}
+    v = num(c.get("price"))
+    return ({"usdt": {"v": v, "ts": None}} if v else {}), lat, None if v else {"sample": body[:400]}
+
 def html_probe(url):
     def f():
         body, lat, st = fetch(url, headers={"Accept": "text/html"})
@@ -243,13 +289,13 @@ def html_probe(url):
     return f
 
 SOURCES = {
-    "tgju": s_tgju, "bonbast": s_bonbast, "nobitex": s_nobitex, "wallex": s_wallex, "bitpin": s_bitpin,
+    "tgju": s_tgju, "alanchand": s_alanchand, "bonbast": s_bonbast, "tetherland": s_tetherland, "nobitex": s_nobitex, "wallex": s_wallex, "bitpin": s_bitpin,
     "ramzinex": s_ramzinex, "yahoo": s_yahoo, "swissquote": s_swissquote, "gold-api": s_goldapi, "stooq": s_stooq,
     "goldprice": s_goldprice, "coingecko": s_coingecko, "coinbase": s_coinbase, "kraken": s_kraken,
     "bitstamp": s_bitstamp, "binance-vision": s_binance,
     # reachability only (HTML pages, not parsed): would need a scraper and an agreement or key
     "html:tala.ir": html_probe("https://www.tala.ir/"), "html:estjt.ir": html_probe("https://www.estjt.ir/"),
-    "html:alanchand": html_probe("https://alanchand.com/"), "html:navasan": html_probe("https://www.navasan.net/"),
+    "html:navasan": html_probe("https://www.navasan.net/"),
     "html:arz.ir": html_probe("https://www.arz.ir/"),
 }
 
