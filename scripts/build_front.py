@@ -1941,7 +1941,7 @@ TEHRAN_TZ = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # no da
 
 
 def atlas_pool():
-    """Markets of the atlas with a page, an English twin and a sourced photo, in a fixed order:
+    """Iranian markets of the atlas with a page, an English twin and a sourced photo, in a fixed order:
     [slug, image, name fa, name en, line fa, line en, photo credit]."""
     try:
         data = json.loads((ROOT / "data/iran/ditoman-markets-atlas-v3-2.json").read_text(encoding="utf-8"))["markets"]
@@ -1950,6 +1950,8 @@ def atlas_pool():
         return []
     pool = []
     for m in sorted(data, key=lambda m: m["id"]):
+        if m.get("scope") != "IR":   # Iranian markets only (manager, 17 Dec 2026)
+            continue
         ph = photos.get(m["id"])
         img = f"img/markets-atlas/{m['id'].lower()}.webp"
         if not ph or not (ROOT / img).exists() or not all((ROOT / f"{m['slug_en']}{x}").exists() for x in (".html", ".en.html")):
@@ -1963,7 +1965,7 @@ def atlas_pool():
 
 
 def market_day():
-    """Part 4: «بازار روز», one destination of the markets atlas a day (Tehran date), in the company-of-the-day card.
+    """Part 4: «بازار روز», one Iranian market of the atlas a day (Tehran date), in the company-of-the-day card.
     The page is not rebuilt every day, so HOME_JS turns the card to the day's market when the date has moved on."""
     pool = atlas_pool()
     if not pool:
