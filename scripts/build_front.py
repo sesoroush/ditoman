@@ -235,6 +235,17 @@ def load():
 
 PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
 KIND = {"archive": ("عکس آرشیوی", "Archive photo"), "related": ("تصویر مرتبط", "Related image")}
+# On the home page the kind of picture is named on the date line instead of on the photo (manager, 17 Dec 2026, part ج-4).
+DATE_KIND = dict(KIND, concept=("تصویر مفهومی", "Concept image"))
+HOME = False   # True while front() builds the home page
+
+
+def kind_note(x):
+    """' · Archive photo' after the date, on the home page only."""
+    ph = photo_of(x) if HOME else None
+    if not ph or ph["kind"] not in DATE_KIND:
+        return ""
+    return f'<span class="fp-pk">{t(*DATE_KIND[ph["kind"]])}</span>'
 
 
 def photo_of(x):
@@ -324,13 +335,13 @@ def card(x, kind="std"):
     return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
             f'<span class="fp-img">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{when(x)}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></a>')
 
 
 def row(x):
     return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x, kind="row")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{when(x)}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></a>')
 
 
 def head(title_fa, title_en, more=None):
@@ -376,7 +387,7 @@ def lead(items):
     main, picks = items[0], items[1:4]
     rows = "".join(
         f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
-        f'<span class="fp-meta">{when(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
+        f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
         for x in picks)
     return f"""
     <section class="ld" aria-label="Lead">
@@ -387,7 +398,7 @@ def lead(items):
           {pill(main)}
           <b class="ld-t">{t(esc(main['f']), esc(main['t']))}</b>
           <span class="ld-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
-          <span class="fp-meta ld-when">{when(main)}</span>
+          <span class="fp-meta ld-when">{when(main)}{kind_note(main)}</span>
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
       </a>
@@ -502,7 +513,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
       <a class="fp-wide" href="{esc(first['u'])}">
         <span class="fp-wide-img">{cover(first)}</span>
         <span class="fp-wide-body">{pill(first)}<b class="fp-wide-t">{t(esc(first['f']), esc(first['t']))}</b>
-        <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>
+        <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>{f'<span class="fp-meta">{when(first)}{kind_note(first)}</span>' if HOME else ''}
         <span class="fp-cta fp-cta-g">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span></span>
       </a>
       <div class="fp-four">{''.join(card(x) for x in rest[:4])}</div>
@@ -1462,7 +1473,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .ld-when { color: var(--ink2); font-size: 0.8rem; }
 """
 
-def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, show_editions=False):
+def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, show_editions=False, extra_css=""):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
     import nav_v2
     d = nav_v2.restore((ROOT / "posts.html").read_text(encoding="utf-8"))
@@ -1474,7 +1485,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, sh
     hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
     hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
     hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
-    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n' + (f'<meta name="x-desc-en" content="{esc(desc_en)}" />\n' if desc_en else "")
+    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n' + (f'<meta name="x-desc-en" content="{esc(desc_en)}" />\n' if desc_en else "") + (f'<style id="home-polish">{extra_css}</style>\n' if extra_css else "")
     header = header_fix(re.search(r"<header>.*?</header>", d, re.S).group(0), active)
     footer = footer_o(show_editions) if THEME == "o" else re.search(r"<footer[^>]*>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
@@ -1911,6 +1922,52 @@ def topics_band(items):
     return f'<section class="fp-sec fp-topics{" tb-3" if len(cols) == 3 else ""}">{"".join(cols)}</section>'
 
 
+HOME_CSS = """
+/* ---------- home page polish (manager, 17 Dec 2026, part ج; after Ditoman-Home-Full-Preview.pdf) ----------
+   Only on the home page (shell(extra_css=...)), after theme.css. Colours, fonts, logo and the ten parts are unchanged. */
+/* 2. news cards without a white box: picture, title, date and a line under it. The boxes of cost of living,
+   bourse and calendar, guides, the market of the day, today's learning and TMN stay. */
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card {
+  background: none; border: 0; border-radius: 0; box-shadow: none; transform: none;
+  border-bottom: 1px solid var(--line, #e2d5c5); overflow: visible; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card .fp-body { padding: 12px 0 14px; gap: 6px; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card .fp-img { border-radius: 2px; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card:hover .fp-t {
+  text-decoration: underline; text-decoration-color: #FFD000; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* 3. the category label only in Latest and in the lead with the editors' picks */
+body:not(#_) main.fp .fp-sec:not(#latest) .fp-pill { display: none; }
+/* 4. the kind of picture moves from the photo to the date line */
+body:not(#_) main.fp .fp-kind { display: none; }
+body:not(#_) main.fp .fp-pk { white-space: nowrap; }
+body:not(#_) main.fp .fp-pk::before { content: "·"; margin-inline: 6px; }
+body:not(#_) main.fp .fp-wide-body .fp-meta { margin-top: -4px; }
+/* 6. one frame for the pictures of a row (3:2): a photo fills it around its focus point, a designed cover is shown whole */
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img { aspect-ratio: 3 / 2; }
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img img { width: 100%; height: 100% !important; object-fit: contain; }
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img img.ph { object-fit: cover; }
+body:not(#_) main.fp :is(.fp-three, .fp-four) { align-items: start; }
+/* 5. the same space between all sections; title, saffron line and "See all" on one line */
+body:not(#_) main.fp > :is(.dm-sec, .fp-pair, .fp-banner, .fp-topics, .fp-sec) { margin-top: 56px; }
+body:not(#_) main.fp > .ld:first-child { margin-top: 28px; margin-bottom: 0; }
+body:not(#_) main.fp > .fp-banner { margin-bottom: 0; }
+body:not(#_) main.fp > .fp-quick { margin-top: 14px; margin-bottom: 0; }
+body:not(#_) main.fp > .fp-sec + .fp-sec:not(.dm-sec) { margin-top: 56px; }
+body:not(#_) main.fp .dm-sec > .fp-head { align-items: center; min-height: 42px; margin-bottom: 18px; }
+body:not(#_) main.fp .dm-sec > .fp-head h2 { margin: 0; }
+body:not(#_) main.fp .dm-sec > .fp-head .fp-more { align-self: center; white-space: nowrap; }
+@media (max-width: 960px) {
+  body:not(#_) main.fp :is(#technology, #auto) .fp-three .fp-card,
+  body:not(#_) main.fp #lights .fp-four .fp-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; }
+  body:not(#_) main.fp #lights .fp-four { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body:not(#_) main.fp :is(#technology, #auto) .fp-three { gap: 0; }
+  body:not(#_) main.fp :is(#technology, #auto, #lights) :is(.fp-three, .fp-four) .fp-card .fp-img { aspect-ratio: 1 / 1; }
+  body:not(#_) main.fp :is(#technology, #auto, #lights) :is(.fp-three, .fp-four) .fp-card .fp-body { padding: 0; }
+  body:not(#_) main.fp > :is(.dm-sec, .fp-pair, .fp-banner, .fp-topics, .fp-sec) { margin-top: 40px; }
+  body:not(#_) main.fp > .fp-sec + .fp-sec:not(.dm-sec) { margin-top: 40px; }
+}
+"""
+
+
 # ---------- the home page order (manager, 17 Dec 2026; locked until 31 Mar 2027): ten parts, top to bottom ----------
 # 1 lead and editors' picks, 2 latest, 3 markets, 4 inside Iran, 5 the Tehran banner and quick paths, 6 Lights On,
 # 7 science and technology, 8 life and culture, 9 learning and TMN, 10 the footer (nav_v2.py writes it). The first
@@ -2038,6 +2095,15 @@ HOME_JS = """
 
 
 def front(items):
+    global HOME
+    HOME = True
+    try:
+        return _front(items)
+    finally:
+        HOME = False
+
+
+def _front(items):
     feed = [x for x in items if x["desk"] not in ("library",)]
     lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
@@ -2056,7 +2122,7 @@ def front(items):
             + HOME_JS)
     return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
-                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE)
+                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE, extra_css=HOME_CSS)
 
 
 def hub(key, items):
