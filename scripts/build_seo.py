@@ -27,6 +27,8 @@ ARTICLES.add("cost-of-non-expert-decisions.html")
 ARTICLES.add("urban-night-economy-interactive-lighting.html")
 ARTICLES.add("philosophy-art-of-living-stoicism-descartes-existentialism.html")
 ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
+ARTICLES.add("nasdaq-2026-gains-erased.html")
+ARTICLES.add("blockchain-projects-real-growth-2026.html")
 
 
 def homepage_stories():
