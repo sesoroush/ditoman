@@ -1,0 +1,94 @@
+name: Book of the day
+
+# Sends one prepared book summary to Telegram at 08:03 (am) and 22:03 (pm) Tehran, with no Claude run.
+# Added 16 Dec 2026: the "Ditoman book of the day" scheduled task only published a summary that was
+# already prepared, yet it stopped whenever Claude usage ran out. The scripts do the same work here:
+#   scripts/books/pick.py slot      -> am/pm and whether that slot's book already went out today
+#   scripts/books/pick.py post SLOT -> one prepared, not-yet-posted book
+#   scripts/books/publish.py SLUG   -> telegram/<date>-NN-<slug>.md, homepage card, data/books/state.json
+# A push made by a workflow does not start "Post to Telegram", so this workflow starts it itself.
+# Each slot is posted once, whoever gets there first (this workflow, its catch-up run, or the Claude
+# task kept as a late backup): the slot check reads data/books/state.json on main.
+on:
+  schedule:
+    - cron: "17 4 * * *"    # 07:47 Tehran, waits until 08:03
+    - cron: "2 5 * * *"     # 08:32 Tehran, catch-up
+    - cron: "17 18 * * *"   # 21:47 Tehran, waits until 22:03
+    - cron: "2 19 * * *"    # 22:32 Tehran, catch-up
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = pick and build the post but do not commit or send"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: book-of-the-day
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for 08:03 or 22:03 Tehran
+        if: github.event_name == 'schedule'
+        run: |
+          NOW=$(TZ=Asia/Tehran date +%s); H=$((10#$(TZ=Asia/Tehran date +%H)))
+          if [ "$H" -lt 16 ]; then T="08:03"; else T="22:03"; fi
+          AT=$(TZ=Asia/Tehran date -d "$(TZ=Asia/Tehran date +%F) $T" +%s)
+          W=$((AT - NOW)); echo "seconds until $T Tehran: $W"
+          if [ "$W" -gt 0 ] && [ "$W" -le 1500 ]; then sleep "$W"; fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pick and prepare the post
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          read -r SLOT STATE < <(python3 scripts/books/pick.py slot)
+          H=$((10#$(TZ=Asia/Tehran date +%H)))
+          echo "slot=$SLOT state=$STATE hour=$H event=$EVENT"
+          if [ "$STATE" = "done" ]; then echo "This slot's book already went out today."; exit 0; fi
+          if [ "$EVENT" = "schedule" ]; then
+            if { [ "$SLOT" = "am" ] && [ "$H" -ge 8 ] && [ "$H" -le 11 ]; } || { [ "$SLOT" = "pm" ] && [ "$H" -ge 22 ]; }; then :; else
+              echo "Outside the posting window (08:00-11:59 and 22:00-23:59 Tehran); nothing sent."; exit 0
+            fi
+          fi
+          SLUG="$(python3 scripts/books/pick.py post "$SLOT" | head -n 1)"
+          if [ -z "$SLUG" ]; then echo "::warning::No prepared book summary is waiting."; exit 0; fi
+          python3 scripts/books/publish.py "$SLUG"
+          FILE="$(git status --porcelain --untracked-files=all -- telegram | sed -n 's/^?? //p' | grep -F -- "-$SLUG.md" | head -n 1)"
+          [ -n "$FILE" ] || { echo "publish.py wrote no telegram file" >&2; exit 1; }
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "slug=$SLUG" >> "$GITHUB_OUTPUT"; echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "Book: $SLUG ($SLOT) -> $FILE"; git status --short | head -n 20
+
+      - name: Commit and push
+        if: steps.pick.outputs.file != '' && !(github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false')
+        run: |
+          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
+          git add -A -- telegram index.html data/books/state.json
+          git commit -m "Book of the day (${{ steps.pick.outputs.slot }}): ${{ steps.pick.outputs.slug }}"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 20
+          done
+          echo "Could not push the post" >&2; exit 1
+
+      - name: Send to Telegram
+        if: steps.pick.outputs.file != '' && !(github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/telegram.yml/dispatches" \
+              -f ref=main -f "inputs[file]=${{ steps.pick.outputs.file }}" && exit 0
+            sleep 15
+          done
+          echo "The post is on main but Post to Telegram could not be started: run it by hand with file=${{ steps.pick.outputs.file }}" >&2; exit 1
