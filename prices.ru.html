@@ -747,14 +747,24 @@
     var grid=document.getElementById('liveGrid'), tm=document.getElementById('liveTime');
     var fa=function(){return document.documentElement.getAttribute('data-lang')!=='en'};
     var nf=function(v,d){return Number(v).toLocaleString('en-US',{maximumFractionDigits:d||0})};
-    var daily={};
-    fetch('market/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var ir=j.iran||{};
-      ['usd_free','coin_emami','dollar','usd','coin'].forEach(function(k){if(ir[k]&&ir[k].value_toman)daily[k]=ir[k].value_toman});
-      var fx=(j.forex||{})['USD/CNY'];
-      if(ir.cny&&ir.cny.value_toman){daily.cny=ir.cny.value_toman;daily.cnyEst=false}
-      else if(fx&&fx.value&&(daily.usd_free||daily.dollar||daily.usd)){daily.cny=(daily.usd_free||daily.dollar||daily.usd)/fx.value;daily.cnyEst=true}
-      daily.at=j.fetched_utc; draw();}).catch(function(){});
-    var quotes = {};
+    var daily={}, dailyAt={}, dailyOld={};
+    /* a source that failed: its last good value from last_known, with that value's own time (PLAN-2027-Q1, task 1) */
+    fetch('market/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var ir=j.iran||{},lk=(j.last_known||{}).iran||{},gl=j.global||{},lkg=(j.last_known||{}).global||{};
+      var at=Date.parse(j.fetched_utc);
+      function take(k,e,old){if(e&&e.value_toman&&!daily[k]){daily[k]=e.value_toman;dailyAt[k]=Date.parse(old?e.as_of:(e.quoted_at||j.fetched_utc))||at;dailyOld[k]=!!old}}
+      ['usd_free','coin_emami','dollar','usd','coin','cny'].forEach(function(k){take(k,ir[k],false);take(k,lk[k],true)});
+      var fx=(j.forex||{})['USD/CNY'], d0=daily.usd_free?'usd_free':daily.dollar?'dollar':daily.usd?'usd':'';
+      if(daily.cny){daily.cnyEst=false}
+      else if(fx&&fx.value&&d0){daily.cny=daily[d0]/fx.value;daily.cnyEst=true;dailyAt.cny=dailyAt[d0];dailyOld.cny=dailyOld[d0]}
+      var yb=gl.btc||lkg.btc;
+      if(yb&&yb.value)daily.btcY={value:yb.value,time:Date.parse(gl.btc?(yb.market_time_utc||'').replace(/\+00:00$/,':00Z'):yb.as_of)||at,old:!gl.btc};
+      draw();}).catch(function(){});
+    var quotes = {}, STORE = 'ditoman-live-quotes';
+    /* the last value each browser source gave, kept on this device, shown with its own time when the source is down */
+    try { var kept = JSON.parse(localStorage.getItem(STORE) || '{}');
+      Object.keys(kept).forEach(function(k){ var q = kept[k]; if (q && q.value > 0 && q.time > 0) quotes[k] = {value: q.value, change: q.change, time: q.time, old: true}; });
+    } catch (e) {}
+    function keep() { try { localStorage.setItem(STORE, JSON.stringify(quotes)); } catch (e) {} }
     var clock = new Intl.DateTimeFormat(document.documentElement.lang || 'fa', {
       year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
     });
@@ -762,11 +772,11 @@
     function quote(key, value, change, timestamp) {
       value = Number(value);
       if (!(value > 0) || !Number.isFinite(value) || !Number.isFinite(timestamp) || timestamp <= 0 || timestamp > 8.64e15) return;
-      if (quotes[key] && quotes[key].time > timestamp) return;
+      if (quotes[key] && !quotes[key].old && quotes[key].time > timestamp) return;
       quotes[key] = {value: value, change: change == null ? null : Number(change), time: timestamp};
     }
 
-    function card(fk, ek, value, change, unit, timestamp, source) {
+    function card(fk, ek, value, change, unit, timestamp, source, old) {
       var movement = '';
       if (Number.isFinite(change)) {
         movement = '<div class="c ' + (change >= 0 ? 'up' : 'dn') + '">' +
@@ -776,30 +786,33 @@
         ' · <time datetime="' + new Date(timestamp).toISOString() + '">' + clock.format(timestamp) + '</time>' : '';
       return '<div class="lv"><div class="k"><span lang="fa">' + fk + '</span><span lang="ru">' + ek +
         '</span></div><div class="v">' + value + ' <small style="font-size:.6em;color:#b9d6d2">' +
-        (fa() ? unit[0] : unit[1]) + '</small></div>' + movement + '<small>' + source + stamp + '</small></div>';
+        (fa() ? unit[0] : unit[1]) + '</small></div>' + movement + '<small>' + source + stamp + '</small>' +
+        (old ? '<small class="lv-old" style="display:block;margin-top:4px;color:#b03021;font-weight:700"><span lang="fa">آخرین مقدار ثبت‌شده؛ منبع فعلاً پاسخ نمی‌دهد</span><span lang="ru">Last recorded value; the source is not answering now</span></small>' : '') + '</div>';
     }
 
     function draw() {
       var parts = [];
       var times = [];
-      function add(fk, ek, value, change, unit, timestamp, source) {
-        parts.push(card(fk, ek, value, change, unit, timestamp, source));
-        if (Number.isFinite(timestamp)) times.push(timestamp);
+      function add(fk, ek, value, change, unit, timestamp, source, old) {
+        parts.push(card(fk, ek, value, change, unit, timestamp, source, old));
+        if (Number.isFinite(timestamp) && !old) times.push(timestamp);
       }
-      var reported = Date.parse(daily.at);
-      var d = daily.usd_free || daily.dollar || daily.usd;
-      var coin = daily.coin_emami || daily.coin;
+      var dk = daily.usd_free ? 'usd_free' : daily.dollar ? 'dollar' : daily.usd ? 'usd' : '';
+      var d = dk && daily[dk];
+      var ck = daily.coin_emami ? 'coin_emami' : daily.coin ? 'coin' : '';
+      var coin = ck && daily[ck];
       var toman = ['تومان','toman'], million = ['میلیون تومان','M toman'], usd = ['دلار','USD'];
       var usdt = quotes.usdt, btc = quotes.btc, btcT = quotes.btcT, eth = quotes.eth, gold = quotes.gold;
-      if (usdt) add('تتر (USDT)','Tether (USDT)',nf(usdt.value),usdt.change,toman,usdt.time,'Nobitex');
-      if (d) add('دلار آزاد (گزارش روزانه)','Free-market dollar (daily)',nf(d),null,toman,reported,'Ditoman');
-      if (daily.cny) add(daily.cnyEst?'یوان چین (محاسبه از دلار)':'یوان چین (گزارش روزانه)',daily.cnyEst?'Chinese yuan (from the dollar rate)':'Chinese yuan (daily)',nf(daily.cny),null,toman,reported,'Ditoman');
-      if (btc) add('بیت‌کوین','Bitcoin',nf(btc.value),btc.change,usd,btc.time,'CoinGecko');
-      if (btcT) add('بیت‌کوین به تومان','Bitcoin in toman',nf(btcT.value/1e6,1),null,million,btcT.time,'Nobitex');
-      if (eth) add('اتریوم','Ether',nf(eth.value),eth.change,usd,eth.time,'CoinGecko');
-      if (gold) add('پکس گلد (PAXG)','PAX Gold (PAXG)',nf(gold.value),gold.change,usd,gold.time,'CoinGecko');
-      if (gold && usdt) add('طلای ۱۸ عیار (تخمینی)','18k gold per gram (est.)',nf(gold.value/31.1035*0.75*usdt.value/1e6,2),null,million,Math.min(gold.time,usdt.time),'PAXG × USDT');
-      if (coin) add('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(coin),null,million,reported,'Ditoman');
+      if (usdt) add('تتر (USDT)','Tether (USDT)',nf(usdt.value),usdt.change,toman,usdt.time,'Nobitex',usdt.old);
+      if (d) add('دلار آزاد (گزارش روزانه)','Free-market dollar (daily)',nf(d),null,toman,dailyAt[dk],'Ditoman',dailyOld[dk]);
+      if (daily.cny) add(daily.cnyEst?'یوان چین (محاسبه از دلار)':'یوان چین (گزارش روزانه)',daily.cnyEst?'Chinese yuan (from the dollar rate)':'Chinese yuan (daily)',nf(daily.cny),null,toman,dailyAt.cny,'Ditoman',dailyOld.cny);
+      if (btc && !(btc.old && daily.btcY && daily.btcY.time > btc.time)) add('بیت‌کوین','Bitcoin',nf(btc.value),btc.change,usd,btc.time,'CoinGecko',btc.old);
+      else if (daily.btcY) add('بیت‌کوین','Bitcoin',nf(daily.btcY.value),null,usd,daily.btcY.time,'Yahoo Finance',daily.btcY.old);
+      if (btcT) add('بیت‌کوین به تومان','Bitcoin in toman',nf(btcT.value/1e6,1),null,million,btcT.time,'Nobitex',btcT.old);
+      if (eth) add('اتریوم','Ether',nf(eth.value),eth.change,usd,eth.time,'CoinGecko',eth.old);
+      if (gold) add('پکس گلد (PAXG)','PAX Gold (PAXG)',nf(gold.value),gold.change,usd,gold.time,'CoinGecko',gold.old);
+      if (gold && usdt) add('طلای ۱۸ عیار (تخمینی)','18k gold per gram (est.)',nf(gold.value/31.1035*0.75*usdt.value/1e6,2),null,million,Math.min(gold.time,usdt.time),'PAXG × USDT',gold.old||usdt.old);
+      if (coin) add('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(coin),null,million,dailyAt[ck],'Ditoman',dailyOld[ck]);
       grid.innerHTML = parts.join('') || '<p class="live-note">…</p>';
       tm.textContent = times.length ? (fa()?'به‌روزرسانی: ':'Updated: ') + clock.format(Math.max.apply(null,times)) : '';
     }
@@ -812,7 +825,7 @@
           var stats = j.stats || {}, tether = stats['usdt-rls'], bitcoin = stats['btc-rls'];
           if (tether) quote('usdt',Number(tether.latest)/10,tether.dayChange,requested);
           if (bitcoin) quote('btcT',Number(bitcoin.latest)/10,null,requested);
-          draw();
+          keep(); draw();
         }).catch(function(){});
       fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold,tether&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true',{cache:'no-store'})
         .then(function(r){ if (!r.ok) throw Error(r.status); return r.json(); })
@@ -821,7 +834,7 @@
             var v = j[pair[0]];
             if (v) quote(pair[1],v.usd,v.usd_24h_change,Number(v.last_updated_at)*1000 || requested);
           });
-          draw();
+          keep(); draw();
         }).catch(function(){});
     }
     pull(); setInterval(pull,30000);
