@@ -5,7 +5,7 @@ Twitter card, icon) and structured data (JSON-LD), inside the seo:start / seo:en
 Tags already written by hand stay as they are. Running it twice changes nothing.
 It also rewrites sitemap.xml from the pages that exist, dated by their last human edit.
 """
-import datetime, html, json, pathlib, re, subprocess
+import datetime, html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ditoman.com/"
@@ -592,6 +592,7 @@ def news_sitemap(pages):
 # RSS 2.0 feeds of the latest reports, one per language in the sitemaps (11 Dec 2026)
 FEEDS = {"fa": ("feed.xml", "دیتومان — تازه‌ترین گزارش‌ها"), "en": ("feed.en.xml", "Ditoman — latest reports")}
 FEED_SIZE = 50
+FEED_BOOKS = 12   # newest book summaries added to each feed
 
 
 def rss_date(iso):
@@ -602,9 +603,13 @@ def rss_date(iso):
 
 def feeds():
     x = lambda v: html.escape(v or "", quote=False)
+    # the twelve newest book summaries go in too, next to the latest reports (16 Dec 2026; scripts/books/common.recent)
+    sys.path.insert(0, str(ROOT / "scripts" / "books"))
+    import common as books_common
+    new_books = {b["slug"] + ".html" for b in books_common.recent(FEED_BOOKS)}
     for lang, (fname, ftitle) in FEEDS.items():
-        items = []
-        for base in STORIES | {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"}:
+        items, book_items = [], []
+        for base in STORIES | {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"} | new_books:
             name = base if lang == "fa" else base[:-5] + "." + lang + ".html"
             path = ROOT / name
             if not path.exists():
@@ -618,17 +623,18 @@ def feeds():
             title = clean(find(r"<title>(.*?)</title>", text))
             desc = find(r'<meta\s+name="description"\s+content="(.*?)"', text)
             image = find(r'property="og:image"\s+content="(.*?)"', text)
-            items.append((published, name, title, desc, image))
+            (book_items if base in new_books else items).append((published, name, title, desc, image))
         items.sort(reverse=True)
+        items = sorted(items[:FEED_SIZE] + book_items, reverse=True)
         rows = []
-        for published, name, title, desc, image in items[:FEED_SIZE]:
+        for published, name, title, desc, image in items:
             enc = ""
             if image.startswith(BASE):
                 f = ROOT / image[len(BASE):]
                 if f.is_file():
                     mime = "image/jpeg" if f.suffix in (".jpg", ".jpeg") else "image/png" if f.suffix == ".png" else "image/webp"
                     enc = f'<enclosure url="{x(image)}" length="{f.stat().st_size}" type="{mime}" />'
-            desk = DESK_OF.get(base_of(name))
+            desk = DESK_OF.get(base_of(name)) or (("خلاصه کتاب", "Book summary") if base_of(name) in new_books else None)
             cat = f"<category>{x(desk[0] if lang == 'fa' else desk[1])}</category>" if desk else ""
             rows.append(f"  <item><title>{x(html.unescape(title))}</title><link>{BASE}{name}</link>"
                         f"<guid isPermaLink=\"true\">{BASE}{name}</guid><pubDate>{rss_date(published)}</pubDate>"

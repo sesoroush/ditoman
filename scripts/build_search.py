@@ -8,7 +8,9 @@ of truth for stories); other pages are grouped by type.
 
 Run from the repo root: python3 scripts/build_search.py
 """
+import datetime
 import html
+import sys
 import json
 import re
 from html.parser import HTMLParser
@@ -137,6 +139,18 @@ def update_report_archive(entries):
         entry for entry in entries
         if entry["k"] == "story" and not re.fullmatch(r"book(?:s|-.*)\.html", entry["u"])
     ]
+    # standalone reports (data/series/standalone/<slug>) that are not story cards on the classic homepage were missing
+    # from this list (16 Dec 2026): they go in by the time they reached main, among the stories
+    listed = {entry["u"] for entry in reports}
+    standalone = {p.name + ".html" for p in (ROOT / "data" / "series" / "standalone").glob("*") if p.is_dir()}
+    extra = [entry for entry in entries if entry["u"] in standalone and entry["u"] not in listed and entry["k"] == "page"]
+    if extra:
+        import build_front
+        when = lambda entry: (build_front.published_at(entry["u"]) or datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)).isoformat()
+        for entry in sorted(extra, key=when, reverse=True):
+            at = when(entry)
+            i = next((k for k, r in enumerate(reports) if when(r) < at), len(reports))
+            reports.insert(i, entry)
     editorial_sizes = (400, 800, 1600)
     covered_reports = [
         path.parent.name for path in sorted((ROOT / "editorial").glob("*/16x9-800.webp"))
@@ -179,6 +193,20 @@ def update_report_archive(entries):
                 f'<details><summary>{name("گزارش‌های بیشتر", "More reports")}</summary>'
                 f'<ul>\n            {more_links}\n          </ul></details>'
             )
+        sys.path.insert(0, str(ROOT / "scripts" / "books"))
+        import common as books_common   # the twelve newest book summaries (scripts/books/common.recent_html)
+        library = "\n".join(
+            f'          <li><a href="{href(b["slug"])}" dir="auto">{html.escape(b["en"] if english else b["fa"], quote=False)}</a></li>'
+            for b in books_common.recent(12) if (ROOT / f'{b["slug"]}.html').is_file())
+        library_section = ""
+        if library:
+            library_section = f"""
+        <h2 id="report-library-title">{name("کتابخانه", "Library")}</h2>
+        <p>{name("خلاصه کتاب‌های تازه‌ی دیتومان", "New Ditoman book summaries")}</p>
+        <ul aria-labelledby="report-library-title">
+{library}
+        </ul>
+        <p><a href="{href("books")}">{name("همه‌ی کتاب‌ها", "The whole library")}</a></p>"""
         section = f"""    {ARCHIVE_START}
     <section class="block" id="reports" aria-labelledby="report-archive-title">
       <div class="wrap">
@@ -189,7 +217,7 @@ def update_report_archive(entries):
         <ul>
           {visible_links}
         </ul>
-        {older}
+        {older}{library_section}
       </div>
     </section>
     <script type="application/json" id="post-editorial-images">{cover_catalog}</script>

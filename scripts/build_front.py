@@ -567,7 +567,15 @@ def learn_library(items):
         {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
         {box(book, "کتاب امروز", "Book of the day", "books.html", "همه‌ی کتاب‌ها", "The whole library")}
       </div>
+      {recent_books()}
     </section>"""
+
+
+def recent_books():
+    """Plain links to the twelve newest book summaries, under «کتاب امروز» (scripts/books/common.recent_html)."""
+    sys.path.insert(0, str(ROOT / "scripts" / "books"))
+    import common as books_common
+    return books_common.recent_html(12, tag="h3")
 
 
 ICONS = {

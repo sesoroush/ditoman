@@ -112,3 +112,35 @@ def register(slug, refresh=True):
 def tehran_now():
     import datetime
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3, minutes=30)))
+
+
+# ---------- "new book summaries": a plain list of links to the newest summaries (16 Dec 2026) ----------
+# Shown under «کتاب امروز» on the homepage (scripts/build_front.py), at the top of books.html and learn.html
+# (scripts/books/library.py) and as «کتابخانه» on posts.html (scripts/build_search.py), so the newest summaries have
+# plain HTML links on the pages search engines read first. Order: prepared date, then catalog number (newest first).
+RECENT_CSS = ("<style>.bk-new{margin:18px 0 0;padding-top:12px;border-top:1px solid #e2d5c5}"
+              ".bk-new .bk-new-h{display:block;margin:0 0 6px;font-size:1rem;font-weight:700;line-height:1.5;color:inherit}"
+              ".bk-new ol{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:28px}"
+              ".bk-new li{break-inside:avoid;margin:0;padding:6px 0;border-bottom:1px solid #e2d5c5;font-size:.95rem;line-height:1.6}"
+              ".bk-new li a{color:#192B78;text-decoration:none}.bk-new li a:hover{text-decoration:underline}</style>")
+
+
+def recent(n=12):
+    """The n newest prepared summaries whose page exists, as catalog entries."""
+    state = load(STATE, {})
+    books = [b for b in catalog()["books"] if state.get(b["slug"], {}).get("prepared") and (ROOT / f"{b['slug']}.html").exists()]
+    books.sort(key=lambda b: (state[b["slug"]]["prepared"], b.get("n", 0)), reverse=True)
+    return books[:n]
+
+
+def recent_html(n=12, tag="h3", wrap=None, css=True):
+    """Bilingual list (i-fa / i-en spans, as on the rest of the site); the English twin pages get their links from make_en."""
+    import html
+    e = lambda s: html.escape(str(s), quote=False)
+    two = lambda fa, en: f'<span class="i-fa" lang="fa">{e(fa)}</span><span class="i-en" lang="en">{e(en)}</span>'
+    rows = "".join(f'<li><a href="{b["slug"]}.html">{two(b["fa"], b["en"])}</a></li>' for b in recent(n))
+    body = (f'<nav class="bk-new" aria-label="New book summaries"><{tag} class="bk-new-h">{two("خلاصه کتاب‌های تازه", "New book summaries")}</{tag}>'
+            f"<ol>{rows}</ol></nav>")
+    if wrap:
+        body = f'<div class="{wrap}">{body}</div>'
+    return (RECENT_CSS if css else "") + body

@@ -7,7 +7,7 @@ books in the catalog (a card links to its summary once the page exists). Run fro
 import html, re, sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from common import ROOT, STATE, catalog, fa_num, load  # noqa: E402
+from common import ROOT, STATE, catalog, fa_num, load, recent_html  # noqa: E402
 
 # summaries published before the 100-book list (not part of it)
 LEGACY = [
@@ -143,8 +143,38 @@ def refresh():
     s = put(s, "books-table-en", table(cat, state, True), table_first(True))
     s = re.sub(r'<div class="stat"><b lang="fa">[^<]*</b><b lang="en">[^<]*</b><span lang="fa">کتاب در کتابخانه</span>',
                f'<div class="stat"><b lang="fa">{fa_num(n)}</b><b lang="en">{n}</b><span lang="fa">کتاب در کتابخانه</span>', s, count=1)
+    # the twelve newest summaries as plain links at the top of the page (common.recent_html), right under the hero
+    top = '<section class="section"><div class="container">\n<div class="language-toggle">'
+    if "<!-- books-new:start -->" not in s:
+        s = s.replace(top, "\n" + top, 1)   # first run: the block gets a line of its own
+
+    def books_top(t):
+        i = t.index(top) - 1
+        return i, i
+    s = put(s, "books-new", f'<section class="bk-new-sec"><div class="container">{recent_html(12, tag="h2")}</div></section>', books_top)
     p.write_text(s, encoding="utf-8")
+    learn_new()
     print(f"library: {n} books, {k} fields, {len(ready)} summaries ready")
+
+
+def learn_new():
+    """The same list at the top of learn.html, after the hero (learn.en.html is made from it by build_en_pages.py)."""
+    p = ROOT / "learn.html"
+    if not p.exists():
+        return
+    s = p.read_text(encoding="utf-8")
+
+    def first(t):
+        i = t.index("</section>", t.index('<section class="page-hero">')) + len("</section>")
+        return i, i
+    body = f'<section class="bk-new-sec" style="padding:0 0 26px"><div class="wrap">{recent_html(12, tag="h2")}</div></section>'
+    if "<!-- books-new:start -->" not in s:
+        i = first(s)[0]
+        s = s[:i] + "\n\n" + s[i:]   # first run: the block gets a line of its own
+        first = lambda t: (t.index("</section>", t.index('<section class="page-hero">')) + len("</section>") + 1,) * 2
+    t = put(s, "books-new", body, first)
+    if t != s:
+        p.write_text(t, encoding="utf-8")
 
 
 if __name__ == "__main__":
