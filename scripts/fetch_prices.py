@@ -189,6 +189,38 @@ for name, url in [("dexscreener", f"https://api.dexscreener.com/latest/dex/token
         tmn[name] = f"error {repr(e)[:120]}"
 result["tmn"] = tmn
 
+# A source that failed this time: keep its last good value, with that value's own time, under "last_known"
+# (PLAN-2027-Q1, task 1). The main sections stay exactly as fetched, so the daily report and Telegram never
+# take an old number for a new one; only prices.html reads last_known, and shows its date. Kept for 30 days.
+def carried(previous):
+    keep = {}
+    if not isinstance(previous, dict):
+        return keep
+    limit = now - datetime.timedelta(days=30)
+    old_known = previous.get("last_known") or {}
+    for sec in ("global", "forex", "iran"):
+        for k, entry in list((old_known.get(sec) or {}).items()) + list((previous.get(sec) or {}).items()):
+            if k in result[sec] or not isinstance(entry, dict):
+                continue
+            entry = dict(entry)
+            as_of = entry.get("as_of") or entry.get("quoted_at") or entry.get("market_time_utc") or previous.get("fetched_utc")
+            try:
+                when = datetime.datetime.fromisoformat(str(as_of).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if when.tzinfo is None or when < limit:
+                continue
+            entry["as_of"] = when.isoformat()
+            keep.setdefault(sec, {})[k] = entry   # the main section wins over an older last_known copy
+    return keep
+
+try:
+    _known = carried(json.loads(OUT.read_text(encoding="utf-8")))
+except (OSError, ValueError):
+    _known = {}
+if _known:
+    result["last_known"] = _known
+
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -560,9 +560,14 @@ PRICES_JS = r"""
 
     // tiles: the headline number of each category that has a verified source, with its date
     fetch("market/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
-      var u = (j.iran || {}).usd, b = (j.global || {}).btc, t = j.fetched_utc ? jtxt(j.fetched_utc) : ["", ""];
-      if (u && u.value_toman) put("tv-gold", "دلار آزاد " + nf(u.value_toman) + " تومان · " + t[0], "US dollar " + nf(u.value_toman) + " toman · " + t[1]);
-      if (b && b.value) put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t[0], "Bitcoin $" + nf(b.value) + " · " + t[1]);
+      // a source that failed: the last good value from last_known, with its own date (PLAN-2027-Q1, task 1)
+      var lk = j.last_known || {}, ui = (j.iran || {}).usd, bi = (j.global || {}).btc;
+      var u = ui || (lk.iran || {}).usd, b = bi || (lk.global || {}).btc;
+      var tz = function (iso) { var d = new Date(Date.parse(iso) + 12600000); return isNaN(d) ? "" : d.toISOString(); };   // the Tehran calendar day
+      var when = function (e, cur, own) { var iso = cur ? (e[own] || j.fetched_utc) : e.as_of; return iso && tz(iso) ? jtxt(tz(iso)) : ["", ""]; };
+      var tag = function (cur) { return cur ? ["", ""] : [" (آخرین مقدار ثبت‌شده)", " (last recorded value)"]; };
+      if (u && u.value_toman) { var t = when(u, ui, "quoted_at"), g = tag(ui); put("tv-gold", "دلار آزاد " + nf(u.value_toman) + " تومان · " + t[0] + g[0], "US dollar " + nf(u.value_toman) + " toman · " + t[1] + g[1]); }
+      if (b && b.value) { var t2 = when(b, bi, "market_time_utc"), g2 = tag(bi); put("tv-crypto", "بیت‌کوین " + nf(b.value) + " دلار · " + t2[0] + g2[0], "Bitcoin $" + nf(b.value) + " · " + t2[1] + g2[1]); }
     }).catch(function () {});
     put("tv-calc", "قیمت در تاریخ خرید", "Price on your purchase date");
     put("tv-car", "اخبار، قوانین و قیمت‌های خودرو", "Car news, rules and prices");
