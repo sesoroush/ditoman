@@ -282,7 +282,9 @@ def main():
             t0 = time.monotonic()
             rows = sample(n, a.debug)
             for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                line = json.dumps(r, ensure_ascii=False)
+                f.write(line + "\n")
+                print("ROW " + line)  # also in the job log: artifacts are not reachable from the Claude session
             f.flush()
             print(rows[0]["at"], " ".join(f"{r['source']}:{'ok' if r['ok'] else 'X'}" for r in rows), flush=True)
             n += 1
