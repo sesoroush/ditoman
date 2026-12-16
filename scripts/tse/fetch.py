@@ -89,3 +89,35 @@ def card(x):
 
 (OUT / "stocks.json").write_text(json.dumps({"date_hint": "see marketwatch", "count": len(ranked), "companies": ranked}, ensure_ascii=False, indent=0), encoding="utf-8")
 print("companies", len(ranked))
+
+
+# When this data was fetched and which trading session it belongs to (PLAN-2027-Q1, task 1).
+# bourse.html shows the two separately. The market watch rows carry no session date, so the date is read from
+# TSETMC's market overview. If TSETMC does not give it, session_date stays null and the page says the date is not
+# in the data: no date is ever guessed from the clock.
+def session_date():
+    for url in ("https://cdn.tsetmc.com/api/MarketData/GetMarketOverview/1", "https://cdn.tsetmc.com/api/MarketData/GetMarketOverview/2"):
+        try:
+            ov = json.loads(get(url, tries=2, timeout=30)).get("marketOverview") or {}
+        except Exception as e:  # noqa
+            print("overview fail", url[-1], str(e)[:80])
+            continue
+        for key in ("marketActivityDEven", "lastDataDEven"):
+            v = str(ov.get(key) or "")
+            if len(v) == 8 and v.isdigit() and v.startswith("20"):
+                return f"{v[:4]}-{v[4:6]}-{v[6:]}", f"TSETMC GetMarketOverview/{url[-1]} {key}"
+        print("overview keys", sorted(ov)[:30])
+    days = sorted({str(r.get("dEven")) for r in rows if str(r.get("dEven") or "").isdigit() and len(str(r.get("dEven"))) == 8})
+    if days:
+        v = days[-1]
+        return f"{v[:4]}-{v[4:6]}-{v[6:]}", "TSETMC market watch dEven"
+    return None, None
+
+
+if rows:
+    import datetime as _dt
+    day, src = session_date()
+    meta = {"fetched_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"), "rows": len(rows),
+            "session_date": day, "session_source": src}
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("meta", meta)

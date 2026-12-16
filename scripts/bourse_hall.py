@@ -35,17 +35,75 @@ def g2j(gy, gm, gd):
     return jy, 7 + (days - 186) // 30, 1 + (days - 186) % 30
 
 
-def fetched():
-    """When the TSETMC file was last fetched, Tehran time (git history; the file itself carries no date)."""
+TEHRAN = timezone(timedelta(hours=3, minutes=30))   # Iran has kept standard time all year since 2022
+CLOSE = (12, 30)        # the continuous session ends 12:30 Tehran time; a day counts as a session only after that
+TRADING = {5, 6, 0, 1, 2}   # Saturday to Wednesday (Python weekday numbers)
+LATE_AFTER = 1          # PLAN-2027-Q1 task 1: "delayed" when the data is more than one trading day old
+
+
+def meta():
+    """data/iran/tse/meta.json, written by scripts/tse/fetch.py: fetch time and trading session date (or null)."""
     try:
-        iso = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "data/iran/tse/marketwatch.json"], cwd=ROOT,
-                             capture_output=True, text=True, timeout=20).stdout.strip()
-        dt = datetime.fromisoformat(iso)
+        return json.loads((TSE / "meta.json").read_text(encoding="utf-8"))
     except Exception:
-        dt = datetime.now(timezone.utc)
-    dt = dt.astimezone(timezone(timedelta(hours=3, minutes=30)))
-    y, m, d = g2j(dt.year, dt.month, dt.day)
-    return (f"{d} {MONTHS[m - 1]} {y}، ساعت {dt:%H:%M}".translate(FA_D), f"{d} {MONTHS_EN[m - 1]} {y}, {dt:%H:%M} Tehran time")
+        return {}
+
+
+def fetched_at():
+    """When the TSETMC file was fetched: meta.json, else the last commit that touched it (needs full git history)."""
+    iso = meta().get("fetched_utc")
+    if not iso:
+        try:
+            iso = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "data/iran/tse/marketwatch.json"], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=20).stdout.strip()
+        except Exception:
+            iso = ""
+    try:
+        return datetime.fromisoformat(iso).astimezone(TEHRAN)
+    except ValueError:
+        return None
+
+
+def jdate(gy, gm, gd):
+    y, m, d = g2j(gy, gm, gd)
+    return f"{d} {MONTHS[m - 1]} {y}".translate(FA_D), f"{d} {MONTHS_EN[m - 1]} {y}"
+
+
+def sessions_after(day, now):
+    """Trading sessions completed after `day` (a date) up to `now` (Tehran time). Official holidays are not known
+    here, so they count as sessions: during a holiday the label can appear a day early, never late."""
+    n, d = 0, day + timedelta(days=1)
+    while d <= now.date():
+        if d.weekday() in TRADING and (d < now.date() or (now.hour, now.minute) >= CLOSE):
+            n += 1
+        d += timedelta(days=1)
+    return n
+
+
+def stamp():
+    """Session date, fetch time and the delay flag, both languages; the page script recomputes the flag on view."""
+    at, m = fetched_at(), meta()
+    session = None
+    if m.get("session_date"):
+        try:
+            session = datetime.strptime(m["session_date"], "%Y-%m-%d").date()
+        except ValueError:
+            session = None
+    if session:
+        s_fa, s_en = jdate(session.year, session.month, session.day)
+        s_fa, s_en = f"آخرین جلسه‌ی معاملاتی: {s_fa}", f"Last trading session: {s_en}"
+    else:
+        s_fa, s_en = "تاریخ جلسه‌ی معاملاتی در این دریافت ثبت نشده است", "Trading session date not recorded in this fetch"
+    if at:
+        f_fa, f_en = jdate(at.year, at.month, at.day)
+        f_fa = f"دریافت داده از سامانه‌ی معاملات (TSETMC): {f_fa}، ساعت {at:%H:%M}".translate(FA_D)
+        f_en = f"TSETMC data fetched: {f_en}, {at:%H:%M} Tehran time"
+    else:
+        f_fa, f_en = "زمان دریافت داده معلوم نیست", "Fetch time unknown"
+    ref = session or (at.date() if at else None)
+    late = ref is None or sessions_after(ref, datetime.now(TEHRAN)) > LATE_AFTER
+    return {"session": s_fa, "session_en": s_en, "fetched": f_fa, "fetched_en": f_en, "late": late,
+            "ref": ref.isoformat() if ref else "", "at": at.isoformat() if at else ""}
 
 
 def company_pages():
@@ -83,6 +141,16 @@ def data():
     return cos
 
 
+def stamp_html(t, count):
+    """The date line under the search: session date, fetch time, company count and the delayed flag."""
+    st = stamp()
+    return (f'<p class="bh-stamp" id="bh-stamp" data-ref="{st["ref"]}" data-late-after="{LATE_AFTER}">'
+            f'<span class="bh-sd">{t(st["session"], st["session_en"])}</span> <span class="bh-sep" aria-hidden="true">·</span> '
+            f'<span class="bh-fd">{t(st["fetched"], st["fetched_en"])}</span> <span class="bh-sep" aria-hidden="true">·</span> '
+            f'<span>{t(f"{count:,} شرکت در جست‌وجو".translate(FA_D), f"{count:,} companies in the search")}</span>'
+            f'<b class="bh-late" id="bh-late"{"" if st["late"] else " hidden"}>{t("با تأخیر", "Delayed")}</b></p>')
+
+
 def body(t, esc):
     """The page body; t(fa, en) and esc come from build_front so both languages share one page."""
     cos = data()
@@ -97,7 +165,7 @@ def body(t, esc):
     total = sum(c["value"] for c in traded)
     mcap = sum(c["mcap"] for c in cos)
     top10 = sum(c["mcap"] for c in cos[:10]) / mcap * 100 if mcap else 0
-    when_fa, when_en = fetched()
+    st = stamp()
 
     def num(v, d=0):
         s = f"{v:,.{d}f}"
@@ -141,8 +209,7 @@ def body(t, esc):
           <div class="bh-res" id="bh-res" role="listbox" hidden></div>
         </div>
       </div>
-      <p class="bh-stamp">{t(f"آخرین دریافت داده از سامانه‌ی معاملات (TSETMC): {when_fa} · {num(len(cos))} شرکت در جست‌وجو",
-                             f"Last TSETMC data fetch: {when_en} · {len(cos):,} companies in the search")}</p>
+      {stamp_html(t, len(cos))}
 
       <div class="bh-intro">
         <h2>{t("بورس ایران در یک نگاه", "Iran's stock market at a glance")}</h2>
@@ -198,6 +265,14 @@ def body(t, esc):
     </section>
     <script>
 {{
+/* delayed flag, recomputed on view: the page is rebuilt only now and then (PLAN-2027-Q1, task 1) */
+const st=document.getElementById("bh-stamp"),late=document.getElementById("bh-late");
+if(st&&late){{const ref=st.getAttribute("data-ref"),lim=+st.getAttribute("data-late-after")||1;let n=Infinity;
+ if(ref){{const tn=new Date(Date.now()+12600000),today=Date.UTC(tn.getUTCFullYear(),tn.getUTCMonth(),tn.getUTCDate()),
+  closed=tn.getUTCHours()*60+tn.getUTCMinutes()>=750;n=0;
+  for(let d=Date.parse(ref+"T00:00:00Z")+864e5;d<=today;d+=864e5){{const w=new Date(d).getUTCDay();
+   if(w!==4&&w!==5&&(d<today||closed))n++;}}}}
+ late.hidden=!(n>lim);}}
 const CO={index_json};
 const EN=document.documentElement.getAttribute("data-lang")==="en";
 const q=document.getElementById("bh-in"),box=document.getElementById("bh-res");
@@ -248,7 +323,11 @@ CSS = """
 .bh-ri b{font-weight:900} .bh-ri mark{background:#FFE98A;color:inherit;border-radius:2px}
 .bh-ri em{font-style:normal;font-size:.68rem;border:1px solid #cdbfae;border-radius:4px;padding:0 5px;margin-inline-start:6px;color:#5C5248}
 .bh-ri .nm{font-size:.78rem;color:#5C5248} .bh-ri .px{text-align:end;font-weight:700;font-size:.85rem} .bh-ri .c{text-align:end;font-size:.78rem}
-.bh-stamp{display:inline-block;margin:10px 0 0;font-size:.76rem;color:#5C5248;background:#FBF6EF;border:1px solid #E2D5C5;border-radius:999px;padding:5px 11px}
+.bh-stamp{display:inline-block;margin:10px 0 0;font-size:.76rem;line-height:1.9;color:#5C5248;background:#FBF6EF;border:1px solid #E2D5C5;border-radius:999px;padding:5px 11px}
+.bh-stamp .bh-sd{font-weight:800;color:#090909}
+.bh-late{display:inline-block;margin-inline-start:6px;background:#090909;color:#FFD000;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:900}
+.bh-late[hidden]{display:none}
+@media (max-width:600px){.bh-stamp{border-radius:12px}.bh-stamp .bh-sep{display:none}.bh-stamp>span{display:block}}
 .bh-intro{margin-top:16px;background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:16px 18px}
 .bh-intro h2,.bh-sec>h2{margin:0 0 8px;font-size:1.25rem;font-weight:900}
 .bh-intro p{margin:0 0 10px;line-height:1.95;max-width:820px}
