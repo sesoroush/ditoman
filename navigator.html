@@ -286,9 +286,8 @@ body[data-lang="en"] .nv-step ul { line-height: 1.65; }
         <a href="#entry"><span class="i-fa" lang="fa">۲ · ورود</span><span class="i-en" lang="en">2 · Entry</span></a>
         <a class="soon" href="#outline"><span class="i-fa" lang="fa">۳ تا ۱۲ · به‌زودی</span><span class="i-en" lang="en">3 to 12 · coming</span></a>
       </div>
-    </section>
-    <!-- secidx:start -->
-    <nav class="sidx" aria-label="بخش‌های این صفحه"><span class="sidx-t"><span class="i-fa" lang="fa">بخش‌های این صفحه</span><span class="i-en" lang="en">On this page</span></span><div class="sidx-row"><a href="#map"><span class="i-fa" lang="fa">نقشه‌ی کلی: سه خط، یک مسیر</span><span class="i-en" lang="en">The map: three lines, one route</span></a><a href="#the-six-branches-up-close"><span class="i-fa" lang="fa">شش شاخه، از نزدیک</span><span class="i-en" lang="en">The six branches, up close</span></a><a href="#entry"><span class="i-fa" lang="fa">ورود: هفت ایستگاه خط اول</span><span class="i-en" lang="en">Entry: the seven stations of line one</span></a><a href="#outline"><span class="i-fa" lang="fa">دوازده فصل راهنمای مجوزها</span><span class="i-en" lang="en">The twelve chapters of the Licence Guide</span></a><a href="#sources"><span class="i-fa" lang="fa">منابع این دو فصل</span><span class="i-en" lang="en">Sources for these two chapters</span></a></div></nav>
+    </section><!-- secidx:start -->
+    <nav class="sidx" aria-label="بخش‌های این صفحه"><span class="sidx-t"><span class="i-fa" lang="fa">بخش‌های این صفحه</span><span class="i-en" lang="en">On this page</span></span><div class="sidx-row"><a href="#map"><span class="sidx-l"><span class="i-fa" lang="fa">نقشه‌ی کلی: سه خط، یک مسیر</span><span class="i-en" lang="en">The map: three lines, one route</span></span><span class="sidx-s"><span class="i-fa" lang="fa">نقشه</span><span class="i-en" lang="en">Map</span></span></a><a href="#the-six-branches-up-close"><span class="sidx-l"><span class="i-fa" lang="fa">شش شاخه، از نزدیک</span><span class="i-en" lang="en">The six branches, up close</span></span><span class="sidx-s"><span class="i-fa" lang="fa">شش شاخه</span><span class="i-en" lang="en">Branches</span></span></a><a href="#entry"><span class="sidx-l"><span class="i-fa" lang="fa">ورود: هفت ایستگاه خط اول</span><span class="i-en" lang="en">Entry: the seven stations of line one</span></span><span class="sidx-s"><span class="i-fa" lang="fa">ورود</span><span class="i-en" lang="en">Entry</span></span></a><a href="#outline"><span class="sidx-l"><span class="i-fa" lang="fa">دوازده فصل راهنمای مجوزها</span><span class="i-en" lang="en">The twelve chapters of the Licence Guide</span></span><span class="sidx-s"><span class="i-fa" lang="fa">دوازده فصل</span><span class="i-en" lang="en">Chapters</span></span></a><a href="#sources"><span class="sidx-l"><span class="i-fa" lang="fa">منابع این دو فصل</span><span class="i-en" lang="en">Sources for these two chapters</span></span><span class="sidx-s"><span class="i-fa" lang="fa">منابع</span><span class="i-en" lang="en">Sources</span></span></a></div></nav>
     <style>
 .sidx { position: sticky; top: 0; z-index: 30; margin: 18px 0 8px; border: 1px solid #c9b9a6; border-radius: 14px; background: #fffaf3; color: #192b26;
   display: flex; align-items: center; gap: 4px; padding: 6px; box-shadow: 0 6px 16px -14px rgba(9, 9, 9, 0.5); }
@@ -300,10 +299,12 @@ body[data-lang="en"] .nv-step ul { line-height: 1.65; }
 .sidx-row a:hover, .sidx-row a[aria-current="true"] { background: #e8eee6; }
 .sidx-row a[aria-current="true"] { font-weight: 800; }
 .sidx :is(a):focus-visible { outline: 2px solid #366d5b; outline-offset: -2px; }
+.sidx-row .sidx-s { display: none; }
 @media (max-width: 600px) {
   .sidx { margin-inline: -4px; padding: 4px; border-radius: 12px; }
   .sidx-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
   .sidx-row a { padding: .45rem .65rem; font-size: .88rem; }
+  .sidx-row .sidx-l { display: none; } .sidx-row .sidx-s { display: inline; }   /* a short label on phones (one or two words) */
 }
 </style>
     <script>
@@ -311,13 +312,28 @@ body[data-lang="en"] .nv-step ul { line-height: 1.65; }
 function init() {   /* the headings come after this script, so it starts once the page is read */
   var box = document.querySelector(".sidx"); if (!box) return;
   var row = box.querySelector(".sidx-row"), links = [].slice.call(row.querySelectorAll("a"));
-  var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function shown(el) { return el && el.getClientRects().length > 0; }
+  /* a page that keeps its Persian and English text in two blocks: the link goes to the heading that is shown */
+  function target(a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1)), en = a.getAttribute("data-en");
+    if (en && !shown(el)) { var alt = document.getElementById(en); if (shown(alt)) return alt; }
+    return el;
+  }
+  var all = [];
+  links.forEach(function (a) { all.push(document.getElementById(a.getAttribute("href").slice(1))); if (a.getAttribute("data-en")) all.push(document.getElementById(a.getAttribute("data-en"))); });
+  links.forEach(function (a) {
+    if (!a.getAttribute("data-en")) return;
+    a.addEventListener("click", function (ev) {
+      var el = target(a); if (!el || el.id === a.getAttribute("href").slice(1)) return;
+      ev.preventDefault(); el.scrollIntoView({ block: "start" }); history.replaceState(null, "", "#" + el.id);
+    });
+  });
   /* a jump lands just under the box (the page's own scroll margins were set for the header, which does not stay) */
-  function pad() { var m = (box.offsetHeight + 16) + "px"; targets.forEach(function (el) { if (el) el.style.scrollMarginTop = m; }); }
+  function pad() { var m = (box.offsetHeight + 16) + "px"; all.forEach(function (el) { if (el) el.style.scrollMarginTop = m; }); }
   pad(); if (window.ResizeObserver) new ResizeObserver(pad).observe(box);
   function mark() {
     var line = box.getBoundingClientRect().bottom + 48, cur = -1;
-    targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) { var el = target(a); if (shown(el) && el.getBoundingClientRect().top <= line) cur = i; });
     links.forEach(function (a, i) {
       var on = i === cur;
       if (on !== (a.getAttribute("aria-current") === "true")) {
