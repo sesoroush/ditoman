@@ -216,8 +216,21 @@ def main():
                 p.write_text(t2, encoding="utf-8")
 
 
+def drop_noindex_hreflang():
+    """Editions that are noindex (hl.INDEXED) carry no hreflang, also the ones left as they were above."""
+    n = 0
+    for p in ROOT.glob("*.html"):
+        b = hl.base_of(p.name)
+        lang = p.name[len(b) + 1:-5] or "fa"
+        if not hl.indexable(b, lang) and hl.HSTART in (t := p.read_text(encoding="utf-8")):
+            p.write_text(hl.put(t, p.name), encoding="utf-8")
+            n += 1
+    return n
+
+
 if __name__ == "__main__":
     main()
+    print(f"hreflang removed from {drop_noindex_hreflang()} noindex pages")
     # the language builders have read every page with its old header; now the Persian and English pages get
     # navigation v2 (owner's decision, 11 Dec 2026: the other languages keep their header for now)
     print(f"navigation v2 on {NAV2.run()} Persian and English pages")

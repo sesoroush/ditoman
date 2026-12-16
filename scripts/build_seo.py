@@ -534,13 +534,14 @@ def process(path):
 
 
 # Languages offered to search engines in the sitemaps. The site's first market is Persian and English (Dec 2026):
-# a young domain gets little crawl attention, so the other editions stay online and keep their hreflang links,
+# a young domain gets little crawl attention, so the other editions stay online (without hreflang, see i18n/hl.py),
 # but are left out of sitemap.xml and news-sitemap.xml until they are expanded. Add a code here to list them again.
+# Their homepages (index.<lang>.html) are indexable and are listed.
 SITEMAP_LANGS = {"fa", "en"}
 
 
 def sitemap(pages):
-    pages = [p for p in pages if page_lang(p.name) in SITEMAP_LANGS]
+    pages = [p for p in pages if page_lang(p.name) in SITEMAP_LANGS or base_of(p.name) == "index.html"]
     today = datetime.date.today().isoformat()
     from build_markets_atlas import INDEX, SOURCE, markets_by_route
     atlas_files = {f"{slug}.html" for slug in (INDEX, *markets_by_route())} if SOURCE.is_file() else set()

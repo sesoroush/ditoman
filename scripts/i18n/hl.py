@@ -4,6 +4,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 BASE = "https://ditoman.com/"
 HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
+# Only editions that search engines may index take part in hreflang (build_seo.SITEMAP_LANGS); the other
+# editions are noindex except their homepage, so hreflang never points at (or comes from) a noindex page.
+INDEXED = {"fa", "en"}
 ORDER = ["fa", "en", "ar", "zh", "tr", "ru", "pt", "es", "fr", "de"]
 
 
@@ -20,15 +23,23 @@ def url(base, lang):
     return BASE + base + "." + lang + ".html"
 
 
+def indexable(base, lang):
+    return lang in INDEXED or base == "index"
+
+
 def block(name):
     b = base_of(name)
-    langs = [l for l in ORDER if (ROOT / (b + ".html" if l == "fa" else f"{b}.{l}.html")).exists() or l in ("fa",)]
+    langs = [l for l in ORDER if indexable(b, l) and (ROOT / (b + ".html" if l == "fa" else f"{b}.{l}.html")).exists() or l in ("fa",)]
     rows = [f'  <link rel="alternate" hreflang="{l}" href="{url(b, l)}" />' for l in langs]
     rows.append(f'  <link rel="alternate" hreflang="x-default" href="{url(b, "fa")}" />')
     return HSTART + "\n" + "\n".join(rows) + "\n  " + HEND
 
 
 def put(src, name):
+    b = base_of(name)
+    lang = name[len(b) + 1:-5] or "fa"
+    if not indexable(b, lang):   # a noindex edition carries no hreflang block
+        return re.sub(r"[ \t]*" + re.escape(HSTART) + r".*?" + re.escape(HEND) + r"\n?", "", src, flags=re.S)
     bl = block(name)
     if HSTART in src:
         return re.sub(re.escape(HSTART) + r".*?" + re.escape(HEND), lambda m: bl, src, flags=re.S)
