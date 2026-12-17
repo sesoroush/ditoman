@@ -24,6 +24,37 @@ on:
   push:
     branches: [main, "claude/*pages*"]
   workflow_dispatch:
+  # Commits pushed by workflows with the default token start no push workflow (GitHub's own Pages build is the only
+  # exception). So this workflow also runs when any workflow that pushes to main finishes; the decide job then
+  # compares main with the last published commit, so a run that pushed nothing publishes nothing.
+  workflow_run:
+    types: [completed]
+    branches: [main]
+    workflows:
+      - "Art images (licensed)"
+      - "Fetch book jackets"
+      - "Book jacket candidates"
+      - "Book of the day"
+      - "Tehran exchange midday summary"
+      - "Daily market report"
+      - "TMN status check"
+      - "Fetch brand images"
+      - "Search Console data"
+      - "Backfill price history"
+      - "Home page"
+      - "Fetch IMI-100 ranking"
+      - "Logo finder"
+      - "Fetch market prices"
+      - "News feeds"
+      - "Price strip"
+      - "Repair editorial photos and audit"
+      - "Publish Savor editorial image"
+      - "Search upkeep"
+      - "Telegram admin request"
+      - "Edit Telegram post"
+      - "Post to Telegram"
+      - "Fetch Tehran exchange data"
+      - "Wikipedia fact fetch"
 
 permissions:
   contents: read
@@ -53,17 +84,31 @@ jobs:
           else echo "rev=$(gh api "repos/$R/commits/$SHA" --jq '.parents[0].sha')" >> "$GITHUB_OUTPUT"; fi
           say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; echo "publish=$2" >> "$GITHUB_OUTPUT"; exit 0; }
           [ "$GITHUB_REF" = "refs/heads/main" ] || say "Test run on $GITHUB_REF: build and compare only." test
-          [ "${{ vars.PAGES_FROM_ACTIONS }}" = "true" ] || say "PAGES_FROM_ACTIONS is not true: GitHub's own Pages build still publishes; nothing to do." no
-          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && say "Started by hand: publish." yes
-          # The last commit this workflow really published (its deploy job succeeded), and when.
+          # Observe mode (PAGES_FROM_ACTIONS not true): GitHub's own Pages build still publishes. This run only works out
+          # and writes down what it WOULD decide, measured against GitHub's own last successful publish; it builds nothing.
+          LIVE=""; [ "${{ vars.PAGES_FROM_ACTIONS }}" = "true" ] && LIVE=1
+          trig="$GITHUB_EVENT_NAME"; [ "$trig" = "workflow_run" ] && trig="workflow_run after \"${{ github.event.workflow_run.name }}\" (${{ github.event.workflow_run.conclusion }})"
+          echo "Started by: $trig. Main is at ${SHA:0:8}." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -z "$LIVE" ]; then
+            say() { echo "OBSERVE ONLY, would decide: $1" | tee -a "$GITHUB_STEP_SUMMARY"; echo "publish=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          fi
+          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$LIVE" ] && say "Started by hand: publish." yes
+          # Already being published: another run of this workflow for the same commit is building or deploying.
+          busy="$(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .head_sha == \"$SHA\" and .status != \"completed\")] | length" 2>/dev/null || echo 0)"
+          [ "$busy" != "0" ] && [ -n "$LIVE" ] && say "Commit ${SHA:0:8} is already being published by another run: nothing more to do." no
+          # The last commit really published, and when: ours (deploy job succeeded) once live, GitHub's own before that.
           last=""; when=""
-          for id in $(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=15" --jq '.workflow_runs[].id' 2>/dev/null); do
-            ok="$(gh api "repos/$R/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="deploy" and .conclusion=="success")]|length' 2>/dev/null || echo 0)"
-            if [ "$ok" = "1" ]; then
-              last="$(gh api "repos/$R/actions/runs/$id" --jq .head_sha)"; when="$(gh api "repos/$R/actions/runs/$id" --jq .run_started_at)"; break
-            fi
-          done
-          [ -n "$last" ] || say "No earlier publish by this workflow found: publish." yes
+          if [ -n "$LIVE" ]; then
+            for id in $(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=15" --jq '.workflow_runs[].id' 2>/dev/null); do
+              ok="$(gh api "repos/$R/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="deploy" and .conclusion=="success")]|length' 2>/dev/null || echo 0)"
+              if [ "$ok" = "1" ]; then
+                last="$(gh api "repos/$R/actions/runs/$id" --jq .head_sha)"; when="$(gh api "repos/$R/actions/runs/$id" --jq .run_started_at)"; break
+              fi
+            done
+          else
+            read -r last when < <(gh api "repos/$R/actions/runs?per_page=60" --jq '[.workflow_runs[]|select(.name=="pages build and deployment" and .conclusion=="success")][0]|"\(.head_sha) \(.run_started_at)"' 2>/dev/null) || true
+          fi
+          [ -n "$last" ] || say "No earlier publish found: publish." yes
           files="$(gh api "repos/$R/compare/$last...$SHA" --jq '.files[].filename' 2>/dev/null)" || say "Could not compare with $last: publish." yes
           n="$(printf '%s\n' "$files" | grep -c . || true)"
           [ "$n" -ge 300 ] && say "$n files changed since $last (compare limit): publish." yes
