@@ -13,14 +13,14 @@ def page(w, h, scale):
     lines = "".join(f'<div class="row"><span class="fa">{x}</span><span class="en">{ens[i] if i < len(ens) else ""}</span></div>' for i, x in enumerate(fa))
     return f"""<html><head><style>
 @font-face{{font-family:Y;src:url({FONT})}} @font-face{{font-family:YB;src:url({FONTB})}}
-body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#1f3a7a 0%,#0e1a3a 55%,#070d1f 100%);font-family:Y}}
+body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#2a2a2a 0%,#141414 55%,#0a0a0a 100%);font-family:Y}}
 .g{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:{int(620*scale)}px;color:rgba(255,208,0,.06);direction:rtl}}
 .wrap{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{int(6*scale)}px}}
 .row{{display:flex;align-items:center;justify-content:space-between;width:{int(860*scale)}px;direction:rtl;padding:{int(14*scale)}px 0;border-bottom:{max(2,int(3*scale))}px solid rgba(255,208,0,.35)}}
 .row:last-child{{border-bottom:0}}
-.fa{{direction:rtl;color:#FFD000;font-size:{int(118*scale)}px;line-height:1.15;text-shadow:0 6px 30px rgba(0,0,0,.45)}}
+.fa{{direction:rtl;color:#f2a01f;font-size:{int(118*scale)}px;line-height:1.15;text-shadow:0 6px 30px rgba(0,0,0,.45)}}
 .en{{font-family:YB;color:#fff;font-size:{int(96*scale)}px;font-weight:800;letter-spacing:.02em;line-height:1.15}}
-.row:nth-child(2) .fa{{color:#fff}} .row:nth-child(2) .en{{color:#FFD000}}
+.row:nth-child(2) .fa{{color:#f7f1e3}} .row:nth-child(2) .en{{color:#f2a01f}}
 </style></head><body><div class="g">{ghost}</div><div class="wrap">{lines}</div></body></html>"""
 async def main():
     from playwright.async_api import async_playwright

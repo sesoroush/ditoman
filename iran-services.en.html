@@ -808,6 +808,13 @@ html[data-lang="en"] .sv-sec > h2 { font-family: "Marcellus", Georgia, serif; fo
 function init() {   /* the headings come after this script, so it starts once the page is read */
   var box = document.querySelector(".sidx"); if (!box) return;
   var row = box.querySelector(".sidx-row"), links = [].slice.call(row.querySelectorAll("a"));
+  /* a heading another program rewrites, and other languages copy: its id is given here, not in the file */
+  links.forEach(function (a) {
+    var id = a.getAttribute("href").slice(1), sel = a.getAttribute("data-sel"), h;
+    if (sel && !document.getElementById(id) && (h = document.querySelector(sel))) {
+      h.id = id; if (location.hash === "#" + id) h.scrollIntoView({ block: "start" });
+    }
+  });
   function shown(el) { return el && el.getClientRects().length > 0; }
   /* a page that keeps its Persian and English text in two blocks: the link goes to the heading that is shown */
   function target(a) {
