@@ -1,0 +1,84 @@
+name: Price strip
+
+# Refreshes market/latest.json every half hour, for the price strip on every page (ticker.js reads it in the
+# browser) and the home page's numbers. Only that file is committed: prices.html, the price pages and the
+# Telegram report stay with the daily report (daily-report.yml), which this never runs alongside.
+# A fetch that loses prices keeps the previous file. When the newest prices are over 2 hours old, the run
+# summary says so (automatic home page, 17 Dec 2026).
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      simulate_old:
+        description: "Test only: true = fetch nothing, push nothing, and check the age of a file dated 3 hours ago"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  actions: read   # to see whether the daily report is running
+
+concurrency:
+  group: price-strip-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulated old prices (test only)
+        if: ${{ inputs.simulate_old == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, pathlib
+          p = pathlib.Path("market/latest.json"); m = json.loads(p.read_text(encoding="utf-8"))
+          m["fetched_utc"] = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).isoformat(timespec="seconds")
+          p.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git -c user.name=test -c user.email=test@example.invalid commit -qam "test: prices dated 3 hours ago (never pushed)"
+          python3 scripts/price_freshness.py age
+      - name: Is the daily report running?
+        id: busy
+        if: ${{ inputs.simulate_old != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-report.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
+          echo "running=$n" >> "$GITHUB_OUTPUT"
+          [ "$n" = "0" ] || echo "::notice::the daily report is running; it refreshes the prices itself, so this run only checks their age"
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.simulate_old != 'true' && steps.busy.outputs.running == '0' }}
+        with:
+          python-version: "3.12"
+      - name: Fetch prices
+        if: ${{ inputs.simulate_old != 'true' && steps.busy.outputs.running == '0' }}
+        run: |
+          python scripts/fetch_prices.py > /dev/null || echo "::warning::fetch_prices.py failed"
+          python scripts/price_freshness.py keep
+      - name: Commit market/latest.json
+        if: ${{ inputs.simulate_old != 'true' && steps.busy.outputs.running == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice::run on $GITHUB_REF_NAME, not main: nothing is pushed"; git checkout -- market/latest.json; exit 0
+          fi
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          git add market/latest.json
+          git commit -m "Price strip $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "no change"; exit 0; }
+          # never in the way of the daily report: if it started meanwhile, or main changed the same file, leave it
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-report.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
+          if [ "$n" != "0" ]; then echo "::notice::the daily report started; this refresh is left out"; exit 0; fi
+          if ! git pull --rebase origin main; then
+            git rebase --abort || true
+            echo "::notice::market/latest.json changed on main meanwhile; this refresh is left out"; exit 0
+          fi
+          git push origin HEAD:main || echo "::notice::push refused; the next run (half an hour) refreshes the prices"
+      - name: Age of the newest prices on main
+        if: ${{ inputs.simulate_old != 'true' }}
+        run: |
+          git fetch -q origin main
+          python3 scripts/price_freshness.py age origin/main

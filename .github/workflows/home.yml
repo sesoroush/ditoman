@@ -1,0 +1,94 @@
+name: Home page
+
+# The automatic home page (17 Dec 2026): index.html and index.en.html are rebuilt after every publish and every
+# half hour (so a pin that expires gives the lead back on time), then checked: the newest published article
+# must be the lead. Ordering uses only each article's publish time (scripts/home_feed.py).
+# A publish is a push of pages to main; a Telegram post is pushed after its page, and runs this again.
+# Only index.html and index.en.html are written here (data/front.json "home_auto": Search upkeep leaves them alone).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "telegram/*.md"
+      - "data/front.json"
+      - "data/editorial.json"
+      - "search-index.json"
+      - "scripts/build_front.py"
+      - "scripts/home_feed.py"
+      - "scripts/home_check.py"
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      expect:
+        description: "Optional: the page that must be the lead after this run, e.g. my-new-report.html"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: home-page-${{ github.ref }}
+  cancel-in-progress: true   # a newer publish makes an older run's home page out of date
+
+jobs:
+  home:
+    # a push made with the workflow token starts no workflow; this also skips the home page's own commits if
+    # that ever changes
+    if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Home page:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the publish time of a page is the time of the commit that first added it
+      - name: Is the automatic home page on? (data/front.json "home_auto"; false = rollback to Search upkeep)
+        id: on
+        run: |
+          on=$(python3 -c "import json; print('true' if json.load(open('data/front.json')).get('home_auto') else 'false')")
+          echo "on=$on" >> "$GITHUB_OUTPUT"
+          [ "$on" = true ] || echo "::notice::home_auto is false: the home page is built by Search upkeep as before; nothing to do"
+      - name: Install image check dependency
+        if: steps.on.outputs.on == 'true'
+        run: python3 -m pip install --quiet pillow
+      - name: Test the lead rules (only reports lead; newest first; pins)
+        if: steps.on.outputs.on == 'true'
+        run: python3 scripts/test_home_feed.py --no-site
+      - name: Build the home page (fa/en)
+        if: steps.on.outputs.on == 'true'
+        run: python3 scripts/build_front.py --live --home-only
+      - name: Commit the home page
+        if: steps.on.outputs.on == 'true'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice::run on $GITHUB_REF_NAME, not main: nothing is pushed"
+            exit 0
+          fi
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            # commit only when the home page really changed (the build is the same, byte for byte, for the same data)
+            if git diff --quiet -- index.html index.en.html; then echo "home page unchanged; nothing to commit"; exit 0; fi
+            git add index.html index.en.html
+            git commit -m "Home page: newest articles first"
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            # main moved (another publish): start again from the newest main, so the home page includes it
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main && git reset --hard origin/main
+            python3 scripts/build_front.py --live --home-only
+            sleep 5
+          done
+          echo "::warning title=Home page not pushed::three tries did not push; the next run (at most half an hour) redoes this"
+          { echo "### ⚠️ Home page not pushed"; echo "Three tries did not push; the next run (at most half an hour) redoes this."; } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Check that the newest article is the lead
+        if: steps.on.outputs.on == 'true'
+        env:
+          BEFORE: ${{ github.event.before }}
+          EXPECT: ${{ inputs.expect }}
+        run: |
+          args=""
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ]; then args="--since $BEFORE"; fi
+          if [ -n "$EXPECT" ]; then args="$args --expect $EXPECT"; fi
+          python3 scripts/home_check.py $args
