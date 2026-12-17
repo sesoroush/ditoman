@@ -1,0 +1,272 @@
+name: Publish site (Pages)
+
+# Our own Pages publish, replacing GitHub's automatic "pages build and deployment" once the manager switches
+# Settings > Pages > Source to "GitHub Actions" and sets the repository variable PAGES_FROM_ACTIONS to true.
+#
+# The site is built exactly as GitHub builds it today: same checkout, actions/jekyll-build-pages@v1 with the same
+# inputs (so _config.yml, the _desk folders and its long "include" list work unchanged), actions/upload-pages-artifact@v3.
+#
+# Two differences, both about speed:
+# 1. A build or a deploy that has started is never cancelled (cancel-in-progress: false, one group for builds and one for
+#    deploys). The next build may run while the previous deploy is still going. GitHub keeps one more job waiting in each
+#    group; a newer push replaces only that waiting job, and the newest one always contains every earlier commit.
+# 2. Bot data-only pushes do not start a publish of their own if the site was published less than DATA_GAP minutes
+#    ago; their data goes out with the next publish. Data-only = every file changed since the last published commit
+#    matches DATA_ONLY below. Anything else (reports, pages, images, the posts feed, the home page) publishes at once.
+#
+# Test mode: a push to a branch named claude/*pages* builds that branch and compares the result, file by file, with the
+# artifact of GitHub's own successful publish of the parent commit. It never deploys.
+#
+# Rollback (one minute): Settings > Pages > Source back to "Deploy from a branch" (main, / root) and set
+# PAGES_FROM_ACTIONS to false. The site that is live stays live meanwhile.
+
+on:
+  push:
+    branches: [main, "claude/*pages*"]
+  workflow_dispatch:
+  # Commits pushed by workflows with the default token start no push workflow (GitHub's own Pages build is the only
+  # exception). So this workflow also runs when any workflow that pushes to main finishes; the decide job then
+  # compares main with the last published commit, so a run that pushed nothing publishes nothing.
+  workflow_run:
+    types: [completed]
+    branches: [main]
+    workflows:
+      - "Art images (licensed)"
+      - "Fetch book jackets"
+      - "Book jacket candidates"
+      - "Book of the day"
+      - "Tehran exchange midday summary"
+      - "Daily market report"
+      - "TMN status check"
+      - "Fetch brand images"
+      - "Search Console data"
+      - "Backfill price history"
+      - "Home page"
+      - "Fetch IMI-100 ranking"
+      - "Logo finder"
+      - "Fetch market prices"
+      - "News feeds"
+      - "Price strip"
+      - "Repair editorial photos and audit"
+      - "Publish Savor editorial image"
+      - "Search upkeep"
+      - "Telegram admin request"
+      - "Edit Telegram post"
+      - "Post to Telegram"
+      - "Fetch Tehran exchange data"
+      - "Wikipedia fact fetch"
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+env:
+  DATA_ONLY: '^(market/latest\.json|data/seo/.*|data/books/claims\.json|coordination/.*)$'
+  DATA_GAP: "30"
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.d.outputs.publish }}
+      rev: ${{ steps.d.outputs.rev }}
+    steps:
+      - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"; SHA="$GITHUB_SHA"
+          # The commit id Jekyll writes into pages (site.github.build_revision). A test run uses the parent commit, so its
+          # output can match GitHub's publish of that commit byte for byte; a real publish uses its own commit, as GitHub does.
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then echo "rev=$SHA" >> "$GITHUB_OUTPUT"
+          else echo "rev=$(gh api "repos/$R/commits/$SHA" --jq '.parents[0].sha')" >> "$GITHUB_OUTPUT"; fi
+          say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; echo "publish=$2" >> "$GITHUB_OUTPUT"; exit 0; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || say "Test run on $GITHUB_REF: build and compare only." test
+          # Observe mode (PAGES_FROM_ACTIONS not true): GitHub's own Pages build still publishes. This run only works out
+          # and writes down what it WOULD decide, measured against GitHub's own last successful publish; it builds nothing.
+          LIVE=""; [ "${{ vars.PAGES_FROM_ACTIONS }}" = "true" ] && LIVE=1
+          trig="$GITHUB_EVENT_NAME"; [ "$trig" = "workflow_run" ] && trig="workflow_run after \"${{ github.event.workflow_run.name }}\" (${{ github.event.workflow_run.conclusion }})"
+          echo "Started by: $trig. Main is at ${SHA:0:8}." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -z "$LIVE" ]; then
+            say() { echo "OBSERVE ONLY, would decide: $1" | tee -a "$GITHUB_STEP_SUMMARY"; echo "publish=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          fi
+          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$LIVE" ] && say "Started by hand: publish." yes
+          # Already being published: another run of this workflow for the same commit is building or deploying.
+          busy="$(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .head_sha == \"$SHA\" and .status != \"completed\")] | length" 2>/dev/null || echo 0)"
+          [ "$busy" != "0" ] && [ -n "$LIVE" ] && say "Commit ${SHA:0:8} is already being published by another run: nothing more to do." no
+          # The last commit really published, and when: ours (deploy job succeeded) once live, GitHub's own before that.
+          last=""; when=""
+          if [ -n "$LIVE" ]; then
+            for id in $(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=15" --jq '.workflow_runs[].id' 2>/dev/null); do
+              ok="$(gh api "repos/$R/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="deploy" and .conclusion=="success")]|length' 2>/dev/null || echo 0)"
+              if [ "$ok" = "1" ]; then
+                last="$(gh api "repos/$R/actions/runs/$id" --jq .head_sha)"; when="$(gh api "repos/$R/actions/runs/$id" --jq .run_started_at)"; break
+              fi
+            done
+          else
+            read -r last when < <(gh api "repos/$R/actions/runs?per_page=60" --jq '[.workflow_runs[]|select(.name=="pages build and deployment" and .conclusion=="success")][0]|"\(.head_sha) \(.run_started_at)"' 2>/dev/null) || true
+          fi
+          [ -n "$last" ] || say "No earlier publish found: publish." yes
+          files="$(gh api "repos/$R/compare/$last...$SHA" --jq '.files[].filename' 2>/dev/null)" || say "Could not compare with $last: publish." yes
+          n="$(printf '%s\n' "$files" | grep -c . || true)"
+          [ "$n" -ge 300 ] && say "$n files changed since $last (compare limit): publish." yes
+          [ "$n" -eq 0 ] && say "Nothing changed since the last publish ($last)." no
+          content="$(printf '%s\n' "$files" | grep -vE "$DATA_ONLY" || true)"
+          [ -n "$content" ] && say "Content changed since $last ($(printf '%s\n' "$content" | head -3 | tr '\n' ' ')...): publish." yes
+          age=$(( ( $(date +%s) - $(date -d "$when" +%s) ) / 60 ))
+          [ "$age" -ge "$DATA_GAP" ] && say "Only bot data changed, last publish $age min ago: publish." yes
+          say "Only bot data changed ($(printf '%s\n' "$files" | tr '\n' ' ')) and the site was published $age min ago: it goes out with the next publish." no
+
+  build:
+    needs: decide
+    if: needs.decide.outputs.publish != 'no'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages-build-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+      - name: Build with Jekyll (the same action and inputs as GitHub's own Pages build)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+          future: false
+          build_revision: ${{ needs.decide.outputs.rev }}
+          verbose: true
+          token: ${{ github.token }}
+      - name: Published size guard (warning above 950 MB unpacked; the GitHub Pages limit is 1 GB)
+        run: |
+          s="$(du -sb _site | cut -f1)"; n="$(find _site -type f | wc -l)"
+          line="Published site: $((s / 1000000)) MB unpacked ($s bytes) in $n files; warning above 950 MB"
+          echo "$line"
+          if [ "$s" -gt 950000000 ]; then
+            msg="The published site is $((s / 1000000)) MB unpacked, over the 950 MB guard (GitHub Pages limit 1 GB). Leave more files out with scripts/pages_trim.py."
+            echo "::warning::$msg"; echo "### Published size" >> "$GITHUB_STEP_SUMMARY"; echo "- WARNING: $msg" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Published size" >> "$GITHUB_STEP_SUMMARY"; echo "- $line" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  compare:
+    needs: [decide, build]
+    if: needs.decide.outputs.publish == 'test'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare with GitHub's own publish of the parent commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          R="$GITHUB_REPOSITORY"
+          parent="$(gh api "repos/$R/commits/$GITHUB_SHA" --jq '.parents[0].sha')"
+          echo "Parent commit: $parent"
+          ref="$(gh api "repos/$R/actions/runs?head_sha=$parent&per_page=20" --jq '[.workflow_runs[]|select(.name=="pages build and deployment" and .conclusion=="success")][0].id')"
+          [ -n "$ref" ] && [ "$ref" != "null" ] || { echo "::error::No successful GitHub Pages publish of $parent"; exit 1; }
+          echo "Reference: GitHub's publish run $ref"
+          mine="$(gh api "repos/$R/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[]|select(.name=="github-pages").id')"
+          theirs="$(gh api "repos/$R/actions/runs/$ref/artifacts" --jq '.artifacts[]|select(.name=="github-pages").id')"
+          for x in mine theirs; do
+            mkdir -p $x; gh api "repos/$R/actions/artifacts/${!x}/zip" > $x.zip
+            unzip -q $x.zip -d $x.z; tar -xf $x.z/artifact.tar -C $x; rm -rf $x.zip $x.z
+          done
+          (cd mine && find . -type f -print0 | sort -z | xargs -0 sha256sum) > mine.sum
+          (cd theirs && find . -type f -print0 | sort -z | xargs -0 sha256sum) > theirs.sum
+          {
+            echo "## Our build compared with GitHub's publish run $ref (commit ${parent:0:8})"
+            echo "- files: ours $(wc -l < mine.sum), GitHub's $(wc -l < theirs.sum)"
+            echo "- size: ours $(du -sb mine | cut -f1) bytes, GitHub's $(du -sb theirs | cut -f1) bytes"
+            echo "- artifact (compressed, what the Pages limit is measured on): ours $(gh api "repos/$R/actions/artifacts/$mine" --jq .size_in_bytes) bytes, GitHub's $(gh api "repos/$R/actions/artifacts/$theirs" --jq .size_in_bytes) bytes"
+            d="$(diff theirs.sum mine.sum || true)"
+            if [ -z "$d" ]; then echo "- **identical: every file has the same name and the same SHA-256**"
+            else
+              echo "- files that differ: $(diff <(cut -c67- theirs.sum | sort) <(cut -c67- mine.sum | sort) | grep -c '^[<>]' || true) only in one side; $(join -1 2 -2 2 <(awk '{print $1, $2}' theirs.sum | sort -k2) <(awk '{print $1, $2}' mine.sum | sort -k2) | awk '$2!=$3' | wc -l) with different content"
+              echo '```'; echo "$d" | head -40; echo '```'
+              f1="$(join -1 2 -2 2 <(awk '{print $1, $2}' theirs.sum | sort -k2) <(awk '{print $1, $2}' mine.sum | sort -k2) | awk '$2!=$3{print $1; exit}')"
+              [ -n "$f1" ] && { echo "First difference, $f1:"; echo '```'; diff "theirs/$f1" "mine/$f1" | head -10; echo '```'; }
+            fi
+            echo "### Samples (SHA-256 ours = GitHub's)"
+            for f in index.html index.en.html prices.html eu-india-trade-agreement-2026.html market/latest.json telegram/feed.json CNAME; do
+              a="$(grep "  ./$f\$" mine.sum | cut -c1-16)"; b="$(grep "  ./$f\$" theirs.sum | cut -c1-16)"; echo "- $f: ${a:-missing} / ${b:-missing}"
+            done
+            echo "### Folders whose names start with _ (published only through _config.yml include)"
+            for x in mine theirs; do echo "- $x: $(grep -c '/_desk-' $x.sum) files under _desk-* folders"; done
+            echo "### Entries of the include: section of _config.yml"
+            inc="$(gh api "repos/$R/contents/_config.yml?ref=$GITHUB_SHA" --jq .content | base64 -d | sed -n '/^include:/,/^[a-z_]*:/p' | sed -n 's/^  - "\(.*\)"$/\1/p')"
+            t=0; m1=0; m2=0
+            for f in $inc; do t=$((t+1)); [ -e "mine/$f" ] || m1=$((m1+1)); [ -e "theirs/$f" ] || m2=$((m2+1)); done
+            echo "- $t entries; missing in ours: $m1; missing in GitHub's: $m2"
+            echo "### Not published (example checks)"
+            for f in _config.yml .github/workflows/pages.yml scripts/build_front.py; do
+              echo "- $f: ours $([ -e mine/$f ] && echo present || echo absent), GitHub's $([ -e theirs/$f ] && echo present || echo absent)"
+            done
+            echo "### Pages and pictures"
+            python3 - <<'PY'
+          import pathlib, re
+          mine, theirs = pathlib.Path("mine"), pathlib.Path("theirs")
+          def htmls(root): return {p.relative_to(root).as_posix() for p in root.rglob("*.html")}
+          hm, ht = htmls(mine), htmls(theirs)
+          gone = sorted(ht - hm); outside = [x for x in gone if not x.startswith("preview/")]
+          print(f"- HTML pages: ours {len(hm)}, GitHub's {len(ht)}; missing in ours: {len(gone)}, of them outside preview/: {len(outside)} {outside[:10]}")
+          print(f"- files left out of ours (in GitHub's only): {sum(1 for p in theirs.rglob('*') if p.is_file() and not (mine / p.relative_to(theirs)).exists())}")
+          ref = re.compile(r'(?:\bsrc|\bposter)\s*=\s*["\']([^"\']+)["\']|\bsrcset\s*=\s*["\']([^"\']+)["\']|<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)["\']|<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']', re.I)
+          def local(page, u):
+              u = u.strip().split("#")[0].split("?")[0]
+              if not u or u.startswith(("data:", "javascript:", "blob:")) or "{" in u or "+" in u: return None
+              if u.startswith(("https://ditoman.com/", "http://ditoman.com/")): return u.split("ditoman.com/", 1)[1]
+              if re.match(r"^[a-z]+:|^//", u): return None
+              if u.startswith("/"): return u[1:]
+              return (pathlib.PurePosixPath(page).parent / u).as_posix()
+          def check(root, pages):
+              refs, bad = 0, []
+              for page in sorted(pages):
+                  html = (root / page).read_text(encoding="utf-8", errors="ignore")
+                  for m in ref.finditer(html):
+                      vals = [m.group(1), m.group(3), m.group(4)] + ([s.strip().split(" ")[0] for s in m.group(2).split(",")] if m.group(2) else [])
+                      for v in vals:
+                          if not v: continue
+                          path = local(page, v)
+                          if path is None: continue
+                          path = re.sub(r"(^|/)\./", r"\1", path)
+                          refs += 1
+                          if not (root / path).exists(): bad.append((page, path))
+              return refs, bad
+          fa_en = {p for p in hm if not re.search(r"\.(ar|tr|ru|zh|pt|es|fr|de)\.html$", p)}
+          for label, pages in (("Persian and English pages", fa_en), ("all published pages", hm)):
+              r1, b1 = check(mine, pages); r2, b2 = check(theirs, pages & ht)
+              new = sorted(set(b1) - set(b2))
+              print(f"- {label}: {len(pages)} pages, {r1} picture references (src, srcset, og:image, twitter:image); "
+                    f"missing in ours: {len(set(b1))}, already missing in GitHub's publish: {len(set(b2))}, newly missing: {len(new)}")
+              for x in new[:15]: print(f"    NEW MISSING {x[0]} -> {x[1]}")
+          import json
+          feed = json.loads((mine / "telegram/feed.json").read_text(encoding="utf-8"))
+          thumbs = sorted({i["thumb"].lstrip("/") for i in feed if i.get("thumb")})
+          lost = [x for x in thumbs if not (mine / x).exists()]
+          print(f"- telegram/feed.json thumb pictures: {len(thumbs)} distinct, missing in ours: {len(lost)} {lost[:10]}")
+          if lost: pathlib.Path("thumbs.failed").write_text("\n".join(lost))
+          PY
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          [ ! -e thumbs.failed ] || { echo "::error::feed.json thumb pictures missing from the published site: $(cat thumbs.failed | tr '\n' ' ')"; exit 1; }
+
+  deploy:
+    needs: [decide, build]
+    if: needs.decide.outputs.publish == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
