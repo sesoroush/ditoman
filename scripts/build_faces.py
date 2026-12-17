@@ -38,17 +38,27 @@ CSS = """
 .fc-kick { display: inline-block; font-size: .8rem; font-weight: 500; color: #192B78; letter-spacing: .04em; margin-bottom: 8px; }
 .fc-hero h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); font-weight: 800; line-height: 1.35; color: #090909; }
 .fc-hero > p { color: #3b332c; font-size: 1.08rem; line-height: 1.9; margin-top: 10px; max-width: 62ch; }
-.fc-frame { position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; background: #090909; }
-.fc-frame img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.fc-ini { position: absolute; inset: 0; display: grid; place-items: center; color: #F5EBE1; font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: .04em; }
-.fc-ini::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(245, 235, 225, .28); }
-.fc-tag { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 1; background: #FFD000; color: #090909; font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-.fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 22px; list-style: none; margin: 26px 0 0; padding: 0; }
-.fc-card { display: block; color: #090909 !important; text-decoration: none !important; }
-.fc-card b { display: block; font-weight: 700; font-size: 1.02rem; line-height: 1.6; margin-top: 10px; }
-.fc-card small { display: block; color: #5c5248; font-size: .86rem; line-height: 1.6; }
-.fc-card:hover b, .fc-card:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
-.fc-card:hover .fc-frame { outline: 2px solid #090909; outline-offset: 3px; }
+/* the card (style approved 17 Dec 2026): black frame, cream panel, square black-and-white photo or initials,
+   saffron rule, Persian name right-aligned with the English name and the company under it, the D mark */
+.fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 26px 22px; list-style: none; margin: 26px 0 0; padding: 0; }
+.fc-card { container-type: inline-size; position: relative; display: flex; flex-direction: column; height: 100%; background: #090909; padding: 8px; color: #090909 !important; text-decoration: none !important; direction: rtl; }
+.fc-sq { container-type: inline-size; position: relative; aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: #090909; }
+.fc-sq img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.fc-sq.ini { background: #F5EBE1; }
+.fc-ini { position: absolute; inset: 0; display: grid; place-items: center; color: #090909; font-family: var(--fa, "IRANYekanX Fa"), sans-serif; font-weight: 800; font-size: 34cqi; line-height: 1; }
+.fc-ini.en { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 28cqi; }
+.fc-tag { position: absolute; top: 8px; right: 8px; z-index: 1; background: #FFD000; color: #090909; font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.fc-txt { position: relative; flex: 1; background: #F5EBE1; padding: 14px 14px 44px; text-align: right; }
+.fc-card.has-ph .fc-txt { margin-top: 8px; }
+.fc-rule { display: block; width: 34px; height: 3px; background: #FFD000; margin: 0 0 10px auto; }
+.fc-nf { display: block; font-family: var(--fa, "IRANYekanX Fa"), sans-serif; font-weight: 800; font-size: 1.28rem; line-height: 1.45; }
+.fc-ne { display: block; direction: ltr; text-align: right; font-family: "Poppins", sans-serif; font-weight: 500; font-size: .98rem; line-height: 1.45; margin-top: 2px; }
+.fc-nc { display: block; color: #5c5248; font-size: .84rem; line-height: 1.6; margin-top: 4px; }
+.fc-nc.en { direction: ltr; text-align: right; font-family: "Poppins", sans-serif; }
+.fc-d { position: absolute; left: 12px; bottom: 12px; width: 20px; height: 25px; background: url("faces/d-mark.png") center / contain no-repeat; }
+.fc-card:hover .fc-nf, .fc-card:focus-visible .fc-nf { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.fc-card:focus-visible { outline: 3px solid #192B78; outline-offset: 3px; }
+.fc-port { width: 100%; background: #090909; padding: 8px; }
 .fc-empty { margin-top: 26px; padding: 18px; border: 1px dashed #e2d5c5; color: #5c5248; border-radius: 6px; }
 .fc-how { color: #5c5248; font-size: .92rem; line-height: 1.85; margin-top: 34px; padding-top: 14px; border-top: 1px solid #e2d5c5; max-width: 72ch; }
 .fc-how a, .fc-end a, .fc-src a { color: #192B78; }
@@ -63,6 +73,7 @@ CSS = """
 .fc-sec { margin-top: 40px; max-width: 760px; }
 .fc-sec > h2 { font-size: 1.3rem; font-weight: 700; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 12px; }
 .fc-sec p { line-height: 1.95; margin: 0; }
+.fc-x { font-style: normal; }
 .fc-when { display: inline-block; font-weight: 700; color: #192B78; margin-inline-end: 8px; }
 sup.fc-ref { font-size: .72em; margin-inline-start: 2px; } sup.fc-ref a { color: #192B78; padding: 0 1px; }
 .fc-nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; }
@@ -97,6 +108,9 @@ UI = {
 }
 
 
+SEP = '<i class="fc-x"> · </i>'   # shared text sits in its own element: lang.js treats loose text beside a Persian span as English
+
+
 def tt(key):
     return t(*UI[key])
 
@@ -106,43 +120,75 @@ def tx(obj):
 
 
 def refs(ids):
-    return '<sup class="fc-ref">' + "".join(f'<a href="#src{i}">[{t(fa_num(str(i)), str(i))}]</a>' for i in ids) + "</sup>"
+    return '<sup class="fc-ref">' + "".join(f'<a href="#src{i}">{t("[" + fa_num(str(i)) + "]", f"[{i}]")}</a>' for i in ids) + "</sup>"
 
 
-def frame(p, eager=False):
+def square(p, lang=None, eager=False):
+    """The square: black-and-white photo cut to head and shoulders, or the initials on cream."""
     tag = f'<span class="fc-tag">{tt("sample")}</span>' if p["status"] == "sample" else ""
     img = D.card_image(p)
     if img:
         load = ' fetchpriority="high"' if eager else ' loading="lazy"'
-        return (f'<div class="fc-frame">{tag}<img src="{img}" alt="{esc(p["name"]["fa"])} / {esc(p["name"]["en"])}"'
-                f' width="640" height="800"{load} /></div>')
+        return (f'<div class="fc-sq">{tag}<img src="{img}" alt="{esc(p["name"]["fa"])} / {esc(p["name"]["en"])}"'
+                f' width="800" height="800"{load} /></div>')
     ini = p["initials"]
-    return (f'<div class="fc-frame">{tag}<span class="fc-ini" aria-hidden="true">'
-            f'<span class="i-fa" lang="fa">{esc(ini["fa"])}</span><span class="i-en" lang="en">{esc(ini["en"])}</span></span></div>')
+    if lang is None:   # the person page: both, the site shows the one of the page's language
+        inner = f'<span class="i-fa" lang="fa">{esc(ini["fa"])}</span><span class="i-en" lang="en">{esc(ini["en"])}</span>'
+    else:
+        inner = esc(ini[lang])
+    return (f'<div class="fc-sq ini">{tag}<span class="fc-ini{" en" if lang == "en" else ""}" aria-hidden="true">'
+            f'{inner}</span></div>')
+
+
+def card(p, lang):
+    """A gallery card. No lang attributes inside: lang.js and the site's language CSS would hide one of the names."""
+    co = p["company"]["name"][lang]
+    return (f'<a class="fc-card{" has-ph" if D.card_image(p) else ""}" href="{D.page_of(p)}">{square(p, lang)}'
+            f'<div class="fc-txt"><i class="fc-rule" aria-hidden="true"></i>'
+            f'<b class="fc-nf" dir="rtl">{esc(p["name"]["fa"])}</b>'
+            f'<span class="fc-ne" dir="ltr">{esc(p["name"]["en"])}</span>'
+            f'<small class="fc-nc{" en" if lang == "en" else ""}">{esc(co)}</small>'
+            f'<i class="fc-d" aria-hidden="true"></i></div></a>')
+
+
+D_MARK = "faces/d-mark.png"
+
+
+def d_mark():
+    """The site's D (brand/logo/ditoman-d-on-light.png) as a transparent black mark for the cards."""
+    out = ROOT / D_MARK
+    if out.exists():
+        return
+    from PIL import Image, ImageOps
+    with Image.open(ROOT / "brand/logo/ditoman-d-on-light.png") as im:
+        ink = ImageOps.invert(im.convert("L"))
+        ink = ink.crop(ink.point(lambda v: 255 if v > 40 else 0).getbbox())
+    ink = ink.resize((round(ink.width * 160 / ink.height), 160), Image.LANCZOS)
+    mark = Image.new("RGBA", ink.size, (9, 9, 9, 0))
+    mark.putalpha(ink)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    mark.save(out, optimize=True)
 
 
 def make_images(p):
-    """Black-and-white 4:5 portrait cut around the focal point, and a share picture (no text) with it on black."""
+    """Square black-and-white portrait (head and shoulders, cut around the focal point) and a text-free share picture."""
     if not p.get("photo"):
         return
     from PIL import Image, ImageOps
     src = ROOT / p["photo"]["file"]
     out = ROOT / "faces" / p["slug"]
     out.mkdir(parents=True, exist_ok=True)
-    fx, fy = (float(v.rstrip("%")) / 100 for v in (p["photo"].get("focal") or "50% 40%").split())
+    fx, fy = (float(v.rstrip("%")) / 100 for v in (p["photo"].get("focal") or "50% 35%").split())
     with Image.open(src) as im:
         im = ImageOps.exif_transpose(im).convert("L")
         w, h = im.size
-        if w / h > 4 / 5:
-            cw, ch = round(h * 4 / 5), h
-        else:
-            cw, ch = w, round(w * 5 / 4)
-        x = min(max(round(fx * w - cw / 2), 0), w - cw)
-        y = min(max(round(fy * h - ch / 2), 0), h - ch)
-        bw = im.crop((x, y, x + cw, y + ch)).resize((640, 800), Image.LANCZOS)
-    bw.convert("RGB").save(out / "bw-640.webp", quality=82, method=6)
+        side = min(w, h)
+        x = min(max(round(fx * w - side / 2), 0), w - side)
+        y = min(max(round(fy * h - side / 2), 0), h - side)
+        bw = im.crop((x, y, x + side, y + side)).resize((800, 800), Image.LANCZOS)
+    bw.convert("RGB").save(out / "bw-800.webp", quality=82, method=6)
     og = Image.new("RGB", (1200, 630), (9, 9, 9))
-    og.paste(bw.resize((504, 630), Image.LANCZOS).convert("RGB"), (1200 - 504 - 60, 0))
+    og.paste(bw.resize((630, 630), Image.LANCZOS).convert("RGB"), (1200 - 630 - 60, 0))
     og.save(out / "og.jpg", quality=84, optimize=True, progressive=True)
 
 
@@ -159,8 +205,7 @@ def gallery(people):
     shown = [p for p in people if p["status"] in ("published", "sample")]
     def grid(lang):
         cards = "".join(
-            f'<li><a class="fc-card" href="{D.page_of(p)}">{frame(p)}<b>{esc(p["name"][lang])}</b>'
-            f'<small>{esc(p["company"]["name"][lang])}</small></a></li>'
+            f'<li>{card(p, lang)}</li>'
             for p in sorted(shown, key=lambda p: p["name"][lang]))
         return f'<ul class="fc-grid i-{lang}" lang="{lang}">{cards}</ul>'
     listing = (grid("fa") + grid("en")) if shown else (
@@ -168,7 +213,7 @@ def gallery(people):
     note = sample_note() if any(p["status"] == "sample" for p in shown) else ""
     return (f'<style>{CSS}</style><div class="fc">{note}'
             f'<div class="fc-hero">{crumb((tt("nav"), "iran.html"), (tt("faces"), ""))}'
-            f'<span class="fc-kick">{tt("nav")} · <a href="companies.html" style="color:inherit">{tt("companies")}</a></span>'
+            f'<span class="fc-kick">{tt("nav")}</span>'
             f'<h1>{tt("faces")}</h1>'
             f'<p>{t("آدم‌هایی که پشت شرکت‌های ایرانی ایستاده‌اند: از کجا شروع کردند، کجا مسیرشان عوض شد و چه درسی برای ما دارند؛ هر عدد با تاریخ و منبع.", "The people behind Iranian companies: where they started, where their path turned and what they can teach us; every figure with its date and source.")}</p></div>'
             f'{listing}'
@@ -183,11 +228,11 @@ def person(p):
         lic = esc(ph["licence"])
         if ph.get("licence_url"):
             lic = f'<a href="{esc(ph["licence_url"])}" target="_blank" rel="noopener noreferrer">{lic}</a>'
-        src = f' · <a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{t("منبع", "Source")}</a>' if ph.get("source") else ""
-        credit = f'<figcaption>{t("عکس:", "Photo:")} {esc(ph["author"])} · {lic}{src}</figcaption>'
+        src = f'{SEP}<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">{t("منبع", "Source")}</a>' if ph.get("source") else ""
+        credit = f'<figcaption>{t("عکس: ", "Photo: ")}<span class="fc-x">{esc(ph["author"])}</span>{SEP}<span class="fc-x">{lic}</span>{src}</figcaption>'
     nums = "".join(
         f'<li><span class="v">{tx(n["value"])}</span><span class="l">{tx(n["label"])}</span>'
-        f'<span class="m">{t("تاریخ:", "Date:")} {tx(n["date"])} · {t("منبع", "Source")}{refs(n["src"])}</span></li>'
+        f'<span class="m">{t("تاریخ: ", "Date: ")}{tx(n["date"])}{SEP}{t("منبع", "Source")}{refs(n["src"])}</span></li>'
         for n in p["numbers"])
     sources = "".join(
         f'<li id="src{s["id"]}"><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer nofollow">'
@@ -198,10 +243,10 @@ def person(p):
     return (f'<style>{CSS}</style><div class="fc">{note}'
             f'<div class="fc-hero">{crumb((tt("nav"), "iran.html"), (tt("faces"), D.GALLERY), (tx(p["name"]), ""))}'
             f'<span class="fc-kick">{tt("faces")}</span>'
-            f'<div class="fc-id"><figure>{frame(p, eager=True)}{credit}</figure><div>'
+            f'<div class="fc-id"><figure><div class="fc-port">{square(p, eager=True)}</div>{credit}</figure><div>'
             f'<h1>{tx(p["name"])}</h1>'
-            f'<p class="fc-alt"><span class="i-fa" lang="en" dir="ltr">{esc(p["name"]["en"])}</span><span class="i-en" lang="fa" dir="rtl">{esc(p["name"]["fa"])}</span></p>'
-            f'<p class="fc-co">{tx(c["role"])} · <a href="{D.company_href(p)}">{tx(c["name"])}</a></p>'
+            f'<p class="fc-alt"><span class="i-fa" lang="fa"><bdi dir="ltr">{esc(p["name"]["en"])}</bdi></span><span class="i-en" lang="en"><bdi dir="rtl">{esc(p["name"]["fa"])}</bdi></span></p>'
+            f'<p class="fc-co">{tx(c["role"])}{SEP}<a href="{D.company_href(p)}">{tx(c["name"])}</a></p>'
             f'<p class="fc-lede">{tx(p["summary"])}</p></div></div></div>'
             f'<section class="fc-sec"><h2>{tt("start")}</h2><p>{tx(p["start"]["text"])}{refs(p["start"]["src"])}</p></section>'
             f'<section class="fc-sec"><h2>{tt("numbers")}</h2><ul class="fc-nums">{nums}</ul></section>'
@@ -209,7 +254,7 @@ def person(p):
             f'<section class="fc-sec"><h2>{tt("compare")}</h2><p>{tx(p["comparison"]["text"])}{refs(p["comparison"]["src"])}</p></section>'
             f'<section class="fc-sec"><h2>{tt("lesson")}</h2><p class="fc-lesson">{tx(p["lesson"])}</p></section>'
             f'<section class="fc-sec"><h2>{tt("sources")}</h2><ol class="fc-src">{sources}</ol></section>'
-            f'<p class="fc-end">{t("تاریخ بررسی:", "Reviewed on:")} {tx(p["reviewed"])}<br />'
+            f'<p class="fc-end">{t("تاریخ بررسی: ", "Reviewed on: ")}{tx(p["reviewed"])}<br />'
             f'<a href="contact.html">{t("اگر اصلاحی دارید بنویسید", "If you have a correction, write to us")}</a></p>'
             f'</div>')
 
@@ -267,7 +312,8 @@ def main():
         print("--samples: preview build; do not commit faces.html or iran/companies changes from this run")
     names = {p.name for p in ROOT.glob("*.html")} | {D.GALLERY} | {D.page_of(p) for p in people}
     pub = [p for p in people if p["status"] == "published"]
-    out = []
+    out, titles_en = [], {}
+    d_mark()
     for p in people:
         make_images(p)
         name = D.page_of(p)
@@ -276,16 +322,21 @@ def main():
         src = write(name, title_fa, title_en, p["summary"]["fa"], p["summary"]["en"], person(p),
                     p["status"] == "published", D.og_image(p))
         out.append((name, src))
+        titles_en[name] = title_en
     live_gallery = bool(pub) and not SAMPLES
+    titles_en[D.GALLERY] = "Faces: the people behind Iranian companies | Ditoman"
     out.append((D.GALLERY, write(D.GALLERY, "چهره‌ها؛ آدم‌های پشت شرکت‌های ایرانی | دیتومان",
                                  "Faces: the people behind Iranian companies | Ditoman",
                                  "آدم‌های پشت شرکت‌های ایرانی: نقطه‌ی شروع، عددهای کلیدی با تاریخ و منبع، نقطه‌ی عطف و درسی که برای ما دارند.",
                                  "The people behind Iranian companies: starting point, key figures with date and source, turning point and the lesson.",
                                  gallery(people), live_gallery)))
     for name, src in out:
+        E.META.setdefault(name, {})["en"] = {"title": titles_en[name], "desc": ""}   # make_en otherwise shortens it
         src = E.put_hreflang(src, name)
         (ROOT / name).write_text(src, encoding="utf-8")
         (ROOT / E.en_name(name)).write_text(E.make_en(src, name, names), encoding="utf-8")
+    import nav_v2   # navigation v2 on these pages now (build_lang_pages.py also does it for every page later in seo.yml)
+    nav_v2.run([ROOT / n for name, _ in out for n in (name, E.en_name(name))])
     show = bool(pub) or SAMPLES
     done = [n for n, a in (("iran.html", r'<section class="ng-sec" id="compare">'),
                            ("companies.html", r'<section class="k-start" id="start">')) if put_block(n, a, show)]

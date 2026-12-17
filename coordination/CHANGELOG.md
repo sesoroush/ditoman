@@ -13,6 +13,21 @@
 ## قالب هر ورودی
 
 ```
+### CL-2026-12-17-07 — قالب بخش «چهره‌ها»: گالری، صفحه‌ی هر نفر، کارت تلگرام (دو نمونه‌ی منتشرنشده)
+- نوع: feature (قالب، بدون محتوای واقعی)
+- کامیت(ها): شاخه‌ی `claude/affectionate-hawking-s7a8ml`؛ ادغام نشده، منتظر تأیید مدیر.
+- نقطه‌ی بازگشت: `c762bdd4` (main پیش از این شاخه)
+- چرا: دستور مدیر، ۱۷ دسامبر (چارچوب «چهره‌ها» در پروژه‌ی Claude؛ سبک کارت از دو تصویر نمونه‌ی مدیر).
+- چه تغییر کرد:
+  - `scripts/build_faces.py`: `faces.html`/`.en.html` و `face-<slug>.html`/`.en.html` از `data/faces/*.json`؛ عکس مربع سیاه‌وسفید و `og.jpg`؛ نشان D از `brand/logo`.
+  - `scripts/faces_data.py`: بررسی رکورد (عدد بدون تاریخ یا منبع، عکس بدون مجوز، شرکت ناموجود = توقف ساخت) و داده‌ی ساختاری Person/ProfilePage/CollectionPage برای `build_seo.py`.
+  - `scripts/faces_card.py`: کارت ۱۰۸۰×۱۰۸۰ تلگرام (`social/face-<slug>/telegram.png`)، محلی با Playwright.
+  - `build_seo.py` (داده‌ی ساختاری و lastmod)، `iran_gateway.py` و `build_companies.py` (بلوک پیوند)، `seo.yml` (اجرای `build_faces.py`).
+  - گالری تا انتشار نخستین نفر `noindex` و بی‌پیوند است؛ سپس فقط از `iran.html` و `companies.html` پیوند می‌گیرد. منو، فوتر و صفحه‌ی اول دست نخوردند.
+  - دو نمونه‌ی ساختگی در `data/faces/samples/`، فقط با `--samples`؛ در `.gitignore` و `_config.yml` کنار گذاشته شده‌اند.
+- آزمون‌ها: ساخت نمونه‌ها در worktree جدا؛ ۳۹۰ و ۱۴۴۰ پیکسل، فارسی و انگلیسی، بدون اسکرول افقی و خطای JS؛ رکورد آزمایشی published: canonical، hreflang، index و ProfilePage درست؛ بررسی رکورد خطاهای ساختگی را گرفت. پیش‌نمایش‌ها: `coordination/previews/faces/`.
+- وضعیت بازبینی: pending
+
 ### CL-2026-12-17-06 — هر انتشار، اگر قیمت‌ها از ۲ ساعت کهنه‌تر باشند، یک بار نوار قیمت را راه می‌اندازد
 - نوع: fix (workflow)
 - کامیت(ها): شاخه‌ی `claude/q1-price-refresh-on-publish`، ادغام در main با تأیید مدیر (۱۷ دسامبر ۲۰۲۶).

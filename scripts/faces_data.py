@@ -107,8 +107,8 @@ def check(p):
 
 
 def card_image(p):
-    """The black-and-white portrait made by build_faces.py (4:5), or None for an initials card."""
-    return f"faces/{p['slug']}/bw-640.webp" if p.get("photo") else None
+    """The square black-and-white portrait made by build_faces.py, or None for an initials card."""
+    return f"faces/{p['slug']}/bw-800.webp" if p.get("photo") else None
 
 
 def og_image(p):
