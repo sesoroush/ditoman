@@ -47,6 +47,10 @@ on:
         description: "Test only: seconds each Telegram call pretends to take. Nothing is sent, the feed is not pushed."
         required: false
         default: ""
+      test_ask_error:
+        description: "Test only (with dry_run): make every question to GitHub about earlier runs fail"
+        required: false
+        default: ""
 
 jobs:
   post:
@@ -76,15 +80,36 @@ jobs:
         run: |
           [ -s files.txt ] || exit 0
           # Run numbers follow the order of the pushes. Wait until every earlier run of this workflow has completed,
-          # at most 20 minutes; then post anyway with a warning (better late out of order than never).
-          for i in $(seq 1 120); do
-            earlier="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/telegram.yml/runs?per_page=50" \
-              --jq "[.workflow_runs[] | select(.run_number < $GITHUB_RUN_NUMBER and .status != \"completed\") | .run_number] | join(\" \")" || echo "?")"
+          # at most 3 minutes (a manager's news post must not sit behind an automatic post); then post anyway with a
+          # warning. If GitHub cannot be asked, that is NOT taken as "an earlier run is busy": ask twice more, and if
+          # it still fails, post at once with a warning.
+          earlier_runs() {
+            if [ -n "${{ github.event.inputs.dry_run }}" ] && [ -n "${{ github.event.inputs.test_ask_error }}" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/actions/workflows/no-such-workflow.yml/runs" > /dev/null; return 1
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/telegram.yml/runs?per_page=50" \
+              --jq "[.workflow_runs[] | select(.run_number < $GITHUB_RUN_NUMBER and .status != \"completed\") | .run_number] | join(\" \")"
+          }
+          deadline=$(( $(date +%s) + 180 ))
+          while :; do
+            ok=""
+            for ask in 1 2 3; do
+              if earlier="$(earlier_runs)"; then ok=1; break; fi
+              echo "$(date -u +%H:%M:%S) asking GitHub failed (try $ask of 3)"
+              [ "$ask" -lt 3 ] && sleep 3
+            done
+            if [ -z "$ok" ]; then
+              echo "::warning::Could not ask GitHub about earlier Telegram runs (3 tries); posting now without waiting."
+              exit 0
+            fi
             if [ -z "$earlier" ]; then echo "No earlier run is still posting: $(date -u +%H:%M:%S) UTC"; exit 0; fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::warning::Earlier Telegram run(s) $earlier still busy after 3 minutes; posting now."
+              exit 0
+            fi
             echo "$(date -u +%H:%M:%S) waiting for earlier run(s): $earlier"
             sleep 10
           done
-          echo "::warning::Earlier Telegram runs were still busy after 20 minutes; posting anyway."
 
       - name: Check the posts against the site (nothing is sent if a linked page or image is missing)
         run: |
@@ -253,6 +278,17 @@ jobs:
           python3 -m pip install --quiet pillow || echo "no Pillow: build_feed falls back to existing light pictures"
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
+          # The send step writes only outside the repository (/tmp/post.txt, /tmp/post.json); message ids go to the log
+          # only, and files.txt is untracked, which reset --hard keeps. Show it, and never reset over anything else.
+          other="$(git status --porcelain --untracked-files=all | grep -vE ' files\.txt$' || true)"
+          echo "Files changed in the repository by the earlier steps: ${other:-none}"
+          if [ -n "$other" ]; then
+            # Keep them first: copy into .kept/ (untracked, so reset --hard leaves it) and upload it with the run.
+            echo "::warning::Earlier steps changed files in the repository; copied to .kept/ and uploaded with this run."
+            printf '%s\n' "$other" | cut -c4- | while IFS= read -r f; do
+              [ -e "$f" ] && mkdir -p ".kept/$(dirname "$f")" && cp -a "$f" ".kept/$f"
+            done
+          fi
           if [ -n "${{ github.event.inputs.dry_run }}" ] || [ "${{ github.ref }}" != "refs/heads/main" ]; then
             python3 scripts/build_feed.py
             echo "Test or branch run: the feed is built but not pushed."; git status --short telegram | head; exit 0
@@ -269,3 +305,11 @@ jobs:
             sleep $((try * 7))
           done
           echo "::warning::The posts feed could not be pushed after three tries; the next post will rebuild it."
+
+      - name: Upload anything kept before the feed reset
+        if: always() && hashFiles('.kept/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kept-before-feed-reset
+          path: .kept/
+          include-hidden-files: true
