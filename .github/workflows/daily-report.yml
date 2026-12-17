@@ -89,6 +89,8 @@ jobs:
 
       - name: Price pages (one page per asset, from market/series)
         run: python scripts/build_price_pages.py || echo "price pages failed"
+      - name: Section index on prices.html (fa/en; never stops the report)
+        run: python scripts/section_index.py prices.html || echo "section index skipped"
 
       - name: Build report image
         id: build

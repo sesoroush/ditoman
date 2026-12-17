@@ -343,7 +343,80 @@
       </div>
     </section>
 
-    <section class="block" style="padding-top:8px">
+    <!-- secidx:start -->
+    <nav class="sidx" aria-label="بخش‌های این صفحه"><span class="sidx-t"><span class="i-fa" lang="fa">بخش‌های این صفحه</span><span class="i-en" lang="en">On this page</span></span><div class="sidx-row"><a href="#compare"><span class="sidx-l"><span class="i-fa" lang="fa">مقایسه‌ی بازارها</span><span class="i-en" lang="en">Compare markets</span></span><span class="sidx-s"><span class="i-fa" lang="fa">مقایسه</span><span class="i-en" lang="en">Compare</span></span></a><a href="#when"><span class="sidx-l"><span class="i-fa" lang="fa">قیمت در تاریخ خرید</span><span class="i-en" lang="en">Price on your purchase date</span></span><span class="sidx-s"><span class="i-fa" lang="fa">تاریخ خرید</span><span class="i-en" lang="en">Purchase date</span></span></a><a href="#profit"><span class="sidx-l"><span class="i-fa" lang="fa">ترازوی دیتومان</span><span class="i-en" lang="en">Ditoman Tarazu</span></span><span class="sidx-s"><span class="i-fa" lang="fa">ترازو</span><span class="i-en" lang="en">Tarazu</span></span></a><a href="#live"><span class="sidx-l"><span class="i-fa" lang="fa">قیمت لحظه‌ای</span><span class="i-en" lang="en">Live prices</span></span><span class="sidx-s"><span class="i-fa" lang="fa">لحظه‌ای</span><span class="i-en" lang="en">Live</span></span></a><a href="#food"><span class="sidx-l"><span class="i-fa" lang="fa">مواد غذایی</span><span class="i-en" lang="en">Food</span></span><span class="sidx-s"><span class="i-fa" lang="fa">مواد غذایی</span><span class="i-en" lang="en">Food</span></span></a><a href="#usd"><span class="sidx-l"><span class="i-fa" lang="fa">دلار بازار آزاد در برابر نرخ دولتی</span><span class="i-en" lang="en">Free-market dollar vs official rate</span></span><span class="sidx-s"><span class="i-fa" lang="fa">دلار</span><span class="i-en" lang="en">Dollar</span></span></a><a href="#gold"><span class="sidx-l"><span class="i-fa" lang="fa">طلا و سکه در ایران</span><span class="i-en" lang="en">Gold in Iran</span></span><span class="sidx-s"><span class="i-fa" lang="fa">طلا و سکه</span><span class="i-en" lang="en">Gold</span></span></a><a href="#reports"><span class="sidx-l"><span class="i-fa" lang="fa">آرشیو گزارش‌های روزانه</span><span class="i-en" lang="en">Daily market reports</span></span><span class="sidx-s"><span class="i-fa" lang="fa">گزارش‌ها</span><span class="i-en" lang="en">Reports</span></span></a><a href="#price-pages" data-sel=".pp-index h2"><span class="sidx-l"><span class="i-fa" lang="fa">قیمت هر دارایی، جداگانه</span><span class="i-en" lang="en">One page for each price</span></span><span class="sidx-s"><span class="i-fa" lang="fa">هر دارایی</span><span class="i-en" lang="en">Each price</span></span></a></div></nav>
+    <style>
+.sidx { position: sticky; top: 0; z-index: 30; margin: 18px 0 8px; border: 1px solid #c9b9a6; border-radius: 14px; background: #fffaf3; color: #192b26;
+  display: flex; align-items: center; gap: 4px; padding: 6px; box-shadow: 0 6px 16px -14px rgba(9, 9, 9, 0.5); }
+.sidx-t { flex: none; padding: .5rem .7rem; font-size: .96rem; font-weight: 800; color: #192b26; white-space: nowrap; }
+.sidx-row { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.sidx-row::-webkit-scrollbar { display: none; }
+.sidx-row a { flex: none; display: block; padding: .5rem .7rem; border-radius: 7px; color: #253e35 !important; font-size: .9rem; line-height: 1.55;
+  white-space: nowrap; text-decoration: none !important; }
+.sidx-row a:hover, .sidx-row a[aria-current="true"] { background: #e8eee6; }
+.sidx-row a[aria-current="true"] { font-weight: 800; }
+.sidx :is(a):focus-visible { outline: 2px solid #366d5b; outline-offset: -2px; }
+.sidx-row .sidx-s { display: none; }
+@media (max-width: 600px) {
+  .sidx { padding: 4px; border-radius: 12px; }
+  .sidx-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+  .sidx-row a { padding: .45rem .65rem; font-size: .88rem; }
+  .sidx-row .sidx-l { display: none; } .sidx-row .sidx-s { display: inline; }   /* a short label on phones (one or two words) */
+}
+</style>
+    <script>
+(function () {
+function init() {   /* the headings come after this script, so it starts once the page is read */
+  var box = document.querySelector(".sidx"); if (!box) return;
+  var row = box.querySelector(".sidx-row"), links = [].slice.call(row.querySelectorAll("a"));
+  /* a heading another program rewrites, and other languages copy: its id is given here, not in the file */
+  links.forEach(function (a) {
+    var id = a.getAttribute("href").slice(1), sel = a.getAttribute("data-sel"), h;
+    if (sel && !document.getElementById(id) && (h = document.querySelector(sel))) {
+      h.id = id; if (location.hash === "#" + id) h.scrollIntoView({ block: "start" });
+    }
+  });
+  function shown(el) { return el && el.getClientRects().length > 0; }
+  /* a page that keeps its Persian and English text in two blocks: the link goes to the heading that is shown */
+  function target(a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1)), en = a.getAttribute("data-en");
+    if (en && !shown(el)) { var alt = document.getElementById(en); if (shown(alt)) return alt; }
+    return el;
+  }
+  var all = [];
+  links.forEach(function (a) { all.push(document.getElementById(a.getAttribute("href").slice(1))); if (a.getAttribute("data-en")) all.push(document.getElementById(a.getAttribute("data-en"))); });
+  links.forEach(function (a) {
+    if (!a.getAttribute("data-en")) return;
+    a.addEventListener("click", function (ev) {
+      var el = target(a); if (!el || el.id === a.getAttribute("href").slice(1)) return;
+      ev.preventDefault(); el.scrollIntoView({ block: "start" }); history.replaceState(null, "", "#" + el.id);
+    });
+  });
+  /* a jump lands just under the box (the page's own scroll margins were set for the header, which does not stay) */
+  function pad() { var m = (box.offsetHeight + 16) + "px"; all.forEach(function (el) { if (el) el.style.scrollMarginTop = m; }); }
+  pad(); if (window.ResizeObserver) new ResizeObserver(pad).observe(box);
+  function mark() {
+    var line = box.getBoundingClientRect().bottom + 48, cur = -1;
+    links.forEach(function (a, i) { var el = target(a); if (shown(el) && el.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      if (on !== (a.getAttribute("aria-current") === "true")) {
+        if (on) {
+          a.setAttribute("aria-current", "true");
+          var r = a.getBoundingClientRect(), b = row.getBoundingClientRect();   /* keep the current link in view, sideways only */
+          if (r.left < b.left || r.right > b.right) row.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2);
+        } else a.removeAttribute("aria-current");
+      }
+    });
+  }
+  var queued = false;
+  addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; mark(); }); } }, { passive: true });
+  mark();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+    <!-- secidx:end --><section class="block" style="padding-top:8px">
       <div class="wrap ph-grid">
         <!--nav2:compare--><article class="chart-card wide" id="compare">
           <div class="cc-head">
