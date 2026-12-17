@@ -2104,8 +2104,20 @@ def front(items):
 
 
 def _front(items):
-    feed = [x for x in items if x["desk"] not in ("library",)]
-    lead_pool = lead_items([x for x in feed if x["k"] == "story"])
+    # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
+    # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
+    # rollback: "home_auto": false in data/front.json gives back the home page as it was before (cards on
+    # classic.html, pins without "from", built by Search upkeep)
+    if FRONT.get("home_auto"):
+        import home_feed
+        items = home_feed.pool(items, published_at, valid_image, desk_of)
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        main, picks, why = home_feed.lead([x for x in feed if x["k"] == "story"])
+        lead_pool = [main] + picks if main else []
+        print(f"Home page lead: {main['u'] if main else None} ({why}); picks: {[x['u'] for x in picks]}")
+    else:
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
     auto = auto_band(items)
@@ -2248,12 +2260,19 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
     return out
 
 
+HOME_ONLY = "--home-only" in sys.argv   # only index.html and index.en.html (the home page workflow, home.yml)
+
+
 def main():
     items = load()
     home = "index.html" if LIVE else "front.html"
     if LIVE:
         keep_classic()
-    pages = {home: front(items)}
+    # with "home_auto" in data/front.json, the home page belongs to the home page workflow (home.yml), which
+    # rebuilds it after every publish and every half hour; the full build (Search upkeep) then leaves it alone,
+    # so the two never write the same file
+    skip_home = LIVE and FRONT.get("home_auto") and not HOME_ONLY
+    pages = {} if skip_home else {home: front(items)}
     en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
     for k in ("markets", "technology", "lights"):
         pages[DESKS[k]["href"]] = hub(k, items)
@@ -2272,6 +2291,16 @@ def main():
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    kept = {}
+    if HOME_ONLY:   # the other pages stay as Search upkeep last wrote them
+        pages = {home: pages[home]}
+        if "--full-home" not in sys.argv:
+            # Search upkeep goes on to rewrite the head and footer of index.html (meta, hreflang, the menu); if
+            # this build wrote its own head and footer, the two would undo each other on every run. So only the
+            # page content (<main>) is replaced and the rest stays as it is on main.
+            for f in (ROOT / home, ROOT / home.replace(".html", ".en.html")):
+                if f.exists():
+                    kept[f] = f.read_text(encoding="utf-8")
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
@@ -2292,6 +2321,11 @@ def main():
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
+    for f, old in kept.items():
+        new = f.read_text(encoding="utf-8")
+        a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
+        if a and b:
+            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 
