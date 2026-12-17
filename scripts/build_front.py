@@ -2291,8 +2291,16 @@ def main():
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    kept = {}
     if HOME_ONLY:   # the other pages stay as Search upkeep last wrote them
         pages = {home: pages[home]}
+        if "--full-home" not in sys.argv:
+            # Search upkeep goes on to rewrite the head and footer of index.html (meta, hreflang, the menu); if
+            # this build wrote its own head and footer, the two would undo each other on every run. So only the
+            # page content (<main>) is replaced and the rest stays as it is on main.
+            for f in (ROOT / home, ROOT / home.replace(".html", ".en.html")):
+                if f.exists():
+                    kept[f] = f.read_text(encoding="utf-8")
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
@@ -2313,6 +2321,11 @@ def main():
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
+    for f, old in kept.items():
+        new = f.read_text(encoding="utf-8")
+        a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
+        if a and b:
+            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 

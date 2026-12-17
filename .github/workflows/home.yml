@@ -25,6 +25,10 @@ on:
         description: "Optional: the page that must be the lead after this run, e.g. my-new-report.html"
         required: false
         default: ""
+      full:
+        description: "true = also rewrite the head and footer of index.html (after a change to build_front.py's styles); Search upkeep then sets them again"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -57,7 +61,10 @@ jobs:
         run: python3 scripts/test_home_feed.py --no-site
       - name: Build the home page (fa/en)
         if: steps.on.outputs.on == 'true'
-        run: python3 scripts/build_front.py --live --home-only
+        env:
+          FULL: ${{ inputs.full }}
+        # only the page content (<main>) is replaced; Search upkeep owns the head and footer (meta, hreflang, menu)
+        run: python3 scripts/build_front.py --live --home-only $([ "$FULL" = true ] && echo --full-home)
       - name: Commit the home page
         if: steps.on.outputs.on == 'true'
         run: |
@@ -76,7 +83,7 @@ jobs:
             # main moved (another publish): start again from the newest main, so the home page includes it
             git rebase --abort 2>/dev/null || true
             git fetch origin main && git reset --hard origin/main
-            python3 scripts/build_front.py --live --home-only
+            python3 scripts/build_front.py --live --home-only $([ "${{ inputs.full }}" = true ] && echo --full-home)
             sleep 5
           done
           echo "::warning title=Home page not pushed::three tries did not push; the next run (at most half an hour) redoes this"
