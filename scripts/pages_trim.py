@@ -12,8 +12,21 @@ so GitHub Pages leaves them out. Nothing is deleted. The list is worked out agai
 a page starts using again is published again by the next run. A whole folder is listed only when none of its files
 is used, which keeps the list short.
 
+Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
+  * the design-test folder preview/ is never published (PREVIEW), and its pages do not count as users of a picture;
+  * the heavy upload-only pictures (STRICT: social/*/tg.png, social/*/post.png, every .png in press/ and world/) are
+    published only while a published text file names them. The two-day rules below do not keep them, because Telegram
+    uploads them from the repository (photo=@file in .github/workflows/telegram.yml), never from ditoman.com.
+
+  * the "image" field of telegram/feed.json does not count as a use (manager, 17 Dec 2026): posts.html never shows it;
+    it only records which picture went to Telegram. The "thumb" pictures the page does show still count.
+  * size guard: after writing the list, the published size is estimated from the files Jekyll will publish; above
+    WARN_MB a ::warning goes to the run log and the run summary.
+
 Run after every page builder (Search upkeep, after build_links.py). --check prints the effect and changes nothing.
 """
+import json
+import os
 import pathlib
 import re
 import subprocess
@@ -25,6 +38,15 @@ SCOPE = ("social", "press", "world")
 PICTURE = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".mp4", ".webm"}
 TEXT = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".svg"}
 DAYS = 2
+WARN_MB = 950
+PREVIEW = "preview"
+
+
+def strict(rel):
+    """Upload-only pictures that stay published only while a published file names them."""
+    name = rel.rsplit("/", 1)[-1]
+    return (rel.startswith("social/") and name in ("tg.png", "post.png")) or \
+        (rel.startswith(("press/", "world/")) and name.lower().endswith(".png"))
 START, END = "  # pages-trim:start (written by scripts/pages_trim.py, do not edit by hand)", "  # pages-trim:end"
 
 
@@ -35,9 +57,16 @@ def corpus():
         if not p.is_file() or p.suffix.lower() not in TEXT:
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/")) or "/node_modules/" in rel:
+        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/", PREVIEW + "/")) \
+                or "/node_modules/" in rel:
             continue
-        parts.append(p.read_text(encoding="utf-8", errors="ignore"))
+        body = p.read_text(encoding="utf-8", errors="ignore")
+        if rel == "telegram/feed.json":
+            try:   # the "image" field is a record of what went to Telegram, never shown on the site
+                body = json.dumps([{k: v for k, v in it.items() if k != "image"} for it in json.loads(body)])
+            except Exception:
+                pass
+        parts.append(body)
     return "\n".join(parts)
 
 
@@ -81,7 +110,7 @@ def plan():
             if not p.is_file():
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if p.suffix.lower() not in PICTURE or rel in keep or rel in fresh or rel in text:
+            if p.suffix.lower() not in PICTURE or rel in text or (not strict(rel) and (rel in keep or rel in fresh)):
                 used.add(rel)
             else:
                 unused[rel] = p.stat().st_size
@@ -97,7 +126,10 @@ def plan():
     for rel in sorted(unused):
         if not any(rel.startswith(c + "/") for c in covered):
             entries.append(rel)
-    return sorted(entries), sum(unused.values()), f"{len(unused)} unused pictures"
+    preview = sum(f.stat().st_size for f in (ROOT / PREVIEW).rglob("*") if f.is_file()) if (ROOT / PREVIEW).is_dir() else 0
+    if preview:
+        entries.append(PREVIEW)
+    return sorted(entries), sum(unused.values()) + preview, f"{len(unused)} unused pictures and the {PREVIEW}/ folder"
 
 
 def write(entries):
@@ -111,8 +143,66 @@ def write(entries):
     (ROOT / "_config.yml").write_text(cfg, encoding="utf-8")
 
 
+def config_lists(cfg):
+    """The include: and exclude: lists of _config.yml (plain '  - "x"' items)."""
+    out, key = {"include": [], "exclude": []}, None
+    for line in cfg.splitlines():
+        m = re.match(r"^([a-z_]+):", line)
+        if m:
+            key = m.group(1)
+            continue
+        m = re.match(r'^\s+-\s+"?([^"#]+?)"?\s*$', line)
+        if m and key in out:
+            out[key].append(m.group(1).rstrip("/"))
+    return out["include"], out["exclude"]
+
+
+def published_size():
+    """Bytes and files GitHub Pages (Jekyll) will publish: no dot or underscore paths unless included, no excluded ones.
+    Within about 0.5% of the real artifact (checked against GitHub's own build on 17 Dec 2026)."""
+    inc, exc = config_lists((ROOT / "_config.yml").read_text(encoding="utf-8"))
+    exc += ["Gemfile", "Gemfile.lock", "node_modules", "vendor/bundle", "vendor/cache", "vendor/gems", "vendor/ruby"]
+    exact = set(exc)
+    total = files = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        rel_dir = pathlib.Path(dirpath).relative_to(ROOT).as_posix()
+        rel_dir = "" if rel_dir == "." else rel_dir + "/"
+        keep = []
+        for d in dirnames:
+            r = rel_dir + d
+            hidden = d.startswith((".", "_")) and not any(r == i or r.startswith(i + "/") or i.startswith(r + "/") or
+                                                          ("/" + i + "/") in ("/" + r + "/") for i in inc)
+            if not hidden and r not in exact:
+                keep.append(d)
+        dirnames[:] = keep
+        for f in filenames:
+            r = rel_dir + f
+            if any(seg.startswith((".", "_")) for seg in r.split("/")) and \
+                    not any(r == i or r.startswith(i + "/") or ("/" + i + "/") in ("/" + r) for i in inc):
+                continue
+            if r in exact or any(r.startswith(e + "/") for e in exc):
+                continue
+            total += os.path.getsize(os.path.join(dirpath, f))
+            files += 1
+    return total, files
+
+
 if __name__ == "__main__":
     entries, size, note = plan()
     if "--check" not in sys.argv:
         write(entries)
     print(f"pages trim: {note}, {size / 2**20:.0f} MB left out of the published site in {len(entries)} entries")
+    if "--check" not in sys.argv:
+        total, files = published_size()
+        line = f"published site (estimate): {total / 1e6:.0f} MB unpacked in {files} files; warning above {WARN_MB} MB"
+        print(line)
+        if total > WARN_MB * 1e6:
+            msg = (f"The published site is {total / 1e6:.0f} MB unpacked, over the {WARN_MB} MB guard "
+                   f"(GitHub Pages limit 1 GB). Leave more files out (scripts/pages_trim.py) before it is refused.")
+            print(f"::warning::{msg}")
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                    fh.write(f"### Published size\n- WARNING: {msg}\n")
+        elif os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                fh.write(f"### Published size\n- {line}\n")
