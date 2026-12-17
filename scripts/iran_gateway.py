@@ -399,7 +399,16 @@ def bank_alt():
 
 
 def top():
-    return "\n    ".join((hero(), glance(), map_band(), pillars(), services_link(), compare(), updates(), search()))
+    return "\n    ".join((hero(), glance(), map_band(), pillars(), services_link(), faces_link(), compare(), updates(), search()))
+
+
+def faces_link():
+    """Link to the Faces gallery (scripts/build_faces.py), only once someone is published; kept when the hub is rebuilt."""
+    try:
+        import build_faces
+        return build_faces.link_if_published()
+    except Exception:
+        return ""
 
 
 def services_link():

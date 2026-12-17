@@ -481,6 +481,17 @@ START = {
 _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
+def faces_link():
+    """Link to the Faces gallery (scripts/build_faces.py), only once someone is published."""
+    try:
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_faces
+        return build_faces.link_if_published()
+    except Exception:
+        return ""
+
+
 def start_block():
     """Starting a business: the Iran Navigator guide, as a sub-section of Companies."""
     steps = "".join(
@@ -530,7 +541,7 @@ def directory(companies):
       <p>{t(intro)}</p>
       <p class="k-how">{t(how)}</p>
     </div>
-    {start_block()}
+    {faces_link()}{start_block()}
     {"".join(blocks)}
   </main>"""
     draft = all(c["status"] == "draft" for c in companies)

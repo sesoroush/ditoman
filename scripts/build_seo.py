@@ -57,6 +57,15 @@ ARTICLES |= STORIES
 DATA_SOURCES = {"posts.html": ["telegram/feed.json"], "prices.html": ["market"], "calendar.html": ["calendar"]}
 # one page per price (scripts/build_price_pages.py): dated by the price data, rewritten twice a day
 DATA_SOURCES.update({p.name: ["market/series"] for p in ROOT.glob("*-price*.html")})
+# Faces (scripts/build_faces.py, Dec 2026): each person page is dated by its record, the gallery by the folder
+try:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import faces_data as FACES
+    DATA_SOURCES.update({n: [f"data/faces/{p['slug']}.json"] for p in FACES.published()
+                         for n in (FACES.page_of(p), FACES.page_of(p)[:-5] + ".en.html")})
+    DATA_SOURCES.update({n: ["data/faces"] for n in (FACES.GALLERY, FACES.GALLERY[:-5] + ".en.html")})
+except Exception:
+    FACES = None
 PDFS = ["whitepaper-v5.pdf", "whitepaper-v5-fa.pdf"]
 
 ORG = {
@@ -424,6 +433,14 @@ def graph_for(name, title, desc, image, text):
         else:
             page["@type"] = "CollectionPage"
         return [page, crumbs(*trail, (short, name))]
+    face = FACES.page_ld(name, page_lang(name), title, desc) if FACES else None
+    if face:   # Faces (build_faces.py): the gallery is a CollectionPage, each person a ProfilePage about a Person
+        node, tail = face
+        page.update(node)
+        if tail:
+            gallery = FACES.GALLERY if page_lang(name) == "fa" else FACES.GALLERY[:-5] + ".en.html"
+            return [page, crumbs(home, ("چهره‌ها" if page_lang(name) == "fa" else "Faces", gallery), (tail[0], name))]
+        return [page, crumbs(home, (short, name))]
     if name in company_slugs():
         firm = re.sub(r"\s*\(.*$", "", short)
         page["about"] = {"@type": "Organization", "name": firm}
