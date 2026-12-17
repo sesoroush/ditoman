@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the price strip once when the prices are over 2 hours old
 
 concurrency:
   group: home-page-${{ github.ref }}
@@ -102,3 +103,24 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ]; then args="--since $BEFORE"; fi
           if [ -n "$EXPECT" ]; then args="$args --expect $EXPECT"; fi
           python3 scripts/home_check.py $args
+      # GitHub runs scheduled workflows late or not at all on busy days (17 Dec 2026: three to six hours), so every
+      # publish also looks at the prices: when they are over 2 hours old, the price strip is started once. This
+      # never stops the home page: it runs last, whatever happened before, and its own errors are ignored.
+      - name: Prices over 2 hours old? Start the price strip once
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main || true
+          if ! python3 scripts/price_freshness.py stale origin/main; then exit 0; fi
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/prices-live.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
+          if [ "$n" != "0" ]; then echo "the price strip is already running or queued; not started again"; exit 0; fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "run on $GITHUB_REF_NAME, not main: the price strip would be started once (not started)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          if gh workflow run prices-live.yml --ref main; then
+            echo "Prices were over 2 hours old: the price strip was started once." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Price strip not started::the prices are over 2 hours old and the price strip could not be started"
+          fi
