@@ -18,6 +18,12 @@ name: Post to Telegram
 
 permissions:
   contents: write
+  actions: read   # to see earlier runs of this workflow (the wait step below)
+
+# Two posts pushed seconds apart start two runs. There is deliberately NO concurrency group: GitHub keeps only one
+# pending run per group and cancels the older pending one, so a third quick push would lose a post. Instead each run
+# waits for every earlier run of this workflow to finish (step "Wait for earlier posting runs"), so posts go out in
+# push order, none is cancelled, and each run sends only the files its own push added (no duplicates).
 
 on:
   push:
@@ -35,6 +41,10 @@ on:
         default: ""
       max_parts:
         description: "Optional: how many text messages one post may use (default 2)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test only: seconds each Telegram call pretends to take. Nothing is sent, the feed is not pushed."
         required: false
         default: ""
 
@@ -60,6 +70,22 @@ jobs:
           fi
           echo "Posts to send:"; cat files.txt
 
+      - name: Wait for earlier posting runs (keeps the order; never cancels)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s files.txt ] || exit 0
+          # Run numbers follow the order of the pushes. Wait until every earlier run of this workflow has completed,
+          # at most 20 minutes; then post anyway with a warning (better late out of order than never).
+          for i in $(seq 1 120); do
+            earlier="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/telegram.yml/runs?per_page=50" \
+              --jq "[.workflow_runs[] | select(.run_number < $GITHUB_RUN_NUMBER and .status != \"completed\") | .run_number] | join(\" \")" || echo "?")"
+            if [ -z "$earlier" ]; then echo "No earlier run is still posting: $(date -u +%H:%M:%S) UTC"; exit 0; fi
+            echo "$(date -u +%H:%M:%S) waiting for earlier run(s): $earlier"
+            sleep 10
+          done
+          echo "::warning::Earlier Telegram runs were still busy after 20 minutes; posting anyway."
+
       - name: Check the posts against the site (nothing is sent if a linked page or image is missing)
         run: |
           # scripts/publish_check.py --gate: every ditoman.com page and image a post uses must be on the site, and a
@@ -83,6 +109,17 @@ jobs:
           # How many text messages one post may use. 1 = always a single message.
           MAX_PARTS="${{ github.event.inputs.max_parts || vars.TELEGRAM_MAX_PARTS || '2' }}"
           echo "Each post may use up to $MAX_PARTS text message(s) of 4096 UTF-16 units."
+          DRY="${{ github.event.inputs.dry_run }}"
+          if [ -n "$DRY" ]; then
+            # Test mode: every call to the Telegram API only waits DRY seconds and answers ok; nothing reaches the channel.
+            echo "DRY RUN: nothing is sent to Telegram."
+            curl() {
+              case "$*" in
+                *api.telegram.org*) sleep "$DRY"; echo "{\"ok\":true,\"result\":{\"message_id\":0}}"; echo "$(date -u +%H:%M:%S) dry call" >&2 ;;
+                *) command curl "$@" ;;
+              esac
+            }
+          fi
           DEL="${{ github.event.inputs.delete }}"
           for id in $(echo "$DEL" | tr ',' ' '); do
             curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/deleteMessage" -d "chat_id=$CHAT_ID" -d "message_id=$id" | jq '{ok, description}'
@@ -159,7 +196,7 @@ jobs:
               echo "$resp" | jq '{ok, description, message_id: .result.message_id}'
               echo "$resp" | jq -e '.ok' > /dev/null || exit 1
             }
-            echo "Sending $f"
+            echo "Sending $f at $(date -u +%H:%M:%S) UTC"
             if [ -n "$video" ]; then
               video="$(pick_video "$video")"
               echo "Video preview from: $video"
@@ -206,6 +243,7 @@ jobs:
             else
               send_text
             fi
+            echo "Sent $f at $(date -u +%H:%M:%S) UTC"
           done < files.txt
 
       - name: Update website feed
@@ -213,10 +251,21 @@ jobs:
         run: |
           # Pillow makes the light post picture telegram/thumbs/<id>.webp (Post Picture Rule, coordination/DESIGN_SYSTEM.md)
           python3 -m pip install --quiet pillow || echo "no Pillow: build_feed falls back to existing light pictures"
-          python3 scripts/build_feed.py
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add telegram/feed.json telegram/thumbs
-          git commit -m "Update posts feed" || echo "no change"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if [ -n "${{ github.event.inputs.dry_run }}" ] || [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            python3 scripts/build_feed.py
+            echo "Test or branch run: the feed is built but not pushed."; git status --short telegram | head; exit 0
+          fi
+          # Build the feed from the newest main, so a run that started from an older commit does not fight the feed
+          # commit of the run before it. Up to three tries.
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/build_feed.py
+            git add telegram/feed.json telegram/thumbs
+            if git diff --cached --quiet; then echo "no change"; exit 0; fi
+            git commit -q -m "Update posts feed"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((try * 7))
+          done
+          echo "::warning::The posts feed could not be pushed after three tries; the next post will rebuild it."
