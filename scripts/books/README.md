@@ -157,9 +157,13 @@ Soroush asked for the library to keep growing by itself and for two posts a day.
 |---|---|---|
 | 07:40 → 08:03 | Ditoman book of the day | posts one prepared book (slot "am"): a hopeful, planning, work or production book from data/books/morning.json, a good start to the morning (`pick.py post am`) |
 | 12:47 | Ditoman books: find 10 new books | adds 10 new best-selling / most-read books in our fields, with reviewed jackets |
-| 14:17, 17:17, 01:17, 04:17 | Ditoman books: prepare summaries | each run claims 3 books and publishes their summaries (site only) |
+| 14:17, 17:17, 01:17, 04:17 | Ditoman books: prepare summaries | each run claims up to 3 books and publishes their summaries (site only), but never more than 5 new summaries a Tehran day: once 5 are prepared (or 5 minus the open claims), the run makes none |
 | 21:40 → 22:03 | Ditoman book of the day | posts one prepared book (slot "pm") |
 
+- Daily cap (manager's decision, 17 Dec 2026): at most 5 new summaries on the site per Tehran day; Telegram stays at two book posts a day (am and pm).
+  Before claiming, a run computes how many it may still take:
+  `python3 -c "import sys;sys.path.insert(0,'scripts/books');from common import STATE,load,tehran_today,fresh_claims;s=load(STATE,{});t=tehran_today().isoformat();d=sum(1 for v in s.values() if v.get('prepared')==t);c=sum(1 for k in fresh_claims() if not s.get(k,{}).get('prepared'));print(max(0,min(3,5-d-c)))"`
+  and runs `sync.py claim <that number>` only if it is above 0.
 - `pick.py slot` says which slot it is and whether that slot's book already went out today.
 - `pick.py post` never repeats the field of the previous post, and gives the turn to the field that has waited longest,
   so consecutive posts (every 12 hours) always come from different fields.
