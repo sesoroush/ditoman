@@ -2104,8 +2104,14 @@ def front(items):
 
 
 def _front(items):
+    # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
+    # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
+    import home_feed
+    items = home_feed.pool(items, published_at, valid_image, desk_of)
     feed = [x for x in items if x["desk"] not in ("library",)]
-    lead_pool = lead_items([x for x in feed if x["k"] == "story"])
+    main, picks, why = home_feed.lead([x for x in feed if x["k"] == "story"])
+    lead_pool = [main] + picks if main else []
+    print(f"Home page lead: {main['u'] if main else None} ({why}); picks: {[x['u'] for x in picks]}")
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
     auto = auto_band(items)
@@ -2248,12 +2254,19 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
     return out
 
 
+HOME_ONLY = "--home-only" in sys.argv   # only index.html and index.en.html (the home page workflow, home.yml)
+
+
 def main():
     items = load()
     home = "index.html" if LIVE else "front.html"
     if LIVE:
         keep_classic()
-    pages = {home: front(items)}
+    # with "home_auto" in data/front.json, the home page belongs to the home page workflow (home.yml), which
+    # rebuilds it after every publish and every half hour; the full build (Search upkeep) then leaves it alone,
+    # so the two never write the same file
+    skip_home = LIVE and FRONT.get("home_auto") and not HOME_ONLY
+    pages = {} if skip_home else {home: front(items)}
     en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
     for k in ("markets", "technology", "lights"):
         pages[DESKS[k]["href"]] = hub(k, items)
@@ -2272,6 +2285,8 @@ def main():
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    if HOME_ONLY:   # the other pages stay as Search upkeep last wrote them
+        pages = {home: pages[home]}
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():

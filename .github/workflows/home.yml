@@ -1,0 +1,76 @@
+name: Home page
+
+# The automatic home page (17 Dec 2026): index.html and index.en.html are rebuilt after every publish and every
+# half hour (so a pin that expires gives the lead back on time), then checked: the newest published article
+# must be the lead. Ordering uses only each article's publish time (scripts/home_feed.py).
+# A publish is a push of pages to main; a Telegram post is pushed after its page, and runs this again.
+# Only index.html and index.en.html are written here (data/front.json "home_auto": Search upkeep leaves them alone).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "telegram/*.md"
+      - "data/front.json"
+      - "data/editorial.json"
+      - "search-index.json"
+      - "scripts/build_front.py"
+      - "scripts/home_feed.py"
+      - "scripts/home_check.py"
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      expect:
+        description: "Optional: the page that must be the lead after this run, e.g. my-new-report.html"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: home-page-${{ github.ref }}
+  cancel-in-progress: true   # a newer publish makes an older run's home page out of date
+
+jobs:
+  home:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the publish time of a page is the time of the commit that first added it
+      - name: Install image check dependency
+        run: python3 -m pip install --quiet pillow
+      - name: Build the home page (fa/en)
+        run: python3 scripts/build_front.py --live --home-only
+      - name: Commit the home page
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice::run on $GITHUB_REF_NAME, not main: nothing is pushed"
+            exit 0
+          fi
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add index.html index.en.html
+            git commit -m "Home page: newest articles first" || { echo "home page unchanged"; exit 0; }
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            # main moved (another publish): start again from the newest main, so the home page includes it
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main && git reset --hard origin/main
+            python3 scripts/build_front.py --live --home-only
+            sleep 5
+          done
+          echo "::warning title=Home page not pushed::three tries did not push; the next run (at most half an hour) redoes this"
+          { echo "### ⚠️ Home page not pushed"; echo "Three tries did not push; the next run (at most half an hour) redoes this."; } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Check that the newest article is the lead
+        env:
+          BEFORE: ${{ github.event.before }}
+          EXPECT: ${{ inputs.expect }}
+        run: |
+          args=""
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ]; then args="--since $BEFORE"; fi
+          if [ -n "$EXPECT" ]; then args="$args --expect $EXPECT"; fi
+          python3 scripts/home_check.py $args

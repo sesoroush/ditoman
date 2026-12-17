@@ -19,7 +19,9 @@
    "until": "2027-03-14T23:59:00Z"
   }
  ],
- "_pin_note": "pin: keep a report in the lead until a set time, e.g. [{\"u\": \"page.html\", \"until\": \"2026-12-05T18:00:00Z\"}]. Without \"until\", or after it, the pin is ignored and the newest story leads again. The homepage is rebuilt on every push of pages and every four hours.",
+ "_pin_note": "pin: keep a report in the lead from \"from\" until \"until\" (ISO, UTC), e.g. [{\"u\": \"page.html\", \"from\": \"2026-12-18T09:00:00Z\", \"until\": \"2026-12-18T18:00:00Z\"}]. Automatic home page (17 Dec 2026, scripts/home_feed.py): the next article published after \"from\" takes the lead again, so every new article reaches the top. Without \"from\" the pinned report's own publish time is used (it never holds the lead against a newer article). Without \"until\", or after it, the pin is ignored. The home page is rebuilt by home.yml after every push of pages and every half hour.",
  "image_quarantine": [],
- "_image_quarantine_note": "Do not show this report on image-led lists until an approved full-size cover passes scripts/image_quality.py. Article remains public. Remove only after visual QA in FA and EN."
+ "_image_quarantine_note": "Do not show this report on image-led lists until an approved full-size cover passes scripts/image_quality.py. Article remains public. Remove only after visual QA in FA and EN.",
+ "home_auto": true,
+ "_home_auto_note": "home_auto: true = index.html and index.en.html are built only by the home page workflow (home.yml: after every publish and every half hour); Search upkeep leaves them alone. Set to false to give the home page back to Search upkeep."
 }
