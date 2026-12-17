@@ -173,6 +173,7 @@ jobs:
             echo "## Our build compared with GitHub's publish run $ref (commit ${parent:0:8})"
             echo "- files: ours $(wc -l < mine.sum), GitHub's $(wc -l < theirs.sum)"
             echo "- size: ours $(du -sb mine | cut -f1) bytes, GitHub's $(du -sb theirs | cut -f1) bytes"
+            echo "- artifact (compressed, what the Pages limit is measured on): ours $(gh api "repos/$R/actions/artifacts/$mine" --jq .size_in_bytes) bytes, GitHub's $(gh api "repos/$R/actions/artifacts/$theirs" --jq .size_in_bytes) bytes"
             d="$(diff theirs.sum mine.sum || true)"
             if [ -z "$d" ]; then echo "- **identical: every file has the same name and the same SHA-256**"
             else
@@ -196,6 +197,45 @@ jobs:
             for f in _config.yml .github/workflows/pages.yml scripts/build_front.py; do
               echo "- $f: ours $([ -e mine/$f ] && echo present || echo absent), GitHub's $([ -e theirs/$f ] && echo present || echo absent)"
             done
+            echo "### Pages and pictures"
+            python3 - <<'PY'
+          import pathlib, re
+          mine, theirs = pathlib.Path("mine"), pathlib.Path("theirs")
+          def htmls(root): return {p.relative_to(root).as_posix() for p in root.rglob("*.html")}
+          hm, ht = htmls(mine), htmls(theirs)
+          gone = sorted(ht - hm); outside = [x for x in gone if not x.startswith("preview/")]
+          print(f"- HTML pages: ours {len(hm)}, GitHub's {len(ht)}; missing in ours: {len(gone)}, of them outside preview/: {len(outside)} {outside[:10]}")
+          print(f"- files left out of ours (in GitHub's only): {sum(1 for p in theirs.rglob('*') if p.is_file() and not (mine / p.relative_to(theirs)).exists())}")
+          ref = re.compile(r'(?:\bsrc|\bposter)\s*=\s*["\']([^"\']+)["\']|\bsrcset\s*=\s*["\']([^"\']+)["\']|<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)["\']|<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']', re.I)
+          def local(page, u):
+              u = u.strip().split("#")[0].split("?")[0]
+              if not u or u.startswith(("data:", "javascript:", "blob:")) or "{" in u or "+" in u: return None
+              if u.startswith(("https://ditoman.com/", "http://ditoman.com/")): return u.split("ditoman.com/", 1)[1]
+              if re.match(r"^[a-z]+:|^//", u): return None
+              if u.startswith("/"): return u[1:]
+              return (pathlib.PurePosixPath(page).parent / u).as_posix()
+          def check(root, pages):
+              refs, bad = 0, []
+              for page in sorted(pages):
+                  html = (root / page).read_text(encoding="utf-8", errors="ignore")
+                  for m in ref.finditer(html):
+                      vals = [m.group(1), m.group(3), m.group(4)] + ([s.strip().split(" ")[0] for s in m.group(2).split(",")] if m.group(2) else [])
+                      for v in vals:
+                          if not v: continue
+                          path = local(page, v)
+                          if path is None: continue
+                          path = re.sub(r"(^|/)\./", r"\1", path)
+                          refs += 1
+                          if not (root / path).exists(): bad.append((page, path))
+              return refs, bad
+          fa_en = {p for p in hm if not re.search(r"\.(ar|tr|ru|zh|pt|es|fr|de)\.html$", p)}
+          for label, pages in (("Persian and English pages", fa_en), ("all published pages", hm)):
+              r1, b1 = check(mine, pages); r2, b2 = check(theirs, pages & ht)
+              new = sorted(set(b1) - set(b2))
+              print(f"- {label}: {len(pages)} pages, {r1} picture references (src, srcset, og:image, twitter:image); "
+                    f"missing in ours: {len(set(b1))}, already missing in GitHub's publish: {len(set(b2))}, newly missing: {len(new)}")
+              for x in new[:15]: print(f"    NEW MISSING {x[0]} -> {x[1]}")
+          PY
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
   deploy:
