@@ -29,6 +29,7 @@ ARTICLES.add("philosophy-art-of-living-stoicism-descartes-existentialism.html")
 ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
 ARTICLES.add("nasdaq-2026-gains-erased.html")
 ARTICLES.add("blockchain-projects-real-growth-2026.html")
+ARTICLES.add("davos-2027-hormuz-iran.html")
 
 
 def homepage_stories():
