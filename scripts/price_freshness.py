@@ -2,6 +2,7 @@
 
     python3 scripts/price_freshness.py keep   # after fetch_prices.py: if the new file lost prices the committed
                                              # one had, put the committed file back (never show fewer prices)
+    python3 scripts/price_freshness.py stale  # exit 0 when the prices are over 2 hours old (for home.yml), else 1
     python3 scripts/price_freshness.py age    # warn in the run summary when the newest prices are over 2 hours old
                                              # (a warning, as in Search upkeep: the run itself does not fail)
 
@@ -72,5 +73,17 @@ def age(ref="HEAD"):
     say([f"Last price update {ts} ({hours * 60:.0f} minutes ago)."])
 
 
+def stale(ref="HEAD"):
+    """Exit 0 when the prices are over 2 hours old (or have no time), 1 when they are fresh. Prints nothing else:
+    the home page workflow asks this before it starts the price strip once (home.yml)."""
+    ts = committed(ref).get("fetched_utc")
+    if ts:
+        t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if datetime.datetime.now(datetime.timezone.utc) - t <= MAX_AGE:
+            print(f"prices fresh ({ts})")
+            sys.exit(1)
+    print(f"prices stale ({ts})")
+
+
 if __name__ == "__main__":
-    {"keep": keep, "age": age}[sys.argv[1]](*sys.argv[2:])
+    {"keep": keep, "age": age, "stale": stale}[sys.argv[1]](*sys.argv[2:])
