@@ -140,6 +140,17 @@ jobs:
           build_revision: ${{ needs.decide.outputs.rev }}
           verbose: true
           token: ${{ github.token }}
+      - name: Published size guard (warning above 950 MB unpacked; the GitHub Pages limit is 1 GB)
+        run: |
+          s="$(du -sb _site | cut -f1)"; n="$(find _site -type f | wc -l)"
+          line="Published site: $((s / 1000000)) MB unpacked ($s bytes) in $n files; warning above 950 MB"
+          echo "$line"
+          if [ "$s" -gt 950000000 ]; then
+            msg="The published site is $((s / 1000000)) MB unpacked, over the 950 MB guard (GitHub Pages limit 1 GB). Leave more files out with scripts/pages_trim.py."
+            echo "::warning::$msg"; echo "### Published size" >> "$GITHUB_STEP_SUMMARY"; echo "- WARNING: $msg" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Published size" >> "$GITHUB_STEP_SUMMARY"; echo "- $line" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -235,8 +246,15 @@ jobs:
               print(f"- {label}: {len(pages)} pages, {r1} picture references (src, srcset, og:image, twitter:image); "
                     f"missing in ours: {len(set(b1))}, already missing in GitHub's publish: {len(set(b2))}, newly missing: {len(new)}")
               for x in new[:15]: print(f"    NEW MISSING {x[0]} -> {x[1]}")
+          import json
+          feed = json.loads((mine / "telegram/feed.json").read_text(encoding="utf-8"))
+          thumbs = sorted({i["thumb"].lstrip("/") for i in feed if i.get("thumb")})
+          lost = [x for x in thumbs if not (mine / x).exists()]
+          print(f"- telegram/feed.json thumb pictures: {len(thumbs)} distinct, missing in ours: {len(lost)} {lost[:10]}")
+          if lost: pathlib.Path("thumbs.failed").write_text("\n".join(lost))
           PY
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          [ ! -e thumbs.failed ] || { echo "::error::feed.json thumb pictures missing from the published site: $(cat thumbs.failed | tr '\n' ' ')"; exit 1; }
 
   deploy:
     needs: [decide, build]
