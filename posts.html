@@ -30,29 +30,37 @@
     #reports ul { padding-inline-start: 1.4em; }
     #reports li + li { margin-block-start: 6px; }
     #reports summary { cursor: pointer; font-weight: 700; margin-block-start: 14px; }
-    .feed { display: grid; gap: 22px; max-width: 760px; }
-    .post { border: 1px solid var(--line); border-radius: 26px; background: var(--surface); overflow: hidden;  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-    .post:hover { transform: translateY(-3px); border-color: rgba(127,245,222,.45); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
-    .post-text strong { color: var(--mint); font-weight: 800; }
-    .post .open { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--spectrum); color: #04090c; font-weight: 700; font-size: .95rem; }
-    .post .open:hover, .post .open:focus-visible { filter: brightness(1.08); outline: none; }
-    .post .more { cursor: pointer; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--mint); font: inherit; font-weight: 600; font-size: .95rem; }
-    .post .more:hover { background: rgba(127,245,222,.1); }
-    /* the one 16:9 frame of the site (Universal Image Display Standard V1.0): same rules as .dm-frame in the home page */
-    .dm-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1417; border-bottom: 1px solid var(--line); }
-    .dm-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; }
-    .post-body { padding: 24px 26px 22px; }
-    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
-    .post-meta .fa-date { font-family: var(--fa); }
-    .post-text p { white-space: pre-line; line-height: 1.95; margin-bottom: 14px; font-size: 1.04rem; unicode-bidi: plaintext; }
-    .post-text p[dir="rtl"] { font-family: var(--fa); text-align: right; }
-    .post-text p:first-child { font-weight: 800; font-size: 1.25rem; }
-    .post-text a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
-    .post-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-    .more { font: 700 0.92rem var(--en); color: var(--mint); background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-    .post.collapsed .post-text { max-height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+    /* "تازه‌ها" as short cards (manager, 17 Dec 2026): date, bold headline, one line of summary, a small picture in a corner;
+       the card leads to the report's page, or opens the full post in place when there is no page; one column on phones, two on wide screens */
+    .feed { display: grid; gap: 16px; max-width: none; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) { .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; } }
+    .feed > .btn, .feed > .empty { grid-column: 1 / -1; justify-self: center; }
+    .pc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .2s ease; }
+    .pc.no-pic { grid-template-columns: minmax(0, 1fr); }
+    .pc:hover, .pc:focus-within { border-color: #192B78; }
+    .pc-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pc-id { display: none; }
+    .pc-date { color: var(--muted); font-size: 0.82rem; }
+    .pc-date .fa-date { font-family: var(--fa); }
+    .pc-t { margin: 0; font-size: 1.04rem; font-weight: 800; line-height: 1.6; }
+    html[data-lang="en"] .pc-t, .pc-t[lang="en"] { line-height: 1.35; }
+    .pc-t a, .pc-t button { color: inherit; text-decoration: none; font: inherit; text-align: start; background: none; border: 0; padding: 0; cursor: pointer; }
+    .pc-t a::after, .pc-t button::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+    .pc-t a:focus-visible, .pc-t button:focus-visible { outline: none; }
+    .pc-t a:focus-visible::after, .pc-t button:focus-visible::after { outline: 2px solid #192B78; outline-offset: 2px; }
+    .pc-sum { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .pc-note { margin: 0; color: #5C5248; font-size: 0.8rem; font-weight: 600; }
+    .pc-go { color: #192B78; font-size: 0.84rem; font-weight: 600; }
+    .pc-pic { width: 92px; height: 92px; border-radius: 10px; overflow: hidden; background: #F5EBE1; }
+    .pc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pc-full { grid-column: 1 / -1; position: relative; z-index: 1; border-top: 1px solid var(--line); padding-top: 12px; }
+    .pc-full[hidden] { display: none; }
+    .pc-full p { white-space: pre-line; line-height: 1.95; margin-bottom: 12px; font-size: 1rem; unicode-bidi: plaintext; }
+    .pc-full p[dir="rtl"] { font-family: var(--fa); text-align: right; }
+    .pc-full a { color: #192B78; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+    .pc-full strong { font-weight: 800; }
     .empty { color: var(--muted); }
-    @media (max-width: 600px) { .post-body { padding: 20px 18px; } }
+    @media (max-width: 420px) { .pc { grid-template-columns: minmax(0, 1fr) 72px; padding: 14px; gap: 12px; } .pc-pic { width: 72px; height: 72px; } }
   </style>
 <script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
   <link rel="stylesheet" href="theme.css?v=20261204b" />
@@ -462,71 +470,125 @@
         return blocks;
       }
       function isEnglish(block) { return block.l === "en"; }
-      function renderPost(it) {
+      var english = document.documentElement.getAttribute("data-lang-lock") === "en";
+
+      // titles of the reports, from the report archive above (already in this page's HTML, in its own language)
+      var titles = {};
+      document.querySelectorAll("#reports a[href]").forEach(function (a) {
+        var h = a.getAttribute("href").replace(/\.en\.html$/, ".html");
+        if (!titles[h]) titles[h] = { t: a.textContent.trim(), href: a.getAttribute("href") };
+      });
+      // The page a post belongs to. Its file name is in the post's id (date-NN-<page>[-part]); a daily post
+      // (press, world, prices) leads to the page its first ditoman.com link names. No page: the card opens in place.
+      var DAILY = /-(press|world|movers-am|movers-pm|calendar)$/;
+      function links(it) { return (it.text.match(/(?:https?:\/\/)?(?:www\.)?ditoman\.com\/([A-Za-z0-9_\-\/]+\.html)/g) || []).map(function (u) { return u.replace(/^.*ditoman\.com\//, ""); }); }
+      function page(it) {   // the id without its date and order; a part number (-1, -2, -1b) is tried off as well
+        var whole = it.id.replace(/^\d{4}-\d\d-\d\d-(\d\d-)?(\d\d-)?/, ""), l = links(it);
+        var names = [whole, whole.replace(/-\d{1,2}[a-z]?$/, "")];
+        for (var i = 0; i < names.length; i++) if (l.indexOf(names[i] + ".html") >= 0 || coveredReports.has(names[i]) || titles[names[i] + ".html"]) return names[i] + ".html";
+        if (DAILY.test(it.id) && l.length) return l[0];
+        return "";
+      }
+      function plain(s) { return s.replace(/\*\*?([^*]+)\*\*?/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/^[^\p{L}\p{N}«"(]+/u, "").replace(/\s+/g, " ").trim(); }
+      function lines(it, lang) {   // the headline and the one line of summary, in one language
+        var bs = paragraphs(it).filter(function (b) { return lang === "en" ? b.l === "en" : b.l !== "en"; })
+          .map(function (b) { return plain(b.t.split("\n")[0]); }).filter(function (s) { return s.length > 1; });
+        return [bs[0] || "", bs[1] || ""];
+      }
+      function head(it) { return plain(it.text.split("\n")[0]); }
+      function enLines(c) {   // English headline: the post's own English text, else the English title of its page
+        var first = c.posts[c.posts.length - 1];
+        if (first.text_en) return lines(first, "en");
+        var tt = english && c.page && titles[c.page];
+        if (!tt) return ["", ""];
+        var kind = (first.id.match(DAILY) || [])[1];
+        var daily = { press: "Iran press review", world: "World news digest", "movers-am": "Midday price analysis", "movers-pm": "Evening price analysis", calendar: "Market calendar" };
+        return [kind ? daily[kind] : tt.t, ""];
+      }
+      function href(c) { return english && titles[c.page] ? titles[c.page].href : c.page; }
+
+      // One card per story: posts of the same page within two days (parts of one report, or the same post sent again)
+      // are shown once, at the place of the newest, with a line that says where the other posts come from.
+      var cards = [], open = {};
+      items.forEach(function (it) {
+        var pg = page(it), key = pg && !DAILY.test(it.id) ? pg : "";
+        var c = key && open[key];
+        if (c && Math.abs(new Date(c.posts[0].date) - new Date(it.date)) <= 2 * 864e5) { c.posts.push(it); return; }
+        c = { page: pg, posts: [it] };
+        cards.push(c);
+        if (key) open[key] = c;
+      });
+      // the English page shows the posts that have an English headline (a post's signature line is not one)
+      if (english) cards = cards.filter(function (c) { return enLines(c)[0]; });
+      function note(c) {
+        var n = c.posts.length; if (n < 2) return "";
+        var heads = c.posts.map(head), again = heads.length - heads.filter(function (h, i) { return heads.indexOf(h) === i; }).length, parts = n - again;
+        var fa = "این گزارش در کانال در " + fd(n) + " پست آمد" + (parts > 1 ? "، " + fd(parts) + " بخش" : "") + (again ? (parts > 1 ? " و " : "، ") + fd(again) + " ارسال دوباره‌ی همان پست" : "") + "؛ اینجا یک بار.";
+        var en = "In the channel this report came in " + n + " posts" + (parts > 1 ? ", " + parts + " parts" : "") + (again ? (parts > 1 ? " and " : ", ") + again + " repeat" + (again > 1 ? "s" : "") + " of the same post" : "") + "; here once.";
+        return '<p class="pc-note"><span lang="fa">' + esc(fa) + '</span><span lang="en">' + esc(en) + "</span></p>";
+      }
+      function date(it) {
         var p = it.date.split("-").map(Number), j = g2j(p[0], p[1], p[2]);
-        var blocks = paragraphs(it);
-        var both = blocks.some(function (b) { return b.l === "fa"; }) && blocks.some(isEnglish);
-        var paras = blocks.map(function (b) {
-          return '<p dir="' + (isFa(b.t) ? "rtl" : "ltr") + '"' + (both && b.l ? ' lang="' + b.l + '"' : "") + ">" + linkify(esc(b.t.trim())).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") + "</p>";
+        return '<p class="pc-date"><span lang="en">' + p[2] + " " + EN_M[p[1] - 1] + " " + p[0] + '</span><span class="fa-date" dir="rtl" lang="fa">' + fd(j[2]) + " " + FA_M[j[1] - 1] + " " + fd(j[0]) + "</span></p>";
+      }
+      function full(it) {
+        return paragraphs(it).map(function (b) {
+          return '<p dir="' + (isFa(b.t) ? "rtl" : "ltr") + '"' + (b.l ? ' lang="' + b.l + '"' : "") + ">" + linkify(esc(b.t.trim())).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>") + "</p>";
         }).join("");
-        var long = it.text.length > 700;
-        var m = it.text.match(/(?:https?:\/\/)?(?:www\.)?ditoman\.com\/([A-Za-z0-9_\-\/]+\.html)/) || it.text.match(/\b([a-z0-9-]+\.html)\b/);
-        var own = m ? m[1] : "";
-        var actions = (long ? '<button class="more" type="button"><span lang="fa">ادامه</span><span lang="en">Read more</span></button>' : "") +
-          (own ? '<a class="open" href="' + own + '"><span lang="fa">خواندن گزارش ←</span><span lang="en">Read the report →</span></a>' : "");
-        // A post with no English at all is shown in the Persian version only.
-        var hasEn = blocks.some(isEnglish);
-        // Image Display Standard V1.0 (4 Dec 2026): the picture of a post is the 16:9 editorial picture of the report it links
-        // (no text, no logo). The square social cover of the post is not shown here; a post without a report picture has none.
-        var slug = own.replace(/^.*\//, "").replace(/\.html$/, "");
-        var edImg = coveredReports.has(slug) ? '<span class="dm-frame"><img loading="lazy" src="editorial/' + slug + '/16x9-800.webp" srcset="editorial/' + slug + '/16x9-400.webp 400w, editorial/' + slug + '/16x9-800.webp 800w, editorial/' + slug + '/16x9-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px" alt="" width="800" height="450" onerror="this.parentNode.remove()" /></span>' : "";
-        return '<article class="post' + (long ? " collapsed" : "") + '" id="' + esc(it.id) + '"' + (hasEn ? "" : ' lang="fa"') + ">" +
-          edImg +
-          '<div class="post-body"><div class="post-meta"><span lang="en">' + p[2] + " " + EN_M[p[1] - 1] + " " + p[0] + '</span><span class="fa-date" dir="rtl" lang="fa">' + fd(j[2]) + " " + FA_M[j[1] - 1] + " " + fd(j[0]) + "</span></div>" +
-          '<div class="post-text">' + paras + "</div>" +
-          (actions ? '<div class="post-actions">' + actions + "</div>" : "") +
-          "</div></article>";
+      }
+      function renderCard(c) {
+        var it = c.posts[0], first = c.posts[c.posts.length - 1];   // the newest post's date; the first post's headline
+        var fa = lines(first, "fa"), en = enLines(c);
+        var t = (fa[0] ? '<span lang="fa">' + esc(fa[0]) + "</span>" : "") + (en[0] ? '<span lang="en">' + esc(en[0]) + "</span>" : "");
+        var s = (fa[1] ? '<span lang="fa">' + esc(fa[1]) + "</span>" : "") + (en[1] ? '<span lang="en">' + esc(en[1]) + "</span>" : "");
+        var hasEn = !!en[0], pic = it.thumb || first.thumb;
+        var ids = c.posts.slice(1).map(function (p) { return '<span class="pc-id" id="' + esc(p.id) + '"></span>'; }).join("");   // links to the other posts still land here
+        var go = c.page
+          ? '<h3 class="pc-t"><a href="' + esc(href(c)) + '">' + t + "</a></h3>"
+          : '<h3 class="pc-t"><button type="button" aria-expanded="false">' + t + "</button></h3>";
+        return '<article class="pc' + (pic ? "" : " no-pic") + '" id="' + esc(it.id) + '"' + (hasEn ? "" : ' lang="fa"') + ">" +
+          '<div class="pc-body">' + ids + date(it) + go + (s ? '<p class="pc-sum">' + s + "</p>" : "") + note(c) +
+          (c.page ? '<span class="pc-go"><span lang="fa">خواندن گزارش ←</span><span lang="en">Read the report →</span></span>' : "") + "</div>" +
+          (pic ? '<span class="pc-pic"><img loading="lazy" src="' + esc(small(pic)) + '" alt="" width="92" height="92" onerror="this.parentNode.parentNode.classList.add(\'no-pic\');this.parentNode.remove()" /></span>' : "") +
+          (c.page ? "" : '<div class="pc-full" hidden>' + full(it) + "</div>") + "</article>";
       }
 
-      var batchSize = 15, offset = 0;
-      var english = document.documentElement.getAttribute("data-lang-lock") === "en";
-      if (english) items = items.filter(function (it) { return paragraphs(it).some(isEnglish); });
+      var batchSize = 20, offset = 0;
       el.innerHTML = "";
       var more = document.createElement("button");
       more.className = "btn btn-ghost";
       more.type = "button";
       more.innerHTML = '<span lang="fa">پست‌های قدیمی‌تر</span><span lang="en">Older posts</span>';
       el.appendChild(more);
-      function appendPosts(count) {
-        more.insertAdjacentHTML("beforebegin", items.slice(offset, offset + count).map(renderPost).join(""));
+      function appendCards(count) {
+        more.insertAdjacentHTML("beforebegin", cards.slice(offset, offset + count).map(renderCard).join(""));
         offset += count;
-        if (offset >= items.length) more.remove();
-      }
-      if (!items.length) {
-        el.innerHTML = '<p class="empty"><span lang="fa">هنوز پستی نیست.</span><span lang="en">No posts yet.</span></p>';
-        return;
+        if (offset >= cards.length) more.remove();
       }
       function showLinkedPost() {
         var targetId = location.hash.slice(1);
         if (!targetId) return;
-        var index = items.findIndex(function (it) { return it.id === targetId; });
+        var index = cards.findIndex(function (c) { return c.posts.some(function (p) { return p.id === targetId; }); });
         if (index < 0) return;
-        if (index >= offset) appendPosts(index + 1 - offset);
-        document.getElementById(targetId).scrollIntoView();
+        if (index >= offset) appendCards(index + 1 - offset);
+        var card = document.getElementById(targetId).closest(".pc"), b = card.querySelector(".pc-t button");
+        if (b && b.getAttribute("aria-expanded") === "false") b.click();
+        card.scrollIntoView();
       }
-      appendPosts(batchSize);
+      appendCards(batchSize);
       showLinkedPost();
       window.addEventListener("hashchange", showLinkedPost);
       more.addEventListener("click", function () {
-        var firstNew = items[offset];
-        appendPosts(batchSize);
+        var firstNew = cards[offset].posts[0];
+        appendCards(batchSize);
         var post = document.getElementById(firstNew.id);
         post.tabIndex = -1;
         post.focus();
       });
-      el.addEventListener("click", function (e) {
-        var b = e.target.closest(".more"); if (!b) return;
-        var post = b.closest(".post"); post.classList.remove("collapsed"); b.remove();
+      el.addEventListener("click", function (e) {   // a card without a page opens the full post in place
+        var b = e.target.closest(".pc-t button"); if (!b) return;
+        var f = b.closest(".pc").querySelector(".pc-full"), on = b.getAttribute("aria-expanded") === "true";
+        b.setAttribute("aria-expanded", on ? "false" : "true"); f.hidden = on;
       });
     }).catch(function () { document.getElementById("feed").innerHTML = '<p class="empty"><span lang="fa">پست‌ها بارگذاری نشد.</span><span lang="en">Posts could not be loaded.</span></p>'; });
   })();
