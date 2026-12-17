@@ -47,7 +47,7 @@ def keep():
     old, new = committed(), json.loads(FILE.read_text(encoding="utf-8"))
     lost = sorted(prices(old) - prices(new))
     if lost:
-        FILE.write_text(json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        subprocess.run(["git", "checkout", "HEAD", "--", "market/latest.json"], cwd=ROOT, check=True)   # byte for byte
         print(f"::warning title=Prices not refreshed::this fetch lost {len(lost)} prices ({', '.join(f'{s}.{k}' for s, k in lost[:8])}); the previous file is kept")
         say([f"### ⚠️ Prices not refreshed", f"This fetch lost {len(lost)} prices; the previous file is kept."])
         return
