@@ -146,11 +146,19 @@ def active_pins(pool, now=None):
     return out
 
 
+def can_lead(x):
+    """Only reports can be the lead or an editors' pick: never a lesson, a book summary (the library), a company
+    record or a market of the atlas (pages in a folder, or not in the story list)."""
+    u = x.get("u", "")
+    return (x.get("k") == "story" and x.get("desk") != "library" and "/" not in u
+            and not NOT_ARTICLE.search(u[:-5]) and "book summary" not in (x.get("ce") or "").lower())
+
+
 def lead(pool, now=None):
     """(lead, three picks, why) from a pool sorted newest first (each entry has "pub", its publish time);
     stories in "not_lead" are left out of both."""
     not_lead = set(front_config().get("not_lead", []))
-    ok = [x for x in pool if x["u"] not in not_lead]
+    ok = [x for x in pool if x["u"] not in not_lead and can_lead(x)]
     if not ok:
         return None, [], "no story"
     pins = active_pins(ok, now)

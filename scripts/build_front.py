@@ -2106,12 +2106,18 @@ def front(items):
 def _front(items):
     # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
     # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
-    import home_feed
-    items = home_feed.pool(items, published_at, valid_image, desk_of)
-    feed = [x for x in items if x["desk"] not in ("library",)]
-    main, picks, why = home_feed.lead([x for x in feed if x["k"] == "story"])
-    lead_pool = [main] + picks if main else []
-    print(f"Home page lead: {main['u'] if main else None} ({why}); picks: {[x['u'] for x in picks]}")
+    # rollback: "home_auto": false in data/front.json gives back the home page as it was before (cards on
+    # classic.html, pins without "from", built by Search upkeep)
+    if FRONT.get("home_auto"):
+        import home_feed
+        items = home_feed.pool(items, published_at, valid_image, desk_of)
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        main, picks, why = home_feed.lead([x for x in feed if x["k"] == "story"])
+        lead_pool = [main] + picks if main else []
+        print(f"Home page lead: {main['u'] if main else None} ({why}); picks: {[x['u'] for x in picks]}")
+    else:
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
     auto = auto_band(items)
