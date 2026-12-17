@@ -331,7 +331,65 @@ def pill(x):
     return f'<span class="fp-pill" style="--dk:{c};color:{ink(c)}">{t(d["fa"], d["en"])}</span>'
 
 
+# The category label on the home page (manager, 17 Dec 2026): plain text, not a black pill. It names the report's own
+# category (سلامت، خودرو، فناوری ...), not the section it is filed under, and links to that category's page.
+CAT_PAGES = [   # (words in the report's category, Persian or English; the page); the first match wins
+    (("health", "medic", "سلامت", "پزشک", "درمان"), "health.html"),
+    (("car", "automotive", "auto", "خودرو"), "automotive.html"),
+    (("housing", "architecture", "building", "مسکن", "معماری", "ساختمان"), "housing.html"),
+    (("book", "کتاب"), "books.html"),
+    (("check", "راستی"), "fact-check.html"),
+    (("lights on", "چراغ روشن", "opportunity", "achievement", "فرصت", "دستاورد"), "lights-on.html"),
+    (("learn", "literacy", "history", "آموزش", "تاریخ", "سواد"), "learn.html"),
+    (("culture", "heritage", " art", "فرهنگ", "هنر", "میراث"), "culture.html"),
+    (("bourse", "بورس"), "bourse.html"),
+    (("tech", "science", "cyber", "energy", "media", "فناوری", "علم", "انرژی", "سایبر", "رسانه"), "technology.html"),
+]
+NOT_A_CATEGORY = ("special report", "گزارش ویژه", "")
+
+
+def cat_of(x):
+    """(Persian name, English name, page or None) of a report's category."""
+    fa, en = (x.get("c") or "").strip(), (x.get("ce") or "").strip()
+    d = DESKS[x["desk"]]
+    if en.lower() in NOT_A_CATEGORY or not fa:
+        fa, en = d["fa"], d["en"]
+    u = x["u"]
+    if u in AUTO_STORIES:
+        return fa, en, "automotive.html"
+    if u in TOPICS["health"]["stories"]:
+        return fa, en, "health.html"
+    if any(u in slugs for _k, _fa, _en, _dfa, _den, slugs, _l in HOUSING_CATS):
+        return fa, en, "housing.html"
+    words = f" {en.lower()} {fa} "
+    for keys, page in CAT_PAGES:
+        if any(k in words for k in keys) and (ROOT / page).exists():
+            return fa, en, page
+    return fa, en, d["href"] if (ROOT / d["href"]).exists() else None
+
+
+def cat_label(x, lead=False):
+    """The label as its own link (never inside the card's link: the card is a box with one stretched headline link).
+    On the lead: «گزارش منتخب · <category>» on one line."""
+    fa, en, page = cat_of(x)
+    name = t(esc(fa), esc(en))
+    cat = f'<a class="dm-cat" href="{page}">{name}</a>' if page else f'<span class="dm-cat">{name}</span>'
+    if lead:
+        return f'<span class="dm-catline ld-kick">{t("گزارش منتخب", "Lead report")}<span class="dm-sep" aria-hidden="true">·</span>{cat}</span>'
+    return f'<span class="dm-catline">{cat}</span>'
+
+
+def go(x, inner, cls="fp-t"):
+    """The headline: the one link of a home card, stretched over the whole card (CSS .dm-go::after)."""
+    return f'<b class="{cls}"><a class="dm-go" href="{esc(x["u"])}">{inner}</a></b>'
+
+
 def card(x, kind="std"):
+    if HOME and kind == "slide":   # "Latest" on the home page: the category is its own link (17 Dec 2026)
+        return (f'<div class="fp-card fp-{kind} dm-box">'
+                f'<span class="fp-img">{cover(x, kind="slide")}</span>'
+                f'<span class="fp-body">{cat_label(x)}{go(x, t(esc(x["f"]), esc(x["t"])))}'
+                f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></div>')
     return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
             f'<span class="fp-img">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
@@ -386,22 +444,21 @@ def lead(items):
     two or three lines of standfirst, the whole card clickable; picks as plain rows of equal height."""
     main, picks = items[0], items[1:4]
     rows = "".join(
-        f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
-        f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
+        f'<div class="ld-row dm-box"><span class="ld-rt">{cat_label(x)}{go(x, t(esc(x["f"]), esc(x["t"])), "ld-rh")}'
+        f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></div>'
         for x in picks)
     return f"""
     <section class="ld" aria-label="Lead">
-      <a class="ld-main" href="{esc(main['u'])}">
+      <div class="ld-main dm-box">
         <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True, kind="lead")}{credit(main)}</span>
         <span class="ld-body">
-          <span class="ld-kick">{t("گزارش منتخب", "Lead report")}</span>
-          {pill(main)}
-          <b class="ld-t">{t(esc(main['f']), esc(main['t']))}</b>
+          {cat_label(main, lead=True)}
+          {go(main, t(esc(main['f']), esc(main['t'])), "ld-t")}
           <span class="ld-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
           <span class="fp-meta ld-when">{when(main)}{kind_note(main)}</span>
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
-      </a>
+      </div>
       <div class="ld-picks">
         <span class="ld-h">{t("انتخاب تحریریه", "Editors' picks")}</span>
         {rows}
@@ -1104,8 +1161,8 @@ body[data-fp="o"] .tk-head { color: var(--ob) !important; } body[data-fp="o"] .t
 body[data-fp="o"] .fp { color: var(--ob); padding-top: 28px; }
 body[data-fp="o"] .fp-meta { color: var(--ink2); }
 body[data-fp="o"] .fp-pill { border-radius: 2px; font-size: 0.72rem; padding: 2px 9px; }
-/* one label style for every desk; see desk-labels in theme.css */
-body[data-fp="o"] .fp-pill { background: #090909 !important; color: #f2a01f !important; }
+/* one label style for every desk, plain text (17 Dec 2026); see desk-labels in theme.css */
+body[data-fp="o"] .fp-pill { background: none; color: #5C5248; border: 0; border-radius: 0; padding: 0; font-size: 0.84rem; font-weight: 600; }
 body[data-fp="o"] .fp-kicker { display: inline-block; align-self: flex-start; background: var(--saf); color: var(--ob); padding: 3px 12px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0; }
 /* lead */
 body[data-fp="o"] .fp-lead { gap: 34px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
