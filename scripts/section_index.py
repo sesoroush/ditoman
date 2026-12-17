@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # The pages and their main sections, in page order (manager, 17 Dec 2026). Each item:
 #   (where, english twin target or None, short Persian label, short English label)
 # where = "#id" (an element that has this id; its first h2 gives the label) or ("words of the h2", "new-id") for an h2
+# or ("words", "new-id", "css selector"): the id is set in the browser, for a heading that another program rewrites
+# and that the pages of other languages copy (prices.html: the price-pages block)
 # that has no id yet; it gets that id. The full label is always the heading's own words; the short label (one or two
 # words) is shown on phones. A page with fewer than four main sections gets no box.
 # Not on news, reports or book summaries. Left out on purpose (fewer than four main sections, 17 Dec 2026):
@@ -74,7 +76,7 @@ PAGES = {
                   ("#profit", None, "ترازو", "Tarazu"), ("#live", None, "لحظه‌ای", "Live"),
                   ("#food", None, "مواد غذایی", "Food"), ("#usd", None, "دلار", "Dollar"),
                   ("#gold", None, "طلا و سکه", "Gold"), ("#reports", None, "گزارش‌ها", "Reports"),
-                  (("قیمت هر دارایی، جداگانه|One page for each price", "price-pages"), None, "هر دارایی", "Each price")],
+                  (("قیمت هر دارایی، جداگانه|One page for each price", "price-pages", ".pp-index h2"), None, "هر دارایی", "Each price")],
     },
 }
 
@@ -106,6 +108,13 @@ JS = """
 function init() {   /* the headings come after this script, so it starts once the page is read */
   var box = document.querySelector(".sidx"); if (!box) return;
   var row = box.querySelector(".sidx-row"), links = [].slice.call(row.querySelectorAll("a"));
+  /* a heading another program rewrites, and other languages copy: its id is given here, not in the file */
+  links.forEach(function (a) {
+    var id = a.getAttribute("href").slice(1), sel = a.getAttribute("data-sel"), h;
+    if (sel && !document.getElementById(id) && (h = document.querySelector(sel))) {
+      h.id = id; if (location.hash === "#" + id) h.scrollIntoView({ block: "start" });
+    }
+  });
   function shown(el) { return el && el.getClientRects().length > 0; }
   /* a page that keeps its Persian and English text in two blocks: the link goes to the heading that is shown */
   function target(a) {
@@ -183,12 +192,12 @@ def find(main, ref):
         if not h:
             raise LookupError(f"no heading in {ref}")
         return h, ref[1:], False
-    words, new_id = ref
+    words, new_id = ref[0], ref[1]   # a third part (a CSS selector): the id is given in the browser, not in the file
     for h in re.finditer(r"<h2\b([^>]*)>(.*?)</h2>", main, re.S):
         plain = text(h.group(2))
         if any(w and (plain == w or plain.startswith(w) or w in plain) for w in words.split("|")):
             old = re.search(r'\bid="([^"]+)"', h.group(1))
-            return h, (old.group(1) if old else new_id), not old
+            return h, (old.group(1) if old else new_id), not old and len(ref) == 2
     raise LookupError(f"no heading {words!r}")
 
 
@@ -211,7 +220,7 @@ def build(src, conf, en_page):
         fa, en = langs(re.sub(r"<small\b.*?</small>", "", h.group(2), flags=re.S))   # not the counts in <small>
         if new:
             new_ids.append((h.start(), h.group(1), hid))
-        extra = ""
+        extra = f' data-sel="{ref[2]}"' if isinstance(ref, tuple) and len(ref) > 2 else ""
         if en_ref:   # the English block of a page that holds both languages in two blocks
             h2, hid2, new2 = find(main, en_ref)
             en = text(h2.group(2))
