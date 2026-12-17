@@ -30,6 +30,7 @@ ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
 ARTICLES.add("nasdaq-2026-gains-erased.html")
 ARTICLES.add("blockchain-projects-real-growth-2026.html")
 ARTICLES.add("davos-2027-hormuz-iran.html")
+ARTICLES.add("iran-rare-earths-world-demand.html")
 
 
 def homepage_stories():
