@@ -89,6 +89,9 @@ jobs:
           echo "::warning title=Home page not pushed::three tries did not push; the next run (at most half an hour) redoes this"
           { echo "### ⚠️ Home page not pushed"; echo "Three tries did not push; the next run (at most half an hour) redoes this."; } >> "$GITHUB_STEP_SUMMARY"
           exit 1
+      - name: Age of the prices (a second watch, in case the price strip's schedule does not run; warning only)
+        if: always()
+        run: python3 scripts/price_freshness.py age HEAD
       - name: Check that the newest article is the lead
         if: steps.on.outputs.on == 'true'
         env:
