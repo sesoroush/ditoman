@@ -1255,15 +1255,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
         var ds = ""; for (var k2 = 1; k2 <= 31; k2++) ds += '<option value="' + k2 + '">' + FD(k2) + "</option>";
         d.innerHTML = ds; y.value = keep[0]; m.value = keep[1]; d.value = keep[2];
       }
-      // a day the month does not have (31 Mehr, 30 Esfand in a common year) gives null, never a nearby day (18 Dec 2026)
-      function jDays(y, m) { return m <= 6 ? 31 : m <= 11 ? 30 : j2g(y, 12, 30) === j2g(y + 1, 1, 1) ? 29 : 30; }
-      function isoOf(y, m, d) { y = +y; m = +m; d = +d; return d >= 1 && m >= 1 && m <= 12 && d <= jDays(y, m) ? j2g(y, m, d) : null; }
-      function todayIso() { try { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tehran" }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
-      function dateErr(iso, fid, focusId, which) {
-        if (!iso) return err(fid, T("این تاریخ در تقویم نیست: مهر تا بهمن ۳۰ روز دارند و اسفند ۲۹ روز (در سال کبیسه ۳۰ روز). روز " + which[0] + " را درست کنید.", "This date does not exist: Mehr to Bahman have 30 days and Esfand 29 (30 in a leap year). Correct the " + which[1] + " day."), focusId);
-        if (iso > todayIso()) return err(fid, T("تاریخ " + which[0] + " هنوز نرسیده است. تاریخی تا امروز انتخاب کنید.", "The " + which[1] + " date is in the future. Pick a date up to today."), focusId);
-        return false;
-      }
+      function isoOf(y, m, d) { return j2g(+y, +m, Math.min(+d, +m <= 6 ? 31 : 30)); }
       function sg(v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), d); }
       function nq(v, d) { return nf(v, Math.abs(v) >= 1000 ? 0 : d); }
       function rnd(v) { var s = v >= 1e9 ? 1e6 : v >= 1e7 ? 1e5 : 1e3; return Math.round(v / s) * s; }
@@ -1350,8 +1342,6 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
         clearErr(); var inp = read(), c = M[mode], my = ++seq;
         if (c.qty && !inp.qty) return err("tzQtyF", T("متراژ را بنویسید.", "Enter the floor area."), "rpQty");
         if (!inp.cost) return err("tzCostF", T("این مبلغ را بنویسید.", "Enter this amount."), "rpCost");
-        var bad = dateErr(inp.bi, "tzBuyDate", "rpBD", ["خرید", "purchase"]); if (bad !== false) return bad;
-        bad = dateErr(inp.si, "tzSellDate", "rpSD", ["فروش", "sale"]); if (bad !== false) return bad;
         if (inp.si < inp.bi) return err("tzSellDate", T("تاریخ فروش پیش از تاریخ خرید است. یکی از دو تاریخ را درست کنید.", "The sale date is before the purchase date. Correct one of the two dates."), "rpSD");
         if (!inp.price) return err("tzPriceF", T("این مبلغ را بنویسید.", "Enter this amount."), "rpPrice");
         out.innerHTML = '<p class="tz-stale">' + T("در حال محاسبه…", "Working it out…") + "</p>";
