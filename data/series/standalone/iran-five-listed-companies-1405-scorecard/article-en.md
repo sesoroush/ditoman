@@ -22,6 +22,8 @@ A note on reading the table: these are nominal growth rates in an economy with h
 
 ## 2. Alvand Tile: when the kiln moves to large formats
 
+@@FIG photos/iran-five-listed-companies-1405-scorecard/alvand_tile-1200.webp|Archive photo: a ceramic tile works in Long Beach, California; not Alvand's plant · Photo: Matt Harris, Wikimedia Commons, public domain (cropped)
+
 Alvand makes wall tiles, floor ceramics and porcelain tiles. It was registered on 11 July 1984 ([Nabz-e Bourse](https://nabzebourse.com/fa/news/122346/تحلیل-بنیادی-کلوند-آبان-1404)) and runs three plants. Their 2021 operating licences give nominal capacities of 3.1, 2.8 and 3 million square metres a year ([Enigma](https://enigma.ir/blog/kelvand-fundamental-analysis/)): 8.9 million in all, or about a tenth of a square metre per Iranian. Nominal capacity is not actual output.
 
 According to the oversight deputy of its parent, TASICO, first-half sales rose from 957 billion toman to more than 2,000 billion, and net profit from 135 to 445 billion toman ([Sedaye Bourse](https://www.sedayebourse.ir/news/558044/%D8%AC%D9%87%D8%B4-%DB%B2%DB%B2%DB%B9-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%B3%D9%88%D8%AF-%D8%AE%D8%A7%D9%84%D8%B5-%DA%A9%D9%84%D9%88%D9%86%D8%AF)).
@@ -36,6 +38,8 @@ Regional peers: [RAK Ceramics](https://www.rakceramics.com/) in the UAE and [Kal
 
 ## 3. Alborz Distribution: the invisible infrastructure of medicine
 
+@@FIG photos/iran-five-listed-companies-1405-scorecard/pakhsh_supply-1200.webp|Archive photo: a medicine delivery truck in Tanzania; not Alborz Distribution's fleet · Photo: RIGHT TO HEALTH, Wikimedia Commons, CC BY 2.0 (cropped)
+
 Alborz Distribution does not make drugs. It takes them from makers and importers, keeps them in warehouses and cold chains, and delivers to pharmacies and hospitals. The company says it has operated since 1974 ([company website](https://www.alborzdc.com/)).
 
 In the six months to September 2026 operating revenue rose 89% to about 39,433 billion toman, roughly 430,000 toman per Iranian in six months. Net profit rose 162% to about 1,718 billion toman, or 1,718 rials a share ([Petrochemiha](https://petrochemiha.ir/%D8%B1%D8%B4%D8%AF-%DB%B8%DB%B9-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%AF%D8%B1%D8%A2%D9%85%D8%AF-%D9%88-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%DB%B1%DB%B1%DB%B4-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%B3%D9%88/)).
@@ -47,6 +51,8 @@ Ownership: Alborz Investment with 50.6% in a republished exchange snapshot ([Arz
 Peers: [Selçuk Ecza Deposu](https://www.selcukecza.com.tr/) in Turkey and [McKesson](https://www.mckesson.com/) in the United States run the same model: thin margins, very large turnover, and competition on speed and collections.
 
 ## 4. South Kaveh Steel: from pellet to billet, beside the sea
+
+@@FIG photos/iran-five-listed-companies-1405-scorecard/kaveh_steel-1200.webp|Archive photo: an electric arc furnace at Georgsmarienhütte, Germany; not Kaveh's plant · Photo: GMH official, Wikimedia Commons, CC BY-SA 3.0 (cropped)
 
 At Bandar Abbas, on the Persian Gulf, Kaveh turns iron-ore pellets into sponge iron and then steel billet. Nominal billet capacity is about 2.4 million tonnes a year, about 26 kg per Iranian. Management told shareholders that shortages of sponge iron, power and gas keep the plant from filling it ([Nabz-e Bourse](https://nabzebourse.com/fa/news/138683/گزارش-مجمع-کاوه-1405-از-اظهارنظر-مشروط-حسابرس-تا-تقسیم-10-درصدی-سود-کاوه)).
 
@@ -62,6 +68,8 @@ Regional peer: [Emirates Steel Arkan](https://www.emiratessteelarkan.com/) in th
 
 ## 5. Paxan: a fiscal year that closes this week
 
+@@FIG photos/iran-five-listed-companies-1405-scorecard/paxan_soap-1200.webp|Archive photo: soap making at a factory in Petone, New Zealand; not Paxan's line · Photo: Archives New Zealand, Wikimedia Commons, CC BY 2.0 (cropped)
+
 Paxan makes detergents and hygiene products under brands such as Barf and Golnar, and sells some chemical raw materials ([company website](https://www.paxanco.com/)). Its fiscal year ends on 20 December 2026, two days from now.
 
 Sales revenue in the ten months to October 2026 rose 106%, from 4,631 billion toman to more than 9,546 billion ([Bultan News](https://www.bultannews.com/fa/news/897534/%D8%B1%D8%B4%D8%AF-%D8%A8%DB%8C%D8%B4-%D8%A7%D8%B2-%D8%AF%D9%88-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1%DB%8C-%D9%81%D8%B1%D9%88%D8%B4-%D9%BE%D8%A7%DA%A9%D8%B3%D8%A7%D9%86-%D8%AA%D8%A7-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D9%85%D9%87%D8%B1)).
@@ -73,6 +81,8 @@ Ownership: the detergent-industry management company of Behshahr Industrial Deve
 Peers: Turkey's [Hayat Kimya](https://www.hayat.com/) and Germany's [Henkel](https://www.henkel.com/) show that in this industry brands and distribution are worth as much as factories.
 
 ## 6. Khazar Cement: a product whose value depends on distance
+
+@@FIG photos/iran-five-listed-companies-1405-scorecard/khazar_cement-1200.webp|Archive photo: a cement production line; not Khazar Cement's plant · Photo: HandaKiln, Wikimedia Commons, CC BY-SA 4.0 (cropped)
 
 Cement is heavy and cheap; the farther the customer, the thinner the profit. Khazar Cement, in Gilan province, produces for Iran's northern market ([company website](https://khazarcement.ir/)).
 
