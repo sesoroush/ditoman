@@ -165,6 +165,18 @@ Check the date, liabilities and scope of any reserve report. A wallet snapshot c
 
 [Coinbase notice](https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists) · [PCAOB on reserve reports](https://pcaobus.org/resources/information-for-investors/investor-advisories/investor-advisory-exercise-caution-with-third-party-verification-proof-of-reserve-reports) · [Self-custody risks](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0)
 
+## Five names in this atlas are on the US sanctions list: the news and the companies' replies
+
+This section is news only. The US Treasury's Office of Foreign Assets Control (OFAC) listed Nobitex, Wallex, Bitpin and Ramzinex on 2 June 2026 (12 Khordad 1405) and Aban Tether on 7 August 2026 (16 Mordad 1405). According to the Treasury notices, Nobitex was listed under Executive Orders 13224 and 13902, and the others under Order 13902, which targets operating in Iran's financial sector. Tabdeal, Bit24, Tetherland, OK Exchange and Exir are not named in either notice.
+
+What the Treasury says: Nobitex processed more than 50% of Iranian digital-asset inflows in 2025, Wallex 12% and Bitpin 10%. For Aban Tether the stated reason is processing millions of dollars of transactions with exchanges already listed. These are that department's claims and figures; we have not verified them independently.
+
+What the companies said, that night and the next day: Nobitex said user assets are safe, the scenario had been anticipated, and legal follow-up would continue through legal and international channels. Bitpin said a sanction does not mean services stop, that for now only the companies' legal structure is listed, and that deposits, withdrawals and markets are available as usual. Wallex said user assets are safe and asked users to ignore rumours. Ramzinex also issued a statement on the security of user assets. We found no statement from Aban Tether.
+
+What a reader should know: according to OFAC, a listing means US persons cannot deal with these companies, and foreign financial institutions that make significant transactions with them risk secondary sanctions. It is not a ruling on their licence or legal standing inside Iran, and Ditoman does not judge whether the claims are right. For background, see [Ditoman's earlier report](iran-crypto-sanctions-pressure.en.html).
+
+[Notice of 2 June](https://home.treasury.gov/news/press-releases/sb0519) · [Notice of 7 August](https://home.treasury.gov/news/press-releases/sb0598) · [OFAC FAQ 1257](https://ofac.treasury.gov/faqs/1257) · [Radio Farda](https://www.radiofarda.com/a/us-treasury-issues-new-iran-sanctions-targeting-crypto-exchanges/33771171.html) · [Nobitex statement](https://www.zoomit.ir/iran-news/460670-nobitex-statement-on-new-sanctions/) · [Bitpin statement](https://iranbroker.net/news/bitpin-responds-to-u-s-sanctions/) · [Replies of Wallex and others, Digiato](https://digiato.com/iran-technology-news/iran-crypto-exchanges-respond-to-us-sanctions) · [Replies, Arzdigital](https://arzdigital.com/blog/iranian-crypto-exchanges-response-us-sanctions/)
+
 ## Which venue charges less for this order?
 
 Take a spot trade worth 10 million tomans before fees. The entry-level customer takes an existing sell order. Only the scheduled trading charge at review time is shown.
@@ -206,7 +218,7 @@ The final column uses Tehran Index’s Cafe Bazaar capture on 21 September 2026.
 
 Install buckets do not count unique people or monthly users. Tehran Index found a discrepancy between manual and automated readings for Nobitex and Bitpin. This table uses its automated capture.
 
-Reading the cards | Marks identify brands. Reported addresses can differ from current offices. Confirm before visiting. A final central bank operating licence remains unverified for all ten.
+Reading the cards | Marks identify brands. Reported addresses can differ from current offices. Confirm before visiting. A final central bank operating licence remains unverified for all ten. US sanctions listing is a separate matter and is shown on each card.
 
 [Dataset and method](https://tehranindex.com/insights/iran-crypto-exchange-disclosure) · [Active trader definition](https://techrasainsight.com/fintech2025/Iran%20FinTech%202025%20-%20Cryptocurrency%20Exchange%20Industry%20-%20TechRasa%20Insight.pdf#page=12) · [Company directory](companies.en.html)
 
@@ -223,6 +235,8 @@ App — [Nobitex](https://nobitex.ir/app-download/)　[nobitex.ir](https://nobit
 Audience — 11,490,676 users at end-2025 per its biennial report
 
 Revenue — No reliable annual amount found.
+
+US sanctions — [OFAC listing, 2 June 2026](https://home.treasury.gov/news/press-releases/sb0519)
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -241,6 +255,8 @@ App — [Bitpin](https://bitpin.ir/app-download/)　[bitpin.ir](https://bitpin.i
 Audience — Over 7 million users in the homepage title
 
 Revenue — No reliable annual amount found.
+
+US sanctions — [OFAC listing, 2 June 2026](https://home.treasury.gov/news/press-releases/sb0519)
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -262,6 +278,8 @@ Audience — Over 9 million “active users” without a time window
 
 Revenue — No reliable annual amount found.
 
+US sanctions — not named in the Treasury notices of 2 June and 7 August 2026.
+
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
 Operations reportedly began in early 2020. Compare the net units from the zero-fee quick-buy quote with a simultaneous spot-market order.
@@ -279,6 +297,8 @@ App — [Wallex](https://wallex.ir/landing/download/)　[wallex.ir](https://wall
 Audience — Over 5 million users and over 1 million active, period unspecified
 
 Revenue — Year to 20 March 2026, about 484.2 billion tomans per Tehran Index.
+
+US sanctions — [OFAC listing, 2 June 2026](https://home.treasury.gov/news/press-releases/sb0519)
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -300,6 +320,8 @@ Audience — Over 5 million users on its website
 
 Revenue — No reliable annual amount found.
 
+US sanctions — [OFAC listing, 7 August 2026](https://home.treasury.gov/news/press-releases/sb0598)
+
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
 The team dates operations to 2018/19. Registration followed in August 2020. Check withdrawal networks individually even when an asset is listed.
@@ -317,6 +339,8 @@ App — [Bit24](https://bit24.cash/download/)　[bit24.cash](https://bit24.cash/
 Audience — Over 2 million users on its website
 
 Revenue — No reliable annual amount found.
+
+US sanctions — not named in the Treasury notices of 2 June and 7 August 2026.
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -338,6 +362,8 @@ Audience — Over 5 million users on its website
 
 Revenue — No reliable annual amount found.
 
+US sanctions — [OFAC listing, 2 June 2026](https://home.treasury.gov/news/press-releases/sb0519)
+
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
 It launched dealer trading in 2017/18 and peer matching a year later. At the first fee level, adding and taking liquidity cost different amounts.
@@ -355,6 +381,8 @@ App — [Tetherland](https://tetherland.ir/application/)　[tetherland.ir](https
 Audience — User base grew 16.5% in 1404 SH. No total in the announcement.
 
 Revenue — No reliable annual amount found.
+
+US sanctions — not named in the Treasury notices of 2 June and 7 August 2026.
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -376,6 +404,8 @@ Audience — Over 2 million customers on the company profile
 
 Revenue — No reliable annual amount found.
 
+US sanctions — not named in the Treasury notices of 2 June and 7 August 2026.
+
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
 It dates its start to 2017/18. Its terms use the short form Amatis Iranian. The longer name shown here is the reported registry match.
@@ -393,6 +423,8 @@ App — [Exir](https://www.exir.io/faq/%D8%A7%D9%BE%D9%84%DB%8C%DA%A9%DB%8C%D8%B
 Audience — Over 300,000 active users, period unspecified
 
 Revenue — No reliable annual amount found.
+
+US sanctions — not named in the Treasury notices of 2 June and 7 August 2026.
 
 CBI licence — [No verifiable operating licence found.](https://www.tasnimnews.ir/fa/news/1405/08/18/3744512/%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%D9%81%D8%B1%D9%88%D8%B4-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2-%D9%88%D8%A7%D8%B1%D8%AF-%D9%85%D8%B1%D8%AD%D9%84%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF)
 
@@ -418,4 +450,4 @@ Which entity is my counterparty? Where can I track assets during a withdrawal pa
 
 Company records for all ten: [Nobitex](nobitex.en.html) · [Bitpin](bitpin.en.html) · [Tabdeal](tabdeal.en.html) · [Wallex](wallex.en.html) · [AbanTether](abantether.en.html) · [Bit24](bit24.en.html) · [Ramzinex](ramzinex.en.html) · [Tetherland](tetherland.en.html) · [OK Exchange](ok-exchange.en.html) · [Exir (exchange)](exir-exchange.en.html)
 
-[Iran Atlas](iran.en.html) · [Iran Atlas: Technology](iran-technology.en.html) · [Company directory](companies.en.html) · [Licensing navigator](navigator.en.html) · [Lesson 32: centralised or decentralised exchange](lesson32.en.html) · [Lesson 17: how not to lose your digital money](lesson17.en.html) · [Central Bank of Iran](central-bank-of-iran.en.html) · [Iran digital economy report](iran-digital-economy-summit-1405.en.html) · [Mastering Bitcoin](book-mastering-bitcoin.en.html) · [Mastering Ethereum](book-mastering-ethereum.en.html) · [Cryptoassets](book-cryptoassets.en.html) · [Measuring growth](blockchain-projects-real-growth-2026.en.html) · [Ethereum security](ethereum-vitalik-ai-quantum-security.en.html)
+[Iran Atlas](iran.en.html) · [Iran Atlas: Technology](iran-technology.en.html) · [Company directory](companies.en.html) · [Licensing navigator](navigator.en.html) · [Lesson 32: centralised or decentralised exchange](lesson32.en.html) · [Lesson 17: how not to lose your digital money](lesson17.en.html) · [Central Bank of Iran](central-bank-of-iran.en.html) · [Sanctions pressure on Iran's crypto](iran-crypto-sanctions-pressure.en.html) · [Iran digital economy report](iran-digital-economy-summit-1405.en.html) · [Mastering Bitcoin](book-mastering-bitcoin.en.html) · [Mastering Ethereum](book-mastering-ethereum.en.html) · [Cryptoassets](book-cryptoassets.en.html) · [Measuring growth](blockchain-projects-real-growth-2026.en.html) · [Ethereum security](ethereum-vitalik-ai-quantum-security.en.html)
