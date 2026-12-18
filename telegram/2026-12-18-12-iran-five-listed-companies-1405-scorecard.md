@@ -92,7 +92,7 @@ https://ditoman.com/learn-earn.html?utm_source=telegram&utm_medium=social&utm_ca
 
 https://ditoman.com/prices.html?utm_source=telegram&utm_medium=social&utm_campaign=iran-five-listed-companies-1405-scorecard
 
-🖼 تصویر: طرح گرافیکی دیتومان؛ عکس کارخانه هیچ‌یک از این شرکت‌ها نیست
+📷 عکس آرشیوی از یک خط تولید سیمان؛ کارخانه سیمان خزر نیست: HandaKiln، ویکی‌مدیا کامنز، CC BY-SA 4.0، برش‌خورده، با نشان D
 
 یادگیری • ارتباط • تکامل
 
