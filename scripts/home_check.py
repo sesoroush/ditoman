@@ -36,13 +36,18 @@ def shown(name):
     """(lead, picks, latest) page names on a built home page (English links are read as their Persian page)."""
     src = (ROOT / name).read_text(encoding="utf-8")
     base = lambda h: re.sub(r"\.en\.html$", ".html", h)
+    # a card is either a link (<a class="ld-main" href=...>) or, since 17 Dec 2026, a box whose headline link
+    # (<a class="dm-go" href=...>) is stretched over it, so the category label can be its own link
+    go = lambda part: re.findall(r'<a class="dm-go" href="([^"]+)"', part)
     m = re.search(r'<a class="ld-main" href="([^"]+)"', src)
-    lead = base(m.group(1)) if m else None
+    i0 = src.find('class="ld-main')
+    lead_go = go(src[i0:src.find('class="ld-picks"', i0)]) if i0 >= 0 else []
+    lead = base(m.group(1)) if m else (base(lead_go[0]) if lead_go else None)
     picks_html = src[src.find('class="ld-picks"'):src.find("</section>", src.find('class="ld-picks"'))]
-    picks = [base(h) for h in re.findall(r'<a class="ld-row" href="([^"]+)"', picks_html)]
+    picks = [base(h) for h in re.findall(r'<a class="ld-row" href="([^"]+)"', picks_html)] or [base(h) for h in go(picks_html)]
     i = src.find('id="latest"')
     track = src[i:src.find("</section>", i)] if i >= 0 else ""
-    latest = [base(h) for h in re.findall(r'<a class="fp-card[^"]*"[^>]*href="([^"]+)"', track)] or \
+    latest = [base(h) for h in re.findall(r'<a class="fp-card[^"]*"[^>]*href="([^"]+)"', track)] or [base(h) for h in go(track)] or \
         [base(h) for h in re.findall(r'href="([a-z0-9-]+(?:\.en)?\.html)"', track) if not h.startswith("posts")]
     return lead, picks, latest
 
