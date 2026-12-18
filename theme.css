@@ -1411,9 +1411,27 @@ a.xl:focus-visible { outline: 2px solid #57D9C7; outline-offset: 2px; border-rad
 
 /* The old hero let clicks through to the map behind it; the new hero has nothing behind, so its cards and links must take clicks */
 .hero2 .hero-inner, .hero2 .hero-paths, .hero2 .hero-paths a, .hero2 .hero-lights { pointer-events: auto; }
-/* desk-labels: one label style for every desk (12 Dec 2026). The desk is named in words; colour no longer encodes the news type. */
-.fp-pill, body[data-fp="o"] .fp-pill, body[data-fp="b"] .fp-pill { background: #090909 !important; color: #f2a01f !important; }
+/* desk-labels: one label style for every desk (12 Dec 2026). The desk is named in words; colour no longer encodes the news type.
+   17 Dec 2026 (manager): plain text instead of the black and gold pill; no background, no frame, #5C5248, weight 600. */
+.fp-pill, body[data-fp="o"] .fp-pill, body[data-fp="b"] .fp-pill { background: none; color: #5C5248; border: 0; border-radius: 0; padding: 0; font-size: 0.84rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
 .co-cat, .co-cat.cat-light { background: #090909; color: #f2a01f; }
+/* the home page: the label names the report's own category and links to its page; the card is a box whose headline
+   link is stretched over it, so the label is its own link and never a link inside a link (scripts/build_front.py cat_label) */
+body:not(#_) main.fp .dm-box { position: relative; }
+body:not(#_) main.fp .dm-go { color: inherit; text-decoration: none; }
+body:not(#_) main.fp .dm-go::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+body:not(#_) main.fp .dm-go:focus-visible { outline: none; }
+body:not(#_) main.fp .dm-go:focus-visible::after { outline: 2px solid #192B78; outline-offset: 2px; }
+body:not(#_) main.fp .dm-catline { position: relative; z-index: 4; display: block; align-self: flex-start; margin: 0; padding: 0; background: none; border: 0;
+  color: #5C5248; font-size: 0.84rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; white-space: nowrap; }
+body:not(#_) main.fp .dm-catline a.dm-cat { color: #192B78; text-decoration: none; }
+body:not(#_) main.fp .dm-catline a.dm-cat:hover, body:not(#_) main.fp .dm-catline a.dm-cat:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+body:not(#_) main.fp .dm-catline span.dm-cat { color: #5C5248; }
+body:not(#_) main.fp .dm-sep { margin-inline: 6px; color: #5C5248; }
+/* headlines are read whole on phones (no "…" cut) */
+@media (max-width: 760px) {
+  body:not(#_) main.fp :is(.fp-t, .ld-rt b, .ld-t, .fp-wide-t) { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+}
 /* desk-labels:end */
 
 /* phones: the wordmark keeps its own proportions (width set above, height follows; never both) */
