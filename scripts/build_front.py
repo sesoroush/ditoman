@@ -478,15 +478,28 @@ def credit(x):
     return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
 
 
+def clip(text, n=170):
+    """At most n characters, cut at a word boundary and ended with «…» (18 Dec 2026: the lead's standfirst stopped
+    mid-word, «…با منب»). Text that fits is returned whole."""
+    text = " ".join(text.split())
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    space = cut.rfind(" ")
+    if space > n // 2:
+        cut = cut[:space]
+    return cut.rstrip(" ،,؛;:-–—(«") + "…"
+
+
 def dek(x, lang):
     """A short standfirst. The index keeps one description per page (Persian); English pages have their own."""
     if lang == "fa":
-        return (x.get("d") or "").split(". Ditoman")[0][:170]
+        return clip((x.get("d") or "").split(". Ditoman")[0])
     p = ROOT / x["u"].replace(".html", ".en.html")
     if p.exists():
         m = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8"))
         if m:
-            return html.unescape(m.group(1))[:170]
+            return clip(html.unescape(m.group(1)))
     return ""
 
 
