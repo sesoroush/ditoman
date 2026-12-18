@@ -10,6 +10,10 @@ and uses its cover (social/<slug>/tg.png). This script checks the two halves aga
                                                 a ditoman.com page or image that is not on the site, or repeats a report
                                                 that an earlier post already announced (--allow-repeat to send anyway)
 
+Instagram account (CL-2026-12-18-15): the media's account is instagram.com/ditoman.media. ditoman.tmn is the token's
+account and belongs only on the ten token pages (tmn.html, tmn.<lang>.html). Both modes warn, without stopping, when a
+page or a post outside those pages has ditoman.tmn (usually a "Follow along" row copied from an old page).
+
 Report checks, for every Persian report first published in the last 7 days:
   in the search index, with a cover file; in sitemap.xml; in news-sitemap.xml when under two days old;
   on the homepage (lead, editors' picks or latest) when under two days old; how many Telegram posts link it.
@@ -26,6 +30,27 @@ from image_quality import valid as valid_image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINK = re.compile(r"https://ditoman\.com/([A-Za-z0-9_./-]*)")
 LOG = ROOT / "data" / "publish-log.json"
+TOKEN_IG = re.compile(r"ditoman\.tmn", re.I)
+TOKEN_PAGE = re.compile(r"^tmn(\.[a-z]{2})?\.html$")   # the ten token pages: tmn.html, tmn.en.html ... tmn.zh.html
+
+
+def token_instagram(paths=None):
+    """Warnings for ditoman.tmn outside the ten token pages: every page at the site root, or only the given files.
+    preview/ (old design previews) is not published as an article and is skipped."""
+    if paths is None:
+        paths = [p.relative_to(ROOT).as_posix() for p in sorted(ROOT.glob("*.html"))]
+    out = []
+    for rel in paths:
+        name = rel.rsplit("/", 1)[-1]
+        if TOKEN_PAGE.match(name) or rel.startswith("preview/"):
+            continue
+        f = ROOT / rel
+        if not f.is_file():
+            continue
+        n = len(TOKEN_IG.findall(f.read_text(encoding="utf-8", errors="ignore")))
+        if n:
+            out.append(f"{rel}: {n} link(s) to instagram ditoman.tmn (the token's account); the media's is ditoman.media")
+    return out
 
 
 def git(*args):
@@ -103,6 +128,8 @@ def gate(files, allow_repeat=False):
         for u in story:
             if u in announced and not allow_repeat:
                 problems.append(f"{f}: {u} was already announced by {', '.join(announced[u])}")
+    for x in token_instagram(files):
+        print("WARNING:", x)
     for x in problems:
         print("STOP:", x)
     if problems:
@@ -181,11 +208,19 @@ def report(days=7):
             elif any(seg.startswith("_") and seg not in included and "/".join(u.split("/")[:i + 1]) not in included
                      for i, seg in enumerate(u.split("/")[:-1])):
                 problems.append(f"{home.name}: picture {u} is in a folder GitHub Pages does not publish")
+    warnings = token_instagram()
     LOG.write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days, "problems": problems,
-                               "reports": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                               "warnings": warnings, "reports": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} reports from the last {days} days checked; {len(problems)} problem(s).")
     for x in problems:
         print("  -", x)
+    if warnings:
+        print(f"{len(warnings)} warning(s):")
+        for x in warnings:
+            print("  - WARNING:", x)
+        gh = __import__("os").environ.get("GITHUB_ACTIONS")
+        for x in warnings if gh else []:
+            print(f"::warning title=Instagram account::{x}")
     return 0
 
 
