@@ -21,8 +21,10 @@ on:
       - "social/**/*.webp"
       - "pdf/*.pdf"
   schedule:
-    # every four hours: the homepage lead moves on when a pinned report's time is up, even on a day with no push
+    # every four hours, light: pages pushed by the bots (a push with the workflow token starts no run) get their metadata
     - cron: "40 3,7,11,15,19,23 * * *"
+    # nightly full run (01:23 UTC, 04:53 Tehran): cross-links on every page again (18 Dec 2026)
+    - cron: "23 1 * * *"
   workflow_dispatch:
     inputs:
       attempt:
@@ -33,6 +35,10 @@ on:
         description: "Test only: conflict or push_fail. Builds nothing, pushes nothing, only shows the warning and the retry."
         required: false
         default: ""
+      full:
+        description: "true = cross-links on every page (as the nightly run); otherwise only the changed pages"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -45,6 +51,7 @@ concurrency:
 jobs:
   upkeep:
     runs-on: ubuntu-latest
+    timeout-minutes: 45   # a light run takes about 10 minutes, the nightly full run about 15
     env:
       INDEXNOW_KEY: "f07a9f4a237067a2126da70440e37a06"
     steps:
@@ -65,10 +72,14 @@ jobs:
         run: python3 scripts/build_search.py
       - name: Cross-links in the text
         if: ${{ !inputs.simulate }}
-        # only the pages changed since the last "Update search metadata" commit or by the steps above (18 Dec 2026):
-        # the full run took 18-30 minutes and new reports pushed meanwhile made the commit conflict. A full run still
-        # happens by itself whenever the terms, their target pages or the script change (data/seo/links-state.json).
-        run: python3 scripts/build_links.py --changed
+        # light (pushes, the four-hourly run, a dispatch): only the pages changed since the commit last linked or by the
+        # steps above, even when the terms, their target pages or the script changed; those wait for the nightly full
+        # run, which links every page in parallel (18 Dec 2026: a full run in a push took 18-30 minutes and new
+        # reports pushed meanwhile made the commit conflict). data/seo/links-state.json keeps the state.
+        env:
+          FULL: ${{ (github.event_name == 'schedule' && github.event.schedule == '23 1 * * *') || inputs.full == 'true' }}
+        run: |
+          if [ "$FULL" = true ]; then python3 scripts/build_links.py; else python3 scripts/build_links.py --light; fi
       - name: Section index on long reference pages (fa/en; rebuilt after the steps above, never stops the run)
         if: ${{ !inputs.simulate }}
         run: python3 scripts/section_index.py || echo "section index skipped"

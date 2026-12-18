@@ -471,9 +471,36 @@ def cap_description(text):
     return text
 
 
+TITLE_MAX = 65   # Google shows about 60-65 characters of a title (18 Dec 2026)
+TITLE_BRAND = (" | Ditoman Learn", " | آموزش دیتومان", " | Ditoman", " | دیتومان")
+
+
+def cap_title(text, name):
+    """Shorten a too-long <title> on a Persian or English page (the other editions are left as they are), without
+    new words: first the brand at the end goes (it stays in og:site_name and the logo); then a book summary keeps
+    only the book's name ("Book summary: X, ten lessons ..." -> "Book summary: X"). Anything else stays as written."""
+    if page_lang(name) not in ("fa", "en"):
+        return text
+    m = re.search(r"<title>(.*?)</title>", text, re.S)
+    if not m:
+        return text
+    t = html.unescape(m.group(1).strip())
+    if len(t) <= TITLE_MAX:
+        return text
+    for b in TITLE_BRAND:
+        if t.endswith(b):
+            t = t[: -len(b)]
+            break
+    if len(t) > TITLE_MAX:
+        bm = re.match(r"(Book summary: .+?), ten lessons\b", t)
+        if bm:
+            t = bm.group(1)
+    return text[: m.start(1)] + html.escape(t, quote=False) + text[m.end(1):]
+
+
 def process(path):
     name = path.name
-    text = cap_description(path.read_text(encoding="utf-8"))
+    text = cap_title(cap_description(path.read_text(encoding="utf-8")), name)
     bare = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
     if "</head>" not in bare:
         return
