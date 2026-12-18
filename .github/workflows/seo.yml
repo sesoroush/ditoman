@@ -65,7 +65,10 @@ jobs:
         run: python3 scripts/build_search.py
       - name: Cross-links in the text
         if: ${{ !inputs.simulate }}
-        run: python3 scripts/build_links.py
+        # only the pages changed since the last "Update search metadata" commit or by the steps above (18 Dec 2026):
+        # the full run took 18-30 minutes and new reports pushed meanwhile made the commit conflict. A full run still
+        # happens by itself whenever the terms, their target pages or the script change (data/seo/links-state.json).
+        run: python3 scripts/build_links.py --changed
       - name: Section index on long reference pages (fa/en; rebuilt after the steps above, never stops the run)
         if: ${{ !inputs.simulate }}
         run: python3 scripts/section_index.py || echo "section index skipped"
@@ -126,7 +129,7 @@ jobs:
           fi
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml data/seo/links-state.json
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop, warn and start a fresh run from the newer tree.
