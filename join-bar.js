@@ -15,7 +15,7 @@
     { id: "bale",      fa: "بله",        en: "Bale",      url: "https://ble.ir/Ditoman" },
     { id: "rubika",    fa: "روبیکا",     en: "Rubika",    url: "https://rubika.ir/DiToman" },
     { id: "eitaa",     fa: "ایتا",       en: "Eitaa",     url: "https://eitaa.com/DiToman" },
-    { id: "instagram", fa: "اینستاگرام", en: "Instagram", url: "https://www.instagram.com/ditoman.tmn/" }
+    { id: "instagram", fa: "اینستاگرام", en: "Instagram", url: "https://www.instagram.com/ditoman.media/" }
   ];
   // profile links the icon row replaces
   var OLD = /^https?:\/\/(t\.me\/Ditoman_tm|ble\.ir\/Ditoman|(www\.)?instagram\.com\/ditoman\.tmn)\/?$/i;

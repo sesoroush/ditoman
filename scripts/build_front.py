@@ -727,7 +727,7 @@ def menu_panel():
     """The "all sections" menu: a full-screen list on phones and tablets, a dropdown of columns on wider screens."""
     ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
           ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-          ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+          ("https://www.instagram.com/ditoman.media/", "اینستاگرام", "Instagram")]
 
     def tile(h, fa, en, k):
         if h is None:   # planned section (arts and culture, sports and health...): kept in MORE, not shown until it has pages
@@ -1129,7 +1129,7 @@ def footer_o(show_editions=False):
                                link("about.html", "درباره‌ی دیتومان", "About Ditoman"), link("editorial.html", "خط‌مشی تحریریه", "Editorial policy"), link("contact.html", "تماس", "Contact")]),
         (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
                                    ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-                                   ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
+                                   ext("https://www.instagram.com/ditoman.media/", "اینستاگرام", "Instagram")]),
     ]
     html_cols = "".join(f'<div class="fo-col"><h3>{t(*h)}</h3>{"".join(items)}</div>' for h, items in cols)
     return f"""<footer class="fo">

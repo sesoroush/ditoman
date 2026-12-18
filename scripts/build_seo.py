@@ -81,7 +81,7 @@ ORG = {
     "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png", "width": 512, "height": 512},
     "foundingDate": "2022",
     "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
-    "sameAs": ["https://www.instagram.com/ditoman.tmn/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
+    "sameAs": ["https://www.instagram.com/ditoman.media/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
     "publishingPrinciples": BASE + "editorial.html",
     "correctionsPolicy": BASE + "editorial.html",
     "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": BASE + "contact.html",

@@ -79,7 +79,7 @@ ORG = [("about.html", "درباره‌ی دیتومان", "About Ditoman", "post
        ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper")]
 CHANNELS = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
             ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-            ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+            ("https://www.instagram.com/ditoman.media/", "اینستاگرام", "Instagram")]
 
 
 def panel(en_page, names):
