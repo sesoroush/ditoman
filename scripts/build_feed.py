@@ -3,6 +3,8 @@
 English versions of Persian-only posts live in telegram/en/<same file name> (website only).
 Site-only entries (shown on posts.html, never sent to Telegram) live in telegram/site/.
 Each post file is named YYYY-MM-DD-NN-slug.md. Optional first line "image: file.png".
+A post named without the date (slug.md) takes the UTC day of the commit that first added it to git (18 Dec 2026:
+51 sent posts were missing from posts.html because only dated names were read).
 The site's posts.html renders this feed so every channel post is also on the website.
 
 Post Picture Rule (9 Dec 2026, see coordination/DESIGN_SYSTEM.md): every post on posts.html («تازه‌ها»)
@@ -13,7 +15,7 @@ shows a picture. build_feed.py writes it as "thumb" (+ "thumb_w", "thumb_h", "th
   4. the 16:9 desk picture of the post's subject (editorial/_desk-<desk>/16x9-800.webp)
 Never the heavy originals (post.webp / tg.png are 0.5-2 MB).
 """
-import json, re, pathlib
+import datetime, json, re, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TG = ROOT / "telegram"
@@ -115,11 +117,45 @@ def add_thumbs(items):
             it["thumb_w"], it["thumb_h"] = wh
         del it["_own"]
 
+
+def _git(*args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
+def first_added():
+    """{path: first-commit time (UTC datetime)} for every telegram post file. A shallow clone would date every file by
+    its newest commit, so the history is deepened first; if that is impossible, {} (undated posts are left out, as before)."""
+    if (_git("rev-parse", "--is-shallow-repository") or "").strip() == "true":
+        _git("fetch", "--unshallow", "--quiet")
+        if (_git("rev-parse", "--is-shallow-repository") or "").strip() != "false":
+            print("build_feed: shallow clone, posts without a date in the name are left out")
+            return {}
+    out = _git("log", "--diff-filter=A", "--no-renames", "--name-only", "--format=@%cI", "--", "telegram")
+    if out is None:
+        return {}
+    added, when = {}, None
+    for line in out.splitlines():
+        if line.startswith("@"):
+            when = datetime.datetime.fromisoformat(line[1:]).astimezone(datetime.timezone.utc)
+        elif line.strip() and when:
+            added[line.strip()] = when   # newest first, so the oldest add wins
+    return added
+
+
 def main():
     items = []
+    added = first_added()
     for f in sorted(list(TG.glob("*.md")) + list((TG / "site").glob("*.md"))):
         m = re.match(r"(\d{4}-\d{2}-\d{2})-(\d+)-(.+)\.md$", f.name) or re.match(r"(\d{4}-\d{2}-\d{2})-()(.+)\.md$", f.name)
-        if not m:
+        when = added.get(str(f.relative_to(ROOT)))
+        if m:
+            date, order = m.group(1), int(m.group(2) or 0)
+        elif when:
+            date, order = when.date().isoformat(), None   # placed among the day's dated posts by time, below
+        else:
             continue
         lines = f.read_text(encoding="utf-8").splitlines()
         image = None
@@ -132,12 +168,19 @@ def main():
         if lines and lines[0].startswith("video-first:"):
             lines = lines[1:]
         text = "\n".join(lines).strip()
-        item = {"id": f.stem, "date": m.group(1), "order": int(m.group(2) or 0), "image": image, "text": text}
+        item = {"id": f.stem, "date": date, "order": order, "image": image, "text": text, "_t": when}
         en = TG / "en" / f.name  # English version for the website (Persian-only channel posts)
         if en.exists():
             item["text_en"] = en.read_text(encoding="utf-8").strip()
         items.append(item)
-    items.sort(key=lambda x: (x["date"], x["order"]), reverse=True)
+    # a post without a date in its name follows the dated posts of its day that were added before it (by commit time)
+    for it in items:
+        if it["order"] is None:
+            before = [d["order"] for d in items if d["order"] is not None and d["date"] == it["date"] and d["_t"] and d["_t"] <= it["_t"]]
+            it["order"], it["_after"] = max(before, default=0), 1
+    items.sort(key=lambda x: (x["date"], x["order"], x.get("_after", 0), x["_t"] or datetime.datetime.min.replace(tzinfo=datetime.timezone.utc) if x.get("_after") else 0), reverse=True)
+    for it in items:
+        it.pop("_t", None); it.pop("_after", None)
     add_thumbs(items)
     (TG / "feed.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(items)} posts")

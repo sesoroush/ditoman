@@ -811,7 +811,7 @@
       if (eth) add('اتریوم','Ether',nf(eth.value),eth.change,usd,eth.time,'CoinGecko',eth.old);
       if (gold) add('پکس گلد (PAXG)','PAX Gold (PAXG)',nf(gold.value),gold.change,usd,gold.time,'CoinGecko',gold.old);
       if (gold && usdt) add('طلای ۱۸ عیار (تخمینی)','18k gold per gram (est.)',nf(gold.value/31.1035*0.75*usdt.value/1e6,2),null,million,Math.min(gold.time,usdt.time),'PAXG × USDT',gold.old||usdt.old);
-      if (coin) add('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(coin),null,million,dailyAt[ck],'Ditoman',dailyOld[ck]);
+      if (coin) add('سکه امامی (گزارش روزانه)','Emami coin (daily)',nf(coin/1e6,1),null,million,dailyAt[ck],'Ditoman',dailyOld[ck]);
       grid.innerHTML = parts.join('') || '<p class="live-note">…</p>';
       tm.textContent = times.length ? (fa()?'به‌روزرسانی: ':'Updated: ') + clock.format(Math.max.apply(null,times)) : '';
     }
