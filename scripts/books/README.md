@@ -97,7 +97,7 @@ The model to copy for a new book is `scripts/books/data/book-the-east-asian-mira
  "card_fa": "یک جمله برای کارت صفحه‌ی اول",
  "card_en": "One sentence for the homepage card",
  "read_min": 12,
- "stats": [["۲۰۲۰", "2020", "سال انتشار", "published"], ["…", "…", "…", "…"], ["۱۰ درس", "10 lessons", "چارچوب آموزشی دیتومان", "Ditoman's teaching frame"], ["۱۲ دقیقه", "12 min", "خلاصه‌ی کامل", "full summary"]],
+ "stats": [["۲۰۲۰", "2020", "سال انتشار", "published"], ["…", "…", "…", "…"], ["۱۰ درس", "10 lessons", "چارچوب آموزشی دیتومان", "Ditoman's teaching frame"], ["۱۲ دقیقه", "12 min", "معرفی و نقد", "overview and review"]],
  "basis_fa": "این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. … بر پایه‌ی چه منابعی نوشته شده …",
  "basis_en": "This page is Ditoman's summary and analysis, not the book's text. …",
  "more": [["lesson22.html", "پول ماهانه‌ام کجا می‌رود؟", "Where does my monthly money go?"]],
