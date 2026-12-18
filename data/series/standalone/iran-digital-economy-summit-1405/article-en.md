@@ -46,6 +46,10 @@ Nili offered a line worth pinning above every start-up desk: the untouched marke
 
 He also described high inflation as an opening for the second version of the digital economy, because it forces the non-digital economy to keep adjusting exchange rates, energy prices, bank rates and wages. Any business that can make those adjustments faster and cheaper will find customers.
 
+### Finance that disappears into the purchase
+
+Mehdi Shariatmadar, co-founder of Jibit, said, as reported by Zoomit, that fintech made banking digital and more accessible, and that the next generation of financial services will sit increasingly inside purchases and business processes. He described change driven by AI as so fast that, in his view, no one can forecast more than two or three years ahead ([Zoomit](https://www.zoomit.ir/report/473308-iran-digital-economy-future-panel/)). This is one speaker's view, not a firm forecast.
+
 ### Hope, the invisible infrastructure
 
 Alagheband closed the panel on staying and building: once we settle the question of staying in Iran, we see that we are surrounded by real opportunities ([Zoomit](https://www.zoomit.ir/report/473308-iran-digital-economy-future-panel/)). It is the message Ditoman keeps returning to: [you did not fall behind; the track moved ahead](not-your-fault.en.html).
@@ -64,7 +68,7 @@ This is Nili's point again, this time in industry's own voice. The next task for
 
 Most of the summit's diamond sponsors came from payments, and that is no accident.
 
-[Snapp Pay](snapp-pay.en.html), whose commercial vice-president Ali Fadaei spoke on the second day ([Tehran E-Commerce Association](https://etchamber.ir/ides)), says Iran's buy-now-pay-later market grew from 4 trillion tomans in 1401 to 132 trillion tomans in 1404, and forecasts 400 trillion tomans for 1405 ([Zoomit](https://www.zoomit.ir/report/469956-iran-bnpl-market-growth-snapppay/)).
+[Snapp Pay](snapp-pay.en.html), whose commercial vice-president Ali Fadaei spoke on the second day about the role of payments and credit in growing the digital market ([Eghtesad Digital](https://eghtesaddigital.com/21551/)), says Iran's buy-now-pay-later market grew from 4 trillion tomans in 1401 to 132 trillion tomans in 1404, and forecasts 400 trillion tomans for 1405 ([Zoomit](https://www.zoomit.ir/report/469956-iran-bnpl-market-growth-snapppay/)).
 
 - Per person: 132 trillion tomans is about 1.5 million tomans of credit purchases per Iranian in 1404; if the forecast holds, about 4.6 million tomans in 1405.
 
