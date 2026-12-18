@@ -309,12 +309,17 @@ def changed_pages(fp):
         committed page). The committed page is this script's own output for that text with the same fingerprint,
         so it is written back as it is, which is exactly what linking the page again would give."""
     try:
-        saved = json.loads(STATE.read_text(encoding="utf-8")).get("fingerprint")
+        state = json.loads(STATE.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
-        saved = None
-    if saved != fp:
+        state = {}
+    if state.get("fingerprint") != fp:
         return None
-    base = (git("log", "-1", "--format=%H", "--grep=^Update search metadata$", "HEAD") or "").strip()
+    # the commit the last saved run linked (18 Dec 2026). The Search upkeep commit itself is no base: it is rebased onto
+    # whatever reached main during the run, and those pages were never linked (the merges of 08:23 lost 23 links on
+    # books.html that way). Older state files have no linked_at: then the last upkeep commit, as before.
+    base = state.get("linked_at") or ""
+    if not base or git("merge-base", "--is-ancestor", base, "HEAD") is None:
+        base = (git("log", "-1", "--format=%H", "--grep=^Update search metadata$", "HEAD") or "").strip()
     committed = git("diff", "--name-only", f"{base}..HEAD") if base else None
     status = git("status", "--porcelain", "--untracked-files=all")
     if committed is None or status is None:
@@ -372,7 +377,7 @@ def main():
                 p.write_text(new, encoding="utf-8")
     if mode != "--report":
         STATE.parent.mkdir(parents=True, exist_ok=True)
-        STATE.write_text(json.dumps({"fingerprint": fp}, indent=1) + "\n", encoding="utf-8")
+        STATE.write_text(json.dumps({"fingerprint": fp, "linked_at": (git("rev-parse", "HEAD") or "").strip()}, indent=1) + "\n", encoding="utf-8")
     by_target = Counter(h for (_, h) in stats)
     by_page = Counter(n for (n, _) in stats)
     print(f"{len(stats)} links on {len(by_page)} pages ({changed} files changed); {len(dropped)} glossary terms unused")
