@@ -35,10 +35,9 @@ ARTICLES.add("china-europe-trade-iran-production.html")
 ARTICLES.add("daniela-amodei-claude-women-entrepreneurship.html")
 
 
-def homepage_stories():
-    """The reports listed in the homepage story list (the same list build_search.py marks "story").
-    Every one is a NewsArticle and goes into news-sitemap.xml and the RSS feeds, so a report is never
-    left out because nobody added it to ARTICLES by hand (11 Dec 2026: six reports of that day were missing)."""
+def classic_cards():
+    """Pages with a card in the stories section of the classic homepage (book summaries among them). They keep the
+    structured data they had; the news list itself is homepage_stories()."""
     for name in ("classic.html", "index.html"):
         f = ROOT / name
         if not f.exists():
@@ -52,8 +51,18 @@ def homepage_stories():
     return set()
 
 
+def homepage_stories():
+    """The reports and news of the site: the pages search lists as "story" (a card on the classic homepage) or
+    "report" (no card, but a report by its own badge), by the same rule (build_search.classify). Every one is a
+    NewsArticle with datePublished from git (first_time) and goes into news-sitemap.xml and both RSS feeds, so a new
+    report needs no hand-made list (11 Dec 2026: six reports were missing; 18 Dec 2026: 19 reports without a card were
+    WebPage). Lessons, books, companies, market and Iran pages are not in it."""
+    from build_search import news_pages
+    return {h for h in news_pages() if (ROOT / h).exists()}
+
+
 STORIES = homepage_stories()
-ARTICLES |= STORIES
+ARTICLES |= STORIES | classic_cards()
 
 # Pages whose content comes from data files that robots update.
 DATA_SOURCES = {"posts.html": ["telegram/feed.json"], "prices.html": ["market"], "calendar.html": ["calendar"]}
@@ -615,7 +624,7 @@ def feeds():
     new_books = {b["slug"] + ".html" for b in books_common.recent(FEED_BOOKS)}
     for lang, (fname, ftitle) in FEEDS.items():
         items, book_items = [], []
-        for base in STORIES | {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"} | new_books:
+        for base in {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"} | new_books:
             name = base if lang == "fa" else base[:-5] + "." + lang + ".html"
             path = ROOT / name
             if not path.exists():

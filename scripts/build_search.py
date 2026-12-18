@@ -111,6 +111,55 @@ def is_report(name, src):
     return bool(re.search(r'"@type"\s*:\s*"NewsArticle"', src)) or (ROOT / "data" / "series" / "standalone" / name[:-5]).is_dir()
 
 
+def classify(name, src, stories, iran_pages):
+    """(fa category, en category, kind) of a Persian page. One rule for search, the report archive and the news list:
+    build_seo.py makes every "story" and "report" page a NewsArticle in news-sitemap.xml and the RSS feeds (18 Dec 2026)."""
+    if name in stories:
+        return stories[name][2], stories[name][3], "story"
+    if re.match(r"lesson\d+\.html$", name) or name == "learn.html":
+        return "آموزش", "Learn", "lesson"
+    if "| Iranian Companies |" in src[:src.find("</title>")] or (ROOT / "data" / "companies" / (name[:-5] + ".json")).exists():
+        return "شرکت‌ها", "Companies", "company"
+    if 'data-markets-atlas=""' in src:
+        return "اطلس بازارها", "Markets Atlas", "page"
+    # reports with no card on the classic homepage (18 Dec 2026) were listed as "Section": they take the desk
+    # of their own category badge and the kind "report". Reports with a card keep the card's desk and "story"
+    # (the branch above). search.js labels "report" News; the front page, hubs, credits, authors and checks read
+    # "story" alone, so these pages stay out of them exactly as before. Checked before the Iran pages: a report
+    # whose address starts with iran- (iran-digital-economy-summit-1405) is a report, not a "What Iran has" page.
+    badge = badge_category(src) if is_report(name, src) else None
+    if badge:
+        return badge[0], badge[1], "report"
+    if name in iran_pages or name == "iran.html":
+        return "ایران چه دارد", "What Iran has", "iran"
+    return "بخش سایت", "Section", "page"
+
+
+def homepage_story_cards():
+    """Cards of the stories section of the classic homepage (classic.html, else index.html)."""
+    index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
+    sec = index_src[index_src.index('id="stories"'):]
+    return story_cards(sec[:sec.index("</section>")])
+
+
+def news_pages():
+    """Persian pages that search lists as "story" or "report": the reports and news of the site. Lessons, books,
+    companies, market and Iran pages are other kinds, and book summaries are left out. Read by build_seo.py (18 Dec 2026)."""
+    stories = homepage_story_cards()
+    iran_pages = {p.name for p in ROOT.glob("iran-*.html")}
+    out = set()
+    for path in sorted(ROOT.glob("*.html")):
+        name = path.name
+        if name in SKIP or name.count(".") > 1 or re.fullmatch(r"book(?:s|-.*)\.html", name):
+            continue   # book summaries are not news, even those with a card on the classic homepage
+        src = path.read_text(encoding="utf-8")
+        if 'name="robots" content="noindex' in src:
+            continue
+        if classify(name, src, stories, iran_pages)[2] in ("story", "report"):
+            out.add(name)
+    return out
+
+
 def linked_from(page):
     p = ROOT / page
     if not p.exists():
@@ -298,10 +347,7 @@ def update_digest_archives():
 
 
 def main():
-    index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
-    sec = index_src[index_src.index('id="stories"'):]
-    sec = sec[:sec.index("</section>")]
-    stories = story_cards(sec)
+    stories = homepage_story_cards()
     iran_pages = {p.name for p in ROOT.glob("iran-*.html")}
 
     entries = []
@@ -349,25 +395,8 @@ def main():
             image = body_imgs[0] if body_imgs else "og-site.jpg"
 
         if name in stories:
-            en_title, fa_title, cat_fa, cat_en = stories[name]
-            kind = "story"
-        elif re.match(r"lesson\d+\.html$", name) or name == "learn.html":
-            cat_fa, cat_en, kind = "آموزش", "Learn", "lesson"
-        elif "| Iranian Companies |" in src[:src.find("</title>")] or (ROOT / "data" / "companies" / (name[:-5] + ".json")).exists():
-            cat_fa, cat_en, kind = "شرکت‌ها", "Companies", "company"
-        elif 'data-markets-atlas=""' in src:
-            cat_fa, cat_en, kind = "اطلس بازارها", "Markets Atlas", "page"
-        elif name in iran_pages or name == "iran.html":
-            cat_fa, cat_en, kind = "ایران چه دارد", "What Iran has", "iran"
-        else:
-            cat_fa, cat_en, kind = "بخش سایت", "Section", "page"
-            # reports with no card on the classic homepage (18 Dec 2026) were listed as "Section": they take the desk
-            # of their own category badge and the kind "report". Reports with a card keep the card's desk and "story"
-            # (the branch above). Only search.js knows "report" (label News); the front page, hubs, credits, authors and
-            # checks read "story" alone, so these pages stay out of them exactly as before.
-            badge = badge_category(src) if is_report(name, src) else None
-            if badge:
-                (cat_fa, cat_en), kind = badge, "report"
+            en_title, fa_title = stories[name][:2]
+        cat_fa, cat_en, kind = classify(name, src, stories, iran_pages)
 
         # Old reports may still have the site's general OG image even though their own cover is present.
         # Prefer the validated in-article image for search and homepage cards.
