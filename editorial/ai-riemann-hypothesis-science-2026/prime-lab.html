@@ -1,0 +1,38 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ditoman | آزمایش اعداد اول · Prime lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#faf7ef;color:#12211f;max-width:740px;font:18px/1.85 Tahoma,Arial,sans-serif;padding:16px 5% 30px}html[lang=en] body{font:18px/1.5 Georgia}header{border-top:5px solid #142220;display:flex;align-items:center;justify-content:space-between;padding-top:12px;direction:ltr}b{font:900 21px Georgia;letter-spacing:2px}h1{font-size:clamp(23px,5vw,36px);line-height:1.55;margin-bottom:12px}p{margin:8px 0 16px}button{background:white;border:1px solid #176055;color:#165348;border-radius:4px;padding:8px 14px;font:600 16px/1.5 Tahoma,Arial;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9c5e0c}button:hover,button[aria-pressed=true]{background:#153831;color:white}#expr{direction:ltr;background:#11201e;color:#ffc554;padding:14px 0;text-align:center;font:28px/1.55 Georgia}input{width:100%;height:28px;accent-color:#136156;direction:ltr;margin:10px 0}#dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;direction:ltr;margin:15px 0}#dots button{border:0;font:500 15px/1.8 Tahoma;padding:0;min-height:30px;background:#e6e5db;color:#28322c}#dots .ok{background:#145e52;color:white}#dots .bad{background:#ffbf42;color:#1b201d}#dots .on{outline:2px solid #191e1c;outline-offset:1px}#summary{font-size:1.1em;font-weight:600}small{color:#405651}details{border-block:1px solid #c6c7bd;margin:20px auto;padding:10px 0}summary{cursor:pointer;font-weight:bold}nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}a{color:#075b54}footer{font-size:14px}#lab{padding-top:10px}
+</style>
+<header><b></b><button id="lang">English</button></header>
+<h1 id="h"></h1><p id="lead"></p><nav><button dir="ltr" id="a">+ 41</button><button dir="ltr" id="b">+ 43</button></nav>
+<div id="lab"><div id="expr"></div><input id="r" type="range" min="0" max="49" value="2" step="1"><div id="summary" aria-live="polite"></div><small id="tip"></small><div id="dots"></div><small id="legend"></small></div>
+<nav><button id="guess"></button><button id="again"></button></nav>
+<details id="detail"><summary id="why"></summary><p id="answer"></p></details>
+<footer id="foot"></footer>
+<script>
+const $=id=>document.getElementById(id);
+let fa=!/[?&]lang=en/.test(location.search),c=41,n=2;
+const t=(f,e)=>fa?f:e;
+function num(v){return String(v).replace(/[0-9]/g,x=>fa?'۰۱۲۳۴۵۶۷۸۹'[+x]:x)}
+function factor(v){for(let i=2;i*i<=v;i++)if(v%i===0)return i;return v}
+function calc(x){return x*x+x+c}
+function first(){let x=0;while(factor(calc(x))===calc(x))x++;return x}
+for(let i=0;i<50;i++){let b=document.createElement('button');b.onclick=()=>{n=i;draw()};$('dots').append(b)}
+function draw(){
+document.documentElement.dir=t('rtl','ltr');document.documentElement.lang=t('fa','en');
+$('lang').textContent=t('English','فارسی');$('h').textContent=t('تا کجا می‌شود به یک الگو اعتماد کرد؟','How far can you trust a pattern?');
+$('lead').textContent=t('یک عدد را در خودش ضرب کنید. خود عدد و سپس '+num(c)+' را به حاصل بیفزایید. جواب همیشه اول است؟ با نوار یا خانه‌های زیر امتحان کنید.','Square a whole number. Add the number itself, then add '+c+'. Is the result always prime? Try the slider or select a tile.');
+$('a').setAttribute('aria-pressed',String(c===41));$('b').setAttribute('aria-pressed',String(c===43));
+$('r').value=n;$('r').setAttribute('aria-label',t('عدد ورودی','Input number'));
+let v=calc(n),d=factor(v);$('expr').textContent=num(n)+'² + '+num(n)+' + '+num(c)+' = '+num(v);
+$('summary').textContent=d===v?t(num(v)+' عدد اول است.',v+' is prime.'):t(num(v)+' اول نیست. حاصل‌ضرب '+num(d)+' در '+num(v/d)+' است.',v+' is composite. It equals '+d+' × '+(v/d)+'.');
+$('tip').textContent=t('شمارهٔ هر خانه ورودی است. رنگ، نوع خروجی را نشان می‌دهد.','Each tile shows the input. Its colour describes the output.');
+[...$('dots').children].forEach((el,i)=>{let a=calc(i),p=factor(a)===a;el.textContent=num(i);el.className=(i<=n?(p?'ok':'bad'):'')+(i===n?' on':'');el.setAttribute('aria-label',num(i)+(i<=n?' → '+num(a)+' '+(p?t('اول','prime'):t('مرکب','composite')):''))});
+$('legend').textContent=t('سبز یعنی اول، زرد یعنی مرکب و خاکستری یعنی هنوز نمایش داده نشده است.','Green means prime, gold means composite and grey means still hidden.');
+$('guess').textContent=t('اولین مثال نقض را پیدا کن','Find the first counterexample');$('again').textContent=t('از ابتدا','Restart');
+$('why').textContent=t('یک راه برای پیدا کردن مثال نقض','A shortcut to a counterexample');
+$('answer').textContent=t('با ورودی '+num(c-1)+'، حاصل‌ضرب دو عدد پیاپی بر '+num(c)+' بخش‌پذیر است. افزودن '+num(c)+' نتیجه را به مربع '+num(c)+' تبدیل می‌کند. این مثال حتماً کار می‌کند، اما همیشه اولین مثال نقض نیست. با تغییر ثابت به ۴۳، ورودی ۱ از همان ابتدا ۴۵ می‌دهد.','At input '+(c-1)+', the product of consecutive integers is divisible by '+c+'. Adding '+c+' gives its square. This always supplies a counterexample, though earlier ones may exist. With 43 as the constant, input 1 already gives 45.');
+$('foot').innerHTML=t('این تمرین دربارهٔ فرق آزمودن و اثبات است و فرضیهٔ ریمان را آزمایش نمی‌کند. ','This experiment illustrates testing versus proof. It does not test the Riemann hypothesis. ')+'<a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">Wolfram MathWorld</a>';
+}
+$('lang').onclick=()=>{fa=!fa;draw()};$('r').oninput=e=>{n=+e.target.value;draw()};$('guess').onclick=()=>{n=first();draw()};function reset(v){c=v;n=0;$('detail').open=false;draw()}
+$('a').onclick=()=>reset(41);$('b').onclick=()=>reset(43);$('again').onclick=()=>reset(c);draw()
+</script></html>
