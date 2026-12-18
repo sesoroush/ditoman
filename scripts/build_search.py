@@ -92,6 +92,25 @@ def story_cards(index_src):
     return out
 
 
+def badge_category(src):
+    """(fa, en) desk of a report that has no card on the classic homepage, from its own category badge
+    (<div class="lesson-badge"><span lang="en">Health · ...</span><span lang="fa">سلامت · ...</span>): the first part
+    that is a desk."""
+    m = re.search(r'class="lesson-badge"><span lang="en">(.*?)</span><span lang="fa">(.*?)</span>', src, re.S)
+    if not m:
+        return None
+    en, fa = ([p.strip() for p in clean(x).split("·") if p.strip()] for x in (m.group(1), m.group(2)))
+    pairs = [(f, e) for f, e in zip(fa, en) if e.lower() != "special report"]   # "Special report · Water": the desk is Water
+    return pairs[0] if pairs else None
+
+
+def is_report(name, src):
+    """A report page: a NewsArticle, or a standalone report (data/series/standalone/<slug>). Book summaries are not."""
+    if re.fullmatch(r"book(?:s|-.*)\.html", name):
+        return False
+    return bool(re.search(r'"@type"\s*:\s*"NewsArticle"', src)) or (ROOT / "data" / "series" / "standalone" / name[:-5]).is_dir()
+
+
 def linked_from(page):
     p = ROOT / page
     if not p.exists():
@@ -143,7 +162,8 @@ def update_report_archive(entries):
     # from this list (16 Dec 2026): they go in by the time they reached main, among the stories
     listed = {entry["u"] for entry in reports}
     standalone = {p.name + ".html" for p in (ROOT / "data" / "series" / "standalone").glob("*") if p.is_dir()}
-    extra = [entry for entry in entries if entry["u"] in standalone and entry["u"] not in listed and entry["k"] == "page"]
+    extra = [entry for entry in entries if entry["u"] not in listed and not re.fullmatch(r"book(?:s|-.*)\.html", entry["u"])
+             and ((entry["u"] in standalone and entry["k"] == "page") or entry["k"] == "report")]
     if extra:
         import build_front
         when = lambda entry: (build_front.published_at(entry["u"]) or datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)).isoformat()
@@ -341,6 +361,13 @@ def main():
             cat_fa, cat_en, kind = "ایران چه دارد", "What Iran has", "iran"
         else:
             cat_fa, cat_en, kind = "بخش سایت", "Section", "page"
+            # reports with no card on the classic homepage (18 Dec 2026) were listed as "Section": they take the desk
+            # of their own category badge and the kind "report". Reports with a card keep the card's desk and "story"
+            # (the branch above). Only search.js knows "report" (label News); the front page, hubs, credits, authors and
+            # checks read "story" alone, so these pages stay out of them exactly as before.
+            badge = badge_category(src) if is_report(name, src) else None
+            if badge:
+                (cat_fa, cat_en), kind = badge, "report"
 
         # Old reports may still have the site's general OG image even though their own cover is present.
         # Prefer the validated in-article image for search and homepage cards.
@@ -378,9 +405,10 @@ def main():
         tg = tagged.get(e["u"] if e["u"] != "./" else "index.html")
         if tg:
             e["x"] = " ".join(f'{t["fa"]} {t["en"]}' for t in tg) + " " + e["x"]
-    order = {"story": 0, "lesson": 1, "iran": 2, "company": 3, "page": 4}
+    order = {"story": 0, "report": 0, "lesson": 1, "iran": 2, "company": 3, "page": 4}
     story_order = list(stories)
-    entries.sort(key=lambda e: (order[e["k"]], story_order.index(e["u"]) if e["u"] in stories else 0, e["u"]))
+    # reports (no classic card) come after the classic stories, so search's "New on Ditoman" picks stay the same
+    entries.sort(key=lambda e: (order[e["k"]], story_order.index(e["u"]) if e["u"] in stories else (len(story_order) if e["k"] == "report" else 0), e["u"]))
     out = ROOT / "search-index.json"
     out.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_local_indexes(entries)

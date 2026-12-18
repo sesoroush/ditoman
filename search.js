@@ -15,7 +15,7 @@
 
   // navigation v2 (Persian and English pages, 11 Dec 2026): Ditoman suggestions, one-letter search, result types, arrow keys
   var NAV2 = !!(document.body && document.body.getAttribute("data-nav") === "2");
-  var KIND = { story: ["خبر", "News"], lesson: ["درس", "Lesson"], company: ["شرکت", "Company"], iran: ["درون ایران", "Inside Iran"], page: ["بخش", "Section"] };
+  var KIND = { story: ["خبر", "News"], report: ["خبر", "News"], lesson: ["درس", "Lesson"], company: ["شرکت", "Company"], iran: ["درون ایران", "Inside Iran"], page: ["بخش", "Section"] };
   function isEn() { return root.getAttribute("data-lang") === "en"; }
   function t(fa, en) { return isEn() ? en : fa; }
 
@@ -90,7 +90,7 @@
       }
       if (!ok) continue;
       if (NAV2) seen[e.u] = 1;
-      if (e.k === "story" || e.k === "lesson") score += 1;
+      if (e.k === "story" || e.k === "report" || e.k === "lesson") score += 1;
       out.push({ e: e, s: score, toks: toks });
     }
     out.sort(function (a, b) { return b.s - a.s; });
