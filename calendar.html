@@ -196,11 +196,23 @@
     var fd = function (s) { return String(s).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); };
     function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function num(s) { return esc(s).replace(/~?[\d.]+(?:–[\d.]+)?%?/g, function (m) { return '<bdi dir="ltr">' + m + '</bdi>'; }); }
+    var FA_LETTER = /[\u0621-\u064A\u0671-\u06D3]/;
+    // English side of a Persian-only time: Latin digits, "about" and weekday names in English ("پنجشنبه ۱۶:۴۵" -> "Thu 16:45")
+    var EN_WORD = [[/یک[\u200c ]?شنبه/g, "Sun"], [/دو[\u200c ]?شنبه/g, "Mon"], [/سه[\u200c ]?شنبه/g, "Tue"], [/چهار[\u200c ]?شنبه/g, "Wed"],
+      [/پنج[\u200c ]?شنبه/g, "Thu"], [/شنبه/g, "Sat"], [/جمعه/g, "Fri"], [/بامداد/g, "early"], [/حدود\s*/g, "~"], [/تمام روز/g, "all day"], [/صبح/g, "morning"]];
+    function toEn(s) {
+      s = String(s).replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); }).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); });
+      if (!FA_LETTER.test(s)) return s;
+      EN_WORD.forEach(function (w) { s = s.replace(w[0], w[1]); });
+      return s;
+    }
     function ev(e) {
-      // Times are digits in both languages; words such as "all day" come in Persian for Tehran and English for Lisbon.
-      var faWord = /[\u0600-\u06FF]/.test(e.tehran || "");
-      var tFa = fd(esc(e.tehran)), tEn = esc(faWord ? e.lisbon : e.tehran);
-      var lEn = esc(e.lisbon), lFa = faWord ? esc(e.tehran) : fd(esc(e.lisbon));
+      // Times are digits (Latin or Persian) in both languages; words such as "all day" come in Persian for Tehran and
+      // English for Lisbon. Only Persian letters count as a word (18 Dec 2026): Persian digits alone ("۱۷:۰۰") are a time.
+      var t = String(e.tehran || ""), l = String(e.lisbon || "");
+      var wordPair = FA_LETTER.test(t) && /[A-Za-z]/.test(l);
+      var tFa = fd(esc(t)), tEn = esc(wordPair ? l : toEn(t));
+      var lEn = esc(toEn(l)), lFa = wordPair ? esc(t) : fd(esc(l));
       return '<div class="ev' + (e.key ? " key" : "") + '"><span class="tm"><span lang="fa">تهران ' + tFa + '</span><span lang="en">Tehran ' + tEn + '</span>' +
         '<small><span lang="fa">لیسبون ' + lFa + '</span><span lang="en">Lisbon ' + lEn + '</span></small></span>' +
         '<div class="ev-txt"><b lang="fa">' + (e.day_fa ? esc(e.day_fa) + " · " : "") + esc(e.fa) + '</b><span class="note" lang="fa">' + num(e.note_fa) + '</span>' +

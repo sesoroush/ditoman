@@ -16,7 +16,7 @@ Crypto wallets work on the same common sense. The question is only which pocket 
 ## What a wallet really holds
 Your coins live on the blockchain, not in the app. The wallet holds the private key, the secret that lets you sign a transaction. Whoever has the key controls the coins.
 
-Most wallets turn that key into a recovery phrase of 12 or 24 words, under a standard called BIP-39. Those words are the key in a form a person can write down.
+Most wallets follow a standard called BIP-39 and give you a recovery phrase of 12 or 24 words. From those words, together with an optional passphrase, the wallet computes a starting value called the seed, and it builds every private key from that seed. Whoever has the words (and the passphrase, if you set one) can rebuild the same keys.
 
 ## Software wallets: convenient, always online
 A software wallet is an app on a phone or a browser. It is free, quick to set up and easy to use for payments and apps.
@@ -46,7 +46,7 @@ No wallet protects you from sending coins to the wrong address or from approving
 ##! What to take from this
 A wallet holds keys, not coins.
 
-The recovery phrase of 12 or 24 words is the key; whoever has it controls the funds.
+The private keys are built from the 12- or 24-word recovery phrase (and the optional passphrase); whoever has them controls the funds.
 
 Software wallets are convenient but online; hardware wallets keep the key offline.
 
@@ -62,7 +62,7 @@ Match the wallet to the amount, and never share the recovery phrase.
 ## کیف پول واقعاً چه چیزی نگه می‌دارد
 کوین‌های شما روی بلاکچین‌اند، نه داخل اپ. کیف پول کلید خصوصی را نگه می‌دارد؛ رمزی که با آن تراکنش را امضا می‌کنید. هر کس کلید را داشته باشد، کوین‌ها را در اختیار دارد.
 
-بیشتر کیف پول‌ها این کلید را طبق استانداردی به نام `BIP-39` به یک عبارت بازیابی ۱۲ یا ۲۴ کلمه‌ای تبدیل می‌کنند. این کلمه‌ها همان کلیدند، به شکلی که می‌شود روی کاغذ نوشت.
+بیشتر کیف پول‌ها طبق استانداردی به نام `BIP-⁠39` یک عبارت بازیابی ۱۲ یا ۲۴ کلمه‌ای به شما می‌دهند. از این کلمه‌ها، همراه با یک گذرواژه‌ی اختیاری، یک مقدار اولیه (`seed`) ساخته می‌شود و کیف پول همه‌ی کلیدهای خصوصی را از آن می‌سازد. هر کس این کلمه‌ها (و گذرواژه، اگر گذاشته‌اید) را داشته باشد، می‌تواند همان کلیدها را دوباره بسازد.
 
 ## کیف پول نرم‌افزاری: راحت، همیشه آنلاین
 کیف پول نرم‌افزاری یک اپ روی گوشی یا مرورگر است. رایگان است، زود راه می‌افتد و برای پرداخت و کار با اپ‌ها راحت است.
@@ -92,7 +92,7 @@ Match the wallet to the amount, and never share the recovery phrase.
 ##! چه برداشتی کنیم
 کیف پول کلید نگه می‌دارد، نه کوین.
 
-عبارت بازیابی ۱۲ یا ۲۴ کلمه‌ای همان کلید است؛ هر کس داشته باشدش، دارایی را در اختیار دارد.
+کلیدهای خصوصی از عبارت بازیابی ۱۲ یا ۲۴ کلمه‌ای (و گذرواژه‌ی اختیاری) ساخته می‌شوند؛ هر کس این‌ها را داشته باشد، دارایی را در اختیار دارد.
 
 کیف پول نرم‌افزاری راحت است ولی آنلاین؛ کیف پول سخت‌افزاری کلید را آفلاین نگه می‌دارد.
 
@@ -123,12 +123,12 @@ Match the wallet to the amount, and never share the recovery phrase.
         ["کلید خصوصی", "عبارت بازیابی (BIP-39)", "کیف پول نرم‌افزاری", "کیف پول سخت‌افزاری", "چندامضایی", "نگهداری آفلاین"],
     ),
     "objectives": (
-        ["Explain what a wallet holds.", "Describe a recovery phrase.", "Compare software and hardware wallets.", "Say what multi-signature adds.", "Match a wallet to an amount."],
-        ["توضیح بدهید کیف پول چه چیزی نگه می‌دارد.", "عبارت بازیابی را شرح بدهید.", "کیف پول نرم‌افزاری و سخت‌افزاری را مقایسه کنید.", "بگویید چندامضایی چه چیزی اضافه می‌کند.", "کیف پول را با مبلغ جور کنید."],
+        ["Explain what a wallet holds.", "Explain how the keys are built from a recovery phrase.", "Compare software and hardware wallets.", "Say what multi-signature adds.", "Match a wallet to an amount."],
+        ["توضیح بدهید کیف پول چه چیزی نگه می‌دارد.", "توضیح بدهید کلیدها چطور از عبارت بازیابی ساخته می‌شوند.", "کیف پول نرم‌افزاری و سخت‌افزاری را مقایسه کنید.", "بگویید چندامضایی چه چیزی اضافه می‌کند.", "کیف پول را با مبلغ جور کنید."],
     ),
     "quiz": [
         {"q": ("What does a crypto wallet actually hold?", "کیف پول کریپتو در واقع چه چیزی نگه می‌دارد؟"),
-         "options": [("The private keys", "کلیدهای خصوصی"), ("The coins themselves", "خود کوین‌ها"), ("A bank account", "یک حساب بانکی")], "answer": 0},
+         "options": [("The private keys, or the seed they are built from", "کلیدهای خصوصی، یا مقدار اولیه‌ای که کلیدها از آن ساخته می‌شوند"), ("The coins themselves", "خود کوین‌ها"), ("A bank account", "یک حساب بانکی")], "answer": 0},
         {"q": ("A BIP-39 recovery phrase usually has:", "عبارت بازیابی BIP-39 معمولاً چند کلمه دارد؟"),
          "options": [("12 or 24 words", "۱۲ یا ۲۴ کلمه"), ("4 digits", "۴ رقم"), ("One password", "یک رمز")], "answer": 0},
         {"q": ("Where does a hardware wallet sign transactions?", "کیف پول سخت‌افزاری تراکنش را کجا امضا می‌کند؟"),
