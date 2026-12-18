@@ -520,22 +520,33 @@ def market_numbers():
     ir, gl = m["iran"], m["global"]
 
     def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
-        up = chg >= 0
-        arrow = "▲" if up else "▼"
+        # 18 Dec 2026: no change (0.00% once rounded) is neutral, without an arrow; a missing change shows nothing
+        try:
+            chg = float(chg)
+        except (TypeError, ValueError):
+            chg = None
+        if chg is None or chg != chg:
+            move = ""
+        else:
+            pct = t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")
+            if round(chg, 2) == 0:
+                move = f'<span class="fp-chg fl">{pct}</span>'
+            else:
+                up = chg > 0
+                move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
         return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
-                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>'
-                f'<span class="fp-chg {"up" if up else "dn"}">{arrow} {t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")}</span></div>')
+                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>{move}</div>')
 
     def toman(v):
         return fa_num(f"{v:,.0f}"), f"{v:,.0f}"
     cells = []
     for key, fa, en in (("usd", "دلار", "US dollar"), ("cny", "یوان چین", "Chinese yuan")):
         f, e = toman(ir[key]["value_toman"])
-        cells.append(cell(fa, en, f, e, ir[key]["chg"], "تومان", "toman"))
+        cells.append(cell(fa, en, f, e, ir[key].get("chg"), "تومان", "toman"))
     g = ir["gold18_gram"]["value_toman"] / 1e6
-    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"]["chg"], "میلیون تومان", "M toman"))
+    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"].get("chg"), "میلیون تومان", "M toman"))
     b = gl["btc"]["value"]
-    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"]["chg"], "دلار", "USD"))
+    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"].get("chg"), "دلار", "USD"))
     ts = datetime.datetime.fromisoformat(m["fetched_utc"])
     stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
     stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
