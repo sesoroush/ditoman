@@ -12,10 +12,15 @@ translations are keyed by whole text nodes; running this script twice changes no
   python3 scripts/build_links.py           write the links
   python3 scripts/build_links.py --strip   remove them
   python3 scripts/build_links.py --report  print what links where, write nothing
+  python3 scripts/build_links.py --changed only the pages changed since the last Search upkeep commit
+                                           ("Update search metadata") or in the working tree; a full run
+                                           when anything the links depend on changed (see changed_pages)
 """
+import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -275,6 +280,56 @@ def link_page(src, name, rx, existing, stats):
     return "".join(out)
 
 
+STATE = ROOT / "data" / "seo" / "links-state.json"
+
+
+def fingerprint(cfg, rx, existing):
+    """Everything besides a page's own text that decides its links: the term table, the avoid and skip lists,
+    which target pages exist (lesson pages included) and this script. Same fingerprint, same links on an
+    unchanged page; so only changed pages need the work."""
+    rows = sorted((lang, stem, term, pat, cs) for lang, (_, table) in rx.items() for (pat, cs, stem, term) in table)
+    stems = {stem for (_, stem, _, _, _) in rows} | {f"lesson{n:02d}" for n in range(100)}
+    targets = sorted(f for f in (file_of(st, lang) for st in stems for lang in ("fa",) + LANGS) if f in existing)
+    blob = json.dumps([rows, sorted(cfg.get("avoid", [])), sorted(cfg["skip_sources"]), targets,
+                       hashlib.sha256(Path(__file__).read_bytes()).hexdigest()], ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def changed_pages(fp):
+    """(pages to link, pages to restore) in --changed mode, or None for a full run.
+    Full run: no saved fingerprint, a different one (a new company or topic page, data/links.json, this script, ...),
+    or no earlier Search upkeep commit to compare with. Otherwise:
+      * to link: top-level pages changed since that commit, and pages whose text the working tree changed;
+      * to restore: pages the earlier build steps of this run only stripped of their links (same text as the
+        committed page). The committed page is this script's own output for that text with the same fingerprint,
+        so it is written back as it is, which is exactly what linking the page again would give."""
+    try:
+        saved = json.loads(STATE.read_text(encoding="utf-8")).get("fingerprint")
+    except (FileNotFoundError, ValueError):
+        saved = None
+    if saved != fp:
+        return None
+    base = (git("log", "-1", "--format=%H", "--grep=^Update search metadata$", "HEAD") or "").strip()
+    committed = git("diff", "--name-only", f"{base}..HEAD") if base else None
+    status = git("status", "--porcelain", "--untracked-files=all")
+    if committed is None or status is None:
+        return None
+    page = lambda n: "/" not in n and n.endswith(".html") and (ROOT / n).is_file()
+    since = {n for n in committed.split() if page(n)}
+    touched = {n for n in (line[3:].strip('"') for line in status.splitlines()) if page(n)} - since
+    restore = {}
+    for n in touched:
+        head = git("show", f"HEAD:{n}")
+        if head is not None and strip(head) == strip((ROOT / n).read_text(encoding="utf-8")):
+            restore[n] = head
+    return since | (touched - set(restore)), restore
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     pages = sorted(p for p in ROOT.glob("*.html"))
@@ -292,8 +347,20 @@ def main():
     AVOID[:] = [x.lower() for x in cfg.get("avoid", [])]
     skip = set(cfg["skip_sources"])
     existing = {p.name for p in pages}
+    fp = fingerprint(cfg, rx, existing)
+    work = pages
+    if mode == "--changed":
+        plan = changed_pages(fp)
+        if plan is None:
+            print("cross-links: full run (no saved fingerprint, or the terms, targets or script changed)")
+        else:
+            only, restore = plan
+            for n, head in restore.items():
+                (ROOT / n).write_text(head, encoding="utf-8")
+            work = [p for p in pages if p.name in only]
+            print(f"cross-links: {len(work)} changed pages linked, {len(restore)} restored as committed, of {len(pages)}")
     stats, changed = {}, 0
-    for p in pages:
+    for p in work:
         s = p.read_text(encoding="utf-8")
         base = strip(s)
         new = base if p.name.split(".")[0] in skip else link_page(base, p.name, rx, existing, stats)
@@ -303,6 +370,9 @@ def main():
             changed += 1
             if mode != "--report":
                 p.write_text(new, encoding="utf-8")
+    if mode != "--report":
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps({"fingerprint": fp}, indent=1) + "\n", encoding="utf-8")
     by_target = Counter(h for (_, h) in stats)
     by_page = Counter(n for (n, _) in stats)
     print(f"{len(stats)} links on {len(by_page)} pages ({changed} files changed); {len(dropped)} glossary terms unused")
