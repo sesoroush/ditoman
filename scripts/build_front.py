@@ -1561,7 +1561,7 @@ def credits_page(items):
         x = by_slug.get(slug)
         if not x:
             continue
-        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph["licence_url"] else keep(ph["licence"])
+        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph.get("licence_url") else keep(ph["licence"])
         rows.append(
             f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
             f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
@@ -1569,8 +1569,8 @@ def credits_page(items):
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
             f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
             f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
-            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
-            f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if ph["source"].startswith("http") else keep("Wikimedia Commons")}</dd></div>'
+            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph.get("year") else t("ثبت نشده", "not recorded")}</dd></div>'
+            f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if (ph.get("source") or "").startswith("http") else keep("Wikimedia Commons")}</dd></div>'
             f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{keep(ph.get("retrieved") or "2026-12-02")}</dd></div></dl></div></div>')
     body = f"""
     <section class="hub-hero" style="--dk:#090909">
