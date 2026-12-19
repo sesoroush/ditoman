@@ -254,11 +254,11 @@ Only 2025 is a full year, so the other two rows cannot be compared with it on an
 
 Kayson helped build the dam body, Machine Sazi Arak made gates and Iran Transfo prepared the station's output for the grid. Searching company names for the word "dam" would not find this chain.
 
-- **[کیسون](https://tindex.app/stocks/%DA%A9%DB%8C%D8%B3%D9%88%D9%86/about/) · Kayson:** Iran Fara Bourse, second market; bodies of the two Siah Bishe dams.
-- **[فاراک](https://tindex.app/stocks/%D9%81%D8%A7%D8%B1%D8%A7%DA%A9/about/) · Machine Sazi Arak:** Tehran Stock Exchange, second market, main board; Masjed Soleyman spillway gates.
-- **[تپکو](https://tindex.app/stocks/%D8%AA%D9%BE%DA%A9%D9%88/about/) · HEPCO:** Iran Fara Bourse, base market (yellow); Karun 3 turbine distributor.
-- **[فاذر](https://tindex.app/stocks/%D9%81%D8%A7%D8%B0%D8%B1/about/) · AzarAb Industries:** Tehran Stock Exchange, second market, main board; pre-assembly of the Seymareh distributor.
-- **[بترانس](https://tindex.app/stocks/%D8%A8%D8%AA%D8%B1%D8%A7%D9%86%D8%B3/about/) · Iran Transfo:** Tehran Stock Exchange, first market, secondary board; Sangtuda 2 transformers.
+- **[کیسون](https://tindex.app/stocks/%DA%A9%DB%8C%D8%B3%D9%88%D9%86/about/) · Kayson:** Iran Fara Bourse, second market; bodies of the two Siah Bishe dams. [Company record](kayson.en.html).
+- **[فاراک](https://tindex.app/stocks/%D9%81%D8%A7%D8%B1%D8%A7%DA%A9/about/) · Machine Sazi Arak:** Tehran Stock Exchange, second market, main board; Masjed Soleyman spillway gates. [Company record](machine-sazi-arak.en.html).
+- **[تپکو](https://tindex.app/stocks/%D8%AA%D9%BE%DA%A9%D9%88/about/) · HEPCO:** Iran Fara Bourse, base market (yellow); Karun 3 turbine distributor. [Company record](hepco.en.html).
+- **[فاذر](https://tindex.app/stocks/%D9%81%D8%A7%D8%B0%D8%B1/about/) · AzarAb Industries:** Tehran Stock Exchange, second market, main board; pre-assembly of the Seymareh distributor. [Company record](azarab.en.html).
+- **[بترانس](https://tindex.app/stocks/%D8%A8%D8%AA%D8%B1%D8%A7%D9%86%D8%B3/about/) · Iran Transfo:** Tehran Stock Exchange, first market, secondary board; Sangtuda 2 transformers. [Company record](iran-transfo.en.html).
 
 Tickers were matched against the 17 November 2026 data of [Ditoman's bourse hall](bourse.html) and the issuers' identities. To see a company, enter its ticker in the bourse hall search.
 
