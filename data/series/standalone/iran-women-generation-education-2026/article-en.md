@@ -42,6 +42,8 @@ The head of Iran's Medical Council gave newer figures on 1 December 2026 ([Press
 
 In those figures the number of women specialists, subspecialists and fellowship holders rose from 777 in 1979 to 32,036: more than 41 times as many, while the population grew about two and a half times.
 
+@@FIG photos/iran-women-generation-education-2026/surgeon-1200.webp|Archive: a surgeon at work in Iran. Published in August 2026 · Photo: Yaser Mobarakabadi, Unsplash, Unsplash License (cropped)
+
 **Per person (Ditoman estimate):** with a population of 91.6 million in 2024 ([World Bank](https://fred.stlouisfed.org/series/POPTOTIRA647NWDB)), that is about 266 women Medical Council members and about 35 women specialists for every 100,000 Iranians.
 
 Behind the numbers are people. Marzieh Hashemi, a senior midwife in Harsin, Kermanshah, was in an ambulance that rolled over on a snowy road. In the cold she searched again for the baby's heartbeat, and found it. That morning her daughter had told her: "Mum, take care of yourself." [UNFPA](https://asro.unfpa.org/en/news/life-against-storm-midwife-saves-lives-iran) told her story.
