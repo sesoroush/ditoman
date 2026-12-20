@@ -280,8 +280,51 @@ def _wide(path, sizes):
     return None
 
 
+def editorial_variants(path, sizes):
+    """Reuse existing article WebPs on the home page; never create or overwrite source images."""
+    if not path or not re.fullmatch(r"editorial/.+/16x9-(?:400|800|1600)\.webp", path):
+        return None
+    from PIL import Image
+    stem = path.rsplit("-", 1)[0]
+    candidates = []
+    for width in (400, 800, 1600):
+        file = f"{stem}-{width}.webp"
+        if not valid_image(file, "thumb" if width == 400 else "cover"):
+            continue
+        try:
+            with Image.open(ROOT / file) as im:
+                w, h = im.size
+            if w > 0 and h > 0 and abs(w / h - 16 / 9) < 0.04:
+                candidates.append((file, w, h))
+        except (OSError, ValueError):
+            continue
+    if not candidates or not any(w >= 800 for _, w, _ in candidates):
+        return None
+    # Width descriptors must describe the actual file, even when an original was smaller.
+    unique = {w: (file, w, h) for file, w, h in candidates}
+    candidates = sorted(unique.values(), key=lambda c: c[1])
+    fallback, w, h = next(c for c in candidates if c[1] >= 800)
+    srcset = ", ".join(f"{esc(file)} {width}w" for file, width, _ in candidates)
+    return f'src="{esc(fallback)}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}"'
+
+
+def prioritize_english_lead(text):
+    """The bilingual template delays its English lead; the standalone English page must not."""
+    def lead_image(match):
+        def promote(img):
+            tag = img.group(0)
+            if 'lang="en"' not in tag:
+                return tag
+            tag = re.sub(r'\s+(?:loading|fetchpriority)="[^"]*"', "", tag)
+            return tag.replace("<img ", '<img fetchpriority="high" ', 1)
+        return re.sub(r"<img\b[^>]*>", promote, match.group(0))
+    return re.sub(r'<span class="ld-img[^"]*"[^>]*>.*?(?=<span class="ld-body">)',
+                  lead_image, text, count=1, flags=re.S)
+
+
 def cover(x, cls="", eager=False, kind="std"):
-    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
+    other = ' loading="lazy" decoding="async"' if eager else load_attr
     ph = photo_of(x)
     size_ph, size_cv = SIZES.get(kind, SIZES["std"])
     if ph:   # the text-free editorial photo; the designed cover stays for social media
@@ -290,20 +333,22 @@ def cover(x, cls="", eager=False, kind="std"):
         badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
         pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
         return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
-                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
+                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{other} />{badge}')
     if not valid_image(x["i"]):
         return '<span class="fp-no-image" aria-hidden="true"></span>'
     en = x["ie"] if valid_image(x.get("ie")) else x["i"]
 
     def src(path):
+        editorial = editorial_variants(path, size_ph)
+        if editorial:
+            return editorial
         wide = _wide(path, size_ph)
         if wide:
-            return wide
+            return wide + ' width="1600" height="900"'
         small = _small(path)
-        return (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
-                else f'src="{esc(path)}"')
-    # the lead loads its Persian picture at once; the English one waits until shown, so the browser fetches one cover
-    other = ' loading="lazy"' if eager else load_attr
+        attrs = (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
+                 else f'src="{esc(path)}"')
+        return attrs + ' width="900" height="900"'
     if kind == "lead":
         # Lead frame (manager and ChatGPT, 4 Dec 2026, Issue #11): a report may bring its own horizontal picture for the site,
         # social/<folder>/site-16x9.webp (and en-site-16x9.webp), which fills the frame. Otherwise the square cover is shown
@@ -319,10 +364,10 @@ def cover(x, cls="", eager=False, kind="std"):
         fill_en = _small(en) or en
         return (f'<span class="cv-fill i-fa" lang="fa" aria-hidden="true" style="background-image:url(\'{esc(fill)}\')"></span>'
                 f'<span class="cv-fill i-en" lang="en" aria-hidden="true" style="background-image:url(\'{esc(fill_en)}\')"></span>'
-                f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
-                f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
-    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
-            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
+                f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}"{load_attr} />'
+                f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}"{other} />')
+    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}"{other} />')
 
 
 def pill(x):
@@ -1639,7 +1684,7 @@ def banner():
     return f"""
     <section class="fp-banner" aria-label="Ditoman">
       <img src="img/hero/tehran-1600.webp" srcset="img/hero/tehran-960.webp 960w, img/hero/tehran-1600.webp 1600w, img/hero/tehran-2400.webp 2400w" sizes="100vw"
-           width="1600" height="405" alt="" fetchpriority="high" decoding="async" />
+           width="1600" height="405" alt="" loading="lazy" fetchpriority="low" decoding="async" />
       <div class="fp-banner-in">
         <h1>{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان <em>به زبان ساده</em>", "Ditoman: economy, technology and opportunity in Iran and the world, <em>made simple</em>")}</h1>
         <p class="fp-motto" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></p>
@@ -2388,7 +2433,7 @@ def main():
         if LIVE:
             src = E.put_hreflang(src, name)
         (ROOT / name).write_text(src, encoding="utf-8")
-        en = E.make_en(src, name, names)
+        en = prioritize_english_lead(E.make_en(src, name, names))
         en = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_titles[name], quote=False)}</title>", en, count=1, flags=re.S)
         (ROOT / name.replace(".html", ".en.html")).write_text(en, encoding="utf-8")
     if LIVE:   # canonical, social tags and structured data, exactly as the SEO tool writes them for every page
