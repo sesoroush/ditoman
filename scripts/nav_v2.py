@@ -100,7 +100,7 @@ def panel(en_page, names):
 
 def header(name, en_page, names):
     base = name.replace(".en.html", ".html")
-    home = "index.en.html" if en_page else "index.html"
+    home = "index.en.html" if en_page else "/"  # Persian home uses its canonical URL
     iran = link("iran.html", en_page, names)
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
@@ -327,7 +327,10 @@ def foot_apply(s, en_page, names):
         old = m.group(0)
     src = unpack(FSTASH.search(s).group(1)) if old is None else old
     lg = re.search(r'<a class="fo-logo".*?</a>', src, re.S)
-    new = footer(en_page, names, lg.group(0) if lg else "")
+    logo = lg.group(0) if lg else ""
+    if not en_page:
+        logo = logo.replace('href="index.html"', 'href="/"', 1)
+    new = footer(en_page, names, logo)
     if old is None:
         return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: new, s, count=1, flags=re.S)
     return s.replace(old, new + "<!--nav1f:" + pack(old) + "-->", 1)
