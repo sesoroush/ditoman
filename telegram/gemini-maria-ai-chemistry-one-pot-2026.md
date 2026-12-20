@@ -1,20 +1,31 @@
 image: social/gemini-maria-ai-chemistry-one-pot-2026/tg.jpg
-**۳۸۴ آزمایش بدون محصول نهایی. چرا شیمی‌دان‌ها ادامه دادند؟**
+**🧪 هوش مصنوعی در ۳۱ روز راه تازه‌ای برای ساخت مولکول‌های دارویی پیدا کرد**
 
-چون در یک ظرف شیشه‌ای کوچک روی میز آزمایش، ۱۹٫۵ میلی‌گرم از همان ماده به دست آمد.
+«جمینای» گوگل دیپ‌مایند و «ماریا»، شیمی‌دان هوشمند شرکت لهستانی مولکول‌وان، ایده دادند و آزمایش را طراحی کردند. ربات اجرا کرد و شیمی‌دان‌ها نظارت کردند.
 
-طرح آزمایش را «جمینای» گوگل دیپ‌مایند و «ماریا»ی مولکول‌وان پیشنهاد کرده بودند. در حدود دو سوم خانه‌های صفحهٔ آزمایش رباتیک، مرحلهٔ اول جواب داده بود. پس مشکل کجا بود؟
+🔬 ایده چه بود؟
 
-شیمی‌دان‌ها فهمیدند یکی از مواد لازم برای مرحلهٔ دوم در واکنشی دیگر مصرف می‌شد. این ناسازگاری از چشم انسان و هوش مصنوعی دور مانده بود.
+دو قطعهٔ مولکولی در یک ظرف به هم وصل شوند، اتم نیتروژن میانشان برداشته شود و کربن مستقیم به کربن بچسبد؛ بی‌مرحله‌های جداسازی.
 
-تیم در ۳۱ روز به نتایج دور دوم رسید. دستاوردش روشی برای ساخت برخی مولکول‌های مورد نیاز پژوهش‌های دارویی در یک ظرف بود. این آزمایش اثر درمانی آن‌ها را بررسی نکرد.
+❌ شکست اول
 
-📖 [گزارش کامل دیتومان](https://ditoman.com/gemini-maria-ai-chemistry-one-pot-2026.html)  ·  [پویانمایی ۵ ثانیه‌ای](https://molecule.one/images/blog/gemini-maria/discovery-animation.mp4)  ·  [گزارش پژوهشگران](https://molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria)
+در هیچ‌یک از ۳۸۴ آزمایش ربات، محصول نهایی پیدا نشد. اما در یک ظرف کوچک ۱۹٫۵ میلی‌گرم از همان ماده به دست آمد. سرنخ: یکی از مواد در واکنشی دیگر مصرف می‌شد؛ خطایی که نه انسان دید، نه هوش مصنوعی.
+
+✅ دور دوم
+
+در ۳۷ جفت از ۹۶ جفت ماده، بازده از ۱۰ درصد گذشت.
+
+💡 نگاه دیتومان
+
+نتیجهٔ صفر هم درس دارد، اگر بپرسیم چرا. این پژوهش هنوز داوری نشده و اثر درمانی را نسنجیده است.
+
+📖 [مقاله کامل](https://ditoman.com/gemini-maria-ai-chemistry-one-pot-2026.html?lang=fa&utm_source=telegram&utm_medium=social&utm_campaign=channel)
 
 📄 [دانلود PDF](https://ditoman.com/pdf/gemini-maria-ai-chemistry-one-pot-2026.pdf)
 
-عکس آرشیوی، برش مربع با نشان دیتومان
-[David McClenaghan / CSIRO](https://commons.wikimedia.org/wiki/File%3ACSIRO_ScienceImage_4229_Laboratory_equipment.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+🎓 [یاد بگیر، توکن بگیر](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=social&utm_campaign=channel)
+
+عکس آرشیوی: [David McClenaghan / CSIRO](https://commons.wikimedia.org/wiki/File%3ACSIRO_ScienceImage_4229_Laboratory_equipment.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 یادگیری • ارتباط • تکامل
 @Ditoman_tm
