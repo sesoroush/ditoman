@@ -36,7 +36,7 @@ C–N–C → C–C
 
 ## Where the idea came from
 
-[Sean Kennedy and colleagues reported in Nature in 2021](https://www.nature.com/articles/s41586-021-03448-9) that they could remove nitrogen directly from a class of amines. [Holovach and colleagues in 2023](https://pubmed.ncbi.nlm.nih.gov/36445790/) used the two stages discussed here to build a collection of compounds. In [2024, Ting Guo’s team](https://www.nature.com/articles/s44160-024-00559-9) reported another way of performing the second stage that worked with a range of starting materials.
+[Sean Kennedy and colleagues reported in Nature in 2021](https://www.nature.com/articles/s41586-021-03448-9) that they could remove nitrogen directly from a class of amines. [Holovach and colleagues in 2023](https://pubmed.ncbi.nlm.nih.gov/36445790/) used the two stages discussed here to build a collection of compounds. In [2024, Ting Guo’s team](https://www.nature.com/articles/s44160-024-00559-9) reported another way of performing the second stage that worked with a variety of starting materials.
 
 ## What did this team add?
 
