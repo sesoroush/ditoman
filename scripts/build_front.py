@@ -1947,7 +1947,7 @@ TOPICS = {
                           ("book-the-story-of-art.html", "خلاصه کتاب «داستان هنر»", "Book summary: The Story of Art", "گامبریچ، در کتابخانه‌ی دیتومان", "Gombrich, in the Ditoman library")]},
     "health": {"href": "health.html", "fa": "سلامت و پزشکی", "en": "Health and medicine", "color": "#0B8F88",
                "sub": ("دارو، تجهیزات پزشکی و دانش سلامت؛ دستاوردهای مستند، نه توصیه‌ی درمانی.", "Medicines, medical technology and health science: documented achievements, not medical advice."),
-               "stories": ["push-ups-at-98-never-too-late.html", "pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
+               "stories": ["walking-economy-iran-inactivity-cost.html", "push-ups-at-98-never-too-late.html", "healthy-years-eighty.html", "iran-everyday-habits-public-health.html", "pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
                            "weight-loss-drugs-economy-glp1.html", "brain-computer-interface-mental-privacy.html"],
                "links": []},
 }
