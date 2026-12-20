@@ -113,7 +113,7 @@
 
 ## خانواده‌ای که پزو می‌گیرد، چرا باید چیزی از XRP بداند؟
 
-@@FIG editorial/what-is-xrp-ripple-escrow-2027/manila.jpg|مانیل و رود پاسیگ، فیلیپین، ۲۰۱۷. عکس آرشیوی از [پاتریک روکه](https://commons.wikimedia.org/wiki/File:Metro_Manila_skyline_at_sunset,_with_Pasig_River,_Ortigas_and_Makati_(Santa_Mesa,_Manila)(2017-01-27).jpg)، برش افقی با همان مجوز [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+@@FIG editorial/what-is-xrp-ripple-escrow-2027/manila.jpg|مانیل و رود پاسیگ، فیلیپین، ۲۰۱۷. عکس آرشیوی از [پاتریک روکه](https://commons.wikimedia.org/wiki/File:Metro_Manila_skyline_at_sunset,_with_Pasig_River,_Ortigas_and_Makati_%28Santa_Mesa,_Manila%29%282017-01-27%29.jpg)، برش افقی با همان مجوز [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 
 

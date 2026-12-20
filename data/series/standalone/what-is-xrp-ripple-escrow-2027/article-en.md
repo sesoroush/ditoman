@@ -88,7 +88,7 @@ Each server relies on a list of validators it trusts. In normal operation it loo
 
 [The network website](https://xrpl.org/about/xrp) quotes typical settlement of three to five seconds and a capacity of 1,500 transactions a second. To see the difference between design capacity and actual activity, Ditoman checked ten consecutive ledger versions on 20 December 2026.
 
-Ledger | Transactions
+| Ledger | Transactions |
 | --- | --- |
 | [109113546](https://api.xrpscan.com/api/v1/ledger/109113546) | 87 |
 | [109113547](https://api.xrpscan.com/api/v1/ledger/109113547) | 80 |
@@ -113,7 +113,7 @@ Read next  ·  [Who runs a blockchain?](lesson27.en.html) and [Why Bitcoin was c
 
 ## Does a family receiving pesos need to know about XRP?
 
-@@FIG editorial/what-is-xrp-ripple-escrow-2027/manila.jpg|Manila and the Pasig River, Philippines, 2017. Archive photograph by [Patrick Roque](https://commons.wikimedia.org/wiki/File:Metro_Manila_skyline_at_sunset,_with_Pasig_River,_Ortigas_and_Makati_(Santa_Mesa,_Manila)(2017-01-27).jpg). Horizontal crop shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+@@FIG editorial/what-is-xrp-ripple-escrow-2027/manila.jpg|Manila and the Pasig River, Philippines, 2017. Archive photograph by [Patrick Roque](https://commons.wikimedia.org/wiki/File:Metro_Manila_skyline_at_sunset,_with_Pasig_River,_Ortigas_and_Makati_%28Santa_Mesa,_Manila%29%282017-01-27%29.jpg). Horizontal crop shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 
 
