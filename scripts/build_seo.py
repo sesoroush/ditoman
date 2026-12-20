@@ -6,6 +6,7 @@ Tags already written by hand stay as they are. Running it twice changes nothing.
 It also rewrites sitemap.xml from the pages that exist, dated by their last human edit.
 """
 import datetime, html, json, pathlib, re, subprocess, sys
+from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ditoman.com/"
@@ -500,7 +501,8 @@ def cap_title(text, name):
 
 def process(path):
     name = path.name
-    text = cap_title(cap_description(path.read_text(encoding="utf-8")), name)
+    original = path.read_text(encoding="utf-8")
+    text = cap_title(cap_description(original), name)
     bare = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
     if "</head>" not in bare:
         return
@@ -571,7 +573,7 @@ def process(path):
     # search engines show the largest declared icon: the 192 px D (4 Dec 2026)
     if "icon-192.png" not in new and 'href="favicon-32.png" />' in new:
         new = new.replace('href="favicon-32.png" />', 'href="favicon-32.png" />\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />', 1)
-    if new != text:
+    if new != original:
         path.write_text(new, encoding="utf-8")
 
 
@@ -582,8 +584,39 @@ def process(path):
 SITEMAP_LANGS = {"fa", "en"}
 
 
+class _RobotsMeta(HTMLParser):
+    """Recognize robots directives regardless of attribute order, quotes or capitalization."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta":
+            return
+        attrs = dict(attrs)
+        agent = (attrs.get("name") or "").strip().lower()
+        if agent in {"robots", "googlebot"}:
+            directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
+            if "noindex" in directives or "none" in directives:
+                self.noindex = True
+
+
+def has_noindex(text):
+    # The directives live in the head; ignore examples in article bodies and script strings.
+    head = re.search(r"<head\b[^>]*>(.*?)</head\s*>", text, re.I | re.S)
+    parser = _RobotsMeta()
+    parser.feed(head.group(1) if head else text)
+    parser.close()
+    return parser.noindex
+
+
+def eligible_for_sitemap(path):
+    return ((page_lang(path.name) in SITEMAP_LANGS or base_of(path.name) == "index.html")
+            and not has_noindex(path.read_text(encoding="utf-8")))
+
+
 def sitemap(pages):
-    pages = [p for p in pages if page_lang(p.name) in SITEMAP_LANGS or base_of(p.name) == "index.html"]
+    pages = [p for p in pages if eligible_for_sitemap(p)]
     today = datetime.date.today().isoformat()
     from build_markets_atlas import INDEX, SOURCE, markets_by_route
     atlas_files = {f"{slug}.html" for slug in (INDEX, *markets_by_route())} if SOURCE.is_file() else set()
@@ -600,7 +633,8 @@ def sitemap(pages):
     for p in pages:
         add(p.name, BASE + ("" if p.name == "index.html" else p.name))
     for pdf in PDFS:
-        add(pdf, BASE + pdf)
+        if (ROOT / pdf).is_file():
+            add(pdf, BASE + pdf)
     news_sitemap(pages)
     body = "\n".join(rows)
     (ROOT / "sitemap.xml").write_text(
@@ -608,16 +642,29 @@ def sitemap(pages):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n", encoding="utf-8")
 
 
+def within_news_window(published, now):
+    """Use a rolling 48-hour UTC window, not three calendar dates."""
+    if not published:
+        return False
+    try:
+        stamp = datetime.datetime.fromisoformat(published.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=datetime.timezone.utc)
+    return now - datetime.timedelta(hours=48) <= stamp <= now
+
+
 def news_sitemap(pages):
-    """Google News sitemap: news articles (not books or lessons) first published in the last two days."""
-    since = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    """Google News sitemap: news articles (not books or lessons) first published in the last 48 hours."""
+    now = datetime.datetime.now(datetime.timezone.utc)
     rows = []
     for p in pages:
         base = base_of(p.name)
         if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
             continue
         published = first_time(base) or first_time(p.name) or first_date(base) or first_date(p.name)
-        if not published or published[:10] < since:
+        if not within_news_window(published, now):
             continue
         title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
         loc = BASE + p.name
@@ -657,7 +704,7 @@ def feeds():
             if not path.exists():
                 continue
             text = path.read_text(encoding="utf-8")
-            if 'name="robots" content="noindex' in text:
+            if has_noindex(text):
                 continue
             published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
             if not published:
@@ -699,7 +746,7 @@ def main():
                    key=lambda p: (p.name != "index.html", p.name))
     for p in pages:
         process(p)
-    sitemap([p for p in pages if 'name="robots" content="noindex' not in p.read_text(encoding="utf-8")])
+    sitemap(pages)
     feeds()
     print(f"{len(pages)} pages")
 
