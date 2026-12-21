@@ -1,10 +1,22 @@
 name: Tehran exchange midday summary
 
-# 14:00 Tehran, Saturday to Wednesday (10:30 UTC). The cron is ON since 13 Dec 2026 (approved by Soroush; cream card, black text);
-# start by hand with Run workflow (skip_telegram=true to only build the card). The website is not touched.
+# One card per trading day (Saturday to Wednesday), after the 12:30 Tehran close.
+# Start: every finished "Daily market report" run starts this one. The midday report is started on time (about 12:20
+# Tehran), so this run is there early and waits for 14:00. GitHub's own cron below is the backup (it often runs hours late).
+# No Claude run is needed.
+# Data: TSETMC, and when it does not answer, Rahavard 365 (scripts/bourse/fetch.py). Some GitHub machines cannot reach
+# either, so a run without data starts a new one on another machine, at most 5 times.
+# Telegram: once per Tehran day (market/bourse/posted.json), 14:00-21:30 Tehran, only with today's session, only from main.
+# By hand: Run workflow; skip_telegram=true (default) only builds the card. The website is not touched.
 on:
+  workflow_run:
+    workflows: ["Daily market report"]
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: "30 10 * * 0-3,6"
+    - cron: "17 10 * * 0-3,6"
+    - cron: "47 10 * * 0-3,6"
+    - cron: "23 11 * * 0-3,6"
   workflow_dispatch:
     inputs:
       skip_telegram:
@@ -13,39 +25,93 @@ on:
       theme:
         description: "dark or light (dark = black ground, white text, cream header; light = cream ground)"
         default: "dark"
+      attempt:
+        description: "filled in by the workflow itself when it retries"
+        default: "1"
 
 permissions:
   contents: write
+  actions: write
+
+concurrency:
+  group: bourse-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   bourse:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SKIP: ${{ github.event.inputs.skip_telegram || 'false' }}
+      ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+      THEME: ${{ github.event.inputs.theme || 'dark' }}
+      BOURSE_MW: /tmp/mw.json
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }   # the newest commit, so posted.json is up to date in a queued run
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Install renderer
-        run: pip install playwright && playwright install --with-deps chromium
-      - name: Fetch live data
-        env: { BOURSE_MW: /tmp/mw.json }
-        run: python3 scripts/bourse/fetch.py
-      - name: Build card
-        env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
+      - name: Gate
+        id: gate
         run: |
-          D="$(TZ=Asia/Tehran date +%F)"
-          python3 scripts/bourse/build.py --date "$D"
+          D="$(TZ=Asia/Tehran date +%F)"; T="$((10#$(TZ=Asia/Tehran date +%H%M)))"; W="$(TZ=Asia/Tehran date +%u)"
+          POSTED="$(jq -r .date market/bourse/posted.json 2>/dev/null || true)"
+          post=false; wait=0
+          if [ "$SKIP" != "true" ] && [ "$GITHUB_REF_NAME" = "main" ] && [ "$POSTED" != "$D" ] \
+             && [ "$W" != 4 ] && [ "$W" != 5 ] && [ "$T" -ge 1200 ] && [ "$T" -le 2130 ]; then
+            post=true
+            if [ "$T" -lt 1400 ]; then wait=$(( $(TZ=Asia/Tehran date -d "$D 14:00" +%s) - $(date +%s) )); fi
+          fi
+          run=true; if [ "$SKIP" != "true" ] && [ "$post" = "false" ]; then run=false; fi
+          echo "day=$D time=$T last posted=$POSTED post=$post run=$run wait=${wait}s"
+          { echo "day=$D"; echo "post=$post"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+      - name: Fetch live data
+        id: fetch
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set +e
+          python3 scripts/bourse/fetch.py; code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 0 ] || [ $code -eq 2 ] || [ $code -eq 4 ]
+      - name: Try again on another machine
+        if: steps.fetch.outputs.code == '2'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "$ATTEMPT" -ge 5 ]; then echo "::error::no source answered in 5 attempts"; exit 1; fi
+          sleep 60
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bourse.yml/dispatches" -f ref="$GITHUB_REF_NAME" \
+            -f "inputs[skip_telegram]=$SKIP" -f "inputs[theme]=$THEME" -f "inputs[attempt]=$((ATTEMPT + 1))"
+      - name: Install renderer
+        if: steps.fetch.outputs.code == '0'
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Build card
+        if: steps.fetch.outputs.code == '0'
+        env: { BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
+        run: python3 scripts/bourse/build.py --date "${{ steps.gate.outputs.day }}"
       - name: Post to Telegram
-        if: ${{ github.event.inputs.skip_telegram != 'true' }}
+        if: steps.fetch.outputs.code == '0' && steps.gate.outputs.post == 'true'
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
         run: |
-          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
-            -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)" | jq '{ok, description, message_id: .result.message_id}'
+          R="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
+            -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)")"
+          echo "$R" | jq '{ok, description, message_id: .result.message_id}'
+          [ "$(echo "$R" | jq -r .ok)" = "true" ]
+          jq -n --arg d "${{ steps.gate.outputs.day }}" --argjson id "$(echo "$R" | jq .result.message_id)" --arg at "$(date -u +%FT%TZ)" \
+            '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
       - name: Save card
+        if: steps.fetch.outputs.code == '0'
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -f market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json || true
-          git checkout -- . 2>/dev/null || true; git clean -fdq market/bourse/.card.html 2>/dev/null || true
-          git commit -m "Bourse summary $(date -u +%F)" || exit 0
-          git pull --rebase origin main; git push origin HEAD:main
+          git add -f -A market/bourse/latest.png market/bourse/caption.txt
+          git add -f -A market/bourse/index.json || true
+          [ -e market/bourse/posted.json ] && git add -f market/bourse/posted.json
+          git checkout -- . 2>/dev/null || true
+          git commit -m "Bourse summary ${{ steps.gate.outputs.day }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true; sleep $((i * 5))
+          done
+          exit 1
