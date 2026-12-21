@@ -8,6 +8,8 @@ The daughter, then 34, was one of 25 Iranian women living in Australia [intervie
 
 On a map, only one of the women had moved. In daily life, both had to learn something new. The story of Iran's diaspora might best begin at the Tehran end of the call.
 
+In Minneapolis, a grandmother used four pomegranates to introduce her eleven-year-old granddaughter to Yalda. Years later, that granddaughter, Pardis Mahdavi, told [the story of her family’s Yalda away from Iran](yalda-night-economy-1405.en.html#en-four-pomegranates).
+
 ## 1. One abroad for every twenty at home
 
 On 28 January 2024, the head of Iran's Civil Registration Organization [put the number of Iranians in the country at about 83.5 million and the number abroad at 4 million to 4.5 million](https://www.etelaabama.ir/%D8%AC%D9%85%D8%B9%DB%8C%D8%AA-%DA%A9%D8%B4%D9%88%D8%B1-%DB%B8%DB%B3-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86-%D9%88-%DB%B5%DB%B0%DB%B0-%D9%87%D8%B2%D8%A7%D8%B1-%D9%86%D9%81%D8%B1-%D8%A7%D8%B3%D8%AA/66943/). Together that made roughly 87.5 million to 88 million Iranians worldwide. He acknowledged that no exact count existed for those abroad. The one-to-twenty ratio belongs to that estimate.
