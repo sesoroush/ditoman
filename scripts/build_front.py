@@ -1986,7 +1986,7 @@ def housing(items):
 TOPICS = {
     "culture": {"href": "culture.html", "fa": "هنر، فرهنگ و میراث", "en": "Arts, culture and heritage", "color": "#7B4DFF",
                 "sub": ("شهرها، میراث جهانی، هنر و اقتصاد فرهنگ؛ با داده و منبع.", "Cities, world heritage, art and the economy of culture, with data and sources."),
-                "stories": ["oldest-cities.html", "toys-kidults.html"],
+                "stories": ["tehran-auction-art-market-2026.html", "oldest-cities.html", "toys-kidults.html"],
                 "links": [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites", "میراث ثبت‌شده در یونسکو", "Sites inscribed by UNESCO"),
                           ("iran-tourism.html", "گردشگری و فرهنگ", "Tourism and culture", "حوزه‌ی فرهنگ در ایران نویگیتر", "The culture area of Iran Navigator"),
                           ("book-the-story-of-art.html", "خلاصه کتاب «داستان هنر»", "Book summary: The Story of Art", "گامبریچ، در کتابخانه‌ی دیتومان", "Gombrich, in the Ditoman library")]},
