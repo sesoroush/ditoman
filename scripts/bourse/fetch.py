@@ -1,39 +1,115 @@
-"""Live TSETMC fetch for the bourse summary (runs on GitHub, where tsetmc.com is reachable).
-Writes $BOURSE_MW (market watch, not committed) and market/bourse/index.json (main index, only if the API answers)."""
-import json, os, pathlib, sys, urllib.request, time
+"""Live Tehran-exchange fetch for the bourse summary (runs on GitHub).
+
+Two sources, in order:
+  1. TSETMC, the official one. From abroad it often does not answer at all (16-21 Dec 2026: every request timed out),
+     so one short request decides whether it is worth asking for the full market watch.
+  2. Rahavard 365, public market-data JSON (the same instruments, with the time of each last trade).
+Writes $BOURSE_MW (rows + source + basis + session date, not committed) and market/bourse/index.json.
+
+basis "close": price = TSETMC closing price (weighted average). basis "last": price = last trade; Rahavard's
+real_close_price is the LAST TRADE, not the closing price (value/volume differs from it), and build.py labels it so.
+Only data of today's session (Tehran date) is accepted. Exit 0 = fresh data, 2 = no source answered (try again from
+another runner), 4 = a source answered but there is no session today (holiday / not opened yet)."""
+import datetime, json, os, pathlib, sys, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-sys.argv = sys.argv[:1]
+OUT = ROOT / "market" / "bourse"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3, minutes=30)).date().isoformat()
+TSE = "https://cdn.tsetmc.com/api/"
+RHV = "https://rahavard365.com/api/v2/market-data/"
 
 
-def get(url, timeout=90, tries=3):
+def get(url, timeout, tries, referer):
     for i in range(tries):
         try:
-            rq = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", "Referer": "https://main.tsetmc.com/"})
+            rq = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", "Referer": referer})
             with urllib.request.urlopen(rq, timeout=timeout) as r:
                 return json.loads(r.read())
         except Exception as e:  # noqa
-            print("retry", url[:70], e); time.sleep(3 * (i + 1))
+            print("retry", url[:70], e, flush=True)
+            if i + 1 < tries:
+                time.sleep(3 * (i + 1))
     return None
 
 
-seen, rows = set(), []
-for market in (0, 1, 2):
+def fix(s):
+    return (s or "").replace("ي", "ی").replace("ك", "ک").replace("‌", " ").strip()
+
+
+def tsetmc():
+    """(rows, index, session date) or None when it does not answer."""
+    ref = "https://main.tsetmc.com/"
+    ov = get(TSE + "MarketData/GetMarketOverview/1", 12, 1, ref)
+    if not ov:
+        return None
+    ov = ov.get("marketOverview") or {}
+    d = str(ov.get("marketActivityDEven") or ov.get("lastDataDEven") or "")
+    if len(d) != 8 or not d.isdigit():
+        print("TSETMC gives no session date; keys", sorted(ov)[:30]); return None
+    day, seen, rows = f"{d[:4]}-{d[4:6]}-{d[6:]}", set(), []
+    if day != TODAY:
+        return [], None, day
     q = "&".join(f"paperTypes[{i}]={t}" for i, t in enumerate(range(1, 10)))
-    j = get(f"https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch?market={market}&{q}&showTraded=false&withBestLimits=true")
-    for r in (j or {}).get("marketwatch", []):
-        if r["insCode"] not in seen:
-            seen.add(r["insCode"]); rows.append(r)
-print("rows", len(rows))
-pathlib.Path(os.environ["BOURSE_MW"]).write_text(json.dumps({"marketwatch": rows}, ensure_ascii=False))
-out = ROOT / "market" / "bourse"; out.mkdir(parents=True, exist_ok=True)
-j = get("https://cdn.tsetmc.com/api/Index/GetIndexB1LastAll/All/1", 30, 2)
-try:
-    for x in (j or {}).get("indexB1", []):
-        if "شاخص كل" in x.get("lVal30", "") and "هم" not in x.get("lVal30", "") and "فرابورس" not in x.get("lVal30", ""):
-            (out / "index.json").write_text(json.dumps({"name": "شاخص کل", "value": x["xDrNivJIdx004"], "pct": x.get("xVarIdxJRfV")}, ensure_ascii=False))
-            print("index", x["lVal30"], x["xDrNivJIdx004"]); break
-    else:
-        print("index not found; keys", list(j or {})[:5])
-except Exception as e:  # noqa
-    print("index parse failed", e)
+    for market in (0, 1, 2):
+        j = get(f"{TSE}ClosingPrice/GetMarketWatch?market={market}&{q}&showTraded=false&withBestLimits=true", 60, 2, ref)
+        if market == 0 and not j:
+            return None
+        for r in (j or {}).get("marketwatch", []):
+            if r["insCode"] not in seen:
+                seen.add(r["insCode"]); rows.append(r)
+    idx = None
+    for x in (get(TSE + "Index/GetIndexB1LastAll/All/1", 20, 2, ref) or {}).get("indexB1", []):
+        n = fix(x.get("lVal30"))
+        if "شاخص کل" in n and "هم" not in n and "فرابورس" not in n:
+            idx = {"name": "شاخص کل", "value": x["xDrNivJIdx004"], "pct": x.get("xVarIdxJRfV")}; break
+    return rows, idx, day
+
+
+def rahavard():
+    ref = "https://rahavard365.com/stock"
+    j = get(RHV + "stocks?last_trade=any", 40, 3, ref)
+    data = (j or {}).get("data") or []
+    if len(data) < 300:
+        print("Rahavard rows", len(data)); return None
+    day = max(str(r.get("trade_date_time"))[:10] for r in data)
+    if day != TODAY:
+        return [], None, day
+    st = {fix(c["sym"]): c for c in json.loads((ROOT / "data/iran/tse/stocks.json").read_text(encoding="utf-8"))["companies"]}
+    rows = []
+    for r in data:
+        c, last, chg = st.get(fix(r["name"])), r.get("real_close_price"), r.get("real_close_price_change")
+        # a symbol that did not trade today keeps an old price: leave it out
+        if not c or not last or chg is None or str(r.get("trade_date_time"))[:10] != day:
+            continue
+        rows.append(dict(insCode=c["insCode"], lva=r["name"], py=last - chg, pcl=last, pdv=last, qtc=r.get("value") or 0,
+                         qtj=r.get("volume") or 0, ztt=0, pmx=r.get("high_price"), pmn=r.get("low_price"), flow=c["flow"]))
+    idx = None
+    for x in (get(RHV + "indexes", 30, 3, ref) or {}).get("data") or []:
+        names = {fix(x.get("title")), fix(x.get("short_title"))}
+        if any("کل" in n for n in names):
+            print("INDEX", json.dumps(x, ensure_ascii=False))
+        if names & {"شاخص کل", "شاخص کل بورس"} and str(x.get("value_data_time"))[:10] == day and x.get("close_value"):
+            p = x.get("close_value_change_percent")
+            idx = {"name": "شاخص کل", "value": x["close_value"], "pct": None if p is None else p * 100}
+    return rows, idx, day
+
+
+answered = False
+for name, label, basis, fn in (("tsetmc", "TSETMC", "close", tsetmc), ("rahavard", "Rahavard 365", "last", rahavard)):
+    t = time.monotonic(); res = fn()
+    print(f"{label}: {'no answer' if res is None else (len(res[0]), res[1], res[2])} in {time.monotonic() - t:.0f}s", flush=True)
+    if res is None:
+        continue
+    answered = True
+    rows, idx, day = res
+    if len(rows) < 300:
+        continue
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = OUT / "index.json"
+    p.unlink(missing_ok=True)  # never show yesterday's index next to today's prices
+    if idx:
+        p.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+    pathlib.Path(os.environ["BOURSE_MW"]).write_text(json.dumps(
+        {"source": name, "basis": basis, "session_date": day, "marketwatch": rows}, ensure_ascii=False), encoding="utf-8")
+    print("USING", label, "rows", len(rows)); sys.exit(0)
+print("NO SESSION TODAY" if answered else "NO SOURCE ANSWERED"); sys.exit(4 if answered else 2)
