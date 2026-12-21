@@ -3,12 +3,10 @@ on: { workflow_dispatch: }
 permissions: { contents: read }
 jobs:
   probe:
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: scripts/diag }
-      - run: python3 scripts/diag/bourse_probe.py
-      - uses: actions/upload-artifact@v4
-        with: { name: "probe-${{ matrix.n }}", path: probe-out, retention-days: 1 }
+        with: { sparse-checkout: "scripts/diag\ndata/iran/tse" }
+      - run: python3 scripts/diag/bourse_probe.py && python3 scripts/diag/bourse_look.py
