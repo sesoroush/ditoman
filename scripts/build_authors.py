@@ -73,6 +73,7 @@ STORY_DESK.update({"mers-china-early-detection-2026.html": "technology"})
 # reports with no classic card default to markets; these take their own desk (20 Dec 2026)
 STORY_DESK.update({"mammoth-carbon-removal-2026.html": "technology"})
 
+STORY_DESK.update({"china-us-iran-electricity-2026.html": "technology"})
 
 def desk_for(base):
     if base.endswith("-price.html") or base == "prices.html":
