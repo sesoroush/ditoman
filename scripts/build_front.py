@@ -1891,7 +1891,7 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
     ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
      "جایی که ساختمان خانه می‌شود: سرپناه و بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
      "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
-     ["iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
+     ["rent-or-buy-home-iran.html", "iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
       "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
      [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
       ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),

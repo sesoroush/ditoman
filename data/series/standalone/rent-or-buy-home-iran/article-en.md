@@ -6,6 +6,84 @@ Try asking a different question. When might you have to move? In Ditoman’s hyp
 
 Both results come from the same home, the same mortgage and the same assumptions about prices and rents. Only the moving date changes. For someone considering a job in another city, putting a date on that possibility may be more useful than trying to predict next year’s house prices.
 
+## Elsewhere, is a home an asset or just a roof?
+
+It is often said that in the West a home is simply somewhere to live. The data are more nuanced. A home is usually both. What differs is how heavily a family relies on it to protect its savings.
+
+In the US, the [Federal Reserve’s 2025 Survey of Consumer Finances](https://www.federalreserve.gov/publications/files/scf26.pdf) found that about 66% of families owned their main residence. Median net worth was $458,900 for homeowners and $10,600 for everyone else. The home does not explain the whole gap, because older and higher-earning families find it easier to buy. It does show that property is a large part of wealth there too.
+
+A long mortgage is the route to that asset: the family moves in now and pays over decades. It does not make the home free. Interest is a cost, and only repayment of principal builds the owner’s share.
+
+## Why do so many Germans and Swiss rent?
+
+The share of people living in an owned home is [68.5% in the EU and 47.2% in Germany](https://ec.europa.eu/eurostat/web/interactive-publications/housing-2026). More than half of Germans rent.
+
+The [Association of German Banks](https://bankenverband.de/en/financial-education/renting-more-popular-buying-germany-0) points to strong protection against eviction, a large and good-quality rental market, a purchase tax of 3.5% to 6.5% and the usual need for 20% to 30% of the price in the buyer’s own funds.
+
+Switzerland is more revealing. Low ownership does not mean people do not want a home. In a 1996 survey, 83% of respondents said they would prefer to own if there were no financial or other constraints. [Bourassa and Hoesli](https://access.archive-ouverte.unige.ch/access/metadata/a924bac6-9908-4dfb-8765-1d136063889d/download) identify high prices relative to incomes and a tax on the imputed rent of owner-occupied homes as the main reasons.
+
+Prices do not always rise. [Germany’s official figures](https://www.destatis.de/EN/Press/2024/03/PE24_114_61262.html) show residential property prices fell by an average of 8.4% in 2023.
+
+## Japan and Singapore, two different views
+
+In Japan, land and building are treated differently. [University of Tokyo research on detached houses](https://www.crei.e.u-tokyo.ac.jp/wp-content/uploads/2021/12/CREI_WP_no4_summary.pdf) finds the structure loses as much as 50% of its value in the first ten years. The lesson travels well: buildings age, and much of lasting value lies in the land and the neighbourhood.
+
+Singapore took another route. Built around public housing, [91.2% of resident households owned their home in 2025](https://www.singstat.gov.sg/files/29bce4c5-9d5d-4833-acb9-3ba8742f5adb.pdf). Ownership there is part of how a family saves.
+
+In Turkey, after years of high inflation, [57.1% of people lived in their own home in 2025](https://tr.euronews.com/2026/09/11/turkiye-ev-sahipligi-oraninda-dunyada-ne-durumda). Inflation alone does not turn everyone into an owner, because purchase prices rise too.
+
+## Why did homes become savings in Iran?
+
+When prices climb quickly, cash buys less every month and families look for something that holds its value. A home is both shelter and a tangible asset. [A study of land, gold and shares in Iran](https://doaj.org/article/9639e527b45e4ea0acfb39d231f39a50) found that all three hedged inflation over the long run, while other forces drove returns in the short run.
+
+The past two years show how unevenly that shield works. [Donya-e-Eqtesad](https://donya-e-eqtesad.com/%D8%A8%D8%AE%D8%B4-%D9%85%D8%B3%DA%A9%D9%86-%D8%B4%D9%87%D8%B1%DB%8C-18/4262396-%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D8%AF%D8%A7%D9%86-%D8%A7%D8%B5%D9%84%DB%8C-%D9%85%D8%B3%DA%A9%D9%86) reported that average Tehran home prices rose about 23% in 1404 (March 2025 to March 2026), less than inflation. This year the picture flipped: [average asking prices in Tehran in Azar 1405](https://www.shahrekhabar.com/news/179708700024429), late November to late December 2026, were about 195% higher than a year earlier, against [consumer inflation of 91% in the previous month](https://www.hamshahrionline.ir/news/1091453).
+
+These are asking prices, not sale prices. Tehran is [estimated to be seeing about 3,500 sales a month](https://www.afkarnews.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%DB%8C-4/1422510-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D9%85%D8%B3%DA%A9%D9%86-%D8%AF%D8%B1-%D9%85%D8%AD%D8%AF%D9%88%D8%AF%D9%87-%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D9%82%D8%B1%D8%A7%D8%B1-%D8%AF%D8%A7%D8%B1%D8%AF), between a fifth and a seventh of normal. A price on a listing is not cash until a buyer appears.
+
+## What if a home one day stops being the family safe?
+
+Inflation is one of the main reasons Iranians see a home as savings. So the right question is what happens if that reason weakens. Several countries have lived through different answers.
+
+**Turkey: a bigger number that buys less.** [Home prices in November 2026](https://ankahaber.net/haber/merkez-bankasi-kasim-ayinda-yillik-konut-fiyat-artisinin-en-yuksek-oldugu-bolge-yuzde-24-3-ile-istanbul-oldu-9300a38d) were 19.5% higher than a year earlier, yet 8.1% lower after inflation. On paper the owner is richer. If the home was worth a hundred shopping baskets last year, it is worth about 92 now.
+
+**China: when “it always goes up” ended.** Property made up about a quarter of China’s economy at its peak and has been [in a downturn since 2021](https://www.regionalmedianews.com/news/national/business/chinas-home-prices-slide-again-despite-big-city-gains/). [New-home prices in November 2026](https://longbridge.com/en/news/308907812) were still 2.2% below a year earlier, although some big cities gained.
+
+**Italy: fifteen years of waiting.** Between 2010 and 2025 [home prices rose 61% across the EU and fell 2% in Italy](https://en.ilsole24ore.com/art/casa-italia-i-paesi-piu-sostenibili-famiglie-spendono-14percento-reddito-media-ue-e-19percento-AJCW18TC). Allowing for inflation, [Italy’s real price index](https://fred.stlouisfed.org/series/QITR628BIS) went from 100 in 2010 to about 75 in the third quarter of 2025.
+
+None of these countries is Iran, and none predicts Tehran’s future. Together they show that “a home never loses” is not a law of nature.
+
+### What could change the game in Iran?
+
+- Lower, steadier inflation, which reduces the need to shelter in property
+- Other trustworthy ways to save
+- Long-term mortgages and more building, which bring homes closer to their everyday purpose
+- Demographics: the Statistical Centre projects that [older people will pass 14% of the population in 1410](https://www.mizanonline.ir/fa/news/749151/%D8%AC%D9%86%D8%B3-%D8%AA%D9%82%D8%A7%D8%B6%D8%A7%DB%8C-%D9%85%D8%B3%DA%A9%D9%86-%D8%AF%D8%B1-%D8%AF%D9%87%D9%87-%D9%BE%DB%8C%D8%B4-%D8%B1%D9%88), about 2031, and household formation has slowed
+
+A hypothetical example makes it tangible. Suppose inflation settles at 10% a year and home prices rise 5%. After five years the price is about 28% higher, but its buying power is about 21% lower. The owner will not see the loss on a listing. It appears when the money has to buy something else.
+
+In that world a home behaves more like a durable consumer good: something you use, maintain and slowly wear out. Good land and good neighbourhoods still hold value.
+
+Is this close in Iran? We have no firm evidence that it is, and this year’s prices point the other way. The odds may be small. But a home is a twenty-year decision, and the world changes a great deal in twenty years. Caution means buying a home you would be glad to live in even if it never gained value, and not resting all of a family’s savings on one assumption.
+
+## A home as an asset: what it gives and what it takes
+
+| Issue | Benefit | Cost or risk |
+| --- | --- | --- |
+| Inflation | Can protect savings over the long run | May lag inflation in the short run |
+| Stability | School, neighbourhood and plans are steadier | Moving for a better job is harder |
+| Saving | Instalments build a habit | Interest, taxes and repairs do not come back |
+| Access to cash | Can secure a loan | You cannot sell one room to meet a bill |
+| Concentration | A tangible, familiar asset | Much of your wealth rides on one property |
+| The economy | Construction keeps many industries busy | Money parked in empty property builds no workshop or business |
+
+## Five questions for your family
+
+- If prices stayed flat for five years, would you still be glad you bought?
+- How long are you likely to stay in this city and neighbourhood?
+- After the down payment, how many months of living costs could you cover?
+- If you rent, will you really save the difference? Where?
+- Do you want the home to live in, to protect your money, or both?
+
 ## Why the monthly gap exceeds $300
 
 The hypothetical home costs $250,000. The buyer puts down $50,000 and spends $5,000 on closing costs. The renter keeps the full $55,000. Both households set aside the same monthly budget for housing and savings.
