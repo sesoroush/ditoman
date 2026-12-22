@@ -1,8 +1,12 @@
+---
+published: false
+---
+
 # From Fariman to Pakistan, Iran and China compete on yeast
 
 > Why did Pakistan import more active yeast in 2025 but buy less from Iran? And how did Iran climb a place in Uzbekistan even as that country’s import bill shrank?
 
-![A metal spoon filled with granules of active dry yeast on a bed of yeast](editorial/iran-yeast-industry-export-markets/16x9-1600.webp)
+![A metal spoon filled with granules of active dry yeast on a bed of yeast](https://ditoman.com/editorial/iran-yeast-industry-export-markets/16x9-1600.webp)
 
 Active dry yeast. Archive photograph by [Your Best Digs](https://commons.wikimedia.org/wiki/File:Spoon_with_active_dry_yeast_for_baking_bread.jpg), 29 June 2018, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Cropped horizontally. No specific brand is shown.
 
@@ -64,7 +68,7 @@ One transaction makes the link concrete. On [24 November 2026, according to Bour
 
 ### Companies to follow on Ditoman
 
-Use the Persian tickers below in [Ditoman’s market directory](https://ditoman.com/bourse.en.html#bh-in). The links in the table lead to evidence of what each company does. Only the Torbat Heydarieh transaction identifies a specific buyer and seller here.
+All seven companies appear in [Ditoman’s industry directory](https://ditoman.com/iran-industry-companies.en.html#leaders). Search for their tickers in the [stock directory](https://ditoman.com/bourse.en.html#bh-in). The industry list also includes Isfahan, Bistoon, Hekmatan and Shirin Khorasan sugar companies. Shared industry membership provides no evidence of a supply contract.
 
 |Ticker and company|Evidence from the records|
 |---|---|
