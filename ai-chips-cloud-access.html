@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟</title>
+<meta name="description" content="از نئوکلاودهای سنگاپور و پرونده‌های دادگاه‌های آمریکا تا خط پسته در ایران. چهار پرسش برای مدیرانی که خدمات هوش مصنوعی می‌خرند." />
+<meta name="x-desc-en" content="Follow a GPU from a Singapore invoice to a remote user, through US court filings and into four questions for companies buying AI services in Iran." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/ai-chips-cloud-access.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/ai-chips-cloud-access.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/ai-chips-cloud-access.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/ai-chips-cloud-access.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟" />
+<meta property="og:description" content="از نئوکلاودهای سنگاپور و پرونده‌های دادگاه‌های آمریکا تا خط پسته در ایران. چهار پرسش برای مدیرانی که خدمات هوش مصنوعی می‌خرند." />
+<meta property="og:url" content="https://ditoman.com/ai-chips-cloud-access.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/ai-chips-cloud-access/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="کابل‌های شبکه و چراغ‌های تجهیزات پشت درهای مشبک رک‌ها در دانشگاه واشینگتن، سیاتل" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟" />
+<meta name="twitter:description" content="از نئوکلاودهای سنگاپور و پرونده‌های دادگاه‌های آمریکا تا خط پسته در ایران. چهار پرسش برای مدیرانی که خدمات هوش مصنوعی می‌خرند." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/ai-chips-cloud-access/og.jpg" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/ai-chips-cloud-access.html#article",
+   "mainEntityOfPage": "https://ditoman.com/ai-chips-cloud-access.html",
+   "headline": "وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟",
+   "description": "از نئوکلاودهای سنگاپور و پرونده‌های دادگاه‌های آمریکا تا خط پسته در ایران. چهار پرسش برای مدیرانی که خدمات هوش مصنوعی می‌خرند.",
+   "image": "https://ditoman.com/editorial/ai-chips-cloud-access/og.jpg",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sa.html#person",
+    "name": "SA",
+    "url": "https://ditoman.com/author-sa.html",
+    "jobTitle": "ویراستار میز علم و فناوری",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "datePublished": "2026-12-22T06:42:01Z",
+   "dateModified": "2026-12-22T06:42:01Z",
+   "keywords": "هوش مصنوعی, فناوری, تجارت جهانی, حقوق و قانون, چین",
+   "articleSection": "علم و فناوری",
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "علم و فناوری",
+     "item": "https://ditoman.com/technology.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟",
+     "item": "https://ditoman.com/ai-chips-cloud-access.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></span></a><a class="menu-tile" href="shorts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خبرهای کوتاه</span><span class="i-en" lang="en">News in brief</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1:eNrtW0Fv28gVvvdXDHTYU0lpSIqkijiAk03rBaLdxW6QHhcjaiKypkiCpKgk6KEbxLEP/hV7sWO0MbxOu0gP+R2kfesv6XtDSpZsWR5Z1rbCOojM4XA4fPq+996894Z64HLW5fHD3z3oehlxfJYkGzUnDFLmBTwmActqcI2NrnRiFnRrxI35i42aF3T5S9VN+36NsNhjis863N+ofemlYZ8F5K8kPz7fz4+KvWInPyje1R4+SCLor+bye8TvKS/YlW4l2X5Vzeh63S4PNmppPOAwro4DHz7w+r0pgZRhn4waOCFJYqe6VB/yTr1bCgSXlExTfC/jimsbKlyKxNiEpzcNNzQxnNCXvydSExPtxpFUM8uh+ssaGXrd1N2oaQ0K8HKv54JIhgYw+NC4hCOpj6G4CigP7hhQmPA6QHlQfRVLuxHN8VjdnAfl5SmvwXE8jDbsqyAa+gWIulmBWKnlJHp1BsoNOj768tCEaYPtBJSeVP9A+Ut1j8IkTUp1nwbYEzrns6C3UUN1zo/yg/znYvc/f9svdvODWVR5AtXyFiTsKUt5kk6KdeXxfRZv85EAo3mYkwIKN8lzULwBmf4JUh2TYo/khygffE5kRHsC3iDsvyJfkHYpwVwp2QBADlEoKaQ+FHv5cX5S7MlI8pjF8x/uhoPEC3oyTwZL+oTWlJ+AZe2T/BSaH8DEhIEhSNA6PXtfvJMRbDN2XC/lTjqIOSjrwPO7IAYgVgk0V2i4zw1CP+y9kkLsU/G22BEC/li8A2H38BvICPm94/HA4SDVs/ET5wrmgdFJiXQAEJ6UuL0r9s73z4S3ktOur+Ah5GuWeT2WhvFceXy050QJpYQ6e4ci5f8mqFz5Rzken4onkG+C+XJwFssB81OxAw//Of8o9XCcdu6DgxFMUg9HRnaBENRoSS/0p4HX5VMm9qAODx2JMhkioKeMES4QozNI03A8aZ8HA6WTwsRetzx7hCfpq4jDsiCGVmsRfwnP6fIuCuwnvOrF4CMO/Wqmb1nAL4UX30Q8IHjtEgLlg8FHzF7qPPhG3vgwAw1x/zCMuze5jl2gFZ37+T660g/5xwUc/abvkwQ8hRcGF0BXhxIcaADOCL04TMMuZIwQE9KPLhCuUCq/8Sy6hjGLJte0ySkjgNxP8EuXck1fgP5oose9Se0WBeT7y2BED6984V7sISlsqjP1fF67aWnup4oHCoW9WY9kHh8+Cl9u1BqkQTQD/s9WlYilLgFo201iuNTIqLnVfE3aNrFdG/5SrTyYbrNGXng+6GQQBiBMAoq7DVruDOKYB+lj8LHxqFepYhOq2uMuCDW4w6KNWhwOMKye6P5L6AWjfhGvZL3ZSpsqqw9Hxv5gDgVT4cmdkmAQ2nKp2bYA8UxptqkGjedWm5Yd9lpwsKIQTIaZ+SHZ0hYCZkCNtqliy6eqoRiquakRjeAUlLRUsJSGa6gGu+ikags+xlNqiduImCbTVCC3VbXQ3KiuNl21QdswZNReC7ZvH9bKEDonzF2STZ1Q6rcUi7SIhZw0MqCOGs9po01hhkammK6RmevAwf8mwJehb37AvySDLaJneps2xQFsyS7PxFEnLRf/0iYcqC3O4CBOLWK5gu4t6/VamNhq8iAZ/q7Li5ZkDpY1jSYKOFKlqVriSClDv4qfym/qpOE0SFPVFeFwaXWA4ARut1STaSo8Cj44Gu8xVPtyHzjoNVkz7z6vlOF3bp65tHlS2zWFM6WugaTpzCSmoKqh6EhmQ209hzXVyhRNpZvjiwTHroVp3lHqLUXVdan40uugsCtA3AeHCpZY/UWGwNZM0sqaYIdUtcCwLALDiZ6YClWhpejPW2thXktUJ2S4mVutWDolaLrmRDwJrYxq446GoinalgFMaeAsXcWcvDI9FO5VNNdcjzVv+ZLOBXGiugAdZfq9guQfqyPH6LTlHHY7jPnVyshtigGdMNxeWTGAMh3MvdQcaGVU37IvuhRd0V+LbMaaHKfocCMB5w++fy08+HtRM0A2YfUtduUceCdm8WKRlDPwMaJeTTClsxakMaM4iNoOVbFJwY+L7FMDd20pkK9SAuGUBq4bL8FxC8gziFEtu5DPOg2lqcC4BiwAtAH8iqyVjnLTBgReVbM5aq5FhgSuJD8pQ2hYquHs7FguGYKF+gtSkbdY5sqZn7orCp4biWJBbGvAX9oYM0iJBaSamxfnWGIoo2gTMl1gFf8gq1jY0/1SC5qwPhhCI+ADGrEW68Np8RYMdic/EqR+xrX97L1cVrQlmAFa+7zrOSDXr7VkHGNJrNgVRTF0OdJFsS9ZykDeNAz9JYvHsefwFRUuLR+yOYK6Zyk2+gfbbWZrUTUu3pzvoyotUDX+VgC52ArAfB502WpiRNOlZkYNEQgaWISkZtuGNbuJ9UQ9W5PiffEGc99iZ8GacVkpJiOAF2IlinmSrChspzpSMhG8Y6yO9QsL61GZPXkBWm3sttA36661JnVHTHtPsL74S34IzU9A2ZGc/QDsJOaI62JWFPZhlLciJ6Y1npu+rQBvFq6zLR9tyIYcWQOLsgVBWkmQJkqNTVdbC8s6xOD27D3JP+YnGPEu4OkeC8BfkQ4Ltv9vkmKLgIn4sNaggVloUgYQZbgGwRgVYpumOK7LruVEsgupJBz+jtUK6R1MWIqwytvD/Hchil4wJ1Uclzvb9xxJcJSf5kfn+2A7+U/AjiBLLuL8I+BMBM6L7WY6Doie3hf9brltkv8Lwwm5BanN+x0eJ64X/UrZAAgG2YCo80vu5oi65OQO3G0yAFFGVlZUS55Ripg8VaiNW90t1xaLa7YWQU7JE0SkJVW4v3pU7OFu6rhPmjzCgi65prq8moxz8l1qqUyzfHF4KRVL+/e6JZ3xlJr0rP21DDswjKQgxyz9mXp0pAyjmRyRSyJUlA1xyz9iEY+VrAkj1Kj7okZSFvfwBfcfOjB+uwbhusAzjLj4vUQIt3KAM/6Nxw0Qq+H2rQiqP0P6+vnCI8xe38klXmeRcM/AAgz8eYzclEctm3Piq044SO9fpby2WnkiyjAn4xeAF15NNhHghUJejj96AWz9+5LMLV/Hy39BP7STf0TGjvJ/iJfC4CO3tfVkhD+JQt9zFtzjwt/SOfcWdf1qjy/pncpVXQSUEnHi6NX56m33RcLDs/doyPB5u0g9yGVBwKf2Ia59194VMUi1H5amUfKHej1V+7xehZk/pP1br3Ez0H2LG/C4KyQVS3Gf92LWn1btaVk7Ple9uD7+Nd1diXpYvJUzx0fM5/ME5F7KmOqEfZDx2d3KKEIaOZV4glLMEzMedLxtVkJ5x2JiAfrwfB9VWUbU74Qk82QdDoeqFyQpQ+UQ0Fa/w1Rxu5DV7xRhsL5TRHkRxf1qJNwVrzD6MczFycUPa+rVj5//C7D9+bA=-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+html[lang="en"] #en-content{display:block}html[lang="en"] #fa-content:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/ai-chips-cloud-access/16x9-800.webp" srcset="editorial/ai-chips-cloud-access/16x9-400.webp 400w, editorial/ai-chips-cloud-access/16x9-800.webp 800w, editorial/ai-chips-cloud-access/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="کابل‌های شبکه و چراغ‌های تجهیزات پشت درهای مشبک رک‌ها در دانشگاه واشینگتن، سیاتل" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/ai-chips-cloud-access/16x9-800.webp" srcset="editorial/ai-chips-cloud-access/16x9-400.webp 400w, editorial/ai-chips-cloud-access/16x9-800.webp 800w, editorial/ai-chips-cloud-access/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="Network cables and equipment lights behind mesh rack doors at the University of Washington in Seattle" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">دانشگاه واشینگتن، سیاتل. عکس آرشیوی از <a href="https://unsplash.com/photos/cable-network-M5tzZtFCOfs">تیلور ویک</a>، منتشرشده در ۲۲ مه ۲۰۱۹ با <a href="https://unsplash.com/license">مجوز آن‌اسپلش</a>. این محل ارتباطی با پرونده‌های گزارش ندارد.</span><span lang="en">University of Washington, Seattle. Archive photograph by <a href="https://unsplash.com/photos/cable-network-M5tzZtFCOfs">Taylor Vick</a>, published 22 May 2019 under the <a href="https://unsplash.com/license">Unsplash License</a>. The site has no connection to the cases discussed.</span></p></div>
+<div class="lesson-badge"><span lang="en">Science &amp; Technology · The business of AI</span><span lang="fa">علم و فناوری · تجارت هوش مصنوعی</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">وقتی تراشه انویدیا از مرز نمی‌گذرد، چه چیزی فروخته می‌شود؟</h1>
+<div data-h1 lang="en">What is being sold when an Nvidia chip never crosses a border?</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">از سه نشانی یک معامله در سنگاپور، مالزی و چین تا پرسشی برای مدیر یک کارخانه ایرانی درباره روزی که سامانه اشتباه می‌کند</p>
+<p class="subtitle" lang="en">An invoice in Singapore, a server in Malaysia and a user in China. What this tells a factory owner in Iran about buying AI services.</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز علم و فناوری · ویرایش: <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span><span class="i-en" lang="en">Science &amp; Technology desk · Edited by <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۱۸٪</b><b lang="en">18%</b><span lang="fa">سهم سنگاپور از درآمد انویدیا بر پایه صورتحساب در سال مالی ۲۰۲۵</span><span lang="en">Singapore share of Nvidia revenue by billing address, FY2025</span></div>
+<div class="stat"><b lang="fa">کمتر از ۲٪</b><b lang="en">Under 2%</b><span lang="fa">ارزش ارسال به سنگاپور در مقایسه با کل درآمد همان سال</span><span lang="en">Shipments to Singapore as a share of the same year’s revenue</span></div>
+<div class="stat"><b lang="fa">۳۳۱</b><b lang="en">331</b><span lang="fa">رأی موافق در مجلس نمایندگان آمریکا در ۲۱ دسامبر</span><span lang="en">US House votes in favour on 21 December</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>فرض کنید سه سند روی میز شماست. صورتحساب به نام شرکتی در سنگاپور صادر شده، رسید تحویل سرور را مهندسی در مالزی امضا کرده و گروهی در چین از راه دور روی همان سرور کار می‌کند. اگر بانک بپرسد «مشتری این معامله کجاست؟» کدام نشانی را می‌دهید؟</blockquote>
+<p>این مثال فرضی است، اما فاصله میان دو نشانی را می‌شود در حساب‌های واقعی دید. در <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm" rel="noopener">گزارش سالانه انویدیا</a> برای سال مالی منتهی به ۲۶ ژانویه ۲۰۲۵، سنگاپور بر اساس نشانی صورتحساب مشتری، ۲۳ میلیارد و ۶۸۴ میلیون دلار، معادل ۱۸ درصد کل درآمد شرکت را به خود اختصاص داد. ارزش کالاهایی که به خود سنگاپور فرستاده شد، کمتر از ۲ درصد همان درآمد بود.</p>
+<p><a href="nvidia-yoffie-ai-economy-2026.html">انویدیا</a> توضیح داد که بعضی مشتریان صورتحساب‌هایشان را در سنگاپور متمرکز می‌کنند. از این فاصله نمی‌توان مقصد کالا یا وقوع تخلف را تشخیص داد. شرکت در <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm" rel="noopener">گزارش مالی ۲۰۲۶</a> درآمد را بر اساس مقر مشتری مستقیم دسته‌بندی کرد. مقایسه دو جدول، بدون توجه به این تغییر، ممکن است جابه‌جایی روی کاغذ را به‌جای تغییر بازار به ما نشان دهد.</p>
+<p><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">برنامه «۶۰ دقیقه» شبکه سی‌بی‌اس</a> در ۲۰ دسامبر ۲۰۲۶ از نشانی سوم پرسید. چه کسی از توان تراشه استفاده می‌کند؟ فردای پخش گزارش، <a href="https://clerk.house.gov/Votes/2026382" rel="noopener">مجلس نمایندگان آمریکا</a> با ۳۳۱ رأی موافق و بدون رأی مخالف به طرحی رأی داد که در آن صریحاً از دسترسی ابری نام برده شده است.</p>
+<h2 data-sh>دو قرارداد برای یک سرور</h2>
+<p>در قرارداد اول، کارخانه یک سرور می‌خرد. اگر دستگاه خراب شود، مدیر تولید سراغ ضمانت‌نامه می‌رود. در قرارداد دوم، همان کارخانه برای بررسی تصاویر خط تولید چند ساعت توان پردازشی اجاره می‌کند. این بار اگر کار متوقف شود، کدام بند قرارداد زمان بازگشت سرویس و دسترسی به داده‌ها را تضمین می‌کند؟</p>
+<p><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">گزارش سنگاپور</a> از «نئوکلاود» می‌گوید. این شرکت‌ها در عرضه توان پردازشی برای هوش مصنوعی تخصص دارند. بعضی از آن‌ها در سنگاپور فعالیت می‌کنند و تجهیزاتشان در مراکز داده مالزی مستقر است. مشتری می‌تواند از راه شبکه برای پردازنده‌های گرافیکی یا GPU کار بفرستد. سخت‌افزار روی قفسه می‌ماند و مشتری نتیجه پردازش را می‌گیرد.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1260" height="720" src="editorial/ai-chips-cloud-access/summit.webp" alt="نمای نزدیک ابررایانه سامیت در آزمایشگاه ملی اوک‌ریج آمریکا، ۳۱ مه ۲۰۱۸. عکس آرشیوی و برش‌خورده از کارلوس جونز، ORNL با مجوز CC BY 2.0 . این مرکز ارتباطی با پرون" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">نمای نزدیک ابررایانه سامیت در آزمایشگاه ملی اوک‌ریج آمریکا، ۳۱ مه ۲۰۱۸. عکس آرشیوی و برش‌خورده از <a href="https://commons.wikimedia.org/wiki/File:Summit_supercomputer_%2844552256680%29.jpg" rel="noopener">کارلوس جونز، ORNL</a> با مجوز <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>. این مرکز ارتباطی با پرونده‌های گزارش ندارد.</figcaption></figure>
+<p><a href="https://developer.nvidia.com/blog/inference-next-step-gpu-accelerated-deep-learning/" rel="noopener">آموزش مدل</a> یعنی الگوریتم از نمونه‌ها یاد بگیرد. وقتی همان مدل یک تصویر تازه را طبقه‌بندی می‌کند، در مرحله «استنتاج» است. ممکن است آموزش در مرکز داده انجام شود و مدلِ آماده روی رایانه کنار دستگاه کار کند. برای مدیر کارخانه، محل اجرای هر مرحله تعیین می‌کند قطع ارتباط کجای کار را می‌خواباند.</p>
+<p>در <a href="https://cloud.google.com/products/compute/gpus-pricing?hl=en" rel="noopener">صورتحساب پردازش ابری</a> ممکن است هزینه استفاده از پردازنده جدا از شبکه و ذخیره‌سازی بیاید. برای نمونه، اگر هشت پردازنده را شش ساعت به کار بگیریم، مجموع مصرف به ۴۸ ساعت پردازنده (GPU-hour) می‌رسد. از روی این عدد نمی‌توان فهمید چند محصول درست درجه‌بندی شده یا دو سامانه با <a href="ai-infrastructure.html">حافظه و شبکه متفاوت</a> چقدر کار مفید تحویل داده‌اند.</p>
+<h2 data-sh>سه تاریخ که معنی خبر را عوض می‌کنند</h2>
+<h3>۱۹ نوامبر ۲۰۲۶، مقرره اجرایی</h3>
+<p><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" rel="noopener">اداره صنعت و امنیت وزارت بازرگانی آمریکا، BIS</a> از این تاریخ برای صدور، بازصادرات یا انتقال داخلی برخی اقلام مشمول به مراکز داده خارج از آمریکا شرط مجوز گذاشت. یکی از موارد زمانی است که انتقال‌دهنده بداند یک مرکز یا چند مرکز به‌هم‌پیوسته برای شرکت‌هایی با مقر خود یا شرکت مادر نهایی در ماکائو یا گروه <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi>، دسترسی مستقیم یا غیرمستقیم به بیش از ۱۲ میلیون واحد <a href="https://media.bis.gov/regulations/ear/772" rel="noopener">توان پردازشی تجمیعی یا TPP</a> فراهم می‌کنند یا خواهند کرد.</p>
+<p>این شاخص مجموع توان فنی تراشه‌های مشمول را طبق تعریف مقرره می‌سنجد. واحد آن با ساعت اجاره فرق دارد. تغییر بعدی کاربری نیز ممکن است مجوز بخواهد. برای استفاده انحصاری در سامانه‌های تجاریِ پیشنهاد محصول یا محتوا، استثنای مشروط به گزارش‌دهی وجود دارد. مقرره برای ارسال برخی تراشه‌ها به سنگاپور، مالزی، تایلند، اندونزی و برزیل هم شرط مجوز جداگانه‌ای با استثناهای مشخص دارد.</p>
+<h3>۲۰ دسامبر، آنچه گزارش تلویزیونی ساده کرد</h3>
+<p><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">۶۰ دقیقه</a> به تفاوت مهمی اشاره کرد. بند مورد بحث در مقرره نوامبر به مراکز خارج از آمریکا می‌پردازد. نمی‌توان از این تفاوت نتیجه گرفت که هر دسترسی از داخل آمریکا آزاد است یا در گذشته هر معامله‌ای با باقی ماندن تراشه در خارج از چین مجاز بوده است. <a href="https://www.bis.gov/media/documents/faq-12.1.2026.pdf" rel="noopener">راهنمای رسمی اول دسامبر</a> یادآوری می‌کند که حتی طبق مقررات قبلی، هویت خریدار یا استفاده‌کننده اصلی یا انحصاری می‌توانست اهمیت داشته باشد. مهلت گذار تا ۱۷ فوریه ۲۰۲۷ هم فقط به وضعیت‌های معین و موجود در ۱۹ نوامبر مربوط است. فعالیت تازه مشمول، چنین مهلتی ندارد.</p>
+<h3>۲۱ دسامبر، رأی کنگره</h3>
+<p><a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" rel="noopener">طرح <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">S.6088</bdi></a> پس از تصویب سنا در ۲۰ دسامبر، روز بعد از <a href="https://clerk.house.gov/Votes/2026382" rel="noopener">مجلس نمایندگان</a> گذشت. در صورت قانون شدن، متن برای انتشار مقررات نهایی مجوز برخی دسترسی‌های شبکه‌ای و ابری تا ۶۰ روز فرصت می‌دهد. تعیین آستانه را به وزارت بازرگانی می‌سپارد. نمی‌توان عدد مقرره نوامبر را خودکار به این بند تعمیم داد.</p>
+<p><a href="https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/" rel="noopener">رویترز</a> گزارش داد که طرح برای امضا فرستاده شد. تا ساعت ۰۶:۳۰ روز ۲۲ دسامبر به وقت جهانی، تأییدی برای امضای نهایی در منابع بررسی‌شده پیدا نکردیم. رأی مجلس را نباید حکم دادگاه یا شروع این مهلت دانست.</p>
+<h2 data-sh>دادگاه‌های آمریکا دقیقاً به چه چیزی رسیدگی کردند؟</h2>
+<p>در <a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" rel="noopener">اطلاعیه ۱۷ نوامبر وزارت دادگستری و وزارت بازرگانی آمریکا</a> از طرح اتهام علیه ۱۷ متهم در شش تحقیق سخن رفت. این آمار مربوط به همان روز است. یک تحقیق می‌تواند چند شماره پرونده داشته باشد و نتیجه رسیدگی برای هر متهم فرق کند.</p>
+<p>جدول زیر شش مجموعه کیفری در پنج حوزه فدرال را از <a href="https://chipsmugglingtracker.org/cases/" rel="noopener">پایگاه کاترین پی. وو</a>، با وضعیت ثبت‌شده تا ۱۳ دسامبر ۲۰۲۶، خلاصه می‌کند. داده‌ها با <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">مجوز انتساب</a> بازتنظیم شده‌اند. موضوع این پرونده‌ها انتقال فیزیکی تجهیزات یا تلاش برای آن است. هر اتهام تا اثبات در دادگاه، در حد ادعاست.</p>
+<div class="tw"><table style="min-width:0!important;width:100%;table-layout:fixed"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead><tr><th>حوزه و شماره پیگیری</th><th>آنچه در اسناد آمده است</th></tr></thead><tbody><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-001/" rel="noopener">کالیفرنیای مرکزی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2:25-cr-00703</bdi></td><td>هر دو متهم به جرم خود اقرار کردند. <a href="https://storage.courtlistener.com/recap/gov.uscourts.cacd.986231/gov.uscourts.cacd.986231.74.0.pdf" rel="noopener">حکم ۱۲ ژوئن</a> برای یکی از آن‌ها ۱۲ ماه و یک روز زندان بود.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-002/" rel="noopener">فلوریدای میانی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">8:25-cr-00530</bdi></td><td>در <a href="https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology" rel="noopener">پرونده تجهیزات پردازشی</a> یک نفر در ۲۲ سپتامبر به ۵۷ ماه زندان محکوم شد. سه متهم دیگر اتهام‌ها را نپذیرفتند.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-003/" rel="noopener">تگزاس جنوبی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">4:25-cr-00510</bdi> و <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">4:25-cr-00687</bdi></td><td><a href="https://www.justice.gov/usao-sdtx/media/1420176/dl" rel="noopener">توافق پذیرش جرم</a> ارزش صادرات و تلاش برای صادرات را با هم آورده است. این رقم را نمی‌توان معادل ارزش کالای تحویل‌شده گرفت.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-004/" rel="noopener">نیویورک جنوبی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00100</bdi></td><td>یک نفر در اکتبر اقرار کرد. <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" rel="noopener">کیفرخواست اصلاحی ۸ دسامبر</a> سه نفر دیگر را به منحرف کردن مسیر سرورها متهم می‌کند.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-005/" rel="noopener">جورجیای شمالی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00221</bdi>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00256</bdi> و <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00271</bdi></td><td><a href="https://www.justice.gov/usao-ndga/pr/chinese-national-and-two-us-citizens-charged-conspiring-smuggle-artificial" rel="noopener">دو سفارش</a> به ارسال نرسید. دو نفر جرم را پذیرفتند و یک نفر اتهام را رد کرد.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-006/" rel="noopener">کالیفرنیای مرکزی</a>، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2:26-cr-00618</bdi></td><td>در <a href="https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china" rel="noopener">پرونده دیگری درباره سرورها</a> متهم در ۵ اکتبر اتهام را نپذیرفت. در این بررسی حکم نهایی ندیدیم.</td></tr></tbody></table></div>
+<p>حتی دیدن کلمه «تأیید» در رأی <a href="https://www.uscourts.gov/about-federal-courts/court-role-and-structure/about-us-courts-appeals" rel="noopener">دادگاه تجدیدنظر</a> کافی نیست. حوزه پنجم در <a href="https://www.ca5.uscourts.gov/opinions/unpub/26/26-20005.0.pdf" rel="noopener">رأی ۳۰ ژوئن، شماره <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">26-20005</bdi></a> آزادی متهم با رعایت شرایط تعیین‌شده تا زمان محاکمه را تأیید کرد و منع بازداشت او به‌دست مأموران مهاجرت را لغو کرد. درباره مجرمیت یا اجاره توان ابری تصمیم نگرفت.</p>
+<p>در اسناد بررسی‌شده رأیی نیافتیم که همه اجاره‌های ابری را مجاز یا ممنوع کرده باشد. دامنه این مرور به پرونده‌های علنی مرتبط و تاریخ اسناد پیوندشده محدود است.</p>
+<h2 data-sh>چرا موضوع به هیئت‌مدیره و بانک رسید؟</h2>
+<p>در نیویورک، دادستان‌ها مدعی‌اند برخی سفارش‌ها برای شرکت سنگاپوری مگاسپید و مشتریان آن بوده است. <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" rel="noopener">کیفرخواست</a> علیه سه فرد است. <a href="https://megaspeed.ai/news-announcement.html" rel="noopener">مگاسپید ۹ دسامبر اعلام کرد</a> یکی از متهمان که دادستان‌ها می‌گویند به نیابت از شرکت اقدام کرده، هرگز کارمندش نبوده و اجازه نداشته از طرف آن فعالیت کند. <a href="https://www.reuters.com/legal/litigation/singapore-has-legal-basis-action-against-megaspeed-minister-says-2026-12-21/" rel="noopener">تحقیق جداگانه سنگاپور</a> در ۲۱ دسامبر سه شرکت دیگر را هم در بر گرفت. آغاز تحقیق به معنای اثبات ادعا نیست.</p>
+<p>در سوی دیگر، <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">گزارش فصلی انویدیا</a> هشت دعوای مدنی طرح‌شده از ۹ نوامبر تا ۸ دسامبر را شرح می‌دهد. اینجا مسئله آن است که چه اطلاعاتی به سرمایه‌گذار رسیده و مدیران چگونه بر ریسک نظارت کرده‌اند.</p>
+<div class="tw"><table style="min-width:0!important;width:100%;table-layout:fixed"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead><tr><th>مرجع</th><th>موضوع و شناسه پرونده‌ها در گزارش شرکت</th></tr></thead><tbody><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">دادگاه فدرال شمال کالیفرنیا</a></td><td>دو درخواست رسیدگی گروهی درباره افشای اطلاعات، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">5:26-cv-13448</bdi> و <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-14120</bdi>. دو دعوا به نام شرکت درباره نظارت، <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-13596</bdi> و <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-14131</bdi>.</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">دادگاه ایالتی سانتا کلارا</a></td><td>پرونده <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">26CV509582</bdi> درباره اطلاعات عرضه اوراق بدهی است. دو دعوای نظارتی نیز با شناسه‌های موقت <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">TC26-4766</bdi> و <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">TC26-4801</bdi> ثبت شدند.</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">دادگاه چنسری دلاور</a></td><td>در <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2026-1621-KSJM</bdi> خواهان نظارت مستقل هیئت‌مدیره بر رعایت مقررات صادراتی را خواسته است. این سند خواسته شاکی را ثبت کرده و از صدور چنین حکمی خبر نمی‌دهد.</td></tr></tbody></table></div>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" rel="noopener">انویدیا می‌گوید</a> ۱۷ نوامبر از تشکیل کمیته دائمی هیئت‌مدیره برای نظارت بر رعایت مقررات صادراتی و ریسک تجارت جهانی خبر داده بود. این تاریخ پیش از شکایت ۴ دسامبر دلاور است. نسبت دادن اقدام شرکت به آن دعوا ترتیب رویدادها را وارونه می‌کند.</p>
+<p><a href="https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/" rel="noopener">رویترز در ۴ دسامبر</a> از بررسی سخت‌گیرانه‌تر بانک‌ها و تأخیر در هماهنگی برخی وام‌های مشترک مراکز داده آسیا خبر داد. دلیل نگرانی را می‌توان از <a href="https://s205.q4cdn.com/133937190/files/doc_financials/2025/q4/CoreWeave-Inc-FY25-10-K-7.pdf#page=7" rel="noopener">قراردادهای چندساله کورویو</a> فهمید. مشتری متعهد می‌شود هزینه ظرفیت رزروشده را حتی در صورت استفاده کمتر بپردازد. از نگاه دیتومان، بانک باید بداند اگر ارائه خدمت ممکن نشود، تعهد پرداخت مشتری چه سرنوشتی پیدا می‌کند. پاسخ در بندهای همان قرارداد است.</p>
+<h2 data-sh>یک پسته چطور می‌تواند نظر الگوریتم را عوض کند؟</h2>
+<p>پسته‌ای خندان روی نوار نقاله می‌غلتد. برای لحظه‌ای شکاف پوست آن رو به پایین قرار می‌گیرد. دوربین حالا چه می‌بیند؟ اگر فقط همان تصویر را ملاک قرار دهیم، ممکن است پسته را دهان‌بسته حساب کنیم.</p>
+<p>این مسئله‌ای است که <a href="https://arxiv.org/pdf/2005.03990" rel="noopener">محمد رحیم‌زاده و ابوالفضل عطار</a> از دانشگاه علم و صنعت ایران و دانشگاه صنعتی شریف بررسی کردند. آن‌ها در <a href="https://arxiv.org/abs/2005.03990" rel="noopener">پژوهش منتشرشده در ۲۰۲۱</a> ۳٬۹۲۷ پسته را در ۴۲۳ تصویر برچسب زدند. برای آزمون شمارش، حرکت ۵۶۱ پسته را در شش ویدئو به مدت مجموعاً ۱۶۷ ثانیه دنبال کردند. این پژوهش درباره شمارش بود. از آن نمی‌توان عملکرد هر دستگاه تجاری را نتیجه گرفت.</p>
+<h3>آزمون پیشنهادی دیتومان برای خریدار ایرانی</h3>
+<p>فرض کنید در <a href="pistachio-ai.html">خط فرآوری پسته</a>، هزار پسته را دو سامانه بررسی می‌کنند. هر دو ۹۸ درصد پاسخ درست می‌دهند. سامانه اول ۲۰ پسته سالم را کنار می‌گذارد. دومی ۲۰ پسته خارج از مشخصات قرارداد را به محموله راه می‌دهد. میزان خطا برابر است، اما هزینه دوباره‌کاری با زیان احتمالی برگشت محموله فرق دارد. این اعداد فرضی‌اند.</p>
+<p>پیش از خرید، از <a href="ai-integrators.html">مجری سامانه</a> بخواهید هر دو نوع خطا را روی محصول خودتان، در شیفت‌های متفاوت و با نمونه‌ای که برای آموزش استفاده نشده جداگانه گزارش کند. سپس اجرای مدل در محل را با سرویس ابری، بر اساس هزینه هر هزار تصمیم تأییدشده، زمان توقف و تعداد اعتراض‌های وارد مقایسه کنید.</p>
+<h3>چرا این خبر به قرارداد ایرانی ربط دارد؟</h3>
+<p>در <a href="https://www.bis.gov/regulations/ear/740" rel="noopener">جدول رسمی گروه‌های کشوری</a>، ایران و چین هر دو در ستون <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi> آمده‌اند. در <a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" rel="noopener">بند پیشنهادی <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1758A(b)(4)(G)</bdi></a> نیز در بعضی درخواست‌های مجوز تراشه، ارائه فهرست کاربران نهایی از راه دور مستقر در ایران یا دارای شرکت مادر نهایی با مقر در ایران بر عهده متقاضی مجوز قرار می‌گیرد.</p>
+<p>از این دو متن به‌تنهایی نمی‌شود درباره یک نرم‌افزار عادی یا خدمت مشخص نتیجه حقوقی گرفت. نوع کالا و خدمت، طرف‌ها، کاربرد و مقررات دیگر باید پیش از تعهد مالی با متخصص بررسی شوند.</p>
+<h2 data-sh>اگر فردا سرویس قطع شود، چه کسی جواب می‌دهد؟</h2>
+<p>برای <a href="ai-small-business.html">کسب‌وکار کوچک</a> هم می‌توان پیش از امضا یک تمرین کوتاه برگزار کرد. مدیر تولید، مسئول فناوری و مدیر مالی دور یک میز بنشینند و از فروشنده بخواهند یک سفارش را از ورود داده تا اعتراض مشتری دنبال کند. پیشنهاد دیتومان این است که پاسخ چهار پرسش در پیوست قرارداد ثبت شود.</p>
+<ul><li>چه چیزی تحویل می‌گیریم؟ مالک تجهیزات، محل پردازش، تأمین‌کنندگان فرعی، استفاده‌کننده نهایی و مسئول بررسی مجوز را مشخص کنیم.</li><li>اگر <a href="internet-down-digital-resilience.html">ارتباط قطع شد</a>، چه کسی کار را ادامه می‌دهد؟ زمان بازگشت، روش کار دستی، امکان خروج و بازیابی داده را در عمل آزمایش کنیم و تکلیف پیش‌پرداخت را روشن کنیم.</li><li>اگر مدل اشتباه کرد، کدام نسخه تصمیم گرفت؟ برای هر مورد اختلاف، ورودی لازم، نسخه مدل و نتیجه بازبینی انسانی را با حداقل اطلاعات و دوره نگهداری مشخص ثبت کنیم.</li><li>اگر اعتراض وارد بود، چه کسی می‌تواند نتیجه را عوض کند؟ برای بازبینی، اصلاح صورت‌حساب و جبران خسارت، مسئول و مهلت تعیین کنیم.</li></ul>
+<h3>مسیر پیگیری را با نوع مسئله انتخاب کنیم</h3>
+<p>برای اختلاف تجاری، قرارداد، صورتحساب و سوابق مجاز را حفظ کنید و موضوع را کتبی از مسیر پشتیبانی و سازوکار حل اختلاف قرارداد دنبال کنید. برای بررسی پرونده فدرال، شماره جدول را در <a href="https://pacer.uscourts.gov/find-case" rel="noopener">سامانه PACER</a> جست‌وجو کنید و تاریخ و موضوع آخرین رأی را بخوانید. دسترسی به برخی اسناد <a href="https://pacer.uscourts.gov/pacer-pricing-how-fees-work" rel="noopener">هزینه دارد</a>.</p>
+<p>برای اعلام احتمال نقض مقررات صادراتی آمریکا، <a href="https://www.bis.gov/forms/confidential-enforcement-lead-tip-form" rel="noopener">فرم محرمانه BIS</a> مسیر مستقلی دارد. برای نظر دادن درباره خود مقرره، <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" rel="noopener">اطلاعیه رسمی</a> مهلت ۱۹ ژانویه ۲۰۲۷ و شناسه <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">BIS-2026-0628</bdi> را در <a href="https://www.regulations.gov/" rel="noopener">درگاه مقررات</a> تعیین کرده است. اطلاعات محرمانه مشتری را در اظهارنظر عمومی وارد نکنید.</p>
+<h2 data-sh>نگاه دیتومان به حق اعتراض</h2>
+<p>وقتی ملاک انتخاب فروشنده فقط تعداد تراشه و سرعت پردازش باشد، شرکتی که اشتباهش را زودتر جبران می‌کند امتیازی نمی‌گیرد. اگر هم برای هر کاربرد کوچک همان هزینه نظارت بر یک سامانه پرخطر را تحمیل کنیم، ممکن است <a href="universities-in-the-age-of-ai.html">دانشگاه</a> و کارگاه کوچک زودتر از همه از میدان بیرون بروند.</p>
+<h2 data-sh>رقابت بر سر چه چیزی ارزش دارد؟</h2>
+<p>پیشنهاد دیتومان، بر پایه <a href="https://www.oecd.org/en/topics/ai-principles.html" rel="noopener">اصول هوش مصنوعی سازمان همکاری و توسعه اقتصادی</a> و <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">چارچوب مدیریت ریسک مؤسسه ملی استاندارد و فناوری آمریکا</a>، تدوین حداقلی مشترک برای خریدار و فروشنده در کشورهای مختلف است. سه تعهد را می‌توان از همین حالا در یک پروژه کوچک تمرین کرد.</p>
+<h3>پیش از واگذاری دسترسی</h3>
+<p>بدانیم چه کسی اختیار استفاده از سامانه را می‌گیرد و برای چه کاری. اگر پیمانکار می‌خواهد دسترسی را به شخص دیگری واگذار کند، هویت و کاربرد تازه پیش از واگذاری بررسی شود. فراهم‌کننده خدمت باید بتواند در صورت مشاهده نشانه‌های سوءاستفاده، همان دسترسی را موقتاً متوقف کند و دلیل تصمیم را برای بازبینی مستقل ثبت کند. برای پیش‌بینی موجودی انبار شاید آزمون دقت و امکان اصلاح سفارش کافی باشد. برای تصمیمی که معیشت یا اعتبار مالی فردی را تغییر می‌دهد، ارزیابی مستقل و <a href="ai-neuralese-human-oversight.html">اختیار توقف انسانی</a> ضروری است.</p>
+<h3>پس از نخستین خطا</h3>
+<p>گزارش خطا باید به کسی برسد که بتواند استفاده پرخطر را متوقف کند. آسیب‌دیده هم باید بداند چگونه اعتراض کند و چه زمانی پاسخ می‌گیرد. انتشار آمار بی‌نام خطا، زمان اصلاح و سهم تصمیم‌های برگشته پس از اعتراض، به خریدار بعدی کمک می‌کند درباره کیفیت شرکت قضاوت کند.</p>
+<h3>برای کارهایی که منفعت عمومی دارند</h3>
+<p>برای پروژه‌های کم‌خطر با داده‌های مجاز، می‌توان زمان پردازشی دانشگاه‌ها را با معیارهای شفاف میان گروه‌های پژوهشی تقسیم کرد و نتیجه آزمون‌ها را <a href="fei-fei-li-open-ai-science-tiered-openness.html">در دسترس پژوهشگران دیگر</a> گذاشت. نمونه‌ای از فایده عمومی را در هواشناسی می‌بینیم. <a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational" rel="noopener">مرکز اروپایی پیش‌بینی‌های میان‌مدت جوی</a> در ۲۵ فوریه ۲۰۲۵ مدل هوش مصنوعی خود را کنار مدل فیزیکی به کار گرفت و برای بعضی سنجه‌ها، از جمله مسیر توفان‌های حاره‌ای، از بهبود تا ۲۰ درصد خبر داد. این عدد درباره همه پیش‌بینی‌ها صدق نمی‌کند.</p>
+<p>برای شروع، یک تشکل صنفی می‌تواند سه کارگاه داوطلب را پای یک آزمون مشترک بیاورد. هر کارگاه نرخ دو نوع خطا، زمان توقف و زمان رسیدگی به اعتراض را بدون افشای اطلاعات مشتری ثبت کند. یک ماه بعد، خریدار بعدی چیزی ارزشمندتر از یک نمایش تبلیغاتی در اختیار دارد.</p>
+<p>حالا به همان پسته برگردیم. اگر فردا باغدار پرسید چرا محصولش را ارزان‌تر حساب کرده‌اند، کسی در کارخانه می‌تواند تصویر را پیدا کند، تصمیم را دوباره بسنجد و پیش از تسویه اشتباه را اصلاح کند؟ ارزش هوش مصنوعی برای او درست همان‌جا معلوم می‌شود.</p>
+<p><a href="pdf/ai-chips-cloud-access.pdf" type="application/pdf" download>دانلود نسخهٔ مصور و دوزبانهٔ گزارش</a></p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>نئوکلاود</dt><dd>ارائه‌دهنده خدمات ابری متخصص در پردازش‌های سنگین هوش مصنوعی.</dd><dt>شرکت مادر نهایی</dt><dd>شرکتی که در بالاترین سطح زنجیره مالکیت بر شرکت دیگر کنترل دارد.</dd><dt>کیفرخواست</dt><dd>سند رسمی طرح اتهام که به‌خودی‌خود جرم را ثابت نمی‌کند.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="book-ai-engineering.html">خلاصه کتاب مهندسی هوش مصنوعی</a></li><li><a href="book-prediction-machines.html">ماشین‌های پیش‌بینی و اقتصاد تصمیم‌گیری</a></li><li><a href="book-the-black-box-society.html">جامعه جعبه‌سیاه و مسئله شفافیت</a></li><li><a href="ai-video-lie-detector-fact-check-2026.html">آیا هوش مصنوعی از روی ویدئو دروغ را تشخیص می‌دهد؟</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" target="_blank" rel="noopener">متن گزارش ۶۰ دقیقه، ۲۰ دسامبر</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm" target="_blank" rel="noopener">انویدیا، درآمد بر پایه صورتحساب در سال مالی ۲۰۲۵</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm" target="_blank" rel="noopener">انویدیا، مبنای جغرافیایی درآمد در سال مالی ۲۰۲۶</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" target="_blank" rel="noopener">مقرره ۱۹ نوامبر، بخش ۷۴۴٫۲۴ و مهلت اظهارنظر</a></li><li><a href="https://www.bis.gov/media/documents/faq-12.1.2026.pdf" target="_blank" rel="noopener">راهنمای اجرایی اول دسامبر و دوره گذار</a></li><li><a href="https://www.bis.gov/regulations/ear/740" target="_blank" rel="noopener">جدول رسمی گروه‌های کشوری، ستون <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi></a></li><li><a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" target="_blank" rel="noopener">متن مصوبه سنا، طرح <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">S.6088</bdi>، بخش ۲</a></li><li><a href="https://clerk.house.gov/Votes/2026382" target="_blank" rel="noopener">نتیجه رأی شماره ۳۸۲ مجلس نمایندگان</a></li><li><a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">بیانیه مشترک ۱۷ نوامبر درباره تحقیقات</a></li><li><a href="https://chipsmugglingtracker.org/cases/" target="_blank" rel="noopener">پایگاه پرونده‌های کاترین پی. وو، ۱۳ دسامبر</a></li><li><a href="https://www.ca5.uscourts.gov/opinions/unpub/26/26-20005.0.pdf" target="_blank" rel="noopener">رأی حوزه پنجم، ۳۰ ژوئن ۲۰۲۶</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" target="_blank" rel="noopener">دعاوی مدنی به روایت گزارش انویدیا به کمیسیون بورس</a></li><li><a href="https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/" target="_blank" rel="noopener">رویترز، تأمین مالی مراکز داده آسیا</a></li><li><a href="https://arxiv.org/abs/2005.03990" target="_blank" rel="noopener">پژوهش رحیم‌زاده و عطار درباره شمارش پسته</a></li><li><a href="https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html" target="_blank" rel="noopener">به‌روزرسانی اصول هوش مصنوعی در سال ۲۰۲۴</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">چارچوب مدیریت ریسک هوش مصنوعی</a></li><li><a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational" target="_blank" rel="noopener">مرکز اروپایی پیش‌بینی‌های میان‌مدت جوی، فوریه ۲۰۲۵</a></li></ul>
+<p>۱ دی ۱۴۰۵، برابر با ۲۲ دسامبر ۲۰۲۶. این گزارش آموزشی است. وضعیت پرونده‌ها به تاریخ اسناد پیوندشده برمی‌گردد. برای ارزیابی معامله مشخص باید مشاوره تخصصی گرفت.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>Three documents sit on your desk. The invoice names a company in Singapore. An engineer in Malaysia signs for the server. A team in China uses it remotely. Which address would you give a bank asking where your customer is?</blockquote>
+<p>The example is hypothetical. The gap between addresses shows up in real accounts. In <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm" rel="noopener">Nvidia’s annual report</a> for the year ended 26 January 2025, Singapore accounted for $23.684 billion, or 18% of total revenue, by customer billing address. Shipments to Singapore represented less than 2% of total revenue.</p>
+<p><a href="nvidia-yoffie-ai-economy-2026.en.html">Nvidia</a> explained that some customers centralise billing in Singapore. The gap alone establishes neither destination nor wrongdoing. In its <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm" rel="noopener">2026 financial report</a>, Nvidia grouped revenue by the headquarters of its direct customers. Ignoring that change could make an accounting shift look like a market shift.</p>
+<p>On 20 December 2026, <a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">CBS’s 60 Minutes</a> asked about the third address. Who actually uses the chip’s computing power? The next day, the <a href="https://clerk.house.gov/Votes/2026382" rel="noopener">US House of Representatives</a> voted 331 to zero for a bill that explicitly covers cloud access.</p>
+<h2 data-sh>Two contracts for one server</h2>
+<p>A factory buys a server. If it fails, the production manager checks the warranty. Suppose instead the factory rents computing power for a few hours to inspect production-line images. Which clause guarantees service recovery times and access to data after an outage?</p>
+<p>The <a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">Singapore report</a> describes ‘neoclouds’, companies specialising in computing power for AI. Some operate from Singapore with equipment in Malaysian data centres. Customers send tasks over a network to graphics processing units, or GPUs. The results travel back. The hardware stays put.</p>
+<figure style="margin:18px 0"><img loading="lazy" width="1260" height="720" src="editorial/ai-chips-cloud-access/summit.webp" alt="Detail of the Summit supercomputer at Oak Ridge National Laboratory, US, 31 May 2018. Cropped archive photograph by Carlos Jones, ORNL , licensed under CC BY 2." style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Detail of the Summit supercomputer at Oak Ridge National Laboratory, US, 31 May 2018. Cropped archive photograph by <a href="https://commons.wikimedia.org/wiki/File:Summit_supercomputer_%2844552256680%29.jpg" rel="noopener">Carlos Jones, ORNL</a>, licensed under <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>. The facility is unrelated to these cases.</figcaption></figure>
+<p>During <a href="https://developer.nvidia.com/blog/inference-next-step-gpu-accelerated-deep-learning/" rel="noopener">training</a>, an algorithm learns from examples. When the model assesses a new image, that is inference. A data centre might handle training while a computer beside the machine runs the finished model. Where each step runs determines what stops during an outage.</p>
+<p>A <a href="https://cloud.google.com/products/compute/gpus-pricing?hl=en" rel="noopener">cloud bill</a> may list processing, networking and storage separately. Eight GPUs running for six hours total 48 GPU-hours. How many products were graded correctly? How much work did systems with <a href="ai-infrastructure.en.html">different memory and networks</a> deliver?</p>
+<h2 data-sh>Three dates that change the story</h2>
+<h3>19 November 2026, the rule takes effect</h3>
+<p>The <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" rel="noopener">US Commerce Department’s Bureau of Industry and Security (BIS)</a> imposed licensing requirements on certain exports, re-exports and in-country transfers of equipment to overseas data centres. One rule concerns companies with their own or their ultimate parent’s headquarters in Macau or a Group <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi> country. It applies when suppliers know a centre or linked centres provide or will provide direct or indirect access exceeding 12 million units of <a href="https://media.bis.gov/regulations/ear/772" rel="noopener">aggregate total processing performance (TPP)</a> to or for those companies.</p>
+<p>TPP measures combined chip performance. Rental hours measure time. Changes of use may require authorisation. An exception for exclusive use in commercial recommendation systems requires reporting. Separate licensing rules with specific exceptions cover certain chip shipments to Singapore, Malaysia, Thailand, Indonesia and Brazil.</p>
+<h3>20 December, what television simplified</h3>
+<p><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" rel="noopener">60 Minutes</a> identified a distinction. The November provision in question covers data centres outside the US. That does not settle the status of every service hosted in the US. Keeping a chip outside China did not automatically make every earlier deal lawful either. <a href="https://www.bis.gov/media/documents/faq-12.1.2026.pdf" rel="noopener">Official guidance dated 1 December</a> explains that even under earlier rules, the identity of the purchaser or the primary or exclusive end user could matter. Only certain arrangements in place on 19 November qualify for a grace period until 17 February 2027. New activities do not.</p>
+<h3>21 December, the vote in Congress</h3>
+<p><a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" rel="noopener">Bill <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">S.6088</bdi></a> passed the Senate on 20 December and the <a href="https://clerk.house.gov/Votes/2026382" rel="noopener">House</a> the following day. If enacted, it would give Commerce 60 days to issue final licensing rules for certain network and cloud access. Commerce would set the threshold. The November threshold cannot be assumed.</p>
+<p><a href="https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/" rel="noopener">Reuters</a> reported that the bill was sent for signature. As of 06:30 UTC on 22 December, we found no confirmation of signature. The 60 days would run from enactment.</p>
+<h2 data-sh>What exactly did the US courts consider?</h2>
+<p>On <a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" rel="noopener">17 November, the US Justice and Commerce departments</a> reported charges against 17 defendants across six investigations. That was a snapshot. One investigation can yield several cases with different outcomes.</p>
+<p>These six groups of prosecutions span five federal districts. We adapted <a href="https://chipsmugglingtracker.org/cases/" rel="noopener">Katherine P. Wu’s tracker</a> as of 13 December 2026 under its <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">attribution licence</a>. All concern shipments or attempted shipments of hardware. Defendants are presumed innocent until proven guilty.</p>
+<div class="tw"><table style="min-width:0!important;width:100%;table-layout:fixed"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead><tr><th>District and case number</th><th>What the records show</th></tr></thead><tbody><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-001/" rel="noopener">Central District of California</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2:25-cr-00703</bdi></td><td>Two defendants pleaded guilty. On <a href="https://storage.courtlistener.com/recap/gov.uscourts.cacd.986231/gov.uscourts.cacd.986231.74.0.pdf" rel="noopener">12 June</a>, one received a prison sentence of 12 months and one day.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-002/" rel="noopener">Middle District of Florida</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">8:25-cr-00530</bdi></td><td>In the <a href="https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology" rel="noopener">computing equipment case</a>, one defendant received 57 months in prison on 22 September. Three pleaded not guilty.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-003/" rel="noopener">Southern District of Texas</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">4:25-cr-00510</bdi> and <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">4:25-cr-00687</bdi></td><td>The <a href="https://www.justice.gov/usao-sdtx/media/1420176/dl" rel="noopener">plea agreement</a> combines completed and attempted exports. It does not establish the value delivered.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-004/" rel="noopener">Southern District of New York</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00100</bdi></td><td>One defendant pleaded guilty in October. A <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" rel="noopener">superseding indictment unsealed on 8 December</a> accuses three others of diverting servers.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-005/" rel="noopener">Northern District of Georgia</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00221</bdi>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00256</bdi> and <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1:26-cr-00271</bdi></td><td><a href="https://www.justice.gov/usao-ndga/pr/chinese-national-and-two-us-citizens-charged-conspiring-smuggle-artificial" rel="noopener">Two orders</a> never shipped. Two defendants pleaded guilty and one pleaded not guilty.</td></tr><tr><td><a href="https://chipsmugglingtracker.org/cases/CS-006/" rel="noopener">Central District of California</a>, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2:26-cr-00618</bdi></td><td>In <a href="https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china" rel="noopener">another server case</a>, the defendant pleaded not guilty on 5 October. We found no final judgment.</td></tr></tbody></table></div>
+<p>Even the word ‘affirmed’ in an <a href="https://www.uscourts.gov/about-federal-courts/court-role-and-structure/about-us-courts-appeals" rel="noopener">appeals court</a> opinion needs context. In its <a href="https://www.ca5.uscourts.gov/opinions/unpub/26/26-20005.0.pdf" rel="noopener">30 June decision in case <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">26-20005</bdi></a>, the Fifth Circuit upheld conditional pretrial release and vacated a bar on immigration detention. The ruling left questions of guilt and the legality of cloud rentals untouched.</p>
+<p>We found no blanket ruling on cloud rentals in these public cases. Our review was selective.</p>
+<h2 data-sh>Why did boards and banks get involved?</h2>
+<p>New York prosecutors allege that some orders were for Singapore’s Megaspeed and its customers. The <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" rel="noopener">indictment</a> charges three individuals. In a <a href="https://megaspeed.ai/news-announcement.html" rel="noopener">9 December statement</a>, Megaspeed said that one defendant whom prosecutors said acted on its behalf had never been an employee or been authorised to act for it. A <a href="https://www.reuters.com/legal/litigation/singapore-has-legal-basis-action-against-megaspeed-minister-says-2026-12-21/" rel="noopener">separate Singapore investigation</a> expanded to three more companies on 21 December. The allegations remain unproven.</p>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">Nvidia’s quarterly report</a> describes eight civil actions filed between 9 November and 8 December. What were investors told? How did directors oversee risk?</p>
+<div class="tw"><table style="min-width:0!important;width:100%;table-layout:fixed"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead><tr><th>Court</th><th>Issues and case numbers in Nvidia’s filing</th></tr></thead><tbody><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">US District Court, Northern District of California</a></td><td>Two proposed disclosure class actions, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">5:26-cv-13448</bdi> and <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-14120</bdi>. Two oversight suits brought on the company’s behalf, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-13596</bdi> and <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">3:26-cv-14131</bdi>.</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">Santa Clara County Superior Court</a></td><td>Case <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">26CV509582</bdi> concerns disclosures in a debt offering. Two oversight suits carried provisional numbers <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">TC26-4766</bdi> and <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">TC26-4801</bdi>.</td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" rel="noopener">Delaware Court of Chancery</a></td><td>In <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">2026-1621-KSJM</bdi> the plaintiff sought independent board oversight of export compliance. The filing records no ruling granting that request.</td></tr></tbody></table></div>
+<p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" rel="noopener">Nvidia says</a> it announced a standing board committee on export compliance and global trade risk on 17 November. That announcement preceded the Delaware complaint of 4 December.</p>
+<p><a href="https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/" rel="noopener">Reuters reported on 4 December</a> that banks were scrutinising borrowers more closely, delaying some Asian data centre loan syndications. <a href="https://s205.q4cdn.com/133937190/files/doc_financials/2025/q4/CoreWeave-Inc-FY25-10-K-7.pdf#page=7" rel="noopener">CoreWeave’s multiyear contracts</a> illustrate the concern. Customers commit to paying for reserved capacity even if they use less. Ditoman suggests lenders check each contract. Must customers pay if the provider cannot deliver?</p>
+<h2 data-sh>What a camera misses when a pistachio rolls</h2>
+<p>A pistachio rolls along a conveyor belt. For a moment the split in its shell faces down. What does the camera see? A single frame can make the shell look closed.</p>
+<p><a href="https://arxiv.org/pdf/2005.03990" rel="noopener">Mohammad Rahimzadeh and Abolfazl Attar</a> of Iran University of Science and Technology and Sharif University of Technology investigated this problem. Their <a href="https://arxiv.org/abs/2005.03990" rel="noopener">2021 study</a> labelled 3,927 pistachios in 423 images. To test the counting method, the researchers tracked 561 moving nuts in six videos totalling 167 seconds. This counting study cannot predict a commercial machine’s performance.</p>
+<h3>A test Ditoman proposes for Iranian buyers</h3>
+<p>Imagine two systems inspecting 1,000 nuts on a <a href="pistachio-ai.en.html">pistachio processing line</a>. Both score 98% accuracy. One rejects 20 good nuts. The other lets 20 that fail the contract specifications into the shipment. Identical error rates conceal different costs, from rework to a possible returned shipment. These figures are illustrative.</p>
+<p>Ask the <a href="ai-integrators.en.html">systems integrator</a> to report both errors separately across several shifts, using your own produce and samples withheld from training. Compare on-site and cloud processing by cost per thousand verified decisions, downtime and the number of complaints upheld.</p>
+<h3>Why does this matter for an Iranian contract?</h3>
+<p>Iran and China both appear in column <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi> of the <a href="https://www.bis.gov/regulations/ear/740" rel="noopener">official country table</a>. Under <a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" rel="noopener">proposed section <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">1758A(b)(4)(G)</bdi></a>, applicants for certain chip licences would have to list remote end users based in Iran or whose ultimate parent is headquartered there.</p>
+<p>Neither text alone determines the rules for particular software or services. Have a specialist review the goods, services, parties, intended use and other applicable rules before committing funds.</p>
+<h2 data-sh>If the service stops tomorrow, who answers?</h2>
+<p>Even a <a href="ai-small-business.en.html">small business</a> can run a drill. Have the vendor trace an order from data entry to complaint for production, technology and finance managers. Ditoman recommends documenting four answers in a contract appendix.</p>
+<ul><li>What are we buying? Identify the equipment owner, processing location, subcontractors, end user and whoever checks licensing requirements.</li><li>Who keeps work going if the <a href="internet-down-digital-resilience.en.html">connection fails</a>? Test recovery time, manual procedures and data retrieval in a drill. Establish what happens to advance payments.</li><li>Which model version made the mistake? For disputed decisions, record the essential inputs, model version and human review outcome. Minimise personal data and set a retention period.</li><li>Who can reverse the decision if a complaint succeeds? Assign responsibility and deadlines for reviews, invoice corrections and compensation.</li></ul>
+<h3>Where to take a concern</h3>
+<p>Preserve contracts, invoices and legally permitted records. Pursue commercial disputes in writing through support and contractual procedures. For a federal case, search <a href="https://pacer.uscourts.gov/find-case" rel="noopener">PACER</a> using the table’s case number. Check the date and substance of the latest ruling. Some documents <a href="https://pacer.uscourts.gov/pacer-pricing-how-fees-work" rel="noopener">carry a fee</a>.</p>
+<p>Use the <a href="https://www.bis.gov/forms/confidential-enforcement-lead-tip-form" rel="noopener">confidential BIS form</a> to report suspected US export violations. To comment on the rule itself, the <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" rel="noopener">official notice</a> gives a deadline of 19 January 2027 and reference <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">BIS-2026-0628</bdi> on the <a href="https://www.regulations.gov/" rel="noopener">regulatory portal</a>. Keep confidential customer information out of public comments.</p>
+<h2 data-sh>Ditoman’s view on the right to challenge a decision</h2>
+<p>Measuring only speed and chip counts overlooks unresolved errors. Imposing the cost of high-risk oversight on small projects could drive <a href="universities-in-the-age-of-ai.en.html">universities</a> and small workshops out first.</p>
+<h2 data-sh>What is worth competing for?</h2>
+<p>Drawing on the <a href="https://www.oecd.org/en/topics/ai-principles.html" rel="noopener">OECD AI Principles</a> and the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">US National Institute of Standards and Technology’s risk management framework</a>, Ditoman proposes a common minimum standard for buyers and sellers across borders. Small projects can test three commitments.</p>
+<h3>Before granting access</h3>
+<p>Identify users and purposes. Before a contractor passes access on, check the new user and purpose. Providers should be able to suspend that particular access temporarily if they see signs of misuse and document their reasons for independent review. For inventory forecasts, accuracy checks and a way to undo decisions may suffice. Decisions affecting livelihoods or creditworthiness warrant independent assessment and <a href="ai-neuralese-human-oversight.en.html">human authority to intervene</a>.</p>
+<h3>After the first mistake</h3>
+<p>Route reports to someone who can stop dangerous use. Explain how to appeal and when to expect a reply. Publishing anonymised error rates, correction times and the share of decisions overturned on appeal helps future buyers assess providers.</p>
+<h3>For projects serving the public</h3>
+<p>Universities could allocate computing time transparently among low-risk projects using authorised data and <a href="fei-fei-li-open-ai-science-tiered-openness.en.html">share test results with other researchers</a>. Consider weather forecasting. On 25 February 2025, the <a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational" rel="noopener">European Centre for Medium-Range Weather Forecasts</a> put its AI model into operation alongside its physics-based model. It reported improvements of up to 20% on selected measures, including tropical cyclone tracks. The improvement varied by measure.</p>
+<p>A trade association could start with three volunteer workshops. Each would log both types of error, downtime and complaint resolution times without disclosing customer information. Within a month, buyers would have evidence beyond a sales pitch.</p>
+<p>Back to that pistachio. If the grower questions a lower price tomorrow, can someone retrieve the image, review the grade and correct any error before payment? That is where AI proves its worth to the grower.</p>
+<p><a href="pdf/ai-chips-cloud-access.pdf" type="application/pdf" download>Download the illustrated report in Persian and English</a></p>
+<h2 data-sh>Short glossary</h2><dl><dt>Neocloud</dt><dd>A cloud provider specialising in compute-intensive AI workloads.</dd><dt>Ultimate parent</dt><dd>The company at the top of a chain of corporate control.</dd><dt>Indictment</dt><dd>A formal accusation. It does not establish guilt.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="book-ai-engineering.en.html">AI Engineering, a book summary</a></li><li><a href="book-prediction-machines.en.html">Prediction Machines and the economics of decisions</a></li><li><a href="book-the-black-box-society.en.html">The Black Box Society and transparency</a></li><li><a href="ai-video-lie-detector-fact-check-2026.en.html">Can AI detect a lie on video?</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/" target="_blank" rel="noopener">CBS, 60 Minutes transcript, 20 December</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm" target="_blank" rel="noopener">Nvidia FY2025 annual report, customer billing location</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm" target="_blank" rel="noopener">Nvidia FY2026 annual report, customer headquarters</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" target="_blank" rel="noopener">Federal Register, 19 November, § 744.24 and public comments</a></li><li><a href="https://www.bis.gov/media/documents/faq-12.1.2026.pdf" target="_blank" rel="noopener">BIS, 1 December guidance and transition period</a></li><li><a href="https://www.bis.gov/regulations/ear/740" target="_blank" rel="noopener">BIS, country groups, column <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">D:5</bdi></a></li><li><a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" target="_blank" rel="noopener">US Senate, <bdi dir="ltr" style="white-space:nowrap;font-family:Arial,sans-serif;font-size:.94em">S.6088</bdi>, section 2</a></li><li><a href="https://clerk.house.gov/Votes/2026382" target="_blank" rel="noopener">US House of Representatives, roll call 382</a></li><li><a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">Justice and Commerce departments, 17 November</a></li><li><a href="https://chipsmugglingtracker.org/cases/" target="_blank" rel="noopener">Katherine P. Wu, AI Chip Smuggling Enforcement Tracker, 13 December</a></li><li><a href="https://www.ca5.uscourts.gov/opinions/unpub/26/26-20005.0.pdf" target="_blank" rel="noopener">US Court of Appeals for the Fifth Circuit, 30 June 2026</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm" target="_blank" rel="noopener">Nvidia filing with the SEC, litigation disclosures</a></li><li><a href="https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/" target="_blank" rel="noopener">Reuters, financing Asian data centres</a></li><li><a href="https://arxiv.org/abs/2005.03990" target="_blank" rel="noopener">Rahimzadeh and Attar, counting pistachios</a></li><li><a href="https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html" target="_blank" rel="noopener">OECD, 2024 revision of the AI Principles</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST, AI Risk Management Framework</a></li><li><a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational" target="_blank" rel="noopener">ECMWF, operational AI forecasting, February 2025</a></li></ul>
+<p>22 December 2026. This educational report describes cases as of the cited records. Seek qualified advice on individual transactions.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en">Tags</span></span><a class="i-fa" lang="fa" href="posts.html?q=%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C">هوش مصنوعی</a><a class="i-en" lang="en" href="posts.html?q=Artificial%20intelligence">Artificial intelligence</a><a class="i-fa" lang="fa" href="posts.html?q=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C">فناوری</a><a class="i-en" lang="en" href="posts.html?q=Technology">Technology</a><a class="i-fa" lang="fa" href="posts.html?q=%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA%20%D8%AC%D9%87%D8%A7%D9%86%DB%8C">تجارت جهانی</a><a class="i-en" lang="en" href="posts.html?q=Global%20trade">Global trade</a><a class="i-fa" lang="fa" href="posts.html?q=%D8%AD%D9%82%D9%88%D9%82%20%D9%88%20%D9%82%D8%A7%D9%86%D9%88%D9%86">حقوق و قانون</a><a class="i-en" lang="en" href="posts.html?q=Law">Law</a><a class="i-fa" lang="fa" href="posts.html?q=%DA%86%DB%8C%D9%86">چین</a><a class="i-en" lang="en" href="posts.html?q=China">China</a></nav><!-- tags:end -->
+<!-- storynav:start --><!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></a><a href="shorts.html"><span class="i-fa" lang="fa">خبرهای کوتاه</span><span class="i-en" lang="en">News in brief</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><a href="account.html"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a><a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span><span class="i-en" lang="en">© 2022–2026 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNbWwSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBgRiHH4byIEEU+76mQyNCJ8alVLJCANgcPcyTPjWgtIkQp3drZeFdVzOD5YpdMr6NSPESRUYlyEfgkcD1bL0UimXdx3NYvHaIpWjTZx6soV09QnnnOYAS/sqP5kmDzGtdPpFCmLJdbJYVyb3coU9QEBuyv1MJTYWHv5OYn7ekruYaU/cg9TwzGZEnriAmh6hajvfWJZRKW1Usni6mf2WHbTq8/q/20y054=-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-22 · AI chips and cloud access · #92
+- گزارش فارسی و انگلیسی تجارت توان پردازشی در بخش فناوری با تصاویر آرشیوی دارای مجوز، نسخهٔ PDF و ارجاع به اسناد دادگاه‌ها.
+- Article `ai-chips-cloud-access`, its assets and listings only. Revert the publication commit to roll back.
+
 ### 2026-12-22 · Rent or buy a home · #88
 - گزارش دوزبانهٔ مسکن در بخش اقتصاد و بازار، `rent-or-buy-home-iran.html` و نسخهٔ انگلیسی آن. داده‌های مقاله در `data/series/standalone/rent-or-buy-home-iran` و عکس‌های آرشیوی کنزینگتون و چیتگر با ذکر منبع و مجوز ثبت شد.
 - Scope limited to this story, its PDF, photographs and article listings. No automation, template or Telegram changes. Revert the publication commit to roll back.
