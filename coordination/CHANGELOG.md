@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-22 · Lights On · Active yeast from Fariman to Pakistan
+- گزارش دوزبانهٔ خمیرمایه، داده‌های تفکیک‌شدهٔ گمرکی، معرفی هفت عضو سندیکا و پیوند به شرکت‌ها و تالار بورس.
+- Added the report, credited CC BY 2.0 archive photograph, public bilingual PDF, archive and search entries. No automation changes or Telegram dispatch.
+
 ### 2026-12-22 · AI chips and cloud access · #92
 - گزارش فارسی و انگلیسی تجارت توان پردازشی در بخش فناوری با تصاویر آرشیوی دارای مجوز، نسخهٔ PDF و ارجاع به اسناد دادگاه‌ها.
 - Article `ai-chips-cloud-access`, its assets and listings only. Revert the publication commit to roll back.
