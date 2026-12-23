@@ -13,6 +13,11 @@ when prices change. Rebuild only when the text, a formula or a legal figure chan
   - Salary tax brackets: TAX_1405 in tools.js and the list on the salary-tax page (budget law of each year).
   - Customary rent conversion (30,000 tomans a month per million of deposit): the rent page default.
 
+The committed pages are not this script's raw output: they are the pages after the site build (canonical,
+hreflang, structured data, Persian-only packing, cross-links), because the pre-publication QA compares every
+changed page with what the build exports. After rerunning this script, run the chain in scripts/preflight/build.sh
+in a scratch checkout and commit the 22 pages it leaves.
+
 Added 23 Dec 2026 on the manager's instruction (a FREEZE exception, see coordination/CHANGELOG.md).
 """
 import html
