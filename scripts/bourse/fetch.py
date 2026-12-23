@@ -9,11 +9,7 @@ Writes $BOURSE_MW (rows + source + basis + session date, not committed) and mark
 basis "close": price = TSETMC closing price (weighted average). basis "last": price = last trade; Rahavard's
 real_close_price is the LAST TRADE, not the closing price (value/volume differs from it), and build.py labels it so.
 Only data of today's session (Tehran date) is accepted. Exit 0 = fresh data, 2 = no source answered (try again from
-another runner), 4 = a source answered but there is no session today (holiday / not opened yet).
-
-For bourse.html (PLAN-2027-Q1, route D) the same fetch also writes $BOURSE_SITE when that variable is set: the newest
-COMPLETED session a source has, whatever its date, for scripts/tse/refresh.py. It never changes the exit code, the card's
-file or index.json, so the Telegram card behaves the same with or without it."""
+another runner), 4 = a source answered but there is no session today (holiday / not opened yet)."""
 import datetime, json, os, pathlib, sys, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "market" / "bourse"
@@ -21,7 +17,6 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3, minutes=30)).date().isoformat()
 TSE = "https://cdn.tsetmc.com/api/"
 RHV = "https://rahavard365.com/api/v2/market-data/"
-SITE = os.environ.get("BOURSE_SITE")
 
 
 def get(url, timeout, tries, referer):
@@ -52,13 +47,13 @@ def tsetmc():
     if len(d) != 8 or not d.isdigit():
         print("TSETMC gives no session date; keys", sorted(ov)[:30]); return None
     day, seen, rows = f"{d[:4]}-{d[4:6]}-{d[6:]}", set(), []
-    if day != TODAY and not SITE:
+    if day != TODAY:
         return [], None, day
     q = "&".join(f"paperTypes[{i}]={t}" for i, t in enumerate(range(1, 10)))
     for market in (0, 1, 2):
         j = get(f"{TSE}ClosingPrice/GetMarketWatch?market={market}&{q}&showTraded=false&withBestLimits=true", 60, 2, ref)
         if market == 0 and not j:
-            return None if day == TODAY else ([], None, day)
+            return None
         for r in (j or {}).get("marketwatch", []):
             if r["insCode"] not in seen:
                 seen.add(r["insCode"]); rows.append(r)
@@ -77,7 +72,7 @@ def rahavard():
     if len(data) < 300:
         print("Rahavard rows", len(data)); return None
     day = max(str(r.get("trade_date_time"))[:10] for r in data)
-    if day != TODAY and not SITE:
+    if day != TODAY:
         return [], None, day
     st = {fix(c["sym"]): c for c in json.loads((ROOT / "data/iran/tse/stocks.json").read_text(encoding="utf-8"))["companies"]}
     rows = []
@@ -99,24 +94,6 @@ def rahavard():
     return rows, idx, day
 
 
-def save_site(name, basis, rows, idx, day):
-    """The newest completed session, for bourse.html. The first source wins unless the second has a newer session."""
-    now = datetime.datetime.now(datetime.timezone.utc)
-    t = now + datetime.timedelta(hours=3, minutes=30)
-    if len(rows) < 300 or not sum(r.get("qtc") or 0 for r in rows):
-        print("site: no completed session with trades from", name); return
-    if day == TODAY and (t.hour, t.minute) < (12, 45):
-        print("site: today's session is still open; not used"); return
-    p = pathlib.Path(SITE)
-    if p.exists() and json.loads(p.read_text(encoding="utf-8"))["session_date"] >= day:
-        return
-    p.write_text(json.dumps({"source": name, "basis": basis, "session_date": day, "fetched_utc": now.isoformat(timespec="seconds"),
-                             "index": idx, "marketwatch": rows}, ensure_ascii=False), encoding="utf-8")
-    print("site:", name, "session", day, "rows", len(rows))
-
-
-if SITE:
-    pathlib.Path(SITE).unlink(missing_ok=True)
 answered = False
 for name, label, basis, fn in (("tsetmc", "TSETMC", "close", tsetmc), ("rahavard", "Rahavard 365", "last", rahavard)):
     t = time.monotonic(); res = fn()
@@ -125,13 +102,6 @@ for name, label, basis, fn in (("tsetmc", "TSETMC", "close", tsetmc), ("rahavard
         continue
     answered = True
     rows, idx, day = res
-    if SITE:
-        try:
-            save_site(name, basis, rows, idx, day)
-        except Exception as e:  # noqa  (the page must never stop the card)
-            print("site: not written:", e)
-        if day != TODAY:   # the card takes only today's session
-            rows, idx = [], None
     if len(rows) < 300:
         continue
     OUT.mkdir(parents=True, exist_ok=True)

@@ -2409,7 +2409,11 @@ def main():
     en_titles["automotive.html"] = "Cars and motorcycles | Ditoman"
     pages["housing.html"] = housing(items)
     en_titles["housing.html"] = "Architecture, building and housing | Ditoman"
-    bourse_page(pages, en_titles)
+    import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
+    pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
+                                 "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
+                                 bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
+    en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
@@ -2423,26 +2427,6 @@ def main():
             for f in (ROOT / home, ROOT / home.replace(".html", ".en.html")):
                 if f.exists():
                     kept[f] = f.read_text(encoding="utf-8")
-    publish(pages, en_titles)
-    for f, old in kept.items():
-        new = f.read_text(encoding="utf-8")
-        a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
-        if a and b:
-            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
-    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
-    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
-
-
-def bourse_page(pages, en_titles):
-    import bourse_hall   # the stock exchange hall, from the TSETMC files (navigation v2, 11 Dec 2026)
-    pages["bourse.html"] = shell("bourse.html", "تالار بورس؛ بورس و فرابورس تهران، شرکت‌ها و تاریخچه | دیتومان", "Tehran Stock Exchange and Iran stock market | Ditoman",
-                                 "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
-                                 bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
-    en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
-
-
-def publish(pages, en_titles):
-    """Write each page and its English twin; on the live site add hreflang, SEO tags and navigation v2."""
     import build_en_pages as E
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
     for name, src in pages.items():
@@ -2463,24 +2447,14 @@ def publish(pages, en_titles):
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
-
-
-def bourse_only():
-    """--live --bourse-only: rebuild bourse.html and bourse.en.html from data/iran/tse and nothing else, through the
-    same steps as the full live build, links inside the text included (bourse.yml, once a day; PLAN-2027-Q1, route D)."""
-    assert LIVE, "--bourse-only writes the public pages: use it with --live"
-    import build_links as L
-    pages, en_titles = {}, {}
-    bourse_page(pages, en_titles)
-    publish(pages, en_titles)
-    cfg, rx, _ = L.load()
-    L.AVOID[:] = [x.lower() for x in cfg.get("avoid", [])]
-    files = [ROOT / "bourse.html", ROOT / "bourse.en.html"]
-    new, _ = L.link_all(files, rx, {p.name for p in ROOT.glob("*.html")}, set(cfg["skip_sources"]))
-    for name, text in new.items():
-        (ROOT / name).write_text(text, encoding="utf-8")
-    print("bourse.html + bourse.en.html rebuilt")
+    for f, old in kept.items():
+        new = f.read_text(encoding="utf-8")
+        a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
+        if a and b:
+            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
+    counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
+    print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 
 
 if __name__ == "__main__":
-    bourse_only() if "--bourse-only" in sys.argv else main()
+    main()

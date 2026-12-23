@@ -7,9 +7,7 @@ name: Tehran exchange midday summary
 # Data: TSETMC, and when it does not answer, Rahavard 365 (scripts/bourse/fetch.py). Some GitHub machines cannot reach
 # either, so a run without data starts a new one on another machine, at most 5 times.
 # Telegram: once per Tehran day (market/bourse/posted.json), 14:00-21:30 Tehran, only with today's session, only from main.
-# By hand: Run workflow; skip_telegram=true (default) builds the card and the page but does not post.
-# Website (PLAN-2027-Q1, route D): the same fetch also gives bourse.html and bourse.en.html the newest completed session
-# (scripts/tse/refresh.py). That part runs after the Telegram post and can fail without stopping the card.
+# By hand: Run workflow; skip_telegram=true (default) only builds the card. The website is not touched.
 on:
   workflow_run:
     workflows: ["Daily market report"]
@@ -48,7 +46,6 @@ jobs:
       ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
       THEME: ${{ github.event.inputs.theme || 'dark' }}
       BOURSE_MW: /tmp/mw.json
-      BOURSE_SITE: /tmp/site.json
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # the newest commit, so posted.json is up to date in a queued run
@@ -104,43 +101,15 @@ jobs:
           [ "$(echo "$R" | jq -r .ok)" = "true" ]
           jq -n --arg d "${{ steps.gate.outputs.day }}" --argjson id "$(echo "$R" | jq .result.message_id)" --arg at "$(date -u +%FT%TZ)" \
             '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
-      - name: Refresh bourse.html and bourse.en.html
-        id: site
-        if: always() && steps.gate.outputs.run == 'true' && steps.fetch.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 6
-        run: |
-          [ -s /tmp/site.json ] || { echo "no completed session in this fetch; the page stays as it was"; exit 0; }
-          set +e; python3 scripts/tse/refresh.py /tmp/site.json; code=$?; set -e
-          [ $code -eq 0 ] || { echo "page data unchanged (code $code)"; exit 0; }
-          pip install --quiet pillow
-          python3 scripts/build_front.py --live --bourse-only
-          mkdir -p /tmp/site && cp --parents bourse.html bourse.en.html data/iran/tse/session.json data/iran/tse/meta.json /tmp/site/
-          echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Save card
-        id: save
         if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
           git add -f -A market/bourse/latest.png market/bourse/caption.txt
           git add -f -A market/bourse/index.json || true
           [ -e market/bourse/posted.json ] && git add -f market/bourse/posted.json
-          # the page goes in the same push, so the site is published once
-          if [ "${{ steps.site.outputs.changed }}" = "true" ]; then (cd /tmp/site && find . -type f | sed 's#^\./##') | xargs git add -f; fi
           git checkout -- . 2>/dev/null || true
           git commit -m "Bourse summary ${{ steps.gate.outputs.day }}" || exit 0
-          for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
-            git rebase --abort 2>/dev/null || true; sleep $((i * 5))
-          done
-          exit 1
-      - name: Save the page alone (no card today, or the card was not saved)
-        if: always() && steps.site.outputs.changed == 'true' && steps.save.outcome != 'success'
-        run: |
-          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          git reset -q --hard; cp -r /tmp/site/. .
-          (cd /tmp/site && find . -type f | sed 's#^\./##') | xargs git add -f
-          git commit -m "Bourse page data ${{ steps.gate.outputs.day }}" || exit 0
           for i in 1 2 3 4 5; do
             git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
             git rebase --abort 2>/dev/null || true; sleep $((i * 5))
