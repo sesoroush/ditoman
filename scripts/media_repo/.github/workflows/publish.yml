@@ -27,6 +27,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # With "Deploy from a branch" GitHub publishes the bare repository after every commit and wipes the pictures.
+      - name: Pages source must be GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          echo "Pages source: $t" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$t" = workflow ] || { echo "::error::Settings > Pages > Source must be GitHub Actions (it is: $t). Nothing was published."; exit 1; }
       - name: Pictures from the main repository
         id: copy
         run: |
