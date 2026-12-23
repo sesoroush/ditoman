@@ -492,3 +492,6 @@ body:not(#_) .fp-living.dm-sec .lv-real { background: #fff; border: 1px solid va
 body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 0; }
 @media (max-width: 960px) { body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 30px !important; } }
 @media (max-width: 600px) { body:not(#_) .fp-nav.dm-sec h2 { font-size: 25px; } }
+/* a picture that does not load shows its description: a long address in it breaks instead of making the page wider than
+   the phone (23 Dec 2026). It has no effect on a picture that loads. Persian and English pages only. */
+body[data-nav="2"] .lesson-content img { overflow-wrap: anywhere; }

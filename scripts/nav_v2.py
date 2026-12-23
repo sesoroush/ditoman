@@ -955,7 +955,7 @@ body[data-nav="2"][data-fp="o"] .fp > .fp-banner, body[data-nav="2"][data-fp="o"
 body[data-nav="2"][data-fp="o"] .fp > .fp-banner { margin-top: 26px; }
 /* phones: the centred wordmark and the controls share the bar without overlapping */
 @media (max-width: 520px) {
-  header.hd2 .hd2-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 8px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; }
+  header.hd2 .hd2-bar { box-sizing: border-box !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 8px !important; margin-inline: 0 !important; width: 100% !important; max-width: none !important; }
   body[data-nav="2"] header.hd2 .hd2-bar .brand img.brand-wm { width: 150px !important; max-width: 150px !important; height: auto !important; }
   header.hd2 .hd2-bar .nav-right { gap: 3px; }
   header.hd2 .hd2-bar .nav-right > *, header.hd2 .hd2-bar .nav-right .lang-btn { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; border-radius: 50% !important; }
