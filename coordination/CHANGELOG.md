@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-23 · Lights On · Recovering water from cooling tower fog
+- گزارش دوزبانهٔ سامانهٔ بازیابی مه بنیان انرژی آبان با منبع نمایشگاه فرّ ایران، محاسبهٔ دورهٔ بازگشت و بررسی چهار شرکت بورسی.
+- Article, credited archive photograph, public reading PDF and listings only. No Telegram dispatch or automation changes.
+
 ### 2026-12-22 · Berlin rents and the proposal for 150,000 homes
 - گزارش دوزبانه بازار مسکن برلین با دو عکس آرشیوی و پیوند به پرونده مسکن. دامنه تغییر در فهرست مسکن فقط افزودن نشانی مقاله به گروه بازار مسکن و اقتصاد خانه است.
 - Article, photography and listings only. No change to workflow or rendering logic. Telegram is separate.
