@@ -96,7 +96,7 @@ def how(parts):
         elif kind == "p":
             out.append("<p>" + t(p[1], p[2]) + "</p>")
         elif kind == "fx":
-            out.append('<p class="ft-fx">' + t(p[1], p[2]) + "</p>")
+            out.append('<div class="ft-fx">' + t(p[1], p[2]) + "</div>")   # a div: build_links.py adds its cross-links to <p> only
         elif kind == "ul":
             out.append("<ul>" + "".join("<li>" + t(fa, en) + "</li>" for fa, en in p[1]) + "</ul>")
     return '<div class="ft-how">' + "".join(out) + "</div>"
@@ -369,7 +369,7 @@ TOOLS = [
                "Market custom counts 30,000 tomans of monthly rent for each million tomans of deposit, so 100 million tomans of deposit equals 3 million tomans of rent a month. This is custom, not law, and is settled between landlord and tenant; some neighbourhoods use 35,000 or more. You can change the rate in the tool."),
               ("h2", "رهن کامل و اجاره‌ی کامل", "Full deposit and full rent"),
               ("p", "رهن کامل یعنی همه‌ی اجاره به رهن تبدیل شود و ماهانه چیزی نپردازید. اجاره‌ی کامل یعنی بدون رهن، فقط اجاره بدهید. این دو عدد دو سرِ بازه‌ای هستند که می‌توانید درباره‌اش توافق کنید. برای مقایسه‌ی دو خانه با رهن و اجاره‌ی متفاوت هم به کار می‌آیند: اجاره‌ی کامل هر دو را کنار هم بگذارید.",
-               "Full deposit means all the rent is converted and you pay nothing each month. Full rent means no deposit at all. They are the two ends of the range you can negotiate within, and they let you compare two homes with different terms: put the full rent of each side by side."),
+               "Full deposit means all the rent is converted and you pay nothing each month. Full rent means no deposit at all. They are the two ends of what you can negotiate, and they let you compare two homes with different terms: put the full rent of each side by side."),
               ("h2", "هر طرف چه در نظر بگیرد؟", "What each side should weigh"),
               ("p", 'برای مستأجر، رهن بیشتر یعنی پرداخت ماهانه‌ی کمتر، ولی پولی که در رهن است در آن مدت کار دیگری نمی‌کند. برای مالک، رهن بیشتر یعنی نقدینگی امروز و اجاره‌ی ماهانه‌ی کمتر. نرخ تبدیلی که توافق می‌کنید در عمل نرخ سود همین پول است: ۳۰ هزار تومان برای هر میلیون یعنی ماهی ۳ درصد. گزارش‌های <a href="housing.html">معماری، ساختمان و مسکن</a> دیتومان را هم ببینید.',
                'For the tenant, a larger deposit means a lower monthly payment, but the money sits idle for the term. For the landlord it means cash today and less rent each month. The rate you agree is in effect the interest rate on that money: 30,000 tomans per million is 3% a month. See also Ditoman\'s reports on <a href="housing.html">architecture, building and housing</a>.')]),

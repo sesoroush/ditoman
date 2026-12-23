@@ -9,7 +9,8 @@ import asyncio, json, pathlib, re, sys
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = "http://localhost:8765/"
+import os
+BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")   # another port: TOOLS_BASE=http://localhost:8767/
 PAGES = ["tools", "currency-converter", "gold-calculator", "coin-bubble-calculator", "loan-calculator", "deposit-calculator",
          "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator"]
 WIDTHS = [(390, 844), (768, 1024), (1440, 900)]
