@@ -382,6 +382,24 @@ def english_labels(s):
     return "".join(parts)
 
 
+CARD_ID = re.compile(r'(<div class="bwrap" id=")(book-[a-z0-9-]+?)(-en|-fa)?(">)')
+
+
+def card_ids(s):
+    """The library page holds each book card twice, in Persian and in English, with one id each (scripts/books/library.py).
+    In the English page the English card gets the plain id and the Persian one -fa: books.en.html#book-x opens the card
+    that is shown, and the language switch, which keeps the #, stays on the same book."""
+    if '<div class="bwrap" id="' not in s:
+        return s
+    slugs = {m.group(2) + (m.group(3) or "") for m in CARD_ID.finditer(s)}
+    def turn(m):
+        whole = m.group(2) + (m.group(3) or "")
+        if m.group(3) == "-en" and m.group(2) in slugs:
+            return m.group(1) + m.group(2) + m.group(4)
+        return m.group(1) + whole + "-fa" + m.group(4)
+    return CARD_ID.sub(turn, s)
+
+
 def make_en(src, name, names, static=True):
     src = H1.unpromote_hero(H1.promote(src))   # the Persian page keeps only its Persian title as H1 (h1fix.py)
     old, _, en_title = titles(src, name)
@@ -441,7 +459,7 @@ def make_en(src, name, names, static=True):
                 return f'{attr}"{BASE}{en_name(t)}{rest}"'
         return m.group(0)
     s = re.sub(r'(href=)"([^"#?]*?)((?:[?#][^"]*)?)"', link, s)
-    return put_hreflang(s, name)
+    return put_hreflang(card_ids(s), name)
 
 
 def art_meta():

@@ -41,9 +41,11 @@ e = lambda t: html.escape(str(t), quote=False)
 
 def card(b, c, ready, en):
     tag, close = (f'<a class="bc" href="{b["slug"]}.html" style="--c:{c["color"]}">', "</a>") if ready else (f'<div class="bc" style="--c:{c["color"]}">', "</div>")
+    # one id per card: the Persian card has the plain slug (books.html#book-x), its English copy on the same page -en.
+    # In books.en.html build_en_pages.card_ids() turns them round, so the same address works in both languages.
     if en:
         rd = '<span class="rd">Summary ready</span>' if ready else '<span class="sn">Summary soon</span>'
-        return (f'<div class="bwrap" id="{b["slug"]}">{tag}<span class="k">{e(c["en"])} · {b["year"]}</span><span class="tf">{e(b["en"])}</span>{rd}'
+        return (f'<div class="bwrap" id="{b["slug"]}-en">{tag}<span class="k">{e(c["en"])} · {b["year"]}</span><span class="tf">{e(b["en"])}</span>{rd}'
                 f'<span class="a">{e(b["authors_en"])}</span><span class="dm">DITOMAN</span>{close}<div class="bdesc">{e(b["note_en"])}</div></div>')
     rd = '<span class="rd">خلاصه آماده است</span>' if ready else '<span class="sn">خلاصه به‌زودی</span>'
     return (f'<div class="bwrap" id="{b["slug"]}">{tag}<span class="k">{e(c["fa"])} · {fa_num(b["year"])}</span><span class="tf">{e(b["fa"])}</span>'
