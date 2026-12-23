@@ -5,7 +5,8 @@ name: Bourse live
 # every few minutes (scripts/bourse/live.py: TSETMC, and when it does not answer, Rahavard 365).
 # Each new answer goes to two places, and the page (bourse-live.js) uses the newer one:
 #   1. branch live-data, file bourse.json: one commit, replaced each time; read by the browser within minutes.
-#   2. main, market/bourse/live.json: about every 20 minutes and at the end; then the site is published.
+#   2. main, market/bourse/live.json: once, at the end of the session. Not more often: every push to main
+#      cancels the site build that is running, and on a busy day that holds back the publishing of articles.
 # Start: GitHub's cron is often hours late here, so every finished "Home page" and "Price strip" run also starts
 # this one. A start outside the session, or while another run is already up, ends in a few seconds.
 # Some GitHub machines cannot reach the sources: after 5 empty answers in a row the run starts a new one on
@@ -93,8 +94,6 @@ jobs:
             git commit -q -m "Bourse live $(date -u +%Y-%m-%dT%H:%MZ)" || return 0
             for i in 1 2 3; do
               if git pull -q --rebase origin main && git push -q origin HEAD:main; then
-                gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main >/dev/null \
-                  || echo "::notice::could not start the publish; the file goes out with the next one"
                 return 0
               fi
               git rebase --abort 2>/dev/null || true; sleep $((i * 5))
@@ -113,7 +112,7 @@ jobs:
               gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bourse-live.yml/dispatches" -f ref=main -f "inputs[attempt]=$((ATTEMPT + 1))"
               exit 0
             fi
-            if [ $dirty -eq 1 ] && { [ $((now - last_main)) -ge 1200 ] || [ "$now" -ge "$end" ]; }; then
+            if [ $dirty -eq 1 ] && [ "$now" -ge "$end" ]; then
               if to_main; then dirty=0; last_main="$now"; fi
             fi
             [ "$now" -ge "$end" ] && break
