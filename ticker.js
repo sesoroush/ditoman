@@ -26,7 +26,7 @@
 
   var nf = function (v, d) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
   var both = function (fa, e) { return '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
-  var data = {}, live = false, stamp = "";
+  var data = {}, live = false, stamp = "", btcPrev = 0;
 
   function item(key, fa, e, value, unitFa, unitEn, chg) {
     var c = "";
@@ -80,6 +80,7 @@
     if (!data.cny && data.usd && fx && fx.value) data.cny = { v: data.usd.v / fx.value, c: null };
     put("gold18", ir.gold18_gram, "value_toman"); put("coin", ir.coin_emami, "value_toman");
     put("btc", g.btc, "value"); put("xau", g.gold, "value"); put("brent", g.brent, "value");
+    if (g.btc && +g.btc.prev > 0) btcPrev = +g.btc.prev;   // previous close: the basis of the bitcoin change in the market file and on the home page
     if (!live && j.fetched_utc) stamp = hhmm(new Date(j.fetched_utc));
     draw();
     pull();
@@ -97,7 +98,12 @@
       }).catch(function () {}).then(fin);
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true", { cache: "no-store" })
       .then(function (r) { return r.json(); }).then(function (j) {
-        if (j.bitcoin && j.bitcoin.usd) { data.btc = { v: j.bitcoin.usd, c: j.bitcoin.usd_24h_change }; got = true; }
+        // CoinGecko gives a rolling 24-hour change; the pages and the market file give the change since the previous close.
+        // The two can point in opposite directions, so the live price keeps the site's basis.
+        if (j.bitcoin && j.bitcoin.usd) {
+          var c0 = btcPrev ? (j.bitcoin.usd - btcPrev) / btcPrev * 100 : (data.btc ? data.btc.c : null);
+          data.btc = { v: j.bitcoin.usd, c: c0 }; got = true;
+        }
       }).catch(function () {}).then(fin);
   }
 })();
