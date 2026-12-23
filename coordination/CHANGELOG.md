@@ -127,6 +127,13 @@
 - پست تلگرام دو خبر دیگر همان بسته: `iran-research-tech-expo-1405` و `walking-economy-iran-inactivity-cost` (صفحه‌های سایت دست نخورد).
 - وضعیت بازبینی: approved (مدیر، ۲۱ دسامبر ۲۰۲۶)
 
+### CL-2026-12-23-10 — بستن حفره‌ی انتشار پیش از روشن کردن Pages از Actions
+- نوع: infra · شاخه: `claude/q1-publish-gap` · به دستور مدیر، ۲۳ دسامبر
+- چه تغییر کرد: `seo.yml` و `prices-live.yml` پس از پوش موفق به main، اگر خودشان با توکن workflow شروع شده باشند، `pages.yml` را شروع می‌کنند. در اجراهای دیگر چیزی عوض نشد. `prices-live.yml` برای این کار مجوز `actions: write` گرفت.
+- `data/series/README.md`: نشانه‌ی زنده شدن صفحه برای هر دو حالت، پیش و پس از روشن کردن، نوشته شد.
+- تا روشن شدن اثری روی سایت ندارد؛ `pages.yml` فقط تماشا می‌کند. `telegram.yml` دست نخورد.
+- وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر)
+
 ### CL-2026-12-23-09 — برداشتن فایل‌های قدیمی آمار از مخزن عمومی
 - نوع: cleanup · شاخه: `claude/q1-remove-old-stats` · به تصمیم مدیر، ۲۳ دسامبر
 - چه تغییر کرد: `data/seo/gsc/analytics.json`، `history.json`، `latest.json` و `scripts/seo/week1.json` حذف شدند. هیچ برنامه یا صفحه‌ای به آن‌ها نیاز ندارد.

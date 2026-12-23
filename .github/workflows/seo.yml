@@ -42,7 +42,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # a run that could not push starts the next run itself (workflow_dispatch)
+  actions: write   # a run that could not push starts the next run itself (workflow_dispatch); starts the publish after a retry's push
 
 concurrency:
   group: search-upkeep-${{ github.ref }}
@@ -103,7 +103,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ATTEMPT: ${{ inputs.attempt || '0' }}
           SIMULATE: ${{ inputs.simulate }}
+          STARTED_BY: ${{ github.triggering_actor }}
         run: |
+          # The end of a run that a workflow started with its own token wakes no other workflow, so "Publish site (Pages)"
+          # would not notice this push: start it here (coordination/PAGES-SWITCH.md). Other runs wake it by themselves.
+          publish() {
+            [ "$STARTED_BY" = "github-actions[bot]" ] && [ -n "$CHANGED" ] || return 0
+            gh workflow run pages.yml --ref main || echo "::warning::Publish site (Pages) could not be started; the next push publishes this change"
+          }
           case "$SIMULATE" in ""|conflict|push_fail) ;; *) echo "::error::simulate must be empty, conflict or push_fail"; exit 1;; esac
           case "$ATTEMPT" in 0|1|2) ;; *) echo "::error::attempt must be 0, 1 or 2"; exit 1;; esac
           # Could not push: say so in the run summary, and start the next run (at most two retries).
@@ -141,7 +148,7 @@ jobs:
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
           git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml data/seo/links-state.json
-          git commit -m "Update search metadata" || echo "no change"
+          CHANGED=""; if git commit -m "Update search metadata"; then CHANGED=1; else echo "no change"; fi
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop, warn and start a fresh run from the newer tree.
           for i in 1 2 3; do
@@ -149,7 +156,7 @@ jobs:
               git rebase --abort || true
               not_pushed "main moved and the same page changed"
             fi
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then publish; exit 0; fi
             sleep 5
           done
           not_pushed "could not push after three tries"

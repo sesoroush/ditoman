@@ -17,7 +17,7 @@ on:
 
 permissions:
   contents: write
-  actions: read   # to see whether the daily report is running
+  actions: write   # to see whether the daily report is running, and to start the publish after a push (see publish below)
 
 concurrency:
   group: price-strip-${{ github.ref }}
@@ -61,7 +61,14 @@ jobs:
         if: ${{ inputs.simulate_old != 'true' && steps.busy.outputs.running == '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          STARTED_BY: ${{ github.triggering_actor }}
         run: |
+          # The end of a run that a workflow started with its own token wakes no other workflow, so "Publish site (Pages)"
+          # would not notice this push: start it here (coordination/PAGES-SWITCH.md). Other runs wake it by themselves.
+          publish() {
+            [ "$STARTED_BY" = "github-actions[bot]" ] || return 0
+            gh workflow run pages.yml --ref main || echo "::warning::Publish site (Pages) could not be started; the next push publishes this change"
+          }
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then
             echo "::notice::run on $GITHUB_REF_NAME, not main: nothing is pushed"; git checkout -- market/latest.json; exit 0
           fi
@@ -76,7 +83,7 @@ jobs:
             git rebase --abort || true
             echo "::notice::market/latest.json changed on main meanwhile; this refresh is left out"; exit 0
           fi
-          git push origin HEAD:main || echo "::notice::push refused; the next run (half an hour) refreshes the prices"
+          if git push origin HEAD:main; then publish; else echo "::notice::push refused; the next run (half an hour) refreshes the prices"; fi
       - name: Age of the newest prices on main
         if: ${{ inputs.simulate_old != 'true' }}
         run: |
