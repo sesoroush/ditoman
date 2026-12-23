@@ -9,6 +9,16 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### CL-2026-12-23-01 — SEO فاز ۱: صفحه‌ی فارسی فقط فارسی
+- نوع: seo / build (با دستور صریح مدیر، ۲۳ دسامبر ۲۰۲۶؛ استثنای FREEZE)
+- چرا: از ۱٬۰۶۹ صفحه‌ی فارسی قابل ایندکس، ۸۴۸ صفحه بیش از ۳۰۰ واژه‌ی لاتین پنهان داشت و گوگل صفحه‌ی فارسی را سندی دوزبانه و تکرار نسخه‌ی انگلیسی می‌دید.
+- چه تغییر کرد: `scripts/fa_only.py` (تازه) در پایان ساخت، متن انگلیسی را از `X.html` برمی‌دارد و آن را فشرده در یک توضیح HTML همان صفحه نگه می‌دارد، چون `X.html` منبع نسخه‌ی انگلیسی و هشت زبان دیگر است. سازنده‌ها پیش از خواندن صفحه آن را برمی‌گردانند. JSON-LD صفحه‌های فارسی هم فارسی شد. نشانی `?lang=en` و انتخاب قبلی انگلیسی به `X.en.html` می‌رود؛ `?lang=fa` مثل قبل است.
+- برای ویرایش دستی متن انگلیسی یک صفحه: `python3 scripts/fa_only.py --restore X.html`. شرح کامل در `ARCHITECTURE.md`.
+- در این کامیت فقط اسکریپت‌هاست؛ صفحه‌ها را نخستین اجرای «Search upkeep» می‌سازد. نشانی، canonical، hreflang، Open Graph، دکمه‌ی PDF، نوار اشتراک، ظاهر، تلگرام و workflowها تغییر نکرد.
+- آزمون: مقایسه‌ی نمایش هر ۱٬۰۶۹ صفحه در ۳۹۰ و ۱۲۸۰ پیکسل؛ نسخه‌ی انگلیسی و هشت زبان دیگر پیش و پس از تغییر یکسان؛ پس از ساخت ۹ صفحه بیش از ۳۰۰ واژه‌ی لاتین دارد (نام کتاب، منبع و اعتبار عکس).
+- بازگشت: revert همین کامیت و اجرای «Search upkeep». پیش از revert باید `python3 scripts/fa_only.py --restore` روی صفحه‌ها اجرا و کامیت شود.
+- وضعیت بازبینی: pending
+
 ### 2026-12-23 · Consumer markets · Superfakes in Iran and Europe
 - Bilingual article on identifying counterfeit goods, the European resale market and the value of an Iranian maker’s name. Includes a credited US public-domain archive photograph and the story listing.
 - Content only. No changes to templates, workflows or social publishing.

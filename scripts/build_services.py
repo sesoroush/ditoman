@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 F.LIVE = "--draft" not in sys.argv
 import build_en_pages as E  # noqa: E402
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 
 t, esc = F.t, F.esc
 DATA = json.loads((ROOT / "data/services/services.json").read_text(encoding="utf-8"))
@@ -169,7 +170,7 @@ def put_block(name, anchor_re, after=True):
     p = ROOT / name
     if not p.exists():
         return False
-    s = p.read_text(encoding="utf-8")
+    s = fa_only.restore(p.read_text(encoding="utf-8"))
     s = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", s, flags=re.S)
     m = re.search(anchor_re, s, re.S)
     if not m:

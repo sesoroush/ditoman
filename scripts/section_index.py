@@ -22,6 +22,8 @@ import re
 import sys
 from pathlib import Path
 
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # The pages and their main sections, in page order (manager, 17 Dec 2026). Each item:
@@ -259,9 +261,10 @@ def main():
             src = p.read_text(encoding="utf-8")
             try:
                 if "--remove" in sys.argv:
-                    new, n = strip_block(src), 0
+                    new, n = strip_block(fa_only.restore(src)), 0
                 else:
-                    new, n = build(src, PAGES[name], page.endswith(".en.html"))
+                    new, n = build(fa_only.restore(src), PAGES[name], page.endswith(".en.html"))
+                new = fa_only.apply(new, page)   # a Persian page is served in Persian only
             except (LookupError, ValueError, AssertionError) as err:
                 # never stop the automation that calls this: the page simply keeps what it has
                 print(f"::warning file={page}::section index not updated: {err}")
