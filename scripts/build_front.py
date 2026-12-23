@@ -1358,15 +1358,15 @@ body[data-fp="o"] .fp-hero-img { display: flex; flex-direction: column; justify-
 .fp-credit { display: block; padding: 6px 14px 8px; font-size: 0.72rem; line-height: 1.6; color: #5c5248; }
 .fp-credit-by { color: #7d7268; display: flex; flex-wrap: wrap; gap: 2px 6px; } .fp-credit-by [translate="no"] { margin-inline-end: 8px; } .fp-credit [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; }
 body[data-fp="o"] .fp-three, body[data-fp="o"] .fp-four, body[data-fp="o"] .hub-grid { align-items: start; }
-/* photo credits page */
-.pc { display: grid; gap: 14px; margin-top: 24px; }
-.pc-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; padding: 14px; align-items: start; }
-.pc-img img { border-radius: 3px; }
-.pc-title { font-weight: 800; font-size: 1.08rem; color: #090909 !important; } .pc-body p { color: #3b332c; margin: 6px 0 10px; line-height: 1.9; }
-.pc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
-.pc dt { font-size: 0.72rem; color: #7d7268; } .pc dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: #090909; overflow-wrap: anywhere; }
-.pc dd a { color: #192B78 !important; text-decoration: underline; } .pc [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
-@media (max-width: 700px) { .pc-row { grid-template-columns: minmax(0, 1fr); } .pc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* photo credits page. Its own class names (cr): this page takes its head from posts.html, whose cards are .pc */
+.cr { display: grid; gap: 14px; margin-top: 24px; }
+.cr-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; padding: 14px; align-items: start; }
+.cr-img img { border-radius: 3px; }
+.cr-title { font-weight: 800; font-size: 1.08rem; color: #090909 !important; } .cr-body p { color: #3b332c; margin: 6px 0 10px; line-height: 1.9; }
+.cr dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
+.cr dt { font-size: 0.72rem; color: #7d7268; } .cr dd { margin: 0; font-size: 0.88rem; font-weight: 600; color: #090909; overflow-wrap: anywhere; }
+.cr dd a { color: #192B78 !important; text-decoration: underline; } .cr [translate="no"] { font-family: "Poppins", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (max-width: 700px) { .cr-row { grid-template-columns: minmax(0, 1fr); } .cr dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* TMN: black and turquoise */
 #tmn.fo-tmn { display: block; background: #fff; color: #090909; border: 1px solid #e2d5c5; border-top: 4px solid #57D9C7; border-radius: 4px; padding: 24px 26px; }
 #tmn .tm-top { display: flex; align-items: center; gap: 12px; }
@@ -1632,8 +1632,8 @@ def credits_page(items):
             continue
         lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph.get("licence_url") else keep(ph["licence"])
         rows.append(
-            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
-            f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
+            f'<div class="cr-row"><a class="cr-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
+            f'<div class="cr-body"><a class="cr-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
             f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
             f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
@@ -1647,7 +1647,7 @@ def credits_page(items):
       <p>{t("هر گزارش دو تصویر دارد: کاور طراحی‌شده برای شبکه‌های اجتماعی و یک عکس بدون نوشته برای سایت. این صفحه منبع، صاحب اثر و مجوز هر عکس را نشان می‌دهد. «واقعی» یعنی عکس خودِ موضوع گزارش، «آرشیوی» یعنی عکس واقعی ولی قدیمی‌تر از همان موضوع، و «مرتبط» یعنی عکسی واقعی که فقط موضوع را نشان می‌دهد.",
               "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
     </section>
-    <section class="pc">{''.join(rows)}</section>"""
+    <section class="cr">{''.join(rows)}</section>"""
     return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body,
                  desc_en="Source, author and licence of every photo used on Ditoman.")
 
