@@ -581,6 +581,17 @@ def latest(items):
     </section>"""
 
 
+# the price pages, linked in plain text under the home page's prices (23 Dec 2026): readers and search engines reach them
+PRICE_LINKS = [("usd-price.html", "دلار", "Dollar"), ("eur-price.html", "یورو", "Euro"), ("cny-price.html", "یوان", "Yuan"),
+               ("gbp-price.html", "پوند", "Pound"), ("aed-price.html", "درهم", "Dirham"), ("gold-18k-price.html", "طلای ۱۸ عیار", "18k gold"),
+               ("silver-price.html", "نقره", "Silver"), ("bitcoin-price.html", "بیت‌کوین", "Bitcoin"), ("brent-oil-price.html", "نفت برنت", "Brent oil")]
+
+
+def price_links():
+    links = "".join(f'<a href="{u}">{t(fa, en)}</a>' for u, fa, en in PRICE_LINKS if (ROOT / u).exists())
+    return f'<p class="fp-stamp fp-plinks"><span>{t("نمودار و تاریخچه:", "Chart and history:")}</span>{links}</p>' if links else ""
+
+
 def market_numbers():
     m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))
     ir, gl = m["iran"], m["global"]
@@ -616,7 +627,7 @@ def market_numbers():
     stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} Tehran"
     return (f'<div class="fp-nums">{"".join(cells)}</div>'
             f'<p class="fp-stamp"><span>{t("آخرین به‌روزرسانی: " + stamp_fa, "Last updated: " + stamp_en)}</span>'
-            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>')
+            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>{price_links()}')
 
 
 def headline(x):
