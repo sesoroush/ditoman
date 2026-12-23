@@ -549,6 +549,8 @@ def report():
                          f"repository {(repo - r) / days / 1e6:+.1f} MB a day.")
         except Exception as exc:
             lines.append(f"- Growth over {days} day(s): not measured ({type(exc).__name__}).")
+    import media_site
+    lines += media_site.report()
     if pub > SIZE_WARN_MB * 1e6:
         msg = f"The published site is {pub / 1e6:.0f} MB, over the {SIZE_WARN_MB} MB warning line (GitHub Pages limit 1 GB)."
         print(f"::warning::{msg}")

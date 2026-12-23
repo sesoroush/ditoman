@@ -438,6 +438,8 @@ def main():
             (ROOT / name).write_text(text, encoding="utf-8")
         packed, _ = fa_only.tree_of_pages()   # last step of the page builds: Persian pages carry Persian only
         print(f"Persian only: {len(packed)} pages packed")
+        media = fa_only.media_site.tree()   # and moved pictures are asked for at the media site
+        print(f"media site: {len(media)} files point there")
         STATE.parent.mkdir(parents=True, exist_ok=True)
         saved = fp
         if keep_fp:

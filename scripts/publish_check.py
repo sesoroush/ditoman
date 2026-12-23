@@ -25,6 +25,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import media_site
 from image_quality import valid as valid_image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -98,7 +99,7 @@ def posts():
 def reports_announced(files):
     """Report page -> the posts that announce it: the post links the page and shows that report's own cover
     (social/<slug>/...). A news post that only links an older report as background is not an announcement of it."""
-    stories = {e["u"] for e in json.loads((ROOT / "search-index.json").read_text(encoding="utf-8")) if e.get("k") == "story"}
+    stories = {e["u"] for e in json.loads(media_site.read(ROOT / "search-index.json")) if e.get("k") == "story"}
     seen = {}
     for p in files:
         images, links = post_parts(p)
@@ -142,7 +143,7 @@ def gate(files, allow_repeat=False):
 def report(days=7):
     now = datetime.datetime.now(datetime.timezone.utc)
     since = now - datetime.timedelta(days=days)
-    index = {e["u"]: e for e in json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))}
+    index = {e["u"]: e for e in json.loads(media_site.read(ROOT / "search-index.json"))}
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     news = (ROOT / "news-sitemap.xml").read_text(encoding="utf-8")
     home = (ROOT / "index.html").read_text(encoding="utf-8")

@@ -1,0 +1,49 @@
+name: Publish pictures
+
+# Copies the pictures that belong to this site from the public repository sesoroush/ditoman and publishes them.
+# Nothing new: nothing is published. A run that would drop a live picture stops with an error and the site stays as it is.
+on:
+  schedule:
+    - cron: "37 */2 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only for the weekly note below
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pictures from the main repository
+        id: copy
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/sesoroush/ditoman "$RUNNER_TEMP/main"
+          python3 publish.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/out"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.copy.outputs.publish == 'yes'
+        with:
+          path: ${{ runner.temp }}/out
+      - id: deployment
+        if: steps.copy.outputs.publish == 'yes'
+        uses: actions/deploy-pages@v4
+      # GitHub switches scheduled workflows off after 60 days without a commit, so a note is committed once a week.
+      - name: Weekly note
+        run: |
+          week="$(date -u +%G-W%V)"
+          [ "$(cat last-week.txt 2>/dev/null)" = "$week" ] && exit 0
+          echo "$week" > last-week.txt
+          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
+          git add last-week.txt && git commit -q -m "Still publishing, $week" && git push -q || echo "::notice::note not pushed; next run tries again"

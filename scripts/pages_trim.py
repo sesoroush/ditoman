@@ -23,6 +23,9 @@ Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
   * book jackets (manager, 23 Dec 2026): the originals in assets/books/ are read by the banner builder, not by a page.
     A jacket, or its light copy in assets/books/web/ (scripts/books/jacket_web.py), is published from the first upkeep
     run after a page, script or index names it. The lists the jacket tools keep for themselves (JACKET_LISTS) are no use.
+  * pictures served from the media site (scripts/media_site.py, 23 Dec 2026): the old address of a moved picture stays
+    published for 14 days after the last page, script, feed or list named it, whatever the rules above say, and is then
+    left out in any folder. Until it has moved, a picture outside social/, press/ and world/ is always published.
   * size guard: after writing the list, the published size is estimated from the files Jekyll will publish; above
     WARN_MB a ::warning goes to the run log and the run summary.
 
@@ -36,9 +39,14 @@ import subprocess
 import sys
 import time
 
+import media_site
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOPE = ("social", "press", "world")
 JACKETS = "assets/books"
+# one folder per story: only these are left out as a whole. In a shared folder (assets/art, img) a new file must not be
+# hidden by an old line, so its files are listed one by one
+OWN_FOLDER = ("social/", "press/", "world/", "editorial/", "photos/", "data/iran/")
 JACKET_LISTS = ("data/books/", JACKETS + "/")
 PICTURE = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".mp4", ".webm"}
 TEXT = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".svg"}
@@ -71,6 +79,8 @@ def corpus(skip=()):
                 body = json.dumps([{k: v for k, v in it.items() if k != "image"} for it in json.loads(body)])
             except Exception:
                 pass
+        for b in media_site.bases():   # asked for at the media site, not here
+            body = re.sub(re.escape(b) + r"[^\s\"'()<>,?#\\]+", " ", body)
         parts.append(body)
     return "\n".join(parts)
 
@@ -96,7 +106,7 @@ def recent_commits():
         if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
                           text=True).stdout.strip() == "true" and "--allow-shallow" not in sys.argv:
             return None
-        out = subprocess.run(["git", "log", f"--since={DAYS}.days", "--name-only", "--pretty=format:", "--", *SCOPE],
+        out = subprocess.run(["git", "log", f"--since={DAYS}.days", "--name-only", "--pretty=format:", "--", *SCOPE, *sorted({r.split("/", 1)[0] for r in media_site.state()} - set(SCOPE))],
                              cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return {line.strip() for line in out.splitlines() if line.strip()}
     except Exception:
@@ -126,12 +136,34 @@ def plan():
     if fresh is None:
         return [], 0, "no full git history: nothing left out"
     used, unused = set(), {}
+    named = media_site.names() if media_site.config()["on"] else set()
+    gone = media_site.left_out(named)
+    moved = {r for r, e in media_site.state().items() if e[2]} if media_site.config()["on"] else set()
+    for rel in moved:
+        top = rel.split("/", 1)[0]
+        if top in SCOPE:
+            continue
+        # folder by folder, so the list stays short: every other file of the folder counts as used
+        for p in (ROOT / rel).parent.glob("*"):
+            r = p.relative_to(ROOT).as_posix()
+            if p.is_file() and r not in used and r not in unused:
+                if r in gone and r not in fresh:
+                    unused[r] = p.stat().st_size
+                else:
+                    used.add(r)
+            elif p.is_dir():
+                used.add(r + "/")
     for top in SCOPE:
         for p in (ROOT / top).rglob("*"):
             if not p.is_file():
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if p.suffix.lower() not in PICTURE or rel in text or (not strict(rel) and (rel in keep or rel in fresh)):
+            if rel in moved:
+                if rel in gone and rel not in keep and rel not in fresh:
+                    unused[rel] = p.stat().st_size
+                else:
+                    used.add(rel)
+            elif p.suffix.lower() not in PICTURE or rel in text or (not strict(rel) and (rel in keep or rel in fresh)):
                 used.add(rel)
             else:
                 unused[rel] = p.stat().st_size
@@ -139,7 +171,7 @@ def plan():
     entries, covered = [], set()
     dirs = sorted({str(pathlib.PurePosixPath(r).parent) for r in unused}, key=lambda d: d.count("/"))
     for d in dirs:
-        if d in SCOPE or any(d.startswith(c + "/") for c in covered):
+        if d in SCOPE or any(d.startswith(c + "/") for c in covered) or not d.startswith(OWN_FOLDER):
             continue
         if not any(u == d or u.startswith(d + "/") for u in used):
             entries.append(d)

@@ -85,7 +85,7 @@ jobs:
         run: python3 scripts/section_index.py || echo "section index skipped"
       - name: Keep the published site under 1 GB (leave out pictures no page uses; nothing is deleted)
         if: ${{ !inputs.simulate }}
-        run: python3 scripts/pages_trim.py
+        run: python3 scripts/pages_trim.py && python3 scripts/media_site.py plan   # new pictures of the opened folders: to the media site
       - name: Audit article images across languages
         if: ${{ !inputs.simulate }}
         run: python3 scripts/audit_editorial_images.py
@@ -140,7 +140,7 @@ jobs:
           fi
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml data/seo/links-state.json
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml scripts/media-state.json data/seo/links-state.json
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop, warn and start a fresh run from the newer tree.
