@@ -2452,6 +2452,10 @@ def main():
         a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
         if a and b:
             f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
+    if HOME_ONLY:   # served in Persian only (Search upkeep does this for the other pages at its end)
+        import fa_only
+        p = ROOT / home
+        p.write_text(fa_only.apply(p.read_text(encoding="utf-8"), home), encoding="utf-8")
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 

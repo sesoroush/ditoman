@@ -22,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 import nav_v2 as NAV2  # noqa: E402
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 F.LIVE = True
 import build_articles as A  # noqa: E402
 import h1fix as H1  # noqa: E402
@@ -224,6 +225,7 @@ def fix(path, desk):
 
 
 def main():
+    fa_only.tree_of_pages(back=True)   # first step of the page builds: the bilingual source on disk (build_links.py, the last, packs it again)
     TAGMAP.update(TG.assign())
     write_skin()
     HD.theme()   # the h3 rules again for the renamed article headings (scripts/headings.py)

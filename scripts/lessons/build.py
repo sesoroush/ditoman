@@ -22,6 +22,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA = Path(__file__).resolve().parent / "data"
 FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
@@ -274,7 +277,7 @@ def load(path):
 
 
 def main():
-    shell = (ROOT / "lesson11.html").read_text(encoding="utf-8")
+    shell = fa_only.restore((ROOT / "lesson11.html").read_text(encoding="utf-8"))
     a, b = shell.index("<main>"), shell.index("</main>") + len("</main>\n")
     head, tail = shell[:a], shell[b:]
     lessons = sorted((load(p) for p in DATA.glob("lesson*.py")), key=lambda L: L["number"])

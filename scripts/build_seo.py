@@ -499,6 +499,70 @@ def cap_title(text, name):
     return text[: m.start(1)] + html.escape(t, quote=False) + text[m.end(1):]
 
 
+# structured data of the Persian pages in Persian (23 Dec 2026): the site's own words, not names of works or people
+LD_FA = {
+    ORG["description"]: "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    SITE["description"]: "ایران می‌سازد و ما مستند می‌کنیم: گزارش‌های صنعت و فناوری، تاریخچه‌ی قیمت‌ها، راستی‌آزمایی و درس‌های رایگان پول و کریپتو.",
+}
+CRUMB_FA = {"Ditoman": "دیتومان", "Learn": "آموزش", "Books": "کتابخانه", "Companies": "شرکت‌ها", "Arts and culture": "هنر، فرهنگ و میراث",
+            "Artists": "هنرمندان", "Artworks": "آثار هنری", "Museums": "موزه‌ها"}
+
+
+ART_FIELDS = ("dateCreated", "artMedium", "description", "address", "addressLocality", "jobTitle", "nationality")
+
+
+def _art_words():
+    """English -> Persian of the arts records (date, material, one-line description, place), from the records themselves."""
+    words = {}
+
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("en"), str) and isinstance(x.get("fa"), str):
+                words.setdefault(x["en"], x["fa"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for f in [ROOT / "data" / "art-culture" / "taxonomy.json", *sorted(p for k in ("artists", "artworks", "museums") for p in (ROOT / "data" / k).glob("*.json"))]:
+        if f.exists():
+            walk(json.loads(f.read_text(encoding="utf-8")))
+    return words
+
+
+ART_WORDS = _art_words()
+
+
+def persian_ld(x):
+    """A copy of the structured data with the site's own English words in Persian (Persian pages only)."""
+    if isinstance(x, list):
+        return [persian_ld(v) for v in x]
+    if not isinstance(x, dict):
+        return x
+    out = {k: persian_ld(v) for k, v in x.items()}
+    for k in ART_FIELDS if str(x.get("@id", "")).endswith("#entity") or x.get("@type") == "PostalAddress" else ():
+        if isinstance(out.get(k), str):
+            out[k] = ART_WORDS.get(out[k], out[k])
+        elif isinstance(out.get(k), list):
+            out[k] = [ART_WORDS.get(v, v) if isinstance(v, str) else v for v in out[k]]
+    if out.get("description") in LD_FA:
+        out["description"] = LD_FA[out["description"]]
+    if out.get("@type") == "ListItem" and out.get("name") in CRUMB_FA:
+        out["name"] = CRUMB_FA[out["name"]]
+    return out
+
+
+def persian_bio(text):
+    """The editors' pages: the profile text in the page's structured data (scripts/build_authors.py writes the English one)."""
+    try:
+        people = json.loads((ROOT / "data" / "authors.json").read_text(encoding="utf-8"))["people"].values()
+    except (FileNotFoundError, ValueError, KeyError):
+        return text
+    for p in people:
+        text = text.replace('"description": ' + json.dumps(p["bio_en"], ensure_ascii=False), '"description": ' + json.dumps(p["bio_fa"], ensure_ascii=False))
+    return text
+
+
 def process(path):
     name = path.name
     original = path.read_text(encoding="utf-8")
@@ -560,6 +624,10 @@ def process(path):
         # the body text font starts with the page instead of after fonts.css: less text jump on slow mobile networks
         tags.append('<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />')
     data = {"@context": "https://schema.org", "@graph": graph_for(name, title, desc, image, bare)}
+    if lang == "fa":
+        data = persian_ld(data)
+        if name.startswith("author-"):
+            bare = persian_bio(bare)
     payload = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     tags.append(f'<script type="application/ld+json">\n{payload}\n</script>')
     if "googletagmanager.com/gtag/js" not in bare:
