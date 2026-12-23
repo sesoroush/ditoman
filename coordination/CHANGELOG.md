@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-23 · Consumer markets · Superfakes in Iran and Europe
+- Bilingual article on identifying counterfeit goods, the European resale market and the value of an Iranian maker’s name. Includes a credited US public-domain archive photograph and the story listing.
+- Content only. No changes to templates, workflows or social publishing.
+
 ### 2026-12-23 · Lights On · Recovering water from cooling tower fog
 - گزارش دوزبانهٔ سامانهٔ بازیابی مه بنیان انرژی آبان با منبع نمایشگاه فرّ ایران، محاسبهٔ دورهٔ بازگشت و بررسی چهار شرکت بورسی.
 - Article, credited archive photograph, public reading PDF and listings only. No Telegram dispatch or automation changes.
