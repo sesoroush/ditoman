@@ -5,7 +5,9 @@ base market) with last closing price, shares, market value, sector, ISIN; and fo
 instrument card (sector name, English short name) fetched one by one.
 Market value in billion toman = last closing price (rial) / 10 * shares / 1e9.
 """
-import json, pathlib, urllib.request, time, concurrent.futures as cf
+import json, pathlib, sys, urllib.request, time, concurrent.futures as cf
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from common import guard, session_date as _session_date  # noqa: E402
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "iran" / "tse"
 OUT.mkdir(parents=True, exist_ok=True)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
@@ -47,6 +49,11 @@ for market, types in ((0, range(1, 10)), (0, range(1, 17)), (1, range(1, 17)), (
         if r["insCode"] not in seen:
             seen.add(r["insCode"]); rows.append(r)
 print("union rows", len(rows))
+# An empty or partial fetch (TSETMC timing out) must never replace the files the site is built from (PLAN-2027-Q1).
+_ok, _why = guard(rows, OUT / "marketwatch.json")
+print("guard:", _why)
+if not _ok:
+    sys.exit(2)
 (OUT / "marketwatch.json").write_bytes(json.dumps({"marketwatch": rows}, ensure_ascii=False).encode())
 best = {}
 for r in rows:
@@ -96,22 +103,7 @@ print("companies", len(ranked))
 # TSETMC's market overview. If TSETMC does not give it, session_date stays null and the page says the date is not
 # in the data: no date is ever guessed from the clock.
 def session_date():
-    for url in ("https://cdn.tsetmc.com/api/MarketData/GetMarketOverview/1", "https://cdn.tsetmc.com/api/MarketData/GetMarketOverview/2"):
-        try:
-            ov = json.loads(get(url, tries=2, timeout=30)).get("marketOverview") or {}
-        except Exception as e:  # noqa
-            print("overview fail", url[-1], str(e)[:80])
-            continue
-        for key in ("marketActivityDEven", "lastDataDEven"):
-            v = str(ov.get(key) or "")
-            if len(v) == 8 and v.isdigit() and v.startswith("20"):
-                return f"{v[:4]}-{v[4:6]}-{v[6:]}", f"TSETMC GetMarketOverview/{url[-1]} {key}"
-        print("overview keys", sorted(ov)[:30])
-    days = sorted({str(r.get("dEven")) for r in rows if str(r.get("dEven") or "").isdigit() and len(str(r.get("dEven"))) == 8})
-    if days:
-        v = days[-1]
-        return f"{v[:4]}-{v[4:6]}-{v[6:]}", "TSETMC market watch dEven"
-    return None, None
+    return _session_date(lambda url: json.loads(get(url, tries=2, timeout=30)), rows)
 
 
 if rows:

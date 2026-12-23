@@ -83,10 +83,10 @@ jobs:
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bourse.yml/dispatches" -f ref="$GITHUB_REF_NAME" \
             -f "inputs[skip_telegram]=$SKIP" -f "inputs[theme]=$THEME" -f "inputs[attempt]=$((ATTEMPT + 1))"
       - name: Install renderer
-        if: steps.fetch.outputs.code == '0'
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'   # a skipped fetch gives null, and null == '0' is true here
         run: pip install playwright && playwright install --with-deps chromium
       - name: Build card
-        if: steps.fetch.outputs.code == '0'
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'
         env: { BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
         run: python3 scripts/bourse/build.py --date "${{ steps.gate.outputs.day }}"
       - name: Post to Telegram
@@ -102,7 +102,7 @@ jobs:
           jq -n --arg d "${{ steps.gate.outputs.day }}" --argjson id "$(echo "$R" | jq .result.message_id)" --arg at "$(date -u +%FT%TZ)" \
             '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
       - name: Save card
-        if: steps.fetch.outputs.code == '0'
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
           git add -f -A market/bourse/latest.png market/bourse/caption.txt
