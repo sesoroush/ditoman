@@ -5,7 +5,7 @@ PDFs (pdf/*.pdf): only the pictures inside are compressed again, to about 150 dp
 fonts, links, bookmarks and page count stay as they were. Every page is rendered before and after and compared; the
 original stays when anything differs, or when the whole file would shrink by less than 15%.
 
-Pictures (published .webp and .jpg above 300 KB): same format and pixel size, at the lowest quality step whose
+Pictures (published .webp and .jpg above 200 KB): same format and pixel size, at the lowest quality step whose
 difference stays under the visibility limit (SSIM, whole picture and worst part). When the lossless .png original of
 the same picture is in the repository, the new copy is made from it. The old file stays when the saving is under 15%.
 
@@ -44,7 +44,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / "scripts" / "media-slim.json"
 MIN_SAVING = 0.15
 SETTLE_DAYS = 2
-PIC_BYTES = 300_000
+PIC_BYTES = 200_000
 LOSSLESS_SAVING = 0.02
 PIC_STEPS = (72, 76, 80, 84, 88)
 PIC_MEAN, PIC_LOW = 0.975, 0.90      # whole picture; the worst 1% of its 8x8 areas
@@ -135,7 +135,7 @@ def lighter(im, fmt, info, limit):
 
 
 def fit(path, im):
-    """For the picture builders, right after im was saved to path: above 300 KB, save it again as light as it can be
+    """For the picture builders, right after im was saved to path: above 200 KB, save it again as light as it can be
     without a visible difference. im is the picture in memory, so nothing is compressed twice. Never stops a builder."""
     path = pathlib.Path(path)
     if path.stat().st_size <= PIC_BYTES:
@@ -151,7 +151,7 @@ def fit(path, im):
         if path.stat().st_size > PIC_BYTES:
             print(f"note: {path.name} stays {path.stat().st_size // 1000} KB; less would show")
     except ImportError as exc:
-        print(f"note: {path.name} is above 300 KB and was not made lighter ({exc.name} is missing); the nightly run will do it")
+        print(f"note: {path.name} is above 200 KB and was not made lighter ({exc.name} is missing); the nightly run will do it")
 
 
 def original(rel, im):
