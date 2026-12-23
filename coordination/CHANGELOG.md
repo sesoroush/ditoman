@@ -29,6 +29,10 @@
 - خطای شناخته‌شده: ۱۸ یافته‌ی قدیمی `search` در صفحه‌ی اول شش زبان دیگر، با تأیید مدیر پذیرفته و در فهرست انتظار `PLAN-2027-Q1.md` ثبت شد.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)
 
+### 2026-12-23 · Economy & Markets · The economics of Iranian cinemas (SAMFA box-office data, fact check)
+- گزارش دوزبانه و راستی‌آزمایی اقتصاد سینمای ایران (آمار سمفا در نیمهٔ نخست ۱۴۰۳ تا ۱۴۰۵، پاییز ۱۴۰۵، درآمد هر سانس، حساب بلیت خانواده، مقایسهٔ سرانه با ترکیه و فرانسه)، با عکس ویکی‌مدیا کامنز (GTVM92، CC BY-SA 4.0)، PDF و کارت فهرست. پیوند از دو گزارش مرتبط (شب یلدا، اقتصاد شبانه) و واژه‌های پیوند خودکار در data/links.json. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, photo, PDF, listings, two read-more links, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-23 · Mining & industry · Iran, the world's largest strontium producer (celestine, Semnan)
 - گزارش مرجع دوزبانه استرانسیوم و سلستین (۱۱ بخش، پرسش‌های پرتکرار، تاریخچه تولید از نشریه‌های USGS، محاسبه ارزش افزوده)، با سه پرونده شرکت تازه (اباسکو، یگانه کانی سمنان، آرسس)، عکس مرتبط ویکی‌مدیا کامنز (Ivar Leidus، CC BY-SA 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only (article, three company records, photos, PDF, listings). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
