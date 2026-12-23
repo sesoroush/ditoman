@@ -30,11 +30,12 @@ def update(page, snapshot):
         value = record.get("value_toman")
         if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
             continue
-        combined = record.get("n", 0) > 1   # the median of several sources (scripts/prices_sources.py), read at fetched_utc
+        combined = bool(record.get("sources"))   # several sources were asked (scripts/prices_sources.py), read at fetched_utc
+        used = [s["name"] for s in record.get("sources") or [] if s["used"]]
         if not combined and record.get("source") != "TGJU " + code:
             continue
         try:
-            stamp = datetime.fromisoformat(record["quoted_at"]) if record.get("quoted_at") else received
+            stamp = datetime.fromisoformat(record["quoted_at"]) if record.get("quoted_at") and not combined else received
         except (TypeError, ValueError):
             continue
         if stamp.tzinfo is None or stamp > received + timedelta(minutes=5):
@@ -52,13 +53,14 @@ def update(page, snapshot):
         local = stamp.astimezone(TEHRAN)
         year, month, day = g2j(local.year, local.month, local.day)
         date = f"{day} {MONTHS[month - 1]} {year}، ساعت {local:%H:%M}".translate(DIGITS)
-        label = "زمان اعلام نرخ" if record.get("quoted_at") else "زمان ثبت دیتومان"
+        label = "زمان اعلام نرخ" if record.get("quoted_at") and not combined else "زمان ثبت دیتومان"
         amount = f"{value:,.0f}".translate(DIGITS)
-        others = "، ".join(FA_NAMES.get(s["name"], s["name"]) for s in record.get("sources") or [] if s["used"] and s["name"] != "TGJU")
+        tgju = f'<a href="https://www.tgju.org/profile/{code}">شبکه اطلاع‌رسانی طلا و ارز</a>'
+        names = "، ".join(tgju if n == "TGJU" else FA_NAMES.get(n, n) for n in sorted(used, key=lambda n: n != "TGJU")) or tgju
         row = (f'<div><dt><a href="#{chart}">{title}</a></dt>'
                f'<dd><strong>{amount} تومان</strong><small>{label} به وقت تهران '
                f'<time datetime="{local.isoformat()}">{date}</time> · '
-               f'<a href="https://www.tgju.org/profile/{code}">شبکه اطلاع‌رسانی طلا و ارز</a>{"، " + others if combined else ""}'
+               f'{names}'
                '</small></dd></div>')
         page = page[:slot.start(2)] + row + page[slot.end(2):]
     return page
