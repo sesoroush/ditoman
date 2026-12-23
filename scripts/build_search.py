@@ -182,9 +182,8 @@ def build_local_indexes(entries):
             path = ROOT / (filename[:-5] + "." + lang + ".html")
             if not path.is_file():
                 continue
+            # "noindex" is for Google only. Left out here, a reader's own language had one result: the home page they were on (23 Dec 2026)
             src = fa_only.restore(path.read_text(encoding="utf-8"))
-            if "noindex" in meta(src, "robots").lower():
-                continue
             title = re.search(r"<title>(.*?)</title>", src, re.S)
             main = re.search(r"<main\b[^>]*>.*?</main>", src, re.S)
             body = Text()

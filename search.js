@@ -93,8 +93,15 @@
       if (e.k === "story" || e.k === "report" || e.k === "lesson") score += 1;
       out.push({ e: e, s: score, toks: toks });
     }
-    out.sort(function (a, b) { return b.s - a.s; });
+    // The page the reader is on goes last: as the first result it led nowhere (home pages of six languages, 23 Dec 2026).
+    var here = pageKey(location.href);
+    out.forEach(function (r) { r.own = pageKey(resultUrl(r.e.u)) === here ? 1 : 0; });
+    out.sort(function (a, b) { return a.own - b.own || b.s - a.s; });
     return out.slice(0, 30);
+  }
+
+  function pageKey(u) {
+    return new URL(u, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
   }
 
   function esc(s) {

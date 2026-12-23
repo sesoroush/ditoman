@@ -64,7 +64,8 @@ def demote(s, keep):
 
 def promote(s):
     """<div data-h1 ...>...</div><!--/h1--> back to <h1 ...>...</h1>."""
-    return re.sub(r"<div data-h1([^>]*)>(.*?)</div><!--/h1-->", r"<h1\1>\2</h1>", s, flags=re.S)
+    # data-h1 may stand after another attribute (<div lang="en" data-h1>, written by hand in a report, 22 Dec 2026)
+    return re.sub(r"<div(?=[^>]*\sdata-h1[\s>])([^>]*?)\sdata-h1([^>]*)>(.*?)</div><!--/h1-->", r"<h1\1\2>\3</h1>", s, flags=re.S)
 
 
 def promote_hero(s):

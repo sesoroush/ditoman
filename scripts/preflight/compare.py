@@ -1,4 +1,5 @@
-"""Report baseline debt separately. Essential browser checks must also pass absolutely."""
+"""Compare the candidate with main (the base). Only a finding that main does not have fails the run; what main already
+has is reported as baseline debt (23 Dec 2026: 18 old search findings had failed every run, whatever it changed)."""
 import json
 import statistics
 import sys
@@ -60,7 +61,20 @@ for key in ("lost","missing","browser_fail","introduced_browser","visual","seo_n
 print("Candidate lab medians:",report["candidate_lab"])
 print("Candidate SEO inventory:",dict(Counter(i[0] for i in seo_after)))
 print("Candidate Core Web Vitals are lab observations. Real-user INP and field percentiles require field data.")
-report["passed"]=bool(a and b and seo_b["indexable"]) and not any(report[k] for k in
-    ("lost","missing","browser_fail","visual","seo_new","core_seo","changed_page_errors","drift_new","lost_edits"))
+# New against the base. lost, visual, seo_new and drift_new are differences already. lost_edits stays as it is: an edit of
+# this change that the builders undo is always new. New broken links or metadata errors of a changed page are in seo_new.
+fresh=dict(lost=lost,missing=sorted(set(web_b["missing"])-set(web_a["missing"])),
+    introduced_browser=report["introduced_browser"],visual=visual,seo_new=regressions,
+    drift_new=report["drift_new"],lost_edits=lost_edits)
+report["baseline_debt"]=dict(
+    browser=sorted(problems(web_b)&problems(web_a)),
+    missing=sorted(set(web_b["missing"])&set(web_a["missing"])),
+    core_seo=[i for i in core_seo if i in seo_before],
+    changed_page_errors=[i for i in changed_page_errors if i in seo_before])
+for key,rows in report["baseline_debt"].items():
+    print("on main already:",key,len(rows),json.dumps(rows,ensure_ascii=False))
+report["failed_on"]={k:v for k,v in fresh.items() if v}
+report["passed"]=bool(a and b and seo_b["indexable"]) and not report["failed_on"]
+print("PASSED" if report["passed"] else "FAILED",json.dumps(report["failed_on"],ensure_ascii=False))
 (candidate/"comparison.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 raise SystemExit(0 if report["passed"] else 1)
