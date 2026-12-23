@@ -157,13 +157,12 @@ Soroush asked for the library to keep growing by itself and for two posts a day.
 |---|---|---|
 | 07:40 → 08:03 | Ditoman book of the day | posts one prepared book (slot "am"): a hopeful, planning, work or production book from data/books/morning.json, a good start to the morning (`pick.py post am`) |
 | 12:47 | Ditoman books: find 10 new books | adds 10 new best-selling / most-read books in our fields, with reviewed jackets |
-| 14:17, 17:17, 01:17, 04:17 | Ditoman books: prepare summaries | each run claims up to 3 books and publishes their summaries (site only), but never more than 5 new summaries a Tehran day: once 5 are prepared (or 5 minus the open claims), the run makes none |
+| 01:17, 04:17, 07:17, 10:17, 13:17, 16:17, 19:17, 22:17 | Ditoman books: prepare summaries | each run first reviews any waiting jacket candidates, then claims up to 5 books and publishes their summaries (site only). No daily cap on the site since 23 Dec 2026 |
 | 21:40 → 22:03 | Ditoman book of the day | posts one prepared book (slot "pm") |
 
-- Daily cap (manager's decision, 17 Dec 2026): at most 5 new summaries on the site per Tehran day; Telegram stays at two book posts a day (am and pm).
-  Before claiming, a run computes how many it may still take:
-  `python3 -c "import sys;sys.path.insert(0,'scripts/books');from common import STATE,load,tehran_today,fresh_claims;s=load(STATE,{});t=tehran_today().isoformat();d=sum(1 for v in s.values() if v.get('prepared')==t);c=sum(1 for k in fresh_claims() if not s.get(k,{}).get('prepared'));print(max(0,min(3,5-d-c)))"`
-  and runs `sync.py claim <that number>` only if it is above 0.
+- No daily cap on the site (manager's decision, 23 Dec 2026; it replaces the cap of 5 a day set on 17 Dec 2026): every book in the
+  library is to get its summary as fast as the work can be done well. A run takes up to 5 books with `sync.py claim 5`.
+  Telegram is unchanged: two book posts a day (am and pm).
 - `pick.py slot` says which slot it is and whether that slot's book already went out today.
 - `pick.py post` never repeats the field of the previous post, and gives the turn to the field that has waited longest,
   so consecutive posts (every 12 hours) always come from different fields.
@@ -190,3 +189,12 @@ future, mixed into the daily additions (not added in one block). Two fields were
 محیط زیست») and clean-energy («انرژی‌های نو، سبز و آینده»). Each daily run of the finder includes four books for each of
 these two fields until each has 50; the overall target is now 600 books. The book of the day already never repeats the
 field of the previous post, so these books come up in turn with the others.
+
+## Target: 1,000 books, recent titles (from 23 Dec 2026)
+
+Soroush asked for the library to reach 1,000 books and for every one of them to have its summary on the site.
+The books already in the catalog stay (nothing is removed, no address changes). Every book added from now on must be
+recent: published in the last five years where possible (2022 or later), never more than ten years old (2017 or later),
+and relevant, current and useful in its field. Pick from sources that can be checked (prize long- and shortlists,
+publishers' pages, serious best-of-the-year lists) and write the source in "why". A book added without an ISBN gets
+`"lookup": true` in `data/books/jacket-candidates.json`, so the jacket workflow searches by title and author.
