@@ -8,8 +8,10 @@ same moment and puts the MEDIAN of the sources that are left after the checks in
      09:00 and 20:00 Tehran while another source has;
   3. a reading over 20% away from both the last published price and another source is a misread page: left out;
   4. sources further apart than the item's limit: with three or more the farthest from the median is left out; with two
-     the median stays and the label says "disagree".
-Nothing is guessed: with no source left the item is missing, and fetch_prices.py keeps its last known value and date.
+     left, no mean is made of them: the old main source (TGJU for the Iran items, Yahoo for the world items) is
+     published alone, with the label "disagree" and a warning; if it is not one of the two, nothing is published;
+  5. one source alone, over 20% away from the last published price, is not published (manager, 23 Dec 2026).
+Nothing is guessed: with no price to publish the item is missing, and fetch_prices.py keeps its last known value and date.
 
 Fields added to an item (old readers ignore them): sources, n, spread (percent), label ("", "single", "disagree"),
 single (the value the old one-source method gives at this moment).
@@ -267,6 +269,15 @@ def combine(got, previous, now):
             continue
         vals = [r["value"] for r in left.values()]
         sp = spread(vals)
+        disagree = sp > limit   # only two can still be this far apart: choose() leaves one out while there are more
+        if disagree:
+            main = "tgju" if sec == "iran" else "yahoo"
+            if main not in left:
+                continue
+            out.update({n: "disagrees with the main source" for n in left if n != main})
+            left, vals = {main: left[main]}, [left[main]["value"]]
+        if len(left) == 1 and before and abs(vals[0] / before - 1) * 100 > MISREAD:
+            continue
         rows = []
         for name, r in readings.items():
             row = {"name": NAMES[name], "value": r["value"], "read": now.isoformat(timespec="seconds"), "since": r["since"].isoformat(timespec="seconds"), "used": name in left}
@@ -281,7 +292,7 @@ def combine(got, previous, now):
                 rows.append({**s, "used": False, "why": "no answer"})
         times = [r["at"] for r in left.values() if r["at"]]
         res[item] = {"value": round(statistics.median(vals), dec) if dec else float(round(statistics.median(vals))), "n": len(left), "spread": round(sp, 2),
-                     "label": "single" if len(left) == 1 else "disagree" if sp > limit else "", "names": [NAMES[n] for n in left],
+                     "label": "disagree" if disagree else "single" if len(left) == 1 else "", "names": [NAMES[n] for n in left],
                      "answered": set(readings) - {n for n, w in out.items() if w in ("stale", "misread")}, "time": max(times) if times else None, "sources": rows}
     return res
 
@@ -291,7 +302,15 @@ def apply(result, tgju, previous, now):
     for name, e in errors.items():
         result["errors"][f"source_{name}"] = e
     lines = ["| item | one source (old) | combined (new) | difference | sources used | spread | note |", "|---|---|---|---|---|---|---|"]
-    for item, c in combine(got, previous, now).items():
+    combined = combine(got, previous, now)
+    for item, (sec, key, *_) in ITEMS.items():   # answered, but no price that may be published: the item stays missing
+        if item not in combined and any(item in vals for vals in got.values()):
+            seen = ", ".join(f"{NAMES[n]} {vals[item][0]:g}" for n, vals in got.items() if item in vals)
+            result[sec].pop(key, None)
+            result["errors"][f"withheld_{key}"] = seen
+            lines.append(f"| {sec}.{key} | {seen} | — | — | — | — | not published, last known price kept |")
+            print(f"::warning title=Price not published::{sec}.{key}: {seen}", file=sys.stderr)
+    for item, c in combined.items():
         sec, key, code, limit, _ = ITEMS[item]
         e = result[sec].get(key) or {}
         field = "value_toman" if sec == "iran" else "value"

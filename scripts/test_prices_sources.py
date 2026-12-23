@@ -59,7 +59,45 @@ class Combine(unittest.TestCase):
         c = self.one("usd", {"tgju": 289500, "alanchand": 28950}, prev("usd", 290000, []))
         self.assertEqual((c["names"], c["label"]), (["TGJU"], "single"))
         c = self.one("usd", {"tgju": 289500, "alanchand": 299500}, prev("usd", 290000, []))
-        self.assertEqual((c["value"], c["label"]), (294500, "disagree"))
+        self.assertEqual((c["value"], c["label"]), (289500, "disagree"))
+
+    def test_one_source_far_from_the_last_price_is_not_published(self):
+        p = prev("usd", 290000, [])
+        self.assertIsNone(self.one("usd", {"alanchand": 28950}, p))
+        self.assertIsNone(self.one("usd", {"tgju": 28950}, p))
+        self.assertIsNone(self.one("btc", {"kraken": 4708.0}, prev("btc", 47088.0, [])))
+        self.assertEqual(self.one("usd", {"alanchand": 340000}, p)["label"], "single")      # 17%: published
+        self.assertEqual(self.one("usd", {"alanchand": 28950})["value"], 28950)             # nothing published before
+        kept = {"last_known": prev("usd", 290000, [])}                                      # missing last time too
+        self.assertIsNone(self.one("usd", {"alanchand": 28950}, kept))
+
+    def test_two_far_apart_give_the_main_source(self):
+        c = self.one("usd", {"alanchand": 299500, "tgju": 289500}, prev("usd", 290000, []))
+        self.assertEqual((c["value"], c["n"], c["names"], c["label"]), (289500, 1, ["TGJU"], "disagree"))
+        self.assertEqual([(s["name"], s["used"]) for s in c["sources"]], [("AlanChand", False), ("TGJU", True)])
+        self.assertGreater(c["spread"], 1.7)
+        c = self.one("brent", {"yahoo": 90.0, "tgju": 95.0}, prev("brent", 91.0, []))
+        self.assertEqual((c["value"], c["names"], c["label"]), (90.0, ["Yahoo Finance"], "disagree"))
+        self.assertIsNone(self.one("btc", {"kraken": 47000.0, "coinbase": 49000.0}, prev("btc", 47088.0, [])))   # no main source
+        self.assertIsNone(self.one("usd", {"tgju": 28950, "alanchand": 150000}, prev("usd", 290000, [])))        # main one misread
+
+    def apply(self, readings, value):
+        """apply() on a whole snapshot, with the readers replaced: what ends up in the usd entry of latest.json."""
+        result = {"iran": {"usd": {"value_toman": value, "source": "TGJU price_dollar_rl", "chg": 0.1}} if value else {}, "global": {}, "errors": {}}
+        real, P.read_all = P.read_all, lambda r, t: ({n: {"usd": (v, None)} for n, v in readings.items()}, {})
+        try:
+            P.apply(result, {}, prev("usd", 290000, []), NOON)
+        finally:
+            P.read_all = real
+        return result
+
+    def test_apply(self):
+        for readings, value in (({"alanchand": 28950}, None), ({"tgju": 28950}, 28950)):   # the raw reading does not slip through
+            r = self.apply(readings, value)
+            self.assertNotIn("usd", r["iran"])
+            self.assertIn("withheld_usd", r["errors"])
+        e = self.apply({"tgju": 289500, "alanchand": 299500}, 289500)["iran"]["usd"]
+        self.assertEqual((e["value_toman"], e["label"], e["source"], e["chg"]), (289500, "disagree", "TGJU price_dollar_rl", 0.1))
 
 
 if __name__ == "__main__":
