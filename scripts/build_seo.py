@@ -6,6 +6,7 @@ Tags already written by hand stay as they are. Running it twice changes nothing.
 It also rewrites sitemap.xml from the pages that exist, dated by their last human edit.
 """
 import datetime, html, json, pathlib, re, subprocess, sys
+from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ditoman.com/"
@@ -13,7 +14,7 @@ START, END = "<!-- seo:start -->", "<!-- seo:end -->"
 # Google Analytics 4, property ditoman.com (account Ditoman), added 2 Dec 2026. Loads async, never blocks the page.
 GA_ID = "G-WD13ZZBQL6"
 SKIP = {"404.html"}
-ARTICLES = {"book-founders-at-work.html", "book-running-lean.html", "book-crossing-the-chasm.html", "book-blitzscaling.html", "book-traction.html", "book-the-mom-test.html", "book-the-good-life.html", "book-outlive.html", "book-super-agers.html", "book-the-blue-zones.html", "book-being-mortal.html", "book-exercised.html", "book-losing-the-signal.html", "book-transforming-nokia.html", "book-reentry.html", "book-the-one-device.html", "book-the-idea-factory.html", "book-tubes.html", "book-the-master-switch.html", "book-satellite-communications.html", "book-fundamentals-of-wireless-communication.html", "book-5g-nr.html", "book-why-we-sleep.html", "book-a-culture-of-growth.html", "book-mindset.html", "book-enlightenment-now.html", "book-lost-enlightenment.html", "book-the-startup-owners-manual.html", "book-the-hard-thing-about-hard-things.html", "book-the-family-firm.html", "book-daring-greatly.html", "book-becoming.html", "book-hidden-figures.html", "book-chinas-economy.html", "book-india-unbound.html", "book-the-elephant-and-the-dragon.html", "book-i-am-malala.html", "book-educated.html", "book-half-the-sky.html", "book-the-opposite-of-spoiled.html", "book-cribsheet.html", "book-expecting-better.html", "book-fair-play.html", "book-the-price-of-motherhood.html", "book-a-treatise-on-the-family.html", "book-a-room-of-ones-own.html", "book-the-confidence-code.html", "book-drop-the-ball.html", "book-the-feminine-mystique.html", "book-who-cooked-adam-smiths-dinner.html", "book-if-women-counted.html", "book-women-dont-ask.html", "book-unfinished-business.html", "book-the-second-shift.html", "book-career-and-family.html", "book-lean-in.html", "book-invisible-women.html", "book-the-indian-ocean-in-world-history.html", "book-the-persian-gulf-in-history.html", "book-built.html", "book-filterworld.html", "book-the-power-of-creative-destruction.html", "book-the-world-without-us.html", "book-the-price-of-inequality.html", "book-portfolios-of-the-poor.html", "book-scarcity.html", "book-clean-architecture.html", "book-fault-lines.html", "book-atomic-awakening.html", "book-our-renewable-future.html", "book-the-war-below.html", "book-energy-transitions.html", "book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow.html", "book-climate-capitalism.html", "book-the-price-is-wrong.html", "book-refactoring.html", "book-the-star-builders.html", "book-the-little-book-of-common-sense-investing.html", "book-same-as-ever.html", "book-good-economics-for-hard-times.html", "book-a-life-on-our-planet.html", "book-clean-disruption-of-energy-and-transportation.html", "book-the-powerhouse.html", "book-build.html", "book-drawdown.html", "book-a-bright-future.html", "book-the-great-escape.html", "book-existentialism-is-a-humanism.html", "book-discourse-on-the-method.html", "book-the-enchiridion.html", "book-the-big-fix.html", "book-the-prize.html", "book-the-scout-mindset.html", "book-dont-make-me-think.html", "book-build-a-large-language-model-from-scratch.html", "book-the-culture-map.html", "book-electrify.html", "book-the-grid.html", "book-water-4-0.html", "book-water-always-wins.html", "book-the-water-paradox.html", "book-water-a-biography.html", "ai-neuralese-human-oversight.html", "farre-iran-2026-technology-industry.html", "defence-security-resilience-bank-dsrb.html", "rent-the-sun.html", "bank-cyber-attacks.html", "paraguay-ueno.html", "quantum-race.html", "ai-cyber-disaster.html", "russia-crypto-retail.html", "negative-electricity-prices.html", "deepfake-ceo.html", "who-owns-the-news.html", "book-money.html", "book-read-write-own.html", "book-speed-scale.html", "book-python-crash-course.html", "book-sustainable-energy-without-the-hot-air.html", "book-clean-code.html", "book-the-world-for-sale.html", "book-how-music-got-free.html", "book-mission-economy.html", "book-the-rare-metals-war.html", "book-the-pragmatic-programmer.html", "book-energy-and-civilization.html", "bitcoin-50k-trust-or-new-era.html", "xdrive-personalized-cancer-treatment.html", "book-napoleons-buttons.html", "book-crude-volatility.html", "book-taming-the-sun.html", "book-the-bottom-billion.html", "book-ai-engineering.html", "book-cadillac-desert.html", "eco-summit-tehran-regional-trade.html", "information-overload-uncertainty-tolerance.html", "medicine-beyond-earth-iss-research.html", "satoshi-era-bitcoin-awakens.html", "book-code.html", "book-superforecasting.html", "book-not-the-end-of-the-world.html", "book-the-big-thirst.html", "book-the-elements-of-power.html", "book-naked-statistics.html", "world-crosses-2c-iran-water.html", "book-shoe-dog.html", "book-the-song-machine.html", "book-grokking-algorithms.html", "iran-crypto-sanctions-pressure.html", "book-volt-rush.html", "book-computer-networking.html", "book-the-quest.html", "bitcoin-quantum-computing-threat.html", "sharif-heatbox-gas-stations.html", "book-the-art-of-statistics.html", "book-how-not-to-be-wrong.html", "book-the-data-detective.html", "book-the-12-million-stuffed-shark.html", "book-the-creative-act.html", "book-the-signal-and-the-noise.html", "fusion-l-h-transition-solved.html", "universities-in-the-age-of-ai.html", "water-from-desert-air-iran.html", "book-trillions.html", "book-the-rise-of-the-creative-class.html", "book-weapons-of-math-destruction.html", "book-material-world.html", "book-cobalt-red.html", "book-mine.html", "calculating-empires-technology-power.html", "book-the-age-of-surveillance-capitalism.html", "book-atlas-of-ai.html", "warren-buffett-value-of-patience.html", "book-virtual-competition.html", "book-rules-for-a-flat-world.html", "book-the-black-box-society.html", "book-tomorrow-s-lawyers.html", "book-blockchain-and-the-law.html", "book-the-brussels-effect.html", "book-radical-markets.html", "book-the-curse-of-bigness.html", "book-the-code-of-capital.html", "saxo-outrageous-predictions-2027.html", "ford-cologne-end-of-car-production.html", "book-freakonomics.html", "book-the-great-hanoi-rat-hunt.html", "book-der-kobra-effekt.html", "south-korea-trillion-dollar-exports.html", "japan-economy-2027-outlook.html", "ai-drug-design-tencent-nature.html", "iran-natural-white-hydrogen-fuel-of-the-future.html", "uk-housing-affordability-25-year-low.html", "forbes-30-under-30-hall-of-shame.html", "spain-election-2026-economy-immigration-iran.html", "cobra-effect-when-solutions-become-the-problem.html", "china-factory-slowdown-iran-prices.html", "tesla-emag-german-engineering-robots.html", "internet-down-digital-resilience.html", "book-the-fourth-industrial-revolution.html", "book-blockchain-revolution.html", "book-the-ai-book.html", "book-the-entrepreneurial-state.html", "book-macroeconomics-a-european-perspective.html", "book-the-concepts-and-practice-of-mathematical-finance.html", "book-capitalism-and-freedom.html", "book-open-veins-of-latin-america.html", "book-the-great-demographic-reversal.html", "book-from-third-world-to-first.html", "book-defi-and-the-future-of-finance.html", "book-principles-for-dealing-with-the-changing-world-order.html", "book-the-great-leveler.html", "book-the-lean-startup.html", "book-the-third-pillar.html", "book-chip-war.html", "book-microeconomics.html", "book-globalization-and-its-discontents.html", "book-the-cryptopians.html", "book-the-chinese-economy-adaptation-and-growth.html", "book-cryptoassets.html", "book-the-toyota-way.html", "book-small-is-beautiful.html", "book-the-regtech-book.html", "book-the-third-revolution.html", "book-antifragile.html", "book-kicking-away-the-ladder.html", "book-competitive-advantage.html", "book-macroeconomics.html", "book-the-world-is-flat.html", "book-options-futures-and-other-derivatives.html", "book-frontiers-of-digital-finance.html", "book-the-globalization-paradox.html", "book-the-box.html", "book-the-black-swan.html", "book-how-the-world-really-works.html", "book-investments.html", "book-international-economics-theory-and-policy.html", "book-the-innovators-dilemma.html", "book-power-and-progress.html", "sand-battery-finland-iran.html", "book-the-economy.html", "book-zero-to-one.html", "book-the-future-of-money.html", "book-the-end-of-banking.html", "book-rise-of-the-robots.html", "book-the-cashless-revolution.html", "book-intermediate-microeconomics.html", "book-the-mystery-of-capital.html", "book-capital-in-the-twenty-first-century.html", "book-blockchain-crypto-assets-and-financial-innovation.html", "book-the-fintech-book.html", "book-the-travels-of-a-t-shirt-in-the-global-economy.html", "book-the-moral-economy.html", "book-misbehaving.html", "law-freedom-or-control.html", "book-the-price-of-time.html", "book-the-value-of-everything.html", "book-economics-the-users-guide.html", "book-investment-valuation.html", "book-the-great-transformation.html", "book-principles-of-economics.html", "book-ai-superpowers.html", "book-the-coming-wave.html", "book-the-future-is-asian.html", "book-nudge.html", "book-the-singapore-story.html", "book-development-as-freedom.html", "book-the-future-of-money-investments-and-financial-services.html", "book-advanced-macroeconomics.html", "book-mastering-ethereum.html", "book-the-road-to-serfdom.html", "book-poor-economics.html", "book-how-asia-works.html", "uk-pensions-iran-social-security.html", "book-a-random-walk-down-wall-street.html", "book-against-the-gods.html", "book-the-great-convergence.html", "book-mastering-bitcoin.html", "book-the-undercover-economist.html", "book-the-bitcoin-standard.html", "book-a-theory-of-justice.html", "book-the-paytech-book.html", "book-the-wealth-and-poverty-of-nations.html", "book-blue-ocean-strategy.html", "book-prediction-machines.html", "book-the-narrow-corridor.html", "book-the-internet-of-money.html", "book-economics.html", "book-bank-4-0.html", "book-the-ascent-of-money.html", "book-doughnut-economics.html", "book-the-end-of-poverty.html", "book-the-new-map.html", "book-the-second-machine-age.html", "france-recession-2026-europe.html", "book-the-intelligent-investor.html", "book-what-money-cant-buy.html", "book-the-economics-of-artificial-intelligence-an-agenda.html", "book-the-story-of-art.html", "book-thinking-strategically.html", "book-how-to-lie-with-statistics.html", "book-digital-minimalism.html", "book-co-intelligence.html", "book-factfulness.html", "book-thinking-in-systems.html", "book-why-nations-fail.html", "book-the-psychology-of-money.html", "book-thinking-fast-and-slow.html", "europe-birth-rate-iran-young-population.html", "learn-to-think-10-skills-10-books.html", "global-electricity-demand-2050-iran.html", "book-the-east-asian-miracle.html", "book-cryptocurrency-all-in-one-for-dummies.html", "us-europe-lessons-iran-prosperity.html", "discipline-first-condition-of-progress.html", "china-iran-rail-trade-routes.html", "digital-euro-europe-payments-iran.html", "arash-ferdowsi-dropbox-cloud-storage.html", "brain-computer-interface-mental-privacy.html", "never-colonized-countries-iran.html", "world-depends-on-countries-iran.html", "world-in-five-frames-2025.html", "eu-50-billion-sovereign-tech-fund.html", "us-bitcoin-reserve-20-year-bill.html", "doto-dotone-zanjani-crypto.html", "remote-income-from-iran.html", "ai-jobs-wrong-question.html", "us-treasury-fincen-cyber-incident.html", "bitcoin-weekly-outlook-fear-zone.html", "weight-loss-drugs-economy-glp1.html", "turkey-digital-dollar-circle-paribu.html", "arak-biodegradable-bone-implant.html", "el-nino-2027-hottest-year.html", "carbon-exporters-2026.html", "digital-cheque-iran-2026.html", "iran-electricity-century.html", "artex-ai-cyberattacks-2026.html", "turkey-energy-hub-2026.html", "book-stop-letting-everything-affect-you.html", "china-global-investment-2026.html", "iran-online-media-2026.html", "crypto-selloff-nov-2026.html", "book-absent-superpower.html", "books.html", "iran-population-map.html", "ai-yang-mills.html", "geothermal-energy.html", "desert-farming.html", "ai-infrastructure.html", "silver-drivers.html", "trilateral-summit.html", "gold-3d-printing.html", "china-hightech-october.html", "battery-water-glue.html", "microsoft-outage.html", "smart-announcements.html", "crypto-crash.html", "ai-small-business.html", "project-faro.html", "ai-tickets.html", "europe-welfare.html", "not-your-fault.html", "ai-integrators.html", "carbon-bends.html", "toys-kidults.html", "oldest-cities.html", "kids-ai-money.html", "household-economy.html", "iran-trees.html", "news-readers.html", "iran-vehicles.html", "fateh-reactor.html", "iran-built.html", "cinnagen.html", "iran-zinc.html", "morvarid-eo.html", "hangang.html", "staying-in.html", "pistachio-ai.html", "sina-surgical-robot.html", "creative-destruction-schumpeter-economic-progress.html", "iran-solar-528mw-dec-2026.html"}
+ARTICLES = {"book-start-up-nation.html", "book-genius-makers.html", "book-rebooting-ai.html", "book-prompt-engineering-for-generative-ai.html", "book-ai-2041.html", "book-artificial-intelligence.html", "book-machine-platform-crowd.html", "book-the-business-of-platforms.html", "book-platform-revolution.html", "book-zero-marginal-cost-society.html", "book-automate-the-boring-stuff-with-python.html", "book-lean-analytics.html", "book-hands-on-large-language-models.html", "book-competing-in-the-age-of-ai.html", "book-designing-machine-learning-systems.html", "book-the-age-of-ai.html", "book-life-3-0.html", "book-human-machine.html", "book-power-and-prediction.html", "book-the-next-billion-users.html", "book-the-billionaire-raj.html", "book-the-hardware-hacker.html", "book-alibaba.html", "book-the-other-path.html", "book-creating-a-world-without-poverty.html", "book-jugaad-innovation.html", "book-frugal-innovation.html", "book-rework.html", "book-company-of-one.html", "book-the-100-startup.html", "book-originals.html", "book-range.html", "book-the-anxious-generation.html", "book-gen-z-work.html", "book-igen.html", "book-generations.html", "book-hooked.html", "book-venture-deals.html", "book-the-founders-dilemmas.html", "book-founders-at-work.html", "book-running-lean.html", "book-crossing-the-chasm.html", "book-blitzscaling.html", "book-traction.html", "book-the-mom-test.html", "book-the-good-life.html", "book-outlive.html", "book-super-agers.html", "book-the-blue-zones.html", "book-being-mortal.html", "book-exercised.html", "book-losing-the-signal.html", "book-transforming-nokia.html", "book-reentry.html", "book-the-one-device.html", "book-the-idea-factory.html", "book-tubes.html", "book-the-master-switch.html", "book-satellite-communications.html", "book-fundamentals-of-wireless-communication.html", "book-5g-nr.html", "book-why-we-sleep.html", "book-a-culture-of-growth.html", "book-mindset.html", "book-enlightenment-now.html", "book-lost-enlightenment.html", "book-the-startup-owners-manual.html", "book-the-hard-thing-about-hard-things.html", "book-the-family-firm.html", "book-daring-greatly.html", "book-becoming.html", "book-hidden-figures.html", "book-chinas-economy.html", "book-india-unbound.html", "book-the-elephant-and-the-dragon.html", "book-i-am-malala.html", "book-educated.html", "book-half-the-sky.html", "book-the-opposite-of-spoiled.html", "book-cribsheet.html", "book-expecting-better.html", "book-fair-play.html", "book-the-price-of-motherhood.html", "book-a-treatise-on-the-family.html", "book-a-room-of-ones-own.html", "book-the-confidence-code.html", "book-drop-the-ball.html", "book-the-feminine-mystique.html", "book-who-cooked-adam-smiths-dinner.html", "book-if-women-counted.html", "book-women-dont-ask.html", "book-unfinished-business.html", "book-the-second-shift.html", "book-career-and-family.html", "book-lean-in.html", "book-invisible-women.html", "book-the-indian-ocean-in-world-history.html", "book-the-persian-gulf-in-history.html", "book-built.html", "book-filterworld.html", "book-the-power-of-creative-destruction.html", "book-the-world-without-us.html", "book-the-price-of-inequality.html", "book-portfolios-of-the-poor.html", "book-scarcity.html", "book-clean-architecture.html", "book-fault-lines.html", "book-atomic-awakening.html", "book-our-renewable-future.html", "book-the-war-below.html", "book-energy-transitions.html", "book-hands-on-machine-learning-with-scikit-learn-keras-and-tensorflow.html", "book-climate-capitalism.html", "book-the-price-is-wrong.html", "book-refactoring.html", "book-the-star-builders.html", "book-the-little-book-of-common-sense-investing.html", "book-same-as-ever.html", "book-good-economics-for-hard-times.html", "book-a-life-on-our-planet.html", "book-clean-disruption-of-energy-and-transportation.html", "book-the-powerhouse.html", "book-build.html", "book-drawdown.html", "book-a-bright-future.html", "book-the-great-escape.html", "book-existentialism-is-a-humanism.html", "book-discourse-on-the-method.html", "book-the-enchiridion.html", "book-the-big-fix.html", "book-the-prize.html", "book-the-scout-mindset.html", "book-dont-make-me-think.html", "book-build-a-large-language-model-from-scratch.html", "book-the-culture-map.html", "book-electrify.html", "book-the-grid.html", "book-water-4-0.html", "book-water-always-wins.html", "book-the-water-paradox.html", "book-water-a-biography.html", "ai-neuralese-human-oversight.html", "farre-iran-2026-technology-industry.html", "defence-security-resilience-bank-dsrb.html", "rent-the-sun.html", "bank-cyber-attacks.html", "paraguay-ueno.html", "quantum-race.html", "ai-cyber-disaster.html", "russia-crypto-retail.html", "negative-electricity-prices.html", "deepfake-ceo.html", "who-owns-the-news.html", "book-money.html", "book-read-write-own.html", "book-speed-scale.html", "book-python-crash-course.html", "book-sustainable-energy-without-the-hot-air.html", "book-clean-code.html", "book-the-world-for-sale.html", "book-how-music-got-free.html", "book-mission-economy.html", "book-the-rare-metals-war.html", "book-the-pragmatic-programmer.html", "book-energy-and-civilization.html", "bitcoin-50k-trust-or-new-era.html", "xdrive-personalized-cancer-treatment.html", "fertility-clock-eggs-ivf-family-economy.html", "book-napoleons-buttons.html", "book-crude-volatility.html", "book-taming-the-sun.html", "book-the-bottom-billion.html", "book-ai-engineering.html", "book-cadillac-desert.html", "eco-summit-tehran-regional-trade.html", "information-overload-uncertainty-tolerance.html", "medicine-beyond-earth-iss-research.html", "satoshi-era-bitcoin-awakens.html", "book-code.html", "book-superforecasting.html", "book-not-the-end-of-the-world.html", "book-the-big-thirst.html", "book-the-elements-of-power.html", "book-naked-statistics.html", "world-crosses-2c-iran-water.html", "book-shoe-dog.html", "book-the-song-machine.html", "book-grokking-algorithms.html", "iran-crypto-sanctions-pressure.html", "book-volt-rush.html", "book-computer-networking.html", "book-the-quest.html", "bitcoin-quantum-computing-threat.html", "sharif-heatbox-gas-stations.html", "book-the-art-of-statistics.html", "book-how-not-to-be-wrong.html", "book-the-data-detective.html", "book-the-12-million-stuffed-shark.html", "book-the-creative-act.html", "book-the-signal-and-the-noise.html", "fusion-l-h-transition-solved.html", "universities-in-the-age-of-ai.html", "water-from-desert-air-iran.html", "book-trillions.html", "book-the-rise-of-the-creative-class.html", "book-weapons-of-math-destruction.html", "book-material-world.html", "book-cobalt-red.html", "book-mine.html", "calculating-empires-technology-power.html", "book-the-age-of-surveillance-capitalism.html", "book-atlas-of-ai.html", "warren-buffett-value-of-patience.html", "book-virtual-competition.html", "book-rules-for-a-flat-world.html", "book-the-black-box-society.html", "book-tomorrow-s-lawyers.html", "book-blockchain-and-the-law.html", "book-the-brussels-effect.html", "book-radical-markets.html", "book-the-curse-of-bigness.html", "book-the-code-of-capital.html", "saxo-outrageous-predictions-2027.html", "ford-cologne-end-of-car-production.html", "book-freakonomics.html", "book-the-great-hanoi-rat-hunt.html", "book-der-kobra-effekt.html", "south-korea-trillion-dollar-exports.html", "japan-economy-2027-outlook.html", "ai-drug-design-tencent-nature.html", "iran-natural-white-hydrogen-fuel-of-the-future.html", "uk-housing-affordability-25-year-low.html", "forbes-30-under-30-hall-of-shame.html", "spain-election-2026-economy-immigration-iran.html", "cobra-effect-when-solutions-become-the-problem.html", "china-factory-slowdown-iran-prices.html", "tesla-emag-german-engineering-robots.html", "internet-down-digital-resilience.html", "book-the-fourth-industrial-revolution.html", "book-blockchain-revolution.html", "book-the-ai-book.html", "book-the-entrepreneurial-state.html", "book-macroeconomics-a-european-perspective.html", "book-the-concepts-and-practice-of-mathematical-finance.html", "book-capitalism-and-freedom.html", "book-open-veins-of-latin-america.html", "book-the-great-demographic-reversal.html", "book-from-third-world-to-first.html", "book-defi-and-the-future-of-finance.html", "book-principles-for-dealing-with-the-changing-world-order.html", "book-the-great-leveler.html", "book-the-lean-startup.html", "book-the-third-pillar.html", "book-chip-war.html", "book-microeconomics.html", "book-globalization-and-its-discontents.html", "book-the-cryptopians.html", "book-the-chinese-economy-adaptation-and-growth.html", "book-cryptoassets.html", "book-the-toyota-way.html", "book-small-is-beautiful.html", "book-the-regtech-book.html", "book-the-third-revolution.html", "book-antifragile.html", "book-kicking-away-the-ladder.html", "book-competitive-advantage.html", "book-macroeconomics.html", "book-the-world-is-flat.html", "book-options-futures-and-other-derivatives.html", "book-frontiers-of-digital-finance.html", "book-the-globalization-paradox.html", "book-the-box.html", "book-the-black-swan.html", "book-how-the-world-really-works.html", "book-investments.html", "book-international-economics-theory-and-policy.html", "book-the-innovators-dilemma.html", "book-power-and-progress.html", "sand-battery-finland-iran.html", "book-the-economy.html", "book-zero-to-one.html", "book-the-future-of-money.html", "book-the-end-of-banking.html", "book-rise-of-the-robots.html", "book-the-cashless-revolution.html", "book-intermediate-microeconomics.html", "book-the-mystery-of-capital.html", "book-capital-in-the-twenty-first-century.html", "book-blockchain-crypto-assets-and-financial-innovation.html", "book-the-fintech-book.html", "book-the-travels-of-a-t-shirt-in-the-global-economy.html", "book-the-moral-economy.html", "book-misbehaving.html", "law-freedom-or-control.html", "book-the-price-of-time.html", "book-the-value-of-everything.html", "book-economics-the-users-guide.html", "book-investment-valuation.html", "book-the-great-transformation.html", "book-principles-of-economics.html", "book-ai-superpowers.html", "book-the-coming-wave.html", "book-the-future-is-asian.html", "book-nudge.html", "book-the-singapore-story.html", "book-development-as-freedom.html", "book-the-future-of-money-investments-and-financial-services.html", "book-advanced-macroeconomics.html", "book-mastering-ethereum.html", "book-the-road-to-serfdom.html", "book-poor-economics.html", "book-how-asia-works.html", "uk-pensions-iran-social-security.html", "book-a-random-walk-down-wall-street.html", "book-against-the-gods.html", "book-the-great-convergence.html", "book-mastering-bitcoin.html", "book-the-undercover-economist.html", "book-the-bitcoin-standard.html", "book-a-theory-of-justice.html", "book-the-paytech-book.html", "book-the-wealth-and-poverty-of-nations.html", "book-blue-ocean-strategy.html", "book-prediction-machines.html", "book-the-narrow-corridor.html", "book-the-internet-of-money.html", "book-economics.html", "book-bank-4-0.html", "book-the-ascent-of-money.html", "book-doughnut-economics.html", "book-the-end-of-poverty.html", "book-the-new-map.html", "book-the-second-machine-age.html", "france-recession-2026-europe.html", "book-the-intelligent-investor.html", "book-what-money-cant-buy.html", "book-the-economics-of-artificial-intelligence-an-agenda.html", "book-the-story-of-art.html", "book-thinking-strategically.html", "book-how-to-lie-with-statistics.html", "book-digital-minimalism.html", "book-co-intelligence.html", "book-factfulness.html", "book-thinking-in-systems.html", "book-why-nations-fail.html", "book-the-psychology-of-money.html", "book-thinking-fast-and-slow.html", "europe-birth-rate-iran-young-population.html", "learn-to-think-10-skills-10-books.html", "global-electricity-demand-2050-iran.html", "book-the-east-asian-miracle.html", "book-cryptocurrency-all-in-one-for-dummies.html", "us-europe-lessons-iran-prosperity.html", "discipline-first-condition-of-progress.html", "china-iran-rail-trade-routes.html", "digital-euro-europe-payments-iran.html", "arash-ferdowsi-dropbox-cloud-storage.html", "brain-computer-interface-mental-privacy.html", "never-colonized-countries-iran.html", "world-depends-on-countries-iran.html", "world-in-five-frames-2025.html", "eu-50-billion-sovereign-tech-fund.html", "us-bitcoin-reserve-20-year-bill.html", "doto-dotone-zanjani-crypto.html", "remote-income-from-iran.html", "ai-jobs-wrong-question.html", "us-treasury-fincen-cyber-incident.html", "bitcoin-weekly-outlook-fear-zone.html", "weight-loss-drugs-economy-glp1.html", "turkey-digital-dollar-circle-paribu.html", "arak-biodegradable-bone-implant.html", "el-nino-2027-hottest-year.html", "carbon-exporters-2026.html", "digital-cheque-iran-2026.html", "iran-electricity-century.html", "artex-ai-cyberattacks-2026.html", "turkey-energy-hub-2026.html", "book-stop-letting-everything-affect-you.html", "china-global-investment-2026.html", "iran-online-media-2026.html", "crypto-selloff-nov-2026.html", "book-absent-superpower.html", "books.html", "iran-population-map.html", "ai-yang-mills.html", "geothermal-energy.html", "desert-farming.html", "ai-infrastructure.html", "silver-drivers.html", "trilateral-summit.html", "gold-3d-printing.html", "china-hightech-october.html", "battery-water-glue.html", "microsoft-outage.html", "smart-announcements.html", "crypto-crash.html", "ai-small-business.html", "project-faro.html", "ai-tickets.html", "europe-welfare.html", "not-your-fault.html", "ai-integrators.html", "carbon-bends.html", "toys-kidults.html", "oldest-cities.html", "kids-ai-money.html", "household-economy.html", "iran-trees.html", "news-readers.html", "iran-vehicles.html", "fateh-reactor.html", "iran-built.html", "cinnagen.html", "iran-zinc.html", "morvarid-eo.html", "hangang.html", "staying-in.html", "pistachio-ai.html", "sina-surgical-robot.html", "creative-destruction-schumpeter-economic-progress.html", "iran-solar-528mw-dec-2026.html"}
 ARTICLES.add("hormuz-oil-household-economy.html")
 ARTICLES.add("gulf-shared-economic-security.html")
 ARTICLES.add("rare-earth-free-motor-ornl-borgwarner.html")
@@ -29,12 +30,15 @@ ARTICLES.add("philosophy-art-of-living-stoicism-descartes-existentialism.html")
 ARTICLES.add("rolls-royce-zeekr-ultra-luxury-redefined.html")
 ARTICLES.add("nasdaq-2026-gains-erased.html")
 ARTICLES.add("blockchain-projects-real-growth-2026.html")
+ARTICLES.add("davos-2027-hormuz-iran.html")
+ARTICLES.add("iran-rare-earths-world-demand.html")
+ARTICLES.add("china-europe-trade-iran-production.html")
+ARTICLES.add("daniela-amodei-claude-women-entrepreneurship.html")
 
 
-def homepage_stories():
-    """The reports listed in the homepage story list (the same list build_search.py marks "story").
-    Every one is a NewsArticle and goes into news-sitemap.xml and the RSS feeds, so a report is never
-    left out because nobody added it to ARTICLES by hand (11 Dec 2026: six reports of that day were missing)."""
+def classic_cards():
+    """Pages with a card in the stories section of the classic homepage (book summaries among them). They keep the
+    structured data they had; the news list itself is homepage_stories()."""
     for name in ("classic.html", "index.html"):
         f = ROOT / name
         if not f.exists():
@@ -48,8 +52,18 @@ def homepage_stories():
     return set()
 
 
+def homepage_stories():
+    """The reports and news of the site: the pages search lists as "story" (a card on the classic homepage) or
+    "report" (no card, but a report by its own badge), by the same rule (build_search.classify). Every one is a
+    NewsArticle with datePublished from git (first_time) and goes into news-sitemap.xml and both RSS feeds, so a new
+    report needs no hand-made list (11 Dec 2026: six reports were missing; 18 Dec 2026: 19 reports without a card were
+    WebPage). Lessons, books, companies, market and Iran pages are not in it."""
+    from build_search import news_pages
+    return {h for h in news_pages() if (ROOT / h).exists()}
+
+
 STORIES = homepage_stories()
-ARTICLES |= STORIES
+ARTICLES |= STORIES | classic_cards()
 
 # Pages whose content comes from data files that robots update.
 DATA_SOURCES = {"posts.html": ["telegram/feed.json"], "prices.html": ["market"], "calendar.html": ["calendar"]}
@@ -68,7 +82,7 @@ ORG = {
     "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png", "width": 512, "height": 512},
     "foundingDate": "2022",
     "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
-    "sameAs": ["https://www.instagram.com/ditoman.tmn/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
+    "sameAs": ["https://www.instagram.com/ditoman.media/", "https://t.me/Ditoman_tm", "https://ble.ir/Ditoman", "https://eitaa.com/DiToman", "https://rubika.ir/DiToman"],
     "publishingPrinciples": BASE + "editorial.html",
     "correctionsPolicy": BASE + "editorial.html",
     "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": BASE + "contact.html",
@@ -205,7 +219,7 @@ def crumbs(*items):
 
 
 # share picture overrides (a wide 1200x630 picture where the page leads with a 16:9 illustration instead of a square cover)
-OG_OVERRIDE = {"real-profit-toman-dollar-gold.html": "editorial/real-profit-toman-dollar-gold/og.jpg", "shaparak-iran-card-payments-aban-1405.html": "editorial/shaparak-iran-card-payments-aban-1405/og.jpg", "europe-political-gaps-euro-dollar-gold-2027.html": "editorial/europe-political-gaps-euro-dollar-gold-2027/og.jpg", "laser-grid-vegetation-iran.html": "editorial/laser-grid-vegetation-iran/og.jpg", "dubai-abu-dhabi-capital-security-mirage.html": "editorial/dubai-abu-dhabi-capital-security-mirage/og.jpg", "digital-euro-deal-december-2026.html": "editorial/digital-euro-deal-december-2026/og.jpg", "cost-of-non-expert-decisions.html": "editorial/cost-of-non-expert-decisions/og.jpg", "urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
+OG_OVERRIDE = {"iran-free-zone-car-imports-1405.html": "editorial/iran-free-zone-car-imports-1405/og.jpg", "mammoth-carbon-removal-2026.html": "editorial/mammoth-carbon-removal-2026/og.jpg", "real-profit-toman-dollar-gold.html": "editorial/real-profit-toman-dollar-gold/og.jpg", "shaparak-iran-card-payments-aban-1405.html": "editorial/shaparak-iran-card-payments-aban-1405/og.jpg", "europe-political-gaps-euro-dollar-gold-2027.html": "editorial/europe-political-gaps-euro-dollar-gold-2027/og.jpg", "laser-grid-vegetation-iran.html": "editorial/laser-grid-vegetation-iran/og.jpg", "dubai-abu-dhabi-capital-security-mirage.html": "editorial/dubai-abu-dhabi-capital-security-mirage/og.jpg", "digital-euro-deal-december-2026.html": "editorial/digital-euro-deal-december-2026/og.jpg", "cost-of-non-expert-decisions.html": "editorial/cost-of-non-expert-decisions/og.jpg", "urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
 
 
 def hero_image(text):
@@ -458,9 +472,37 @@ def cap_description(text):
     return text
 
 
+TITLE_MAX = 65   # Google shows about 60-65 characters of a title (18 Dec 2026)
+TITLE_BRAND = (" | Ditoman Learn", " | آموزش دیتومان", " | Ditoman", " | دیتومان")
+
+
+def cap_title(text, name):
+    """Shorten a too-long <title> on a Persian or English page (the other editions are left as they are), without
+    new words: first the brand at the end goes (it stays in og:site_name and the logo); then a book summary keeps
+    only the book's name ("Book summary: X, ten lessons ..." -> "Book summary: X"). Anything else stays as written."""
+    if page_lang(name) not in ("fa", "en"):
+        return text
+    m = re.search(r"<title>(.*?)</title>", text, re.S)
+    if not m:
+        return text
+    t = html.unescape(m.group(1).strip())
+    if len(t) <= TITLE_MAX:
+        return text
+    for b in TITLE_BRAND:
+        if t.endswith(b):
+            t = t[: -len(b)]
+            break
+    if len(t) > TITLE_MAX:
+        bm = re.match(r"(Book summary: .+?), ten lessons\b", t)
+        if bm:
+            t = bm.group(1)
+    return text[: m.start(1)] + html.escape(t, quote=False) + text[m.end(1):]
+
+
 def process(path):
     name = path.name
-    text = cap_description(path.read_text(encoding="utf-8"))
+    original = path.read_text(encoding="utf-8")
+    text = cap_title(cap_description(original), name)
     bare = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
     if "</head>" not in bare:
         return
@@ -531,7 +573,7 @@ def process(path):
     # search engines show the largest declared icon: the 192 px D (4 Dec 2026)
     if "icon-192.png" not in new and 'href="favicon-32.png" />' in new:
         new = new.replace('href="favicon-32.png" />', 'href="favicon-32.png" />\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />', 1)
-    if new != text:
+    if new != original:
         path.write_text(new, encoding="utf-8")
 
 
@@ -542,8 +584,39 @@ def process(path):
 SITEMAP_LANGS = {"fa", "en"}
 
 
+class _RobotsMeta(HTMLParser):
+    """Recognize robots directives regardless of attribute order, quotes or capitalization."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta":
+            return
+        attrs = dict(attrs)
+        agent = (attrs.get("name") or "").strip().lower()
+        if agent in {"robots", "googlebot"}:
+            directives = re.split(r"[,\s]+", (attrs.get("content") or "").lower())
+            if "noindex" in directives or "none" in directives:
+                self.noindex = True
+
+
+def has_noindex(text):
+    # The directives live in the head; ignore examples in article bodies and script strings.
+    head = re.search(r"<head\b[^>]*>(.*?)</head\s*>", text, re.I | re.S)
+    parser = _RobotsMeta()
+    parser.feed(head.group(1) if head else text)
+    parser.close()
+    return parser.noindex
+
+
+def eligible_for_sitemap(path):
+    return ((page_lang(path.name) in SITEMAP_LANGS or base_of(path.name) == "index.html")
+            and not has_noindex(path.read_text(encoding="utf-8")))
+
+
 def sitemap(pages):
-    pages = [p for p in pages if page_lang(p.name) in SITEMAP_LANGS or base_of(p.name) == "index.html"]
+    pages = [p for p in pages if eligible_for_sitemap(p)]
     today = datetime.date.today().isoformat()
     from build_markets_atlas import INDEX, SOURCE, markets_by_route
     atlas_files = {f"{slug}.html" for slug in (INDEX, *markets_by_route())} if SOURCE.is_file() else set()
@@ -560,7 +633,8 @@ def sitemap(pages):
     for p in pages:
         add(p.name, BASE + ("" if p.name == "index.html" else p.name))
     for pdf in PDFS:
-        add(pdf, BASE + pdf)
+        if (ROOT / pdf).is_file():
+            add(pdf, BASE + pdf)
     news_sitemap(pages)
     body = "\n".join(rows)
     (ROOT / "sitemap.xml").write_text(
@@ -568,16 +642,29 @@ def sitemap(pages):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n", encoding="utf-8")
 
 
+def within_news_window(published, now):
+    """Use a rolling 48-hour UTC window, not three calendar dates."""
+    if not published:
+        return False
+    try:
+        stamp = datetime.datetime.fromisoformat(published.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=datetime.timezone.utc)
+    return now - datetime.timedelta(hours=48) <= stamp <= now
+
+
 def news_sitemap(pages):
-    """Google News sitemap: news articles (not books or lessons) first published in the last two days."""
-    since = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    """Google News sitemap: news articles (not books or lessons) first published in the last 48 hours."""
+    now = datetime.datetime.now(datetime.timezone.utc)
     rows = []
     for p in pages:
         base = base_of(p.name)
         if base not in ARTICLES or base in BOOKS or base.startswith("book") or base == "books.html":
             continue
         published = first_time(base) or first_time(p.name) or first_date(base) or first_date(p.name)
-        if not published or published[:10] < since:
+        if not within_news_window(published, now):
             continue
         title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
         loc = BASE + p.name
@@ -611,13 +698,13 @@ def feeds():
     new_books = {b["slug"] + ".html" for b in books_common.recent(FEED_BOOKS)}
     for lang, (fname, ftitle) in FEEDS.items():
         items, book_items = [], []
-        for base in STORIES | {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"} | new_books:
+        for base in {a for a in ARTICLES if a not in BOOKS and not a.startswith("book") and a != "books.html"} | new_books:
             name = base if lang == "fa" else base[:-5] + "." + lang + ".html"
             path = ROOT / name
             if not path.exists():
                 continue
             text = path.read_text(encoding="utf-8")
-            if 'name="robots" content="noindex' in text:
+            if has_noindex(text):
                 continue
             published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
             if not published:
@@ -659,7 +746,7 @@ def main():
                    key=lambda p: (p.name != "index.html", p.name))
     for p in pages:
         process(p)
-    sitemap([p for p in pages if 'name="robots" content="noindex' not in p.read_text(encoding="utf-8")])
+    sitemap(pages)
     feeds()
     print(f"{len(pages)} pages")
 

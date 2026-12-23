@@ -18,6 +18,9 @@ FA_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مردا
 FA_DAYS = ["دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه","یکشنبه"]
 
 
+SRC = {"source": "tsetmc", "basis": "close"}  # set by load(); see scripts/bourse/fetch.py
+
+
 def fix(s):
     return (s or "").replace("ي", "ی").replace("ك", "ک").replace("‌", " ").strip()
 
@@ -41,7 +44,9 @@ def pct(p):
 
 def load(sample):
     import os
-    mw = json.load(open(os.environ.get("BOURSE_MW") or ROOT / "data/iran/tse/marketwatch.json"))["marketwatch"]
+    raw = json.load(open(os.environ.get("BOURSE_MW") or ROOT / "data/iran/tse/marketwatch.json"))
+    mw = raw["marketwatch"]
+    SRC.update(source=raw.get("source", "tsetmc"), basis=raw.get("basis", "close"))
     st = {c["insCode"]: c for c in json.load(open(ROOT / "data/iran/tse/stocks.json"))["companies"]}
     rows = []
     for r in mw:
@@ -54,20 +59,6 @@ def load(sample):
                          value=r["qtc"] / 10 / 1e9, vol=r["qtj"], trades=r["ztt"], sector=c.get("sector", ""),
                          hi=r["pmx"], lo=r["pmn"], flow=r["flow"]))
     return rows
-
-
-TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))
-
-
-def fetched_at():
-    """When the market data was fetched: $BOURSE_MW.meta.json (this run), else data/iran/tse/meta.json."""
-    import os
-    for f in ([os.environ["BOURSE_MW"] + ".meta.json"] if os.environ.get("BOURSE_MW") else []) + [str(ROOT / "data/iran/tse/meta.json")]:
-        try:
-            return datetime.datetime.fromisoformat(json.loads(pathlib.Path(f).read_text(encoding="utf-8"))["fetched_utc"])
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-    return None
 
 
 def b64(p):
@@ -121,13 +112,16 @@ td.l{text-align:left}
                      ("border-left:1px solid #3b403e", "border-left:1px solid #d8d2c3"), ("color:#a9ada7", "color:#5d625e"),
                      (".chg.up{color:#35d0a5}", ".chg.up{color:#0d8a62}"), (".chg.down{color:#ff4d45}", ".chg.down{color:#d4281f}")]:
             css = css.replace(a, b)
+    last = SRC["basis"] == "last"
+    pname = "آخرین قیمت" if last else "قیمت پایانی"
+    source = "ره‌آورد ۳۶۵، از داده‌ی معاملات بورس تهران" if SRC["source"] == "rahavard" else "سامانه رسمی TSETMC (شرکت مدیریت فناوری بورس تهران)"
     def tbl(rows, cols):
         h = "<tr>" + "".join(f"<th>{c[0]}</th>" for c in cols) + "</tr>"
         for r in rows:
             h += "<tr>" + "".join(f'<td class="{c[2]}">{c[1](r)}</td>' for c in cols) + "</tr>"
         return f"<table>{h}</table>"
     t20 = tbl(top, [("نماد", lambda r: r["sym"], "s"), ("شرکت", lambda r: r["name"], "n"),
-                    ("قیمت پایانی (تومان)", lambda r: n0(r["close"]), "l"), ("تغییر", lambda r: pct(r["chg"]), "l"),
+                    (f"{pname} (تومان)", lambda r: n0(r["close"]), "l"), ("تغییر", lambda r: pct(r["chg"]), "l"),
                     ("ارزش معاملات (میلیارد تومان)", lambda r: n0(r["value"]), "l")])
     mini = lambda rows: tbl(rows, [("نماد", lambda r: r["sym"], "s"), ("قیمت (تومان)", lambda r: n0(r["close"]), "l"),
                                    ("تغییر", lambda r: pct(r["chg"]), "l")])
@@ -144,7 +138,7 @@ td.l{text-align:left}
     sam = '<div class="sample">SAMPLE · نمونه</div>' if sample else ""
     return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>{sam}
 <div class="frame"><header class="top"><span>{fa_date}</span><img src="data:image/png;base64,{logo}"><span class="tm">{label}</span></header>
-<main><div class="title"><h1>بورس تهران</h1><em>گزارش میان‌روز · قیمت پایانی</em></div>
+<main><div class="title"><h1>بورس تهران</h1><em>گزارش روز · {pname}</em></div>
 <section class="blk"><div class="bh"><h2>تصویر کلی بازار</h2><span class="sub">بورس + فرابورس · سهام</span></div><div class="kpi" style="--n:{ncell}">{kp}</div></section>
 <section class="blk"><div class="bh"><h2>۲۰ شرکت بزرگ بورس</h2><span class="sub">بر پایه ارزش بازار</span></div>{t20}</section>
 <section class="blk"><div class="two"><div><h3>بیشترین رشد</h3>{mini(ups)}</div><div><h3>بیشترین افت</h3>{mini(downs)}</div></div>
@@ -152,7 +146,7 @@ td.l{text-align:left}
 {tbl(active, [("نماد", lambda r: r["sym"], "s"), ("ارزش معاملات", lambda r: n0(r["value"]), "l"), ("قیمت (تومان)", lambda r: n0(r["close"]), "l"), ("تغییر", lambda r: pct(r["chg"]), "l")])}</section>
 {nt}</main>
 <footer class="foot"><img src="data:image/png;base64,{dmark}"><span class="url">ditoman.com</span>
-<div class="src"><b>منبع:</b> سامانه رسمی TSETMC (شرکت مدیریت فناوری بورس تهران)<br>تغییر نسبت به پایانی روز قبل · توصیه سرمایه‌گذاری نیست</div></footer></div></body></html>'''
+<div class="src"><b>منبع:</b> {source}<br>تغییر نسبت به پایانی روز قبل · توصیه سرمایه‌گذاری نیست</div></footer></div></body></html>'''
 
 
 def main():
@@ -167,28 +161,24 @@ def main():
     active = sorted(rows, key=lambda r: -r["value"])[:7]
     adv = sum(1 for r in rows if r["chg"] > 0.005); dec = sum(1 for r in rows if r["chg"] < -0.005); flat = len(rows) - adv - dec
     total = sum(r["value"] for r in rows)
-    at = fetched_at()
     idx = None
     p = OUT / "index.json"
     if p.exists():
         idx = json.loads(p.read_text())
-        # an index left over from an earlier day (the index API did not answer today) is not shown
-        if not idx.get("fetched_utc") or not at or abs((datetime.datetime.fromisoformat(idx["fetched_utc"]) - at).total_seconds()) > 3600:
-            print("index.json is not from this fetch; left out"); idx = None
     notes = json.loads((OUT / "notes.json").read_text()) if (OUT / "notes.json").exists() else []
-    # the real time of the data, never a fixed hour (PLAN-2027-Q1, route D step 4)
-    label = (f"ساعت {at.astimezone(TEHRAN):%H:%M} به وقت تهران".translate(FA) if at else "زمان داده نامعلوم")
+    now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3, minutes=30)
+    label = f"ساعت {now:%H:%M} به وقت تهران".translate(FA)
     html = card(top, ups, downs, active, adv, dec, flat, total, idx, notes, date, sample, label)
     OUT.mkdir(parents=True, exist_ok=True)
     jy, jm, jd = g2j(date.year, date.month, date.day)
     L = lambda r: f"{r['sym']} {r['chg']:+.1f}٪".replace("+", "▲ ").replace("-", "▼ ").translate(FA)
-    cap = (f"📊 بورس تهران · گزارش میان‌روز\n{FA_DAYS[date.weekday()]} {jd} {FA_MONTHS[jm-1]} {jy}".translate(FA) + "\n\n"
-           + (f"شاخص کل: {n0(idx['value'])} ({idx.get('pct', 0):+.2f}٪)\n".translate(FA) if idx else "")
+    cap = (f"📊 بورس تهران · گزارش روز\n{FA_DAYS[date.weekday()]} {jd} {FA_MONTHS[jm-1]} {jy}".translate(FA) + "\n\n"
+           + (f"شاخص کل: {n0(idx['value'])} ({(idx.get('pct') or 0):+.2f}٪)\n".translate(FA) if idx else "")
            + f"ارزش معاملات سهام: {n0(total)} میلیارد تومان\nنمادهای مثبت {n0(adv)} · منفی {n0(dec)}\n\n"
            + "🟢 بیشترین رشد: " + "، ".join(L(r) for r in ups[:4]) + "\n🔴 بیشترین افت: " + "، ".join(L(r) for r in downs[:4])
            + "\n💰 بیشترین ارزش معاملات: " + "، ".join(r["sym"] for r in active[:4])
            + ("\n\n" + "\n".join("• " + x for x in notes) if notes else "")
-           + "\n\nمنبع: TSETMC · اطلاعات آماری است و توصیه سرمایه‌گذاری نیست.\nیادگیری • ارتباط • تکامل\nLearn • Connect • Evolve\n@Ditoman_tm")
+           + "\n\nمنبع: " + ("ره‌آورد ۳۶۵ · قیمت‌ها آخرین معامله است" if SRC["source"] == "rahavard" else "TSETMC") + " · اطلاعات آماری است و توصیه سرمایه‌گذاری نیست.\nیادگیری • ارتباط • تکامل\nLearn • Connect • Evolve\n@Ditoman_tm")
     (OUT / "caption.txt").write_text(cap, encoding="utf-8")
     (OUT / ".card.html").write_text(html, encoding="utf-8")
     from playwright.sync_api import sync_playwright

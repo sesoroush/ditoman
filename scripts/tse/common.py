@@ -1,4 +1,4 @@
-"""Shared by scripts/tse/fetch.py, scripts/bourse/fetch.py and scripts/tse/refresh.py (PLAN-2027-Q1, bourse route D).
+"""Used by scripts/tse/fetch.py (PLAN-2027-Q1, bourse route D).
 
 guard():        a fetch that came back empty or partial never replaces the files the site is built from.
 session_date(): the trading session the data belongs to, from TSETMC's market overview; None when TSETMC does not say.

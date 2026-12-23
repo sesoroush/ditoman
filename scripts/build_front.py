@@ -235,6 +235,17 @@ def load():
 
 PHOTOS = json.loads((ROOT / "data" / "photos.json").read_text(encoding="utf-8")) if (ROOT / "data" / "photos.json").exists() else {}
 KIND = {"archive": ("عکس آرشیوی", "Archive photo"), "related": ("تصویر مرتبط", "Related image")}
+# On the home page the kind of picture is named on the date line instead of on the photo (manager, 17 Dec 2026, part ج-4).
+DATE_KIND = dict(KIND, concept=("تصویر مفهومی", "Concept image"))
+HOME = False   # True while front() builds the home page
+
+
+def kind_note(x):
+    """' · Archive photo' after the date, on the home page only."""
+    ph = photo_of(x) if HOME else None
+    if not ph or ph["kind"] not in DATE_KIND:
+        return ""
+    return f'<span class="fp-pk">{t(*DATE_KIND[ph["kind"]])}</span>'
 
 
 def photo_of(x):
@@ -269,8 +280,51 @@ def _wide(path, sizes):
     return None
 
 
+def editorial_variants(path, sizes):
+    """Reuse existing article WebPs on the home page; never create or overwrite source images."""
+    if not path or not re.fullmatch(r"editorial/.+/16x9-(?:400|800|1600)\.webp", path):
+        return None
+    from PIL import Image
+    stem = path.rsplit("-", 1)[0]
+    candidates = []
+    for width in (400, 800, 1600):
+        file = f"{stem}-{width}.webp"
+        if not valid_image(file, "thumb" if width == 400 else "cover"):
+            continue
+        try:
+            with Image.open(ROOT / file) as im:
+                w, h = im.size
+            if w > 0 and h > 0 and abs(w / h - 16 / 9) < 0.04:
+                candidates.append((file, w, h))
+        except (OSError, ValueError):
+            continue
+    if not candidates or not any(w >= 800 for _, w, _ in candidates):
+        return None
+    # Width descriptors must describe the actual file, even when an original was smaller.
+    unique = {w: (file, w, h) for file, w, h in candidates}
+    candidates = sorted(unique.values(), key=lambda c: c[1])
+    fallback, w, h = next(c for c in candidates if c[1] >= 800)
+    srcset = ", ".join(f"{esc(file)} {width}w" for file, width, _ in candidates)
+    return f'src="{esc(fallback)}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}"'
+
+
+def prioritize_english_lead(text):
+    """The bilingual template delays its English lead; the standalone English page must not."""
+    def lead_image(match):
+        def promote(img):
+            tag = img.group(0)
+            if 'lang="en"' not in tag:
+                return tag
+            tag = re.sub(r'\s+(?:loading|fetchpriority)="[^"]*"', "", tag)
+            return tag.replace("<img ", '<img fetchpriority="high" ', 1)
+        return re.sub(r"<img\b[^>]*>", promote, match.group(0))
+    return re.sub(r'<span class="ld-img[^"]*"[^>]*>.*?(?=<span class="ld-body">)',
+                  lead_image, text, count=1, flags=re.S)
+
+
 def cover(x, cls="", eager=False, kind="std"):
-    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
+    other = ' loading="lazy" decoding="async"' if eager else load_attr
     ph = photo_of(x)
     size_ph, size_cv = SIZES.get(kind, SIZES["std"])
     if ph:   # the text-free editorial photo; the designed cover stays for social media
@@ -279,20 +333,22 @@ def cover(x, cls="", eager=False, kind="std"):
         badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
         pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
         return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
-                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{load_attr} />{badge}')
+                f'<img class="i-en ph {cls}" lang="en"{pos} {src} alt="{esc(ph["caption"]["en"])}" width="{w}" height="{h}"{other} />{badge}')
     if not valid_image(x["i"]):
         return '<span class="fp-no-image" aria-hidden="true"></span>'
     en = x["ie"] if valid_image(x.get("ie")) else x["i"]
 
     def src(path):
+        editorial = editorial_variants(path, size_ph)
+        if editorial:
+            return editorial
         wide = _wide(path, size_ph)
         if wide:
-            return wide
+            return wide + ' width="1600" height="900"'
         small = _small(path)
-        return (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
-                else f'src="{esc(path)}"')
-    # the lead loads its Persian picture at once; the English one waits until shown, so the browser fetches one cover
-    other = ' loading="lazy"' if eager else load_attr
+        attrs = (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
+                 else f'src="{esc(path)}"')
+        return attrs + ' width="900" height="900"'
     if kind == "lead":
         # Lead frame (manager and ChatGPT, 4 Dec 2026, Issue #11): a report may bring its own horizontal picture for the site,
         # social/<folder>/site-16x9.webp (and en-site-16x9.webp), which fills the frame. Otherwise the square cover is shown
@@ -308,10 +364,10 @@ def cover(x, cls="", eager=False, kind="std"):
         fill_en = _small(en) or en
         return (f'<span class="cv-fill i-fa" lang="fa" aria-hidden="true" style="background-image:url(\'{esc(fill)}\')"></span>'
                 f'<span class="cv-fill i-en" lang="en" aria-hidden="true" style="background-image:url(\'{esc(fill_en)}\')"></span>'
-                f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
-                f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
-    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}" width="900" height="900"{load_attr} />'
-            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}" width="900" height="900"{other} />')
+                f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}"{load_attr} />'
+                f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}"{other} />')
+    return (f'<img class="i-fa {cls}" lang="fa" {src(x["i"])} alt="{esc(x["f"])}"{load_attr} />'
+            f'<img class="i-en {cls}" lang="en" {src(en)} alt="{esc(x["t"])}"{other} />')
 
 
 def pill(x):
@@ -320,17 +376,75 @@ def pill(x):
     return f'<span class="fp-pill" style="--dk:{c};color:{ink(c)}">{t(d["fa"], d["en"])}</span>'
 
 
+# The category label on the home page (manager, 17 Dec 2026): plain text, not a black pill. It names the report's own
+# category (سلامت، خودرو، فناوری ...), not the section it is filed under, and links to that category's page.
+CAT_PAGES = [   # (words in the report's category, Persian or English; the page); the first match wins
+    (("health", "medic", "سلامت", "پزشک", "درمان"), "health.html"),
+    (("car", "automotive", "auto", "خودرو"), "automotive.html"),
+    (("housing", "architecture", "building", "مسکن", "معماری", "ساختمان"), "housing.html"),
+    (("book", "کتاب"), "books.html"),
+    (("check", "راستی"), "fact-check.html"),
+    (("lights on", "چراغ روشن", "opportunity", "achievement", "فرصت", "دستاورد"), "lights-on.html"),
+    (("learn", "literacy", "history", "آموزش", "تاریخ", "سواد"), "learn.html"),
+    (("culture", "heritage", " art", "فرهنگ", "هنر", "میراث"), "culture.html"),
+    (("bourse", "بورس"), "bourse.html"),
+    (("tech", "science", "cyber", "energy", "media", "فناوری", "علم", "انرژی", "سایبر", "رسانه"), "technology.html"),
+]
+NOT_A_CATEGORY = ("special report", "گزارش ویژه", "")
+
+
+def cat_of(x):
+    """(Persian name, English name, page or None) of a report's category."""
+    fa, en = (x.get("c") or "").strip(), (x.get("ce") or "").strip()
+    d = DESKS[x["desk"]]
+    if en.lower() in NOT_A_CATEGORY or not fa:
+        fa, en = d["fa"], d["en"]
+    u = x["u"]
+    if u in AUTO_STORIES:
+        return fa, en, "automotive.html"
+    if u in TOPICS["health"]["stories"]:
+        return fa, en, "health.html"
+    if any(u in slugs for _k, _fa, _en, _dfa, _den, slugs, _l in HOUSING_CATS):
+        return fa, en, "housing.html"
+    words = f" {en.lower()} {fa} "
+    for keys, page in CAT_PAGES:
+        if any(k in words for k in keys) and (ROOT / page).exists():
+            return fa, en, page
+    return fa, en, d["href"] if (ROOT / d["href"]).exists() else None
+
+
+def cat_label(x, lead=False):
+    """The label as its own link (never inside the card's link: the card is a box with one stretched headline link).
+    On the lead: «گزارش منتخب · <category>» on one line."""
+    fa, en, page = cat_of(x)
+    name = t(esc(fa), esc(en))
+    cat = f'<a class="dm-cat" href="{page}">{name}</a>' if page else f'<span class="dm-cat">{name}</span>'
+    if lead:
+        return f'<span class="dm-catline ld-kick">{t("گزارش منتخب", "Lead report")}<span class="dm-sep" aria-hidden="true">·</span>{cat}</span>'
+    return f'<span class="dm-catline">{cat}</span>'
+
+
+def go(x, inner, cls="fp-t"):
+    """The headline: the one link of a home card, stretched over the whole card (CSS .dm-go::after)."""
+    return f'<b class="{cls}"><a class="dm-go" href="{esc(x["u"])}">{inner}</a></b>'
+
+
 def card(x, kind="std"):
+    if HOME and kind == "slide":   # "Latest" on the home page: the category is its own link (17 Dec 2026)
+        return (f'<div class="fp-card fp-{kind} dm-box">'
+                f'<span class="fp-img">{cover(x, kind="slide")}</span>'
+                f'<span class="fp-body">{cat_label(x)}{go(x, t(esc(x["f"]), esc(x["t"])))}'
+                f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></div>')
     return (f'<a class="fp-card fp-{kind}" href="{esc(x["u"])}">'
             f'<span class="fp-img">{cover(x, kind="slide" if kind == "slide" else "std")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{when(x)}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></a>')
 
 
 def row(x):
     return (f'<a class="fp-row" href="{esc(x["u"])}"><span class="fp-thumb">{cover(x, kind="row")}</span>'
             f'<span class="fp-body">{pill(x)}<b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b>'
-            f'<span class="fp-meta">{when(x)}</span></span></a>')
+            f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span></a>')
 
 
 def head(title_fa, title_en, more=None):
@@ -375,22 +489,21 @@ def lead(items):
     two or three lines of standfirst, the whole card clickable; picks as plain rows of equal height."""
     main, picks = items[0], items[1:4]
     rows = "".join(
-        f'<a class="ld-row" href="{esc(x["u"])}"><span class="ld-rt">{pill(x)}<b>{t(esc(x["f"]), esc(x["t"]))}</b>'
-        f'<span class="fp-meta">{when(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></a>'
+        f'<div class="ld-row dm-box"><span class="ld-rt">{cat_label(x)}{go(x, t(esc(x["f"]), esc(x["t"])), "ld-rh")}'
+        f'<span class="fp-meta">{when(x)}{kind_note(x)}</span></span><span class="ld-th{" is-ph" if photo_of(x) else ""}">{cover(x, kind="pick")}</span></div>'
         for x in picks)
     return f"""
     <section class="ld" aria-label="Lead">
-      <a class="ld-main" href="{esc(main['u'])}">
+      <div class="ld-main dm-box">
         <span class="ld-img{" is-ph" if photo_of(main) else ""}">{cover(main, eager=True, kind="lead")}{credit(main)}</span>
         <span class="ld-body">
-          <span class="ld-kick">{t("گزارش منتخب", "Lead report")}</span>
-          {pill(main)}
-          <b class="ld-t">{t(esc(main['f']), esc(main['t']))}</b>
+          {cat_label(main, lead=True)}
+          {go(main, t(esc(main['f']), esc(main['t'])), "ld-t")}
           <span class="ld-dek">{t(esc(dek(main, 'fa')), esc(dek(main, 'en')))}</span>
-          <span class="fp-meta ld-when">{when(main)}</span>
+          <span class="fp-meta ld-when">{when(main)}{kind_note(main)}</span>
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
-      </a>
+      </div>
       <div class="ld-picks">
         <span class="ld-h">{t("انتخاب تحریریه", "Editors' picks")}</span>
         {rows}
@@ -410,15 +523,28 @@ def credit(x):
     return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
 
 
+def clip(text, n=170):
+    """At most n characters, cut at a word boundary and ended with «…» (18 Dec 2026: the lead's standfirst stopped
+    mid-word, «…با منب»). Text that fits is returned whole."""
+    text = " ".join(text.split())
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    space = cut.rfind(" ")
+    if space > n // 2:
+        cut = cut[:space]
+    return cut.rstrip(" ،,؛;:-–—(«") + "…"
+
+
 def dek(x, lang):
     """A short standfirst. The index keeps one description per page (Persian); English pages have their own."""
     if lang == "fa":
-        return (x.get("d") or "").split(". Ditoman")[0][:170]
+        return clip((x.get("d") or "").split(". Ditoman")[0])
     p = ROOT / x["u"].replace(".html", ".en.html")
     if p.exists():
         m = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8"))
         if m:
-            return html.unescape(m.group(1))[:170]
+            return clip(html.unescape(m.group(1)))
     return ""
 
 
@@ -452,22 +578,33 @@ def market_numbers():
     ir, gl = m["iran"], m["global"]
 
     def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
-        up = chg >= 0
-        arrow = "▲" if up else "▼"
+        # 18 Dec 2026: no change (0.00% once rounded) is neutral, without an arrow; a missing change shows nothing
+        try:
+            chg = float(chg)
+        except (TypeError, ValueError):
+            chg = None
+        if chg is None or chg != chg:
+            move = ""
+        else:
+            pct = t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")
+            if round(chg, 2) == 0:
+                move = f'<span class="fp-chg fl">{pct}</span>'
+            else:
+                up = chg > 0
+                move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
         return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
-                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>'
-                f'<span class="fp-chg {"up" if up else "dn"}">{arrow} {t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")}</span></div>')
+                f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>{move}</div>')
 
     def toman(v):
         return fa_num(f"{v:,.0f}"), f"{v:,.0f}"
     cells = []
     for key, fa, en in (("usd", "دلار", "US dollar"), ("cny", "یوان چین", "Chinese yuan")):
         f, e = toman(ir[key]["value_toman"])
-        cells.append(cell(fa, en, f, e, ir[key]["chg"], "تومان", "toman"))
+        cells.append(cell(fa, en, f, e, ir[key].get("chg"), "تومان", "toman"))
     g = ir["gold18_gram"]["value_toman"] / 1e6
-    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"]["chg"], "میلیون تومان", "M toman"))
+    cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"].get("chg"), "میلیون تومان", "M toman"))
     b = gl["btc"]["value"]
-    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"]["chg"], "دلار", "USD"))
+    cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"].get("chg"), "دلار", "USD"))
     ts = datetime.datetime.fromisoformat(m["fetched_utc"])
     stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
     stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
@@ -502,7 +639,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
       <a class="fp-wide" href="{esc(first['u'])}">
         <span class="fp-wide-img">{cover(first)}</span>
         <span class="fp-wide-body">{pill(first)}<b class="fp-wide-t">{t(esc(first['f']), esc(first['t']))}</b>
-        <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>
+        <span class="fp-dek">{t(esc(dek(first, 'fa')), esc(dek(first, 'en')))}</span>{f'<span class="fp-meta">{when(first)}{kind_note(first)}</span>' if HOME else ''}
         <span class="fp-cta fp-cta-g">{t("بخوانید", "Read")}<i aria-hidden="true"></i></span></span>
       </a>
       <div class="fp-four">{''.join(card(x) for x in rest[:4])}</div>
@@ -635,7 +772,7 @@ def menu_panel():
     """The "all sections" menu: a full-screen list on phones and tablets, a dropdown of columns on wider screens."""
     ch = [("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ("https://ble.ir/Ditoman", "بله", "Bale"),
           ("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-          ("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]
+          ("https://www.instagram.com/ditoman.media/", "اینستاگرام", "Instagram")]
 
     def tile(h, fa, en, k):
         if h is None:   # planned section (arts and culture, sports and health...): kept in MORE, not shown until it has pages
@@ -1037,7 +1174,7 @@ def footer_o(show_editions=False):
                                link("about.html", "درباره‌ی دیتومان", "About Ditoman"), link("editorial.html", "خط‌مشی تحریریه", "Editorial policy"), link("contact.html", "تماس", "Contact")]),
         (("کانال‌ها", "Channels"), [ext("https://t.me/Ditoman_tm", "تلگرام", "Telegram"), ext("https://ble.ir/Ditoman", "بله", "Bale"),
                                    ext("https://eitaa.com/DiToman", "ایتا", "Eitaa"), ext("https://rubika.ir/DiToman", "روبیکا", "Rubika"),
-                                   ext("https://www.instagram.com/ditoman.tmn/", "اینستاگرام", "Instagram")]),
+                                   ext("https://www.instagram.com/ditoman.media/", "اینستاگرام", "Instagram")]),
     ]
     html_cols = "".join(f'<div class="fo-col"><h3>{t(*h)}</h3>{"".join(items)}</div>' for h, items in cols)
     return f"""<footer class="fo">
@@ -1093,8 +1230,8 @@ body[data-fp="o"] .tk-head { color: var(--ob) !important; } body[data-fp="o"] .t
 body[data-fp="o"] .fp { color: var(--ob); padding-top: 28px; }
 body[data-fp="o"] .fp-meta { color: var(--ink2); }
 body[data-fp="o"] .fp-pill { border-radius: 2px; font-size: 0.72rem; padding: 2px 9px; }
-/* one label style for every desk; see desk-labels in theme.css */
-body[data-fp="o"] .fp-pill { background: #090909 !important; color: #f2a01f !important; }
+/* one label style for every desk, plain text (17 Dec 2026); see desk-labels in theme.css */
+body[data-fp="o"] .fp-pill { background: none; color: #5C5248; border: 0; border-radius: 0; padding: 0; font-size: 0.84rem; font-weight: 600; }
 body[data-fp="o"] .fp-kicker { display: inline-block; align-self: flex-start; background: var(--saf); color: var(--ob); padding: 3px 12px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0; }
 /* lead */
 body[data-fp="o"] .fp-lead { gap: 34px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
@@ -1445,6 +1582,8 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .tb-list .fp-hl { border-top: 1px solid var(--line); margin-top: 0; padding: 12px 0; }
 .tb-list .fp-hl:first-child { border-top: 2px solid var(--dk); }
 @media (max-width: 760px) { .fp-topics { grid-template-columns: minmax(0, 1fr); } }
+.fp-topics.tb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .fp-topics.tb-3 { grid-template-columns: minmax(0, 1fr); } .fp-topics.tb-3 > .dm-sec + .dm-sec { margin-top: 30px; } }
 
 /* phones (4 Dec 2026): the lead report comes straight after the banner, the quick paths right under it, so the main
    story is on the first screen; the gaps are set here because a flex column does not merge margins */
@@ -1460,7 +1599,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 .ld-when { color: var(--ink2); font-size: 0.8rem; }
 """
 
-def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, show_editions=False):
+def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, show_editions=False, extra_css=""):
     """Head, header, footer and scripts from posts.html; the menu is replaced by the proposed one."""
     import nav_v2
     d = nav_v2.restore((ROOT / "posts.html").read_text(encoding="utf-8"))
@@ -1472,7 +1611,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, sh
     hd = re.sub(r'\s*<link rel="canonical"[^>]*>', "", hd)
     hd = re.sub(r'<meta property="og:(title|description|url)"[^>]*>\s*', "", hd)
     hd = hd.replace('<link rel="stylesheet" href="theme.css', f"<style>{CSS}{OBS}</style>\n  <link rel=\"stylesheet\" href=\"theme.css")
-    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n' + (f'<meta name="x-desc-en" content="{esc(desc_en)}" />\n' if desc_en else "")
+    hd += ("" if LIVE else '<meta name="robots" content="noindex, nofollow" />\n') + f'<style>{icon_css()}</style>\n<meta name="x-title-en" content="{esc(title_en)}" />\n' + (f'<meta name="x-desc-en" content="{esc(desc_en)}" />\n' if desc_en else "") + (f'<style id="home-polish">{extra_css}</style>\n' if extra_css else "")
     header = header_fix(re.search(r"<header>.*?</header>", d, re.S).group(0), active)
     footer = footer_o(show_editions) if THEME == "o" else re.search(r"<footer[^>]*>.*?</footer>", d, re.S).group(0)
     tail = "\n".join(re.findall(r'<script[^>]*src="[^"]+"[^>]*></script>', d[d.index("</footer>"):]))
@@ -1491,7 +1630,7 @@ def credits_page(items):
         x = by_slug.get(slug)
         if not x:
             continue
-        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph["licence_url"] else keep(ph["licence"])
+        lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph.get("licence_url") else keep(ph["licence"])
         rows.append(
             f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
             f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
@@ -1499,8 +1638,8 @@ def credits_page(items):
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
             f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
             f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
-            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph["year"] else t("ثبت نشده", "not recorded")}</dd></div>'
-            f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if ph["source"].startswith("http") else keep("Wikimedia Commons")}</dd></div>'
+            f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph.get("year") else t("ثبت نشده", "not recorded")}</dd></div>'
+            f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if (ph.get("source") or "").startswith("http") else keep("Wikimedia Commons")}</dd></div>'
             f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{keep(ph.get("retrieved") or "2026-12-02")}</dd></div></dl></div></div>')
     body = f"""
     <section class="hub-hero" style="--dk:#090909">
@@ -1514,7 +1653,7 @@ def credits_page(items):
 
 
 # ---------- stage B homepage (3 Dec 2026): banner, quick paths, cost of living, guides, cars ----------
-AUTO_STORIES = ["tariff-hybrid-customs-iran-2026.html", "iran-car-imports-decade.html", "rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "iran-vehicles.html", "ford-cologne-end-of-car-production.html",
+AUTO_STORIES = ["iran-free-zone-car-imports-1405.html", "zangan-motor-dongfeng-huge-iran.html", "cybertruck-future-of-cars-2026.html", "tariff-hybrid-customs-iran-2026.html", "iran-car-imports-decade.html", "rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "iran-vehicles.html", "ford-cologne-end-of-car-production.html",
                 "tesla-emag-german-engineering-robots.html", "china-iran-rail-trade-routes.html"]
 
 # The cars hub is organised the way a reader thinks about a car, not the way the industry files it:
@@ -1523,12 +1662,12 @@ AUTO_CATS = [
     ("ir", "خودروی ایرانی", "Iranian-built",
      "تولید داخل، خودروسازان بورسی و تاریخ صنعتی که از پیکان شروع شد",
      "Domestic production, the listed carmakers, and an industry that began with the Paykan",
-     ["iran-vehicles.html"],
+     ["zangan-motor-dongfeng-huge-iran.html", "iran-vehicles.html"],
      [("iran-industry.html", "خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")]),
     ("im", "خودروی وارداتی", "Imported",
      "سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید",
      "The three import routes, the conditions on each, and the world market they come from",
-     ["tariff-hybrid-customs-iran-2026.html", "iran-car-imports-decade.html", "rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
+     ["iran-free-zone-car-imports-1405.html", "zangan-motor-dongfeng-huge-iran.html", "tariff-hybrid-customs-iran-2026.html", "iran-car-imports-decade.html", "rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
       "tesla-emag-german-engineering-robots.html"],
      [("china-iran-rail-trade-routes.html", "مسیرهای تجاری و ترانزیت", "Trade routes and transit")]),
     ("cl", "خودروی کلاسیک", "Classic",
@@ -1545,7 +1684,7 @@ def banner():
     return f"""
     <section class="fp-banner" aria-label="Ditoman">
       <img src="img/hero/tehran-1600.webp" srcset="img/hero/tehran-960.webp 960w, img/hero/tehran-1600.webp 1600w, img/hero/tehran-2400.webp 2400w" sizes="100vw"
-           width="1600" height="405" alt="" fetchpriority="high" decoding="async" />
+           width="1600" height="405" alt="" loading="lazy" fetchpriority="low" decoding="async" />
       <div class="fp-banner-in">
         <h1>{t("دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان <em>به زبان ساده</em>", "Ditoman: economy, technology and opportunity in Iran and the world, <em>made simple</em>")}</h1>
         <p class="fp-motto" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></p>
@@ -1752,7 +1891,7 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
     ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
      "جایی که ساختمان خانه می‌شود: سرپناه و بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
      "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
-     ["iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
+     ["berlin-housing-rents-150000.html", "rent-or-buy-home-iran.html", "iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
       "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
      [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
       ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
@@ -1847,13 +1986,13 @@ def housing(items):
 TOPICS = {
     "culture": {"href": "culture.html", "fa": "هنر، فرهنگ و میراث", "en": "Arts, culture and heritage", "color": "#7B4DFF",
                 "sub": ("شهرها، میراث جهانی، هنر و اقتصاد فرهنگ؛ با داده و منبع.", "Cities, world heritage, art and the economy of culture, with data and sources."),
-                "stories": ["oldest-cities.html", "toys-kidults.html"],
+                "stories": ["tehran-auction-art-market-2026.html", "oldest-cities.html", "toys-kidults.html"],
                 "links": [("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites", "میراث ثبت‌شده در یونسکو", "Sites inscribed by UNESCO"),
                           ("iran-tourism.html", "گردشگری و فرهنگ", "Tourism and culture", "حوزه‌ی فرهنگ در ایران نویگیتر", "The culture area of Iran Navigator"),
                           ("book-the-story-of-art.html", "خلاصه کتاب «داستان هنر»", "Book summary: The Story of Art", "گامبریچ، در کتابخانه‌ی دیتومان", "Gombrich, in the Ditoman library")]},
     "health": {"href": "health.html", "fa": "سلامت و پزشکی", "en": "Health and medicine", "color": "#0B8F88",
                "sub": ("دارو، تجهیزات پزشکی و دانش سلامت؛ دستاوردهای مستند، نه توصیه‌ی درمانی.", "Medicines, medical technology and health science: documented achievements, not medical advice."),
-               "stories": ["push-ups-at-98-never-too-late.html", "pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
+               "stories": ["mers-china-early-detection-2026.html", "iran-medicine-currency-1405.html", "walking-economy-iran-inactivity-cost.html", "push-ups-at-98-never-too-late.html", "healthy-years-eighty.html", "iran-everyday-habits-public-health.html", "pylon-sports-assessment.html", "savor-carbon-butter.html", "cinnagen.html", "sina-surgical-robot.html", "arak-biodegradable-bone-implant.html", "ai-drug-design-tencent-nature.html",
                            "weight-loss-drugs-economy-glp1.html", "brain-computer-interface-mental-privacy.html"],
                "links": []},
 }
@@ -1886,32 +2025,242 @@ def topic_hub(key, items):
     return shell(d["href"], f"{d['fa']} | دیتومان", f"{d['en']} | Ditoman", d["sub"][0], body, active=key, desc_en=d["sub"][1])
 
 
+def housing_col(items):
+    """Architecture, building and housing: one more column of headlines beside health and culture (same column design)."""
+    want = {u for c in HOUSING_CATS for u in c[5]}
+    rows = "".join(headline(x) for x in [x for x in items if x["u"] in want][:3])
+    if not rows:
+        return ""
+    return (f'<div class="tb-col dm-sec" style="--dk:#3E7CB1">{head("معماری، ساختمان و مسکن", "Architecture, building and housing", "housing.html")}'
+            f'<div class="tb-list">{rows}</div></div>')
+
+
 def topics_band(items):
-    """Arts and culture, health and medicine: two short columns of headlines, after the main sections."""
+    """Life and culture (home page part 8): architecture and housing, health and medicine, arts and culture,
+    short columns of headlines in the order the manager set (17 Dec 2026)."""
     by = {x["u"]: x for x in items}
-    cols = []
-    for key in ("culture", "health"):
+    cols = [housing_col(items)]
+    for key in ("health", "culture"):
         d = TOPICS[key]
         rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
         cols.append(f'<div class="tb-col dm-sec" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
-    return f'<section class="fp-sec fp-topics">{"".join(cols)}</section>'
+    cols = [c for c in cols if c]
+    return f'<section class="fp-sec fp-topics{" tb-3" if len(cols) == 3 else ""}">{"".join(cols)}</section>'
+
+
+HOME_CSS = """
+/* ---------- home page polish (manager, 17 Dec 2026, part ج; after Ditoman-Home-Full-Preview.pdf) ----------
+   Only on the home page (shell(extra_css=...)), after theme.css. Colours, fonts, logo and the ten parts are unchanged. */
+/* 2. news cards without a white box: picture, title, date and a line under it. The boxes of cost of living,
+   bourse and calendar, guides, the market of the day, today's learning and TMN stay. */
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card {
+  background: none; border: 0; border-radius: 0; box-shadow: none; transform: none;
+  border-bottom: 1px solid var(--line, #e2d5c5); overflow: visible; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card .fp-body { padding: 12px 0 14px; gap: 6px; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card .fp-img { border-radius: 2px; }
+body:not(#_) main.fp :is(#latest, #markets, #lights, #technology, #auto) .fp-card:hover .fp-t {
+  text-decoration: underline; text-decoration-color: #FFD000; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* 3. the category label only in Latest and in the lead with the editors' picks */
+body:not(#_) main.fp .fp-sec:not(#latest) .fp-pill { display: none; }
+/* 4. the kind of picture moves from the photo to the date line */
+body:not(#_) main.fp .fp-kind { display: none; }
+body:not(#_) main.fp .fp-pk { white-space: nowrap; }
+body:not(#_) main.fp .fp-pk::before { content: "·"; margin-inline: 6px; }
+body:not(#_) main.fp .fp-wide-body .fp-meta { margin-top: -4px; }
+/* 6. one frame for the pictures of a row (3:2): a photo fills it around its focus point, a designed cover is shown whole */
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img { aspect-ratio: 3 / 2; }
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img img { width: 100%; height: 100% !important; object-fit: contain; }
+body:not(#_) main.fp :is(.fp-three, .fp-four, .fp-track, .fp-split) .fp-card .fp-img img.ph { object-fit: cover; }
+body:not(#_) main.fp :is(.fp-three, .fp-four) { align-items: start; }
+/* 5. the same space between all sections; title, saffron line and "See all" on one line */
+body:not(#_) main.fp > :is(.dm-sec, .fp-pair, .fp-banner, .fp-topics, .fp-sec) { margin-top: 56px; }
+body:not(#_) main.fp > .ld:first-child { margin-top: 28px; margin-bottom: 0; }
+body:not(#_) main.fp > .fp-banner { margin-bottom: 0; }
+body:not(#_) main.fp > .fp-quick { margin-top: 14px; margin-bottom: 0; }
+body:not(#_) main.fp > .fp-sec + .fp-sec:not(.dm-sec) { margin-top: 56px; }
+body:not(#_) main.fp .dm-sec > .fp-head { align-items: center; min-height: 42px; margin-bottom: 18px; }
+body:not(#_) main.fp .dm-sec > .fp-head h2 { margin: 0; }
+body:not(#_) main.fp .dm-sec > .fp-head .fp-more { align-self: center; white-space: nowrap; }
+@media (max-width: 960px) {
+  body:not(#_) main.fp :is(#technology, #auto) .fp-three .fp-card,
+  body:not(#_) main.fp #lights .fp-four .fp-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; }
+  body:not(#_) main.fp #lights .fp-four { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body:not(#_) main.fp :is(#technology, #auto) .fp-three { gap: 0; }
+  body:not(#_) main.fp :is(#technology, #auto, #lights) :is(.fp-three, .fp-four) .fp-card .fp-img { aspect-ratio: 1 / 1; }
+  body:not(#_) main.fp :is(#technology, #auto, #lights) :is(.fp-three, .fp-four) .fp-card .fp-body { padding: 0; }
+  body:not(#_) main.fp > :is(.dm-sec, .fp-pair, .fp-banner, .fp-topics, .fp-sec) { margin-top: 40px; }
+  body:not(#_) main.fp > .fp-sec + .fp-sec:not(.dm-sec) { margin-top: 40px; }
+}
+"""
+
+
+# ---------- the home page order (manager, 17 Dec 2026; locked until 31 Mar 2027): ten parts, top to bottom ----------
+# 1 lead and editors' picks, 2 latest, 3 markets, 4 inside Iran, 5 the Tehran banner and quick paths, 6 Lights On,
+# 7 science and technology, 8 life and culture, 9 learning and TMN, 10 the footer (nav_v2.py writes it). The first
+# element of each part carries data-fs="N"; HOME_JS reports to analytics how far down each visitor came.
+HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "tehran", "lights-on", "science-tech", "life-culture", "learning", "footer"]
+
+
+def part(n, block):
+    """Mark the first tag of a block as the start of home page part n."""
+    return re.sub(r"<(section|div|nav)\b", lambda m: f'<{m.group(1)} data-fs="{n}"', block, count=1) if block else ""
+
+
+def market_tools():
+    """Part 3: the stock exchange and the market calendar, in the same box as the practical guides."""
+    return f"""
+    <section class="fp-sec fp-guides dm-sec" id="market-tools">
+      {head("بورس و تقویم بازار", "Stock exchange and market calendar", "markets.html")}
+      <div class="gb-in">
+        <a class="gb-main" href="bourse.html"><b>{t("تالار بورس", "Stock exchange")}</b>
+          <span>{t("بورس و فرابورس تهران؛ نمای بازار و جست‌وجوی شرکت‌های بورسی", "Tehran Stock Exchange and Fara Bourse: market view and a search of listed companies")}</span></a>
+        <a class="gb-main" href="calendar.html"><b>{t("تقویم بازار", "Market calendar")}</b>
+          <span>{t("رویدادهایی که بازار را تکان می‌دهند، با ساعت تهران", "The events that move markets, in Tehran time")}</span></a>
+      </div>
+    </section>"""
+
+
+TEHRAN_TZ = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # no daylight saving
+
+
+def atlas_pool():
+    """Iranian markets of the atlas with a page, an English twin and a sourced photo, in a fixed order:
+    [slug, image, name fa, name en, line fa, line en, photo credit]."""
+    try:
+        data = json.loads((ROOT / "data/iran/ditoman-markets-atlas-v3-2.json").read_text(encoding="utf-8"))["markets"]
+        photos = json.loads((ROOT / "data/iran/markets-atlas-photos.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError, KeyError):
+        return []
+    pool = []
+    for m in sorted(data, key=lambda m: m["id"]):
+        if m.get("scope") != "IR":   # Iranian markets only (manager, 17 Dec 2026)
+            continue
+        ph = photos.get(m["id"])
+        img = f"img/markets-atlas/{m['id'].lower()}.webp"
+        if not ph or not (ROOT / img).exists() or not all((ROOT / f"{m['slug_en']}{x}").exists() for x in (".html", ".en.html")):
+            continue
+        line_fa = "، ".join(x for x in (m.get("city"), m.get("country")) if x)
+        if m.get("special_status"):
+            line_fa += " · " + m["special_status"]
+        line_en = ((m.get("seo") or {}).get("description_en") or "")[:110]
+        pool.append([m["slug_en"], img, m["name_fa"], m["name_en"], line_fa[:110], line_en, f'{ph["author"]}, {ph["license"]}'])
+    return pool
+
+
+def market_day():
+    """Part 4: «بازار روز», one Iranian market of the atlas a day (Tehran date), in the company-of-the-day card.
+    The page is not rebuilt every day, so HOME_JS turns the card to the day's market when the date has moved on."""
+    pool = atlas_pool()
+    if not pool:
+        return ""
+    slug, img, fa, en, lfa, len_, cr = pool[datetime.datetime.now(TEHRAN_TZ).date().toordinal() % len(pool)]
+    data = json.dumps(pool, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""
+    <section class="fp-sec fp-guides dm-sec" id="market-day">
+      {head("اطلس بازارها", "Markets atlas", "markets-atlas.html")}
+      <a class="fp-comp" href="{slug}.html" data-md>
+        <img src="{img}" alt="" loading="lazy" width="720" height="480" style="object-fit:cover" />
+        <span class="fp-comp-b"><small>{t("بازار روز", "Market of the day")}</small>
+        <b>{t(esc(fa), esc(en))}</b>
+        <span>{t(esc(lfa), esc(len_))}</span></span>
+      </a>
+      <p class="gb-note" data-md-cr>{t("عکس:", "Photo:")} <span translate="no"><!--i18n:keep-->{esc(cr)}<!--/i18n:keep--></span></p>
+      <script type="application/json" id="md-data">{data}</script>
+    </section>"""
+
+
+HOME_JS = """
+<script>
+(function () {
+  var L = document.documentElement.lang === "en" ? "en" : "fa";
+  /* «بازار روز»: the market of today's Tehran date, even when the page was built on an earlier day */
+  try {
+    var box = document.getElementById("md-data"), card = document.querySelector("[data-md]");
+    if (box && card) {
+      var pool = JSON.parse(box.textContent), d = new Date(Date.now() + 3.5 * 3600e3);
+      var day = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5) + 719163;
+      var m = pool[day % pool.length];
+      if (m && card.getAttribute("href").replace(/(\\.en)?\\.html$/, "") !== m[0]) {
+        card.setAttribute("href", m[0] + (L === "en" ? ".en.html" : ".html"));
+        card.querySelector("img").setAttribute("src", m[1]);
+        var two = function (el, fa, en) { if (!el) return; var s = el.querySelectorAll(".i-fa, .i-en"); if (s.length === 2) { s[0].textContent = fa; s[1].textContent = en; } else { el.textContent = L === "en" ? en : fa; } };
+        two(card.querySelector(".fp-comp-b > b"), m[2], m[3]);
+        two(card.querySelector(".fp-comp-b > span"), m[4], m[5]);
+        var cr = document.querySelector("[data-md-cr] [translate]"); if (cr) cr.textContent = m[6];
+      }
+    }
+  } catch (e) {}
+  /* scroll depth: each of the ten parts is reported once per visit when it comes into view (GA4 and GoatCounter) */
+  var NAMES = __PARTS__;
+  function depth() {
+  var parts = [].slice.call(document.querySelectorAll("[data-fs]"));
+  var foot = document.querySelector("footer.fo2") || document.querySelector("footer");
+  if (foot) { foot.setAttribute("data-fs", "10"); parts.push(foot); }
+  if (!("IntersectionObserver" in window) || !parts.length) return;
+  var queue = [], done = {};
+  function flush() {
+    if (!window.goatcounter || !window.goatcounter.count) return false;
+    while (queue.length) { var q = queue.shift(); try { window.goatcounter.count({ path: q, title: q, event: true }); } catch (e) {} }
+    return true;
+  }
+  function report(n) {
+    if (!n || done[n]) return; done[n] = 1;
+    var name = ("0" + n).slice(-2) + "-" + NAMES[n - 1];
+    try { if (window.gtag) window.gtag("event", "home_section", { section: name, section_index: n, page_lang: L }); } catch (e) {}
+    queue.push("home-depth-" + L + "-" + name);
+    if (!flush()) { var tries = 0, iv = setInterval(function () { if (flush() || ++tries > 30) clearInterval(iv); }, 1000); }
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { report(+e.target.getAttribute("data-fs")); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -15% 0px" });
+  parts.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", depth); else depth();   /* the footer comes after this script */
+})();
+</script>""".replace("__PARTS__", json.dumps(HOME_PARTS))
 
 
 def front(items):
-    feed = [x for x in items if x["desk"] not in ("library",)]
-    lead_pool = lead_items([x for x in feed if x["k"] == "story"])
+    global HOME
+    HOME = True
+    try:
+        return _front(items)
+    finally:
+        HOME = False
+
+
+def _front(items):
+    # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
+    # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
+    # rollback: "home_auto": false in data/front.json gives back the home page as it was before (cards on
+    # classic.html, pins without "from", built by Search upkeep)
+    if FRONT.get("home_auto"):
+        import home_feed
+        items = home_feed.pool(items, published_at, valid_image, desk_of)
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        main, picks, why = home_feed.lead([x for x in feed if x["k"] == "story"])
+        lead_pool = [main] + picks if main else []
+        print(f"Home page lead: {main['u'] if main else None} ({why}); picks: {[x['u'] for x in picks]}")
+    else:
+        feed = [x for x in items if x["desk"] not in ("library",)]
+        lead_pool = lead_items([x for x in feed if x["k"] == "story"])
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    body = (banner() + quick() + (lead(lead_pool) if lead_pool else "") + latest(rest)
-            + f'<div class="fp-pair">{guides_band()}{living()}</div>'
-            + desk_band("markets", rest, 6, numbers=True) + auto_band(items) + navigator()
-            + desk_band("lights", rest, 5, layout="feature")
-            + desk_band("technology", rest, 6, layout="grid3")
+    auto = auto_band(items)
+    body = (part(1, lead(lead_pool) if lead_pool else "")
+            + part(2, latest(rest))
+            + part(3, desk_band("markets", rest, 6, numbers=True)) + f'<div class="fp-pair">{living()}{market_tools()}</div>'
+            + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
+            + part(5, banner()) + quick()
+            + part(6, desk_band("lights", rest, 5, layout="feature"))
+            + part(7, desk_band("technology", rest, 6, layout="grid3"))
             + (video_band(feed) if not LIVE else "")
-            + topics_band(items) + learn_library(items) + tmn_band())
+            + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
+            + part(9, learn_library(items)) + tmn_band()
+            + HOME_JS)
     return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
-                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE)
+                 "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE, extra_css=HOME_CSS)
 
 
 def hub(key, items):
@@ -2037,12 +2386,19 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
     return out
 
 
+HOME_ONLY = "--home-only" in sys.argv   # only index.html and index.en.html (the home page workflow, home.yml)
+
+
 def main():
     items = load()
     home = "index.html" if LIVE else "front.html"
     if LIVE:
         keep_classic()
-    pages = {home: front(items)}
+    # with "home_auto" in data/front.json, the home page belongs to the home page workflow (home.yml), which
+    # rebuilds it after every publish and every half hour; the full build (Search upkeep) then leaves it alone,
+    # so the two never write the same file
+    skip_home = LIVE and FRONT.get("home_auto") and not HOME_ONLY
+    pages = {} if skip_home else {home: front(items)}
     en_titles = {home: "Ditoman: Economy, Technology and Opportunity, Made Simple"}
     for k in ("markets", "technology", "lights"):
         pages[DESKS[k]["href"]] = hub(k, items)
@@ -2057,7 +2413,22 @@ def main():
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"
+    kept = {}
+    if HOME_ONLY:   # the other pages stay as Search upkeep last wrote them
+        pages = {home: pages[home]}
+        if "--full-home" not in sys.argv:
+            # Search upkeep goes on to rewrite the head and footer of index.html (meta, hreflang, the menu); if
+            # this build wrote its own head and footer, the two would undo each other on every run. So only the
+            # page content (<main>) is replaced and the rest stays as it is on main.
+            for f in (ROOT / home, ROOT / home.replace(".html", ".en.html")):
+                if f.exists():
+                    kept[f] = f.read_text(encoding="utf-8")
     publish(pages, en_titles)
+    for f, old in kept.items():
+        new = f.read_text(encoding="utf-8")
+        a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
+        if a and b:
+            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 
@@ -2070,16 +2441,6 @@ def bourse_page(pages, en_titles):
     en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
 
 
-def bourse_only():
-    """--live --bourse-only: rebuild bourse.html and bourse.en.html from data/iran/tse and nothing else, through the
-    same steps as the full live build (run daily by .github/workflows/bourse.yml; PLAN-2027-Q1, route D)."""
-    assert LIVE, "--bourse-only writes the public pages: use it with --live"
-    pages, en_titles = {}, {}
-    bourse_page(pages, en_titles)
-    publish(pages, en_titles)
-    print("bourse.html + bourse.en.html rebuilt")
-
-
 def publish(pages, en_titles):
     """Write each page and its English twin; on the live site add hreflang, SEO tags and navigation v2."""
     import build_en_pages as E
@@ -2088,7 +2449,7 @@ def publish(pages, en_titles):
         if LIVE:
             src = E.put_hreflang(src, name)
         (ROOT / name).write_text(src, encoding="utf-8")
-        en = E.make_en(src, name, names)
+        en = prioritize_english_lead(E.make_en(src, name, names))
         en = re.sub(r"<title>.*?</title>", f"<title>{html.escape(en_titles[name], quote=False)}</title>", en, count=1, flags=re.S)
         (ROOT / name.replace(".html", ".en.html")).write_text(en, encoding="utf-8")
     if LIVE:   # canonical, social tags and structured data, exactly as the SEO tool writes them for every page
@@ -2102,6 +2463,23 @@ def publish(pages, en_titles):
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
         import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
+
+
+def bourse_only():
+    """--live --bourse-only: rebuild bourse.html and bourse.en.html from data/iran/tse and nothing else, through the
+    same steps as the full live build, links inside the text included (bourse.yml, once a day; PLAN-2027-Q1, route D)."""
+    assert LIVE, "--bourse-only writes the public pages: use it with --live"
+    import build_links as L
+    pages, en_titles = {}, {}
+    bourse_page(pages, en_titles)
+    publish(pages, en_titles)
+    cfg, rx, _ = L.load()
+    L.AVOID[:] = [x.lower() for x in cfg.get("avoid", [])]
+    files = [ROOT / "bourse.html", ROOT / "bourse.en.html"]
+    new, _ = L.link_all(files, rx, {p.name for p in ROOT.glob("*.html")}, set(cfg["skip_sources"]))
+    for name, text in new.items():
+        (ROOT / name).write_text(text, encoding="utf-8")
+    print("bourse.html + bourse.en.html rebuilt")
 
 
 if __name__ == "__main__":

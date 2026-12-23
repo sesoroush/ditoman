@@ -1,114 +1,148 @@
 name: Tehran exchange midday summary
 
-# PLAN-2027-Q1, route D (approved by Soroush, 16 Dec 2026): ONE TSETMC fetch a day feeds both bourse.html and the
-# Telegram card.
-# Start: 13:45 Tehran, Saturday to Wednesday, by the Claude scheduled task "Ditoman bourse: start the daily run"
-# (a workflow_dispatch, on time), and as a backup by GitHub's own cron below, which has run hours late or early.
-# Telegram: scripts/bourse/gate.py lets the card out once per Tehran day, only 13:45-15:59 on a trading day and only
-# with data fetched in this run; a card ready before 14:00 waits for 14:00. Any other run updates the site only.
-# Safety: an empty or partial fetch changes nothing (scripts/tse/common.py guard); the fetch has a 10-minute budget.
-# By hand: Run workflow. skip_telegram=true (default) builds the card and updates the site without posting;
-# skip_telegram=false posts if the gate allows; force=true also lifts the 13:45-15:59 window (still once a day).
+# One card per trading day (Saturday to Wednesday), after the 12:30 Tehran close.
+# Start: every finished "Daily market report" run starts this one. The midday report is started on time (about 12:20
+# Tehran), so this run is there early and waits for 14:00. GitHub's own cron below is the backup (it often runs hours late).
+# No Claude run is needed.
+# Data: TSETMC, and when it does not answer, Rahavard 365 (scripts/bourse/fetch.py). Some GitHub machines cannot reach
+# either, so a run without data starts a new one on another machine, at most 5 times.
+# Telegram: once per Tehran day (market/bourse/posted.json), 14:00-21:30 Tehran, only with today's session, only from main.
+# By hand: Run workflow; skip_telegram=true (default) builds the card and the page but does not post.
+# Website (PLAN-2027-Q1, route D): the same fetch also gives bourse.html and bourse.en.html the newest completed session
+# (scripts/tse/refresh.py). That part runs after the Telegram post and can fail without stopping the card.
 on:
+  workflow_run:
+    workflows: ["Daily market report"]
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: "15 10 * * 0-3,6"   # 13:45 Tehran, backup start
-    - cron: "15 11 * * 0-3,6"   # 14:45 Tehran, catch-up if the first run failed
+    - cron: "17 10 * * 0-3,6"
+    - cron: "47 10 * * 0-3,6"
+    - cron: "23 11 * * 0-3,6"
   workflow_dispatch:
     inputs:
       skip_telegram:
-        description: "true = build the card and update the site, but do not post"
+        description: "true = build the card but do not post"
         default: "true"
-      force:
-        description: "true = post even outside 13:45-15:59 Tehran (still once a day, only with fresh data)"
-        default: "false"
       theme:
         description: "dark or light (dark = black ground, white text, cream header; light = cream ground)"
         default: "dark"
+      attempt:
+        description: "filled in by the workflow itself when it retries"
+        default: "1"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: bourse
+  group: bourse-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   bourse:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
+    env:
+      SKIP: ${{ github.event.inputs.skip_telegram || 'false' }}
+      ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+      THEME: ${{ github.event.inputs.theme || 'dark' }}
+      BOURSE_MW: /tmp/mw.json
+      BOURSE_SITE: /tmp/site.json
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }   # the newest commit, so posted.json is up to date in a queued run
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-
-      - name: Fetch live data (one fetch, 10-minute budget)
+      - name: Gate
+        id: gate
+        run: |
+          D="$(TZ=Asia/Tehran date +%F)"; T="$((10#$(TZ=Asia/Tehran date +%H%M)))"; W="$(TZ=Asia/Tehran date +%u)"
+          POSTED="$(jq -r .date market/bourse/posted.json 2>/dev/null || true)"
+          post=false; wait=0
+          if [ "$SKIP" != "true" ] && [ "$GITHUB_REF_NAME" = "main" ] && [ "$POSTED" != "$D" ] \
+             && [ "$W" != 4 ] && [ "$W" != 5 ] && [ "$T" -ge 1200 ] && [ "$T" -le 2130 ]; then
+            post=true
+            if [ "$T" -lt 1400 ]; then wait=$(( $(TZ=Asia/Tehran date -d "$D 14:00" +%s) - $(date +%s) )); fi
+          fi
+          run=true; if [ "$SKIP" != "true" ] && [ "$post" = "false" ]; then run=false; fi
+          echo "day=$D time=$T last posted=$POSTED post=$post run=$run wait=${wait}s"
+          { echo "day=$D"; echo "post=$post"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+      - name: Fetch live data
         id: fetch
-        timeout-minutes: 15
-        continue-on-error: true
-        env: { BOURSE_MW: /tmp/mw.json }
-        run: python3 scripts/bourse/fetch.py
-
-      - name: Refresh the site data (guarded; 0 = written, 2 = left as it was)
-        id: refresh
-        if: steps.fetch.outcome == 'success'
+        if: steps.gate.outputs.run == 'true'
         run: |
           set +e
-          python3 scripts/tse/refresh.py /tmp/mw.json
-          echo "code=$?" >> "$GITHUB_OUTPUT"
-
-      - name: Rebuild bourse.html and bourse.en.html
-        if: steps.refresh.outputs.code == '0'
-        run: python3 scripts/build_front.py --live --bourse-only && python3 scripts/build_links.py --only bourse.html bourse.en.html
-
-      - name: Telegram gate
-        id: gate
-        env:
-          REFRESHED: ${{ steps.refresh.outputs.code }}
-          SKIP: ${{ github.event.inputs.skip_telegram }}
-          FORCE: ${{ github.event.inputs.force }}
-        run: python3 scripts/bourse/gate.py | tee -a "$GITHUB_OUTPUT"
-
-      - name: Install renderer
-        if: steps.refresh.outputs.code == '0'
-        run: pip install playwright && playwright install --with-deps chromium
-
-      - name: Build card
-        id: card
-        if: steps.refresh.outputs.code == '0'
-        continue-on-error: true
-        env: { BOURSE_MW: /tmp/mw.json, BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
+          python3 scripts/bourse/fetch.py; code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 0 ] || [ $code -eq 2 ] || [ $code -eq 4 ]
+      - name: Try again on another machine
+        if: steps.fetch.outputs.code == '2'
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          D="$(TZ=Asia/Tehran date +%F)"
-          python3 scripts/bourse/build.py --date "$D"
-
+          if [ "$ATTEMPT" -ge 5 ]; then echo "::error::no source answered in 5 attempts"; exit 1; fi
+          sleep 60
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bourse.yml/dispatches" -f ref="$GITHUB_REF_NAME" \
+            -f "inputs[skip_telegram]=$SKIP" -f "inputs[theme]=$THEME" -f "inputs[attempt]=$((ATTEMPT + 1))"
+      - name: Install renderer
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'   # a skipped fetch gives null, and null == '0' is true here
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Build card
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'
+        env: { BOURSE_THEME: "${{ github.event.inputs.theme || 'dark' }}" }
+        run: python3 scripts/bourse/build.py --date "${{ steps.gate.outputs.day }}"
       - name: Post to Telegram
-        if: steps.gate.outputs.post == 'true' && steps.card.outcome == 'success'
+        if: steps.fetch.outputs.code == '0' && steps.gate.outputs.post == 'true'
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@Ditoman_tm' }}
-          WAIT: ${{ steps.gate.outputs.wait }}
         run: |
-          if [ "${WAIT:-0}" -gt 0 ]; then echo "waiting ${WAIT}s for 14:00 Tehran"; sleep "$WAIT"; fi
           R="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" --form-string "chat_id=$CHAT_ID" \
             -F "photo=@market/bourse/latest.png" --form-string "caption=$(cat market/bourse/caption.txt)")"
           echo "$R" | jq '{ok, description, message_id: .result.message_id}'
-          [ "$(echo "$R" | jq -r .ok)" = "true" ] || exit 1
-          jq -n --arg d "$(TZ=Asia/Tehran date +%F)" --argjson id "$(echo "$R" | jq .result.message_id)" \
-            --arg at "$(date -u +%FT%TZ)" '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
-
-      - name: Save
-        if: always() && steps.refresh.outputs.code == '0'
+          [ "$(echo "$R" | jq -r .ok)" = "true" ]
+          jq -n --arg d "${{ steps.gate.outputs.day }}" --argjson id "$(echo "$R" | jq .result.message_id)" --arg at "$(date -u +%FT%TZ)" \
+            '{date: $d, message_id: $id, posted_utc: $at}' > market/bourse/posted.json
+      - name: Refresh bourse.html and bourse.en.html
+        id: site
+        if: always() && steps.gate.outputs.run == 'true' && steps.fetch.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          [ -s /tmp/site.json ] || { echo "no completed session in this fetch; the page stays as it was"; exit 0; }
+          set +e; python3 scripts/tse/refresh.py /tmp/site.json; code=$?; set -e
+          [ $code -eq 0 ] || { echo "page data unchanged (code $code)"; exit 0; }
+          pip install --quiet pillow
+          python3 scripts/build_front.py --live --bourse-only
+          mkdir -p /tmp/site && cp --parents bourse.html bourse.en.html data/iran/tse/session.json data/iran/tse/meta.json /tmp/site/
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Save card
+        id: save
+        if: steps.gate.outputs.run == 'true' && steps.fetch.outputs.code == '0'
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          for f in data/iran/tse/marketwatch.json data/iran/tse/stocks.json data/iran/tse/meta.json bourse.html bourse.en.html \
-                   market/bourse/latest.png market/bourse/caption.txt market/bourse/index.json market/bourse/posted.json; do
-            [ -e "$f" ] && git add -f "$f"
+          git add -f -A market/bourse/latest.png market/bourse/caption.txt
+          git add -f -A market/bourse/index.json || true
+          [ -e market/bourse/posted.json ] && git add -f market/bourse/posted.json
+          # the page goes in the same push, so the site is published once
+          if [ "${{ steps.site.outputs.changed }}" = "true" ]; then (cd /tmp/site && find . -type f | sed 's#^\./##') | xargs git add -f; fi
+          git checkout -- . 2>/dev/null || true
+          git commit -m "Bourse summary ${{ steps.gate.outputs.day }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true; sleep $((i * 5))
           done
-          git checkout -- . 2>/dev/null || true; git clean -fdq market/bourse/.card.html 2>/dev/null || true
-          git commit -m "Bourse data and card $(TZ=Asia/Tehran date +%F)" || exit 0
-          # main moves often (bots, other sessions); on a conflict this run's own files win (-X theirs while rebasing)
-          for i in 1 2 3 4; do
-            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+          exit 1
+      - name: Save the page alone (no card today, or the card was not saved)
+        if: always() && steps.site.outputs.changed == 'true' && steps.save.outcome != 'success'
+        run: |
+          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
+          git reset -q --hard; cp -r /tmp/site/. .
+          (cd /tmp/site && find . -type f | sed 's#^\./##') | xargs git add -f
+          git commit -m "Bourse page data ${{ steps.gate.outputs.day }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
             git rebase --abort 2>/dev/null || true; sleep $((i * 5))
           done
           exit 1

@@ -12,12 +12,20 @@ translations are keyed by whole text nodes; running this script twice changes no
   python3 scripts/build_links.py           write the links
   python3 scripts/build_links.py --strip   remove them
   python3 scripts/build_links.py --report  print what links where, write nothing
-  python3 scripts/build_links.py --only bourse.html bourse.en.html   link only these pages (terms still come
-                                           from the whole site); used by the daily bourse workflow
+  python3 scripts/build_links.py --changed only the pages changed since the last Search upkeep commit
+                                           ("Update search metadata") or in the working tree; a full run
+                                           when anything the links depend on changed (see changed_pages)
+  python3 scripts/build_links.py --light   like --changed, but never a full run (18 Dec 2026): when the terms, targets
+                                           or script changed, only the changed pages are linked and the saved
+                                           fingerprint is kept, so the nightly full run (no option) redoes every page
+A full run links the pages in parallel, one process per CPU.
 """
+import hashlib
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -277,10 +285,101 @@ def link_page(src, name, rx, existing, stats):
     return "".join(out)
 
 
+STATE = ROOT / "data" / "seo" / "links-state.json"
+
+
+def fingerprint(cfg, rx, existing):
+    """Everything besides a page's own text that decides its links: the term table, the avoid and skip lists,
+    which target pages exist (lesson pages included) and this script. Same fingerprint, same links on an
+    unchanged page; so only changed pages need the work."""
+    rows = sorted((lang, stem, term, pat, cs) for lang, (_, table) in rx.items() for (pat, cs, stem, term) in table)
+    stems = {stem for (_, stem, _, _, _) in rows} | {f"lesson{n:02d}" for n in range(100)}
+    targets = sorted(f for f in (file_of(st, lang) for st in stems for lang in ("fa",) + LANGS) if f in existing)
+    blob = json.dumps([rows, sorted(cfg.get("avoid", [])), sorted(cfg["skip_sources"]), targets,
+                       hashlib.sha256(Path(__file__).read_bytes()).hexdigest()], ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def changed_pages(fp, light=False):
+    """(pages to link, pages to restore) in --changed mode, or None for a full run.
+    Full run: no saved fingerprint, a different one (a new company or topic page, data/links.json, this script, ...),
+    or no earlier Search upkeep commit to compare with. Otherwise:
+      * to link: top-level pages changed since that commit, and pages whose text the working tree changed;
+      * to restore: pages the earlier build steps of this run only stripped of their links (same text as the
+        committed page). The committed page is this script's own output for that text with the same fingerprint,
+        so it is written back as it is, which is exactly what linking the page again would give."""
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        state = {}
+    if state.get("fingerprint") != fp and not light:
+        return None
+    # the commit the last saved run linked (18 Dec 2026). The Search upkeep commit itself is no base: it is rebased onto
+    # whatever reached main during the run, and those pages were never linked (the merges of 08:23 lost 23 links on
+    # books.html that way). Older state files have no linked_at: then the last upkeep commit, as before.
+    base = state.get("linked_at") or ""
+    if not base or git("merge-base", "--is-ancestor", base, "HEAD") is None:
+        base = (git("log", "-1", "--format=%H", "--grep=^Update search metadata$", "HEAD") or "").strip()
+    committed = git("diff", "--name-only", f"{base}..HEAD") if base else None
+    status = git("status", "--porcelain", "--untracked-files=all")
+    if committed is None or status is None:
+        return None
+    page = lambda n: "/" not in n and n.endswith(".html") and (ROOT / n).is_file()
+    since = {n for n in committed.split() if page(n)}
+    touched = {n for n in (line[3:].strip('"') for line in status.splitlines()) if page(n)} - since
+    restore = {}
+    for n in touched:
+        head = git("show", f"HEAD:{n}")
+        if head is not None and strip(head) == strip((ROOT / n).read_text(encoding="utf-8")):
+            restore[n] = head
+    return since | (touched - set(restore)), restore
+
+
+_JOB = {}
+
+
+def _link_one(name):
+    """One page, in a worker process: (name, new text or None when unchanged, its links). The term tables are
+    inherited from the parent (fork), so every page gets exactly what a one-process run gives it."""
+    rx, existing, skip = _JOB["rx"], _JOB["existing"], _JOB["skip"]
+    s = (ROOT / name).read_text(encoding="utf-8")
+    base = strip(s)
+    stats = {}
+    new = base if name.split(".")[0] in skip else link_page(base, name, rx, existing, stats)
+    if strip(new) != base:
+        return name, "", stats, True
+    return name, (new if new != s else None), stats, False
+
+
+def link_all(work, rx, existing, skip):
+    """Link the pages (in parallel when there are many): {name: new text} for the pages that change, and the links."""
+    _JOB.update(rx=rx, existing=existing, skip=skip)
+    names = [p.name for p in work]
+    procs = min(os.cpu_count() or 1, 8)
+    if len(names) > 40 and procs > 1:
+        import multiprocessing
+        with multiprocessing.get_context("fork").Pool(procs) as pool:
+            results = pool.map(_link_one, names, chunksize=8)
+    else:
+        results = [_link_one(n) for n in names]
+    out, stats = {}, {}
+    for name, new, st, bad in results:
+        if bad:
+            raise SystemExit(f"text changed on {name}; nothing written for it")
+        stats.update(st)
+        if new is not None:
+            out[name] = new
+    return out, stats
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     pages = sorted(p for p in ROOT.glob("*.html"))
-    only = set(sys.argv[2:]) if mode == "--only" else None
     if mode == "--strip":
         n = 0
         for p in pages:
@@ -295,19 +394,45 @@ def main():
     AVOID[:] = [x.lower() for x in cfg.get("avoid", [])]
     skip = set(cfg["skip_sources"])
     existing = {p.name for p in pages}
-    stats, changed = {}, 0
-    for p in pages:
-        if only is not None and p.name not in only:
-            continue
-        s = p.read_text(encoding="utf-8")
-        base = strip(s)
-        new = base if p.name.split(".")[0] in skip else link_page(base, p.name, rx, existing, stats)
-        if strip(new) != base:
-            raise SystemExit(f"text changed on {p.name}; nothing written for it")
-        if new != s:
-            changed += 1
-            if mode != "--report":
-                p.write_text(new, encoding="utf-8")
+    fp = fingerprint(cfg, rx, existing)
+    work = pages
+    keep_fp = False
+    if mode in ("--changed", "--light"):
+        old = {}
+        try:
+            old = json.loads(STATE.read_text(encoding="utf-8"))
+        except (FileNotFoundError, ValueError):
+            pass
+        plan = changed_pages(fp, light=(mode == "--light"))
+        if mode == "--light" and old.get("fingerprint") != fp:
+            keep_fp = True   # terms, targets or script changed: the nightly full run links every page again
+            print("cross-links: terms, targets or script changed; the nightly full run relinks every page")
+        if plan is None and mode == "--changed":
+            print("cross-links: full run (no saved fingerprint, or the terms, targets or script changed)")
+        elif plan is None:
+            pass
+        else:
+            only, restore = plan
+            for n, head in restore.items():
+                (ROOT / n).write_text(head, encoding="utf-8")
+            work = [p for p in pages if p.name in only]
+            print(f"cross-links: {len(work)} changed pages linked, {len(restore)} restored as committed, of {len(pages)}")
+    if mode == "--light" and plan is None:
+        # no saved state and no earlier upkeep commit to compare with: only the working tree's pages
+        status = git("status", "--porcelain", "--untracked-files=all") or ""
+        only = {n for n in (line[3:].strip('"') for line in status.splitlines()) if "/" not in n and n.endswith(".html")}
+        work = [p for p in pages if p.name in only]
+        print(f"cross-links: no saved state; {len(work)} pages of the working tree linked")
+    new_text, stats = link_all(work, rx, existing, skip)
+    changed = len(new_text)
+    if mode != "--report":
+        for name, text in new_text.items():
+            (ROOT / name).write_text(text, encoding="utf-8")
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        saved = fp
+        if keep_fp:
+            saved = old.get("fingerprint") or ""
+        STATE.write_text(json.dumps({"fingerprint": saved, "linked_at": (git("rev-parse", "HEAD") or "").strip()}, indent=1) + "\n", encoding="utf-8")
     by_target = Counter(h for (_, h) in stats)
     by_page = Counter(n for (n, _) in stats)
     print(f"{len(stats)} links on {len(by_page)} pages ({changed} files changed); {len(dropped)} glossary terms unused")

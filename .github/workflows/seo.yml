@@ -21,20 +21,37 @@ on:
       - "social/**/*.webp"
       - "pdf/*.pdf"
   schedule:
-    # every four hours: the homepage lead moves on when a pinned report's time is up, even on a day with no push
+    # every four hours, light: pages pushed by the bots (a push with the workflow token starts no run) get their metadata
     - cron: "40 3,7,11,15,19,23 * * *"
+    # nightly full run (01:23 UTC, 04:53 Tehran): cross-links on every page again (18 Dec 2026)
+    - cron: "23 1 * * *"
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Retry number (0 = first run). A run that could not push starts the next one itself, at most twice."
+        required: false
+        default: "0"
+      simulate:
+        description: "Test only: conflict or push_fail. Builds nothing, pushes nothing, only shows the warning and the retry."
+        required: false
+        default: ""
+      full:
+        description: "true = cross-links on every page (as the nightly run); otherwise only the changed pages"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
+  actions: write   # a run that could not push starts the next run itself (workflow_dispatch)
 
 concurrency:
-  group: search-upkeep
+  group: search-upkeep-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   upkeep:
     runs-on: ubuntu-latest
+    timeout-minutes: 45   # a light run takes about 10 minutes, the nightly full run about 15
     env:
       INDEXNOW_KEY: "f07a9f4a237067a2126da70440e37a06"
     steps:
@@ -42,44 +59,102 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install image validation dependency
+        if: ${{ !inputs.simulate }}
         run: python3 -m pip install --quiet pillow
       - name: Build metadata and sitemap
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/build_markets_atlas.py && python3 scripts/build_chrome.py && python3 scripts/build_nav.py && python3 scripts/build_authors.py && python3 scripts/build_en_pages.py && python3 scripts/build_ar_pages.py && python3 scripts/build_lang_pages.py && python3 scripts/build_seo.py
       - name: Story cover thumbnails
+        if: ${{ !inputs.simulate }}
         run: pip install --quiet pillow && python3 scripts/make_thumbs.py
       - name: Build site search index
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/build_search.py
       - name: Cross-links in the text
-        run: python3 scripts/build_links.py
+        if: ${{ !inputs.simulate }}
+        # light (pushes, the four-hourly run, a dispatch): only the pages changed since the commit last linked or by the
+        # steps above, even when the terms, their target pages or the script changed; those wait for the nightly full
+        # run, which links every page in parallel (18 Dec 2026: a full run in a push took 18-30 minutes and new
+        # reports pushed meanwhile made the commit conflict). data/seo/links-state.json keeps the state.
+        env:
+          FULL: ${{ (github.event_name == 'schedule' && github.event.schedule == '23 1 * * *') || inputs.full == 'true' }}
+        run: |
+          if [ "$FULL" = true ]; then python3 scripts/build_links.py; else python3 scripts/build_links.py --light; fi
+      - name: Section index on long reference pages (fa/en; rebuilt after the steps above, never stops the run)
+        if: ${{ !inputs.simulate }}
+        run: python3 scripts/section_index.py || echo "section index skipped"
       - name: Keep the published site under 1 GB (leave out pictures no page uses; nothing is deleted)
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/pages_trim.py
       - name: Audit article images across languages
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/audit_editorial_images.py
       - name: SEO check (warnings only)
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/seo/check.py
       - name: Publishing check, site and Telegram (warnings only, written to data/publish-log.json)
+        if: ${{ !inputs.simulate }}
         run: python3 scripts/publish_check.py || true
       - name: PDF list for the download button (share.js reads pdf/index.json)
+        if: ${{ !inputs.simulate }}
         run: python3 -c "import json,pathlib; d=pathlib.Path('pdf'); d.mkdir(exist_ok=True); (d/'index.json').write_text(json.dumps(sorted(p.stem for p in d.glob('*.pdf')),ensure_ascii=False,indent=1)+'\\n',encoding='utf-8')"
       - name: Commit result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ inputs.attempt || '0' }}
+          SIMULATE: ${{ inputs.simulate }}
         run: |
+          case "$SIMULATE" in ""|conflict|push_fail) ;; *) echo "::error::simulate must be empty, conflict or push_fail"; exit 1;; esac
+          case "$ATTEMPT" in 0|1|2) ;; *) echo "::error::attempt must be 0, 1 or 2"; exit 1;; esac
+          # Could not push: say so in the run summary, and start the next run (at most two retries).
+          # A push made with the workflow token starts no workflow, so without this the fix waits for the next push or schedule.
+          not_pushed() {
+            echo "::warning title=Search upkeep did not push::$1 (attempt $ATTEMPT of 2)"
+            { echo "### ⚠️ Search upkeep did not push"; echo "$1 (attempt $ATTEMPT of 2)."; } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$ATTEMPT" -lt 2 ]; then
+              NEXT=$((ATTEMPT + 1))
+              if gh workflow run seo.yml --ref "$GITHUB_REF_NAME" -f attempt="$NEXT" -f simulate="$SIMULATE"; then
+                echo "Retry $NEXT of 2 started." >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::warning title=Search upkeep retry not started::the next scheduled run or push redoes this work"
+                echo "Retry $NEXT could not be started; the next scheduled run or push redoes this work." >> "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "::warning title=Search upkeep gave up::two retries did not push; the next scheduled run or push redoes this work"
+              echo "Two retries did not push; no further retry. The next scheduled run or push redoes this work." >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit 0
+          }
+          if [ -n "$SIMULATE" ]; then   # test: no build, no commit, no push
+            echo "Simulated test run: $SIMULATE (attempt $ATTEMPT)" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$SIMULATE" = conflict ]; then
+              echo "simulated: git pull --rebase hit a conflict"
+              not_pushed "main moved and the same page changed (simulated)"
+            fi
+            for i in 1 2 3; do echo "simulated: git push try $i failed"; done
+            not_pushed "could not push after three tries (simulated)"
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::notice::run on $GITHUB_REF_NAME, not main: nothing is pushed"
+            exit 0
+          fi
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' pdf/index.json _config.yml data/seo/links-state.json
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
-          # stop quietly: the run queued for that newer push redoes all of this from the newer tree.
+          # stop, warn and start a fresh run from the newer tree.
           for i in 1 2 3; do
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort || true
-              echo "main moved and the same page changed; the next queued run redoes this work"
-              exit 0
+              not_pushed "main moved and the same page changed"
             fi
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
-          echo "could not push after three tries; the next run redoes this work"
+          not_pushed "could not push after three tries"
       - name: Tell IndexNow about recent pages
+        if: ${{ !inputs.simulate }}
         run: |
           sleep 120
           SINCE="$(date -u -d '2 days ago' +%F)"

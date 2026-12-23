@@ -1,7 +1,7 @@
 """The stock exchange hall (bourse.html, approved 11 Dec 2026): Tehran Stock Exchange and Fara Bourse in one page.
 
-Built by build_front.py (main), from the TSETMC files the tse workflow already fetches (data/iran/tse/marketwatch.json
-and stocks.json). Nothing here is typed by hand except the short introduction and the history, which cite their
+Built by build_front.py from data/iran/tse: session.json, the newest session put there once a day by bourse.yml
+(scripts/tse/refresh.py), or, after a manual run of tse.yml, marketwatch.json; company names and share counts: stocks.json. Nothing here is typed by hand except the short introduction and the history, which cite their
 sources. A number the files do not have (the total index) is said to be missing, never shown as zero.
 The page starts with a search over every listed company, from the first letter.
 """
@@ -47,6 +47,19 @@ def meta():
         return json.loads((TSE / "meta.json").read_text(encoding="utf-8"))
     except Exception:
         return {}
+
+
+SOURCES = {"tsetmc": ("سامانه‌ی معاملات (TSETMC)", "TSETMC"), "rahavard": ("ره‌آورد ۳۶۵", "Rahavard 365")}
+
+
+def session_file():
+    """session.json when the last fetch was the daily one (meta.json says so), else None: then marketwatch.json is newer."""
+    if meta().get("mode") != "session":
+        return None
+    try:
+        return json.loads((TSE / "session.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def fetched_at():
@@ -96,8 +109,9 @@ def stamp():
         s_fa, s_en = "تاریخ جلسه‌ی معاملاتی در این دریافت ثبت نشده است", "Trading session date not recorded in this fetch"
     if at:
         f_fa, f_en = jdate(at.year, at.month, at.day)
-        f_fa = f"دریافت داده از سامانه‌ی معاملات (TSETMC): {f_fa}، ساعت {at:%H:%M}".translate(FA_D)
-        f_en = f"TSETMC data fetched: {f_en}, {at:%H:%M} Tehran time"
+        src_fa, src_en = SOURCES.get(m.get("source"), SOURCES["tsetmc"])
+        f_fa = f"دریافت داده از {src_fa}: {f_fa}، ساعت {at:%H:%M}".translate(FA_D)
+        f_en = f"{src_en} data fetched: {f_en}, {at:%H:%M} Tehran time"
     else:
         f_fa, f_en = "زمان دریافت داده معلوم نیست", "Fetch time unknown"
     ref = session or (at.date() if at else None)
@@ -128,13 +142,19 @@ def data():
     mw = json.loads((TSE / "marketwatch.json").read_text(encoding="utf-8"))["marketwatch"]
     st = json.loads((TSE / "stocks.json").read_text(encoding="utf-8"))["companies"]
     by = {r["insCode"]: r for r in mw}
+    ses = session_file()
+    if ses:   # the daily session: a row of another day is a last known price, not a trade of this session
+        for k, r in ses["rows"].items():
+            by[k] = {**by.get(k, {}), **r}
     pages = company_pages()
     cos = []
     for c in st:
         r = by.get(c["insCode"])
-        traded = bool(r and r.get("py") and r.get("pcl") and r.get("flow") in (1, 2))
+        traded = bool(r and r.get("py") and r.get("pcl") and c["flow"] in (1, 2)) and (not ses or r.get("day") == ses["session_date"])
         close = (r["pcl"] / 10) if r and r.get("pcl") else c["price_rial"] / 10
-        cos.append({"sym": fix(c["sym"]), "name": fix(c["name"]), "market": c["flow"], "close": close, "mcap": c["mcap"],
+        shares = (r or {}).get("ztd") or c["shares"]
+        mcap = round(close * shares / 1e9) if ses and c["insCode"] in ses["rows"] else c["mcap"]
+        cos.append({"sym": fix(c["sym"]), "name": fix(c["name"]), "market": c["flow"], "close": close, "mcap": mcap,
                     "chg": (r["pcl"] - r["py"]) / r["py"] * 100 if traded else None,
                     "value": r["qtc"] / 10 / 1e9 if traded else 0, "page": pages.get(fix(c["sym"]), "")})
     cos.sort(key=lambda x: -x["mcap"])
@@ -165,7 +185,9 @@ def body(t, esc):
     total = sum(c["value"] for c in traded)
     mcap = sum(c["mcap"] for c in cos)
     top10 = sum(c["mcap"] for c in cos[:10]) / mcap * 100 if mcap else 0
-    st = stamp()
+    ses = session_file() or {}
+    last_trade = ses.get("basis") == "last"   # Rahavard gives the last trade, not the exchange's closing price
+    idx = ses.get("index")
 
     def num(v, d=0):
         s = f"{v:,.{d}f}"
@@ -188,8 +210,14 @@ def body(t, esc):
         li = "".join(f'<li>{co(c)}<span class="px">{num(c["close"])}</span>{last_cell(c)}</li>' for c in items)
         last = t("ارزش، میلیارد تومان", "Value, bn toman") if value else t("تغییر", "Change")
         return (f'<div class="bh-box"><h3>{t(fa, en)}</h3><div class="bh-lh"><span>{t("نماد", "Symbol")}</span>'
-                f'<span>{t("پایانی، تومان", "Close, toman")}</span><span>{last}</span></div><ul class="bh-ml">{li}</ul></div>')
+                f'<span>{t("آخرین معامله، تومان", "Last trade, toman") if last_trade else t("پایانی، تومان", "Close, toman")}</span><span>{last}</span></div><ul class="bh-ml">{li}</ul></div>')
 
+    if idx and idx.get("value"):
+        index_kpi = (f'<div class="bh-kpi"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{num(idx["value"])}</b>'
+                     f'<span class="s">{pct(idx["pct"]) if idx.get("pct") is not None else t("واحد", "points")}</span></div>')
+    else:
+        index_kpi = (f'<div class="bh-kpi na"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{t("داده‌ی شاخص هنوز وصل نشده است", "Index data is not connected yet")}</b>'
+                     f'<span class="s">{t("تا وصل شدن، عددی نشان داده نمی‌شود", "No number is shown until it is")}</span></div>')
     rows = "".join(f'<tr><td class="rk">{num(i + 1)}</td><td>{co(c)}</td><td class="nu">{num(c["mcap"] / 1000)}</td><td>{pct(c["chg"])}</td></tr>'
                    for i, c in enumerate(cos[:10]))
     index_json = json.dumps([[c["sym"], c["name"], c["market"], round(c["close"]), None if c["chg"] is None else round(c["chg"], 2), c["page"]]
@@ -228,7 +256,7 @@ def body(t, esc):
 
       <section class="bh-sec" id="bh-market"><h2>{t("نمای بازار", "Market view")}</h2>
         <div class="bh-kpis">
-          <div class="bh-kpi na"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{t("داده‌ی شاخص هنوز وصل نشده است", "Index data is not connected yet")}</b><span class="s">{t("تا وصل شدن، عددی نشان داده نمی‌شود", "No number is shown until it is")}</span></div>
+          {index_kpi}
           <div class="bh-kpi"><span class="l">{t("ارزش معاملات سهام", "Equity trading value")}</span><b>{num(total)}</b><span class="s">{t("میلیارد تومان", "billion toman")}</span></div>
           <div class="bh-kpi wide"><span class="l">{t("نمادهای مثبت و منفی", "Advancers and decliners")}</span><b><span class="up">{num(adv)}</span> · <span class="dn">{num(dec)}</span></b>
             <span class="bh-bar"><i style="width:{adv_w:.1f}%;background:#239F40"></i><i style="width:{100 - adv_w - dec_w:.1f}%;background:#bbb"></i><i style="width:{dec_w:.1f}%;background:#C8102E"></i></span></div>
@@ -260,8 +288,8 @@ def body(t, esc):
           <p class="bh-src">{t("منابع: همشهری آنلاین، اقتصادآنلاین، دنیای اقتصاد، فرارو", "Sources: Hamshahri Online, Eghtesad Online, Donya-e Eqtesad, Fararu")}</p>
         </section>
       </div>
-      <p class="bh-disc">{t("اطلاعات این صفحه آماری است و توصیه‌ی خرید یا فروش نیست. قیمت‌ها به تومان و از سامانه‌ی معاملات بورس تهران (TSETMC) هستند.",
-                             "This page is statistical information, not advice to buy or sell. Prices are in toman, from the Tehran Stock Exchange trading system (TSETMC).")}</p>
+      <p class="bh-disc">{t("اطلاعات این صفحه آماری است و توصیه‌ی خرید یا فروش نیست. قیمت‌ها به تومان و " + ("آخرین معامله‌ی هر نماد، از ره‌آورد ۳۶۵ هستند." if ses.get("source") == "rahavard" else "از سامانه‌ی معاملات بورس تهران (TSETMC) هستند."),
+                             "This page is statistical information, not advice to buy or sell. Prices are in toman, " + ("the last trade of each symbol, from Rahavard 365." if ses.get("source") == "rahavard" else "from the Tehran Stock Exchange trading system (TSETMC)."))}</p>
     </section>
     <script>
 {{
