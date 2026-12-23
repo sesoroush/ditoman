@@ -15,7 +15,9 @@ when prices change. Rebuild only when the text, a formula or a legal figure chan
 
 Added 23 Dec 2026 on the manager's instruction (a FREEZE exception, see coordination/CHANGELOG.md).
 """
+import html
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -27,6 +29,7 @@ import build_en_pages as E  # noqa: E402
 t = F.t
 V = "20261223a"   # version of tools.js and tools.css in the page addresses
 HUB = "tools.html"
+HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام و اجاره | دیتومان", "Iran Finance Calculators: Gold, Currency, Loan, Rent | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
 
 
@@ -243,9 +246,9 @@ TOOLS = [
     dict(slug="currency-converter", icon="M4 8h13l-3-3 M20 16H7l3 3", app=app_fx,
          name=("مبدل ارز و تومان", "Currency converter"),
          card=("دلار، یورو، درهم، لیر، یوان، تتر و طلا به تومان، با نرخ بازار آزاد", "Dollar, euro, dirham, lira, yuan, tether and gold in tomans, at open-market rates"),
-         title=("مبدل ارز به تومان با نرخ بازار آزاد؛ دلار، یورو، درهم | دیتومان", "Toman Currency Converter at Tehran Open-Market Rates | Ditoman"),
+         title=("مبدل ارز به تومان با نرخ بازار آزاد؛ دلار، یورو، درهم | دیتومان", "Toman Currency Converter at Tehran Market Rates | Ditoman"),
          desc=("دلار، یورو، پوند، درهم، لیر، یوان، تتر و طلا را با نرخ بازار آزاد تهران به تومان و ریال تبدیل کنید؛ با امکان واردکردن نرخ صرافی و کارمزد حواله.",
-               "Convert dollars, euros, pounds, dirhams, lira, yuan, tether and gold to Iranian tomans and rials at Tehran open-market rates, with your own rate and transfer fee."),
+               "Convert dollars, euros, pounds, dirhams, lira, yuan and tether to Iranian tomans and rials at Tehran open-market rates, with your own rate and fee."),
          h1=("مبدل ارز به تومان با نرخ بازار آزاد", "Toman currency converter at Tehran open-market rates"),
          lede=("مبلغ را بنویسید و دو واحد را انتخاب کنید. نرخ‌ها نرخ بازار آزاد تهران است؛ اگر صرافی شما نرخ دیگری می‌دهد یا حواله کارمزد دارد، همان را وارد کنید تا عدد واقعی‌تری ببینید.",
                "Type an amount and pick two units. Rates are Tehran's open-market rates; if your exchange shop quotes a different rate or the transfer carries a fee, enter it to see what actually arrives."),
@@ -263,9 +266,9 @@ TOOLS = [
     dict(slug="gold-calculator", icon="M5 17l3-9h8l3 9z M9 8l1.5-3h3L15 8", app=app_gold,
          name=("قیمت طلا با اجرت", "Gold price calculator"),
          card=("قیمت نهایی طلا در طلافروشی: ارزش طلا، اجرت، سود فروشنده و مالیات", "The full price in a jewellery shop: gold value, making charge, seller's profit and VAT"),
-         title=("محاسبه‌ی قیمت طلا با اجرت، سود و مالیات ۱۴۰۵ | دیتومان", "Iran Gold Price Calculator: Wage, Seller's Profit and VAT | Ditoman"),
+         title=("محاسبه‌ی قیمت طلا با اجرت، سود و مالیات ۱۴۰۵ | دیتومان", "Iran Gold Price Calculator: Wage, Profit and VAT | Ditoman"),
          desc=("وزن، عیار و اجرت را وارد کنید تا قیمت نهایی طلا در طلافروشی را با نرخ روز ببینید: ارزش طلا، اجرت ساخت، سود ۷ درصدی فروشنده و مالیات ۱۰ درصدی سال ۱۴۰۵.",
-               "Enter weight, carat and making charge to see the full price of gold jewellery in Iran at today's rate: gold value, wage, the 7% seller's profit and 10% VAT."),
+               "Enter weight, carat and making charge to see the full price of gold jewellery in Iran at today's rate: gold value, wage, 7% seller's profit and 10% VAT."),
          h1=("محاسبه‌ی قیمت طلا با اجرت، سود و مالیات", "Iran gold price calculator: wage, seller's profit and VAT"),
          lede=("وزن و اجرت را وارد کنید تا ببینید یک تکه طلا در طلافروشی چقدر تمام می‌شود و چه مقدار از این پول، ارزش خود طلاست. قیمت هر گرم با نرخ روز پر می‌شود.",
                "Enter the weight and the making charge to see what a piece of gold costs in an Iranian jewellery shop, and how much of that is the gold itself. The price per gram is filled in with today's rate."),
@@ -288,9 +291,9 @@ TOOLS = [
     dict(slug="coin-bubble-calculator", icon="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M12 8v8 M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3", app=app_coin,
          name=("حباب سکه", "Coin premium (bubble)"),
          card=("ارزش ذاتی و حباب سکه‌ی امامی، نیم‌سکه و ربع‌سکه از اونس جهانی و دلار", "Intrinsic value and premium of the Emami, half and quarter coins from the ounce and the dollar"),
-         title=("محاسبه‌ی حباب سکه؛ ارزش ذاتی سکه‌ی امامی، نیم و ربع | دیتومان", "Iran Gold Coin Premium Calculator: Emami, Half, Quarter | Ditoman"),
+         title=("محاسبه‌ی حباب سکه؛ ارزش ذاتی سکه‌ی امامی، نیم و ربع | دیتومان", "Iran Gold Coin Premium (Bubble) Calculator | Ditoman"),
          desc=("حباب و ارزش ذاتی سکه‌ی امامی، بهار آزادی، نیم‌سکه و ربع‌سکه را با اونس جهانی و دلار آزادِ امروز حساب کنید؛ همراه با «دلارِ سکه» و فرمول محاسبه.",
-               "Work out the premium (bubble) and intrinsic value of Iran's Emami, Bahar Azadi, half and quarter gold coins from today's world ounce and open-market dollar."),
+               "Work out the premium (bubble) and intrinsic value of Iran's Emami, half and quarter gold coins from today's world ounce and open-market dollar."),
          h1=("محاسبه‌ی حباب سکه", "Iran gold coin premium calculator"),
          lede=("حباب سکه فاصله‌ی قیمت بازار با ارزش طلای داخل سکه است. نوع سکه را انتخاب کنید؛ اونس جهانی، دلار آزاد و قیمت سکه با نرخ روز پر می‌شود و هر کدام را می‌توانید عوض کنید.",
                "The coin \"bubble\" is the gap between a coin's market price and the value of the gold in it. Pick the coin; the world ounce, the open-market dollar and the coin price are filled in with today's figures, and you can change any of them."),
@@ -312,9 +315,9 @@ TOOLS = [
     dict(slug="loan-calculator", icon="M4 9l8-5 8 5 M6 10v8 M10 10v8 M14 10v8 M18 10v8 M4 20h16", app=app_loan,
          name=("اقساط وام", "Loan instalments"),
          card=("قسط ماهانه، جمع سود و جدول سال‌به‌سال بدهی با فرمول بانک‌ها", "Monthly instalment, total interest and a year-by-year table, with the banks' formula"),
-         title=("محاسبه‌ی اقساط وام بانکی با فرمول بانک مرکزی | دیتومان", "Iran Loan Instalment Calculator (Central Bank Formula) | Ditoman"),
+         title=("محاسبه‌ی اقساط وام بانکی با فرمول بانک مرکزی | دیتومان", "Iran Loan Instalment Calculator | Ditoman"),
          desc=("مبلغ وام، نرخ سود و مدت را وارد کنید تا قسط ماهانه، جمع سود پرداختی و جدول سال‌به‌سال بدهی را ببینید؛ با همان فرمولی که بانک‌های ایران به کار می‌برند.",
-               "Enter the amount, annual rate and term to see the monthly instalment, total interest and a year-by-year table of the debt, using the formula Iranian banks apply."),
+               "Enter the amount, annual rate and term to see the monthly instalment, total interest and a year-by-year table, using the formula Iranian banks apply."),
          h1=("محاسبه‌ی اقساط وام", "Iran loan instalment calculator"),
          lede=("مبلغ وام، نرخ سود و مدت بازپرداخت را وارد کنید تا قسط ماهانه، جمع سودی که می‌پردازید و جدول سال‌به‌سال بدهی را ببینید. محاسبه با همان فرمولی است که بانک‌های ایران به کار می‌برند.",
                "Enter the loan amount, the annual rate and the term to see the monthly instalment, the total interest and a year-by-year table of the debt. The calculation uses the formula Iranian banks apply."),
@@ -332,7 +335,7 @@ TOOLS = [
     dict(slug="deposit-calculator", icon="M5 20V10 M10 20V6 M15 20v-8 M20 20V4 M3 20h18", app=app_dep,
          name=("سود سپرده", "Deposit interest"),
          card=("سود ماهانه، سود مرکب و بازده واقعی سپرده پس از تورم", "Monthly interest, compound interest and the real return after inflation"),
-         title=("محاسبه‌ی سود سپرده‌ی بانکی؛ ماهانه، مرکب و سود واقعی | دیتومان", "Bank Deposit Interest Calculator: Monthly, Compound, Real | Ditoman"),
+         title=("محاسبه‌ی سود سپرده‌ی بانکی؛ ماهانه، مرکب و واقعی | دیتومان", "Iran Bank Deposit Interest Calculator | Ditoman"),
          desc=("مبلغ، نرخ سود و مدت سپرده را وارد کنید تا سود ماهانه، جمع سود و سود مرکب را ببینید و با واردکردن تورم، بازده واقعی و قدرت خرید پایان دوره را هم حساب کنید.",
                "Enter the amount, annual rate and term to see monthly and compound interest on a bank deposit, and add expected inflation to work out the real return."),
          h1=("محاسبه‌ی سود سپرده‌ی بانکی", "Iran bank deposit interest calculator"),
@@ -353,9 +356,9 @@ TOOLS = [
     dict(slug="rent-deposit-calculator", icon="M4 11l8-7 8 7 M6 10v10h12V10 M10 20v-5h4v5", app=app_rent,
          name=("تبدیل رهن و اجاره", "Rent and deposit"),
          card=("رهن را کم یا زیاد کنید و اجاره‌ی جدید را ببینید؛ رهن کامل و اجاره‌ی کامل", "Raise or lower the deposit and see the new rent; full deposit and full rent"),
-         title=("تبدیل رهن به اجاره و اجاره به رهن؛ فرمول و ماشین‌حساب | دیتومان", "Iran Rent and Deposit (Rahn) Converter and Formula | Ditoman"),
-         desc=("رهن و اجاره‌ی فعلی را وارد کنید و ببینید با کم یا زیادکردن رهن، اجاره‌ی ماهانه چقدر می‌شود. نرخ تبدیل عرف بازار (۳۰ هزار تومان برای هر میلیون) قابل تغییر است.",
-               "Convert between deposit (rahn) and monthly rent (ejareh) in Iran: enter the current terms and the change you want, at the customary 3% a month or your own rate."),
+         title=("تبدیل رهن به اجاره و اجاره به رهن؛ فرمول و ماشین‌حساب | دیتومان", "Iran Rent and Deposit (Rahn) Converter | Ditoman"),
+         desc=("رهن و اجاره‌ی فعلی را وارد کنید و ببینید با کم یا زیادکردن رهن، اجاره‌ی ماهانه چقدر می‌شود؛ با نرخ عرف بازار (۳۰ هزار تومان برای هر میلیون) یا نرخ خودتان.",
+               "Convert between deposit (rahn) and monthly rent (ejareh) in Iran: enter the current terms and the change you want, at the customary 3% a month."),
          h1=("تبدیل رهن به اجاره و اجاره به رهن", "Rent and deposit converter (rahn and ejareh)"),
          lede=("رهن و اجاره‌ی فعلی را بنویسید و بگویید می‌خواهید رهن را چقدر کم یا زیاد کنید؛ ابزار اجاره‌ی جدید را حساب می‌کند. برعکسِ آن هم ممکن است: اجاره‌ی دلخواه را بدهید و رهن لازم را ببینید.",
                "In Iran a tenant can trade a larger refundable deposit (rahn) for a lower monthly rent (ejareh), or the other way round. Enter the current deposit and rent and the change you want; the tool works out the other side."),
@@ -373,8 +376,8 @@ TOOLS = [
     dict(slug="salary-tax-calculator", icon="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6", app=app_tax,
          name=("مالیات حقوق ۱۴۰۵", "Salary tax 1405"),
          card=("مالیات ماهانه‌ی حقوق با جدول پلکانی قانون بودجه‌ی ۱۴۰۵، پله‌به‌پله", "Monthly salary tax under the 1405 budget-law brackets, step by step"),
-         title=("محاسبه‌ی مالیات حقوق ۱۴۰۵ با جدول پلکانی | دیتومان", "Iran Salary Tax Calculator 1405 (2026–27 Brackets) | Ditoman"),
-         desc=("حقوق ماهانه را وارد کنید تا مالیات حقوق سال ۱۴۰۵ را پله‌به‌پله ببینید: تا ۴۰ میلیون تومان معاف، سپس ۱۰، ۱۵، ۲۰، ۲۵ و ۳۰ درصد، همراه با دریافتی پس از مالیات.",
+         title=("محاسبه‌ی مالیات حقوق ۱۴۰۵ با جدول پلکانی | دیتومان", "Iran Salary Tax Calculator 1405 (2026–27) | Ditoman"),
+         desc=("حقوق ماهانه را وارد کنید تا مالیات حقوق سال ۱۴۰۵ را پله‌به‌پله ببینید: تا ۴۰ میلیون تومان معاف، سپس ۱۰ تا ۳۰ درصد، همراه با دریافتی پس از مالیات.",
                "Enter a monthly salary to see Iran's 1405 (2026–27) salary tax bracket by bracket: the first 40 million tomans exempt, then 10% to 30%, with take-home pay."),
          h1=("محاسبه‌ی مالیات حقوق ۱۴۰۵", "Iran salary tax calculator for 1405 (2026–27)"),
          lede=("حقوق و مزایای مشمول مالیات یک ماه را بنویسید تا مالیات آن را پله‌به‌پله ببینید. جدول بر پایه‌ی قانون بودجه‌ی ۱۴۰۵ است: تا ۴۰ میلیون تومان در ماه معاف است.",
@@ -394,9 +397,9 @@ TOOLS = [
     dict(slug="trade-calculator", icon="M4 19h16 M6 15l4-5 3 3 5-7 M18 6v4h-4", app=app_trade,
          name=("ماشین‌حساب معامله", "Trade calculator"),
          card=("میانگین خرید پله‌ای، سود و زیان پس از کارمزد، حجم معامله و حد ضرر", "Average cost of staged buys, profit and loss after fees, position size and stop-loss"),
-         title=("ماشین‌حساب معامله؛ میانگین خرید، سود و زیان، حد ضرر | دیتومان", "Trade Calculator: Average Cost, Profit and Loss, Position Size | Ditoman"),
+         title=("ماشین‌حساب معامله؛ میانگین خرید، سود و زیان، حد ضرر | دیتومان", "Trade Calculator: Average Cost, Profit, Position Size | Ditoman"),
          desc=("سه ماشین‌حساب برای ارز، طلا، سهام و رمزارز: میانگین قیمت خریدهای پله‌ای، سود و زیان خالص پس از کارمزد و قیمت سربه‌سر، و حجم معامله بر پایه‌ی حد ضرر.",
-               "Three calculators for currency, gold, shares and crypto: average cost of staged purchases, net profit and loss after fees with break-even, and position size from a stop-loss."),
+               "Three calculators for currency, gold, shares and crypto: average cost of staged buys, net profit and loss after fees, and position size from a stop-loss."),
          h1=("ماشین‌حساب معامله", "Trade calculator: average cost, profit and loss, position size"),
          lede=("سه محاسبه‌ای که پیش و پس از هر خرید و فروش به کار می‌آید: میانگین قیمت خریدهای پله‌ای، سود و زیان خالص پس از کارمزد، و حجم معامله بر پایه‌ی حد ضرر. برای ارز، طلا، سهام و رمزارز یکسان کار می‌کند.",
                "Three sums that help before and after any purchase or sale: the average price of staged buys, net profit and loss after fees, and position size from a stop-loss. They work the same for currency, gold, shares and crypto."),
@@ -422,7 +425,7 @@ TOOLS = [
          card=("مبلغ را به حروف فارسی ببینید؛ برای چک، قرارداد و فاکتور، به تومان و ریال", "An amount written out in Persian words for cheques, contracts and invoices, in tomans and rials"),
          title=("تبدیل عدد به حروف؛ مبلغ چک به تومان و ریال | دیتومان", "Number to Persian Words: Toman and Rial Amounts | Ditoman"),
          desc=("مبلغ را به عدد بنویسید و همان را به حروف فارسی ببینید؛ برای نوشتن چک، قرارداد، فاکتور و رسید، همراه با معادل تومان و ریال و خوانش انگلیسی.",
-               "Type an amount in figures and get it written out in Persian words for Iranian cheques, contracts and invoices, with the toman and rial equivalent and the English reading."),
+               "Type an amount in figures and get it written out in Persian words for Iranian cheques, contracts and invoices, with the toman and rial equivalent."),
          h1=("تبدیل عدد به حروف", "Number to Persian words: toman and rial amounts"),
          lede=("مبلغ را به عدد بنویسید تا به حروف فارسی ببینید؛ برای نوشتن چک، قرارداد، فاکتور و رسید. معادل ریالی یا تومانی هم کنارش می‌آید.",
                "Type an amount in figures to see it written out in Persian words, as needed on Iranian cheques, contracts and invoices, with the English reading and the rial or toman equivalent beside it."),
@@ -439,7 +442,7 @@ TOOLS = [
     dict(slug="import-cost-calculator", icon="M3 8l9-4 9 4v9l-9 4-9-4z M3 8l9 4 9-4 M12 12v9", app=app_imp,
          name=("قیمت تمام‌شده‌ی واردات", "Import landed cost"),
          card=("از قیمت کارخانه تا انبار شما: حمل، بیمه، حقوق ورودی، ارزش افزوده و هزینه‌های داخلی", "From factory price to your warehouse: freight, insurance, duty, VAT and local costs"),
-         title=("محاسبه‌ی قیمت تمام‌شده‌ی واردات؛ حقوق ورودی و ارزش افزوده | دیتومان", "Iran Import Landed Cost Calculator: Duty and VAT | Ditoman"),
+         title=("قیمت تمام‌شده‌ی واردات؛ حقوق ورودی و ارزش افزوده | دیتومان", "Iran Import Landed Cost Calculator: Duty and VAT | Ditoman"),
          desc=("قیمت خرید، کرایه‌ی حمل، بیمه، حقوق ورودی، مالیات بر ارزش افزوده و هزینه‌های داخلی را وارد کنید تا قیمت تمام‌شده‌ی هر واحد کالای وارداتی را به تومان ببینید.",
                "Estimate the landed cost of goods imported into Iran: unit price, freight, insurance, import duty, VAT and local costs, per unit in tomans at today's rate."),
          h1=("محاسبه‌ی قیمت تمام‌شده‌ی واردات", "Iran import landed-cost calculator"),
@@ -504,10 +507,10 @@ def hub_page():
             + '<h2 class="ft-sec">' + t("قیمت‌ها و نمودارها", "Prices and charts") + '</h2><div class="ft-grid">' + more + "</div>"
             + '<div class="ft-note">' + t("<b>این ابزارها ماشین‌حساب‌اند، نه توصیه‌ی مالی، مالیاتی یا حقوقی.</b> عددها برآوردند و تصمیم با خود شماست. همه‌ی محاسبه‌ها در مرورگر خودتان انجام می‌شود. اگر عددی نادرست دیدید یا ابزار دیگری لازم دارید، از صفحه‌ی <a href=\"contact.html\">تماس</a> به ما بگویید.",
                                          "<b>These are calculators, not financial, tax or legal advice.</b> The figures are estimates and the decision is yours. Every calculation runs in your own browser. If you spot a wrong figure or need another tool, tell us through the <a href=\"contact.html\">contact page</a>.") + "</div>")
-    return F.shell(HUB, "ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، اجاره و مالیات | دیتومان", "Iran Finance Calculators: Gold, Currency, Loan, Rent, Tax | Ditoman",
-                   "ده ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، اقساط وام، سود سپرده، رهن و اجاره، مالیات حقوق ۱۴۰۵ و قیمت تمام‌شده‌ی واردات.",
+    return F.shell(HUB, HUB_TITLE[0], HUB_TITLE[1],
+                   "ده ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، اقساط وام، سود سپرده، رهن و اجاره، مالیات حقوق و هزینه‌ی واردات.",
                    wrap(body), active="markets",
-                   desc_en="Ten free calculators at today's Tehran market rates: gold with making charge, coin premium, currency, loans, deposits, rent, 1405 salary tax and import cost.")
+                   desc_en="Ten free calculators at today's Tehran market rates: gold with making charge, coin premium, currency, loans, deposits, rent, salary tax and import cost.")
 
 
 def main():
@@ -515,9 +518,18 @@ def main():
     for x in TOOLS:
         pages[x["slug"] + ".html"] = tool_page(x)
     names = {p.name for p in ROOT.glob("*.html")} | set(pages)
+    titles = {HUB: HUB_TITLE[1]}
+    titles.update({x["slug"] + ".html": x["title"][1] for x in TOOLS})
     for name, src in pages.items():
         (ROOT / name).write_text(src, encoding="utf-8")
-        (ROOT / name.replace(".html", ".en.html")).write_text(E.make_en(src, name, names), encoding="utf-8")
+        en = E.make_en(src, name, names)
+        # the English title written here, not the one make_en keeps from an older twin or takes from the H1
+        # (build_seo.py drops the brand from a title over 65 characters, so these stay under it)
+        title = html.escape(titles[name], quote=False)
+        assert len(titles[name]) <= 65, name
+        en = re.sub(r"<title>.*?</title>", lambda m: "<title>" + title + "</title>", en, count=1, flags=re.S)
+        en = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + html.escape(titles[name]) + m.group(2), en)
+        (ROOT / name.replace(".html", ".en.html")).write_text(en, encoding="utf-8")
     print(f"{len(TOOLS)} calculators + {HUB}: wrote {len(pages)} pages and their English twins ({'live' if F.LIVE else 'draft, noindex'})")
 
 
