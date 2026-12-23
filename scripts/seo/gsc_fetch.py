@@ -1,12 +1,16 @@
-"""Fetch Google Search Console and Google Analytics 4 data for ditoman.com into data/seo/gsc/.
+"""Fetch Google Search Console and Google Analytics 4 data for ditoman.com into the folder named by GSC_OUT.
 
 Runs in .github/workflows/gsc.yml with a read-only service account whose JSON key is the
 repository secret GSC_SERVICE_ACCOUNT. The service account is added in Search Console as a
 "Restricted" user of https://ditoman.com/ only; it has no access to anything else.
 
-Writes:
-  data/seo/gsc/latest.json   full snapshot (performance, sitemaps, URL inspection of key pages)
-  data/seo/gsc/history.json  one line of totals per day, kept for trend checks
+Audience numbers are private (PLAN-2027-Q1, task 3): GSC_OUT is a folder in a checkout of a private repository. The script
+stops if GSC_OUT is missing or inside this public repository, and prints no audience number, because the run log is public.
+
+Writes to GSC_OUT:
+  latest.json     full snapshot (performance, sitemaps, URL inspection of key pages)
+  analytics.json  Google Analytics 4, last 28 days
+  history.json    one line of totals per day, kept for trend checks; the first run continues the old public file
 """
 import datetime as dt, json, os, pathlib, re, sys, time
 import requests
@@ -14,7 +18,7 @@ from google.oauth2 import service_account
 from google.auth.transport.requests import Request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / "data" / "seo" / "gsc"
+OLD = ROOT / "data" / "seo" / "gsc"   # public, no longer written; read once so the history goes on
 SITE = "https://ditoman.com/"
 API = "https://searchconsole.googleapis.com"
 KEY_PAGES = ["", "books.html", "learn.html", "companies.html", "iran.html", "prices.html", "posts.html",
@@ -73,6 +77,12 @@ def analytics(s):
 def main():
     if not os.environ.get("GSC_SERVICE_ACCOUNT"):
         print("GSC_SERVICE_ACCOUNT secret not set; nothing to do"); return
+    out = os.environ.get("GSC_OUT")
+    if not out:
+        sys.exit("GSC_OUT is not set: audience numbers have no private place to go, nothing fetched")
+    out = pathlib.Path(out).resolve()
+    if out == ROOT or ROOT in out.parents:
+        sys.exit("GSC_OUT is inside this public repository: nothing fetched")
     s = session()
     today = dt.date.today()
     d90, d28, end = (today - dt.timedelta(days=90)).isoformat(), (today - dt.timedelta(days=28)).isoformat(), today.isoformat()
@@ -102,21 +112,22 @@ def main():
                      "robots": ix.get("robotsTxtState"), "fetch": ix.get("pageFetchState")})
         time.sleep(0.3)
     snap["inspection"] = insp
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     try:
         ga = analytics(s)
     except Exception as e:  # Analytics is optional; never lose the Search Console snapshot
         ga = {"error": str(e)[:300]}
-    (OUT / "analytics.json").write_text(json.dumps({"fetched": snap["fetched"], **ga}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "latest.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
-    hp = OUT / "history.json"
-    hist = json.loads(hp.read_text()) if hp.exists() else []
+    (out / "analytics.json").write_text(json.dumps({"fetched": snap["fetched"], **ga}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "latest.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+    hp = out / "history.json"
+    before = hp if hp.exists() else OLD / "history.json"
+    hist = json.loads(before.read_text()) if before.exists() else []
     hist = [h for h in hist if h["date"] != end] + [{"date": end, **{k: snap["totals_28d"].get(k) for k in ("clicks", "impressions", "ctr", "position")},
             "indexed_key_pages": sum(1 for i in insp if i.get("verdict") == "PASS"), "inspected": len(insp),
             **({"ga_users_28d": ga["totals_28d"][0].get("activeUsers"), "ga_views_28d": ga["totals_28d"][0].get("screenPageViews")}
                if isinstance(ga.get("totals_28d"), list) and ga["totals_28d"] else {})}]
     hp.write_text(json.dumps(hist[-400:], ensure_ascii=False, indent=0), encoding="utf-8")
-    print("ok", snap["totals_28d"], len(snap["queries_28d"]), "queries", len(insp), "inspected")
+    print("ok:", len(insp), "pages inspected,", len(hist), "days of history; numbers are in the private repository only")
 
 if __name__ == "__main__":
     main()

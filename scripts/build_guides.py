@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 F.LIVE = "--live" in sys.argv   # shell() adds noindex when not live
 import build_en_pages as E  # noqa: E402
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 
 D = ROOT / "data" / "guides"
 t, esc = F.t, F.esc
@@ -417,7 +418,7 @@ def learn_block():
 
 def put_learn():
     p = ROOT / "learn.html"
-    s = p.read_text(encoding="utf-8")
+    s = fa_only.restore(p.read_text(encoding="utf-8"))
     s = re.sub(re.escape(LEARN_START) + r".*?" + re.escape(LEARN_END) + r"\n?", "", s, flags=re.S)
     i = s.find('class="page-hero"')
     j = s.find("</section>", i) + len("</section>")
@@ -439,7 +440,7 @@ def main():
     if "--learn" in sys.argv:   # the link from learn.html goes in only with the owner's approval
         put_learn()
         names.add("learn.html")
-        src = (ROOT / "learn.html").read_text(encoding="utf-8")
+        src = fa_only.restore((ROOT / "learn.html").read_text(encoding="utf-8"))
         (ROOT / "learn.en.html").write_text(E.make_en(src, "learn.html", names), encoding="utf-8")
     print(f"{len(pages)} guide pages + English twins ({'live' if F.LIVE else 'draft, noindex'})")
 

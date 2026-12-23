@@ -11,6 +11,8 @@ Run from the repo root:  python3 scripts/books/build.py <slug> [--no-cover]
 import html, json, re, sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
+sys.path.append(__file__.rsplit("/", 1)[0] + "/..")
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 from common import ROOT, DATA, STATE, book, dates, load, save, tehran_today, telegram_len, telegram_text  # noqa: E402
 
 CHROME = "book-stop-letting-everything-affect-you"   # an existing book page: head, header and footer are taken from it
@@ -70,7 +72,7 @@ def build(slug, cover=True):
     assert b, f"{slug} is not in data/books/catalog.json"
     d = DATA / slug
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
-    tpl = (ROOT / f"{CHROME}.html").read_text(encoding="utf-8")
+    tpl = fa_only.restore((ROOT / f"{CHROME}.html").read_text(encoding="utf-8"))
     today = dates(tehran_today())
     state = load(STATE, {})
     if state.get(slug, {}).get("prepared"):

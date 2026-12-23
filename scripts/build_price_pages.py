@@ -22,6 +22,8 @@ import json
 import pathlib
 import re
 
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SERIES = ROOT / "market" / "series"
 START, END = "<!-- price:start (written by scripts/build_price_pages.py) -->", "<!-- price:end -->"
@@ -447,7 +449,7 @@ def titles(a, first_year):
 
 
 def new_page(a, title, desc, body_region):
-    src = TEMPLATE.read_text(encoding="utf-8")
+    src = fa_only.restore(TEMPLATE.read_text(encoding="utf-8"))
     head = src[:src.index("<style>")]
     head = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title, quote=False)}</title>", head, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{esc(desc)}"', head)
@@ -463,7 +465,8 @@ def new_page(a, title, desc, body_region):
 
 def put_region(path, region_html):
     s = path.read_text(encoding="utf-8")
-    new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: region_html, s, count=1, flags=re.S)
+    new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: region_html, fa_only.restore(s), count=1, flags=re.S)
+    new = fa_only.apply(new, path.name)   # a Persian page is served in Persian only
     if new != s:
         path.write_text(new, encoding="utf-8")
         return True
@@ -490,7 +493,8 @@ def update_prices_hub(built):
         p = ROOT / name
         if not p.exists():
             continue
-        s = p.read_text(encoding="utf-8")
+        old = p.read_text(encoding="utf-8")
+        s = fa_only.restore(old)
         block = prices_list(built, en).replace(LSTART, LSTART + css, 1)
         if LSTART in s:
             new = re.sub(re.escape(LSTART) + r".*?" + re.escape(LEND), lambda m: block, s, count=1, flags=re.S)
@@ -498,7 +502,8 @@ def update_prices_hub(built):
             new = s.replace("</main>", block + "\n</main>", 1)
         else:
             continue
-        if new != s:
+        new = fa_only.apply(new, name)
+        if new != old:
             p.write_text(new, encoding="utf-8")
 
 

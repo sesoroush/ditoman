@@ -21,6 +21,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fa_only  # noqa: E402  (the English half of a Persian page)
 FONTS = ROOT / "scripts" / "report" / "fonts"
 GEO = ROOT / "assets" / "geo"
 LOGO = ROOT / "tmn-logo-512.png"
@@ -34,6 +36,7 @@ def clean(s):
 
 def index_cards():
     s = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
+    s = fa_only.restore(s)
     a = s.index('id="stories"')
     sec = s[a:s.index("</section>", a)]
     out = {}
@@ -59,7 +62,7 @@ def jobs(only):
     cards = index_cards()
     out = []
     for page in sorted(ROOT.glob("*.html")):
-        src = page.read_text(encoding="utf-8")
+        src = fa_only.restore(page.read_text(encoding="utf-8"))
         m = re.search(r'<img src="social/([^/"]+)/card\.webp"', src)
         if not m or page.name == "index.html":
             continue
@@ -71,7 +74,7 @@ def jobs(only):
                         size=(1080, 1080), out=ROOT / "social" / m.group(1) / "en.png"))
     for slug in LESSONS:
         page = ROOT / f"{slug}.html"
-        src = page.read_text(encoding="utf-8")
+        src = fa_only.restore(page.read_text(encoding="utf-8"))
         img = re.search(rf'<img (?:lang="fa" )?src="({slug}-(?:(?!-en\.)[^"])+\.(?:jpg|png))"', src)
         if not img:
             continue
