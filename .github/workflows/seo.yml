@@ -52,8 +52,6 @@ jobs:
   upkeep:
     runs-on: ubuntu-latest
     timeout-minutes: 45   # a light run takes about 10 minutes, the nightly full run about 15
-    env:
-      INDEXNOW_KEY: "f07a9f4a237067a2126da70440e37a06"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -160,18 +158,13 @@ jobs:
             sleep 5
           done
           not_pushed "could not push after three tries"
-      - name: Tell IndexNow about recent pages
+      - name: Tell IndexNow about new and changed pages (never fails the run)
         if: ${{ !inputs.simulate }}
+        continue-on-error: true
+        env:
+          # a push: the commit before it, so a title changed by hand counts too; a scheduled run: where it started
+          SINCE: ${{ github.event.before || github.sha }}
         run: |
-          sleep 120
-          SINCE="$(date -u -d '2 days ago' +%F)"
-          URLS="$(python3 - "$SINCE" <<'PY'
-          import json, re, sys
-          rows = re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", open("sitemap.xml", encoding="utf-8").read())
-          print(json.dumps([u for u, d in rows if d >= sys.argv[1]]))
-          PY
-          )"
-          echo "$URLS"
-          [ "$URLS" = "[]" ] && exit 0
-          jq -n --arg k "$INDEXNOW_KEY" --argjson u "$URLS" '{host:"ditoman.com", key:$k, keyLocation:("https://ditoman.com/"+$k+".txt"), urlList:$u}' > body.json
-          curl -sS -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @body.json || true
+          sleep 120   # the pages are on the site first
+          git cat-file -e "$SINCE^{commit}" 2>/dev/null || SINCE="$GITHUB_SHA"
+          python3 scripts/seo/indexnow.py --since "$SINCE"

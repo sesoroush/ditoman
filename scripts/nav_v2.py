@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
+import seo_titles  # noqa: E402
 
 OTHER = re.compile(r"\.(ar|de|es|fr|pt|ru|tr|zh)\.html$")
 SKIP = {"404.html"}
@@ -152,7 +153,7 @@ def unpack(b):
 def restore(s):
     """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
     every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
-    s = fa_only.restore(s)   # first: the English half of a Persian page back in its place
+    s = seo_titles.plain(fa_only.restore(s))   # first: the English half of a Persian page back in its place, and its own title
     s = map_restore(desc_restore(h1_restore(foot_restore(prices_restore(s)))))
     m = STASH.search(s)
     if not m or 'class="hd2"' not in s:

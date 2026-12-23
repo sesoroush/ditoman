@@ -364,7 +364,7 @@
 (function () {
   if (document.querySelector('script[src^="ticker.js"]')) return;
   var t = document.createElement("script");
-  t.src = "ticker.js?v=20261203";
+  t.src = "ticker.js?v=20261223";
   t.defer = true;
   document.head.appendChild(t);
 })();
