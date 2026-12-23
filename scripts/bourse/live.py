@@ -72,7 +72,23 @@ def pick(named):
     return out
 
 
+SKIP = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "tsetmc-skip-until"
+
+
 def tsetmc():
+    """None when it does not answer; it is then left alone for half an hour (each try costs up to a minute)."""
+    try:
+        if time.time() < float(SKIP.read_text()):
+            print("TSETMC did not answer a short while ago: not asked this round"); return None
+    except Exception:
+        pass
+    res = tsetmc_ask()
+    if res is None:
+        SKIP.write_text(str(time.time() + 1800))
+    return res
+
+
+def tsetmc_ask():
     ref = "https://main.tsetmc.com/"
     ov = get(TSE + "MarketData/GetMarketOverview/1", 10, 1, ref)
     if not ov:
@@ -123,9 +139,11 @@ def rahavard():
         print("INDEX", json.dumps(xs[0], ensure_ascii=False)[:800])
     named = []
     for x in xs:
-        if str(x.get("value_data_time"))[:10] != day or not x.get("close_value"):
+        d = str(x.get("value_data_time"))[:10]
+        if d < day or not x.get("close_value"):
             continue
-        p = x.get("close_value_change_percent")
+        # stamped after the session (a day without trading): the value is still that session's, the change is not
+        p = x.get("close_value_change_percent") if d == day else None
         named.append((x.get("title") or x.get("short_title"), x["close_value"], None if p is None else p * 100))
     named.sort(key=lambda n: len(n[0] or ""))   # "شاخص کل بورس" before its longer relatives
     return {"source": "rahavard", "basis": "last", "session_date": day, "index": pick(named), "rows": rows}

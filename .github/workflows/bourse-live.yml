@@ -11,6 +11,7 @@ name: Bourse live
 # Some GitHub machines cannot reach the sources: after 5 empty answers in a row the run starts a new one on
 # another machine and ends (at most 6 times in a row).
 # Nothing is posted to Telegram from here. The midday card (bourse.yml) is separate and unchanged.
+# By hand (Run workflow) outside the session: one round with the last session's data, then the end.
 # Test: a push of this file or live.py to claude/eager-wright-9ojgwd fetches once and prints; nothing is pushed.
 on:
   schedule:
@@ -46,6 +47,8 @@ jobs:
           if [ "$GITHUB_REF_NAME" != "main" ]; then echo "mode=test" >> "$GITHUB_OUTPUT"; echo "test run on $GITHUB_REF_NAME"; exit 0; fi
           W="$(TZ=Asia/Tehran date +%u)"; T="$((10#$(TZ=Asia/Tehran date +%H%M)))"
           if [ "$W" = 4 ] || [ "$W" = 5 ] || [ "$T" -lt 830 ] || [ "$T" -ge 1310 ]; then
+            # by hand outside the session: one round (the last session's data), then the end
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$ATTEMPT" = "1" ]; then echo "mode=live" >> "$GITHUB_OUTPUT"; echo "once=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "mode=off" >> "$GITHUB_OUTPUT"; echo "outside the session (Tehran weekday $W, time $T)"; exit 0
           fi
           # one run at a time: an older run of this workflow that is still up keeps the job
@@ -74,9 +77,10 @@ jobs:
           ls -l market/bourse/live.json && head -c 400 market/bourse/live.json || true
       - name: Session loop
         if: steps.gate.outputs.mode == 'live'
+        env: { ONCE: "${{ steps.gate.outputs.once }}" }
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          end="$(TZ=Asia/Tehran date -d "13:10" +%s)"; fast_until="$(TZ=Asia/Tehran date -d "12:45" +%s)"
+          end="$(TZ=Asia/Tehran date -d "13:10" +%s)"; if [ "$ONCE" = "1" ]; then end=0; fi; fast_until="$(TZ=Asia/Tehran date -d "12:45" +%s)"
           dirty=0; last_main=0; empty=0
           to_branch() {
             blob="$(git hash-object -w market/bourse/live.json)"
