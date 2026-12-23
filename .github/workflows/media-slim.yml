@@ -1,0 +1,70 @@
+name: Nightly media slim
+
+# Once a night, never on a push: makes new PDFs and new published pictures lighter in place (scripts/media_slim.py, no
+# visible difference, each file once), works out the pages_trim list again, and writes the published size and its daily
+# growth to the run summary. Warning above 900 MB.
+# It pushes at most once, only between 22:00 and 06:00 UTC, and only when no report or Telegram post reached main in the
+# last 15 minutes and no site publish is running, so it never holds up a news item (push rule, PLAN-2027-Q1.md).
+# Files of the last 2 days are left alone: their Telegram post may still be on the way.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: media-slim
+  cancel-in-progress: false
+
+jobs:
+  slim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - run: python3 -m pip install --quiet pillow numpy pikepdf pymupdf
+      - name: New PDFs and pictures
+        run: |
+          echo "### Media made lighter" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/media_slim.py --pdf --pictures --nightly
+      - name: Pictures no page uses stay out of the published site
+        run: python3 scripts/pages_trim.py
+      - name: Published size and growth
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/media_slim.py --report
+      - name: One push, at a quiet moment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          say() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { say "Run on $GITHUB_REF_NAME, not main: nothing is pushed."; exit 0; }
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          git add -u
+          git diff --cached --quiet && { say "Nothing new tonight: no push."; exit 0; }
+          git commit -q -m "Nightly media slim: lighter files, same pictures"
+          for i in $(seq 1 40); do
+            h=$((10#$(date -u +%H)))
+            [ "$h" -ge 22 ] || [ "$h" -lt 6 ] || { say "Outside 22:00-06:00 UTC: no push, the next night does this work."; exit 0; }
+            git fetch -q origin main
+            news="$(git log origin/main --since='15 minutes ago' --format=%h -- 'telegram/*.md' '*.html' data/editorial.json | head -1)"
+            busy="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[]|select(.name=="pages build and deployment")]|length' || echo 1)"
+            if [ -z "$news" ] && [ "$busy" = 0 ]; then
+              if ! git rebase -q --autostash origin/main; then
+                git rebase --abort || true
+                echo "::warning::main changed the same files; nothing was pushed, the next night does this work."
+                say "main changed the same files: no push, the next night does this work."; exit 0
+              fi
+              git push -q origin HEAD:main && { say "Pushed once."; exit 0; }
+            fi
+            sleep 60
+          done
+          echo "::warning::No quiet moment in 40 minutes; nothing was pushed, the next night does this work."
+          say "No quiet moment in 40 minutes: no push, the next night does this work."
