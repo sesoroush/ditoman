@@ -31,6 +31,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 LANGS = ("en", "ar", "tr", "ru", "zh", "pt", "es", "fr", "de")
 XL = re.compile(r'<a class="xl" href="[^"]*">(.*?)</a>', re.S)
 TOK = re.compile(r"<!--.*?-->|<(script|style|svg|template|noscript|textarea)\b.*?</\1\s*>|"
@@ -76,7 +78,7 @@ def company_names():
     for p in sorted(ROOT.glob("*.html")):
         if p.name.count(".") > 1:
             continue
-        s = p.read_text(encoding="utf-8")
+        s = fa_only.restore(p.read_text(encoding="utf-8"))
         if "Iranian Companies" not in s[:4000]:
             continue
         m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
@@ -115,7 +117,7 @@ def load():
             f = ROOT / file_of(stem, lang)
             if not f.exists():
                 continue
-            body = norm(text_of(strip(f.read_text(encoding="utf-8"))))
+            body = norm(text_of(strip(fa_only.restore(f.read_text(encoding="utf-8")))))
             for term in terms:
                 bare = term.lstrip("=")
                 if stem not in trusted and norm(bare) not in body:
@@ -305,6 +307,12 @@ def git(*args):
     return r.stdout if r.returncode == 0 else None
 
 
+def _same(a, b, name):
+    """The same page, links aside; the committed Persian page is packed (fa_only.py), the one just built is not."""
+    form = lambda s: fa_only.apply(strip(fa_only.restore(s)), name)
+    return strip(a) == strip(b) or form(a) == form(b)
+
+
 def changed_pages(fp, light=False):
     """(pages to link, pages to restore) in --changed mode, or None for a full run.
     Full run: no saved fingerprint, a different one (a new company or topic page, data/links.json, this script, ...),
@@ -335,7 +343,7 @@ def changed_pages(fp, light=False):
     restore = {}
     for n in touched:
         head = git("show", f"HEAD:{n}")
-        if head is not None and strip(head) == strip((ROOT / n).read_text(encoding="utf-8")):
+        if head is not None and _same(head, (ROOT / n).read_text(encoding="utf-8"), n):
             restore[n] = head
     return since | (touched - set(restore)), restore
 
@@ -347,7 +355,7 @@ def _link_one(name):
     """One page, in a worker process: (name, new text or None when unchanged, its links). The term tables are
     inherited from the parent (fork), so every page gets exactly what a one-process run gives it."""
     rx, existing, skip = _JOB["rx"], _JOB["existing"], _JOB["skip"]
-    s = (ROOT / name).read_text(encoding="utf-8")
+    s = fa_only.restore((ROOT / name).read_text(encoding="utf-8"))
     base = strip(s)
     stats = {}
     new = base if name.split(".")[0] in skip else link_page(base, name, rx, existing, stats)
@@ -428,6 +436,8 @@ def main():
     if mode != "--report":
         for name, text in new_text.items():
             (ROOT / name).write_text(text, encoding="utf-8")
+        packed, _ = fa_only.tree_of_pages()   # last step of the page builds: Persian pages carry Persian only
+        print(f"Persian only: {len(packed)} pages packed")
         STATE.parent.mkdir(parents=True, exist_ok=True)
         saved = fp
         if keep_fp:

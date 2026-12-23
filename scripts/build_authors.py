@@ -21,6 +21,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 BASE = "https://ditoman.com/"
 DATA = json.loads((ROOT / "data" / "authors.json").read_text(encoding="utf-8"))
 PEOPLE, DESKS_OF, PAGES, DEFAULT = DATA["people"], DATA["desks"], DATA.get("pages", {}), DATA.get("default", "sma")
@@ -110,7 +111,7 @@ def byline(name):
 
 
 def put_byline(path):
-    s = path.read_text(encoding="utf-8")
+    s = fa_only.restore(path.read_text(encoding="utf-8"))
     s2 = re.sub(r"\n?" + re.escape(BSTART) + r".*?" + re.escape(BEND), "", s, flags=re.S)
     # after the headline, its English twin line and the subtitles (the report hero orders them with CSS; order:4 above)
     m = re.search(r"</h1>((?:\s*<div data-h1[^>]*>.*?</div><!--/h1-->|\s*<p class=\"subtitle\"[^>]*>.*?</p>)*)", s2, flags=re.S)
@@ -219,7 +220,7 @@ def write_page(name, title_fa, desc_fa, title_en, desc_en, region, meta):
     import build_price_pages as PP
     path = ROOT / name
     if path.exists() and ASTART in path.read_text(encoding="utf-8"):
-        s = path.read_text(encoding="utf-8")
+        s = fa_only.restore(path.read_text(encoding="utf-8"))
         new = re.sub(re.escape(ASTART) + r".*?" + re.escape(AEND), lambda m: region, s, count=1, flags=re.S)
         if new != s:
             path.write_text(new, encoding="utf-8")
@@ -233,7 +234,7 @@ def put_team(name):
     path = ROOT / name
     if not path.exists():
         return
-    s = path.read_text(encoding="utf-8")
+    s = fa_only.restore(path.read_text(encoding="utf-8"))
     block = (f'{TSTART}<section class="tr-sec dm-team" style="margin:40px 0"><h2>{t("تیم تحریریه", "Editors")}</h2>'
              f'<p>{t("هر گزارش یک ویراستار مشخص دارد که نامش زیر تیتر آمده است.", "Every report has one named editor, shown under its headline.")}</p>'
              f'{team_cards()}<p style="margin-top:12px"><a class="in" href="authors.html">{t("درباره‌ی تیم تحریریه", "About the editors")}</a></p></section>{TEND}')

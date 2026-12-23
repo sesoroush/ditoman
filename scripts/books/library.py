@@ -7,6 +7,8 @@ books in the catalog (a card links to its summary once the page exists). Run fro
 import html, re, sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
+sys.path.append(__file__.rsplit("/", 1)[0] + "/..")
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 from common import ROOT, STATE, catalog, fa_num, load, recent_html  # noqa: E402
 
 # summaries published before the 100-book list (not part of it)
@@ -92,7 +94,7 @@ def relink(ready):
     for p in sorted(ROOT.glob("*.html")):
         if re.search(r"\.[a-z]{2}\.html$", p.name) or p.name == "books.html":   # language twins are rebuilt by the workflows
             continue
-        s = p.read_text(encoding="utf-8")
+        s = fa_only.restore(p.read_text(encoding="utf-8"))
         if "books.html#book-" not in s:
             continue
         t = re.sub(r'href="books\.html#(book-[a-z0-9-]+)"', lambda m: f'href="{m.group(1)}.html"' if m.group(1) in ready else m.group(0), s)
@@ -109,7 +111,7 @@ def refresh():
     relink(ready)
     n, k = len(cat["books"]), len(cat["categories"])
     p = ROOT / "books.html"
-    s = p.read_text(encoding="utf-8")
+    s = fa_only.restore(p.read_text(encoding="utf-8"))
     en_at = lambda t: t.index('<div class="lesson-content en"')
     more = more_en = ""   # the heading and the intro carry the live count, so the text stays right as books are added
     fa_lib = (f'<h3><span class="check-number">2.</span> کتابخانه‌ی دیتومان؛ {fa_num(n)} کتاب در {fa_num(k)} حوزه</h3>\n'
@@ -164,7 +166,7 @@ def learn_new():
     p = ROOT / "learn.html"
     if not p.exists():
         return
-    s = p.read_text(encoding="utf-8")
+    s = fa_only.restore(p.read_text(encoding="utf-8"))
 
     def first(t):
         i = t.index("</section>", t.index('<section class="page-hero">')) + len("</section>")

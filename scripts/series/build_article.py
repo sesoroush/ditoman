@@ -84,7 +84,9 @@ fa_body = "\n".join(FA) + "\n" + tail(True, fa_md); en_body = "\n".join(EN) + "\
 T_FA, T_EN = M['title_fa'], M['title_en']
 D_FA, D_EN = M['desc_fa'], M['desc_en']
 SUB_FA, SUB_EN = M['sub_fa'], M['sub_en']
-src = (ROOT / f"{OLD}.html").read_text(encoding="utf-8"); html = src
+sys.path.insert(0, str(ROOT / "scripts"))
+import fa_only  # noqa: E402
+src = fa_only.restore((ROOT / f"{OLD}.html").read_text(encoding="utf-8")); html = src   # the template with its English half
 html = html.replace(".hero-image img {\nwidth: 100%;\ndisplay: block;\n}", ".hero-image img {\nwidth: 100%;\nheight: auto;\naspect-ratio: 16 / 9;\ndisplay: block;\n}", 1)
 html = re.sub(r"<title>.*?</title>", f"<title>{T_FA} | دیتومان</title>", html, count=1, flags=re.S)
 html = re.sub(r'<meta name="description" content=".*?" />', f'<meta name="description" content="{D_FA}" />', html, count=1, flags=re.S)
