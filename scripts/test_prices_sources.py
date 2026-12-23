@@ -102,7 +102,7 @@ class Combine(unittest.TestCase):
         self.assertEqual((e["value_toman"], e["label"], e["source"], e["chg"]), (289500, "disagree", "TGJU price_dollar_rl", 0.1))
 
     def test_card_source_line(self):
-        """The Persian source line names only the sources a price on the card came from."""
+        """The source lines of the card name only the sources a price on it came from."""
         import importlib.util
         path = pathlib.Path(__file__).resolve().parent / "report" / "build.py"
         sys.path.insert(0, str(path.parent))
@@ -110,8 +110,13 @@ class Combine(unittest.TestCase):
         src = lambda *a: {"sources": [{"name": n, "used": u} for n, u in a]}
         L = {"iran": {"usd": src(("TGJU", True), ("AlanChand", True))}, "global": {"btc": src(("Kraken", True), ("AlanChand", True)), "natgas": {"source": "Yahoo Finance NG=F"}}, "forex": {}}
         self.assertEqual(card.fa_sources(L), "شبکهٔ اطلاع‌رسانی طلا و ارز، الان‌چند و یاهو فاینانس")
+        self.assertEqual(card.en_world_sources(L), "Yahoo Finance, AlanChand, Kraken")
+        L["global"]["gold"] = src(("Swissquote", True), ("GoldAPI", False)); L["global"]["zinc"] = {"source": "TGJU basemetal-zinc"}
+        self.assertEqual(card.en_world_sources(L), "Yahoo Finance, AlanChand, Kraken, Swissquote")   # not used: not named
+        del L["global"]["gold"], L["global"]["zinc"]
         L["iran"]["usd"] = src(("TGJU", True), ("AlanChand", False)); L["global"]["btc"] = src(("Kraken", True))
         self.assertEqual(card.fa_sources(L), "شبکهٔ اطلاع‌رسانی طلا و ارز و یاهو فاینانس")
+        self.assertEqual(card.en_world_sources(L), "Yahoo Finance, Kraken")
         L["iran"]["usd"] = src(("TGJU", False), ("AlanChand", True))
         self.assertEqual(card.fa_sources(L), "الان‌چند و یاهو فاینانس")
         L["iran"]["usd"] = {"source": "TGJU price_dollar_rl"}   # a file from before the combined prices

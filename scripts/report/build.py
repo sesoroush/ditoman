@@ -196,6 +196,22 @@ def fa_sources(L):
     return " و ".join(["، ".join(names[:-1]), names[-1]]) if len(names) > 1 else "".join(names)
 
 
+def en_world_sources(L):
+    """The world sources of the English line, by the same rule: only those a world price or currency pair on this card
+    really came from, Yahoo Finance first. Zinc is left out: the line names its source by itself."""
+    seen = set()
+    for r in [L["global"].get(k) for k in CARD_WORLD if k != "zinc"] + list(L["forex"].values()):
+        if not r:
+            continue
+        if r.get("sources"):
+            seen.update(s["name"] for s in r["sources"] if s["used"])
+        elif str(r.get("source") or "Yahoo Finance").startswith("Yahoo Finance"):   # e.g. "Yahoo Finance HG=F"
+            seen.add("Yahoo Finance")
+        else:
+            seen.add(r["source"].split(" ")[0])
+    return ", ".join(sorted(seen, key=lambda n: (n != "Yahoo Finance", n)))
+
+
 def from_latest(path):
     L = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     g, f, i = L["global"], L["forex"], L["iran"]
@@ -227,7 +243,7 @@ def from_latest(path):
       "forex": [{"en":k,"value":v["value"],"dp":2 if k in ("USD/JPY","USD/TRY") else 4,"chg":v["chg"]} for k,v in f.items()],
       "src_markets": fa_sources(L),
       "iran_updated": "نرخ " + (f"{tehran_now(L['fetched_utc']):%H:%M}".translate(FA_NUM) if many else i["usd"].get("updated", "")),
-      "sources": "Sources: Yahoo Finance (global, COMEX metals, CBOT grains, forex) · LME zinc via " + (g.get("zinc",{}).get("source","n/a").split(" ")[0]) + f" · {', '.join(sorted(used, reverse=True))} (Iran open market) · " + L["fetched_utc"][:16].replace("T"," ") + " UTC",
+      "sources": f"Sources: {en_world_sources(L)} (global, COMEX metals, CBOT grains, forex) · LME zinc via " + (g.get("zinc",{}).get("source","n/a").split(" ")[0]) + f" · {', '.join(sorted(used, reverse=True))} (Iran open market) · " + L["fetched_utc"][:16].replace("T"," ") + " UTC",
     }
 
 
