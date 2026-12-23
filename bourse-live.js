@@ -63,14 +63,16 @@
   }
 
   function render(j) {
-    var rows = j.rows, src = SRC[j.source] || SRC.tsetmc, traded = [], i;
+    var rows = j.rows, src = SRC[j.source] || SRC.tsetmc, traded = [], n = 0, i;
     for (i = 0; i < CO.length; i++) {
       var c = CO[i], r = rows[c[0]];
       if (r && r[0]) c[3] = Math.round(r[0]);
       c[4] = r ? r[1] : null;
-      if (r && r[1] != null) traded.push({ c: c, r: r });
+      if (!r || r[1] == null) continue;
+      n++;
+      if (c[2] === 1 || c[2] === 2) traded.push({ c: c, r: r });   /* the market view: bourse and Fara Bourse, no base market */
     }
-    if (traded.length < 100) return;
+    if (n < 100 || !traded.length) return;
     /* date line */
     var d = j.session_date.split("-"), at = tehran(Date.parse(j.fetched_utc));
     var hm = ("0" + at.getUTCHours()).slice(-2) + ":" + ("0" + at.getUTCMinutes()).slice(-2);

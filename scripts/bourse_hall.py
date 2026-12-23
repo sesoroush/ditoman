@@ -189,7 +189,9 @@ def stamp_html(t, count):
 def body(t, esc):
     """The page body; t(fa, en) and esc come from build_front so both languages share one page."""
     cos = data()
-    traded = [c for c in cos if c["chg"] is not None]
+    # the market view counts what the Telegram card counts: bourse and Fara Bourse (flow 1 and 2), without the base
+    # market (manager, 23 Dec 2026); bourse-live.js does the same
+    traded = [c for c in cos if c["chg"] is not None and c["market"] in (1, 2)]
     if not traded:
         return f'<section class="bh"><h1>{t("تالار بورس", "Stock exchange hall")}</h1><p>{t("داده‌ی بازار فعلاً در دسترس نیست.", "Market data is not available right now.")}</p></section>'
     liquid = [c for c in traded if c["value"] >= 20]
@@ -353,7 +355,7 @@ q.addEventListener("keydown",e=>{{if(e.key==="ArrowDown"){{e.preventDefault();mv
 document.addEventListener("click",e=>{{if(!document.getElementById("bhq").contains(e.target)){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
 }}
     </script>
-    <script src="bourse-live.js?v=20261223a" defer></script>"""
+    <script src="bourse-live.js?v=20261223b" defer></script>"""
 
 
 CSS = """
