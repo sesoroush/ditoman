@@ -20,6 +20,9 @@ Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
 
   * the "image" field of telegram/feed.json does not count as a use (manager, 17 Dec 2026): posts.html never shows it;
     it only records which picture went to Telegram. The "thumb" pictures the page does show still count.
+  * book jackets (manager, 23 Dec 2026): the originals in assets/books/ are read by the banner builder, not by a page.
+    A jacket, or its light copy in assets/books/web/ (scripts/books/jacket_web.py), is published from the first upkeep
+    run after a page, script or index names it. The lists the jacket tools keep for themselves (JACKET_LISTS) are no use.
   * size guard: after writing the list, the published size is estimated from the files Jekyll will publish; above
     WARN_MB a ::warning goes to the run log and the run summary.
 
@@ -35,6 +38,8 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOPE = ("social", "press", "world")
+JACKETS = "assets/books"
+JACKET_LISTS = ("data/books/", JACKETS + "/")
 PICTURE = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".mp4", ".webm"}
 TEXT = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".svg"}
 DAYS = 2
@@ -50,14 +55,14 @@ def strict(rel):
 START, END = "  # pages-trim:start (written by scripts/pages_trim.py, do not edit by hand)", "  # pages-trim:end"
 
 
-def corpus():
-    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below)."""
+def corpus(skip=()):
+    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below) and skip (prefixes)."""
     parts = []
     for p in ROOT.rglob("*"):
         if not p.is_file() or p.suffix.lower() not in TEXT:
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/", PREVIEW + "/")) \
+        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/", PREVIEW + "/", *skip)) \
                 or "/node_modules/" in rel:
             continue
         body = p.read_text(encoding="utf-8", errors="ignore")
@@ -98,6 +103,22 @@ def recent_commits():
         return None
 
 
+def jackets():
+    """[entries, bytes] of assets/books: the whole folder while no page names a jacket, otherwise the unused files."""
+    files = [p for p in (ROOT / JACKETS).rglob("*") if p.is_file()] if (ROOT / JACKETS).is_dir() else []
+    named = set(re.findall(r"(?<![\w-])%s/[^\s\"'()<>,?#\\]+" % JACKETS, corpus(JACKET_LISTS)))
+    rels = {p.relative_to(ROOT).as_posix(): p.stat().st_size for p in files}
+    used = named & set(rels)
+    if not files:
+        return [], 0
+    if not used:
+        return [JACKETS], sum(rels.values())
+    out = [r for r in rels if r not in used]
+    whole = [d for d in (JACKETS + "/candidates", JACKETS + "/web") if any(r.startswith(d + "/") for r in out)
+             and not any(u.startswith(d + "/") for u in used)]
+    return whole + [r for r in out if not r.startswith(tuple(d + "/" for d in whole))], sum(rels[r] for r in out)
+
+
 def plan():
     text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), corpus()))   # every picture path any file names
     keep = recent_telegram()
@@ -129,7 +150,9 @@ def plan():
     preview = sum(f.stat().st_size for f in (ROOT / PREVIEW).rglob("*") if f.is_file()) if (ROOT / PREVIEW).is_dir() else 0
     if preview:
         entries.append(PREVIEW)
-    return sorted(entries), sum(unused.values()) + preview, f"{len(unused)} unused pictures and the {PREVIEW}/ folder"
+    books, books_size = jackets()
+    return sorted(entries + books), sum(unused.values()) + preview + books_size, \
+        f"{len(unused)} unused pictures, book jackets no page shows and the {PREVIEW}/ folder"
 
 
 def write(entries):

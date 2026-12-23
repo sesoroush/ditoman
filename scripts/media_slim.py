@@ -9,18 +9,23 @@ Pictures (published .webp and .jpg above 300 KB): same format and pixel size, at
 difference stays under the visibility limit (SSIM, whole picture and worst part). When the lossless .png original of
 the same picture is in the repository, the new copy is made from it. The old file stays when the saving is under 15%.
 
+Published .png and .jpg of any size (--lossless): packed again without loss. Every pixel, the size, the colour profile and
+the photo data (EXIF) stay as they were.
+
 Never touched: anything a Telegram post or workflow names, tg* pictures, telegram/, originals that builders read
-(assets/books, assets/brand-src, bank-media, pdf-cover.jpg), PNGs, and anything added or changed in the last 2 days
+(assets/books, assets/brand-src, bank-media, pdf-cover.jpg), and anything added or changed in the last 2 days
 (its Telegram post may still be on the way). Copies that make_thumbs.py makes again itself are left to it.
 
 Each file is done once: scripts/media-slim.json remembers the content (hash) of every file already handled.
 
   python3 scripts/media_slim.py --pdf [--all]        PDFs (--all: also those of the last 2 days)
   python3 scripts/media_slim.py --pictures           published pictures
+  python3 scripts/media_slim.py --lossless           published PNG and JPEG files, without loss
   python3 scripts/media_slim.py --report             published size and growth, for the nightly run summary
   add --check to change nothing, or file paths to handle only those files
 
-Needs pillow and numpy; PDFs also need pikepdf and pymupdf (only imported for PDFs).
+Needs pillow and numpy; PDFs also need pikepdf and pymupdf, --lossless pyoxipng and
+mozjpeg-lossless-optimization (only imported for them).
 """
 import base64
 import hashlib
@@ -40,6 +45,7 @@ STATE = ROOT / "scripts" / "media-slim.json"
 MIN_SAVING = 0.15
 SETTLE_DAYS = 2
 PIC_BYTES = 300_000
+LOSSLESS_SAVING = 0.02
 PIC_STEPS = (72, 76, 80, 84, 88)
 PIC_MEAN, PIC_LOW = 0.975, 0.90      # whole picture; the worst 1% of its 8x8 areas
 PDF_WARN = 3_000_000
@@ -68,7 +74,7 @@ def slimmed(path):
     """True when this exact file is a lighter copy made here: the picture is the same, nothing to rebuild from it."""
     rel = pathlib.Path(path).resolve().relative_to(ROOT).as_posix()
     e = state().get(rel)
-    return bool(e and e["to"] < e["from"] and e["sha"] == digest((ROOT / rel).read_bytes()))
+    return bool(e and "sha" in e and e["to"] < e["from"] and e["sha"] == digest((ROOT / rel).read_bytes()))
 
 
 # ---------------------------------------------------------------- how different two pictures look
@@ -208,6 +214,40 @@ def do_picture(rel, write=True):
         return rel, len(old), len(data), "from the PNG original" if src else "recompressed"
     except Exception as exc:
         p.write_bytes(old)
+        return rel, len(old), len(old), f"kept: {type(exc).__name__}: {exc}"
+
+
+def do_lossless(rel, write=True):
+    """The same pixels, packed better. -> (rel, bytes before, bytes after, note)"""
+    from PIL import Image
+    p = ROOT / rel
+    old = p.read_bytes()
+    try:
+        if b"c2pa" in old or b"caBX" in old:
+            return rel, len(old), len(old), "kept: signed Content Credentials"
+        if old[:4] == b"\x89PNG":
+            import oxipng
+            new = oxipng.optimize_from_memory(old, level=3, strip=oxipng.StripChunks.none())
+        elif old[:2] == b"\xff\xd8":
+            import mozjpeg_lossless_optimization as mz
+            new = mz.optimize(old, copy=mz.COPY_MARKERS.ALL)
+        else:
+            return rel, len(old), len(old), "kept: the name does not match the format"
+        if len(new) > len(old) * (1 - LOSSLESS_SAVING):
+            return rel, len(old), len(old), "kept: already packed well"
+        with Image.open(io.BytesIO(old)) as a, Image.open(io.BytesIO(new)) as b:
+            if a.size != b.size or getattr(a, "n_frames", 1) != 1 or any(a.info.get(k) != b.info.get(k) for k in
+                                                                         ("gamma", "icc_profile", "exif", "transparency")):
+                return rel, len(old), len(old), "kept: format"
+            if any(str(i.mode).startswith("I") for i in (a, b)):   # 16 bits a channel: Pillow cannot compare it here
+                return rel, len(old), len(old), "kept: 16 bits"
+            x, y = (i.convert("CMYK" if a.mode == "CMYK" else "RGBA") for i in (a, b))
+            if x.tobytes() != y.tobytes():
+                return rel, len(old), len(old), "kept: a pixel would change"
+        if write:
+            p.write_bytes(new)
+        return rel, len(old), len(new), "same pixels"
+    except Exception as exc:
         return rel, len(old), len(old), f"kept: {type(exc).__name__}: {exc}"
 
 
@@ -415,6 +455,8 @@ def candidates(kind, everything):
             sys.exit("media slim: needs the git history (fetch-depth: 0) to leave recent files alone")
         fresh = set(git("-c", "core.quotepath=off", "log", f"--since={SETTLE_DAYS}.days", "--name-only", "--pretty=format:").splitlines())
     tg, pages = "", ""
+    if kind == "lossless":
+        tg = telegram_text()
     if kind == "pictures":
         from pages_trim import corpus
         tg, pages = telegram_text(), corpus()   # a picture no page names may be somebody's original: left alone
@@ -424,6 +466,9 @@ def candidates(kind, everything):
         if kind == "pdf":
             if not (rel.startswith("pdf/") and low.endswith(".pdf")):
                 continue
+        elif kind == "lossless":
+            if not low.endswith((".png", ".jpg", ".jpeg")) or rel.startswith(("telegram/", "assets/books/")) or rel in tg:
+                continue
         elif not low.endswith((".webp", ".jpg", ".jpeg")) or SOURCES.search(rel):
             continue
         if rel in fresh or not p.is_file() or not test(rel):
@@ -431,14 +476,15 @@ def candidates(kind, everything):
         if kind == "pictures" and (p.stat().st_size <= PIC_BYTES or rel in tg or rel not in pages):
             continue
         e = done.get(rel)
-        if e and e["sha"] == digest(p.read_bytes()):
+        if e and e.get("ll" if kind == "lossless" else "sha") == digest(p.read_bytes()):
             continue
         yield rel
 
 
 def run(kind, files, write, budget=None):
-    job = do_pdf if kind == "pdf" else do_picture
+    job = {"pdf": do_pdf, "pictures": do_picture, "lossless": do_lossless}[kind]
     done, a, b, changed, t0 = state(), 0, 0, 0, time.time()
+    before = {rel: digest((ROOT / rel).read_bytes()) for rel in files} if kind == "lossless" else {}
     with ProcessPoolExecutor() as ex:
         todo = {rel: ex.submit(job, rel, write) for rel in files}
         for rel, f in todo.items():
@@ -449,10 +495,17 @@ def run(kind, files, write, budget=None):
             a, b, changed = a + old, b + new, changed + (new < old)
             print(f"{old / 1000:8.0f} -> {new / 1000:6.0f} KB  {rel}  {note}", flush=True)
             if write:
-                done[rel] = {"sha": digest((ROOT / rel).read_bytes()), "from": old, "to": new}
+                now = digest((ROOT / rel).read_bytes())
+                if kind == "lossless":   # keeps what the lossy step noted, so that step never handles the file twice
+                    e = done.setdefault(rel, {})
+                    if e.get("sha") and e["sha"] == before[rel]:
+                        e.update(sha=now, to=new)
+                    e["ll"] = now
+                else:
+                    done[rel] = {"sha": now, "from": old, "to": new}
     if write and files:
         STATE.write_text(json.dumps(dict(sorted(done.items())), indent=0) + "\n", encoding="utf-8")
-    line = f"{'PDFs' if kind == 'pdf' else 'Pictures'}: {len(files)} new, {changed} made lighter, {a / 1e6:.1f} -> {b / 1e6:.1f} MB"
+    line = f"{dict(pdf='PDFs', pictures='Pictures', lossless='PNG and JPEG, no loss')[kind]}: {len(files)} new, {changed} made lighter, {a / 1e6:.1f} -> {b / 1e6:.1f} MB"
     print(line)
     summary(f"- {line}")
 
@@ -508,7 +561,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "scripts"))
     opts = {a for a in sys.argv[1:] if a.startswith("--")}
     paths = [a for a in sys.argv[1:] if not a.startswith("--")]
-    for kind in ("pdf", "pictures"):
+    for kind in ("pdf", "pictures", "lossless"):
         if "--" + kind in opts:
             files = paths or list(candidates(kind, "--all" in opts))
             run(kind, files, "--check" not in opts, budget=1200 if "--nightly" in opts else None)

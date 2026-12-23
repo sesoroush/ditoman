@@ -28,11 +28,13 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
-      - run: python3 -m pip install --quiet pillow numpy pikepdf pymupdf
+      - run: python3 -m pip install --quiet pillow numpy pikepdf pymupdf pyoxipng mozjpeg-lossless-optimization
       - name: New PDFs and pictures
         run: |
           echo "### Media made lighter" >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/media_slim.py --pdf --pictures --nightly
+          python3 scripts/media_slim.py --pdf --pictures --lossless --nightly
+      - name: Light copies of new book jackets (not published until a page shows them)
+        run: python3 scripts/books/jacket_web.py
       - name: Pictures no page uses stay out of the published site
         run: python3 scripts/pages_trim.py
       - name: Published size and growth
@@ -48,6 +50,7 @@ jobs:
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
           git add -u
+          git add assets/books/web scripts/books/jacket-web.json
           git diff --cached --quiet && { say "Nothing new tonight: no push."; exit 0; }
           git commit -q -m "Nightly media slim: lighter files, same pictures"
           for i in $(seq 1 40); do
