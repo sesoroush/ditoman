@@ -18,7 +18,7 @@ name: Post to Telegram
 
 permissions:
   contents: write
-  actions: read   # to see earlier runs of this workflow (the wait step below)
+  actions: write   # to see earlier runs of this workflow (the wait step below), and to start the publish after the feed's push
 
 # Two posts pushed seconds apart start two runs. There is deliberately NO concurrency group: GitHub keeps only one
 # pending run per group and cancels the older pending one, so a third quick push would lose a post. Instead each run
@@ -274,6 +274,8 @@ jobs:
 
       - name: Update website feed
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Pillow makes the light post picture telegram/thumbs/<id>.webp (Post Picture Rule, coordination/DESIGN_SYSTEM.md)
           python3 -m pip install --quiet pillow || echo "no Pillow: build_feed falls back to existing light pictures"
@@ -302,7 +304,13 @@ jobs:
             git add telegram/feed.json telegram/thumbs
             if git diff --cached --quiet; then echo "no change"; exit 0; fi
             git commit -q -m "Update posts feed"
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then
+              # Book of the day starts this run with the workflow token; the end of such a run does not wake "Publish site (Pages)"
+              if [ "${{ github.triggering_actor }}" = "github-actions[bot]" ]; then
+                gh workflow run pages.yml --ref main || echo "::warning::Publish site (Pages) could not be started; the next push publishes the feed"
+              fi
+              exit 0
+            fi
             sleep $((try * 7))
           done
           echo "::warning::The posts feed could not be pushed after three tries; the next post will rebuild it."
