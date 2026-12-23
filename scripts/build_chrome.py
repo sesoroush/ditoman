@@ -32,6 +32,7 @@ TAGMAP = {}
 
 VERSION = "20261204b"
 JS_VERSION = "20261204b"
+FEEDBACK_VERSION = "20261223c"
 START, END = "/* skin:start (written by scripts/build_chrome.py, do not edit here) */", "/* skin:end */"
 LANG = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
 BOOST = "body[data-sk]:not(#_)"
@@ -171,6 +172,22 @@ def sized(s):
     return re.sub(r"<img\b[^>]*>", one, s)
 
 
+_REPORTS = set()
+
+
+def feedback(s, name):
+    """The reader feedback row (feedback.js, 23 Dec 2026) on every report and book summary and nowhere else. Which pages
+    those are is build_seo.py's own rule (the pages it dates as an article), so a new report or summary gets the row in
+    its first Search upkeep run. The English twin takes it from the Persian page; the other languages leave it out."""
+    if not _REPORTS:
+        import build_seo as SEO
+        _REPORTS.update(n for n in set(SEO.ARTICLES) | set(SEO.BOOKS) if n != "books.html" and not re.fullmatch(r"lesson\d+\.html", n))
+    s = re.sub(r'<script src="feedback\.js[^>]*></script>\n?', "", s)
+    if name in _REPORTS:
+        s = s.replace("</body>", f'<script src="feedback.js?v={FEEDBACK_VERSION}" defer></script>\n</body>', 1)
+    return s
+
+
 def fix(path, desk):
     s = NAV2.restore(path.read_text(encoding="utf-8"))   # navigation v2 is put back on by scripts/nav_v2.py after the language builders
     if "<body" not in s or "<header>" not in s:
@@ -218,6 +235,7 @@ def fix(path, desk):
     if "share.js" not in s:   # the share bar shows itself only on article pages (share.js)
         s = s.replace("</body>", f'<script src="share.js?v={JS_VERSION}" defer></script>\n</body>', 1)
     s = re.sub(r"share\.js\?v=[\w.]+", f"share.js?v={JS_VERSION}", s)
+    s = feedback(s, path.name)
     if s != orig:
         path.write_text(s, encoding="utf-8")
         return True

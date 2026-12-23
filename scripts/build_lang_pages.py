@@ -150,6 +150,7 @@ def run(lang, names):
         s = re.sub(r"social/([^/\"\s]+)/en(?:-(card|thumb))?\.webp", cover, s)
         if "i18n.css" not in s:
             s = s.replace("</head>", "  " + CSS + "\n</head>", 1)
+        s = re.sub(r'<script src="feedback\.js[^>]*></script>\n?', "", s)   # the feedback row is on the Persian and English pages only
         if f"i18n-{lang}.js" not in s:
             s = s.replace("</body>", f'<script src="i18n-{lang}.js?v=20261121a"></script>\n</body>', 1)
         # the text is in the page language, so mark it so (it inherited lang="en" from the English twin); UI toggles keep theirs
