@@ -4,8 +4,10 @@
    so a page without JavaScript shows nothing; the page only has to load this file. */
 (function () {
   "use strict";
-  var follow = document.querySelector(".instagram-box");
-  if (!follow || document.querySelector(".fbk")) return;
+  if (document.querySelector(".fbk")) return;
+  /* before the "follow us" box; the few reports without one: before the topic tags or the newer/older links */
+  var follow = document.querySelector(".instagram-box"), at = follow ? follow.closest("section") || follow : document.querySelector("nav.tg, .story-nav");
+  if (!at) return;
   var root = document.documentElement;
   if (["fa", "en"].indexOf((root.getAttribute("data-site-lang") || root.getAttribute("lang") || "fa").slice(0, 2)) < 0) return;   /* the other eight languages are built from the Persian page */
   var page = location.pathname.replace(/^\/+/, "").replace(/\.html$/, "") || "index";
@@ -43,7 +45,6 @@
   sec.innerHTML = '<div class="container"><div class="fbk" role="group" aria-labelledby="fbk-q"><div class="fbk-ask"><p id="fbk-q">' + (/^book-/.test(page) ? QB : Q)[L] +
     '</p><div class="fbk-r">' + row(MAIN) + '</div><div class="fbk-m" id="fbk-more" hidden><p>' + W[L] + '</p><div class="fbk-r">' + row(MORE) +
     '</div></div></div><p class="fbk-t" role="status" tabindex="-1" hidden>' + T[L] + "</p></div></div>";
-  var at = follow.closest("section") || follow;
   at.parentNode.insertBefore(sec, at);
 
   var ask = sec.querySelector(".fbk-ask"), more = sec.querySelector(".fbk-m"), thanks = sec.querySelector(".fbk-t"), voted = false;
