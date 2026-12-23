@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-23 · Economy & Markets · Best-performing economies of 2026 (The Economist ranking, fact check)
+- گزارش دوزبانه و راستی‌آزمایی رتبه‌بندی اکونومیست از ۳۸ اقتصاد OECD (اسلوونی، کره جنوبی، پرتغال)، با هفت عکس ویکی‌مدیا کامنز دارای مجوز، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام پس از زنده شدن صفحه.
+- Content only (article, photos, PDF, listings, Telegram post). No changes to templates, scripts or workflows. Unused photo candidates removed from assets/brand-src.
+
 ### 2026-12-23 · Consumer markets · Superfakes in Iran and Europe
 - Bilingual article on identifying counterfeit goods, the European resale market and the value of an Iranian maker’s name. Includes a credited US public-domain archive photograph and the story listing.
 - Content only. No changes to templates, workflows or social publishing.
