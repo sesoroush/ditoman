@@ -1,5 +1,8 @@
-"""Compare the candidate with main (the base). Only a finding that main does not have fails the run; what main already
-has is reported as baseline debt (23 Dec 2026: 18 old search findings had failed every run, whatever it changed)."""
+"""Compare the candidate with main (the base).
+
+Absolute: browser checks, sitemap and robots, and the changed pages' own links and metadata must be clean, except for the
+findings listed one by one in known.json. That list is fixed: an error that reaches main is NOT accepted by being there.
+Against the base: coverage, appearance, the whole site's SEO inventory, drift after a rebuild and lost edits."""
 import json
 import statistics
 import sys
@@ -61,20 +64,26 @@ for key in ("lost","missing","browser_fail","introduced_browser","visual","seo_n
 print("Candidate lab medians:",report["candidate_lab"])
 print("Candidate SEO inventory:",dict(Counter(i[0] for i in seo_after)))
 print("Candidate Core Web Vitals are lab observations. Real-user INP and field percentiles require field data.")
-# New against the base. lost, visual, seo_new and drift_new are differences already. lost_edits stays as it is: an edit of
-# this change that the builders undo is always new. New broken links or metadata errors of a changed page are in seo_new.
-fresh=dict(lost=lost,missing=sorted(set(web_b["missing"])-set(web_a["missing"])),
-    introduced_browser=report["introduced_browser"],visual=visual,seo_new=regressions,
+known={kind:[tuple(row["finding"]) for row in rows] for kind,rows in
+       json.loads(Path(__file__).with_name("known.json").read_text()).items() if kind!="note"}
+def unlisted(rows,kind):
+    return [r for r in rows if tuple(r) not in known[kind]]
+gate=dict(lost=lost,missing=web_b["missing"],browser=unlisted(browser_fail,"browser"),visual=visual,seo_new=regressions,
+    core_seo=core_seo,changed_page_errors=unlisted(changed_page_errors,"page"),
     drift_new=report["drift_new"],lost_edits=lost_edits)
-report["baseline_debt"]=dict(
-    browser=sorted(problems(web_b)&problems(web_a)),
-    missing=sorted(set(web_b["missing"])&set(web_a["missing"])),
-    core_seo=[i for i in core_seo if i in seo_before],
-    changed_page_errors=[i for i in changed_page_errors if i in seo_before])
-for key,rows in report["baseline_debt"].items():
-    print("on main already:",key,len(rows),json.dumps(rows,ensure_ascii=False))
-report["failed_on"]={k:v for k,v in fresh.items() if v}
+on_main=problems(web_a)|seo_before
+report["failed_on"]={k:v for k,v in gate.items() if v}
+report["known_seen"]=[r for r in browser_fail if tuple(r) in known["browser"]]+[r for r in sorted(seo_after) if r in known["page"]]
+report["known_gone"]=[k for k in known["browser"]+known["page"] if k not in problems(web_b)|seo_after]
+# Site-wide SEO findings main already has do not block (as before), but they are counted here so that growth is visible.
+report["seo_on_main"]=dict(Counter(i[0] for i in seo_after&seo_before if i not in known["page"]))
 report["passed"]=bool(a and b and seo_b["indexable"]) and not report["failed_on"]
-print("PASSED" if report["passed"] else "FAILED",json.dumps(report["failed_on"],ensure_ascii=False))
+for key,rows in report["failed_on"].items():
+    for row in rows:
+        print("FAILED ON",key,json.dumps(row,ensure_ascii=False),"(main has it too)" if tuple(row) in on_main else "(new)")
+print("Accepted in known.json and seen:",json.dumps(report["known_seen"],ensure_ascii=False))
+print("In known.json but fixed, remove the row:",json.dumps(report["known_gone"],ensure_ascii=False))
+print("Old site-wide SEO findings, not blocking:",report["seo_on_main"])
+print("PASSED" if report["passed"] else "FAILED")
 (candidate/"comparison.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 raise SystemExit(0 if report["passed"] else 1)

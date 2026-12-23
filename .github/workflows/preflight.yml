@@ -61,7 +61,7 @@ jobs:
             jq '{base,candidate,passed,base_cases,candidate_cases,missing,
                  browser_findings:(.browser_fail|length),new_browser:(.introduced_browser|length),new_seo:(.seo_new|length),
                  core_seo:(.core_seo|length),visual_changes:(.visual|length),
-                 changed_public_files:(.export_changes|length),failed_on,baseline_debt,candidate_lab}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+                 changed_public_files:(.export_changes|length),failed_on,known_seen,known_gone,seo_on_main,candidate_lab}' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo 'Comparison incomplete. See the failed build or test step.' >> "$GITHUB_STEP_SUMMARY"
           fi
