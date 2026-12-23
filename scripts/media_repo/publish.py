@@ -62,7 +62,7 @@ def main(src, out):
     lost = sorted(set(old.get("files", {})) - set(blobs))
     if lost:
         sys.exit(f"::error::{len(lost)} pictures that are live here are missing from the new set, first {lost[:5]}. Nothing was published.")
-    if not blobs:
+    if not blobs and old:   # the very first run publishes the empty site, which proves that Pages works
         say("No pictures have been given to this site yet: nothing to publish.")
         return output("publish", "no")
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
@@ -70,9 +70,11 @@ def main(src, out):
     if blobs == old.get("files") and today in history:
         say(f"Nothing new: {len(blobs)} pictures, {old['bytes'] / 1e6:.0f} MB.")
         return output("publish", "no")
-    subprocess.run(["git", "-C", src, "checkout", "-q", "HEAD", "--pathspec-from-file=-", "--pathspec-file-nul"], check=True,
-                   text=True, input="\0".join(f":(literal){r}" for r in sorted(blobs)))
+    if blobs:
+        subprocess.run(["git", "-C", src, "checkout", "-q", "HEAD", "--pathspec-from-file=-", "--pathspec-file-nul"], check=True,
+                       text=True, input="\0".join(f":(literal){r}" for r in sorted(blobs)))
     out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
     total = 0
     for rel in blobs:
         dest = out / rel
