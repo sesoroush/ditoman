@@ -12,6 +12,7 @@ import pathlib, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import media_slim  # noqa: E402
 SRC = ROOT / "assets" / "brand-src"
 FONT_FA = ROOT / "fonts" / "iranyekanx"
 W, H = 1600, 1000
@@ -157,7 +158,7 @@ def build(slug):
         W, H = size
         im = shelf(cfg) if cfg["layout"] == "shelf" else photo(cfg)
         im, main_logo = logo_chip(im, cfg)
-        im.save(out / name, "WEBP", quality=84, method=6)
+        im.save(out / name, "WEBP", quality=84, method=6); media_slim.fit(out / name, im)
     lg = logo_img(cfg["logos"][0])
     bg = Image.new("RGBA", lg.size, (255, 255, 255, 255))
     bg.alpha_composite(lg)
