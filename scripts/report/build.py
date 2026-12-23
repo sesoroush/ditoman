@@ -180,7 +180,7 @@ def from_latest(path):
     g, f, i = L["global"], L["forex"], L["iran"]
     # the Iran sources used this time (scripts/prices_sources.py); an older file has only TGJU
     used = {s["name"] for k in ("usd", "eur", "aed", "cny", "gold18_gram", "coin_emami") for s in i[k].get("sources") or [] if s["used"]} or {"TGJU"}
-    fa_used = "، ".join(fa for n, fa in (("TGJU", "شبکهٔ اطلاع‌رسانی طلا و ارز"), ("AlanChand", "الان‌چند")) if n in used)
+    fa_used = "، ".join(fa for n, fa in (("TGJU", "tgju"), ("AlanChand", "الان‌چند")) if n in used)
     many = bool(i["usd"].get("sources"))
     nz = lambda x: x.get("chg_hist") if x.get("chg_hist") is not None else (None if x.get("chg") in (None, 0, 0.0) else x["chg"])
     return {
