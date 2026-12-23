@@ -8,8 +8,8 @@
   if (!follow || document.querySelector(".fbk")) return;
   var root = document.documentElement;
   if (["fa", "en"].indexOf((root.getAttribute("data-site-lang") || root.getAttribute("lang") || "fa").slice(0, 2)) < 0) return;   /* the other eight languages are built from the Persian page */
-  function lang() { return (root.getAttribute("data-lang") || root.getAttribute("lang") || "fa").slice(0, 2) === "en" ? "en" : "fa"; }
   var page = location.pathname.replace(/^\/+/, "").replace(/\.html$/, "") || "index";
+  var L = /\.en$/.test(page) ? 1 : 0;   /* X.html is Persian only and X.en.html English only (SEO phase 1, 23 Dec 2026): so is this row */
   var KEY = "ditoman-fb:" + page;
 
   var Q = ["این گزارش چطور بود؟", "How was this report?"];
@@ -20,10 +20,9 @@
               ["problem-photo", "عکس", "Photo"], ["problem-link", "لینک خراب", "Broken link"]];
   var W = ["کدام بخش؟", "Which part?"], T = ["ثبت شد، ممنون", "Recorded, thank you"];
 
-  function two(a) { return '<span class="i-fa" lang="fa">' + a[0] + '</span><span class="i-en" lang="en">' + a[1] + "</span>"; }
   function row(list) {
     return list.map(function (b) {
-      return '<button type="button" class="fbk-b" data-v="' + b[0] + '"' + (b[0] === "problem" ? ' aria-expanded="false" aria-controls="fbk-more"' : "") + ">" + two([b[1], b[2]]) + "</button>";
+      return '<button type="button" class="fbk-b" data-v="' + b[0] + '"' + (b[0] === "problem" ? ' aria-expanded="false" aria-controls="fbk-more"' : "") + ">" + b[1 + L] + "</button>";
     }).join("");
   }
 
@@ -41,9 +40,9 @@
 
   var sec = document.createElement("section");
   sec.className = "section fbk-s";
-  sec.innerHTML = '<div class="container"><div class="fbk" role="group" aria-labelledby="fbk-q"><div class="fbk-ask"><p id="fbk-q">' + two(/^book-/.test(page) ? QB : Q) +
-    '</p><div class="fbk-r">' + row(MAIN) + '</div><div class="fbk-m" id="fbk-more" hidden><p>' + two(W) + '</p><div class="fbk-r">' + row(MORE) +
-    '</div></div></div><p class="fbk-t" role="status" tabindex="-1" hidden>' + two(T) + "</p></div></div>";
+  sec.innerHTML = '<div class="container"><div class="fbk" role="group" aria-labelledby="fbk-q"><div class="fbk-ask"><p id="fbk-q">' + (/^book-/.test(page) ? QB : Q)[L] +
+    '</p><div class="fbk-r">' + row(MAIN) + '</div><div class="fbk-m" id="fbk-more" hidden><p>' + W[L] + '</p><div class="fbk-r">' + row(MORE) +
+    '</div></div></div><p class="fbk-t" role="status" tabindex="-1" hidden>' + T[L] + "</p></div></div>";
   var at = follow.closest("section") || follow;
   at.parentNode.insertBefore(sec, at);
 
@@ -68,7 +67,7 @@
     }
     voted = true;
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    try { if (window.gtag) window.gtag("event", "feedback", { feedback_button: v, feedback_page: "/" + page + ".html", page_lang: lang() }); } catch (e) {}
+    try { if (window.gtag) window.gtag("event", "feedback", { feedback_button: v, feedback_page: "/" + page + ".html", page_lang: L ? "en" : "fa" }); } catch (e) {}
     goat("feedback-" + v + "/" + page);
     done(true);
   });

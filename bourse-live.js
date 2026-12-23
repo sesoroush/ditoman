@@ -68,7 +68,8 @@
       var c = CO[i], r = rows[c[0]];
       if (r && r[0]) c[3] = Math.round(r[0]);
       c[4] = r ? r[1] : null;
-      if (r && r[1] != null) traded.push({ c: c, r: r });
+      /* counted like the Telegram card: bourse and Fara Bourse (market 1 and 2), without the base market */
+      if (r && r[1] != null && (c[2] === 1 || c[2] === 2)) traded.push({ c: c, r: r });
     }
     if (traded.length < 100) return;
     /* date line */

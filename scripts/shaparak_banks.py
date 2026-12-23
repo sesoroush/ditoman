@@ -8,6 +8,7 @@ in iran-technology.html and iran-technology.en.html, just before "Companies in
 this branch"; running this again replaces it. build_iran.py calls it after a rebuild.
 """
 import csv, html, json, pathlib
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHP = ROOT / "data/iran/shaparak/137"
@@ -169,7 +170,7 @@ def section(lang, rows, hhi):
 
 
 def apply(path, lang, rows, hhi):
-    s = path.read_text(encoding="utf-8")
+    s = fa_only.restore(path.read_text(encoding="utf-8"))
     block = section(lang, rows, hhi)
     if START in s:
         a, b = s.index(START), s.index(END) + len(END)

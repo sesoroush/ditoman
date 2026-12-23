@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from image_quality import problem
+import fa_only
 ROOT=Path(__file__).resolve().parent.parent
 LANGS=("en","ar","zh","tr","ru","pt","es","fr","de")
 class MainImages(HTMLParser):
@@ -70,7 +71,7 @@ def article_gate(base):
         src=path.read_text(encoding="utf-8")
         if not is_article(name,src):continue
         old=subprocess.run(["git","show",base+":"+name],cwd=ROOT,text=True,capture_output=True)
-        if old.returncode==0 and is_article(name,old.stdout) and images(old.stdout)==images(src):
+        if old.returncode==0 and is_article(name,old.stdout) and images(fa_only.restore(old.stdout))==images(fa_only.restore(src)):
             continue
         err,details=check(path)
         if err:failed.append((name,err,details))

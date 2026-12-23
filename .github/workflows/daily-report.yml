@@ -126,6 +126,11 @@ jobs:
           [ -n "$TOKEN" ] || { echo "TELEGRAM_BOT_TOKEN missing" >&2; exit 1; }
           PNG="$(ls -t market/reports/*.png | head -n 1)"
           echo "Sending $PNG"
+          # "ditoman.com" in the caption looks the same; the link behind it says series and day (scripts/tg_utm.py)
+          CAP="$(cat market/caption.txt)"; ENTS="[]"
+          if python3 scripts/tg_utm.py --series prices < market/caption.txt > /tmp/caption.txt && python3 scripts/tg_bold.py /tmp/caption.txt > /tmp/caption.json; then
+            CAP="$(jq -r .text /tmp/caption.json)"; ENTS="$(jq -c .entities /tmp/caption.json)"
+          else echo "::warning::The caption link could not be labelled; sending the caption as it is."; fi
           set +e
           # One single photo (Soroush, 10 Dec 2026: not an album of pages)
           N=1
@@ -133,7 +138,7 @@ jobs:
             curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
               --form-string "chat_id=$CHAT_ID" \
               -F "photo=@$PNG;type=image/png" \
-              --form-string "caption=$(cat market/caption.txt)" > resp.json 2> curl-err.txt
+              --form-string "caption=$CAP" --form-string "caption_entities=$ENTS" > resp.json 2> curl-err.txt
           fi
           CODE=$?
           set -e

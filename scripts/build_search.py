@@ -17,6 +17,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fa_only  # noqa: E402  (the English half of a Persian page)
 SKIP = {"404.html"}
 TEXT_LIMIT = 2400  # characters of body text kept per page
 FA = re.compile(r"[؀-ۿ]")
@@ -138,6 +140,7 @@ def classify(name, src, stories, iran_pages):
 def homepage_story_cards():
     """Cards of the stories section of the classic homepage (classic.html, else index.html)."""
     index_src = (ROOT / ("classic.html" if (ROOT / "classic.html").exists() else "index.html")).read_text(encoding="utf-8")
+    index_src = fa_only.restore(index_src)
     sec = index_src[index_src.index('id="stories"'):]
     return story_cards(sec[:sec.index("</section>")])
 
@@ -152,7 +155,7 @@ def news_pages():
         name = path.name
         if name in SKIP or name.count(".") > 1 or re.fullmatch(r"book(?:s|-.*)\.html", name):
             continue   # book summaries are not news, even those with a card on the classic homepage
-        src = path.read_text(encoding="utf-8")
+        src = fa_only.restore(path.read_text(encoding="utf-8"))
         if 'name="robots" content="noindex' in src:
             continue
         if classify(name, src, stories, iran_pages)[2] in ("story", "report"):
@@ -179,7 +182,7 @@ def build_local_indexes(entries):
             path = ROOT / (filename[:-5] + "." + lang + ".html")
             if not path.is_file():
                 continue
-            src = path.read_text(encoding="utf-8")
+            src = fa_only.restore(path.read_text(encoding="utf-8"))
             if "noindex" in meta(src, "robots").lower():
                 continue
             title = re.search(r"<title>(.*?)</title>", src, re.S)
@@ -355,7 +358,7 @@ def main():
         name = path.name
         if name in SKIP or name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")):
             continue
-        src = path.read_text(encoding="utf-8")
+        src = fa_only.restore(path.read_text(encoding="utf-8"))
         if 'name="robots" content="noindex' in src:
             continue
         parser = Text()

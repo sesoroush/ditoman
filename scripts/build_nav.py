@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 from build_en_pages import h1_texts  # noqa: E402
 
 SN_START, SN_END = "<!-- storynav:start -->", "<!-- storynav:end -->"
@@ -97,7 +98,7 @@ def story_nav(items):
         page = ROOT / st["href"]
         if not page.exists():
             continue
-        src = page.read_text(encoding="utf-8")
+        src = fa_only.restore(page.read_text(encoding="utf-8"))
         newer = items[i - 1] if i > 0 else None
         older = items[i + 1] if i + 1 < len(items) else None
         parts = []
@@ -121,7 +122,7 @@ def story_nav(items):
 
 
 def lesson_titles(n):
-    src = (ROOT / f"lesson{n:02d}.html").read_text(encoding="utf-8")
+    src = fa_only.restore((ROOT / f"lesson{n:02d}.html").read_text(encoding="utf-8"))
     fa, en = h1_texts(src)
     return (EN_TITLES.get(n) or en, FA_TITLES.get(n) or fa)
 

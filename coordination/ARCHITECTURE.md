@@ -35,6 +35,13 @@
 | `i18n/` | استخراج و ورود ترجمه‌ها و قواعد زبانی |
 | `whitepaper/` | ساخت وایت‌پیپر (V5 فارسی) |
 
+## صفحه‌ی فارسی فقط فارسی (۲۳ دسامبر ۲۰۲۶)
+- `X.html` منبع دوزبانه‌ی `X.en.html` و زبان‌های دیگر است، ولی از سایت فقط فارسی دیده می‌شود. `scripts/fa_only.py` متن انگلیسی پنهان را از HTML برمی‌دارد و فشرده در یک کامنت همان صفحه نگه می‌دارد (همان روش `nav_v2.py` برای هدر قدیم).
+- سازنده‌ها خودکار آن را برمی‌گردانند: `build_chrome.py` در شروع زنجیره و `nav_v2.restore()`؛ `build_links.py` در پایان دوباره جمع می‌کند. `section_index.py`، `build_price_pages.py` و صفحه‌ی اول (`home.yml`) هم خودشان این کار را می‌کنند.
+- گزارش تازه مثل قبل دوزبانه push می‌شود؛ Search upkeep آن را تمیز می‌کند.
+- **ویرایش دستی متن انگلیسی یک صفحه‌ی منتشرشده:** اول `python3 scripts/fa_only.py --restore X.html`، بعد ویرایش، بعد push. بررسی: `python3 scripts/fa_only.py --check`.
+- `?lang=en` روی صفحه‌ی فارسی، و خواننده‌ای که قبلاً انگلیسی را انتخاب کرده، به `X.en.html` می‌رود. `?lang=fa` و لینک‌های تلگرام روی همان صفحه‌ی فارسی می‌مانند.
+
 ## GitHub Actions (`.github/workflows/`)
 | Workflow | راه‌انداز | کار | Secret |
 |---|---|---|---|
@@ -44,7 +51,7 @@
 | `daily-report.yml` | `market/trigger-report.txt` | گزارش قیمت روزانه (و عکس تلگرام) | `TELEGRAM_BOT_TOKEN` |
 | `market.yml`، `history.yml`، `tse.yml`، `imi.yml` | trigger یا دستی | قیمت‌ها و داده‌ی بورس | — |
 | `seo.yml` (Search upkeep) | push صفحه‌های HTML و داده، `data/front.json`؛ هر چهار ساعت (۰۳:۴۰، ۰۷:۴۰ … ۲۳:۴۰ UTC) | بازسازی SEO، جست‌وجو و صفحه‌ی اول؛ بررسی انتشار (`data/publish-log.json`) | — |
-| `gsc.yml` | روزانه ۰۵:۱۷ UTC | خواندن Search Console و GA4 | `GSC_SERVICE_ACCOUNT` (فقط‌خواندنی) |
+| `gsc.yml` | روزانه ۰۵:۱۷ UTC | خواندن Search Console و GA4 و ذخیره در مخزن خصوصی (متغیر `GSC_DATA_REPO`) | `GSC_SERVICE_ACCOUNT` (فقط‌خواندنی)، `GSC_DATA_TOKEN` |
 | `book-covers.yml`، `book-jacket-candidates.yml`، `logos.yml`، `fetch-assets.yml`، `wiki.yml`، `video-check.yml`، `diag.yml` | trigger یا دستی | جلد کتاب، لوگو، تصویر، ویکی‌پدیا، ویدیو، وضعیت TMN | — |
 
 کامیت‌های خودکار با نام `ditoman-bot` ثبت می‌شوند.

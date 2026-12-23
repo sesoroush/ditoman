@@ -1,7 +1,10 @@
 """List the Persian strings of the given pages (text nodes and translatable attributes), in page order, unique.
 Usage: python3 scripts/i18n/extract.py page.html ... > out.json"""
-import html, json, re, sys
+import html, json, os, re, sys
 from html.parser import HTMLParser
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import fa_only  # noqa: E402
 
 FA = re.compile(r"[؀-ۿ]")
 ATTRS = {"alt", "title", "aria-label", "placeholder", "data-fa", "data-fa-label", "data-kicker", "data-cat", "content", "data-en-label"}
@@ -35,7 +38,7 @@ class P(HTMLParser):
 
 
 def strings(path):
-    p = P(); p.feed(re.sub(r'<a class="xl" href="[^"]*">(.*?)</a>', r"\1", open(path, encoding="utf-8").read(), flags=re.S)); return p.out
+    p = P(); p.feed(re.sub(r'<a class="xl" href="[^"]*">(.*?)</a>', r"\1", fa_only.restore(open(path, encoding="utf-8").read()), flags=re.S)); return p.out
 
 
 if __name__ == "__main__":
