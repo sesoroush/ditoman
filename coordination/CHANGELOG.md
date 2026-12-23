@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-23 · Economy & Markets · Best-performing economies of 2026 (The Economist ranking, fact check)
+- گزارش دوزبانه و راستی‌آزمایی رتبه‌بندی اکونومیست از ۳۸ اقتصاد OECD (اسلوونی، کره جنوبی، پرتغال)، با هفت عکس ویکی‌مدیا کامنز دارای مجوز، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام پس از زنده شدن صفحه.
+- Content only (article, photos, PDF, listings, Telegram post). No changes to templates, scripts or workflows. Unused photo candidates removed from assets/brand-src.
+
 ### 2026-12-23 · Consumer markets · Superfakes in Iran and Europe
 - Bilingual article on identifying counterfeit goods, the European resale market and the value of an Iranian maker’s name. Includes a credited US public-domain archive photograph and the story listing.
 - Content only. No changes to templates, workflows or social publishing.
@@ -69,7 +73,8 @@
 - مشکل: ۶۲۵ شناسه در `books.html` و `books.en.html` دو بار آمده بود (کارت فارسی و انگلیسی)؛ لینک مستقیم در صفحه‌ی انگلیسی به کارت فارسی می‌رفت.
 - چه تغییر کرد: `scripts/books/library.py` و `scripts/build_en_pages.py`. در هر صفحه کارتِ زبان همان صفحه شناسه‌ی ساده را دارد و کارت زبان دیگر پسوند `-en` یا `-fa` می‌گیرد. در خود دو صفحه فقط شناسه‌ها عوض شد. نشانی هیچ صفحه‌ی کتابی تغییر نکرد و لینک‌های `books.html#نام-کتاب` همچنان کار می‌کنند.
 - آزمون: شناسه‌ی تکراری ۰ در هر دو صفحه؛ ۴ کتاب در ۳۲۰، ۳۹۰، ۷۶۸ و ۱۴۴۰: لینک مستقیم کتاب درست را باز می‌کند و با تعویض زبان روی همان کتاب می‌ماند؛ سرریز ۰، خطای کنسول ۰.
-- وضعیت بازبینی: ready-for-review
+- ادغام: main در این میان چهار خلاصه‌ی تازه گرفت (197bd24)؛ هر دو صفحه با سازنده‌های تازه از داده‌ی main بازسازی شدند (۶۳۰ کتاب)؛ شناسه‌ی تکراری دوباره شمرده شد: ۰ و ۰.
+- وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر)
 
 ### CL-2026-12-21-03 — پیوندهای درون‌متنی گزارش اقتصاد یلدا
 - در نسخه‌های فارسی و انگلیسی قیمت‌ها، آموزش، درس تورم، اقتصاد خانوار، پسته، هزینه زندگی، شاپرک و ایرانیان خارج از کشور، پیوند مرتبط به گزارش یلدای ۱۴۰۵ اضافه شد. شش مقصد درون‌صفحه‌ای برای دسترسی مستقیم به بخش‌های مرتبط در هر زبان.
