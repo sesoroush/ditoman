@@ -27,6 +27,10 @@ import html
 import json
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import seo_titles  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UTC = datetime.timezone.utc
@@ -102,7 +106,7 @@ def article_entry(name, valid_image=None):
     img = f"editorial/{slug}/16x9-800.webp"
     if not (ROOT / img).exists() or (valid_image and not valid_image(img)):
         return None
-    en = _read(slug + ".en.html")
+    en = seo_titles.plain(_read(slug + ".en.html"))
     t = re.search(r"<title>(.*?)</title>", en, re.S) if en else None
     d = re.search(r'<meta name="description" content="([^"]*)"', src)
     c, ce = _badge(src)

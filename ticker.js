@@ -65,9 +65,22 @@
     track.scrollLeft = keep;
   }
 
+  // Tehran time for every reader; Persian pages add the Solar Hijri day: «۱ دی ۱۴۰۵، ۲۱:۳۴» (23 Dec 2026)
   function hhmm(dt) {
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return p(dt.getHours()) + ":" + p(dt.getMinutes());
+    if (isNaN(dt)) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; }, th = new Date(dt.getTime() + 12600000);   // Iran keeps UTC+3:30 all year
+    var hm = p(th.getUTCHours()) + ":" + p(th.getUTCMinutes()), lang = document.documentElement.lang || "fa";
+    if (en || lang.slice(0, 2) === "en") return hm + " Tehran";
+    if (lang.slice(0, 2) !== "fa") return hm;
+    var fa = function (x) { return String(x).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }, day = "";
+    try {
+      var o = {};
+      new Intl.DateTimeFormat("en-US-u-ca-persian", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(th).forEach(function (x) { o[x.type] = x.value; });
+      var m = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"][o.month - 1];
+      if (m && +o.day && +o.year) day = fa(+o.day) + " " + m + " " + fa(+o.year) + "، ";
+    } catch (e) {}
+    return '<bdi dir="rtl">' + day + fa(hm) + "</bdi>";   // the strip runs left to right
   }
 
   fetch("market/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {

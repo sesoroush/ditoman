@@ -207,6 +207,7 @@ def make_ar(src, name):
                   '["فروردين","أرديبهشت","خرداد","تير","مرداد","شهريور","مهر","آبان","آذر","دي","بهمن","إسفند"]')
     if "ar.css" not in s:
         s = s.replace("</head>", "  " + FONT + "\n</head>", 1)
+    s = re.sub(r'<script src="feedback\.js[^>]*></script>\n?', "", s)   # the feedback row is on the Persian and English pages only
     if 'src="ar.js' not in s:
         s = s.replace("</body>", '<script src="ar.js?v=20261121a"></script>\n</body>', 1)
     return s

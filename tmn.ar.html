@@ -553,15 +553,20 @@
           put("priceUsd", usd(t.price_usd));
           put("volume24h", t.volume_24h_usd != null ? usd(t.volume_24h_usd) : NOT_TRACKED);
           put("change24h", t.change_24h_pct != null ? pct(t.change_24h_pct) : NOT_TRACKED);
-          var when = (L.fetched_utc || "").slice(0, 16).replace("T", " ");
+          var at = new Date(L.fetched_utc || ""), when = "", whenFa = "";   // Tehran time; the Solar Hijri day in Persian
+          if (!isNaN(at)) {
+            var opt = { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Tehran" };
+            when = new Intl.DateTimeFormat("en-GB", opt).format(at);
+            whenFa = new Intl.DateTimeFormat("fa-IR-u-ca-persian", opt).format(at);
+          }
           var link = function (label) {
             return '<a href="https://bscscan.com/address/' + t.pair + '" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">' + label + "</a>";
           };
           status.innerHTML = bi(
             "Read directly from the PancakeSwap V2 pool on BNB Smart Chain (" + link("pool contract") +
-            "), updated " + when + " UTC.",
+            "), updated " + when + " Tehran time.",
             "مستقیم از استخر PancakeSwap V2 روی BNB Smart Chain خوانده شد (" + link("قرارداد استخر") +
-            ")، به‌روزرسانی: <span dir=\"ltr\">" + faNum(when) + "</span> به وقت UTC."
+            ")، به‌روزرسانی: " + whenFa + " به وقت تهران."
           );
         });
       }
