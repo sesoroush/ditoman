@@ -2300,7 +2300,8 @@ EDITION_REPORTS = ["fusion-l-h-transition-solved", "universities-in-the-age-of-a
 
 
 def _title_in(page):
-    s = (ROOT / page).read_text(encoding="utf-8")
+    import seo_titles
+    s = seo_titles.plain((ROOT / page).read_text(encoding="utf-8"))
     m = re.search(r"<title>(.*?)</title>", s, re.S)   # the page's own language (its h1 may be bilingual)
     words = re.sub(r"<[^>]+>", "", m.group(1)).split(" | ")[0]
     return re.sub(r"\s+", " ", html.unescape(words)).strip()

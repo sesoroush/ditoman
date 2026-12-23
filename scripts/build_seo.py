@@ -8,6 +8,9 @@ It also rewrites sitemap.xml from the pages that exist, dated by their last huma
 import datetime, html, json, pathlib, re, subprocess, sys
 from html.parser import HTMLParser
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import seo_titles  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ditoman.com/"
 START, END = "<!-- seo:start -->", "<!-- seo:end -->"
@@ -479,7 +482,8 @@ TITLE_BRAND = (" | Ditoman Learn", " | آموزش دیتومان", " | Ditoman",
 def cap_title(text, name):
     """Shorten a too-long <title> on a Persian or English page (the other editions are left as they are), without
     new words: first the brand at the end goes (it stays in og:site_name and the logo); then a book summary keeps
-    only the book's name ("Book summary: X, ten lessons ..." -> "Book summary: X"). Anything else stays as written."""
+    only the book's name ("Book summary: X, ten lessons ..." -> "Book summary: X") and a company record keeps "Company Profile".
+    Anything else stays as written; titles shortened by hand are in scripts/seo_titles.json."""
     if page_lang(name) not in ("fa", "en"):
         return text
     m = re.search(r"<title>(.*?)</title>", text, re.S)
@@ -496,6 +500,7 @@ def cap_title(text, name):
         bm = re.match(r"(Book summary: .+?), ten lessons\b", t)
         if bm:
             t = bm.group(1)
+        t = re.sub(r": Company Profile, Facts and History$", ": Company Profile", t)   # company records with a long name
     return text[: m.start(1)] + html.escape(t, quote=False) + text[m.end(1):]
 
 
@@ -566,7 +571,7 @@ def persian_bio(text):
 def process(path):
     name = path.name
     original = path.read_text(encoding="utf-8")
-    text = cap_title(cap_description(original), name)
+    text = seo_titles.apply(cap_title(cap_description(original), name), name)
     bare = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
     if "</head>" not in bare:
         return
