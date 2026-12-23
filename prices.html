@@ -1002,12 +1002,12 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     fetch('market/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var ir=j.iran||{},lk=(j.last_known||{}).iran||{},gl=j.global||{},lkg=(j.last_known||{}).global||{};
       var at=Date.parse(j.fetched_utc);
       function take(k,e,old){if(e&&e.value_toman&&!daily[k]){daily[k]=e.value_toman;dailyAt[k]=Date.parse(old?e.as_of:(e.quoted_at||j.fetched_utc))||at;dailyOld[k]=!!old}}
-      ['usd_free','coin_emami','dollar','usd','coin','cny'].forEach(function(k){take(k,ir[k],false);take(k,lk[k],true)});
+      ['usd_free','coin_emami','dollar','usd','coin','cny','usdt'].forEach(function(k){take(k,ir[k],false);take(k,lk[k],true)});
       var fx=(j.forex||{})['USD/CNY'], d0=daily.usd_free?'usd_free':daily.dollar?'dollar':daily.usd?'usd':'';
       if(daily.cny){daily.cnyEst=false}
       else if(fx&&fx.value&&d0){daily.cny=daily[d0]/fx.value;daily.cnyEst=true;dailyAt.cny=dailyAt[d0];dailyOld.cny=dailyOld[d0]}
       var yb=gl.btc||lkg.btc;
-      if(yb&&yb.value)daily.btcY={value:yb.value,time:Date.parse(gl.btc?(yb.market_time_utc||'').replace(/\+00:00$/,':00Z'):yb.as_of)||at,old:!gl.btc};
+      if(yb&&yb.value)daily.btcY={value:yb.value,time:Date.parse(gl.btc?(yb.market_time_utc||'').replace(/\+00:00$/,':00Z'):yb.as_of)||at,old:!gl.btc,many:yb.n>1};
       draw();}).catch(function(){});
     var quotes = {}, STORE = 'ditoman-live-quotes';
     /* the last value each browser source gave, kept on this device, shown with its own time when the source is down */
@@ -1054,10 +1054,11 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
       var toman = ['تومان','toman'], million = ['میلیون تومان','M toman'], usd = ['دلار','USD'];
       var usdt = quotes.usdt, btc = quotes.btc, btcT = quotes.btcT, eth = quotes.eth, gold = quotes.gold;
       if (usdt) add('تتر (USDT)','Tether (USDT)',nf(usdt.value),usdt.change,toman,usdt.time,'Nobitex',usdt.old);
+      else if (daily.usdt) add('تتر (USDT)','Tether (USDT)',nf(daily.usdt),null,toman,dailyAt.usdt,'Ditoman',dailyOld.usdt);
       if (d) add('دلار آزاد (گزارش روزانه)','Free-market dollar (daily)',nf(d),null,toman,dailyAt[dk],'Ditoman',dailyOld[dk]);
       if (daily.cny) add(daily.cnyEst?'یوان چین (محاسبه از دلار)':'یوان چین (گزارش روزانه)',daily.cnyEst?'Chinese yuan (from the dollar rate)':'Chinese yuan (daily)',nf(daily.cny),null,toman,dailyAt.cny,'Ditoman',dailyOld.cny);
       if (btc && !(btc.old && daily.btcY && daily.btcY.time > btc.time)) add('بیت‌کوین','Bitcoin',nf(btc.value),btc.change,usd,btc.time,'CoinGecko',btc.old);
-      else if (daily.btcY) add('بیت‌کوین','Bitcoin',nf(daily.btcY.value),null,usd,daily.btcY.time,'Yahoo Finance',daily.btcY.old);
+      else if (daily.btcY) add('بیت‌کوین','Bitcoin',nf(daily.btcY.value),null,usd,daily.btcY.time,daily.btcY.many?'Ditoman':'Yahoo Finance',daily.btcY.old);
       if (btcT) add('بیت‌کوین به تومان','Bitcoin in toman',nf(btcT.value/1e6,1),null,million,btcT.time,'Nobitex',btcT.old);
       if (eth) add('اتریوم','Ether',nf(eth.value),eth.change,usd,eth.time,'CoinGecko',eth.old);
       if (gold) add('پکس گلد (PAXG)','PAX Gold (PAXG)',nf(gold.value),gold.change,usd,gold.time,'CoinGecko',gold.old);

@@ -26,7 +26,7 @@
 
   var nf = function (v, d) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
   var both = function (fa, e) { return '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
-  var data = {}, live = false, stamp = "";
+  var data = {}, base = {}, live = false, stamp = "";
 
   function item(key, fa, e, value, unitFa, unitEn, chg) {
     var c = "";
@@ -74,17 +74,22 @@
     var ir = j.iran || {}, g = j.global || {};
     var put = function (k, src, field) { if (src && src[field] != null) data[k] = data[k] || { v: +src[field], c: src.chg }; };
     put("usd", ir.usd, "value_toman"); put("eur", ir.eur, "value_toman");
-    put("cny", ir.cny, "value_toman");
+    put("cny", ir.cny, "value_toman"); put("usdt", ir.usdt, "value_toman");
     // No Tehran-market yuan quote in the file: fall back to the cross rate (dollar in toman / USD-CNY)
     var fx = (j.forex || {})["USD/CNY"];
     if (!data.cny && data.usd && fx && fx.value) data.cny = { v: data.usd.v / fx.value, c: null };
     put("gold18", ir.gold18_gram, "value_toman"); put("coin", ir.coin_emami, "value_toman");
     put("btc", g.btc, "value"); put("xau", g.gold, "value"); put("brent", g.brent, "value");
+    // a file over 2 hours old no longer checks the live price
+    if (Date.now() - Date.parse(j.fetched_utc) < 72e5) ["usdt", "btc"].forEach(function (k) { if (data[k]) base[k] = data[k].v; });
     if (!live && j.fetched_utc) stamp = hhmm(new Date(j.fetched_utc));
     draw();
     pull();
     setInterval(pull, 60000);
   }).catch(function () { bar.remove(); });
+
+  // market/latest.json holds the median of several sources; one live source replaces it only when it agrees within 3%
+  function agrees(k, v) { return v > 0 && (!base[k] || Math.abs(v / base[k] - 1) < 0.03); }
 
   function pull() {
     if (document.hidden) return;
@@ -93,11 +98,11 @@
     fetch("https://api.nobitex.ir/market/stats?srcCurrency=usdt&dstCurrency=rls", { cache: "no-store" })
       .then(function (r) { return r.json(); }).then(function (j) {
         var s = (j.stats || {})["usdt-rls"];
-        if (s && +s.latest) { data.usdt = { v: +s.latest / 10, c: +s.dayChange }; got = true; }
+        if (s && agrees("usdt", +s.latest / 10)) { data.usdt = { v: +s.latest / 10, c: +s.dayChange }; got = true; }
       }).catch(function () {}).then(fin);
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true", { cache: "no-store" })
       .then(function (r) { return r.json(); }).then(function (j) {
-        if (j.bitcoin && j.bitcoin.usd) { data.btc = { v: j.bitcoin.usd, c: j.bitcoin.usd_24h_change }; got = true; }
+        if (j.bitcoin && agrees("btc", +j.bitcoin.usd)) { data.btc = { v: j.bitcoin.usd, c: j.bitcoin.usd_24h_change }; got = true; }
       }).catch(function () {}).then(fin);
   }
 })();

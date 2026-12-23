@@ -75,6 +75,7 @@ def zinc_te():
 
 # Iran open-market rates from TGJU (values in rial)
 TGJU = {"usd": "price_dollar_rl", "eur": "price_eur", "aed": "price_aed", "cny": "price_cny", "gold18_gram": "geram18", "coin_emami": "sekee"}
+cur = {}
 try:
     raw = get("https://call1.tgju.org/ajax.json")
     j = json.loads(raw)
@@ -126,13 +127,13 @@ for k, code in TGJU.items():
         item["hist_raw"] = rows[:3]
         closes = [cell_num(r[3]) for r in rows if len(r) > 3]
         closes = [c for c in closes if c]
-        cur = item["value_rial"]
+        rial = item["value_rial"]
         prev = None
         if closes:
-            prev = closes[1] if (abs(closes[0] - cur) < 1e-6 and len(closes) > 1) else closes[0]
-        if prev and cur:
+            prev = closes[1] if (abs(closes[0] - rial) < 1e-6 and len(closes) > 1) else closes[0]
+        if prev and rial:
             item["prev_rial"] = prev
-            item["chg_hist"] = (cur - prev) / prev * 100
+            item["chg_hist"] = (rial - prev) / prev * 100
     except Exception as e:
         result["errors"][f"tgju_hist_{k}"] = repr(e)[:300]
 
@@ -189,6 +190,21 @@ for name, url in [("dexscreener", f"https://api.dexscreener.com/latest/dex/token
         tmn[name] = f"error {repr(e)[:120]}"
 result["tmn"] = tmn
 
+# Several sources per item, combined (scripts/prices_sources.py). If that step fails, the prices above stay as they are.
+try:
+    _previous = json.loads(OUT.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    _previous = {}
+try:
+    import copy
+    import prices_sources
+    _combined = copy.deepcopy(result)
+    prices_sources.apply(_combined, cur, _previous, now)
+    result = _combined
+except Exception as e:
+    result["errors"]["combine"] = repr(e)[:300]
+    print(f"::warning title=Prices not combined::{e!r}", file=sys.stderr)
+
 # A source that failed this time: keep its last good value, with that value's own time, under "last_known"
 # (PLAN-2027-Q1, task 1). The main sections stay exactly as fetched, so the daily report and Telegram never
 # take an old number for a new one; only prices.html reads last_known, and shows its date. Kept for 30 days.
@@ -214,10 +230,7 @@ def carried(previous):
             keep.setdefault(sec, {})[k] = entry   # the main section wins over an older last_known copy
     return keep
 
-try:
-    _known = carried(json.loads(OUT.read_text(encoding="utf-8")))
-except (OSError, ValueError):
-    _known = {}
+_known = carried(_previous)
 if _known:
     result["last_known"] = _known
 
