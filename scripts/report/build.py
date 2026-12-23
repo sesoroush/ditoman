@@ -175,12 +175,32 @@ h1 i {{ color:{T["accent"]}; font-weight:700; }}
         pg.screenshot(path=str(out_png)); b.close()
     return over
 
+CARD_IRAN = ("usd", "eur", "aed", "cny", "gold18_gram", "coin_emami")
+CARD_WORLD = ("btc", "gold", "silver", "copper", "zinc", "brent", "natgas", "wheat", "corn", "soybeans")
+FA_SOURCES = (("TGJU", "شبکهٔ اطلاع‌رسانی طلا و ارز"), ("AlanChand", "الان‌چند"), ("Yahoo Finance", "یاهو فاینانس"))
+
+
+def fa_sources(L):
+    """The Persian source line of the card: the names above, each only if a price on this card really came from it
+    (manager, 23 Dec 2026). A price read from several sources lists them; the others name one source in "source"."""
+    rows = [L["iran"].get(k) for k in CARD_IRAN] + [L["global"].get(k) for k in CARD_WORLD] + list(L["forex"].values())
+    seen = set()
+    for r in rows:
+        if not r:
+            continue
+        if r.get("sources"):
+            seen.update(s["name"] for s in r["sources"] if s["used"])
+        else:   # an older file names no source for the Iran prices: they were TGJU's
+            seen.add(next((n for n, _ in FA_SOURCES if str(r.get("source") or "TGJU").startswith(n)), ""))
+    names = [fa for n, fa in FA_SOURCES if n in seen]
+    return " و ".join(["، ".join(names[:-1]), names[-1]]) if len(names) > 1 else "".join(names)
+
+
 def from_latest(path):
     L = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     g, f, i = L["global"], L["forex"], L["iran"]
     # the Iran sources used this time (scripts/prices_sources.py); an older file has only TGJU
-    used = {s["name"] for k in ("usd", "eur", "aed", "cny", "gold18_gram", "coin_emami") for s in i[k].get("sources") or [] if s["used"]} or {"TGJU"}
-    fa_used = "، ".join(fa for n, fa in (("TGJU", "tgju"), ("AlanChand", "الان‌چند")) if n in used)
+    used = {s["name"] for k in CARD_IRAN for s in i[k].get("sources") or [] if s["used"]} or {"TGJU"}
     many = bool(i["usd"].get("sources"))
     nz = lambda x: x.get("chg_hist") if x.get("chg_hist") is not None else (None if x.get("chg") in (None, 0, 0.0) else x["chg"])
     return {
@@ -205,7 +225,7 @@ def from_latest(path):
         {"en":"Corn · CBOT","fa":"ذرت","value":g["corn"]["value"]/100/0.0254012,"dp":1,"unit_pre":"$","chg":g["corn"]["chg"]},
         {"en":"Soybeans · CBOT","fa":"سویا","value":g["soybeans"]["value"]/100/0.0272155,"dp":1,"unit_pre":"$","chg":g["soybeans"]["chg"]}],
       "forex": [{"en":k,"value":v["value"],"dp":2 if k in ("USD/JPY","USD/TRY") else 4,"chg":v["chg"]} for k,v in f.items()],
-      "src_markets": f"{fa_used}، یاهو فاینانس و منبع‌های دیگر" if many else "شبکهٔ اطلاع‌رسانی طلا و ارز و یاهو فاینانس",
+      "src_markets": fa_sources(L),
       "iran_updated": "نرخ " + (f"{tehran_now(L['fetched_utc']):%H:%M}".translate(FA_NUM) if many else i["usd"].get("updated", "")),
       "sources": "Sources: Yahoo Finance (global, COMEX metals, CBOT grains, forex) · LME zinc via " + (g.get("zinc",{}).get("source","n/a").split(" ")[0]) + f" · {', '.join(sorted(used, reverse=True))} (Iran open market) · " + L["fetched_utc"][:16].replace("T"," ") + " UTC",
     }
