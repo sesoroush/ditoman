@@ -550,6 +550,7 @@ def dek(x, lang):
 
 def tools():
     items = [("fact-check.html", "راستی‌آزمایی", "Fact check", "منبع و شواهد خبر", "Check news sources", "M4 12l5 5 11-11"), ("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
+             ("tools.html", "ابزارهای مالی", "Financial tools", "طلا، ارز، وام، اجاره، مالیات", "Gold, currency, loans, rent, tax", "M6 3h12v18H6z M9 7h6 M9 11h.01 M12 11h.01 M15 11h.01 M9 15h.01 M12 15h.01 M15 15h.01"),
              ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای امروز", "Today's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
              ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
              ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
