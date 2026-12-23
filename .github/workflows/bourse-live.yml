@@ -1,0 +1,121 @@
+name: Bourse live
+
+# Near-live Tehran Stock Exchange and Fara Bourse data for bourse.html (manager's order, 23 Dec 2026).
+# One run stays up for the whole trading session (Saturday to Wednesday, 08:30 to 13:10 Tehran) and asks the source
+# every few minutes (scripts/bourse/live.py: TSETMC, and when it does not answer, Rahavard 365).
+# Each new answer goes to two places, and the page (bourse-live.js) uses the newer one:
+#   1. branch live-data, file bourse.json: one commit, replaced each time; read by the browser within minutes.
+#   2. main, market/bourse/live.json: about every 20 minutes and at the end; then the site is published.
+# Start: GitHub's cron is often hours late here, so every finished "Home page" and "Price strip" run also starts
+# this one. A start outside the session, or while another run is already up, ends in a few seconds.
+# Some GitHub machines cannot reach the sources: after 5 empty answers in a row the run starts a new one on
+# another machine and ends (at most 6 times in a row).
+# Nothing is posted to Telegram from here. The midday card (bourse.yml) is separate and unchanged.
+# By hand (Run workflow) outside the session: one round with the last session's data, then the end.
+# Test: a push of this file or live.py to claude/eager-wright-9ojgwd fetches once and prints; nothing is pushed.
+on:
+  schedule:
+    - cron: "*/10 4-9 * * 0-3,6"
+  workflow_run:
+    workflows: ["Home page", "Price strip"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: "filled in by the workflow itself when it moves to another machine"
+        default: "1"
+  push:
+    branches: [claude/eager-wright-9ojgwd]
+    paths: ["scripts/bourse/live.py", ".github/workflows/bourse-live.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+    steps:
+      - name: Gate
+        id: gate
+        run: |
+          if [ "$GITHUB_REF_NAME" != "main" ]; then echo "mode=test" >> "$GITHUB_OUTPUT"; echo "test run on $GITHUB_REF_NAME"; exit 0; fi
+          W="$(TZ=Asia/Tehran date +%u)"; T="$((10#$(TZ=Asia/Tehran date +%H%M)))"
+          if [ "$W" = 4 ] || [ "$W" = 5 ] || [ "$T" -lt 830 ] || [ "$T" -ge 1310 ]; then
+            # by hand outside the session: one round (the last session's data), then the end
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$ATTEMPT" = "1" ]; then echo "mode=live" >> "$GITHUB_OUTPUT"; echo "once=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "mode=off" >> "$GITHUB_OUTPUT"; echo "outside the session (Tehran weekday $W, time $T)"; exit 0
+          fi
+          # one run at a time: an older run of this workflow that is still up keeps the job
+          # (a run started by another run waits first, so the one that started it has ended)
+          if [ "$ATTEMPT" != "1" ]; then sleep 90; fi
+          older="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bourse-live.yml/runs?branch=main&per_page=30" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID)] | length" || echo 0)"
+          if [ "$older" != "0" ]; then echo "mode=off" >> "$GITHUB_OUTPUT"; echo "another run is already up"; exit 0; fi
+          echo "mode=live" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.mode != 'off'
+        with:
+          sparse-checkout: |
+            scripts/bourse
+            data/iran/tse/stocks.json
+            market/bourse
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.mode != 'off'
+        with: { python-version: "3.12" }
+      - name: Test fetch (nothing is pushed)
+        if: steps.gate.outputs.mode == 'test'
+        run: |
+          python3 scripts/bourse/live.py --print || echo "exit $?"
+          python3 scripts/bourse/live.py || echo "exit $?"
+          ls -l market/bourse/live.json && head -c 400 market/bourse/live.json || true
+      - name: Session loop
+        if: steps.gate.outputs.mode == 'live'
+        env: { ONCE: "${{ steps.gate.outputs.once }}" }
+        run: |
+          git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
+          end="$(TZ=Asia/Tehran date -d "13:10" +%s)"; if [ "$ONCE" = "1" ]; then end=0; fi; fast_until="$(TZ=Asia/Tehran date -d "12:45" +%s)"
+          dirty=0; last_main=0; empty=0
+          to_branch() {
+            blob="$(git hash-object -w market/bourse/live.json)"
+            tree="$(printf '100644 blob %s\tbourse.json\n' "$blob" | git mktree)"
+            c="$(git commit-tree "$tree" -m "Bourse live $(date -u +%Y-%m-%dT%H:%MZ)")"
+            git push -q -f origin "$c:refs/heads/live-data" || echo "::warning::live-data push failed; the next round tries again"
+          }
+          to_main() {
+            git add -f market/bourse/live.json
+            git commit -q -m "Bourse live $(date -u +%Y-%m-%dT%H:%MZ)" || return 0
+            for i in 1 2 3; do
+              if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+                gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main >/dev/null \
+                  || echo "::notice::could not start the publish; the file goes out with the next one"
+                return 0
+              fi
+              git rebase --abort 2>/dev/null || true; sleep $((i * 5))
+            done
+            echo "::warning::push to main failed; the next round tries again"; return 1
+          }
+          while :; do
+            set +e; python3 scripts/bourse/live.py; code=$?; set -e
+            now="$(date +%s)"
+            if [ $code -eq 0 ]; then to_branch; dirty=1; fi
+            if [ $code -eq 2 ]; then empty=$((empty + 1)); else empty=0; fi
+            if [ $empty -ge 5 ]; then
+              if [ "$ATTEMPT" -ge 6 ]; then echo "::error::no source answered from 6 machines in a row"; exit 1; fi
+              echo "::warning::no source answers from this machine: starting a new run (attempt $((ATTEMPT + 1)))"
+              [ $dirty -eq 1 ] && to_main || true
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/bourse-live.yml/dispatches" -f ref=main -f "inputs[attempt]=$((ATTEMPT + 1))"
+              exit 0
+            fi
+            if [ $dirty -eq 1 ] && { [ $((now - last_main)) -ge 1200 ] || [ "$now" -ge "$end" ]; }; then
+              if to_main; then dirty=0; last_main="$now"; fi
+            fi
+            [ "$now" -ge "$end" ] && break
+            if [ "$now" -lt "$fast_until" ]; then sleep 150; else sleep 300; fi
+          done

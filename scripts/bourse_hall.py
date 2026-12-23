@@ -3,6 +3,9 @@
 Built by build_front.py (main), from the TSETMC files the tse workflow already fetches (data/iran/tse/marketwatch.json
 and stocks.json). Nothing here is typed by hand except the short introduction and the history, which cite their
 sources. A number the files do not have (the total index) is said to be missing, never shown as zero.
+Near-live data (23 Dec 2026): when market/bourse/live.json (scripts/bourse/live.py) is newer than the TSETMC file,
+prices, day changes, the index and the date line come from it, and bourse-live.js refreshes them in the browser
+during the session. The page names the source and says whether a price is a closing price or a last trade.
 The page starts with a search over every listed company, from the first letter.
 """
 import json
@@ -64,6 +67,25 @@ def fetched_at():
         return None
 
 
+def live():
+    """market/bourse/live.json when it is usable and not older than the TSETMC file, else None."""
+    try:
+        j = json.loads((ROOT / "market" / "bourse" / "live.json").read_text(encoding="utf-8"))
+        day = datetime.strptime(j["session_date"], "%Y-%m-%d").date()
+        datetime.fromisoformat(j["fetched_utc"])
+        if j.get("v") != 1 or sum(1 for r in j["rows"].values() if r[1] is not None) < 100:
+            return None
+    except Exception:
+        return None
+    m, at = meta(), fetched_at()
+    old = m.get("session_date") or (at.date().isoformat() if at else "")
+    return j if day.isoformat() >= old else None
+
+
+SOURCES = {"tsetmc": ("سامانه‌ی معاملات (TSETMC)", "TSETMC", "قیمت پایانی", "closing prices"),
+           "rahavard": ("ره‌آورد ۳۶۵", "Rahavard 365", "قیمت آخرین معامله", "last-trade prices")}
+
+
 def jdate(gy, gm, gd):
     y, m, d = g2j(gy, gm, gd)
     return f"{d} {MONTHS[m - 1]} {y}".translate(FA_D), f"{d} {MONTHS_EN[m - 1]} {y}"
@@ -82,7 +104,11 @@ def sessions_after(day, now):
 
 def stamp():
     """Session date, fetch time and the delay flag, both languages; the page script recomputes the flag on view."""
-    at, m = fetched_at(), meta()
+    at, m, lv = fetched_at(), meta(), live()
+    src = SOURCES["tsetmc"]
+    if lv:
+        at, m = datetime.fromisoformat(lv["fetched_utc"]).astimezone(TEHRAN), {"session_date": lv["session_date"]}
+        src = SOURCES.get(lv.get("source"), src)
     session = None
     if m.get("session_date"):
         try:
@@ -96,14 +122,14 @@ def stamp():
         s_fa, s_en = "تاریخ جلسه‌ی معاملاتی در این دریافت ثبت نشده است", "Trading session date not recorded in this fetch"
     if at:
         f_fa, f_en = jdate(at.year, at.month, at.day)
-        f_fa = f"دریافت داده از سامانه‌ی معاملات (TSETMC): {f_fa}، ساعت {at:%H:%M}".translate(FA_D)
-        f_en = f"TSETMC data fetched: {f_en}, {at:%H:%M} Tehran time"
+        f_fa = f"دریافت داده از {src[0]}: {f_fa}، ساعت {at:%H:%M}".translate(FA_D)
+        f_en = f"{src[1]} data fetched: {f_en}, {at:%H:%M} Tehran time"
     else:
         f_fa, f_en = "زمان دریافت داده معلوم نیست", "Fetch time unknown"
     ref = session or (at.date() if at else None)
     late = ref is None or sessions_after(ref, datetime.now(TEHRAN)) > LATE_AFTER
     return {"session": s_fa, "session_en": s_en, "fetched": f_fa, "fetched_en": f_en, "late": late,
-            "ref": ref.isoformat() if ref else "", "at": at.isoformat() if at else ""}
+            "ref": ref.isoformat() if ref else "", "at": at.isoformat() if at else "", "src": src}
 
 
 def company_pages():
@@ -129,14 +155,22 @@ def data():
     st = json.loads((TSE / "stocks.json").read_text(encoding="utf-8"))["companies"]
     by = {r["insCode"]: r for r in mw}
     pages = company_pages()
+    lv = live()
     cos = []
     for c in st:
         r = by.get(c["insCode"])
         traded = bool(r and r.get("py") and r.get("pcl") and r.get("flow") in (1, 2))
         close = (r["pcl"] / 10) if r and r.get("pcl") else c["price_rial"] / 10
-        cos.append({"sym": fix(c["sym"]), "name": fix(c["name"]), "market": c["flow"], "close": close, "mcap": c["mcap"],
-                    "chg": (r["pcl"] - r["py"]) / r["py"] * 100 if traded else None,
-                    "value": r["qtc"] / 10 / 1e9 if traded else 0, "page": pages.get(fix(c["sym"]), "")})
+        chg, value, mcap = (r["pcl"] - r["py"]) / r["py"] * 100 if traded else None, r["qtc"] / 10 / 1e9 if traded else 0, c["mcap"]
+        if lv:   # the newer file decides: its price, its change, or "no trade" in that session
+            x = lv["rows"].get(fix(c["sym"]))
+            chg, value = (x[1], x[2]) if x else (None, 0)
+            if x and x[0]:
+                close = x[0]
+                if c.get("shares"):
+                    mcap = round(close * c["shares"] / 1e9)   # billion toman, as scripts/tse/fetch.py counts it
+        cos.append({"sym": fix(c["sym"]), "name": fix(c["name"]), "market": c["flow"], "close": close, "mcap": mcap,
+                    "chg": chg, "value": value, "page": pages.get(fix(c["sym"]), "")})
     cos.sort(key=lambda x: -x["mcap"])
     return cos
 
@@ -144,11 +178,12 @@ def data():
 def stamp_html(t, count):
     """The date line under the search: session date, fetch time, company count and the delayed flag."""
     st = stamp()
-    return (f'<p class="bh-stamp" id="bh-stamp" data-ref="{st["ref"]}" data-late-after="{LATE_AFTER}">'
+    return (f'<p class="bh-stamp" id="bh-stamp" data-ref="{st["ref"]}" data-at="{st["at"]}" data-late-after="{LATE_AFTER}">'
             f'<span class="bh-sd">{t(st["session"], st["session_en"])}</span> <span class="bh-sep" aria-hidden="true">·</span> '
             f'<span class="bh-fd">{t(st["fetched"], st["fetched_en"])}</span> <span class="bh-sep" aria-hidden="true">·</span> '
             f'<span>{t(f"{count:,} شرکت در جست‌وجو".translate(FA_D), f"{count:,} companies in the search")}</span>'
-            f'<b class="bh-late" id="bh-late"{"" if st["late"] else " hidden"}>{t("با تأخیر", "Delayed")}</b></p>')
+            f'<b class="bh-late" id="bh-late"{"" if st["late"] else " hidden"}>{t("با تأخیر", "Delayed")}</b>'
+            f'<b class="bh-open" id="bh-open" hidden>{t("بازار باز است", "Market open")}</b></p>')
 
 
 def body(t, esc):
@@ -166,6 +201,10 @@ def body(t, esc):
     mcap = sum(c["mcap"] for c in cos)
     top10 = sum(c["mcap"] for c in cos[:10]) / mcap * 100 if mcap else 0
     st = stamp()
+    lv = live()
+    ix = (lv or {}).get("index") or {}
+    sr = st["src"]
+    source_line = t(f"منبع داده: {sr[0]}، {sr[2]}.", f"Data source: {sr[1]}, {sr[3]}.")
 
     def num(v, d=0):
         s = f"{v:,.{d}f}"
@@ -188,9 +227,20 @@ def body(t, esc):
         li = "".join(f'<li>{co(c)}<span class="px">{num(c["close"])}</span>{last_cell(c)}</li>' for c in items)
         last = t("ارزش، میلیارد تومان", "Value, bn toman") if value else t("تغییر", "Change")
         return (f'<div class="bh-box"><h3>{t(fa, en)}</h3><div class="bh-lh"><span>{t("نماد", "Symbol")}</span>'
-                f'<span>{t("پایانی، تومان", "Close, toman")}</span><span>{last}</span></div><ul class="bh-ml">{li}</ul></div>')
+                f'<span>{t("قیمت، تومان", "Price, toman")}</span><span>{last}</span></div><ul class="bh-ml">{li}</ul></div>')
 
-    rows = "".join(f'<tr><td class="rk">{num(i + 1)}</td><td>{co(c)}</td><td class="nu">{num(c["mcap"] / 1000)}</td><td>{pct(c["chg"])}</td></tr>'
+    def index_kpi():
+        """The main index when the newer file has it; otherwise the page says the number is missing."""
+        x = ix.get("tedpix")
+        if not x:
+            return (f'<div class="bh-kpi na" id="bh-idx"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{t("داده‌ی شاخص در این دریافت نیست", "No index figure in this fetch")}</b>'
+                    f'<span class="s">{t("عددی نشان داده نمی‌شود", "No number is shown")}</span></div>')
+        more = " · ".join(f'{t(fa, en)} {num(ix[k]["v"])}' for k, fa, en in (("equal", "هم‌وزن", "Equal-weight"), ("ifb", "فرابورس", "Fara Bourse")) if ix.get(k))
+        p = "" if x.get("p") is None else pct(x["p"]).replace('class="c', 'class="c ip')
+        return (f'<div class="bh-kpi" id="bh-idx"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{num(x["v"])}</b>{p}'
+                f'<span class="s">{more}</span></div>')
+
+    rows = "".join(f'<tr data-s="{esc(c["sym"])}"><td class="rk">{num(i + 1)}</td><td>{co(c)}</td><td class="nu">{num(c["mcap"] / 1000)}</td><td class="dc">{pct(c["chg"])}</td></tr>'
                    for i, c in enumerate(cos[:10]))
     index_json = json.dumps([[c["sym"], c["name"], c["market"], round(c["close"]), None if c["chg"] is None else round(c["chg"], 2), c["page"]]
                              for c in cos], ensure_ascii=False, separators=(",", ":"))
@@ -228,12 +278,12 @@ def body(t, esc):
 
       <section class="bh-sec" id="bh-market"><h2>{t("نمای بازار", "Market view")}</h2>
         <div class="bh-kpis">
-          <div class="bh-kpi na"><span class="l">{t("شاخص کل", "TEDPIX")}</span><b>{t("داده‌ی شاخص هنوز وصل نشده است", "Index data is not connected yet")}</b><span class="s">{t("تا وصل شدن، عددی نشان داده نمی‌شود", "No number is shown until it is")}</span></div>
-          <div class="bh-kpi"><span class="l">{t("ارزش معاملات سهام", "Equity trading value")}</span><b>{num(total)}</b><span class="s">{t("میلیارد تومان", "billion toman")}</span></div>
-          <div class="bh-kpi wide"><span class="l">{t("نمادهای مثبت و منفی", "Advancers and decliners")}</span><b><span class="up">{num(adv)}</span> · <span class="dn">{num(dec)}</span></b>
-            <span class="bh-bar"><i style="width:{adv_w:.1f}%;background:#239F40"></i><i style="width:{100 - adv_w - dec_w:.1f}%;background:#bbb"></i><i style="width:{dec_w:.1f}%;background:#C8102E"></i></span></div>
+          {index_kpi()}
+          <div class="bh-kpi"><span class="l">{t("ارزش معاملات سهام", "Equity trading value")}</span><b id="bh-val">{num(total)}</b><span class="s">{t("میلیارد تومان", "billion toman")}</span></div>
+          <div class="bh-kpi wide"><span class="l">{t("نمادهای مثبت و منفی", "Advancers and decliners")}</span><b id="bh-ad"><span class="up">{num(adv)}</span> · <span class="dn">{num(dec)}</span></b>
+            <span class="bh-bar" id="bh-bar"><i style="width:{adv_w:.1f}%;background:#239F40"></i><i style="width:{100 - adv_w - dec_w:.1f}%;background:#bbb"></i><i style="width:{dec_w:.1f}%;background:#C8102E"></i></span></div>
         </div>
-        <div class="bh-grid3">{movers("بیشترین رشد", "Top gainers", ups)}{movers("بیشترین افت", "Top losers", downs)}{movers("بیشترین ارزش معاملات", "Most traded", active, value=True)}</div>
+        <div class="bh-grid3" id="bh-movers">{movers("بیشترین رشد", "Top gainers", ups)}{movers("بیشترین افت", "Top losers", downs)}{movers("بیشترین ارزش معاملات", "Most traded", active, value=True)}</div>
       </section>
 
       <section class="bh-sec" id="bh-top"><h2>{t("بزرگ‌ترین شرکت‌های بورس", "Largest listed companies")} <small>{t("ارزش بازار، هزار میلیارد تومان", "market value, trillion toman")}</small></h2>
@@ -260,8 +310,9 @@ def body(t, esc):
           <p class="bh-src">{t("منابع: همشهری آنلاین، اقتصادآنلاین، دنیای اقتصاد، فرارو", "Sources: Hamshahri Online, Eghtesad Online, Donya-e Eqtesad, Fararu")}</p>
         </section>
       </div>
-      <p class="bh-disc">{t("اطلاعات این صفحه آماری است و توصیه‌ی خرید یا فروش نیست. قیمت‌ها به تومان و از سامانه‌ی معاملات بورس تهران (TSETMC) هستند.",
-                             "This page is statistical information, not advice to buy or sell. Prices are in toman, from the Tehran Stock Exchange trading system (TSETMC).")}</p>
+      <p class="bh-disc">{t("اطلاعات این صفحه آماری است و توصیه‌ی خرید یا فروش نیست. قیمت‌ها به تومان‌اند و با تأخیر نمایش داده می‌شوند.",
+                             "This page is statistical information, not advice to buy or sell. Prices are in toman and are shown with a delay.")}
+        <span id="bh-source">{source_line}</span></p>
     </section>
     <script>
 {{
@@ -274,6 +325,7 @@ if(st&&late){{const ref=st.getAttribute("data-ref"),lim=+st.getAttribute("data-l
    if(w!==4&&w!==5&&(d<today||closed))n++;}}}}
  late.hidden=!(n>lim);}}
 const CO={index_json};
+window.BH_CO=CO;
 const EN=document.documentElement.getAttribute("data-lang")==="en";
 const q=document.getElementById("bh-in"),box=document.getElementById("bh-res");
 if(EN)q.placeholder=q.getAttribute("data-ph-en");
@@ -300,7 +352,8 @@ q.addEventListener("input",run);q.addEventListener("focus",run);
 q.addEventListener("keydown",e=>{{if(e.key==="ArrowDown"){{e.preventDefault();mv(1)}}else if(e.key==="ArrowUp"){{e.preventDefault();mv(-1)}}else if(e.key==="Enter"&&act>=0){{e.preventDefault();box.querySelectorAll(".bh-ri")[act].click()}}else if(e.key==="Escape"){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
 document.addEventListener("click",e=>{{if(!document.getElementById("bhq").contains(e.target)){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
 }}
-    </script>"""
+    </script>
+    <script src="bourse-live.js?v=20261223a" defer></script>"""
 
 
 CSS = """
@@ -339,6 +392,9 @@ CSS = """
 .bh-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bh-kpi{background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .bh-kpi .l,.bh-kpi .s{font-size:.78rem;color:#5C5248} .bh-kpi b{font-size:1.5rem;font-weight:900} .bh-kpi.na b{font-size:.95rem;color:#5C5248}
+.bh-kpi .ip{text-align:start}
+.bh-open{display:inline-block;margin-inline-start:6px;background:#1b7a34;color:#fff;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:900}
+.bh-open[hidden]{display:none}
 .bh-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px} .bh-bar i{display:block}
 .bh-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .bh-box{background:#fff;border:1px solid #E2D5C5;border-radius:8px;padding:12px 14px} .bh-box h3{margin:0 0 6px;font-size:1rem;font-weight:900}
