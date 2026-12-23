@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: "blob:none" }   # the day a post without a date in its name was added
       - name: Edit on Telegram
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -44,6 +45,9 @@ jobs:
             text="$(cat "$FILE")"
           fi
           text="$(printf '%s' "$text" | sed 's#https://ditoman.com/prices.html#https://ditoman.com/prices#g')"
+          # The same link labels as when it was sent, with the post's own date (scripts/tg_utm.py).
+          if labelled="$(printf '%s' "$text" | python3 scripts/tg_utm.py "$FILE" --original-date)" && [ -n "$labelled" ]; then text="$labelled"
+          else echo "::warning::The links could not be labelled; editing with the links as they are."; fi
           # **bold** markers -> real Telegram bold (entities), markers removed from the text.
           printf '%s' "$text" > /tmp/post.txt
           conv="$(python3 scripts/tg_bold.py /tmp/post.txt)"

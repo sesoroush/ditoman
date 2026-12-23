@@ -93,6 +93,11 @@ def post_text(path):
         lines = lines[1:]
     text = "\n".join(lines).strip("\n")
     text = text.replace("https://ditoman.com/prices.html", "https://ditoman.com/prices")
+    try:   # the same link labels as when it was sent, with the post's own date
+        import tg_utm
+        text = tg_utm.apply(text, f"{tg_utm.series(path, text)}-{tg_utm.original_date(path)}")
+    except Exception as e:  # noqa
+        print("links not labelled:", repr(e)[:200], file=sys.stderr)
     tmp = pathlib.Path("/tmp/tg_admin_post.txt")
     tmp.write_text(text, encoding="utf-8")
     out = subprocess.run([sys.executable, "scripts/tg_bold.py", str(tmp)],
