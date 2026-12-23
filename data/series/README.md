@@ -12,5 +12,5 @@ data/series/<series>/<NN>-<slug>/ holding meta.json, article-fa.md and article-e
 6. Build chain: build_chrome, build_nav, build_en_pages, build_seo, build_search, build_front.py --live, then scripts/nav_v2.py. Keep only <slug>.html, <slug>.en.html, posts.html, posts.en.html, search-index.json, sitemap.xml, data/editorial.json; git checkout every other changed file.
 7. Insert a story card at the top of the story grid in classic.html and classic.en.html (copy the card of part 1).
 8. python3 scripts/make_pdf.py <slug>, then make_pdf.write_index().
-9. Commit and push the site; wait for "pages build and deployment" to succeed for that commit; only then add telegram/<slug>.md (image: social/<slug>/tg.png) and push: that push sends it.
+9. Commit and push the site; wait until that commit is live: while the repository variable PAGES_FROM_ACTIONS is not true, the run "pages build and deployment" must succeed for it ("Publish site (Pages)" only watches then and proves nothing); once it is true, the deploy job of a "Publish site (Pages)" run for that commit or a newer one must succeed. In both cases open the page on ditoman.com; only then add telegram/<slug>.md (image: social/<slug>/tg.png) and push: that push sends it.
 10. Mark the part "published" with the date in plan.json.
