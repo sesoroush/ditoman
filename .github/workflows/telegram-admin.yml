@@ -32,7 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0   # edit_post needs the day a post was first added (scripts/tg_utm.py)
+          filter: blob:none
       - name: Find request files
         id: files
         env:

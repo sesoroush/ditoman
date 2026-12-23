@@ -44,7 +44,7 @@
 | `daily-report.yml` | `market/trigger-report.txt` | گزارش قیمت روزانه (و عکس تلگرام) | `TELEGRAM_BOT_TOKEN` |
 | `market.yml`، `history.yml`، `tse.yml`، `imi.yml` | trigger یا دستی | قیمت‌ها و داده‌ی بورس | — |
 | `seo.yml` (Search upkeep) | push صفحه‌های HTML و داده، `data/front.json`؛ هر چهار ساعت (۰۳:۴۰، ۰۷:۴۰ … ۲۳:۴۰ UTC) | بازسازی SEO، جست‌وجو و صفحه‌ی اول؛ بررسی انتشار (`data/publish-log.json`) | — |
-| `gsc.yml` | روزانه ۰۵:۱۷ UTC | خواندن Search Console و GA4 | `GSC_SERVICE_ACCOUNT` (فقط‌خواندنی) |
+| `gsc.yml` | روزانه ۰۵:۱۷ UTC | خواندن Search Console و GA4 و ذخیره در مخزن خصوصی (متغیر `GSC_DATA_REPO`) | `GSC_SERVICE_ACCOUNT` (فقط‌خواندنی)، `GSC_DATA_TOKEN` |
 | `book-covers.yml`، `book-jacket-candidates.yml`، `logos.yml`، `fetch-assets.yml`، `wiki.yml`، `video-check.yml`، `diag.yml` | trigger یا دستی | جلد کتاب، لوگو، تصویر، ویکی‌پدیا، ویدیو، وضعیت TMN | — |
 
 کامیت‌های خودکار با نام `ditoman-bot` ثبت می‌شوند.
