@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-23 · Consumer markets · Superfakes in Iran and Europe
+- Bilingual article on identifying counterfeit goods, the European resale market and the value of an Iranian maker’s name. Includes a credited US public-domain archive photograph and the story listing.
+- Content only. No changes to templates, workflows or social publishing.
+
 ### 2026-12-22 · Berlin rents and the proposal for 150,000 homes
 - گزارش دوزبانه بازار مسکن برلین با دو عکس آرشیوی و پیوند به پرونده مسکن. دامنه تغییر در فهرست مسکن فقط افزودن نشانی مقاله به گروه بازار مسکن و اقتصاد خانه است.
 - Article, photography and listings only. No change to workflow or rendering logic. Telegram is separate.
