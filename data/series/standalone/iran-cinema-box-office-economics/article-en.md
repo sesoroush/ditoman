@@ -99,7 +99,7 @@ Per person, about one in every 13 to 14 Iranians went to the cinema once in thos
 
 ## 7. Cinema tickets, wages and a family of four
 
-Multiply the average paid at the box office by four:
+Multiply the average paid per ticket by four:
 
 | Period | Four tickets (tomans) | Against first half of 1403 |
 |---|---|---|
