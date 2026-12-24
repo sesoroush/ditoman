@@ -549,6 +549,8 @@
           put("volume24h", t.volume_24h_usd != null ? usd(t.volume_24h_usd) : NOT_TRACKED);
           put("change24h", t.change_24h_pct != null ? pct(t.change_24h_pct) : NOT_TRACKED);
           var at = new Date(L.fetched_utc || ""), when = "", whenFa = "";   // Tehran time; the Solar Hijri day in Persian
+          // the eight other editions keep the UTC line their dictionaries know
+          var site = document.documentElement.getAttribute("data-site-lang"), iso = (L.fetched_utc || "").slice(0, 16).replace("T", " ");
           if (!isNaN(at)) {
             var opt = { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Tehran" };
             when = new Intl.DateTimeFormat("en-GB", opt).format(at);
@@ -559,9 +561,9 @@
           };
           status.innerHTML = bi(
             "Read directly from the PancakeSwap V2 pool on BNB Smart Chain (" + link("pool contract") +
-            "), updated " + when + " Tehran time.",
+            "), updated " + (site ? iso + " UTC." : when + " Tehran time."),
             "مستقیم از استخر PancakeSwap V2 روی BNB Smart Chain خوانده شد (" + link("قرارداد استخر") +
-            ")، به‌روزرسانی: " + whenFa + " به وقت تهران."
+            ")، به‌روزرسانی: " + (site ? "<span dir=\"ltr\">" + faNum(iso) + "</span> به وقت UTC." : whenFa + " به وقت تهران.")
           );
         });
       }

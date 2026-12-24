@@ -65,10 +65,11 @@
     track.scrollLeft = keep;
   }
 
-  // Tehran time for every reader; Persian pages add the Solar Hijri day: «۱ دی ۱۴۰۵، ۲۱:۳۴» (23 Dec 2026)
+  // Tehran time (the eight other editions keep the reader's own time); Persian pages add the Solar Hijri day: «۱ دی ۱۴۰۵، ۲۱:۳۴» (23 Dec 2026)
   function hhmm(dt) {
     if (isNaN(dt)) return "";
     var p = function (n) { return (n < 10 ? "0" : "") + n; }, th = new Date(dt.getTime() + 12600000);   // Iran keeps UTC+3:30 all year
+    if (document.documentElement.hasAttribute("data-site-lang")) return p(dt.getHours()) + ":" + p(dt.getMinutes());
     var hm = p(th.getUTCHours()) + ":" + p(th.getUTCMinutes()), lang = document.documentElement.lang || "fa";
     if (en || lang.slice(0, 2) === "en") return hm + " Tehran";
     if (lang.slice(0, 2) !== "fa") return hm;

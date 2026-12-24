@@ -440,7 +440,7 @@ def graph_for(name, title, desc, image, text):
             page["@type"] = "CollectionPage"
         return [page, crumbs(*trail, (short, name))]
     if name in company_slugs():
-        firm = re.sub(r"\s*\(.*$", "", short)
+        firm = re.sub(r"\s*\(.*$", "", clean(seo_titles.own(title)))   # the page's own title, not its search title
         page["about"] = {"@type": "Organization", "name": firm}
         return [page, crumbs(home, ("Companies", "companies.html"), (short, name))]
     return [page, crumbs(home, (short, name))]
@@ -739,7 +739,7 @@ def news_sitemap(pages):
         published = first_time(base) or first_time(p.name) or first_date(base) or first_date(p.name)
         if not within_news_window(published, now):
             continue
-        title = clean(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8")))
+        title = clean(seo_titles.own(find(r"<title>(.*?)</title>", p.read_text(encoding="utf-8"))))
         loc = BASE + p.name
         rows.append(f"  <url><loc>{loc}</loc><news:news><news:publication><news:name>Ditoman</news:name>"
                     f"<news:language>{page_lang(p.name)}</news:language></news:publication>"
@@ -782,7 +782,7 @@ def feeds():
             published = first_time(base) or first_time(name) or first_date(base) or first_date(name)
             if not published:
                 continue
-            title = clean(find(r"<title>(.*?)</title>", text))
+            title = clean(seo_titles.own(find(r"<title>(.*?)</title>", text)))
             desc = find(r'<meta\s+name="description"\s+content="(.*?)"', text)
             image = find(r'property="og:image"\s+content="(.*?)"', text)
             (book_items if base in new_books else items).append((published, name, title, desc, image))
