@@ -44,6 +44,23 @@
 - بازگشت: revert همین کامیت و اجرای «Search upkeep»؛ عنوان‌های صفحه‌های مقاله که در HTML نشسته‌اند با revert کامیت ربات برمی‌گردند.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)؛ آوردن روی main تازه با دستور مدیر، ۲۴ دسامبر ۲۰۲۶ · شاخه: `claude/seo-phases-2-4-main` (تغییر `claude/seo-fix-2026-12-23` به‌علاوه‌ی اصلاح‌های بازبینی ۲۴ دسامبر)
 
+### 2026-12-24 · Economy & life · Christmas and New Year
+- گزارش دوزبانه `christmas-new-year-economy-iran-2026`: فرق ۲۴ و ۲۵ دسامبر با شب و روز سال نو، تاریخ تجاری شدن، بازارها با سرانه، فرق کشورها، کریسمس در ایران از ۴۱۰ میلادی و جشن ۱۶۰۷ جلفای اصفهان، بازار تهران و فرصت‌های ایران. نمودار تقویم (فارسی و انگلیسی)، پنج عکس واقعی از ویکی‌مدیا کامنز (Hamidreza Nikoomaram و Mohammad Berno/Avash: CC BY 4.0، Diego Delso و Dicklyon: CC BY-SA 4.0، Leonhard Lenz: CC0)، PDF و کارت تلگرام. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
+### CL-2026-12-24-07 — حذف بخش «خبرهای کوتاه»
+- نوع: ساختار و منو (دستور مدیر، ۲۴ دسامبر ۲۰۲۶؛ استثنای FREEZE) · شاخه: `claude/hopeful-ramanujan-g8x74f` · وضعیت: تأیید مدیر، ادغام در main (۲۴ دسامبر ۲۰۲۶)
+- دلیل: از ۵ دسامبر فقط یک نوبت منتشر شد، کار روزانه‌ای برایش ساخته نشده بود، و مرور مطبوعات ایران همان کار را هر روز کامل‌تر انجام می‌دهد.
+- حذف شد: `shorts.html`، `shorts.en.html`، `shorts/index.json`، `shorts/og.webp`، `scripts/news/shorts.py`، و لینک‌ها در `scripts/nav_v2.py` (منو و پانویس) و `scripts/build_search.py` (میان‌برهای «تازه‌ها»).
+- `redirects/shorts.html` و `redirects/shorts.en.html` (تازه): نشانی قدیم که در تلگرام رفته، به `press.html` و `press.en.html` می‌رود (`permalink` جکیل، noindex).
+- `news-feeds.yml`: اجرای ساعتی برداشته شد، چون فقط همین بخش از صف تیترها می‌خواند. اجرای دستی مانده است.
+- ماند: عکس کارت ۵ دسامبر، چون آرشیو پست‌های تلگرام (`telegram/feed.json`) آن را نشان می‌دهد.
+- صفحه‌های ساخته‌شده و sitemap در این شاخه نیستند؛ پس از ادغام «Search upkeep» منوی همه‌ی صفحه‌ها را دوباره می‌سازد.
+
+### 2026-12-24 · Economy & technology · Iran–China contracts and the AI talks
+- گزارش دوزبانه `iran-china-contracts-ai-2026`: خبر گفت‌وگوی شانگهای، جدول زمانی ۲۰۱۶ تا ۲۰۲۶، کارنامه هشت پروژه، تجارت، فرصت‌ها و پرسش‌های پرتکرار. نمودار دوزبانه، دو عکس ویکی‌مدیا کامنز (King of Hearts و Masih mahmudi، CC BY-SA 4.0)، PDF و کارت فهرست. بدون داوری سیاسی. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-24 · Economy & society · Gender parity 2026: the top ten and Iran
 - گزارش دوزبانه `gender-gap-2026-top-10-iran`: ده کشور نخست گزارش شکاف جنسیتی ۲۰۲۶، مقایسه با ۲۰۰۶، ۲۰۱۰، ۲۰۱۵، ۲۰۲۰ و ۲۰۲۵، بالاترین و پایین‌ترین، ایران و همسایه‌ها، بازار کار جوانان و شش قدم کاربردی. نمودار دوزبانه، عکس‌های ویکی‌مدیا کامنز (Steven Lek، CC BY-SA 4.0؛ tjabeljan، CC BY 2.0)، PDF و کارت فهرست. زیرشاخص سیاسی فقط به صورت عدد و بدون تفسیر آمده است. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.

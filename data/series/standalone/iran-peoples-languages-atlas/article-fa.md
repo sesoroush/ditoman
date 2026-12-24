@@ -17,7 +17,7 @@
 | عشایر کوچنده | [۲۵۱ هزار خانوار](https://amar.org.ir/Portals/0/Articles/roosta.pdf) | ۱٫۴ درصد جمعیت، با ۳۴ درصد دام سبک کشور |
 | صادرات صنایع دستی ۱۴۰۳ | [۲۲۳ میلیون دلار](https://www.mehrnews.com/news/6570264/) | حدود ۲٫۴ دلار برای هر ایرانی؛ محاسبه دیتومان با جمعیت ۹۳ میلیون نفر |
 
-@@FIG photos/iran-peoples-languages-atlas/map-fa.webp|۳۱ استان در شش ناحیه؛ شماره هر استان، شماره قاب آن در بخش ۷ است. نقشه: دیتومان، بر پایه مرزهای [OCHA و geoBoundaries](https://data.humdata.org/dataset/cod-ab-irn)، © مشارکت‌کنندگان OpenStreetMap، [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)، و خط ساحلی [Natural Earth](https://www.naturalearthdata.com/). این نقشه جای اقوام را نشان نمی‌دهد و سند مرزی نیست.
+@@FIG photos/iran-peoples-languages-atlas/map-fa-2.webp|۳۱ استان در شش ناحیه؛ شماره هر استان، شماره قاب آن در بخش ۷ است. نقشه: دیتومان، بر پایه مرزهای [OCHA و geoBoundaries](https://data.humdata.org/dataset/cod-ab-irn)، © مشارکت‌کنندگان OpenStreetMap، [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)، و خط ساحلی [Natural Earth](https://www.naturalearthdata.com/). جزیره‌های کوچک برای دیده شدن درشت‌تر کشیده شده‌اند. این نقشه جای اقوام را نشان نمی‌دهد و سند مرزی نیست.
 
 میان‌بر: [مردم ایران](iran-peoples-languages-atlas.html#s2) · [زبان و گویش](iran-peoples-languages-atlas.html#s4) · [آمار زبان‌ها](iran-peoples-languages-atlas.html#s5) · [بوم](iran-peoples-languages-atlas.html#s6) · [۳۱ استان](iran-peoples-languages-atlas.html#s7) · [پیشینه](iran-peoples-languages-atlas.html#s8) · [آیین‌ها](iran-peoples-languages-atlas.html#s9) · [ظرفیت‌ها](iran-peoples-languages-atlas.html#s11) · [آینده](iran-peoples-languages-atlas.html#s12)
 
@@ -25,7 +25,7 @@
 
 اولین قصه‌ای که به یاد دارید به چه زبانی بود؟
 
-قصه طلا را بی‌بی‌جان نورزایی گفته و مریم نورزایی، زبان‌شناس دانشگاه اوپسالا، آن را [ثبت و منتشر کرده است](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13). او از ۲۰۰۷ تا ۲۰۱۸ در روستاهای اطراف زهک، میلک، زابل و زاهدان پای حرف [۲۳ قصه‌گو](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8) نشست: ۱۳ مرد و ۱۰ زن، ۳۰ تا ۸۵ ساله. مردها راننده، کشاورز، باغبان، چوپان و ساربان بودند و زن‌ها خانه‌دار. جز یک نفر، هیچ‌کدام مدرسه نرفته بودند.
+قصه طلا را بی‌بی‌جان نورزایی گفته و مریم نورزایی، زبان‌شناس دانشگاه اوپسالا، آن را [ثبت و منتشر کرده است](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13). او از ۲۰۰۷ تا ۲۰۱۸ در روستاهای اطراف زهک، میلک، زابل و زاهدان پای حرف [۲۳ قصه‌گو](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8) نشست: ۱۳ مرد و ۱۰ زن، ۳۰ تا ۸۵ ساله. مردها راننده، کشاورز، باغبان، چوپان و ساربان بودند و زن‌ها خانه‌دار.
 
 همه آن‌ها دو زبان داشتند: بلوچی و فارسی سیستانی. سه نفرشان براهویی و پشتو هم می‌دانستند.
 
@@ -35,7 +35,7 @@
 
 ## ۲. در ایران چه کسانی زندگی می‌کنند؟
 
-آمار رسمی ایران قومیت را نمی‌شمارد. به نوشته [ریچارد فرای در دانشنامه ایرانیکا](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/)، تنها نشانه‌ای که در آمار رسمی به تنوع قومی نزدیک می‌شود زبان خانه است. برای همین، هر درصدی که درباره سهم اقوام می‌بینید برآورد است، نه سرشماری. ما اینجا درصدی نیاورده‌ایم.
+آمار رسمی ایران قومیت را نمی‌شمارد. به نوشته [دانشنامه ایرانیکا](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/)، نزدیک‌ترین نشانه در آمار رسمی زبان خانه است. برای همین، هر درصدی که درباره سهم اقوام می‌بینید برآورد است، نه سرشماری. ما اینجا درصدی نیاورده‌ایم.
 
 ترتیب جدول جغرافیایی است، نه بر پایه شمار یا اهمیت. مرز استان‌ها هم مرز هیچ قومی نیست، و یک خانواده می‌تواند در چند ردیف این جدول باشد.
 
@@ -67,9 +67,9 @@
 | گرجی‌ها | گرجی | فریدونشهر اصفهان | [حدود ۱۴ هزار](https://iranatlas.net/index.html?module=module.language-distribution.esfahan) گویشور |
 | منداییان | مندایی نو، عربی و فارسی | خوزستان | [حدود ۱۰۰](https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral) گویشور مندایی نو |
 | زرتشتیان | دری زرتشتی و فارسی | یزد، کرمان و تهران | جشن سده، [ثبت ۲۰۲۳ یونسکو](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) |
-| یهودیان | فارسی و گونه‌های یهودی‌ایرانی | شهرهای بزرگ | [یهودی‌بروجردی](https://iranatlas.net/index.html?module=module.language-distribution.lorestan) با حدود ۲۰ گویشور |
+| کلیمیان | فارسی و گونه‌های یهودی‌ایرانی | شهرهای بزرگ | [یهودی‌بروجردی](https://iranatlas.net/index.html?module=module.language-distribution.lorestan) با حدود ۲۰ گویشور |
 
-این جدول ۲۷ ردیف دارد و باز هم کامل نیست. جامعه‌های مهاجر امروز در آن نیستند، و درباره بعضی گروه‌های کوچک هنوز پژوهش میدانی کافی منتشر نشده است.
+این جدول ۲۷ گروه دیرینه را نشان می‌دهد و باز هم کامل نیست؛ درباره بعضی گروه‌های کوچک هنوز پژوهش میدانی کافی منتشر نشده است.
 
 ## ۳. «اهل کجایی؟» چند جواب دارد؟
 
@@ -207,7 +207,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/west-azerbaijan.webp|تخت سلیمان و دشت سبز تکاب. عکس آرشیوی: [amir hossein khodayari](https://commons.wikimedia.org/wiki/File:Takht-e_Soleyman,_West_Azerbaijan-tekab.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
-ترکی، کردی، ارمنی و آرامی نو در این استان ریشه دارند. یولیا داودی [قصه‌ای به آرامی نو ارومیه](https://nena.ames.cam.ac.uk/audio/268/) را در سیدنی استرالیا تعریف کرده و صدایش در کمبریج مانده است: زنی به طلبکار شوهرش می‌گوید پشم ریخته گوسفندها را از جلوی در جمع می‌کند، پلیور می‌بافد و بدهی را می‌دهد. [تخت سلیمان](iran-unesco.html#takht-e-soleyman) و [قره‌کلیسا](iran-unesco.html#armenian-monasteries) میراث جهانی‌اند. [بازار خوی](khoy-traditional-bazaar.html) هم سر راه است.
+ترکی، کردی، ارمنی و آرامی نو در این استان شنیده می‌شوند. یولیا داودی [قصه‌ای به آرامی نو ارومیه](https://nena.ames.cam.ac.uk/audio/268/) را در سیدنی استرالیا تعریف کرده و صدایش در کمبریج مانده است: زنی به طلبکار شوهرش می‌گوید پشم ریخته گوسفندها را از جلوی در جمع می‌کند، پلیور می‌بافد و بدهی را می‌دهد. [تخت سلیمان](iran-unesco.html#takht-e-soleyman) و [قره‌کلیسا](iran-unesco.html#armenian-monasteries) میراث جهانی‌اند. [بازار خوی](khoy-traditional-bazaar.html) هم سر راه است.
 
 ### ۶. اردبیل
 
@@ -245,7 +245,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/lorestan.webp|دریاچه کیو در خرم‌آباد. عکس آرشیوی، ۲۰۱۳: [Meysam](https://commons.wikimedia.org/wiki/File:Kiau_Lake_7829.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)، برش‌خورده.
 
-لکی، لری شمالی، فارسی، بروجردی و بختیاری [هر کدام صدها هزار گویشور](https://iranatlas.net/index.html?module=module.language-distribution.lorestan) دارند و هیچ‌کدام به‌تنهایی اکثریت نیست. [شش غار و پناهگاه سنگی دره خرم‌آباد](iran-unesco.html#khorramabad-valley) از ۲۰۲۵ میراث جهانی است؛ نشانه زندگی انسان، پیش از هر نام و زبانی که می‌شناسیم.
+لکی، لری شمالی، فارسی، بروجردی و بختیاری [هر کدام صدها هزار گویشور](https://iranatlas.net/index.html?module=module.language-distribution.lorestan) دارند. [شش غار و پناهگاه سنگی دره خرم‌آباد](iran-unesco.html#khorramabad-valley) از ۲۰۲۵ میراث جهانی است؛ نشانه زندگی انسان، پیش از هر نام و زبانی که می‌شناسیم.
 
 ### ۱۲. همدان
 
@@ -257,7 +257,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/chaharmahal.webp|تالاب چغاخور، چهارمحال و بختیاری. عکس آرشیوی، ۲۰۱۱: [Farid Atar](https://commons.wikimedia.org/wiki/File:Chogakhor_lake_%D8%AA%D8%A7%D9%84%D8%A7%D8%A8_%DA%86%D8%BA%D8%A7%D8%AE%D9%88%D8%B1_-_panoramio_%281%29.jpg)، ویکی‌مدیا کامنز، [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)، برش‌خورده.
 
-بختیاری، ترکی و چهارمحالی [سه گروه اصلی استان](https://doi.org/10.1017/jlg.2021.8)‌اند. همان‌جاست که برای آفتاب هفت صورت ثبت شد. کوه‌های بلند زاگرس اینجا به فلات ایران باز می‌شوند و کوچ هنوز بخشی از تقویم خانواده‌های عشایری است.
+بختیاری، ترکی و چهارمحالی [سه گروه زبانی اصلی استان](https://doi.org/10.1017/jlg.2021.8)‌اند. همان‌جاست که برای آفتاب هفت صورت ثبت شد. کوه‌های بلند زاگرس اینجا به فلات ایران باز می‌شوند و کوچ هنوز بخشی از تقویم خانواده‌های عشایری است.
 
 ### ۱۴. کهگیلویه و بویراحمد
 
@@ -269,19 +269,19 @@
 
 ### ۱۵. خوزستان
 
-@@FIG photos/iran-peoples-languages-atlas/khuzestan.webp|بازار منبع آب در اهواز. عکس آرشیوی، ۲۰۲۴: [PayamAvarwand](https://commons.wikimedia.org/wiki/File:Manba-e_Ab_Bazaar,_Ahvaz,_October_2024.jpg)، ویکی‌مدیا کامنز، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/khuzestan-market.webp|بازار منبع آب در اهواز. عکس آرشیوی، ۲۰۲۴: [PayamAvarwand](https://commons.wikimedia.org/wiki/File:Manba-e_Ab_Bazaar,_Ahvaz,_October_2024.jpg)، ویکی‌مدیا کامنز، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)، برش‌خورده.
 
 عربی، بختیاری، دزفولی، شوشتری، بهبهانی، لری، فارسی و مندایی نو [در یک جلگه](https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral). [شوش](iran-unesco.html#susa)، [چغازنبیل](iran-unesco.html#chogha-zanbil) و [سازه‌های آبی شوشتر](iran-unesco.html#shushtar) میراث جهانی‌اند. دزفول از ۲۰۲۳ [شهر جهانی کپوبافی](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) است: سبدی از برگ خرما. [بازار دزفول](dezful-old-bazaar.html) و [بازار شوشتر](shushtar-traditional-bazaar.html) را ببینید.
 
 ### ۱۶. فارس
 
-@@FIG photos/iran-peoples-languages-atlas/fars.webp|بازار وکیل شیراز. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_55.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/fars-vakil.webp|بازار وکیل شیراز. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_55.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
 فارسی، قشقایی، لری، عربی و لارستانی در یک استان. [تخت جمشید](iran-unesco.html#persepolis) و [پاسارگاد](iran-unesco.html#pasargadae) میراث جهانی‌اند و [قالی‌بافی فارس](https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382)، که بافنده بی نقشه کاغذی می‌بافد، در فهرست یونسکوست. شیراز از ۲۰۱۹ شهر جهانی صنایع دستی و آباده از ۲۰۱۸ [شهر جهانی منبت](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) است. [بازار وکیل](vakil-bazaar-shiraz.html)، [قیصریه لار](lar-qeysarieh-bazaar.html) و [انجیرستان‌های دیم استهبان](estahban-rainfed-fig-economy.html) سه راه برای شناختن فارس‌اند.
 
 ### ۱۷. بوشهر
 
-@@FIG photos/iran-peoples-languages-atlas/bushehr.webp|ساحل شهر بوشهر. عکس آرشیوی، ۲۰۰۶: [Robert Wielgórski](https://commons.wikimedia.org/wiki/File:Bushehr_Barry_Kent.JPG)، ویکی‌مدیا کامنز، [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/bushehr-deylam.webp|لنج‌ها و قایق‌های صیادی در بندر دیلم، استان بوشهر. عکس آرشیوی، ۲۰۱۶: [Asadi s](https://commons.wikimedia.org/wiki/File:Bandar_Deylam_08.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
 [بیش از دوازده گروه گویشی](https://iranatlas.net/index.html?module=module.language-distribution.bushehr) از خانواده گونه‌های فارس، در کنار عربی و ترکی. دانش ساختن و راندن [لنج](https://ich.unesco.org/en/decisions/6.COM/8.10) در همین کرانه زنده مانده است. [بازار صفای بوشهر](bushehr-old-bazaar.html) و [بازارهای گناوه و دیلم](genaveh-port-markets.html) نشان می‌دهند دریا چطور شهر می‌سازد.
 
@@ -309,7 +309,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/razavi-khorasan.webp|نوازنده دوتار در خراسان. عکس آرشیوی، ۲۰۲۳: [Mahshad Jalalian](https://commons.wikimedia.org/wiki/File:Khorasan_Folk_music_instraument.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
-گویش‌های فارسی خراسان، ترکی خراسانی و کرمانجی کنار هم‌اند. [دوتار](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists)، دو سیم و یک کاسه چوبی، از ۲۰۱۹ در فهرست یونسکوست. مشهد از ۲۰۱۶ [شهر جهانی گوهرسنگ](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) است. راه را از [بازار رضا](reza-bazaar-mashhad.html) شروع کنید و به [بازار نیشابور](nishapur-traditional-bazaar.html) برسید.
+گویش‌های فارسی خراسان، ترکی خراسانی و کرمانجی کنار هم‌اند. [دوتار](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists)، دو سیم و یک کاسه چوبی، از ۲۰۱۹ در فهرست یونسکوست. مشهد، شهر زیارت امام رضا (ع)، از ۲۰۱۶ [شهر جهانی گوهرسنگ](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) هم هست. راه را از [بازار رضا](reza-bazaar-mashhad.html) شروع کنید و به [بازار نیشابور](nishapur-traditional-bazaar.html) برسید.
 
 ### ۲۲. خراسان شمالی
 
@@ -321,7 +321,7 @@
 
 ### ۲۳. تهران
 
-@@FIG photos/iran-peoples-languages-atlas/tehran.webp|رفت‌وآمد در بازار بزرگ تهران. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Teher%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_45.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/tehran-grand-bazaar.webp|رفت‌وآمد در بازار بزرگ تهران. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Teher%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_45.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
 شهری که از هر ۳۱ استان همسایه دارد. [یک‌پنجم مردم ایران در تهران و البرز](iran-population-map.html) زندگی می‌کنند، روی ۱٫۲ درصد خاک کشور. فارسی زبان مشترک است، ولی این دامنه زبان دیرینه خودش را هم داشت: شمیران [گویشی از گروه طبری](https://www.academia.edu/8074600/) داشت. [بازار بزرگ تهران](grand-bazaar-of-tehran.html) هنوز ساده‌ترین جا برای شنیدن لهجه‌های ایران است.
 
@@ -341,7 +341,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/qom.webp|تیمچه بزرگ بازار قم. عکس آرشیوی، ۲۰۱۹: [Amir Pashaei](https://commons.wikimedia.org/wiki/File:The_Grand_Teemcheh.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
-فارسی قمی، و در روستاهای میان قم و اراک خلجی: [شاخه‌ای جدا](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) از زبان‌های ترکی با ۲۸ تا ۴۰ هزار گویشور. زیر گنبدهای [تیمچه بزرگ بازار قم](qom-grand-bazaar.html) نقش و نور با هم حساب شده‌اند.
+فارسی قمی در شهر زیارتی قم، و در روستاهای میان قم و اراک خلجی: [شاخه‌ای جدا](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) از زبان‌های ترکی با ۲۸ تا ۴۰ هزار گویشور. زیر گنبدهای [تیمچه بزرگ بازار قم](qom-grand-bazaar.html) نقش و نور با هم حساب شده‌اند.
 
 ### ۲۷. مرکزی
 
@@ -357,7 +357,7 @@
 
 ### ۲۹. اصفهان
 
-@@FIG photos/iran-peoples-languages-atlas/isfahan.webp|فرش‌فروشی در بازار اصفهان. عکس آرشیوی، ۲۰۰۶: [Koohkan](https://commons.wikimedia.org/wiki/File:Carpet_bazzar.JPG)، ویکی‌مدیا کامنز، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/isfahan-naqsh-e-jahan.webp|میدان نقش جهان از زیر طاق سردر قیصریه، اصفهان. عکس آرشیوی: [Amir Pashaei](https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square_from_the_gheisariye_Vault.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
 اطلس در این استان [صدها گونه محلی](https://iranatlas.net/index.html?module=module.language-distribution.esfahan) می‌بیند که بیشترشان دیگر به جوان‌ها نمی‌رسد؛ از زبان‌های فلات مرکزی تا گرجی فریدونشهر و ارمنی جلفا. [میدان نقش جهان](iran-unesco.html#naqsh-e-jahan) میراث جهانی است، اصفهان از ۲۰۱۵ شهر خلاق صنایع دستی و کاشان از ۲۰۲۵ [شهر خلاق معماری](https://www.tehrantimes.com/news/505774/). [بازار اصفهان](grand-bazaar-of-isfahan.html) و [بازار کاشان](kashan-historic-bazaar.html) را از دست ندهید.
 
@@ -369,7 +369,7 @@
 
 ### ۳۱. کرمان
 
-@@FIG photos/iran-peoples-languages-atlas/kerman.webp|راسته‌ای از بازار کرمان. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_38.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
+@@FIG photos/iran-peoples-languages-atlas/kerman-bazaar.webp|راسته‌ای از بازار کرمان. عکس آرشیوی، ۲۰۱۶: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_38.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
 فارسی کرمانی در شهر، گونه‌های بشاگردی و بلوچی در جنوب. مردم [میمند](iran-unesco.html#maymand) هنوز زمستان را در خانه‌های کنده‌شده در سنگ می‌گذرانند. [بم](iran-unesco.html#bam) و [لوت](iran-unesco.html#lut) هم میراث جهانی‌اند و سیرجان از ۲۰۱۷ [شهر جهانی گلیم](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) است. [بازار کرمان](grand-bazaar-of-kerman.html) را پیاده بروید.
 
@@ -385,7 +385,8 @@
 | هزاره سوم تا اول پیش از میلاد | [زبان عیلامی](https://www.iranicaonline.org/articles/elam-v/) | زبانی نوشتاری که خویشاوند قطعی برایش شناخته نشده است |
 | ۵۲۱ پیش از میلاد | [بیستون](iran-unesco.html#bisotun) | یک متن به سه زبان: فارسی باستان، عیلامی و بابلی |
 | روزگار هخامنشی | [بایگانی تخت‌جمشید](https://isac.uchicago.edu/publications/persepolis-fortification-tablets) | حساب‌وکتاب روزانه به عیلامی و آرامی |
-| سده سوم میلادی | [نام «ایران»](https://www.iranicaonline.org/articles/eran-eransah/) | صورت Ērān در فارسی میانه |
+| سده سوم میلادی | [نام «ایران»](https://www.iranicaonline.org/articles/eran-eransah/) | نخستین بار در لقب اردشیر بابکان در نقش رستم، به صورت Ērān |
+| از سده هشتم میلادی | [فارسی نو](https://www.iranicaonline.org/articles/persian-language-1-early-new-persian/) | در دوره اسلامی شکل گرفت و ادبیاتش با خط عربی در سده‌های نهم و دهم پدید آمد |
 | از سده یازدهم میلادی | [زبان‌های ترکی](https://www.iranicaonline.org/articles/azerbaijan-viii/) | گسترش شاخه اوغوز در فلات ایران |
 | روزگار صفوی | [کوچ کردها به شمال خراسان](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/) | زبانی از غرب که در شمال‌شرق خانه کرد |
 | ۲۰۲۶ | [الموت](iran-unesco.html#alamut) و [لالایی](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) | تازه‌ترین ثبت‌های ایران در دو فهرست یونسکو |
@@ -414,9 +415,9 @@
 
 @@FIG photos/iran-peoples-languages-atlas/monastery.webp|قره‌کلیسا زیر آسمان شب، آذربایجان غربی. عکس آرشیوی: [MohammadReza Domiri Ganji](https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
-سرشماری درباره دین عدد دارد، ولی فقط درباره پاسخ ثبت‌شده. جدول زیر از [سالنامه آماری ۱۳۹۵](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) مرکز آمار ایران است (جدول ۳-۱۷)، بر پایه سرشماری همان سال:
+سرشماری درباره دین هم عدد دارد. جدول زیر از [سالنامه آماری ۱۳۹۵](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) مرکز آمار ایران است (جدول ۳-۱۷)، بر پایه سرشماری همان سال:
 
-| پاسخ ثبت‌شده | شمار | از هر ۱۰۰ هزار نفر |
+| دین | شمار | از هر ۱۰۰ هزار نفر |
 |---|---|---|
 | مسلمان | ۷۹٬۵۹۸٬۰۵۴ | ۹۹٬۵۸۹ |
 | مسیحی | ۱۳۰٬۱۵۸ | ۱۶۳ |
@@ -426,11 +427,11 @@
 | اظهارنشده | ۱۲۴٬۵۷۲ | ۱۵۶ |
 | کل جمعیت | ۷۹٬۹۲۶٬۲۷۰ | ۱۰۰٬۰۰۰ |
 
-شیعه و سنی در این جدول جدا نشده‌اند و همه جامعه‌های دینی، مثل منداییان، ردیف جدا ندارند. پس جدول فهرست کامل باورها نیست و میزان پایبندی را هم نمی‌سنجد.
+عددها همان است که مرکز آمار منتشر کرده؛ ستون آخر محاسبه دیتومان است.
 
 ## ۱۰. زبان خانه را چه کسی انتخاب می‌کند؟
 
-یک مادر تبریزی به [سید هادی میرواحدی](https://doi.org/10.1017/S0047404520000287)، پژوهشگر دانشگاه اسلو، گفت از وقتی بچه‌اش به دنیا آمده در خانه شبکه پویا روشن است؛ روزی دو سه ساعت. بچه که می‌خوابد، خودش سراغ کانال‌های ترکی می‌رود.
+یک مادر تبریزی به [سید هادی میرواحدی](https://doi.org/10.1017/S0047404520000287)، پژوهشگر دانشگاه اسلو، گفت از وقتی بچه‌اش به دنیا آمده در خانه شبکه فارسی‌زبان پویا روشن است؛ روزی دو سه ساعت.
 
 مادر دیگری راه دیگری رفته بود. با پسر نُه‌ساله‌اش فقط ترکی حرف می‌زد و خیالش راحت بود که فارسی را از دوستانش و در مدرسه یاد می‌گیرد.
 
@@ -459,7 +460,7 @@
 | فلز و گوهر | زنجان (ملیله)، مشهد (گوهرسنگ)، یزد (زیور سنتی) |
 | چند رشته با هم | اصفهان، شیراز |
 
-در داخل کشور هم [۵۶ شهر و ۳۵ روستای ملی صنایع دستی](https://www.tehrantimes.com/news/530016/) ثبت شده است. مسئولان این حوزه از [۲۹۹ رشته](https://www.mehrnews.com/news/6570264/) حرف می‌زنند.
+در داخل کشور هم [۵۶ شهر و ۳۵ روستای ملی صنایع دستی](https://www.tehrantimes.com/news/530016/) ثبت شده است و شمار رشته‌های صنایع دستی به [۲۹۹](https://www.mehrnews.com/news/6570264/) می‌رسد.
 
 حالا نیمه دیگر داستان: صادرات صنایع دستی در ۱۴۰۳ [۲۲۳ میلیون دلار](https://www.mehrnews.com/news/6570264/) بود، یعنی حدود ۲٫۴ دلار برای هر ایرانی. در ده ماه ۱۴۰۴ [۱۶۳ میلیون دلار](https://www.mehrnews.com/news/6854832/) اعلام شد. فرش دستباف جدا حساب می‌شود: در همان ده ماه ۲٫۴۳ میلیون متر مربع بافته شد و [حدود ۳۰ میلیون دلار](https://www.mehrnews.com/news/6754848) صادر شد.
 

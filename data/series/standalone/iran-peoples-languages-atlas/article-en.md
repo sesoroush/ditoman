@@ -17,7 +17,7 @@ This page is a reference: the peoples of Iran, their languages and dialects, the
 | Mobile pastoralists | [251,000 households](https://amar.org.ir/Portals/0/Articles/roosta.pdf) | 1.4% of the population, managing 34% of the country's sheep and goats |
 | Handicraft exports, year to March 2025 | [$223 million](https://www.mehrnews.com/news/6570264/) | About $2.4 per Iranian; Ditoman's calculation for 93 million people |
 
-@@FIG photos/iran-peoples-languages-atlas/map-en.webp|31 provinces in six regions; each number is the number of its frame in section 7. Map: Ditoman, from boundaries by [OCHA and geoBoundaries](https://data.humdata.org/dataset/cod-ab-irn), © OpenStreetMap contributors, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/), and the coastline of [Natural Earth](https://www.naturalearthdata.com/). The map does not show where peoples live and is not a legal document.
+@@FIG photos/iran-peoples-languages-atlas/map-en-2.webp|31 provinces in six regions; each number is the number of its frame in section 7. Map: Ditoman, from boundaries by [OCHA and geoBoundaries](https://data.humdata.org/dataset/cod-ab-irn), © OpenStreetMap contributors, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/), and the coastline of [Natural Earth](https://www.naturalearthdata.com/). Small islands are drawn larger than scale so that they can be seen. The map does not show where peoples live and is not a legal document.
 
 Shortcuts: [Peoples of Iran](iran-peoples-languages-atlas.en.html#en-s2) · [Language and dialect](iran-peoples-languages-atlas.en.html#en-s4) · [Language figures](iran-peoples-languages-atlas.en.html#en-s5) · [Landscape](iran-peoples-languages-atlas.en.html#en-s6) · [31 provinces](iran-peoples-languages-atlas.en.html#en-s7) · [Background](iran-peoples-languages-atlas.en.html#en-s8) · [Rituals](iran-peoples-languages-atlas.en.html#en-s9) · [Potential](iran-peoples-languages-atlas.en.html#en-s11) · [Future](iran-peoples-languages-atlas.en.html#en-s12)
 
@@ -25,7 +25,7 @@ Shortcuts: [Peoples of Iran](iran-peoples-languages-atlas.en.html#en-s2) · [Lan
 
 What language was the first story you remember told in?
 
-Bibi Jan Nourzaei told the tale of the gold, and Maryam Nourzaei, a linguist at Uppsala University, [recorded and published it](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13). Between 2007 and 2018 she sat with [23 storytellers](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8) in villages around Zahak, Milok, Zabol and Zahedan: 13 men and 10 women, aged 30 to 85. The men were drivers, farmers, gardeners, shepherds and camel herders. The women kept house. All but one had never been to school.
+Bibi Jan Nourzaei told the tale of the gold, and Maryam Nourzaei, a linguist at Uppsala University, [recorded and published it](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13). Between 2007 and 2018 she sat with [23 storytellers](https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8) in villages around Zahak, Milok, Zabol and Zahedan: 13 men and 10 women, aged 30 to 85. The men were drivers, farmers, gardeners, shepherds and camel herders. The women kept house.
 
 Every one of them had two languages, Balochi and Sistani Persian. Three also knew Brahui and Pashto.
 
@@ -35,7 +35,7 @@ The short answer to the question "how many languages tell Iran's stories?" is do
 
 ## 2. Who lives in Iran?
 
-Iran's official statistics do not count ethnicity. As [Richard Frye wrote in Encyclopaedia Iranica](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/), the only official measure that comes close is the language of the home. So any percentage you see for an ethnic group is an estimate, not a census figure. We give none here.
+Iran's official statistics do not count ethnicity. As [Encyclopaedia Iranica notes](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/), the closest official measure is the language of the home. So any percentage you see for an ethnic group is an estimate, not a census figure. We give none here.
 
 The table follows geography, not size or importance. Provincial borders are not the borders of any people, and one family can belong in several rows.
 
@@ -69,7 +69,7 @@ The table follows geography, not size or importance. Provincial borders are not 
 | Zoroastrians | Zoroastrian Dari and Persian | Yazd, Kerman and Tehran | The Sadeh festival, [UNESCO 2023](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) |
 | Jews | Persian and Judeo-Iranian varieties | Large cities | [Judeo-Borujerdi](https://iranatlas.net/index.html?module=module.language-distribution.lorestan), with about 20 speakers |
 
-The table has 27 rows and is still incomplete. Today's migrant communities are not in it, and for some small groups too little fieldwork has been published.
+The table shows 27 long-established groups and is still incomplete; for some small groups too little fieldwork has been published.
 
 ## 3. "Where are you from?" has several answers
 
@@ -207,7 +207,7 @@ Azerbaijani Turkic has its own [Tabrizi variety](https://www.iranicaonline.org/a
 
 @@FIG photos/iran-peoples-languages-atlas/west-azerbaijan.webp|Takht-e Soleyman and the green plain of Takab. Archive photo: [amir hossein khodayari](https://commons.wikimedia.org/wiki/File:Takht-e_Soleyman,_West_Azerbaijan-tekab.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
-Turkic, Kurdish, Armenian and Neo-Aramaic all have roots here. Yulia Davudi told [a story in the Neo-Aramaic of Urmia](https://nena.ames.cam.ac.uk/audio/268/) in Sydney, Australia, and Cambridge keeps her voice: a woman tells her husband's creditor that she will gather the wool sheep drop at her door, knit a sweater and pay the debt. [Takht-e Soleyman](iran-unesco.en.html#takht-e-soleyman) and [Saint Thaddeus](iran-unesco.en.html#armenian-monasteries) are World Heritage. The [bazaar of Khoy](khoy-traditional-bazaar.en.html) is on the way.
+Turkic, Kurdish, Armenian and Neo-Aramaic are all heard here. Yulia Davudi told [a story in the Neo-Aramaic of Urmia](https://nena.ames.cam.ac.uk/audio/268/) in Sydney, Australia, and Cambridge keeps her voice: a woman tells her husband's creditor that she will gather the wool sheep drop at her door, knit a sweater and pay the debt. [Takht-e Soleyman](iran-unesco.en.html#takht-e-soleyman) and [Saint Thaddeus](iran-unesco.en.html#armenian-monasteries) are World Heritage. The [bazaar of Khoy](khoy-traditional-bazaar.en.html) is on the way.
 
 ### 6. Ardabil
 
@@ -245,7 +245,7 @@ The least populous province has [nine varieties on the atlas](https://iranatlas.
 
 @@FIG photos/iran-peoples-languages-atlas/lorestan.webp|Keeyow Lake, Khorramabad. Archive photo, 2013: [Meysam](https://commons.wikimedia.org/wiki/File:Kiau_Lake_7829.jpg), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped.
 
-Laki, Northern Lori, Persian, Borujerdi and Bakhtiari [each have hundreds of thousands of speakers](https://iranatlas.net/index.html?module=module.language-distribution.lorestan), and none is a majority alone. The [six caves and rock shelters of the Khorramabad valley](iran-unesco.en.html#khorramabad-valley), World Heritage since 2025, hold traces of human life older than any name or language we know.
+Laki, Northern Lori, Persian, Borujerdi and Bakhtiari [each have hundreds of thousands of speakers](https://iranatlas.net/index.html?module=module.language-distribution.lorestan). The [six caves and rock shelters of the Khorramabad valley](iran-unesco.en.html#khorramabad-valley), World Heritage since 2025, hold traces of human life older than any name or language we know.
 
 ### 12. Hamadan
 
@@ -257,7 +257,7 @@ Turkic, Hamadani Persian, Northern Lori, Laki and Kurdish [in one province](http
 
 @@FIG photos/iran-peoples-languages-atlas/chaharmahal.webp|Choghakhor wetland, Chaharmahal and Bakhtiari. Archive photo, 2011: [Farid Atar](https://commons.wikimedia.org/wiki/File:Chogakhor_lake_%D8%AA%D8%A7%D9%84%D8%A7%D8%A8_%DA%86%D8%BA%D8%A7%D8%AE%D9%88%D8%B1_-_panoramio_%281%29.jpg), Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cropped.
 
-Bakhtiari, Turkic and Charmahali are the [three main groups](https://doi.org/10.1017/jlg.2021.8). This is where seven forms of "sun" were written down. The high Zagros opens onto the Iranian plateau here, and migration is still part of the calendar of pastoral families.
+Bakhtiari, Turkic and Charmahali are the [three main language groups](https://doi.org/10.1017/jlg.2021.8). This is where seven forms of "sun" were written down. The high Zagros opens onto the Iranian plateau here, and migration is still part of the calendar of pastoral families.
 
 ### 14. Kohgiluyeh and Boyer-Ahmad
 
@@ -269,19 +269,19 @@ The atlas calls it [probably the most linguistically uniform province](https://i
 
 ### 15. Khuzestan
 
-@@FIG photos/iran-peoples-languages-atlas/khuzestan.webp|The Manba-e Ab market in Ahvaz. Archive photo, 2024: [PayamAvarwand](https://commons.wikimedia.org/wiki/File:Manba-e_Ab_Bazaar,_Ahvaz,_October_2024.jpg), Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/khuzestan-market.webp|The Manba-e Ab market in Ahvaz. Archive photo, 2024: [PayamAvarwand](https://commons.wikimedia.org/wiki/File:Manba-e_Ab_Bazaar,_Ahvaz,_October_2024.jpg), Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped.
 
 Arabic, Bakhtiari, Dezfuli, Shushtari, Behbahani, Lori, Persian and Neo-Mandaic [on a single plain](https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral). [Susa](iran-unesco.en.html#susa), [Tchogha Zanbil](iran-unesco.en.html#chogha-zanbil) and the [water system of Shushtar](iran-unesco.en.html#shushtar) are World Heritage. Dezful has been the [World Craft City of kapu](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf), basketry made from palm leaves, since 2023. See the bazaars of [Dezful](dezful-old-bazaar.en.html) and [Shushtar](shushtar-traditional-bazaar.en.html).
 
 ### 16. Fars
 
-@@FIG photos/iran-peoples-languages-atlas/fars.webp|Vakil Bazaar, Shiraz. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_55.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/fars-vakil.webp|Vakil Bazaar, Shiraz. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_55.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
 Persian, Qashqai, Lori, Arabic and Larestani in one province. [Persepolis](iran-unesco.en.html#persepolis) and [Pasargadae](iran-unesco.en.html#pasargadae) are World Heritage, and [carpet weaving in Fars](https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382), where the weaver works without a drawn pattern, is on the UNESCO list. Shiraz became a World Craft City in 2019 and Abadeh [one of woodcarving](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) in 2018. [Vakil Bazaar](vakil-bazaar-shiraz.en.html), the [Qeysarieh of Lar](lar-qeysarieh-bazaar.en.html) and the [rainfed fig orchards of Estahban](estahban-rainfed-fig-economy.en.html) are three ways to know Fars.
 
 ### 17. Bushehr
 
-@@FIG photos/iran-peoples-languages-atlas/bushehr.webp|The shore at Bushehr. Archive photo, 2006: [Robert Wielgórski](https://commons.wikimedia.org/wiki/File:Bushehr_Barry_Kent.JPG), Wikimedia Commons, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/bushehr-deylam.webp|Lenj boats and fishing skiffs at Bandar Deylam, Bushehr province. Archive photo, 2016: [Asadi s](https://commons.wikimedia.org/wiki/File:Bandar_Deylam_08.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
 [More than a dozen dialect groups](https://iranatlas.net/index.html?module=module.language-distribution.bushehr) of the Fars family, beside Arabic and Turkic. The skill of building and sailing the [lenj](https://ich.unesco.org/en/decisions/6.COM/8.10) survives on this shore. The [old bazaar of Bushehr](bushehr-old-bazaar.en.html) and the [markets of Genaveh and Deylam](genaveh-port-markets.en.html) show how the sea builds towns.
 
@@ -309,7 +309,7 @@ The Persian dialects of Birjand and Qaen are the province's heritage in sound. K
 
 @@FIG photos/iran-peoples-languages-atlas/razavi-khorasan.webp|A dotar player in Khorasan. Archive photo, 2023: [Mahshad Jalalian](https://commons.wikimedia.org/wiki/File:Khorasan_Folk_music_instraument.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
-Khorasani Persian, Khorasani Turkic and Kurmanji side by side. The [dotar](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists), two strings and a wooden bowl, has been on the UNESCO list since 2019. Mashhad has been a [World Craft City of gemstones](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) since 2016. Start at the [Reza bazaar](reza-bazaar-mashhad.en.html) and end at the [bazaar of Nishapur](nishapur-traditional-bazaar.en.html).
+Khorasani Persian, Khorasani Turkic and Kurmanji side by side. The [dotar](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists), two strings and a wooden bowl, has been on the UNESCO list since 2019. Mashhad, the pilgrimage city around the shrine of Imam Reza, has also been a [World Craft City of gemstones](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) since 2016. Start at the [Reza bazaar](reza-bazaar-mashhad.en.html) and end at the [bazaar of Nishapur](nishapur-traditional-bazaar.en.html).
 
 ### 22. North Khorasan
 
@@ -321,7 +321,7 @@ Kurmanji, Khorasani Turkic, Persian, Turkmen and Tati in one small province. The
 
 ### 23. Tehran
 
-@@FIG photos/iran-peoples-languages-atlas/tehran.webp|Foot traffic in Tehran's Grand Bazaar. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Teher%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_45.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/tehran-grand-bazaar.webp|Foot traffic in Tehran's Grand Bazaar. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Teher%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_45.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
 A city with neighbours from all 31 provinces. [A fifth of Iranians live in Tehran and Alborz](iran-population-map.en.html), on 1.2% of the land. Persian is the shared language, yet these slopes once had their own: Shemiran spoke [a dialect of the Tabari group](https://www.academia.edu/8074600/). The [Grand Bazaar](grand-bazaar-of-tehran.en.html) is still the easiest place to hear the accents of Iran.
 
@@ -341,7 +341,7 @@ Qazvini Persian, Turkic and Tati are neighbours, and the people of Takestan call
 
 @@FIG photos/iran-peoples-languages-atlas/qom.webp|The great timcheh of Qom's bazaar. Archive photo, 2019: [Amir Pashaei](https://commons.wikimedia.org/wiki/File:The_Grand_Teemcheh.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
-Qomi Persian and, in villages between Qom and Arak, Khalaj: [a branch of its own](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) among the Turkic languages, with 28,000 to 40,000 speakers. Under the domes of the [great timcheh of Qom's bazaar](qom-grand-bazaar.en.html), pattern and light were worked out together.
+Qomi Persian in the pilgrimage city of Qom and, in villages between Qom and Arak, Khalaj: [a branch of its own](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) among the Turkic languages, with 28,000 to 40,000 speakers. Under the domes of the [great timcheh of Qom's bazaar](qom-grand-bazaar.en.html), pattern and light were worked out together.
 
 ### 27. Markazi
 
@@ -357,7 +357,7 @@ Semnani, Sangisari, Sorkhei and Lasgerdi are [four languages with international 
 
 ### 29. Isfahan
 
-@@FIG photos/iran-peoples-languages-atlas/isfahan.webp|A carpet shop in the bazaar of Isfahan. Archive photo, 2006: [Koohkan](https://commons.wikimedia.org/wiki/File:Carpet_bazzar.JPG), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/isfahan-naqsh-e-jahan.webp|Naqsh-e Jahan Square from under the Qeysarieh portal, Isfahan. Archive photo: [Amir Pashaei](https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square_from_the_gheisariye_Vault.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
 The atlas sees [hundreds of local varieties](https://iranatlas.net/index.html?module=module.language-distribution.esfahan) here, most of them no longer reaching the young, from the languages of the central plateau to the Georgian of Fereydunshahr and the Armenian of Jolfa. [Naqsh-e Jahan square](iran-unesco.en.html#naqsh-e-jahan) is World Heritage, Isfahan has been a UNESCO City of Crafts since 2015 and Kashan a [City of Architecture](https://www.tehrantimes.com/news/505774/) since 2025. Do not miss the bazaars of [Isfahan](grand-bazaar-of-isfahan.en.html) and [Kashan](kashan-historic-bazaar.en.html).
 
@@ -369,7 +369,7 @@ Yazdi Persian and Zoroastrian Dari, which is not the Dari of Afghanistan. The [e
 
 ### 31. Kerman
 
-@@FIG photos/iran-peoples-languages-atlas/kerman.webp|A lane in the bazaar of Kerman. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_38.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
+@@FIG photos/iran-peoples-languages-atlas/kerman-bazaar.webp|A lane in the bazaar of Kerman. Archive photo, 2016: [Diego Delso](https://commons.wikimedia.org/wiki/File:Bazaar_de_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_38.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
 Kermani Persian in the city, Bashkardi and Balochi varieties in the south. The people of [Maymand](iran-unesco.en.html#maymand) still spend winter in homes cut into the rock. [Bam](iran-unesco.en.html#bam) and the [Lut desert](iran-unesco.en.html#lut) are World Heritage too, and Sirjan has been a [World Craft City of kilim](https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf) since 2017. Walk the [bazaar of Kerman](grand-bazaar-of-kerman.en.html).
 
@@ -385,7 +385,8 @@ Iran's diversity is not new. Long before today's names were made, this land was 
 | 3rd to 1st millennium BCE | [The Elamite language](https://www.iranicaonline.org/articles/elam-v/) | A written language with no proven relatives |
 | 521 BCE | [Bisotun](iran-unesco.en.html#bisotun) | One text in three languages: Old Persian, Elamite and Babylonian |
 | Achaemenid period | [The Persepolis archive](https://isac.uchicago.edu/publications/persepolis-fortification-tablets) | Daily accounts kept in Elamite and Aramaic |
-| 3rd century CE | [The name "Iran"](https://www.iranicaonline.org/articles/eran-eransah/) | The form Ērān in Middle Persian |
+| 3rd century CE | [The name "Iran"](https://www.iranicaonline.org/articles/eran-eransah/) | First attested as Ērān in the titles of Ardashir I at Naqsh-e Rostam |
+| From the 8th century CE | [New Persian](https://www.iranicaonline.org/articles/persian-language-1-early-new-persian/) | Took shape in the Islamic period; its literature in Arabic script appeared in the 9th and 10th centuries |
 | From the 11th century CE | [Turkic languages](https://www.iranicaonline.org/articles/azerbaijan-viii/) | The Oghuz branch spreads across the plateau |
 | Safavid period | [Kurds move to northern Khorasan](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/) | A language of the west makes a home in the northeast |
 | 2026 | [Alamut](iran-unesco.en.html#alamut) and [lullabies](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) | Iran's newest entries on two UNESCO lists |
@@ -414,9 +415,9 @@ Rituals are where neighbours meet. Most of the rows below are kept by several pe
 
 @@FIG photos/iran-peoples-languages-atlas/monastery.webp|Saint Thaddeus monastery under the night sky, West Azerbaijan. Archive photo: [MohammadReza Domiri Ganji](https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
-The census has figures on religion, but only for the answer recorded. The table below comes from the [Statistical Yearbook 1395](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) of the Statistical Centre of Iran (table 3-17) and rests on the 2016 census:
+The census also has figures on religion. The table below comes from the [Statistical Yearbook 1395](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) of the Statistical Centre of Iran (table 3-17) and rests on the 2016 census:
 
-| Answer recorded | Number | Per 100,000 people |
+| Religion | Number | Per 100,000 people |
 |---|---|---|
 | Muslim | 79,598,054 | 99,589 |
 | Christian | 130,158 | 163 |
@@ -426,11 +427,11 @@ The census has figures on religion, but only for the answer recorded. The table 
 | Not stated | 124,572 | 156 |
 | Total population | 79,926,270 | 100,000 |
 
-Shia and Sunni are not separated in this table, and not every religious community, the Mandaeans for example, has a row of its own. So it is not a full list of beliefs, and it does not measure observance.
+The figures are as published by the Statistical Centre; the last column is Ditoman's own calculation.
 
 ## 10. Who chooses the language of the home?
 
-A mother in Tabriz told [Seyed Hadi Mirvahedi](https://doi.org/10.1017/S0047404520000287), a researcher at the University of Oslo, that since her child was born the Persian children's channel Pooya had been on at home, two or three hours a day. Once the child was asleep, she turned to Turkish channels.
+A mother in Tabriz told [Seyed Hadi Mirvahedi](https://doi.org/10.1017/S0047404520000287), a researcher at the University of Oslo, that since her child was born the Persian children's channel Pooya had been on at home, two or three hours a day.
 
 Another mother had taken a different road. She spoke only Azerbaijani with her nine-year-old son, confident that he would pick up Persian from his friends and at school.
 
@@ -459,7 +460,7 @@ From 2014 to 2025 the World Crafts Council named [76 cities and villages](https:
 | Metal and gems | Zanjan (filigree), Mashhad (gemstones), Yazd (traditional jewellery) |
 | Several crafts together | Isfahan, Shiraz |
 
-At home, [56 cities and 35 villages](https://www.tehrantimes.com/news/530016/) hold national handicraft titles, and officials speak of [299 craft fields](https://www.mehrnews.com/news/6570264/).
+At home, [56 cities and 35 villages](https://www.tehrantimes.com/news/530016/) hold national handicraft titles, and the number of craft fields is put at [299](https://www.mehrnews.com/news/6570264/).
 
 Now the other half of the story. Handicraft exports were [$223 million](https://www.mehrnews.com/news/6570264/) in the year to March 2025, about $2.4 per Iranian. For the first ten months of the following year [$163 million](https://www.mehrnews.com/news/6854832/) was reported. Handwoven carpets are counted separately: in those ten months 2.43 million square metres were woven and [about $30 million](https://www.mehrnews.com/news/6754848) exported.
 
