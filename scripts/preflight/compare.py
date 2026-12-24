@@ -35,7 +35,8 @@ visual=[[*k,f] for k in sorted(a.keys()&b.keys()) for f in ("logo","style","rend
 output_diff=sorted(p for p in files_a.keys()|files_b.keys() if files_a.get(p)!=files_b.get(p))
 substantive=sorted(p for p in stable_a.keys()|stable_b.keys() if stable_a.get(p)!=stable_b.get(p))
 regressions=sorted(seo_after-seo_before)
-core_seo=sorted(i for i in seo_after if i[0] in ("core-not-indexable","sitemap-format","sitemap-target","sitemap-empty","robots-sitemap","sitemap-robots","excluded-in-sitemap"))
+core_seo=sorted(i for i in seo_after if i[0] in ("core-not-indexable","sitemap-format","sitemap-target","sitemap-empty","robots-sitemap","sitemap-robots","excluded-in-sitemap",
+                                                       "description-shared","description-of-another-page"))
 critical_changed = {"canonical","description","title","hreflang-self","hreflang-target","hreflang-reciprocity",
                     "jsonld-invalid","jsonld-shape","h1-count","missing-in-sitemap"}
 changed_page_errors=sorted(i for i in seo_after if i[1] in source_b and

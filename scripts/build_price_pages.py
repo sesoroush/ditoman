@@ -313,6 +313,10 @@ def region(a, rows, all_assets, en=False):
     ld = json.dumps(faq_ld, ensure_ascii=False).replace("</", "<\\/")
 
     src_fa, src_en = SOURCE[unit]
+    # a change that is 0.0% once rounded shows no badge (23 Dec 2026)
+    day_badge = "" if d1 is None or round(d1, 1) == 0 else (
+        f'<span class="pp-chg {cls(d1)}">{t(pct(d1), pct(d1, "en"))} <small>'
+        f'{t("نسبت به روز معاملاتی قبل", "on the previous trading day")}</small></span>')
     return f"""{START}
     <div class="k-bar">
       <span><a href="{link('index.html')}">{t("دیتومان", "Ditoman")}</a> <span aria-hidden="true">›</span> <a href="{link('prices.html')}">{t("قیمت‌های بازار", "Market prices")}</a> <span aria-hidden="true">›</span> {t(name_fa, name_en)}</span>
@@ -324,7 +328,7 @@ def region(a, rows, all_assets, en=False):
       {BYLINE(slug + ".html")}
       <div class="pp-now">
         <b class="pp-val">{t(num(last_v, dec) + " <small>" + u_fa + "</small>", num(last_v, dec, "en") + " <small>" + u_en + "</small>")}</b>
-        <span class="pp-chg {cls(d1)}">{t(pct(d1), pct(d1, "en"))} <small>{t("نسبت به روز معاملاتی قبل", "on the previous trading day")}</small></span>
+        {day_badge}
       </div>
       {extra}
       <p class="pp-when">{t("آخرین قیمت پایانی: ", "Latest daily close: ")}<time datetime="{last_d.isoformat()}">{t(jdate(last_d), jdate(last_d, "en"))}</time><br />{t("منبع: " + src_fa, "Source: " + src_en)}</p>

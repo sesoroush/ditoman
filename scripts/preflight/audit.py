@@ -13,6 +13,9 @@ from protego import Protego
 
 from lxml import html
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import descriptions  # noqa: E402
+
 # The languages scripts/build_seo.py lists in the sitemaps (SITEMAP_LANGS there). Pages in other languages stay
 # online but are left out on purpose, so they are not reported as missing from sitemap.xml.
 # The harness runs from its own folder with the checked-out site as the working directory, so look there first.
@@ -41,6 +44,7 @@ sitemaps = set(robots.sitemaps)
 issues, external = set(), Counter()
 docs, edges, anchors, ids, alternates = {}, defaultdict(set), [], {}, {}
 groups = defaultdict(lambda: defaultdict(list))
+snippets = {"fa": {}, "en": {}}   # {page: (description, its own text)} of the languages in search
 
 
 def issue(kind, page, detail=""):
@@ -114,6 +118,10 @@ for file in sorted(root.rglob("*.html")):
             issue(field, page)
         else:
             groups[field][" ".join(vals[0].split()).casefold()].append(page)
+    if page_lang(page) in snippets and "/" not in page:
+        desc = doc.xpath('//head/meta[@name="description"]/@content')
+        own = doc.xpath('//head/title/text()|//main//text()[not(ancestor::style or ancestor::script)]')
+        snippets[page_lang(page)][page] = (desc[0] if desc else "", " ".join(own))
     canonical = doc.xpath('//link[@rel="canonical"]/@href')
     if canonical != [self_url(page)]:
         issue("canonical", page, " ".join(canonical))
@@ -197,6 +205,12 @@ for field, by_text in groups.items():
         if len(pages) > 1:
             for page in pages:
                 issue("duplicate-" + field, page)
+for pages in snippets.values():
+    for group in descriptions.shared(pages):
+        for page in group:
+            issue("description-shared", page, " ".join(p for p in group if p != page))
+    for page, owner in descriptions.foreign(pages):
+        issue("description-of-another-page", page, owner)
 reachable, queue = set(), ["index.html"]
 while queue:
     page = queue.pop()
