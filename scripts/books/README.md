@@ -135,8 +135,9 @@ Keep it under about 2,700 characters so the whole post stays below Telegram's 4,
   its guillemets, e.g. `«واقع‌نگری»`, `«تفکر سیستمی»`, so only mentions of the book title are linked. The term must appear
   in the page itself (the headline has it).
 - A one-word title uses only `gold` on the banner (leave `white` out). Keep `teal` short so it stays at full size.
-- Library cards without a summary are not links and say «خلاصه به‌زودی»; once a summary is built, any page that pointed at
-  `books.html#<slug>` is relinked to `<slug>.html` by `library.py`.
+- The library shows a card only for a book that has its summary (manager, 24 Dec 2026). The catalog's other books are in one
+  closed list under the cards, as plain text; a link to `books.html#<slug>` opens that list at the book. Once a summary is
+  built, `library.py` gives the book its card and relinks every page that pointed at `books.html#<slug>` to `<slug>.html`.
 - Never rebase a book commit by hand; `sync.py push` exists because the shared files always conflict.
 - Do not copy a book's famous opening lines or well-known sentences, even reworded closely; say the idea in our own words.
 

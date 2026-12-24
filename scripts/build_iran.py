@@ -262,8 +262,8 @@ UI = {
     "subs_lead": {"fa": "هر زیرشاخه با مرجع مجوز و کد رسمی رشته‌ی فعالیتش؛ همان کدی که روی پروانه‌ی بهره‌برداری و در آمار رسمی ثبت می‌شود.", "en": "Each sub-branch with its licensing authority and ISIC code: the same code that appears on an operating licence and in official statistics."},
     "companies": {"fa": "شرکت‌های این شاخه", "en": "Companies in this branch"},
     "leaders": {"fa": "بزرگ‌ترین‌های این شاخه", "en": "The biggest in this branch"},
-    "leaders_note": {"fa": "اول، شرکت‌های این شاخه از میان همه‌ی شرکت‌های بورس، فرابورس و بازار پایه، به ترتیب ارزش بازار؛ بعد، چند نام بزرگِ بیرون از بورس. سال تأسیس، فروش و دارایی از صورت‌های مالی رسمی کم‌کم اضافه می‌شود.",
-                     "en": "First, this branch's companies from every company listed on the Tehran Stock Exchange, Farabourse and base market, by market value; then a few big names outside the exchange. Founding year, sales and assets are added from official statements over time."},
+    "leaders_note": {"fa": "اول، شرکت‌های این شاخه از میان همه‌ی شرکت‌های بورس، فرابورس و بازار پایه، به ترتیب ارزش بازار؛ بعد، چند نام بزرگِ بیرون از بورس. سال تأسیس، فروش و دارایی، هر جا آمده، از صورت‌های مالی رسمی است.",
+                     "en": "First, this branch's companies from every company listed on the Tehran Stock Exchange, Farabourse and base market, by market value; then a few big names outside the exchange. Founding year, sales and assets, where given, come from official statements."},
     "top_title": {"fa": "همه‌ی شرکت‌های بورس و فرابورس", "en": "Every listed company"},
     "top_lead": {"fa": "همه‌ی شرکت‌های بورس تهران، فرابورس و بازار پایه به ترتیب ارزش بازار، هر کدام در شاخه‌ی خودش.", "en": "Every company on the Tehran Stock Exchange, the Farabourse and its base market, by market value, each filed under its branch."},
     "top_method": {"fa": "روش و منبع", "en": "Method and source"},
@@ -276,7 +276,7 @@ UI = {
     "col_mcap": {"fa": "ارزش بازار", "en": "Market value"},
     "all_branches": {"fa": "همه", "en": "All"},
     "leaders_open": {"fa": "پرونده", "en": "Record"},
-    "lf_none": {"fa": "هیچ شرکتی با این فیلتر پیدا نشد؛ اطلاعات بعضی شرکت‌ها هنوز در حال تکمیل است.", "en": "No company matches this filter yet; some companies' details are still being gathered."},
+    "lf_none": {"fa": "هیچ شرکتی با این فیلتر پیدا نشد؛ برای بعضی شرکت‌ها این داده را نداریم.", "en": "No company matches this filter; we do not have this detail for some companies."},
     "view": {"fa": "دیدن پرونده", "en": "View the record"},
     "empty": {"fa": "اولین پرونده‌ی این شاخه در راه است. شرکت‌ها یکی‌یکی و پس از بررسی منابع اضافه می‌شوند.", "en": "The first record in this branch is on its way. Companies are added one at a time, once their sources are checked."},
     "notice": {"fa": "اطلاعات عمومی است، نه مشاوره‌ی حقوقی؛ ساختار مجوزها تغییر می‌کند، پیش از اقدام مرجع مربوط را ببینید.", "en": "General information, not legal advice; licensing structures change, so check the relevant authority before acting."},
@@ -527,11 +527,8 @@ def leader_card(x, subname, color=None, share=None):
     data.append(f'data-ownership="{e(x.get("ownership") or "")}"')
     if color:
         data.append(f'style="--sc:{color}"')
-    rows = "".join(
-        f'<div data-f="{k}"><dt>{t(label)}</dt><dd>{t(field_value(x, k) or PENDING)}</dd></div>'
-        if field_value(x, k) else
-        f'<div data-f="{k}" class="pending"><dt>{t(label)}</dt><dd>{t(PENDING)}</dd></div>'
-        for k, label in FIELDS)
+    rows = "".join(   # a detail we do not have yet is left out, not announced (manager, 24 Dec 2026)
+        f'<div data-f="{k}"><dt>{t(label)}</dt><dd>{t(field_value(x, k))}</dd></div>' for k, label in FIELDS if field_value(x, k))
     head = f'<b>{t(x)}</b><small>{t(subname[x["sub"]])}</small>'
     if x.get("rank"):
         approx = "*" if x.get("stale") else ("≈" if not x.get("mcap") else "")
@@ -540,7 +537,7 @@ def leader_card(x, subname, color=None, share=None):
         head = f'<a href="{e(x["slug"])}.html">{head}<span class="k-go">{t(UI["leaders_open"])}</span></a>'
     val = mcap_value(x)
     big = (f'<p class="ir-v{"" if x.get("mcap") else " min"}">{t(val)}</p>' if val else
-           f'<p class="ir-v na">{t({"fa": "ارزش بازار: در حال تکمیل", "en": "Market value: being gathered"} if x.get("listed") else {"fa": "بیرون از بورس", "en": "Not listed"})}</p>')
+           "" if x.get("listed") else f'<p class="ir-v na">{t({"fa": "بیرون از بورس", "en": "Not listed"})}</p>')
     bar = f'<span class="ir-bar" aria-hidden="true"><i style="width:{max(share, 0.02) * 100:.1f}%"></i></span>' if share else ""
     tags = []
     if x.get("market"):
@@ -791,7 +788,7 @@ def map_section(branches, only=None):
                   + (" The map shows the 240 largest; every company is in the list below." if len(items) > 240 else "")}
     return (f'<p class="ir-map-hint">{t(hint)}</p><div class="ir-map" role="group"></div>'
             f'<script type="application/json" id="ir-map-data">{data}</script>'
-            f'<script src="iran-map.js?v=5" defer></script>')
+            f'<script src="iran-map.js?v=6" defer></script>')
 
 
 TOP_JS = r"""

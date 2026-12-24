@@ -25,31 +25,23 @@ UI = {
                     "en": "Every number carries its year and source. Where sources differ, both figures are shown."},
     "source": {"fa": "منبع", "en": "Source"},
     "map_title": {"fa": "نقشه‌ی استان‌های ایران", "en": "Map of Iran's provinces"},
-    "map_text": {"fa": "نقشه‌ی ۳۱ استان با لایه‌های اطلاعاتی در حال ساخت است. تا آن زمان، پراکندگی جمعیت را در گزارش زیر ببینید.",
-                 "en": "A map of the 31 provinces with data layers is being built. Until then, see how the population is spread in the report below."},
-    "map_layers": {"fa": "لایه‌های آینده", "en": "Layers to come"},
+    "map_text": {"fa": "پراکندگی جمعیت ایران در ۳۱ استان را در این گزارش ببینید.",
+                 "en": "See how Iran's population is spread across its 31 provinces in this report."},
     "map_link": {"fa": "نقشه‌ی جمعیت ایران", "en": "Iran's population map"},
-    "soon": {"fa": "به‌زودی", "en": "Coming soon"},
     "pillars_title": {"fa": "حوزه‌های شناخت ایران", "en": "Areas for understanding Iran"},
-    "pillars_lead": {"fa": "حوزه‌ها بر اساس موضوع کنار هم آمده‌اند؛ ترتیبشان فقط برای پیدا کردن راحت‌تر است، نه رتبه‌بندی. حوزه‌هایی که صفحه‌ی کامل دارند باز می‌شوند؛ بقیه فعلاً به گزارش مرتبط می‌روند.",
-                     "en": "Areas are grouped by subject; the order is only there to make them easy to find, not a ranking. Areas with a full page open directly; the others lead to a related report for now."},
+    "pillars_lead": {"fa": "حوزه‌ها بر اساس موضوع کنار هم آمده‌اند؛ ترتیبشان فقط برای پیدا کردن راحت‌تر است، نه رتبه‌بندی. هر حوزه به صفحه‌ی خودش یا به گزارش‌هایش باز می‌شود.",
+                     "en": "Areas are grouped by subject; the order is only there to make them easy to find, not a ranking. Each area opens its own page or its reports."},
     "enter": {"fa": "ورود به این حوزه", "en": "Open this area"},
     "related": {"fa": "گزارش مرتبط", "en": "Related report"},
     "photo": {"fa": "عکس", "en": "Photo"},
     "compare_title": {"fa": "ایران در مقایسه با جهان", "en": "Iran compared with the world"},
-    "compare_text": {"fa": "مقایسه‌ی شاخص‌های ایران با کشورهای منطقه و جهان با آماده شدن داده‌ها اضافه می‌شود. اولین نمونه: برق ایران در کنار ۱۵ همسایه.",
-                     "en": "Comparisons of Iran with its region and the world will be added as the data is prepared. A first example: Iran's electricity next to 15 neighbours."},
-    "compare_link": {"fa": "صد سال برق در ایران", "en": "A century of electricity in Iran"},
+    "compare_text": {"fa": "گزارش‌هایی که عددهای ایران را کنار کشورهای دیگر می‌گذارند.",
+                     "en": "Ditoman reports that set Iran's numbers next to those of other countries."},
     "updates_title": {"fa": "آخرین به‌روزرسانی‌ها", "en": "Latest updates"},
     "pillar": {"fa": "حوزه", "en": "Area"},
     "search_title": {"fa": "جست‌وجو در ایران نویگیتر", "en": "Search Iran Navigator"},
     "search_ph": {"fa": "نام شرکت، صنعت یا موضوع", "en": "Company, industry or topic"},
     "search_btn": {"fa": "جست‌وجو", "en": "Search"},
-    "search_filters": {"fa": "فیلترهای آینده", "en": "Filters to come"},
-    "f_province": {"fa": "استان", "en": "Province"},
-    "f_industry": {"fa": "صنعت", "en": "Industry"},
-    "f_infra": {"fa": "نوع زیرساخت", "en": "Type of infrastructure"},
-    "f_year": {"fa": "سال", "en": "Year"},
     "bank_title": {"fa": "بانک شرکت‌ها", "en": "Company database"},
     "bank_text": {"fa": "فهرست ۷۷۳ شرکت بورس و فرابورس، نقشه‌ی ارزش بازار و ۱۸۰ شرکت خصوصی بزرگ فعلاً به فارسی و انگلیسی در دسترس است.",
                   "en": "The list of 773 listed companies, the market value map and the 180 largest private companies are available in English and Persian for now."},
@@ -311,14 +303,12 @@ def glance():
 
 
 def map_band():
-    layers = "".join(f"<span>{t(x)}</span>" for x in NAV["map_layers"])
+    """The other eight languages; the Persian and English pages have the live map (iran_provinces.py, put in by nav_v2.py)."""
     return f'''<section class="ng-sec" id="map">
-      <h2>{t(UI["map_title"])} <span class="ng-pill">{t(UI["soon"])}</span></h2>
+      <h2>{t(UI["map_title"])}</h2>
       <div class="ng-band">
         <div class="ng-mapart" aria-hidden="true">{MAP_ART}</div>
         <div><p>{t(UI["map_text"])}</p>
-          <p class="ng-chips-k" style="margin-top:14px">{t(UI["map_layers"])}</p>
-          <div class="ng-chips">{layers}</div>
           <a class="ng-go" href="iran-population-map.html">{t(UI["map_link"])}</a></div>
       </div>
     </section>'''
@@ -327,7 +317,6 @@ def map_band():
 def card(p):
     g = group_of(p)
     main = target(p)
-    soon = "" if p.get("href") else f'<span class="ng-pill">{t(UI["soon"])}</span>'
     links = []
     if p.get("href"):
         links.append(f'<a class="ng-main" href="{e(p["href"])}">{t(UI["enter"])}</a>')
@@ -337,8 +326,7 @@ def card(p):
     credit = (f'<span>{t(ph["subject"])}</span><span class="ng-src">{t(UI["photo"])}</span><span translate="no">'
               + keep(f'<a href="{e(ph["url"])}" target="_blank" rel="noopener">{e(ph["author"])}</a>, {e(ph["licence"])}') + "</span>")
     return (f'<article class="ng-card" id="p{p["n"]:02d}" style="--g:{g["color"]}">'
-            f'<a class="ng-photo" href="{e(main)}" tabindex="-1" aria-hidden="true">{img(p)}'
-            f'{soon}</a>'
+            f'<a class="ng-photo" href="{e(main)}" tabindex="-1" aria-hidden="true">{img(p)}</a>'
             f'<div class="ng-body"><h3>{icon(p["n"])}<a href="{e(main)}">{t(p["name"])}</a></h3><p>{t(p["desc"])}</p>'
             f'<div class="ng-links">{"".join(links)}</div><small class="ng-credit">{credit}</small></div></article>')
 
@@ -356,10 +344,12 @@ def pillars():
 
 
 def compare():
+    # published reports only (manager, 24 Dec 2026: no box without content); the list is "compare" in navigator.json
+    links = "".join(f'<a href="{e(r["href"])}">{t(r["name"])}</a>' for r in NAV["compare"])
     return f'''<section class="ng-sec" id="compare">
-      <h2>{t(UI["compare_title"])} <span class="ng-pill">{t(UI["soon"])}</span></h2>
+      <h2>{t(UI["compare_title"])}</h2>
       <div class="ng-band" style="grid-template-columns:1fr"><div><p>{t(UI["compare_text"])}</p>
-        <a class="ng-go" href="iran-electricity-century.html">{t(UI["compare_link"])}</a></div></div>
+        <div class="ng-links" style="margin-top:14px">{links}</div></div></div>
     </section>'''
 
 
@@ -376,15 +366,12 @@ def updates():
 
 
 def search():
-    chips = "".join(f"<span>{t(UI[k])}</span>" for k in ("f_province", "f_industry", "f_infra", "f_year"))
     return f'''<section class="ng-sec" id="search">
       <h2>{t(UI["search_title"])}</h2>
       <form class="ng-search" method="get" action="" role="search">
         <input type="search" name="q" data-fa="{e(UI["search_ph"]["fa"])}" data-en="{e(UI["search_ph"]["en"])}" placeholder="{e(UI["search_ph"]["fa"])}" aria-label="{e(UI["search_btn"]["en"])}" />
         <button type="submit">{t(UI["search_btn"])}</button>
       </form>
-      <p class="ng-chips-k" style="margin-top:18px">{t(UI["search_filters"])} <span class="ng-pill">{t(UI["soon"])}</span></p>
-      <div class="ng-chips">{chips}</div>
     </section>'''
 
 

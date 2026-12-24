@@ -51,6 +51,7 @@ def link(href, en_page, names):
 
 
 # ---------- the five columns of the full menu and the footer (manager, 17 Dec 2026; locked until 31 Mar 2027) ----------
+# Membership (account.html) is out of the menu until it works (manager, 24 Dec 2026); its address stays.
 # (href, fa, en, icon). The organisation pages and the channels stay apart from the five columns.
 COLS5 = [
     (("خبر و تحلیل", "News & analysis"), [
@@ -70,8 +71,7 @@ COLS5 = [
            if F.GUIDES_PUBLIC else [])),
     (("یادگیری", "Learning"), [
         ("learn.html", "آموزش", "Learn", "learn"), ("books.html", "کتابخانه", "Library", "books"),
-        ("learn-earn.html", "یاد بگیر و توکن بگیر", "Learn and earn", "tmn"), ("tmn.html", "توکن TMN", "TMN token", "tmn"),
-        ("account.html", "عضویت", "Membership", "learn")]),
+        ("learn-earn.html", "یاد بگیر و توکن بگیر", "Learn and earn", "tmn"), ("tmn.html", "توکن TMN", "TMN token", "tmn")]),
     (("زندگی و فرهنگ", "Life & culture"), [
         ("automotive.html", "خودرو", "Cars", "auto"), ("housing.html", "معماری، ساختمان و مسکن", "Architecture, building & housing", "housing"),
         ("health.html", "سلامت و پزشکی", "Health & medicine", "health"), ("culture.html", "هنر، فرهنگ و میراث", "Arts, culture & heritage", "arts")]),
@@ -348,7 +348,7 @@ def foot_restore(s):
     return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: old, s, count=1, flags=re.S)
 
 
-# ---------- Market prices page (prices.html, prices.en.html): eight category tiles, comparison first, purchase-date tool ----------
+# ---------- Market prices page (prices.html, prices.en.html): six category tiles, comparison first, purchase-date tool ----------
 # Only the Persian and English pages change; prices.ar/de/... are built from the untouched page, so every change here is
 # reversible: restore() puts the page back exactly as it was (price_summary.py and other writers keep working on it).
 PRICES = {"prices.html", "prices.en.html"}
@@ -356,28 +356,22 @@ ICON = {
  "gold": '<circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.6 10.1c0-1 1-1.7 2.4-1.7s2.4.6 2.4 1.6c0 2.4-4.8 1.4-4.8 3.8 0 1 1 1.6 2.4 1.6s2.4-.7 2.4-1.7"/>',
  "food": '<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5M9 13v4M15 13v4M12 13v4"/>',
  "crypto": '<path d="M8 6h5.5a2.5 2.5 0 010 5H8zM8 11h6.5a2.5 2.5 0 010 5H8zM8 6v10M10 4v2M13 4v2M10 16v2M13 16v2"/>',
- "mobile": '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
  "car": '<path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v2M17 19v2"/>',
- "appliance": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14"/><circle cx="12" cy="14" r="4"/>',
  "home": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
  "calc": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M15 12h1M8 16h1M12 16h0M15 16h1"/>',
 }
-TILES = [  # key, fa, en, href or None, colour
+TILES = [  # key, fa, en, href, colour (only categories that have prices behind them: manager, 24 Dec 2026)
  ("gold", "طلا و ارز", "Gold & currency", "#live", "#B8860B"),
  ("food", "مواد غذایی", "Food", "#food", "#8A5A2B"),
  ("crypto", "رمزارز", "Crypto", "#live", "#D9730D"),
- ("mobile", "موبایل و دیجیتال", "Mobile & digital", None, "#192B78"),
  ("car", "خودرو", "Cars", "automotive.html", "#C8102E"),
- ("appliance", "لوازم خانگی", "Home appliances", None, "#1b7a34"),
  ("home", "مسکن و زمین", "Housing & land", "housing.html", "#3E7CB1"),
  ("calc", "ماشین‌حساب‌ها", "Calculators", "#when", "#090909"),
 ]
 def tile(k, fa, en, href, col):
     svg = f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
     head = f'<span class="pr-ic">{svg}</span><b><span lang="fa">{fa}</span><span lang="en">{en}</span></b>'
-    if href:
-        return f'<a class="pr-tile" href="{href}">{head}<span class="pr-v" id="tv-{k}"></span></a>'
-    return f'<div class="pr-tile soon">{head}<span class="pr-soon"><span lang="fa">به‌زودی</span><span lang="en">Coming soon</span></span></div>'
+    return f'<a class="pr-tile" href="{href}">{head}<span class="pr-v" id="tv-{k}"></span></a>'
 tiles = "".join(tile(*t) for t in TILES)
 
 TILES_HTML = f'''
@@ -495,16 +489,13 @@ NOTICE = '''
 
 PRICES_CSS = """
     /* price categories, purchase-date tool, food and notice (navigation v2, 11 Dec 2026) */
-    .pr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .pr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     .pr-tile{display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px;background:#fff;border:1px solid #E2D5C5;border-radius:12px;color:#090909!important;text-decoration:none}
     a.pr-tile:hover,a.pr-tile:focus-visible{border-color:#090909}
     .pr-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#090909;color:#FFD000;margin-bottom:4px}
-    .pr-tile.soon .pr-ic{background:#F5EBE1;color:#5C5248}
     .pr-ic svg{width:28px;height:28px}
     .pr-tile b{font-size:1.02rem;font-weight:900;line-height:1.4}
     .pr-v{font-size:.82rem;font-weight:700;color:#3d3832;line-height:1.6}
-    .pr-soon{align-self:flex-start;font-size:.75rem;background:#F5EBE1;border-radius:999px;padding:1px 10px;color:#5C5248}
-    .pr-tile.soon b{color:#3d3832}
     @media (max-width:820px){.pr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .pw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
     .pw-form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}
