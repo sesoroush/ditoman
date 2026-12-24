@@ -25,6 +25,7 @@ html[data-lang="en"] .ft-in input { text-align: left; }
 body:not(#_) .ft .ft-in :is(input, select), body:not(#_) .ft .ft-in :is(input, select):focus, body:not(#_) .ft .ft-in :is(input, select):focus-visible { border: 0 !important; border-radius: 0 !important; outline: 0 !important; box-shadow: none !important; }
 .ft-in em { flex: none; display: flex; align-items: center; padding: 0 12px; background: #FBF6EF; border-inline-start: 1px solid #e2d5c5; color: #5c5248; font-style: normal; font-size: .82rem; white-space: nowrap; }
 .ft-h { display: block; font-size: .8rem; color: #5c5248; margin-top: 5px; line-height: 1.75; }
+.ft-h bdi { white-space: nowrap; }   /* a sample date stays in one piece */
 .ft-day { margin: -8px 0 14px; }
 .ft-day:empty { display: none; }
 .ft-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
@@ -119,13 +120,18 @@ html[data-lang="en"] .ft-sec { font-family: "Marcellus", Georgia, serif; font-we
   .ft-form { padding: 16px 14px 4px; }
   .ft-res { padding: 18px 16px; }
   .ft-in em { padding: 0 9px; font-size: .78rem; }
-  .ft-row .ft-in input { padding: 10px 8px; font-size: .95rem; }
+  .ft-row .ft-in input { padding: 10px 8px; }
   html[data-lang="en"] .ft-w { grid-template-columns: minmax(0, 1fr); }   /* long amounts would be cut off beside the word "tomans" */
   .ft-tb { font-size: .8rem; }   /* the whole table on a phone screen, without scrolling sideways */
   .ft-tb th, .ft-tb td { padding: 9px 6px; }
   .ft-tb th { white-space: normal; vertical-align: bottom; line-height: 1.6; }
 }
 @media (max-width: 380px) { .ft-2, .ft-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 350px) {   /* the smallest phones: the date goes under the amount */
+  .ft-row { grid-template-columns: minmax(0, 1fr) 40px; margin-bottom: 14px; }
+  .ft-row > :first-child { grid-column: 1 / -1; }
+  .ft-rowh { display: flex; gap: 14px; }
+}
 @media print { .ft-res { background: #fff; color: #000; border: 1px solid #000; } .ft-res *, .ft-big { color: #000 !important; } }
 
 .ft [hidden] { display: none !important; }
