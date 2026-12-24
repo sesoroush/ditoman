@@ -190,6 +190,9 @@ def plan():
 def write(entries):
     cfg = (ROOT / "_config.yml").read_text(encoding="utf-8")
     cfg = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", cfg, flags=re.S)
+    # Jekyll leaves out every path that starts with the text of an entry: without the "/" at its end, "social/x" would
+    # also take social/x-2 off the site (assets/books took assets/books-template with it, 24 Dec 2026)
+    entries = [e + "/" if (ROOT / e).is_dir() else e for e in entries]
     block = START + "\n" + "".join(f'  - "{e}"\n' for e in entries) + END + "\n"
     m = re.search(r"^exclude:\n", cfg, re.M)
     if not m:
