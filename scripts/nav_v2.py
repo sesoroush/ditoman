@@ -57,7 +57,7 @@ COLS5 = [
         ("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & markets", "markets"),
         ("technology.html", "علم و فناوری", "Science & technology", "technology"), ("lights-on.html", "چراغ روشن", "Lights On", "lights"),
         ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper"), ("press.html", "مرور مطبوعات ایران", "Iran press review", "press"),
-        ("world.html", "خلاصه‌ی رسانه‌های جهان", "World media digest", "press"), ("shorts.html", "خبرهای کوتاه", "News in brief", "posts")]),
+        ("world.html", "خلاصه‌ی رسانه‌های جهان", "World media digest", "press")]),
     (("بازار", "Markets"), [
         ("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets"),
         ("calendar.html", "تقویم بازار", "Market calendar", "calendar")]),
