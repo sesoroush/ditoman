@@ -18,6 +18,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "report"
 from jalali import g2j  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+sys.path.append(str(ROOT / "scripts"))
+import media_slim  # noqa: E402
 FONTS = ROOT / "scripts" / "report" / "fonts"
 LOGO = ROOT / "tmn-logo-512.png"
 BG = ROOT / "press" / "bg.png"
@@ -147,7 +149,8 @@ def render_legacy(d, out_png, en_only=False, kind="iran"):
         pg.screenshot(path=str(out_png), full_page=False); b.close()
     tmp.unlink()
     from PIL import Image
-    Image.open(out_png).convert("RGB").save(out_png.with_suffix(".webp"), "WEBP", quality=88, method=6)
+    im = Image.open(out_png).convert("RGB")
+    im.save(out_png.with_suffix(".webp"), "WEBP", quality=88, method=6); media_slim.fit(out_png.with_suffix(".webp"), im)
 
 
 # ---- Layout v2 (9 Dec 2026): the new template, the same for Iran press and world media ----
@@ -212,7 +215,8 @@ h1{{font-weight:{900 if rtl else 800};font-size:{88 if rtl else 80}px;line-heigh
         pg.screenshot(path=str(out_png), full_page=False); b.close()
     tmp.unlink()
     from PIL import Image
-    Image.open(out_png).convert("RGB").save(out_png.with_suffix(".webp"), "WEBP", quality=88, method=6)
+    im = Image.open(out_png).convert("RGB")
+    im.save(out_png.with_suffix(".webp"), "WEBP", quality=88, method=6); media_slim.fit(out_png.with_suffix(".webp"), im)
 
 
 def main(path):

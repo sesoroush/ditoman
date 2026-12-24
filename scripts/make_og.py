@@ -17,6 +17,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import media_slim  # noqa: E402
 URL = "http://localhost:8766/"
 
 
@@ -52,7 +53,8 @@ html,body{{margin:0;width:1200px;height:630px;background:#000;overflow:hidden}}
 
 
 def save(png, out):
-    Image.open(png).convert("RGB").save(ROOT / out, "JPEG", quality=88, optimize=True, progressive=True)
+    im = Image.open(png).convert("RGB")
+    im.save(ROOT / out, "JPEG", quality=88, optimize=True, progressive=True); media_slim.fit(ROOT / out, im)
 
 
 def main():

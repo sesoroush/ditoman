@@ -8,11 +8,13 @@ Reads <slug>.html (the #fa-content block, h1, subtitle, badge, hero image, ld+js
 Optional extras: scripts/pdf_extras/<slug>.html, first line  <!-- before: some opening words of a paragraph -->
 puts the rest of the file right before the first <p> that starts with those words (used for charts).
 share.js shows the download button only for slugs listed in pdf/index.json, which this script rewrites from the PDFs in pdf/. Needs Playwright with Chromium and pypdf.
+The pictures inside are then compressed (media_slim.py: pikepdf, pymupdf, numpy); above 3 MB it warns.
 """
 import base64, io, json, pathlib, re, sys, tempfile
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
+import media_slim
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "pdf"
@@ -169,6 +171,7 @@ def build(slug, play):
     OUT.mkdir(exist_ok=True)
     dest = OUT / f"{slug}.pdf"; w.write(str(dest))
     print(f"{slug}: {len(w.pages)} pages, {dest.stat().st_size // 1024} KB")
+    media_slim.slim_new_pdf(dest)
     return dest
 
 

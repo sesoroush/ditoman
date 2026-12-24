@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_iran import page, t, e, fa_digits  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import media_slim  # noqa: E402
 DATA = json.loads((ROOT / "data" / "iran" / "unesco.json").read_text(encoding="utf-8"))
 SRC = ROOT / "assets" / "brand-src" / "unesco"
 OUT = ROOT / "iran" / "tourism" / "unesco"
@@ -64,7 +65,8 @@ def photos(site):
         im.thumbnail((1400, 1400))
         OUT.mkdir(parents=True, exist_ok=True)
         dest = OUT / f"{site['id']}-{n}.webp"
-        watermark(im).save(dest, "WEBP", quality=80, method=6)
+        im = watermark(im)
+        im.save(dest, "WEBP", quality=80, method=6); media_slim.fit(dest, im)
         author = re.sub(r"\s+", " ", author).strip()[:60] or "Wikimedia Commons"
         out.append((f"iran/tourism/unesco/{dest.name}", f"{author} · {lic or 'see source'}", url))
     return out

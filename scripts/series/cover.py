@@ -5,6 +5,8 @@ Look: deep navy, gold Persian words, English as large as the Persian (Soroush's 
 import sys, pathlib, asyncio
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "scripts"))
+import media_slim  # noqa: E402
 slug, fa, en, ghost = sys.argv[1], sys.argv[2].split("|"), sys.argv[3], sys.argv[4]
 FONT = (ROOT / "fonts/iranyekanx/IRANYekanXFaNum-Black.woff2").as_uri()
 FONTB = (ROOT / "fonts/iranyekanx/IRANYekanXFaNum-Bold.woff2").as_uri()
@@ -37,9 +39,9 @@ async def main():
     badge = Image.open(ROOT / "social/laser-grid-vegetation-iran/tg.png").convert("RGB").crop((38, 943, 138, 1038))
     sq = Image.open(out / "_sq.png").convert("RGB"); sq.paste(badge, (38, 943)); sq.save(out / "tg.png")
     for n, z in (("post.webp", 1080), ("card.webp", 900), ("thumb.webp", 240), ("en.webp", 1080), ("en-card.webp", 900), ("en-thumb.webp", 240)):
-        sq.resize((z, z), Image.LANCZOS).save(out / n, quality=88)
+        x = sq.resize((z, z), Image.LANCZOS); x.save(out / n, quality=88); media_slim.fit(out / n, x)
     wd = Image.open(out / "_wide.png").convert("RGB")
-    for w in (1600, 800, 400): wd.resize((w, w * 9 // 16), Image.LANCZOS).save(ed / f"16x9-{w}.webp", quality=88)
+    for w in (1600, 800, 400): x = wd.resize((w, w * 9 // 16), Image.LANCZOS); x.save(ed / f"16x9-{w}.webp", quality=88); media_slim.fit(ed / f"16x9-{w}.webp", x)
     wd.resize((1200, 675), Image.LANCZOS).crop((0, 22, 1200, 652)).save(ed / "og.jpg", quality=88)
     Image.open(out / "_tall.png").convert("RGB").save(ed / "pdf-cover.jpg", quality=92)
     for n in ("_sq.png", "_wide.png", "_tall.png"): (out / n).unlink()

@@ -17,6 +17,8 @@ import html, json, pathlib, sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+sys.path.append(str(ROOT / "scripts"))
+import media_slim  # noqa: E402
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 F = (ROOT / "fonts" / "iranyekanx").as_uri()
 PF = (ROOT / "scripts" / "report" / "fonts").as_uri()
@@ -173,7 +175,7 @@ def make(slug, out=None, english=None):
     tmp.unlink()
     im = Image.open(out / "post.png").convert("RGB")
     im.save(out / "post.png", optimize=True)
-    im.save(out / "post.webp", "WEBP", quality=90, method=6)
+    im.save(out / "post.webp", "WEBP", quality=90, method=6); media_slim.fit(out / "post.webp", im)
     im.resize((1200, 675), Image.LANCZOS).save(out / "card.webp", "WEBP", quality=82, method=6)
     im.crop((60, 150, 700, 790)).resize((240, 240), Image.LANCZOS).save(out / "thumb.webp", "WEBP", quality=78, method=6)
     print(f"cover v2 {slug}: hook ends {ok[0]}, footer starts {ok[1]}")
