@@ -61,6 +61,10 @@
 - بازگشت: revert همین کامیت و اجرای «Search upkeep»؛ عنوان‌های صفحه‌های مقاله که در HTML نشسته‌اند با revert کامیت ربات برمی‌گردند.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)؛ آوردن روی main تازه با دستور مدیر، ۲۴ دسامبر ۲۰۲۶ · شاخه: `claude/seo-phases-2-4-main` (تغییر `claude/seo-fix-2026-12-23` به‌علاوه‌ی اصلاح‌های بازبینی ۲۴ دسامبر)
 
+### 2026-12-24 · Economy & technology · Iran–China contracts and the AI talks
+- گزارش دوزبانه `iran-china-contracts-ai-2026`: خبر گفت‌وگوی شانگهای، جدول زمانی ۲۰۱۶ تا ۲۰۲۶، کارنامه هشت پروژه، تجارت، فرصت‌ها و پرسش‌های پرتکرار. نمودار دوزبانه، دو عکس ویکی‌مدیا کامنز (King of Hearts و Masih mahmudi، CC BY-SA 4.0)، PDF و کارت فهرست. بدون داوری سیاسی. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-24 · Economy & society · Gender parity 2026: the top ten and Iran
 - گزارش دوزبانه `gender-gap-2026-top-10-iran`: ده کشور نخست گزارش شکاف جنسیتی ۲۰۲۶، مقایسه با ۲۰۰۶، ۲۰۱۰، ۲۰۱۵، ۲۰۲۰ و ۲۰۲۵، بالاترین و پایین‌ترین، ایران و همسایه‌ها، بازار کار جوانان و شش قدم کاربردی. نمودار دوزبانه، عکس‌های ویکی‌مدیا کامنز (Steven Lek، CC BY-SA 4.0؛ tjabeljan، CC BY 2.0)، PDF و کارت فهرست. زیرشاخص سیاسی فقط به صورت عدد و بدون تفسیر آمده است. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
