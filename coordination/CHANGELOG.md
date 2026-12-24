@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-24 · Economy & society · Gender parity 2026: the top ten and Iran
+- گزارش دوزبانه `gender-gap-2026-top-10-iran`: ده کشور نخست گزارش شکاف جنسیتی ۲۰۲۶، مقایسه با ۲۰۰۶، ۲۰۱۰، ۲۰۱۵، ۲۰۲۰ و ۲۰۲۵، بالاترین و پایین‌ترین، ایران و همسایه‌ها، بازار کار جوانان و شش قدم کاربردی. نمودار دوزبانه، عکس‌های ویکی‌مدیا کامنز (Steven Lek، CC BY-SA 4.0؛ tjabeljan، CC BY 2.0)، PDF و کارت فهرست. زیرشاخص سیاسی فقط به صورت عدد و بدون تفسیر آمده است. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-24 · Economy & Markets · The economics of "I do" (age at first marriage, Iran and the world)
 - گزارش دوزبانه و راستی‌آزمایی سن ازدواج در ایران (۱۲ بخش، چهار دهه، مقایسه سیزده کشور، باروری، امید به زندگی، کار، تحصیل، مهاجرت، پیشنهادها)، با نمودار، دو عکس ویکی‌مدیا کامنز (مصطفی معراجی، CC BY-SA 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only (article, photos, chart, PDF, listings, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
