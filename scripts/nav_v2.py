@@ -21,7 +21,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
-import seo_titles  # noqa: E402
 
 OTHER = re.compile(r"\.(ar|de|es|fr|pt|ru|tr|zh)\.html$")
 SKIP = {"404.html"}
@@ -57,7 +56,7 @@ COLS5 = [
         ("posts.html", "تازه‌ها", "Latest", "posts"), ("markets.html", "اقتصاد و بازار", "Economy & markets", "markets"),
         ("technology.html", "علم و فناوری", "Science & technology", "technology"), ("lights-on.html", "چراغ روشن", "Lights On", "lights"),
         ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper"), ("press.html", "مرور مطبوعات ایران", "Iran press review", "press"),
-        ("world.html", "خلاصه‌ی رسانه‌های جهان", "World media digest", "press")]),
+        ("world.html", "خلاصه‌ی رسانه‌های جهان", "World media digest", "press"), ("shorts.html", "خبرهای کوتاه", "News in brief", "posts")]),
     (("بازار", "Markets"), [
         ("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets"),
         ("calendar.html", "تقویم بازار", "Market calendar", "calendar")]),
@@ -153,7 +152,7 @@ def unpack(b):
 def restore(s):
     """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
     every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
-    s = seo_titles.plain(fa_only.restore(s))   # first: the English half of a Persian page back in its place, and its own title
+    s = fa_only.restore(s)   # first: the English half of a Persian page back in its place
     s = map_restore(desc_restore(h1_restore(foot_restore(prices_restore(s)))))
     m = STASH.search(s)
     if not m or 'class="hd2"' not in s:
