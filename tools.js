@@ -421,10 +421,10 @@
   var OPTS = {
     unit: UNITS.map(function (u) { return [u[0], u[1], u[2]]; }),
     carat: [["18", "۱۸ عیار (۷۵۰)", "18k (750)"], ["24", "۲۴ عیار (شمش)", "24k (bullion)"], ["22", "۲۲ عیار", "22k"], ["21.6", "۲۱٫۶ عیار (۹۰۰)", "21.6k (900)"], ["21", "۲۱ عیار", "21k"], ["14", "۱۴ عیار", "14k"]],
-    coin: [["emami", "سکه‌ی امامی (طرح جدید)", "Emami coin (new design)"], ["bahar", "سکه‌ی بهار آزادی (طرح قدیم)", "Bahar Azadi coin (old design)"], ["half", "نیم‌سکه", "Half coin"], ["quarter", "ربع‌سکه", "Quarter coin"]],
+    coin: [["emami", "سکه‌ی امامی (طرح جدید)", "Emami coin (new design)"], ["bahar", "سکه‌ی بهار آزادی (طرح قدیم)", "Bahar Azadi (old design)"], ["half", "نیم‌سکه", "Half coin"], ["quarter", "ربع‌سکه", "Quarter coin"]],
     rcur: [["USD", "دلار آمریکا", "US dollar"], ["EUR", "یورو", "Euro"], ["GBP", "پوند انگلیس", "British pound"], ["AED", "درهم امارات", "UAE dirham"], ["TRY", "لیر ترکیه", "Turkish lira"], ["CHF", "فرانک سوئیس", "Swiss franc"]],
-    weight: [["g", "گرم", "Gram"], ["mesghal", "مثقال", "Mesghal (4.6083 g)"], ["oz", "اونس (تروا)", "Troy ounce"], ["sut", "سوت (میلی‌گرم)", "Sut (milligram)"], ["nokhod", "نخود", "Nokhod (1/24 mesghal)"], ["tola", "توله", "Tola"], ["kg", "کیلوگرم", "Kilogram"]],
-    shift: [["0", "نوبت‌کاری ندارم", "No shift work"], ["10", "صبح و عصر (۱۰٪)", "Morning and evening (10%)"], ["15", "صبح، عصر و شب (۱۵٪)", "Morning, evening and night (15%)"], ["22.5", "صبح و شب، یا عصر و شب (۲۲٫۵٪)", "Morning and night, or evening and night (22.5%)"]],
+    weight: [["g", "گرم", "Gram"], ["mesghal", "مثقال", "Mesghal"], ["oz", "اونس (تروا)", "Troy ounce"], ["sut", "سوت (میلی‌گرم)", "Sut (mg)"], ["nokhod", "نخود", "Nokhod"], ["tola", "توله", "Tola"], ["kg", "کیلوگرم", "Kilogram"]],
+    shift: [["0", "نوبت‌کاری ندارم", "No shift work"], ["10", "صبح و عصر (۱۰٪)", "Morning and evening (10%)"], ["15", "صبح، عصر و شب (۱۵٪)", "Three shifts, with nights (15%)"], ["22.5", "صبح و شب، یا عصر و شب (۲۲٫۵٪)", "Two shifts, one at night (22.5%)"]],
     cur: [["USD", "دلار آمریکا", "US dollar"], ["CNY", "یوان چین", "Chinese yuan"], ["EUR", "یورو", "Euro"], ["AED", "درهم امارات", "UAE dirham"], ["TRY", "لیر ترکیه", "Turkish lira"]]
   };
   function fill(el) {

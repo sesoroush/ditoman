@@ -29,8 +29,8 @@ def en(n, d=0):
 
 
 def tools(K):
-    t, num, sel, seg, row2, row3, result, tool, STAMP, TOMAN, PCT, RATE_HINT = (
-        K.t, K.num, K.sel, K.seg, K.row2, K.row3, K.result, K.tool, K.STAMP, K.TOMAN, K.PCT, K.RATE_HINT)
+    t, num, sel, seg, row2, row2w, row3, result, tool, STAMP, TOMAN, PCT, RATE_HINT = (
+        K.t, K.num, K.sel, K.seg, K.row2, K.row2w, K.row3, K.result, K.tool, K.STAMP, K.TOMAN, K.PCT, K.RATE_HINT)
 
     def day(key, label, hint=None):
         h = '<small class="ft-h">' + t(*hint) + "</small>" if hint else ""
@@ -57,7 +57,7 @@ def tools(K):
                 + blank("at", ("پولِ کدام زمان؟", "Money of which time?"))
                 + blank("to", ("ارزش آن در", "Its value in"), ("آخرین عدد مرکز آمار: " + LAST[0], "Latest figure from the Statistical Centre: " + LAST[1])))
         rows = [("times", "قیمت‌ها چند برابر شده", "Prices multiplied by"), ("growth", "رشد قیمت‌ها", "Rise in prices"), ("yearly", "تورم میانگین سالانه", "Average inflation a year"),
-                ("left", "همان پول، اگر نقد مانده باشد، امروز این‌قدر می‌خرد", "Kept in cash, the money now buys"), ("lost", "قدرت خرید از‌دست‌رفته", "Buying power lost")]
+                ("left", "اگر نقد مانده باشد، قدرت خریدش به پول زمان اول", "If kept in cash, its buying power in first-date money"), ("lost", "قدرت خرید از‌دست‌رفته", "Buying power lost")]
         head = [("سال", "Year"), ("شاخص (میانگین ۱۴۰۰ = ۱۰۰)", "Index (1400 = 100)"), ("تورم سالانه", "Inflation"), ("یک میلیون تومان آن سال، در " + LAST[0], "1m tomans of that year, in " + LAST[1])]
         table = [[(y.translate(FA), f"{y} ({int(y) + 621}/{str(int(y) + 622)[2:]})"), (fa(CPI["y"][y], 1), en(CPI["y"][y], 1)), (fa(CPI["rate"][y], 1) + "٪", en(CPI["rate"][y], 1) + "%"),
                   (fa(round(LAST_I / CPI["y"][y] * 1e6, -4)), en(round(LAST_I / CPI["y"][y] * 1e6, -4)))] for y in sorted(CPI["y"], reverse=True)]
@@ -68,7 +68,7 @@ def tools(K):
 
     # ---------- pay slip ----------
     def app_pay():
-        form = (row2(num("base", ("مزد پایه برای ۳۰ روز", "Base wage for 30 days"), "16,625,550", TOMAN, ("حداقل مزد ۱۴۰۵", "The 1405 minimum")),
+        form = (row2w(num("base", ("مزد پایه برای ۳۰ روز", "Base wage for 30 days"), "16,625,550", TOMAN, ("حداقل مزد ۱۴۰۵", "The 1405 minimum")),
                      num("seniority", ("پایه‌ی سنوات ماهانه", "Seniority pay a month"), "500,000", TOMAN, ("زیر یک سال سابقه: صفر", "Under a year of service: zero")))
                 + row2(num("days", ("روزهای کارکرد", "Days worked"), "30", ("روز", "days")), num("children", ("تعداد فرزند", "Children"), "0"))
                 + seg("married", "pay-married", [("no", "مجرد", "Single"), ("yes", "متأهل", "Married")], "no")
@@ -96,8 +96,8 @@ def tools(K):
                   '<button type="button" class="ft-del" data-del aria-label="حذف | Remove">×</button></div>')
         form = ('<div class="ft-rowh"><span>' + t("مبلغ چک (تومان)", "Amount (tomans)") + "</span><span>" + t("تاریخ سررسید", "Due date") + "</span><span></span></div>"
                 + '<div class="ft-rowsin" data-rows>' + in_row.format(a="100,000,000", d=30) + in_row.format(a="200,000,000", d=90) + in_row.format(a="150,000,000", d=120) + "</div>"
-                + '<button type="button" class="ft-btn" data-add>+ ' + t("چک دیگر", "Another cheque") + "</button>"
-                + hint("تاریخ را مثل ۱۴۰۵/۱۱/۱۵ بنویسید؛ تاریخ میلادی مثل 2027-02-04 هم پذیرفته می‌شود.", "Write the date like 1405/11/15; a Gregorian date like 2027-02-04 works too.")
+                + '<button type="button" class="ft-btn" data-add>' + t("+ چک دیگر", "+ Another cheque") + "</button>"
+                + hint("تاریخ را مثل ۱۴۰۵/۱۱/۱۵ بنویسید؛ تاریخ میلادی مثل <bdi dir=\"ltr\">2027-02-04</bdi> هم پذیرفته می‌شود.", "Write the date like 1405/11/15; a Gregorian date like 2027-02-04 works too.")
                 + row2(day("base", ("مبنای محاسبه", "Count from"), ("معمولاً امروز یا روز معامله", "Usually today, or the day of the deal")),
                        num("monthly", ("بازده ماهانه‌ی پول نقد (اختیاری)", "Monthly return on cash (optional)"), "", PCT, ("برای دیدن ارزش امروز چک‌ها", "To see what the cheques are worth today"))))
         rows = [("total", "جمع چک‌ها", "Total of the cheques"), ("days", "فاصله تا راس", "Days to the average date"), ("firstLast", "فاصله‌ی اولین تا آخرین چک", "First cheque to last"),
@@ -106,8 +106,8 @@ def tools(K):
 
     # ---------- instalment purchase ----------
     def app_inst():
-        form = (row2(num("cash", ("قیمت نقدی", "Cash price"), "80,000,000", TOMAN), num("down", ("پیش‌پرداخت", "Down payment"), "20,000,000", TOMAN))
-                + row2(num("pay", ("مبلغ هر قسط", "Each instalment"), "7,000,000", TOMAN), num("n", ("تعداد قسط", "Number of instalments"), "12", ("ماه", "months")))
+        form = (row2w(num("cash", ("قیمت نقدی", "Cash price"), "80,000,000", TOMAN), num("down", ("پیش‌پرداخت", "Down payment"), "20,000,000", TOMAN))
+                + row2w(num("pay", ("مبلغ هر قسط", "Each instalment"), "7,000,000", TOMAN), num("n", ("تعداد قسط", "Number of instalments"), "12", ("ماه", "months")))
                 + hint("قسط‌ها ماهانه و قسط اول یک ماه پس از خرید است.", "Instalments are monthly and the first falls a month after the purchase."))
         rows = [("total", "جمع پرداخت شما", "You pay in total"), ("extra", "بیشتر از قیمت نقدی", "Above the cash price"), ("extraPct", "همان، به درصد", "The same, in per cent"),
                 ("monthly", "نرخ واقعی ماهانه", "Real monthly rate"), ("nominal", "نرخ سالانه‌ی ساده (۱۲ × ماهانه)", "Simple yearly rate (12 × monthly)"),
@@ -128,7 +128,7 @@ def tools(K):
     # ---------- savings goal ----------
     def app_goal():
         form = (num("price", ("قیمت امروز چیزی که می‌خواهید", "Today's price of what you want"), "1,000,000,000", TOMAN)
-                + row2(num("have", ("پس‌انداز فعلی", "Saved so far"), "300,000,000", TOMAN), num("monthly", ("پس‌انداز هر ماه", "Saved each month"), "25,000,000", TOMAN))
+                + row2w(num("have", ("پس‌انداز فعلی", "Saved so far"), "300,000,000", TOMAN), num("monthly", ("پس‌انداز هر ماه", "Saved each month"), "25,000,000", TOMAN))
                 + row3(num("priceUp", ("رشد سالانه‌ی قیمت", "Price rises a year"), "35", PCT), num("earn", ("بازده سالانه‌ی پس‌انداز", "Return on savings a year"), "25", PCT),
                        num("saveUp", ("رشد سالانه‌ی پس‌انداز ماهانه", "Monthly saving rises a year"), "30", PCT))
                 + num("want", ("می‌خواهید در چند ماه برسید؟", "In how many months do you want it?"), "24", ("ماه", "months")))
@@ -148,7 +148,7 @@ def tools(K):
     # ---------- treasury bills ----------
     def app_ytm():
         form = (row2(num("price", ("قیمت امروز هر ورقه", "Price today"), "80,000", TOMAN), num("face", ("ارزش اسمی", "Face value"), "100,000", TOMAN))
-                + row2(day("mat", ("تاریخ سررسید", "Maturity date"), ("مثل ۱۴۰۶/۰۸/۱۵ یا 2027-11-06", "Like 1406/08/15 or 2027-11-06")), num("fee", ("کارمزد خرید", "Buying fee"), "0", PCT, ("از کارگزاری بپرسید.", "Ask your broker.")))
+                + row2(day("mat", ("تاریخ سررسید", "Maturity date"), ("مثل ۱۴۰۶/۰۸/۱۵ یا <bdi dir=\"ltr\">2027-11-06</bdi>", "Like 1406/08/15 or 2027-11-06")), num("fee", ("کارمزد خرید", "Buying fee"), "0", PCT, ("از کارگزاری بپرسید.", "Ask your broker.")))
                 + num("sum", ("مبلغ سرمایه‌گذاری", "Amount to invest"), "100,000,000", TOMAN))
         rows = [("simple", "بازده ساده‌ی سالانه", "Simple yearly return"), ("total", "بازده تا سررسید", "Return to maturity"), ("days", "روز تا سررسید", "Days to maturity"),
                 ("qty", "تعداد ورقه با این مبلغ", "Bills this buys"), ("spent", "پول پرداختی", "You pay"), ("gain", "سود در سررسید", "Profit at maturity")]
@@ -158,7 +158,7 @@ def tools(K):
     def app_remit():
         def offer(k, title):
             return ('<h3 class="ft-of">' + t(*title) + "</h3>" + num("rate" + k, ("نرخ هر واحد ارز", "Rate per unit"), "", TOMAN)
-                    + row2(num("fix" + k, ("کارمزد ثابت", "Fixed fee"), "0" if k == "A" else "15", ("ارز", "currency")), num("pct" + k, ("کارمزد درصدی", "Percentage fee"), "0", PCT)))
+                    + row2(num("fix" + k, ("کارمزد ثابت", "Fixed fee"), "0" if k == "A" else "15", ("<bdi data-unit>EUR</bdi>", "<bdi data-unit>EUR</bdi>")), num("pct" + k, ("کارمزد درصدی", "Percentage fee"), "0", PCT)))
         form = (row2(num("amount", ("مبلغ ارسالی", "Amount sent"), "1,000"), sel("cur", ("ارز", "Currency"), "rcur", "EUR"))
                 + num("market", ("نرخ بازار آزاد", "Open-market rate"), "", TOMAN, RATE_HINT)
                 + offer("A", ("پیشنهاد اول", "Offer one")) + offer("B", ("پیشنهاد دوم", "Offer two"))
