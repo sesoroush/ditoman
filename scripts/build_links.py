@@ -143,7 +143,8 @@ def is_letter(ch, lang):
 
 
 AVOID = []
-# "Lesson 13" in the text of another lesson links to that lesson
+# "Lesson 13" in the text of another lesson links to that lesson. Only there (24 Dec 2026): in a book summary "Lesson 5"
+# is the book's own fifth lesson, and 694 book pages were linking theirs to the site's lessons on crypto and saving.
 LESSON = {"fa": r"درس[ \u200c]([۰-۹]{1,2})", "en": r"Lesson (\d{1,2})", "ar": r"الدرس (\d{1,2})", "tr": r"Ders (\d{1,2})",
           "ru": r"[Уу]рок[а-я]{0,2} (\d{1,2})", "zh": r"第 ?(\d{1,2}) ?课", "pt": r"(?:[Ll]ição|[Aa]ula) (\d{1,2})",
           "es": r"[Ll]ección (\d{1,2})", "fr": r"[Ll]eçon (\d{1,2})", "de": r"Lektion (\d{1,2})"}
@@ -189,7 +190,7 @@ def find(text, lang, rx, used, self_stem, budget):
         used.add(stem)
         out.append((a, b, stem))
         pos = b
-    for m in LESSON[lang].finditer(text) if lang in LESSON else ():
+    for m in LESSON[lang].finditer(text) if lang in LESSON and re.fullmatch(r"lesson\d\d", self_stem) else ():
         if len(out) >= budget:
             break
         n = int(m.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")))
