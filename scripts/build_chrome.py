@@ -225,6 +225,7 @@ def fix(path, desk):
 
 
 def main():
+    fa_only.media_site.tree(back=True)   # repository paths of the pictures on every page and list (media_site.py)
     fa_only.tree_of_pages(back=True)   # first step of the page builds: the bilingual source on disk (build_links.py, the last, packs it again)
     TAGMAP.update(TG.assign())
     write_skin()

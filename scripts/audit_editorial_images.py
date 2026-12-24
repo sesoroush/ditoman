@@ -20,7 +20,7 @@ class MainImages(HTMLParser):
     def handle_endtag(self,tag):
         if tag=="main":self.main=False
 def check(path):
-    parser=MainImages(); parser.feed(path.read_text(encoding="utf-8"))
+    parser=MainImages(); parser.feed(fa_only.media_site.read(path))
     if not parser.images:return "no in-article image",[]
     good=[]; bad=[]
     for src in dict.fromkeys(parser.images):
@@ -36,7 +36,7 @@ def check(path):
     if not good:return "no verified article-specific cover",bad
     return None,bad
 def audit():
-    index=json.loads((ROOT/"search-index.json").read_text(encoding="utf-8"))
+    index=json.loads(fa_only.media_site.read(ROOT/"search-index.json"))
     rows=[]; total=0; invalid=0
     for e in index:
         if e.get("k")!="story":continue
@@ -57,7 +57,7 @@ def article_gate(base):
     Existing unchanged legacy images are audited separately, so metadata-only maintenance is not blocked.
     """
     paths=subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",base,"HEAD","--","*.html"],cwd=ROOT,text=True).splitlines()
-    index=json.loads((ROOT/"search-index.json").read_text(encoding="utf-8"))
+    index=json.loads(fa_only.media_site.read(ROOT/"search-index.json"))
     stories={e["u"] for e in index if e.get("k")=="story"}
     def is_article(name,s):
         canonical=re.sub(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$",".html",name)

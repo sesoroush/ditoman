@@ -20,6 +20,12 @@ Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
 
   * the "image" field of telegram/feed.json does not count as a use (manager, 17 Dec 2026): posts.html never shows it;
     it only records which picture went to Telegram. The "thumb" pictures the page does show still count.
+  * book jackets (manager, 23 Dec 2026): the originals in assets/books/ are read by the banner builder, not by a page.
+    A jacket, or its light copy in assets/books/web/ (scripts/books/jacket_web.py), is published from the first upkeep
+    run after a page, script or index names it. The lists the jacket tools keep for themselves (JACKET_LISTS) are no use.
+  * pictures served from the media site (scripts/media_site.py, 23 Dec 2026): the old address of a moved picture stays
+    published for 14 days after the last page, script, feed or list named it, whatever the rules above say, and is then
+    left out in any folder. Until it has moved, a picture outside social/, press/ and world/ is always published.
   * size guard: after writing the list, the published size is estimated from the files Jekyll will publish; above
     WARN_MB a ::warning goes to the run log and the run summary.
 
@@ -33,8 +39,15 @@ import subprocess
 import sys
 import time
 
+import media_site
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOPE = ("social", "press", "world")
+JACKETS = "assets/books"
+# one folder per story: only these are left out as a whole. In a shared folder (assets/art, img) a new file must not be
+# hidden by an old line, so its files are listed one by one
+OWN_FOLDER = ("social/", "press/", "world/", "editorial/", "photos/", "data/iran/")
+JACKET_LISTS = ("data/books/", JACKETS + "/")
 PICTURE = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".mp4", ".webm"}
 TEXT = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".svg"}
 DAYS = 2
@@ -50,14 +63,14 @@ def strict(rel):
 START, END = "  # pages-trim:start (written by scripts/pages_trim.py, do not edit by hand)", "  # pages-trim:end"
 
 
-def corpus():
-    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below)."""
+def corpus(skip=()):
+    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below) and skip (prefixes)."""
     parts = []
     for p in ROOT.rglob("*"):
         if not p.is_file() or p.suffix.lower() not in TEXT:
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/", PREVIEW + "/")) \
+        if rel.startswith((".git/", "scripts/", ".github/", "coordination/", "telegram/admin/", PREVIEW + "/", *skip)) \
                 or "/node_modules/" in rel:
             continue
         body = p.read_text(encoding="utf-8", errors="ignore")
@@ -66,6 +79,8 @@ def corpus():
                 body = json.dumps([{k: v for k, v in it.items() if k != "image"} for it in json.loads(body)])
             except Exception:
                 pass
+        for b in media_site.bases():   # asked for at the media site, not here
+            body = re.sub(re.escape(b) + r"[^\s\"'()<>,?#\\]+", " ", body)
         parts.append(body)
     return "\n".join(parts)
 
@@ -91,11 +106,27 @@ def recent_commits():
         if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
                           text=True).stdout.strip() == "true" and "--allow-shallow" not in sys.argv:
             return None
-        out = subprocess.run(["git", "log", f"--since={DAYS}.days", "--name-only", "--pretty=format:", "--", *SCOPE],
+        out = subprocess.run(["git", "log", f"--since={DAYS}.days", "--name-only", "--pretty=format:", "--", *SCOPE, *sorted({r.split("/", 1)[0] for r in media_site.state()} - set(SCOPE))],
                              cwd=ROOT, capture_output=True, text=True, check=True).stdout
         return {line.strip() for line in out.splitlines() if line.strip()}
     except Exception:
         return None
+
+
+def jackets():
+    """[entries, bytes] of assets/books: the whole folder while no page names a jacket, otherwise the unused files."""
+    files = [p for p in (ROOT / JACKETS).rglob("*") if p.is_file()] if (ROOT / JACKETS).is_dir() else []
+    named = set(re.findall(r"(?<![\w-])%s/[^\s\"'()<>,?#\\]+" % JACKETS, corpus(JACKET_LISTS)))
+    rels = {p.relative_to(ROOT).as_posix(): p.stat().st_size for p in files}
+    used = named & set(rels)
+    if not files:
+        return [], 0
+    if not used:
+        return [JACKETS], sum(rels.values())
+    out = [r for r in rels if r not in used]
+    whole = [d for d in (JACKETS + "/candidates", JACKETS + "/web") if any(r.startswith(d + "/") for r in out)
+             and not any(u.startswith(d + "/") for u in used)]
+    return whole + [r for r in out if not r.startswith(tuple(d + "/" for d in whole))], sum(rels[r] for r in out)
 
 
 def plan():
@@ -105,12 +136,34 @@ def plan():
     if fresh is None:
         return [], 0, "no full git history: nothing left out"
     used, unused = set(), {}
+    named = media_site.names() if media_site.config()["on"] else set()
+    gone = media_site.left_out(named)
+    moved = {r for r, e in media_site.state().items() if e[2]} if media_site.config()["on"] else set()
+    for rel in moved:
+        top = rel.split("/", 1)[0]
+        if top in SCOPE:
+            continue
+        # folder by folder, so the list stays short: every other file of the folder counts as used
+        for p in (ROOT / rel).parent.glob("*"):
+            r = p.relative_to(ROOT).as_posix()
+            if p.is_file() and r not in used and r not in unused:
+                if r in gone and r not in fresh:
+                    unused[r] = p.stat().st_size
+                else:
+                    used.add(r)
+            elif p.is_dir():
+                used.add(r + "/")
     for top in SCOPE:
         for p in (ROOT / top).rglob("*"):
             if not p.is_file():
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if p.suffix.lower() not in PICTURE or rel in text or (not strict(rel) and (rel in keep or rel in fresh)):
+            if rel in moved:
+                if rel in gone and rel not in keep and rel not in fresh:
+                    unused[rel] = p.stat().st_size
+                else:
+                    used.add(rel)
+            elif p.suffix.lower() not in PICTURE or rel in text or (not strict(rel) and (rel in keep or rel in fresh)):
                 used.add(rel)
             else:
                 unused[rel] = p.stat().st_size
@@ -118,7 +171,7 @@ def plan():
     entries, covered = [], set()
     dirs = sorted({str(pathlib.PurePosixPath(r).parent) for r in unused}, key=lambda d: d.count("/"))
     for d in dirs:
-        if d in SCOPE or any(d.startswith(c + "/") for c in covered):
+        if d in SCOPE or any(d.startswith(c + "/") for c in covered) or not d.startswith(OWN_FOLDER):
             continue
         if not any(u == d or u.startswith(d + "/") for u in used):
             entries.append(d)
@@ -129,12 +182,17 @@ def plan():
     preview = sum(f.stat().st_size for f in (ROOT / PREVIEW).rglob("*") if f.is_file()) if (ROOT / PREVIEW).is_dir() else 0
     if preview:
         entries.append(PREVIEW)
-    return sorted(entries), sum(unused.values()) + preview, f"{len(unused)} unused pictures and the {PREVIEW}/ folder"
+    books, books_size = jackets()
+    return sorted(entries + books), sum(unused.values()) + preview + books_size, \
+        f"{len(unused)} unused pictures, book jackets no page shows and the {PREVIEW}/ folder"
 
 
 def write(entries):
     cfg = (ROOT / "_config.yml").read_text(encoding="utf-8")
     cfg = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", cfg, flags=re.S)
+    # Jekyll leaves out every path that starts with the text of an entry: without the "/" at its end, "social/x" would
+    # also take social/x-2 off the site (assets/books took assets/books-template with it, 24 Dec 2026)
+    entries = [e + "/" if (ROOT / e).is_dir() else e for e in entries]
     block = START + "\n" + "".join(f'  - "{e}"\n' for e in entries) + END + "\n"
     m = re.search(r"^exclude:\n", cfg, re.M)
     if not m:

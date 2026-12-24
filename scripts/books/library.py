@@ -99,7 +99,7 @@ def relink(ready):
             continue
         t = re.sub(r'href="books\.html#(book-[a-z0-9-]+)"', lambda m: f'href="{m.group(1)}.html"' if m.group(1) in ready else m.group(0), s)
         if t != s:
-            p.write_text(t, encoding="utf-8")
+            p.write_text(fa_only.media_site.served(t, p.name), encoding="utf-8")
             changed.append(p.name)
     if changed:
         print("relinked to summaries:", ", ".join(changed))
@@ -156,7 +156,7 @@ def refresh():
         i = t.index(top) - 1
         return i, i
     s = put(s, "books-new", f'<section class="bk-new-sec"><div class="container">{recent_html(12, tag="h2")}</div></section>', books_top)
-    p.write_text(s, encoding="utf-8")
+    p.write_text(fa_only.media_site.served(s, p.name), encoding="utf-8")   # moved pictures: media_site.py
     learn_new()
     print(f"library: {n} books, {k} fields, {len(ready)} summaries ready")
 
@@ -178,7 +178,7 @@ def learn_new():
         first = lambda t: (t.index("</section>", t.index('<section class="page-hero">')) + len("</section>") + 1,) * 2
     t = put(s, "books-new", body, first)
     if t != s:
-        p.write_text(t, encoding="utf-8")
+        p.write_text(fa_only.media_site.served(t, p.name), encoding="utf-8")
 
 
 if __name__ == "__main__":

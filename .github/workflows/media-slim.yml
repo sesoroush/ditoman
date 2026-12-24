@@ -1,0 +1,91 @@
+name: Nightly media slim
+
+# Once a night, never on a push: makes new PDFs and new published pictures lighter in place (scripts/media_slim.py, no
+# visible difference, each file once), lets pages ask the media site for the pictures that already answer there
+# (scripts/media_site.py), works out the pages_trim list again, and writes the published size and its daily
+# growth to the run summary, for both sites. Warning above 900 MB (media site: 800 MB).
+# It pushes at most once, only between 22:00 and 06:00 UTC, and only when no report or Telegram post reached main in the
+# last 15 minutes and no site publish is running, so it never holds up a news item (push rule, PLAN-2027-Q1.md).
+# Files of the last 2 days are left alone: their Telegram post may still be on the way.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: media-slim
+  cancel-in-progress: false
+
+jobs:
+  slim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - run: python3 -m pip install --quiet pillow numpy pikepdf pymupdf pyoxipng mozjpeg-lossless-optimization
+      - name: New PDFs and pictures
+        run: |
+          echo "### Media made lighter" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/media_slim.py --pdf --pictures --lossless --nightly
+      - name: Light copies of new book jackets (not published until a page shows them)
+        run: python3 scripts/books/jacket_web.py
+      - name: Pictures for the media site (scripts/media_site.py; only what already answers there moves)
+        run: |
+          python3 scripts/pages_trim.py
+          python3 scripts/media_site.py plan
+          python3 scripts/media_site.py move
+          python3 scripts/media_site.py live --heal
+          python3 scripts/media_site.py apply
+          python3 scripts/pages_trim.py
+      - name: Published size and growth, both sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/media_slim.py --report
+      - name: One push, at a quiet moment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          say() { echo "$1"; echo "- $1" >> "$GITHUB_STEP_SUMMARY"; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { say "Run on $GITHUB_REF_NAME, not main: nothing is pushed."; exit 0; }
+          git config user.name "ditoman-bot"
+          git config user.email "ditoman-bot@users.noreply.github.com"
+          git add -u
+          git add assets/books/web scripts/books/jacket-web.json
+          git diff --cached --quiet && { say "Nothing new tonight: no push."; exit 0; }
+          # The pages and _config.yml are written again on top of the newest main just before the push (a few seconds),
+          # so a page that changed meanwhile never stops the night's work; only the files themselves are carried over.
+          git reset -q -- '*.html' '*.xml' search-index.json _config.yml
+          git diff --cached --quiet || git commit -q -m "Nightly media: lighter files, same pictures; pictures on the media site"
+          work="$(git rev-parse HEAD)"; base="$GITHUB_SHA"
+          for i in $(seq 1 40); do
+            h=$((10#$(date -u +%H)))
+            [ "$h" -ge 22 ] || [ "$h" -lt 6 ] || { say "Outside 22:00-06:00 UTC: no push, the next night does this work."; exit 0; }
+            git fetch -q origin main
+            news="$(git log origin/main --since='15 minutes ago' --format=%h -- 'telegram/*.md' '*.html' data/editorial.json | head -1)"
+            busy="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[]|select(.name=="pages build and deployment")]|length' || echo 1)"
+            if [ -z "$news" ] && [ "$busy" = 0 ]; then
+              git reset -q --hard origin/main
+              if [ "$work" != "$base" ] && ! git cherry-pick "$work" > /dev/null; then
+                git cherry-pick --abort || true
+                echo "::warning::main changed the same pictures; nothing was pushed, the next night does this work."
+                say "main changed the same pictures: no push, the next night does this work."; exit 0
+              fi
+              python3 scripts/media_site.py apply && python3 scripts/pages_trim.py
+              git add -u
+              if [ "$work" = "$base" ]; then
+                git diff --cached --quiet && { say "Nothing new tonight: no push."; exit 0; }
+                git commit -q -m "Nightly media: pictures on the media site"
+              else git commit -q --amend --no-edit; fi
+              git push -q origin HEAD:main && { say "Pushed once."; exit 0; }
+            fi
+            sleep 60
+          done
+          echo "::warning::No quiet moment in 40 minutes; nothing was pushed, the next night does this work."
+          say "No quiet moment in 40 minutes: no push, the next night does this work."

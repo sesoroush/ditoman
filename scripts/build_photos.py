@@ -17,6 +17,7 @@ import sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import media_slim  # noqa: E402
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets" / "brand-src" / "photos"
 RETRIEVED = "2026-12-02"
 
@@ -75,7 +76,7 @@ def main():
         sizes = {}
         for w in (1600, 800):
             x = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            x.save(folder / f"photo-{w}.webp", "WEBP", quality=80, method=6)
+            x.save(folder / f"photo-{w}.webp", "WEBP", quality=80, method=6); media_slim.fit(folder / f"photo-{w}.webp", x)
             sizes[str(w)] = [x.width, x.height]
         out[slug] = {
             "file": f"photos/{slug}/photo", "sizes": sizes, "kind": kind, "year": year, "retrieved": RETRIEVED,

@@ -313,6 +313,31 @@ def _same(a, b, name):
     return strip(a) == strip(b) or form(a) == form(b)
 
 
+def _only_pictures_moved(base, names):
+    """Pages whose commits since base changed nothing but the address of their pictures (scripts/media_site.py): a
+    night that moves a folder touches 2,000 pages, and none of them needs its links made again."""
+    names, out = sorted(names), set()
+    r = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, capture_output=True,
+                       input="".join(f"{c}:{n}\n" for n in names for c in (base, "HEAD")).encode())
+    data, at, texts = r.stdout, 0, []
+    for _ in range(2 * len(names)):
+        end = data.find(b"\n", at)
+        if r.returncode or end < 0:
+            return set()
+        head = data[at:end].split()
+        at = end + 1
+        if head[-1] == b"missing":
+            texts.append(None)
+            continue
+        size = int(head[2])
+        texts.append(data[at:at + size].decode("utf-8", "replace"))
+        at += size + 1
+    for n, old, new in zip(names, texts[::2], texts[1::2]):
+        if old is not None and new is not None and fa_only.media_site.local(old) == fa_only.media_site.local(new):
+            out.add(n)
+    return out
+
+
 def changed_pages(fp, light=False):
     """(pages to link, pages to restore) in --changed mode, or None for a full run.
     Full run: no saved fingerprint, a different one (a new company or topic page, data/links.json, this script, ...),
@@ -339,6 +364,7 @@ def changed_pages(fp, light=False):
         return None
     page = lambda n: "/" not in n and n.endswith(".html") and (ROOT / n).is_file()
     since = {n for n in committed.split() if page(n)}
+    since -= _only_pictures_moved(base, since)
     touched = {n for n in (line[3:].strip('"') for line in status.splitlines()) if page(n)} - since
     restore = {}
     for n in touched:
@@ -438,6 +464,8 @@ def main():
             (ROOT / name).write_text(text, encoding="utf-8")
         packed, _ = fa_only.tree_of_pages()   # last step of the page builds: Persian pages carry Persian only
         print(f"Persian only: {len(packed)} pages packed")
+        media = fa_only.media_site.tree()   # and moved pictures are asked for at the media site
+        print(f"media site: {len(media)} files point there")
         STATE.parent.mkdir(parents=True, exist_ok=True)
         saved = fp
         if keep_fp:

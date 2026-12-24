@@ -16,6 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import media_site  # pictures served from the media site: repository paths in, media addresses out
 from image_quality import valid as valid_image
 
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
@@ -195,7 +196,7 @@ TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # Iran has
 
 
 def load():
-    items = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
+    items = json.loads(media_site.read(ROOT / "search-index.json"))
     out = []
     for x in items:
         if x["k"] not in ("story", "lesson") or not x.get("i") or x["u"] in HUBS:
@@ -2454,8 +2455,8 @@ def main():
             f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
     if HOME_ONLY:   # served in Persian only (Search upkeep does this for the other pages at its end)
         import fa_only
-        p = ROOT / home
-        p.write_text(fa_only.apply(p.read_text(encoding="utf-8"), home), encoding="utf-8")
+        for p in (ROOT / home, ROOT / home.replace(".html", ".en.html")):   # apply() leaves an English page's text alone
+            p.write_text(fa_only.apply(p.read_text(encoding="utf-8"), p.name), encoding="utf-8")
     counts = {k: sum(1 for x in items if x["desk"] == k) for k in DESKS}
     print(f"{len(pages)} pages + English twins; stories by desk: {counts}")
 

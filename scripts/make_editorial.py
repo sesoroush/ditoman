@@ -36,6 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
+import media_slim  # noqa: E402
 OUT = ROOT / "editorial"
 REG = ROOT / "data" / "editorial.json"
 W, H = 1600, 900
@@ -271,9 +272,9 @@ def save(slug, wide, og):
     sizes = {}
     for w, q in ((1600, 80), (800, 78), (400, 76)):
         im = big.resize((w, round(w * 9 / 16)), Image.LANCZOS) if w != W else big
-        im.save(d / f"16x9-{w}.webp", "WEBP", quality=q, method=6)
+        im.save(d / f"16x9-{w}.webp", "WEBP", quality=q, method=6); media_slim.fit(d / f"16x9-{w}.webp", im)
         sizes[str(w)] = list(im.size)
-    og.save(d / "og.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+    og.save(d / "og.jpg", "JPEG", quality=82, optimize=True, progressive=True); media_slim.fit(d / "og.jpg", og)
     return sizes
 
 

@@ -7,6 +7,9 @@ import pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+import sys
+sys.path.append(str(ROOT / "scripts"))
+import media_slim  # noqa: E402
 ART = ROOT / "assets" / "art"
 
 
@@ -16,7 +19,7 @@ def main():
         im = Image.open(src).convert("RGB")
         if im.width > 1600:
             im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
-        im.save(ART / (src.stem + ".webp"), "WEBP", quality=82, method=6)
+        im.save(ART / (src.stem + ".webp"), "WEBP", quality=82, method=6); media_slim.fit(ART / (src.stem + ".webp"), im)
         src.unlink()
         n += 1
     print(n, "images converted")

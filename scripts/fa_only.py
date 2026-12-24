@@ -31,6 +31,8 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT / "scripts"))
+import media_site  # noqa: E402  (pictures served from the media site; its addresses go in last and come out first)
 OTHER = re.compile(r"\.(en|ar|zh|tr|ru|pt|es|fr|de)\.html$")
 SKIP = {"404.html"}
 STASH = re.compile(r"<!--fae:([A-Za-z0-9+/=]*)-->")
@@ -56,6 +58,7 @@ def unpack(b):
 
 
 def restore(s):
+    s = media_site.local(s)
     if "<!--fae" not in s:
         return s
     parts = {}
@@ -224,6 +227,10 @@ def applies(s, name):
 
 
 def apply(s, name):
+    return media_site.served(_apply(s, name), name)
+
+
+def _apply(s, name):
     s = restore(s)
     if not applies(s, name):
         return s
@@ -278,7 +285,8 @@ def apply(s, name):
 def _one(job):
     p, back, write = job
     s = p.read_text(encoding="utf-8")
-    new = restore(s) if back else apply(s, p.name)
+    # by hand (--restore) the moved pictures keep their media address, so a page pushed after an edit shows them all
+    new = apply(s, p.name) if not back else media_site.served(restore(s), p.name) if back == "hand" else restore(s)
     if new != s and write:
         p.write_text(new, encoding="utf-8")
     return p.name if new != s else None
@@ -302,7 +310,7 @@ def main():
     names = [Path(a).name for a in args if not a.startswith("--")]
     pages = [ROOT / n for n in names]
     check, back = "--check" in args, "--restore" in args
-    changed, total = tree_of_pages(pages, back, write=not check)
+    changed, total = tree_of_pages(pages, back and "hand", write=not check)
     if check:
         print(f"{len(changed)} of {total} Persian pages still carry English text" + (": " + ", ".join(changed[:20]) if changed else ""))
         sys.exit(1 if changed else 0)
