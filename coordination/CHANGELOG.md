@@ -84,6 +84,10 @@
 - خطای شناخته‌شده: ۱۸ یافته‌ی قدیمی `search` در صفحه‌ی اول شش زبان دیگر، با تأیید مدیر پذیرفته و در فهرست انتظار `PLAN-2027-Q1.md` ثبت شد.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)
 
+### 2026-12-24 · Mining & industry · Iran's bentonite (South Khorasan)
+- گزارش مرجع دوزبانه بنتونیت (۱۱ بخش، پرسش‌های پرتکرار، جدول جهان و ایران از USGS، معدن‌ها و ذخیره به تفکیک شهرستان، قیمت صادراتی و زنجیره ارزش)، با پنج پرونده شرکت تازه (صنایع تولید پودر بندر امام، درین کاشان، زرین خاک قاین، آتیه فولاد سنگان، کانی کاو کاشان)، سه عکس ویکی‌مدیا کامنز (Paul Peter / CSIRO، CC BY 3.0؛ Olivier Lemoine و Vyacheslav Bukharov، CC BY-SA 4.0)، PDF، کارت فهرست و واژه پیوند خودکار در data/links.json. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, five company records, photos, PDF, listings, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-23 · Science & Technology · Claude's review of Bitcoin's post-quantum upgrade (Anthropic crypto-notes, fact check)
 - گزارش دوزبانه و راستی‌آزمایی یادداشت 000011 مخزن anthropics/crypto-notes (بازبینی ۱۷فصلی طرح ۷ دسامبر توسعه‌دهندگان بیت‌کوین): اثبات امنیت SHRINCS، شکاف کانال پرداخت و کیف پول، سه دام دستگاه‌های امضا، هزینهٔ جای بلوک با ستون سرانه، شرکت‌ها و نام‌های مرتبط، وضعیت بازار و پنج پیامد. عددها از متن خود یادداشت گرفته و با CoinDesk، Bitcoin Magazine و Delving Bitcoin تطبیق داده شد. عکس مرتبط از ویکی‌مدیا کامنز (IBM Quantum System One، OJB Quantum، CC BY 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only (article, photo, PDF, listings, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
