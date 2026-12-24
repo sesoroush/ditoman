@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" /><!--fae-go--><script>(function(){try{var k="ditoman-lang",s=localStorage,q=(location.search.match(/[?&]lang=(fa|en)(?:&|$)/)||[])[1],v=s.getItem(k)==="en",t=/Telegram/i.test(navigator.userAgent)||/(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(document.referrer);if(q==="en"||(v&&!q&&!t)){s.setItem(k,"en");location.replace("book-hacking-growth.en.html"+location.search.replace(/([?&])lang=en(&|$)/,"$1").replace(/[?&]$/,"")+location.hash)}else if(v)s.setItem(k,"fa")}catch(e){}})()</script><!--/fae-go-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>خلاصه کتاب هک رشد | دیتومان</title>
+<meta name="description" content="خلاصه و تحلیل دیتومان از Hacking Growth نوشته‌ی شان الیس و مورگان براون (۲۰۱۷): تیم چندتخصصی، داده، آزمایش سریع و ده درس. Ditoman book summary." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:fixed;width:100%;min-width:0 !important}
+.tw td,.tw th{white-space:normal !important;word-break:normal;overflow-wrap:break-word;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/book-hacking-growth.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/book-hacking-growth.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/book-hacking-growth.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/book-hacking-growth.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="خلاصه کتاب هک رشد | دیتومان" />
+<meta property="og:description" content="خلاصه و تحلیل دیتومان از Hacking Growth نوشته‌ی شان الیس و مورگان براون (۲۰۱۷): تیم چندتخصصی، داده، آزمایش سریع و ده درس. Ditoman book summary." />
+<meta property="og:url" content="https://ditoman.com/book-hacking-growth.html" />
+<meta property="og:image" content="https://ditoman.com/social/book-hacking-growth/card.webp" />
+<meta property="og:image:width" content="900" />
+<meta property="og:image:height" content="506" />
+<meta property="og:image:alt" content="خلاصه کتاب هک رشد | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="خلاصه کتاب هک رشد | دیتومان" />
+<meta name="twitter:description" content="خلاصه و تحلیل دیتومان از Hacking Growth نوشته‌ی شان الیس و مورگان براون (۲۰۱۷): تیم چندتخصصی، داده، آزمایش سریع و ده درس. Ditoman book summary." />
+<meta name="twitter:image" content="https://ditoman.com/social/book-hacking-growth/card.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/book-hacking-growth.html#article",
+   "mainEntityOfPage": "https://ditoman.com/book-hacking-growth.html",
+   "headline": "خلاصه کتاب هک رشد",
+   "description": "خلاصه و تحلیل دیتومان از Hacking Growth نوشته‌ی شان الیس و مورگان براون (۲۰۱۷): تیم چندتخصصی، داده، آزمایش سریع و ده درس. Ditoman book summary.",
+   "image": "https://ditoman.com/social/book-hacking-growth/card.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-ma.html#person",
+    "name": "MA",
+    "url": "https://ditoman.com/author-ma.html",
+    "jobTitle": "ویراستار میز آموزش و کتابخانه",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "datePublished": "2026-12-23T16:01:06Z",
+   "dateModified": "2026-12-23T16:01:06Z",
+   "keywords": "خلاصه کتاب, امنیت سایبری, نوآوری و استارتاپ",
+   "about": {
+    "@type": "Book",
+    "name": "Hacking Growth",
+    "author": {
+     "@type": "Person",
+     "name": "Sean Ellis, Morgan Brown"
+    },
+    "alternateName": "هک رشد",
+    "datePublished": "2017"
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "کتابخانه",
+     "item": "https://ditoman.com/books.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "خلاصه کتاب هک رشد",
+     "item": "https://ditoman.com/book-hacking-growth.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></span></a><a class="menu-tile" href="shorts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خبرهای کوتاه</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span></span></a><a class="menu-tile" href="account.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="social/book-hacking-growth/card.webp" srcset="social/book-hacking-growth/card.webp 1200w, social/book-hacking-growth/post.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" alt="Ditoman book summary cover with the jacket of Hacking Growth" onerror="this.parentElement.style.display='none'"><span lang="en" hidden data-fae="41f0aa36e0"></span></div>
+<div class="lesson-badge"><span lang="en" hidden data-fae="07c0cbade3"></span><span lang="fa">خلاصه کتاب</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">خلاصه کتاب «هک رشد»؛ ده درس درباره‌ی رشد با آزمایش</h1>
+<div lang="en" hidden data-fae="66e1e08935"></div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">کتاب شان الیس و مورگان براون درباره‌ی رشد کسب‌وکار با تیم‌های چندتخصصی، داده و آزمایش‌های پی‌درپی؛ با نگاهی به کاربردش برای کسب‌وکار کوچک.</p>
+<p class="subtitle" lang="en" hidden data-fae="08c9fe387a"></p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز کتابخانه · ویرایش: <a href="author-ma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MA</a></span><span class="i-en" lang="en" hidden data-fae="ddd29f3266"></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۲۰۱۷</b><b lang="en" hidden data-fae="437fe60d83"></b><span lang="fa">سال انتشار</span><span lang="en" hidden data-fae="1c36194c9e"></span></div>
+<div class="stat"><b lang="fa">۳۲۰ صفحه</b><b lang="en" hidden data-fae="add1ccf4d0"></b><span lang="fa">حجم کتاب (فهرست ناشر)</span><span lang="en" hidden data-fae="8f16544744"></span></div>
+<div class="stat"><b lang="fa">۱۰ درس</b><b lang="en" hidden data-fae="adf4461f4a"></b><span lang="fa">چارچوب آموزشی دیتومان</span><span lang="en" hidden data-fae="608a9a32fc"></span></div>
+<div class="stat"><b lang="fa">۱۰ دقیقه</b><b lang="en" hidden data-fae="c3d8b696ad"></b><span lang="fa">معرفی و نقد</span><span lang="en" hidden data-fae="11c68dbfcb"></span></div>
+</div></div></section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h2 data-sh><span class="check-number">1.</span> در یک نگاه</h2>
+<div class="tw"><table><tr><th>مشخصه</th><th>توضیح</th></tr><tr><td>نام کتاب</td><td>Hacking Growth: How Today's Fastest-Growing Companies Drive Breakout Success</td></tr><tr><td>ترجمه‌ی عنوان</td><td>هک رشد؛ چطور سریع‌ترین شرکت‌های امروز به جهش می‌رسند</td></tr><tr><td>نویسندگان</td><td>شان الیس و مورگان براون</td></tr><tr><td>ناشر</td><td>Crown Currency، از گروه Penguin Random House (Open Library: Crown Business)</td></tr><tr><td>انتشار</td><td>۲۵ آوریل ۲۰۱۷، به فهرست ناشر</td></tr><tr><td>حجم</td><td>۳۲۰ صفحه به فهرست ناشر؛ Open Library ۳۰۸ صفحه نوشته است</td></tr><tr><td>موضوع</td><td>رشد کسب‌وکار با تیم‌های چندتخصصی، داده و آزمایش‌های تند</td></tr></table></div>
+<p><strong>ایده‌ی اصلی در یک جمله:</strong> رشد معجزه نیست؛ نتیجه‌ی یک چرخه‌ی منظم از فرضیه، آزمایش، یادگیری و تکرار است.</p>
+<blockquote>این صفحه خلاصه و تحلیل دیتومان است، نه متن کتاب. مبنای آن معرفی ناشر (Penguin Random House)، توضیح Open Library و فروشنده است. ده درس، مثال‌ها و بخش «نگاه دیتومان» از ماست، نه از نویسندگان.</blockquote>
+<h2 data-sh><span class="check-number">2.</span> این کتاب چیست و چرا سراغش رفتیم؟</h2>
+<p>به گفته‌ی معرفی ناشر، روش «هک رشد» بر تیم‌های چندتخصصی و آزمون و تکرار با ضرباهنگ تند استوار است. ناشر آن را شبیه کاری می‌داند که «استارتاپ لین» برای توسعه‌ی محصول کرد، این بار برای رشد سهم بازار.</p>
+<p>هدف، به نوشته‌ی همان معرفی، جذب مشتری، نگه داشتن او، درگیر کردنش و برانگیختن او برای بازگشت و خرید بیشتر است. از شرکت‌های نوپایی مثل Airbnb، Pinterest، LinkedIn، Facebook و Uber نام می‌برد، و از IBM، Walmart و Microsoft به‌عنوان شرکت‌هایی که این روش را به کار برده‌اند.</p>
+<p>سراغش رفتیم چون بیشتر <a class="xl" href="ai-small-business.html">کسب‌وکارهای کوچک</a> رشد را با حدس و «کار بزرگ» دنبال می‌کنند و کمتر با آزمایش‌های کوچک.</p>
+<h2 data-sh><span class="check-number">3.</span> ده درس درباره‌ی رشد با آزمایش</h2>
+<blockquote>این ده درس چارچوب آموزشی دیتومان بر پایه‌ی ایده‌های اصلی کتاب است، نه نقل مستقیم از آن.</blockquote>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson01.html">درس ۱</a>. رشد یک کار تیمی است</strong></p>
+<p>رشد فقط کار بازاریابی نیست. محصول، فنی، داده و بازاریابی باید با هم یک تیم باشند، چون نتیجه از میان همه‌ی آن‌ها می‌گذرد.</p>
+<p><strong>نکته‌ی درس:</strong> حتی در تیم سه‌نفره، یک جلسه‌ی هفتگی برای «رشد» بگذاریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson02.html">درس ۲</a>. به جای قمار بزرگ، آزمایش کوچک</strong></p>
+<p>معرفی ناشر از جایگزین کردن «شرط‌بندی‌های هدررفته» با آزمایش حرف می‌زند. آزمایش کوچک ارزان است و حتی شکستش یاد می‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از هر هزینه‌ی بزرگ، نسخه‌ی کوچکش را آزمایش کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson03.html">درس ۳</a>. اول داده، بعد حدس</strong></p>
+<p>آزمایش بی‌داده، حدس با ظاهر علمی است. باید بدانیم الان چند نفر می‌آیند، چند نفر می‌مانند و کجا می‌روند.</p>
+<p><strong>نکته‌ی درس:</strong> سه عدد اصلی کسب‌وکارمان را هر هفته بنویسیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson04.html">درس ۴</a>. چرخه‌ی تند</strong></p>
+<p>ضرباهنگ تند آزمایش یعنی هفته‌ها، نه سال‌ها. هر چه سریع‌تر یاد بگیریم، کمتر هزینه می‌دهیم.</p>
+<p><strong>نکته‌ی درس:</strong> برای هر آزمایش، یک تاریخ پایان بگذاریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson05.html">درس ۵</a>. مشتری را فقط جذب نکنیم، نگه داریم</strong></p>
+<p>هدف چهارگانه‌ی کتاب، جذب، نگهداشت، درگیری و خرید بیشتر است. جذب بدون نگهداشت، مثل ریختن آب در ظرف سوراخ است.</p>
+<p><strong>نکته‌ی درس:</strong> قبل از افزایش تبلیغ، بپرسیم چند درصد مشتریان برمی‌گردند؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson06.html">درس ۶</a>. ایده‌ها را اولویت‌بندی کنیم</strong></p>
+<p>ایده زیاد است و وقت کم. بهتر است ایده‌ها را بر اساس اثر احتمالی، اطمینان و سادگی اجرا مرتب کنیم.</p>
+<p><strong>نکته‌ی درس:</strong> برای هر ایده سه نمره‌ی ساده بدهیم و با بالاترین شروع کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson07.html">درس ۷</a>. شکست هم داده است</strong></p>
+<p>آزمایشی که جواب نمی‌دهد، اشتباه نیست؛ جواب است. مهم این است که یادگرفته‌ایم.</p>
+<p><strong>نکته‌ی درس:</strong> فهرست «آنچه امتحان کردیم و جواب نداد» را نگه داریم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson08.html">درس ۸</a>. فرهنگ آزمایش</strong></p>
+<p>کتاب نشان می‌دهد این روش بدون فرهنگ جا نمی‌افتد. اگر کسی از اشتباه بترسد، آزمایش نمی‌کند.</p>
+<p><strong>نکته‌ی درس:</strong> نتیجه‌ی آزمایش‌ها را با کل تیم، بدون سرزنش، مرور کنیم.</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson09.html">درس ۹</a>. هم‌راستایی با ارزش واقعی</strong></p>
+<p>رشد پایدار از ارزشی می‌آید که مشتری حس می‌کند. ترفند بدون ارزش، کوتاه‌مدت است.</p>
+<p><strong>نکته‌ی درس:</strong> هر آزمایش را با این پرسش بسنجیم: آیا این برای مشتری هم مفید است؟</p>
+<p style="margin-top:26px"><strong style="color:#FFC24A;font-size:1.14em"><a class="xl" href="lesson10.html">درس ۱۰</a>. روش، نه فرمول</strong></p>
+<p>کتاب یک فرمول نمی‌دهد؛ یک روش کار می‌دهد. چیزی که برای Airbnb جواب داده، لزوماً برای ما جواب نمی‌دهد.</p>
+<p><strong>نکته‌ی درس:</strong> هر ایده‌ی «موفق» دیگران را اول در مقیاس کوچک خودمان امتحان کنیم.</p>
+<h2 data-sh><span class="check-number">4.</span> چرخه‌ی آزمایش در یک جدول</h2>
+<div class="tw"><table><tr><th>گام</th><th>پرسش</th><th>نتیجه</th></tr><tr><td>مشاهده</td><td>داده چه می‌گوید؟</td><td>یک مشکل مشخص</td></tr><tr><td>ایده</td><td>چه چیزی را عوض کنیم؟</td><td>فهرست ایده‌ها</td></tr><tr><td>اولویت</td><td>کدام را اول بسنجیم؟</td><td>یک آزمایش</td></tr><tr><td>آزمون</td><td>چه شد؟</td><td>یادگیری</td></tr></table></div>
+<h2 data-sh><span class="check-number">5.</span> نگاه دیتومان: این کتاب برای ما چه دارد؟</h2>
+<blockquote>این بخش تحلیل دیتومان است، نه نظر نویسندگان.</blockquote>
+<p>برای کسب‌وکار کوچک ایرانی، مهم‌ترین درس این است که لازم نیست بودجه‌ی بزرگ داشته باشیم تا آزمایش کنیم. تغییر عنوان یک صفحه، پیام یک فروشگاه اینستاگرامی یا ساعت ارسال یک پیام را هم می‌شود آزمود.</p>
+<p>درس دوم برای کسی است که مهارت یاد می‌گیرد: تحلیل داده و آزمایش‌گری، مهارتی است که در بسیاری از شغل‌های دیجیتال بازار دارد.</p>
+<p>درس سوم درباره‌ی مرز است. رشد را به قیمت اعتماد مشتری نخواهیم؛ ارزش واقعی، پایدارتر از ترفند است.</p>
+<h2 data-sh><span class="check-number">6.</span> نقدها و محدودیت‌ها</h2>
+<ul>
+<li><strong>خطر ترفند:</strong> واژه‌ی «هک» می‌تواند تصویر ترفندهای کوتاه‌مدت را بسازد؛ اگر آزمایش‌ها به فریب مشتری برسد، به اعتبار برند آسیب می‌زند</li>
+</ul>
+<ul>
+<li><strong>مثال‌های بزرگ:</strong> نمونه‌ها از شرکت‌های فناوری و مقیاس‌های بزرگ‌اند و برای هر کسب‌وکار قابل‌تعمیم نیستند</li>
+</ul>
+<ul>
+<li><strong>نیاز به داده:</strong> آزمایش درست به تعداد کافی کاربر نیاز دارد؛ کسب‌وکار خیلی کوچک ممکن است داده‌ی کافی نداشته باشد</li>
+</ul>
+<ul>
+<li><strong>نقد مستقل پیدا نکردیم:</strong> در منابع بررسی‌شده نقد مفصلی ندیدیم و این را عیب کتاب نمی‌دانیم</li>
+</ul>
+<ul>
+<li><strong>محدودیت این خلاصه:</strong> مبنای ما معرفی ناشر و کتابخانه‌ها و فروشنده است، نه متن کامل. اطلاعات ناشر و تعداد صفحه‌ی منابع با هم نمی‌خواند و هر دو را ذکر کرده‌ایم</li>
+</ul>
+<h2 data-sh><span class="check-number">7.</span> برای چه کسی مفید است؟</h2>
+<ul>
+<li>صاحب کسب‌وکار کوچک و مدیر محصول</li>
+</ul>
+<ul>
+<li>کسی که می‌خواهد بازاریابی مبتنی بر داده یاد بگیرد</li>
+</ul>
+<ul>
+<li>تیم‌های نوپا</li>
+</ul>
+<p><strong>جمع‌بندی دیتومان:</strong> رشد یک مسیر است؛ با آزمایش‌های کوچک و صادقانه، با تیم و داده. هر آزمایش، حتی ناموفق، ما را به مشتری نزدیک‌تر می‌کند.</p>
+<p><strong>پرسش پایانی:</strong> کدام آزمایش کوچک را همین هفته می‌توانی شروع کنی؟</p>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="books.html">همه‌ی خلاصه کتاب‌های دیتومان</a></li><li><a href="book-the-lean-startup.html">خلاصه کتاب «استارتاپ لین»</a></li><li><a href="book-the-lean-product-playbook.html">خلاصه کتاب «کتاب راهنمای محصول لین»</a></li><li><a href="book-working-backwards.html">خلاصه کتاب «از آخر شروع کن»</a></li><li><a href="book-zero-to-one.html">خلاصه کتاب «از صفر به یک»</a></li><li><a href="prices.html">قیمت لحظه‌ای تتر، بیت‌کوین و طلا</a></li></ul>
+<h2 data-sh>منابع</h2><ul class="sources"><li><a href="https://www.penguinrandomhouse.com/books/545936/hacking-growth-by-sean-ellis-founder-of-growthhackerscom-and-morgan-brown/" target="_blank" rel="noopener">Penguin Random House: Hacking Growth</a></li><li><a href="https://openlibrary.org/works/OL20054781W/Hacking_growth" target="_blank" rel="noopener">Open Library: Hacking Growth</a></li><li><a href="https://www.barnesandnoble.com/w/hacking-growth/sean-ellis/1124178031" target="_blank" rel="noopener">Barnes &amp; Noble: Hacking Growth</a></li></ul><p style="color:#9fb6b9;margin-top:10px">آخرین بازبینی: ۲ دی ۱۴۰۵. این صفحه خلاصه و تحلیل دیتومان است و جایگزین کتاب نیست؛ تصویر جلد فقط برای معرفی کتاب آمده و حقوق آن متعلق به ناشر است.</p></div>
+<div id="en-content" class="lesson-content en" lang="en" hidden data-fae="5f8a507cc4"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en" hidden data-fae="0f9b34815e"></span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><!--fae-t:1679d3afa9-->عضویت در تلگرام<!--/fae-t--></a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><!--fae-t:bad57ef783-->اینستاگرام<!--/fae-t--></a>
+<a class="button" href="index.html"><!--fae-t:3a78695388-->خانه<!--/fae-t--></a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en" hidden data-fae="8b80649796"></span></span><a href="books.html"><span class="i-fa" lang="fa">خلاصه کتاب</span><span class="i-en" lang="en" hidden data-fae="bc4362909e"></span></a><a class="i-fa" lang="fa" href="posts.html?q=%D8%A7%D9%85%D9%86%DB%8C%D8%AA%20%D8%B3%D8%A7%DB%8C%D8%A8%D8%B1%DB%8C">امنیت سایبری</a><span class="i-en" lang="en" hidden data-fae="f961c1f552"></span><a class="i-fa" lang="fa" href="posts.html?q=%D9%86%D9%88%D8%A2%D9%88%D8%B1%DB%8C%20%D9%88%20%D8%A7%D8%B3%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D9%BE">نوآوری و استارتاپ</a><span class="i-en" lang="en" hidden data-fae="d4fc062828"></span></nav><!-- tags:end -->
+<!-- storynav:start -->
+<!-- storynav:end -->
+<!--fae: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--></main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></a><a href="shorts.html"><span class="i-fa" lang="fa">خبرهای کوتاه</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span></a><a href="account.html"><span class="i-fa" lang="fa">عضویت</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNbWwSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBgRiHH4byIEEU+76mQyNCJ8alVLJCANgcPcyTPjWgtIkQp3drZeFdVzOD5YpdMr6NSPESRUYlyEfgkcD1bL0UimXdx3NYvHaIpWjTZx6soV09QnnnOYAS/sqP5kmDzGtdPpFCmLJdbJYVyb3coU9QEBuyv1MJTYWHv5OYn7ekruYaU/cg9TwzGZEnriAmh6hajvfWJZRKW1Usni6mf2WHbTq8/q/20y054=-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

@@ -43,7 +43,8 @@
 - سازنده‌ها: `make_pdf.py` همان مرحله را در پایان اجرا می‌کند و بالای ۳ مگابایت هشدار می‌دهد. سازنده‌های عکس بالای ۳۰۰ کیلوبایت سبک‌ترین نسخه‌ی بی‌تفاوت را ذخیره می‌کنند. `make_thumbs.py` از نسخه‌ی سبک‌شده دوباره کارت نمی‌سازد.
 - `.github/workflows/media-slim.yml` (تازه): هر شب ۰۲:۱۷ UTC، نه با push؛ حداکثر یک push، فقط بین ۲۲ تا ۶ UTC و وقتی در ۱۵ دقیقه‌ی اخیر خبری نرفته و انتشاری در جریان نیست. حجم و رشد روزانه در خلاصه‌ی اجرا؛ هشدار از ۹۰۰ مگابایت. نام آن به فهرست `pages.yml` اضافه شد.
 - بازگشت: revert همین کامیت (فایل‌های قبلی در تاریخچه‌ی git هستند).
-- وضعیت بازبینی: منتظر تأیید مدیر
+- پیش از ادغام (اجرای 51486963033 روی `803dd1a8`): بسته‌ی فشرده‌ی انتشار ۹۷۲ مگابایت. عدد پس از ادغام در CL-2026-12-23-14 می‌آید.
+- وضعیت بازبینی: تأیید مدیر، ۲۳ دسامبر ۲۰۲۶؛ ادغام ۲۴ دسامبر، پنجره‌ی شبانه
 
 ### CL-2026-12-23-10 — کتابخانه: هدف ۱٬۰۰۰ کتاب، کتاب‌های تازه، برداشتن سقف روزانه‌ی خلاصه
 - نوع: content / decision (دستور صریح مدیر، ۲۳ دسامبر ۲۰۲۶). فقط داده و مستندات؛ هیچ اسکریپت، قالب یا workflow تغییر نکرد.
@@ -64,6 +65,14 @@
 - بازگشت: revert همین کامیت و اجرای «Search upkeep». پیش از revert باید `python3 scripts/fa_only.py --restore` روی صفحه‌ها اجرا و کامیت شود.
 - خطای شناخته‌شده: ۱۸ یافته‌ی قدیمی `search` در صفحه‌ی اول شش زبان دیگر، با تأیید مدیر پذیرفته و در فهرست انتظار `PLAN-2027-Q1.md` ثبت شد.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)
+
+### 2026-12-23 · Science & Technology · Claude's review of Bitcoin's post-quantum upgrade (Anthropic crypto-notes, fact check)
+- گزارش دوزبانه و راستی‌آزمایی یادداشت 000011 مخزن anthropics/crypto-notes (بازبینی ۱۷فصلی طرح ۷ دسامبر توسعه‌دهندگان بیت‌کوین): اثبات امنیت SHRINCS، شکاف کانال پرداخت و کیف پول، سه دام دستگاه‌های امضا، هزینهٔ جای بلوک با ستون سرانه، شرکت‌ها و نام‌های مرتبط، وضعیت بازار و پنج پیامد. عددها از متن خود یادداشت گرفته و با CoinDesk، Bitcoin Magazine و Delving Bitcoin تطبیق داده شد. عکس مرتبط از ویکی‌مدیا کامنز (IBM Quantum System One، OJB Quantum، CC BY 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, photo, PDF, listings, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
+### 2026-12-23 · Economy & Markets · The economics of Iranian cinemas (SAMFA box-office data, fact check)
+- گزارش دوزبانه و راستی‌آزمایی اقتصاد سینمای ایران (آمار سمفا در نیمهٔ نخست ۱۴۰۳ تا ۱۴۰۵، پاییز ۱۴۰۵، درآمد هر سانس، حساب بلیت خانواده، مقایسهٔ سرانه با ترکیه و فرانسه)، با عکس ویکی‌مدیا کامنز (GTVM92، CC BY-SA 4.0)، PDF و کارت فهرست. پیوند از دو گزارش مرتبط (شب یلدا، اقتصاد شبانه) و واژه‌های پیوند خودکار در data/links.json. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, photo, PDF, listings, two read-more links, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
 
 ### 2026-12-23 · Mining & industry · Iran, the world's largest strontium producer (celestine, Semnan)
 - گزارش مرجع دوزبانه استرانسیوم و سلستین (۱۱ بخش، پرسش‌های پرتکرار، تاریخچه تولید از نشریه‌های USGS، محاسبه ارزش افزوده)، با سه پرونده شرکت تازه (اباسکو، یگانه کانی سمنان، آرسس)، عکس مرتبط ویکی‌مدیا کامنز (Ivar Leidus، CC BY-SA 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.

@@ -1,0 +1,384 @@
+{
+ "slug": "claude-bitcoin-post-quantum-upgrade-review",
+ "template": "eu-india-trade-agreement-2026",
+ "title_fa": "بازبینی ۱۷فصلی Claude از سپر کوانتومی بیت‌کوین؛ چه محکم بود و شکاف کجاست؟",
+ "title_en": "Claude's 17-chapter review of Bitcoin's quantum shield: what held, and where the gaps are",
+ "desc_fa": "Anthropic ۲۲۲ یادداشت رمزنگاری با امضای Claude منتشر کرد. راستی‌آزمایی بازبینی ارتقای پساکوانتومی بیت‌کوین: اثبات چه می‌گوید، شکاف‌ها کجاست و هزینه‌اش چقدر است.",
+ "desc_en": "Anthropic published 222 cryptography notes signed by Claude. A fact check of its review of Bitcoin's post-quantum upgrade: what the proof shows, where the gaps are and what it costs.",
+ "sub_fa": "ریاضیِ امضای پشتیبان از آزمون بیرون آمد؛ شکاف‌ها در کیف پول، قرارداد و کارمزد است. راستی‌آزمایی عدد به عدد، با توضیح ساده و پنج پیامد برای امنیت سایبری و بازار رمزارز",
+ "sub_en": "The mathematics of the backup signature passed its test; the gaps are in wallets, contracts and fees. A number-by-number fact check, a plain-language guide and five consequences for cybersecurity and crypto",
+ "badge_fa": "علم و فناوری · امنیت رمزارز",
+ "badge_en": "Science & Technology · Crypto security",
+ "alt_fa": "طبقه‌های طلایی و لوله‌های سرمایش یک رایانهٔ کوانتومی IBM Quantum System One که از سقف آویزان است، تصویر مرتبط",
+ "alt_en": "The gold-plated stages and cooling lines of an IBM Quantum System One quantum computer hanging from the ceiling, related image",
+ "caption_fa": "رایانهٔ کوانتومی IBM Quantum System One؛ تصویر مرتبط، این دستگاه موضوع خبر نیست · عکس: OJB Quantum، <a href=\"https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg\" rel=\"noopener\">ویکی‌مدیا کامنز</a>، <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"noopener\">CC BY 4.0</a> (برش‌خورده)",
+ "caption_en": "An IBM Quantum System One quantum computer; related image, this machine is not the subject of the story · Photo: OJB Quantum, <a href=\"https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"noopener\">CC BY 4.0</a> (cropped)",
+ "gloss_fa": [
+  [
+   "امضای دیجیتال",
+   "مُهری ریاضی که ثابت می‌کند صاحب کلید خصوصی با یک تراکنش موافق است."
+  ],
+  [
+   "منحنی بیضوی",
+   "ریاضیِ پشت امضای امروز بیت‌کوین؛ رایانهٔ کوانتومی بزرگ می‌تواند آن را بشکند."
+  ],
+  [
+   "رمزنگاری پساکوانتومی",
+   "روش‌هایی که حتی در برابر رایانهٔ کوانتومی هم مقاوم شمرده می‌شوند."
+  ],
+  [
+   "تابع هش",
+   "تابعی یک‌طرفه که از هر داده یک اثر انگشت کوتاه می‌سازد؛ SHA-256 نمونهٔ آن در بیت‌کوین است."
+  ],
+  [
+   "SHRINCS",
+   "امضای مبتنی بر هش که برای بیت‌کوین پیشنهاد شده؛ امن ولی بزرگ."
+  ],
+  [
+   "P-521",
+   "منحنی بیضوی بزرگ‌تری که طرح برای استفادهٔ روزمره پیشنهاد می‌کند."
+  ],
+  [
+   "برگ (leaf)",
+   "یکی از چند راه خرج که در یک خروجی بیت‌کوین پنهان است."
+  ],
+  [
+   "جست‌وجوی کور",
+   "آزمودن یکی‌یکی همهٔ حالت‌ها؛ کندترین و آخرین راه حمله."
+  ],
+  [
+   "باحالت و بدون‌حالت",
+   "دو شیوهٔ امضای SHRINCS؛ اولی شمارنده می‌خواهد و کوچک است، دومی شمارنده نمی‌خواهد و بزرگ است."
+  ],
+  [
+   "کانال پرداخت",
+   "قراردادی دونفره برای پرداخت‌های سریع بیرون از زنجیره؛ پایهٔ شبکهٔ Lightning."
+  ],
+  [
+   "Lean",
+   "ابزاری که درستی گام‌های یک اثبات ریاضی را با رایانه وارسی می‌کند."
+  ],
+  [
+   "عبارت بازیابی",
+   "۱۲ یا ۲۴ کلمه‌ای که همهٔ کلیدهای یک کیف پول از آن ساخته می‌شود."
+  ]
+ ],
+ "gloss_en": [
+  [
+   "Digital signature",
+   "A mathematical seal proving that the holder of a private key approves a transaction."
+  ],
+  [
+   "Elliptic curve",
+   "The mathematics behind Bitcoin's signatures today; a large quantum computer could break it."
+  ],
+  [
+   "Post-quantum cryptography",
+   "Methods regarded as secure even against a quantum computer."
+  ],
+  [
+   "Hash function",
+   "A one-way function that turns any data into a short fingerprint; SHA-256 is Bitcoin's."
+  ],
+  [
+   "SHRINCS",
+   "A hash-based signature proposed for Bitcoin: secure but large."
+  ],
+  [
+   "P-521",
+   "A larger elliptic curve that the design proposes for everyday use."
+  ],
+  [
+   "Leaf",
+   "One of several spending routes hidden inside a Bitcoin output."
+  ],
+  [
+   "Brute force",
+   "Trying every possibility one by one; the slowest attack and the last resort."
+  ],
+  [
+   "Stateful and stateless",
+   "SHRINCS's two ways of signing: the first needs a counter and is small, the second needs none and is large."
+  ],
+  [
+   "Payment channel",
+   "A two-party contract for fast payments off the chain; the basis of the Lightning network."
+  ],
+  [
+   "Lean",
+   "A tool that checks the steps of a mathematical proof by computer."
+  ],
+  [
+   "Seed phrase",
+   "The 12 or 24 words from which all of a wallet's keys are derived."
+  ]
+ ],
+ "more_fa": [
+  [
+   "bitcoin-quantum-computing-threat.html",
+   "آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟"
+  ],
+  [
+   "ethereum-vitalik-ai-quantum-security.html",
+   "اتریوم و آزمون بزرگ امنیت"
+  ],
+  [
+   "quantum-race.html",
+   "رقابت کوانتومی؛ مسابقهٔ تازهٔ قدرت‌ها"
+  ],
+  [
+   "satoshi-era-bitcoin-awakens.html",
+   "بیداری بیت‌کوین‌های دوران ساتوشی"
+  ],
+  [
+   "ai-cyberattacks-bitcoin-decentralization-2026.html",
+   "هوش مصنوعی، هک و بیت‌کوین: آیا تمرکززدایی پاسخ است؟"
+  ],
+  [
+   "book-mastering-bitcoin.html",
+   "خلاصهٔ کتاب تسلط بر بیت‌کوین"
+  ],
+  [
+   "technology.html",
+   "گزارش‌های علم و فناوری"
+  ]
+ ],
+ "more_en": [
+  [
+   "bitcoin-quantum-computing-threat.en.html",
+   "Can quantum computing break Bitcoin?"
+  ],
+  [
+   "ethereum-vitalik-ai-quantum-security.en.html",
+   "Ethereum's big security test"
+  ],
+  [
+   "quantum-race.en.html",
+   "The quantum race"
+  ],
+  [
+   "satoshi-era-bitcoin-awakens.en.html",
+   "Satoshi-era bitcoin awakens"
+  ],
+  [
+   "ai-cyberattacks-bitcoin-decentralization-2026.en.html",
+   "AI, hacking and bitcoin: is decentralisation the answer?"
+  ],
+  [
+   "book-mastering-bitcoin.en.html",
+   "Book summary: Mastering Bitcoin"
+  ],
+  [
+   "technology.en.html",
+   "More from Science & Technology"
+  ]
+ ],
+ "stats": [
+  {
+   "fa_b": "۲۲۲",
+   "fa": "یادداشت رمزنگاری با امضای Claude",
+   "en_b": "222",
+   "en": "Cryptography notes signed by Claude"
+  },
+  {
+   "fa_b": "۱۷ فصل",
+   "fa": "بازبینی طرح ارتقای بیت‌کوین",
+   "en_b": "17 chapters",
+   "en": "Review of Bitcoin's upgrade design"
+  },
+  {
+   "fa_b": "۲ به توان ۱۲۷",
+   "fa": "پرس‌وجوی هش برای جعل، حتی میان ۱۳۴ میلیون کلید",
+   "en_b": "2^127",
+   "en": "Hash queries to forge, even across 134 million keys"
+  },
+  {
+   "fa_b": "۳۲۱ از ۴٬۷۲۸",
+   "fa": "پرداخت در هر بلوک با امضای پشتیبان بزرگ",
+   "en_b": "321 of 4,728",
+   "en": "Payments per block with the large backup signature"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic، مخزن crypto-notes، یادداشت 000011: «Notes on a design for a Bitcoin cryptography upgrade» (By Claude)",
+   "https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade"
+  ],
+  [
+   "همان یادداشت، فصل ۱۲: امنیت SHRINCS و کران جعل روی کلیدهای بسیار",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/12-security.md"
+  ],
+  [
+   "همان یادداشت، فصل ۸: جای بلوک",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/08-block-space.md"
+  ],
+  [
+   "همان یادداشت، فصل ۱۳: سه دام برای دستگاه‌های امضا",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/13-signing-devices.md"
+  ],
+  [
+   "همان یادداشت، فهرست درستی‌سنجی (SOUNDNESS.md)",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/SOUNDNESS.md"
+  ],
+  [
+   "Antoine Poinsot و همکاران، «Design for a Bitcoin cryptography upgrade»، Delving Bitcoin، ۷ دسامبر ۲۰۲۶",
+   "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+  ],
+  [
+   "Delving Bitcoin، راهنمای خوانندگان یادداشت Anthropic با دادهٔ اندازه‌گیری‌شدهٔ جای بلوک، ۲۲ دسامبر ۲۰۲۶",
+   "https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972"
+  ],
+  [
+   "CoinDesk، بازبینی Claude از دفاع کوانتومی بیت‌کوین و شکاف‌های آن، ۲۳ دسامبر ۲۰۲۶",
+   "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers"
+  ],
+  [
+   "Bitcoin Magazine، انتشار یادداشت‌های Claude دربارهٔ ارتقای رمزنگاری بیت‌کوین، ۲۲ دسامبر ۲۰۲۶",
+   "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes"
+  ],
+  [
+   "PostQuantum.com، طرح Waystone و حذف Tripwire، ۱۷ دسامبر ۲۰۲۶",
+   "https://postquantum.com/security-pqc/bitcoin-waystone-post-quantum-proposal/"
+  ],
+  [
+   "Blockhead، دو طرح رقیب Hashstone و Waystone، ۲۱ دسامبر ۲۰۲۶",
+   "https://www.blockhead.co/2026/12/21/bitcoin-developers-split-over-hashstone-and-waystone/"
+  ],
+  [
+   "Blockstream Research، معرفی SHRINCS",
+   "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/"
+  ],
+  [
+   "مخزن مشخصات SHRINCS",
+   "https://github.com/SHRINCS/shrincs-bip"
+  ],
+  [
+   "Quartz، ممنوعیت استفاده از Claude برای ساخت روش‌های تازهٔ شکستن رمزنگاری، ۸ دسامبر ۲۰۲۶",
+   "https://qz.com/anthropic-claude-ban-break-encryption-usage-policy-120826"
+  ],
+  [
+   "Crypto Briefing، هشدار پساکوانتومی و افت بازار، ۳ دسامبر ۲۰۲۶",
+   "https://cryptobriefing.com/bitcoin-slides-nsa-quantum-warning/"
+  ],
+  [
+   "Crypto Times، قیمت بیت‌کوین پس از انتشار یادداشت‌ها، ۲۳ دسامبر ۲۰۲۶",
+   "https://www.cryptotimes.io/2026/12/23/bitcoin-price-hits-49k-after-claude-quantum-notes-10b-expiry-next/"
+  ],
+  [
+   "Unchained، جهش Zcash و بیت‌کوین و پس دادن بخشی از آن، ۲۳ دسامبر ۲۰۲۶",
+   "https://unchainedcrypto.com/zcash-tops-840-as-bitcoin-and-crypto-rally-after-anthropic-posts-cryptography-notes/"
+  ],
+  [
+   "Al Jazeera، آغاز معاملهٔ سهام Anthropic در Nasdaq، ۱۹ نوامبر ۲۰۲۶",
+   "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo"
+  ],
+  [
+   "Anthropic، مخزن crypto-notes، یادداشت 000012 دربارهٔ Zcash",
+   "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash"
+  ],
+  [
+   "conduition، هرس ابردرخت (hypertree pruning)",
+   "https://conduition.io/cryptography/hypertree-pruning/"
+  ],
+  [
+   "FAEST، مشخصات امضا",
+   "https://faest.info/"
+  ],
+  [
+   "سازمان ملل، چشم‌انداز جمعیت جهان",
+   "https://population.un.org/wpp/"
+  ]
+ ],
+ "sources_en": [
+  [
+   "Anthropic, crypto-notes repository, note 000011: Notes on a design for a Bitcoin cryptography upgrade (By Claude)",
+   "https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade"
+  ],
+  [
+   "Same note, chapter 12: the security of SHRINCS and the many-key forgery bound",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/12-security.md"
+  ],
+  [
+   "Same note, chapter 8: block space",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/08-block-space.md"
+  ],
+  [
+   "Same note, chapter 13: three pitfalls for signing devices",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/13-signing-devices.md"
+  ],
+  [
+   "Same note, soundness list (SOUNDNESS.md)",
+   "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/SOUNDNESS.md"
+  ],
+  [
+   "Antoine Poinsot and collaborators, Design for a Bitcoin cryptography upgrade, Delving Bitcoin, 7 December 2026",
+   "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+  ],
+  [
+   "Delving Bitcoin, a reader's map of Anthropic's note with measured block-space data, 22 December 2026",
+   "https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972"
+  ],
+  [
+   "CoinDesk, inside Claude's review of bitcoin's quantum defences, 23 December 2026",
+   "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers"
+  ],
+  [
+   "Bitcoin Magazine, Claude's notes reviewing Bitcoin's proposed cryptography upgrade, 22 December 2026",
+   "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes"
+  ],
+  [
+   "PostQuantum.com, the Waystone proposal and the removal of the Tripwire, 17 December 2026",
+   "https://postquantum.com/security-pqc/bitcoin-waystone-post-quantum-proposal/"
+  ],
+  [
+   "Blockhead, the rival Hashstone and Waystone designs, 21 December 2026",
+   "https://www.blockhead.co/2026/12/21/bitcoin-developers-split-over-hashstone-and-waystone/"
+  ],
+  [
+   "Blockstream Research, introducing SHRINCS",
+   "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/"
+  ],
+  [
+   "SHRINCS specification repository",
+   "https://github.com/SHRINCS/shrincs-bip"
+  ],
+  [
+   "Quartz, Anthropic bars the use of Claude to develop new ways of breaking encryption, 8 December 2026",
+   "https://qz.com/anthropic-claude-ban-break-encryption-usage-policy-120826"
+  ],
+  [
+   "Crypto Briefing, the post-quantum advisory and the market sell-off, 3 December 2026",
+   "https://cryptobriefing.com/bitcoin-slides-nsa-quantum-warning/"
+  ],
+  [
+   "Crypto Times, bitcoin's price after the notes were published, 23 December 2026",
+   "https://www.cryptotimes.io/2026/12/23/bitcoin-price-hits-49k-after-claude-quantum-notes-10b-expiry-next/"
+  ],
+  [
+   "Unchained, the Zcash and bitcoin rally and its partial reversal, 23 December 2026",
+   "https://unchainedcrypto.com/zcash-tops-840-as-bitcoin-and-crypto-rally-after-anthropic-posts-cryptography-notes/"
+  ],
+  [
+   "Al Jazeera, Anthropic starts trading on Nasdaq, 19 November 2026",
+   "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo"
+  ],
+  [
+   "Anthropic, crypto-notes repository, note 000012 on Zcash",
+   "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash"
+  ],
+  [
+   "conduition, hypertree pruning",
+   "https://conduition.io/cryptography/hypertree-pruning/"
+  ],
+  [
+   "FAEST, signature specification",
+   "https://faest.info/"
+  ],
+  [
+   "United Nations, World Population Prospects",
+   "https://population.un.org/wpp/"
+  ]
+ ],
+ "note_fa": "این گزارش راستی‌آزمایی و تحلیل است. تاریخ بررسی منابع ۲ دی ۱۴۰۵ (۲۳ دسامبر ۲۰۲۶). عددهای فنی از متن یادداشت 000011 در مخزن anthropics/crypto-notes گرفته شده و با گزارش‌های CoinDesk، Bitcoin Magazine و Delving Bitcoin تطبیق داده شده است. ستون‌های سرانه، مقیاس زمانی و تبدیل بلوک به روز محاسبهٔ دیتومان و گرد شده‌اند. یادداشت‌ها به تصریح ناشر خام‌اند و داوری همتا نشده‌اند. بخش ۱۳ تحلیل دیتومان است. این گزارش توصیهٔ سرمایه‌گذاری نیست. مدیریت تولید محتوا: SMA.",
+ "note_en": "A fact check and analysis. Sources checked on 23 December 2026. Technical figures are taken from the text of note 000011 in the anthropics/crypto-notes repository and compared with reports by CoinDesk, Bitcoin Magazine and Delving Bitcoin. The per-person columns, the time-scale illustration and the conversions from blocks to days are Ditoman's calculations and are rounded. The notes are, by their publisher's own description, unpolished and not peer reviewed. Section 13 is Ditoman's analysis. This report is not investment advice. Content managed by SMA."
+}
