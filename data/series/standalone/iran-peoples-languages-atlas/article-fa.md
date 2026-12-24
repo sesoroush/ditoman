@@ -382,11 +382,11 @@
 | پیش از تاریخ | [غارهای دره خرم‌آباد](iran-unesco.html#khorramabad-valley) | انسان پیش از هر نام قومی اینجا زندگی کرده است |
 | هزاره پنجم پیش از میلاد | [نخستین لایه‌های شوش](iran-unesco.html#susa) | یکی از کهن‌ترین شهرهای جهان در خوزستان |
 | حدود ۳۲۰۰ تا ۱۸۰۰ پیش از میلاد | [شهر سوخته](https://whc.unesco.org/en/list/1456/) | شهری با محله‌های جدا برای زندگی، کار و خاک‌سپاری |
-| هزاره سوم تا اول پیش از میلاد | [زبان عیلامی](https://www.iranicaonline.org/articles/iran-vii3-elamite/) | زبانی نوشتاری که خویشاوند قطعی برایش شناخته نشده است |
+| هزاره سوم تا اول پیش از میلاد | [زبان عیلامی](https://www.iranicaonline.org/articles/elam-v/) | زبانی نوشتاری که خویشاوند قطعی برایش شناخته نشده است |
 | ۵۲۱ پیش از میلاد | [بیستون](iran-unesco.html#bisotun) | یک متن به سه زبان: فارسی باستان، عیلامی و بابلی |
 | روزگار هخامنشی | [بایگانی تخت‌جمشید](https://isac.uchicago.edu/publications/persepolis-fortification-tablets) | حساب‌وکتاب روزانه به عیلامی و آرامی |
-| سده سوم میلادی | [نام «ایران»](https://www.iranicaonline.org/articles/iran/) | صورت Ērān در فارسی میانه |
-| از سده یازدهم میلادی | [زبان‌های ترکی](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) | گسترش شاخه اوغوز در فلات ایران |
+| سده سوم میلادی | [نام «ایران»](https://www.iranicaonline.org/articles/eran-eransah/) | صورت Ērān در فارسی میانه |
+| از سده یازدهم میلادی | [زبان‌های ترکی](https://www.iranicaonline.org/articles/azerbaijan-viii/) | گسترش شاخه اوغوز در فلات ایران |
 | روزگار صفوی | [کوچ کردها به شمال خراسان](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/) | زبانی از غرب که در شمال‌شرق خانه کرد |
 | ۲۰۲۶ | [الموت](iran-unesco.html#alamut) و [لالایی](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) | تازه‌ترین ثبت‌های ایران در دو فهرست یونسکو |
 
@@ -414,7 +414,7 @@
 
 @@FIG photos/iran-peoples-languages-atlas/monastery.webp|قره‌کلیسا زیر آسمان شب، آذربایجان غربی. عکس آرشیوی: [MohammadReza Domiri Ganji](https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg)، ویکی‌مدیا کامنز، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، برش‌خورده.
 
-سرشماری درباره دین عدد دارد، ولی فقط درباره پاسخ ثبت‌شده. جدول زیر [سرشماری ۱۳۹۵](https://data.un.org/Data.aspx?d=POP&f=tableCode%3A28%3BcountryCode%3A364) است، آن‌طور که بخش آمار سازمان ملل منتشر کرده:
+سرشماری درباره دین عدد دارد، ولی فقط درباره پاسخ ثبت‌شده. جدول زیر از [سالنامه آماری ۱۳۹۵](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) مرکز آمار ایران است (جدول ۳-۱۷)، بر پایه سرشماری همان سال:
 
 | پاسخ ثبت‌شده | شمار | از هر ۱۰۰ هزار نفر |
 |---|---|---|

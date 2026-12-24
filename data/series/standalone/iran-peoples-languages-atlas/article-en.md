@@ -382,11 +382,11 @@ Iran's diversity is not new. Long before today's names were made, this land was 
 | Prehistory | [Caves of the Khorramabad valley](iran-unesco.en.html#khorramabad-valley) | People lived here before any ethnic name |
 | 5th millennium BCE | [First layers of Susa](iran-unesco.en.html#susa) | One of the oldest cities in the world, in Khuzestan |
 | About 3200 to 1800 BCE | [Shahr-e Sukhteh](https://whc.unesco.org/en/list/1456/) | A city with separate quarters for living, working and burial |
-| 3rd to 1st millennium BCE | [The Elamite language](https://www.iranicaonline.org/articles/iran-vii3-elamite/) | A written language with no proven relatives |
+| 3rd to 1st millennium BCE | [The Elamite language](https://www.iranicaonline.org/articles/elam-v/) | A written language with no proven relatives |
 | 521 BCE | [Bisotun](iran-unesco.en.html#bisotun) | One text in three languages: Old Persian, Elamite and Babylonian |
 | Achaemenid period | [The Persepolis archive](https://isac.uchicago.edu/publications/persepolis-fortification-tablets) | Daily accounts kept in Elamite and Aramaic |
-| 3rd century CE | [The name "Iran"](https://www.iranicaonline.org/articles/iran/) | The form Ērān in Middle Persian |
-| From the 11th century CE | [Turkic languages](https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/) | The Oghuz branch spreads across the plateau |
+| 3rd century CE | [The name "Iran"](https://www.iranicaonline.org/articles/eran-eransah/) | The form Ērān in Middle Persian |
+| From the 11th century CE | [Turkic languages](https://www.iranicaonline.org/articles/azerbaijan-viii/) | The Oghuz branch spreads across the plateau |
 | Safavid period | [Kurds move to northern Khorasan](https://www.iranicaonline.org/articles/iran-v1-peoples-survey/) | A language of the west makes a home in the northeast |
 | 2026 | [Alamut](iran-unesco.en.html#alamut) and [lullabies](https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists) | Iran's newest entries on two UNESCO lists |
 
@@ -414,7 +414,7 @@ Rituals are where neighbours meet. Most of the rows below are kept by several pe
 
 @@FIG photos/iran-peoples-languages-atlas/monastery.webp|Saint Thaddeus monastery under the night sky, West Azerbaijan. Archive photo: [MohammadReza Domiri Ganji](https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg), Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.
 
-The census has figures on religion, but only for the answer recorded. This is the [2016 census](https://data.un.org/Data.aspx?d=POP&f=tableCode%3A28%3BcountryCode%3A364) as published by the United Nations Statistics Division:
+The census has figures on religion, but only for the answer recorded. The table below comes from the [Statistical Yearbook 1395](https://irandataportal.syr.edu/wp-content/uploads/Population-3.pdf) of the Statistical Centre of Iran (table 3-17) and rests on the 2016 census:
 
 | Answer recorded | Number | Per 100,000 people |
 |---|---|---|
