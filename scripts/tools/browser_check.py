@@ -3,21 +3,47 @@
     python3 -m http.server 8765 &            # from the repo root
     python3 scripts/tools/browser_check.py   # needs playwright and Chrome
 
+    TOOLS_BASE=https://ditoman.com/ TOOLS_SHOTS=shots python3 scripts/tools/browser_check.py
+                                             # the published site; TOOLS_SHOTS keeps pictures of every page (390 and 1440)
+
 Fails on a JavaScript error, sideways scroll, an empty result, or a figure that differs from the expected one.
 """
-import asyncio, json, pathlib, re, sys
+import asyncio
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-import os
-BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")   # another port: TOOLS_BASE=http://localhost:8767/
+BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")
+LIVE = BASE.startswith("https://")
+SHOTS = os.environ.get("TOOLS_SHOTS")
 PAGES = ["tools", "currency-converter", "gold-calculator", "coin-bubble-calculator", "loan-calculator", "deposit-calculator",
          "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator"]
 WIDTHS = [(320, 640), (390, 844), (768, 1024), (1440, 900)]
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
-R = json.loads((ROOT / "market/latest.json").read_text(encoding="utf-8"))
-USD, G18, COIN = (R["iran"][k]["value_toman"] for k in ("usd", "gold18_gram", "coin_emami"))
-OZ = R["global"]["gold"]["value"]
+
+
+def data(path):
+    """a data file, from the same place as the pages"""
+    if LIVE:
+        ask = urllib.request.Request(BASE + path, headers={"User-Agent": "Mozilla/5.0 (Ditoman tools check, headless)", "Cache-Control": "no-cache"})
+        return json.loads(urllib.request.urlopen(ask, timeout=30).read().decode("utf-8"))
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def rates(d):
+    """the figures the checks use, from the price file the page itself received"""
+    global USD, G18, COIN, OZ
+    USD, G18, COIN = (d["iran"][k]["value_toman"] for k in ("usd", "gold18_gram", "coin_emami"))
+    OZ = d["global"]["gold"]["value"]
+
+
+rates(data("market/latest.json"))
 
 
 def n(text):
@@ -64,7 +90,7 @@ async def checks(pg, page, lang, bad):
         await expect(bad, "coin bubble", n(await out(pg, "coin", "bubble")), COIN - intr)
         await pg.locator('[data-tool="coin"] [data-k="type"]').select_option("half")
         await pg.wait_for_timeout(400)
-        half = json.loads((ROOT / "market/series/coin_half.json").read_text())["data"][-1][1]
+        half = data("market/series/coin_half.json")["data"][-1][1]
         await expect(bad, "half coin bubble", n(await out(pg, "coin", "bubble")), half - intr / 2)
         if not re.search(r"۱۴" if lang == "fa" else r"20\d\d", await out(pg, "coin", "day")): bad.append("no day beside the half coin's price")
     if page == "loan-calculator":
@@ -125,8 +151,16 @@ async def main():
                     pg.on("pageerror", lambda e: errs.append(str(e)))
                     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)
                     await pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
-                    await pg.goto(BASE + page + (".en.html" if lang == "en" else ".html"), wait_until="load")
-                    await pg.wait_for_timeout(700)
+                    got = []
+                    pg.on("response", lambda r: got.append(r) if "/market/latest.json" in r.url else None)
+                    answer = await pg.goto(BASE + page + (".en.html" if lang == "en" else ".html"), wait_until="load")
+                    if not answer or answer.status != 200:
+                        seen += 1; bad_all.append(f"{page} [{lang} {w}] HTTP {answer.status if answer else 'no answer'}"); await ctx.close(); continue
+                    await pg.wait_for_timeout(2000 if LIVE else 700)
+                    try:
+                        if got: rates(json.loads(await got[-1].text()))
+                    except Exception:   # the body is gone from the browser's memory: the file read at the start is used
+                        pass
                     over = await pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if over > 1: bad.append(f"sideways scroll of {over}px")
                     out_of_box = await pg.evaluate("""[...document.querySelectorAll('.ft-res dd, .ft-res dt, .ft-big')].filter(e => {
@@ -142,6 +176,9 @@ async def main():
                     stamps = await pg.evaluate("[...document.querySelectorAll('[data-rates-stamp]')].map(e => e.textContent)")
                     for x in stamps:   # the day is always there, not only a clock time
                         if not re.search(r"۱۴\d\d" if lang == "fa" else r"\d{1,2} [A-Z][a-z]{2} 20\d\d", x): bad.append("no date in the rates line: " + x[:60])
+                    if SHOTS and w in (390, 1440):
+                        pathlib.Path(SHOTS).mkdir(exist_ok=True)
+                        await pg.screenshot(path=f"{SHOTS}/{page}-{lang}-{w}.jpg", type="jpeg", quality=70, full_page=w == 390)
                     if w == 390: await checks(pg, page, lang, bad)
                     bad += ["JS: " + e for e in errs]
                     seen += 1
