@@ -229,7 +229,7 @@ def tools(K):
              h1=("محاسبه‌ی عیدی، سنوات و مرخصی مانده", "Eidi, severance and unused-leave calculator"),
              lede=("مزد ماهانه و روزهای کار امسال را وارد کنید تا عیدی قانونی، سنوات و پول مرخصی مانده را ببینید. کف و سقف عیدی سال ۱۴۰۵ در حساب آمده است.",
                    "Enter the monthly wage and the days worked this year to see the legal new-year bonus, severance and pay for unused leave. The 1405 floor and ceiling of the bonus are built in."),
-             how=[("h2", "عیدی", "The new-year bonus (eidi)"),
+             how=[("h2", "عیدی کارگران", "The new-year bonus (eidi)"),
                   ("p", "کارگران مشمول قانون کار برای یک سال کامل، ۶۰ روز مزد عیدی می‌گیرند و سقف آن ۹۰ روزِ حداقل مزد است. با حداقل مزد ۱۴۰۵، کف عیدی ۳۳٬۲۵۱٬۱۰۰ تومان و سقف آن ۴۹٬۸۷۶٬۶۵۰ تومان می‌شود. کارکرد کمتر از یک سال به نسبت روزها حساب می‌شود.",
                    "Workers covered by the Labour Code receive 60 days' wage for a full year, capped at 90 days of the minimum wage. At the 1405 minimum the bonus runs from 33,251,100 to 49,876,650 tomans. Less than a year is counted in proportion to the days worked."),
                   ("fx", "عیدی = ۶۰ × مزد روزانه × روزهای کار ÷ ۳۶۵؛ حداکثر ۹۰ × ۵۵۴٬۱۸۵ × روزهای کار ÷ ۳۶۵<br>سنوات = ۳۰ × آخرین مزد روزانه × سال‌های کار<br>مرخصی مانده = مزد روزانه × روزهای مانده",
