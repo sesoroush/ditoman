@@ -37,3 +37,9 @@
 
 ## فرمان‌ها
 `python3 scripts/media_site.py plan | move | apply | restore | check | live | report`
+
+## تصمیم‌های مدیر، ۲۴ دسامبر ۲۰۲۶
+- تا وقتی Pages source مخزن ditoman-media «GitHub Actions» تأیید نشده (سطر `Pages source: workflow` در لاگ «Publish pictures»)، هیچ عکسی منتقل نمی‌شود.
+- پیوست zip داخل `pdf/starship-earth-to-earth-39-minutes.pdf` فعلاً می‌ماند؛ تصمیمش با مدیر است و جدا اعلام می‌شود.
+- `data/i18n` فعلاً روی سایت می‌ماند، تا تکلیف PR #82 روشن شود.
+- دامنه‌ی `media.ditoman.com` و تغییر نشانی پایه پس از نخستین دسته و تأیید زنده بودن آن انجام می‌شود، نه پیش از آن.
