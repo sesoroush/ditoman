@@ -1151,7 +1151,14 @@ html[data-lang="fa"] .tk-item b, html[data-lang="fa"] .tk-item i, html[data-lang
     width: min(300px, 26vw); margin-block: auto; aspect-ratio: 1 / 1; height: auto; max-height: 100%;
     background: url("img/neon-logo.webp") center / contain no-repeat; opacity: .95; pointer-events: none;
   }
+  /* The emblem is out of the flow, so this block keeps its place free: the emblem as skin.css draws it (240px, 22vw on
+     small laptops), its ring, the scrollbar and some air. Nothing here can run under it at any width or font size (24 Dec 2026) */
+  .page-hero .wrap { padding-inline-end: calc(min(240px, 22vw) + 44px); }
+  #price-summary small a { display: inline-block; }   /* prices.html: the source name goes to the next line whole */
 }
+/* prices pages: a chart keeps its drawn width, so without this the page stayed as wide as the old screen after a phone was
+   turned upright or a window was made narrower (24 Dec 2026) */
+.ph-grid > * { min-width: 0; }
 
 /* ===== Hybrid editorial pass (21 Nov 2026): shorter intro, stronger lead story, editorial first row, learning band ===== */
 /* 1. Intro: one title, one sentence, the three pillars as small links */
