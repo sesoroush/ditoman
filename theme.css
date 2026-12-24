@@ -2157,13 +2157,22 @@ header.hd2 .hd2-tabs a { flex: 1; display: flex; align-items: center; justify-co
 header.hd2 .hd2-tabs a.active { color: #090909 !important; }
 header.hd2 .hd2-tabs a.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 4px; background: #FFD000; }
 header.hd2 .hd2-tabs a:focus-visible, header.hd2 .hd2-tl:focus-visible { outline: 2px solid #FFD000; outline-offset: -4px; }
-/* the menu: a side drawer at the far end of the bar (left in Persian, right in English) */
+/* the menu on phones: a side drawer at the far end of the bar, so the button that closes it stays visible beside it */
 header.hd2 .menu-panel.mp { position: fixed !important; top: 0 !important; bottom: 0 !important; inset-inline-end: 0 !important; inset-inline-start: auto !important;
   width: min(400px, 88vw) !important; height: 100% !important; overflow-y: auto; overscroll-behavior: contain; z-index: 120 !important;
   background: #0e1012 !important; box-shadow: 0 0 40px rgba(0,0,0,.45); padding: 18px 0 60px !important; opacity: 1 !important;
   transform: translateX(-100%) !important; transition: transform .22s ease !important; }
 html[dir="ltr"] header.hd2 .menu-panel.mp, html[data-lang="en"] header.hd2 .menu-panel.mp { transform: translateX(100%) !important; }
 header.hd2 .menu-panel.mp.show, html[dir="ltr"] header.hd2 .menu-panel.mp.show, html[data-lang="en"] header.hd2 .menu-panel.mp.show { transform: none !important; }
+/* the menu on computers and tablets: it opens right under its button, on the same side (right in Persian, left in English; 24 Dec 2026).
+   menu.js measures the button and sets --mp-x, because some templates have a wider bar */
+@media (min-width: 768px) {
+  header.hd2 .menu-panel.mp { position: absolute !important; top: 96px !important; bottom: auto !important;
+    inset-inline-start: var(--mp-x, max(16px, calc((100% - 1180px) / 2))) !important; inset-inline-end: auto !important;
+    box-sizing: border-box !important; width: 400px !important; height: auto !important; max-height: calc(100vh - 112px) !important; max-height: calc(100dvh - 112px) !important; padding-bottom: 24px !important; }
+  header.hd2 .menu-panel.mp:not(.show), html[dir="ltr"] header.hd2 .menu-panel.mp:not(.show), html[data-lang="en"] header.hd2 .menu-panel.mp:not(.show) {
+    opacity: 0 !important; transform: translateY(-8px) !important; }
+}
 header.hd2 .mp .mp-cols { display: block !important; }
 header.hd2 .mp .menu-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
 body[data-nav="2"].menu-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 110; }

@@ -4,7 +4,16 @@
   var panel = document.getElementById("menuPanel");
   if (!btn || !panel) return;
 
+  // wide screens: the panel opens under its button, so theme.css gets the button's distance from the start edge of the header
+  function place() {
+    var b = btn.getBoundingClientRect(), h = panel.parentNode.getBoundingClientRect();
+    var rtl = getComputedStyle(panel.parentNode).direction === "rtl";
+    panel.style.setProperty("--mp-x", Math.max(0, Math.round(rtl ? h.right - b.right : b.left - h.left)) + "px");
+  }
+  window.addEventListener("resize", function () { if (btn.getAttribute("aria-expanded") === "true") place(); });
+
   function setOpen(open) {
+    if (open) place();
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.classList.toggle("menu-open", open);
