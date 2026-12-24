@@ -9,6 +9,16 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### CL-2026-12-24-03 — بنر ۳۴ کتاب قدیمی و «کتاب امروز» صفحه اول
+- نوع: design / fix (دستور صریح مدیر SMA، ۲۴ دسامبر ۲۰۲۶؛ استثنای FREEZE، فقط همین محدوده) · شاخه: `claude/beautiful-euler-4zipa2`
+- `scripts/books/cover_v2.py`: اگر عنوان بیشتر از دو خط شود یا متن زیرش به پانویس برسد، فونت عنوان از ۱۳۰ پنج‌تا پنج‌تا کم می‌شود (کف ۹۰). بقیه‌ی قالب همان است. آزمون: ۴۰ بنر از ۳۲۷ بنر فعلی با کد قدیم و تازه، پیکسل به پیکسل یکی.
+- `social/<slug>/` برای ۳۴ کتاب دارای `meta.json`: `post.png`، `post.webp`، `card.webp`، `thumb.webp` با `--no-en` دوباره ساخته شد (۱۶۰۰×۹۰۰). صفحه‌ها، متن، تاریخ، عکس‌های انگلیسی و `telegram/` دست نخوردند؛ پستی فرستاده نمی‌شود.
+- `scripts/build_front.py`: «کتاب امروز» کتابی است با تازه‌ترین `posted_at` در `data/books/state.json`، با عنوان و عکس از `search-index.json`؛ اگر پیدا نشود مثل قبل. چیدمان عوض نشد. `index.html` را `home.yml` پس از ادغام می‌سازد (در این شاخه نیست).
+- آزمون: صفحه‌ی اول فارسی و انگلیسی در ۳۹۰ و ۱۴۴۰، بی سرریز افقی و بی خطای کنسول (درخواست‌های بیرونی در آزمون بسته بود).
+- باز: `book-absent-superpower`، `book-stop-letting-everything-affect-you`، `book-cryptocurrency-all-in-one-for-dummies` فایل `meta.json` ندارند و دست نخوردند.
+- بازگشت: revert همین کامیت.
+- وضعیت بازبینی: ready-for-review؛ ادغام پس از تأیید مدیر، با یک push، بین ۲۲ تا ۰۶ UTC
+
 ### 2026-12-24 · Economy & technology · Iran–China contracts and the AI talks
 - گزارش دوزبانه `iran-china-contracts-ai-2026`: خبر گفت‌وگوی شانگهای، جدول زمانی ۲۰۱۶ تا ۲۰۲۶، کارنامه هشت پروژه، تجارت، فرصت‌ها و پرسش‌های پرتکرار. نمودار دوزبانه، دو عکس ویکی‌مدیا کامنز (King of Hearts و Masih mahmudi، CC BY-SA 4.0)، PDF و کارت فهرست. بدون داوری سیاسی. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
