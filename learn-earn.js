@@ -179,7 +179,7 @@
   function ledger(d) {
     var paid = d.payouts.length, si = 0;
     while (si < d.stages.length - 1 && paid >= d.stages[si].to) si++;
-    var st = d.stages[si], next = d.stages[si + 1];
+    var st = d.stages[si];
     var a = st.tmn && amount(st.tmn);
     $("leReward").innerHTML = a ? both(a.fa, a.en) : both("به‌زودی اعلام می‌شود", "To be announced");
     var from = st.from, to = st.to;
@@ -205,9 +205,15 @@
       '<p class="le-count"><b>' + both(faNum(inStage), String(inStage)) + "</b>" + both("از " + faNum(size) + " نفر پاداش گرفته‌اند", "of " + size + " people rewarded") + "</p>" +
       '<div class="le-dots" aria-hidden="true">' + dots + "</div>" +
       '<p class="le-left">' + (left ? both(faNum(left) + " جای خالی مانده است", left + " places left") : both("این مرحله کامل شد", "This stage is complete")) + "</p>" +
-      (next && st.to ? '<p class="le-note">' + (next.tmn
-        ? both("از نفر " + faNum(next.from) + " به بعد، پاداش " + amount(next.tmn).fa + " می‌شود.", "From person " + next.from + ", the reward becomes " + amount(next.tmn).en + ".")
-        : both("از نفر " + faNum(next.from) + " به بعد، پاداش هر نفر کمتر می‌شود. مقدار آن پیش از شروع همان مرحله همین‌جا اعلام می‌شود.", "From person " + next.from + ", the reward per person is smaller. The amount will be announced here before that stage starts.")) + "</p>" : "") +
+      '<div class="le-plan"><h3>' + both("قاعده‌ی مرحله‌ها", "How the stages work") + "</h3><p>" +
+      both("با پر شدن هر مرحله، تعداد گیرنده‌ها و سؤال‌های آزمون دو برابر و پاداش هر نفر نصف می‌شود.", "When a stage fills up, the number of recipients and test questions doubles and the reward per person halves.") + "</p><table><thead><tr><th>" +
+      [both("نفر", "Person"), both("سؤال", "Questions"), both("پاداش هر نفر", "Reward each")].join("</th><th>") + "</th></tr></thead><tbody>" +
+      d.stages.filter(function (x) { return x.to; }).map(function (x) {
+        var m = amount(x.tmn);
+        return "<tr" + (x === st ? ' class="now"' : "") + "><td>" + both(faNum(x.from) + " تا " + faNum(x.to), x.from + " to " + x.to) + "</td><td>" +
+          both(faNum(x.questions), String(x.questions)) + "</td><td>" + both(m.fa, m.en) + "</td></tr>";
+      }).join("") + "</tbody></table><p class=\"le-note\">" +
+      both("مرحله‌های بعدی بعداً همین‌جا اعلام می‌شوند.", "Later stages will be announced here.") + "</p></div>" +
       '<ol class="le-chain">' + rows + "</ol>" +
       '<p class="le-note">' + both("هر پاداش یک تراکنش عمومی روی BNB Smart Chain است و هر کسی می‌تواند آن را بررسی کند. نام کسی منتشر نمی‌شود.", "Every reward is a public transaction on BNB Smart Chain that anyone can check. No names are published.") + "</p>";
     $("leLedger").hidden = false;
