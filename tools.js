@@ -63,6 +63,45 @@
     return faDigits(j[2]) + " " + SOLAR[j[1] - 1] + " " + faDigits(j[0]) + (hm ? "، ساعت " + faDigits(hm) : "");
   }
 
+  /* Solar Hijri -> Gregorian day, [year, month, day] */
+  function j2g(jy, jm, jd) {
+    jy += 1595;
+    var days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+    var gy = 400 * Math.floor(days / 146097); days %= 146097;
+    if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+    gy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    var gd = days + 1, len = [31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], m = 0;
+    while (m < 12 && gd > len[m]) { gd -= len[m]; m++; }
+    return [gy, m + 1, gd];
+  }
+  /* A date typed as «۱۴۰۵/۱۱/۱۵», "15-11-1405" or "2027-02-04" -> days since 1 January 1970; NaN when there is no such day. */
+  function parseDay(v) {
+    var p = (ascii(v).match(/\d+/g) || []).map(Number);
+    if (p.length === 1 && p[0] > 1e7) p = [Math.floor(p[0] / 1e4), Math.floor(p[0] / 100) % 100, p[0] % 100];
+    if (p.length !== 3) return NaN;
+    if (p[2] > 1000) p.reverse();
+    var y = p[0], m = p[1], d = p[2];
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return NaN;
+    if (y >= 1800 && y <= 2200) { var u = Date.UTC(y, m - 1, d), b = new Date(u); return b.getUTCMonth() === m - 1 && b.getUTCDate() === d ? u / 864e5 : NaN; }
+    if (y < 1200 || y > 1600) return NaN;
+    var g = j2g(y, m, d), j = g2j(g[0], g[1], g[2]);
+    return j[0] === y && j[1] === m && j[2] === d ? Date.UTC(g[0], g[1] - 1, g[2]) / 864e5 : NaN;
+  }
+  var SOLAR_EN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
+  /* day number -> {solar: «۱۵ بهمن ۱۴۰۵» / "15 Bahman 1405", world: «۴ فوریه‌ی ۲۰۲۷» / "4 Feb 2027", box: "1405/11/15"} */
+  var WORLD_FA = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"];
+  function dayOut(n, en) {
+    en = en == null ? EN : en;
+    if (!isFinite(n)) return { solar: "—", world: "—", box: "" };
+    var t = new Date(n * 864e5), g = [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()], j = g2j(g[0], g[1], g[2]), z = function (x) { return (x < 10 ? "0" : "") + x; };
+    return { solar: en ? j[2] + " " + SOLAR_EN[j[1] - 1] + " " + j[0] : faDigits(j[2]) + " " + SOLAR[j[1] - 1] + " " + faDigits(j[0]),
+             world: en ? g[2] + " " + MONTH[g[1] - 1] + " " + g[0] : faDigits(g[2]) + " " + WORLD_FA[g[1] - 1] + " " + faDigits(g[0]),
+             box: j[0] + "/" + z(j[1]) + "/" + z(j[2]) };
+  }
+  /* today in Tehran, as a day number */
+  function today(ms) { return Math.floor(((ms == null ? Date.now() : ms) + 12600000) / 864e5); }
+
   // ---------- numbers in words ----------
   var FA_ONE = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
   var FA_TEN = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
@@ -234,6 +273,114 @@
   }
   function convert(amount, fromT, toT, feePct) { return amount * fromT / toT * (1 - (feePct || 0) / 100); }
 
+  /* Buying power between two readings of the consumer price index. at / to: {index, pos}, pos = the year with its fraction. */
+  function inflation(a) {
+    var k = a.to.index / a.at.index, years = a.to.pos - a.at.pos;
+    if (!(k > 0) || !isFinite(a.amount)) return null;
+    return { value: a.amount * k, times: k, growth: k - 1, left: a.amount / k, lost: 1 - 1 / k, years: years, yearly: years > 0 ? Math.pow(k, 1 / years) - 1 : NaN };
+  }
+  /* Labour Code pay in 1405 (tomans): daily minimum wage, monthly allowances set by the Supreme Labour Council, insurance shares and ceiling,
+     and the part of the new-year bonus free of tax (a twelfth of the yearly salary-tax exemption). Change these every spring. */
+  var LABOUR = { year: 1405, days: 365, day: 554185, housing: 3000000, food: 2200000, married: 500000, seniority: 500000, hours: 7.33,
+                 worker: 0.07, employer: 0.23, ceiling: 7, bonusFree: 40000000 };
+  /* One month's pay slip. base and seniority are for a 30-day month. */
+  function payslip(a) {
+    var K = LABOUR, days = a.days, part = Math.min(1, days / 30);
+    if (!(a.base > 0) || !(days > 0)) return null;
+    var hour = (a.base + (a.seniority || 0)) / 30 / K.hours, wage = a.base / 30 * days, sen = (a.seniority || 0) / 30 * days;
+    var o = { hour: hour, wage: wage, seniority: sen, housing: K.housing * part, food: K.food * part, married: a.married ? K.married * part : 0,
+              children: (a.children || 0) * 3 * K.day * part, overtime: (a.overtime || 0) * hour * 1.4, night: (a.night || 0) * hour * 0.35,
+              friday: (a.friday || 0) * hour * 0.4, shift: (wage + sen) * (a.shift || 0) / 100, other: a.other || 0 };
+    o.extra = o.overtime + o.night + o.friday + o.shift;
+    o.allow = o.housing + o.food + o.married + o.children;
+    o.insurable = wage + sen + o.housing + o.food + o.married + o.extra + o.other;   // the child allowance carries no insurance
+    o.gross = o.insurable + o.children;
+    var based = Math.min(o.insurable, K.ceiling * K.day * days);
+    o.insurance = based * K.worker;
+    o.tax = tax(o.gross - o.insurance).tax;
+    o.net = o.gross - o.insurance - o.tax;
+    o.employer = o.gross + based * K.employer;
+    return o;
+  }
+  /* New-year bonus (60 days' wage, at most 90 days of the minimum wage), severance (30 days' last wage a year) and unused leave */
+  function yearEnd(a) {
+    var K = LABOUR, daily = a.wage / 30, part = Math.min(1, Math.max(0, a.days / K.days));
+    if (!(a.wage > 0)) return null;
+    var full = 60 * daily, cap = 90 * K.day, o = { daily: daily, bonus: Math.min(full, cap) * part, capped: full > cap, cap: cap, floor: 60 * K.day };
+    o.taxable = Math.max(0, o.bonus - K.bonusFree);
+    o.severance = 30 * daily * (a.years || 0);
+    o.leave = daily * (a.leave || 0);
+    o.total = o.bonus + o.severance + o.leave;
+    return o;
+  }
+  /* Average due date of several cheques, weighted by their amounts. rows: [{amount, day}], base: the day counting starts from. */
+  function averageDay(rows, base, monthly) {
+    var sum = 0, w = 0, now = 0, first = Infinity, last = -Infinity, r = (monthly || 0) / 100;
+    rows.forEach(function (x) {
+      if (!(x.amount > 0) || !isFinite(x.day)) return;
+      var d = x.day - base;
+      sum += x.amount; w += x.amount * d; now += x.amount / Math.pow(1 + r, d / 30);
+      first = Math.min(first, x.day); last = Math.max(last, x.day);
+    });
+    if (!(sum > 0)) return null;
+    return { total: sum, days: w / sum, day: base + Math.round(w / sum), now: now, first: first, last: last };
+  }
+  /* The rate hidden in buying by instalments: the monthly rate at which the instalments are worth the cash price minus the down payment. */
+  function instalments(a) {
+    var owed = a.cash - (a.down || 0), n = Math.round(a.n), A = a.pay;
+    if (!(owed > 0) || !(n > 0) || !(A > 0)) return null;
+    var total = (a.down || 0) + A * n, o = { owed: owed, total: total, extra: total - a.cash, extraPct: (total - a.cash) / a.cash };
+    if (A * n <= owed) { o.monthly = 0; o.cheap = A * n < owed; }
+    else {
+      var worth = function (i) { return A * (1 - Math.pow(1 + i, -n)) / i; }, lo = 1e-9, hi = 1;
+      while (worth(hi) > owed && hi < 1e6) hi *= 2;
+      for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (worth(m) > owed) lo = m; else hi = m; }
+      o.monthly = (lo + hi) / 2;
+    }
+    o.nominal = o.monthly * 12; o.yearly = Math.pow(1 + o.monthly, 12) - 1;
+    return o;
+  }
+  /* Gold weights in grams; the quote («مظنه») is the price of one mesghal of 705 gold. */
+  var MESGHAL = 4.6083, WEIGHTS = { g: 1, mesghal: MESGHAL, oz: OZ, sut: 0.001, nokhod: MESGHAL / 24, kg: 1000, tola: 11.6638 };
+  var QUOTE = MESGHAL * 705 / 750;   // grams of 18k gold in one quote: 4.3318
+  /* How long until savings reach a price that is itself rising. Rates are yearly percentages. */
+  function goal(a) {
+    var up = Math.pow(1 + (a.priceUp || 0) / 100, 1 / 12), earn = Math.pow(1 + (a.earn || 0) / 100, 1 / 12), price = a.price, have = a.have || 0, m = a.monthly || 0, put = have;
+    if (!(price > 0)) return null;
+    for (var k = 0; k <= 1200; k++) {
+      if (have >= price) return { months: k, price: price, have: have, put: put };
+      have = have * earn + m; put += m; price *= up;
+      if ((k + 1) % 12 === 0) m *= 1 + (a.saveUp || 0) / 100;
+    }
+    return { months: Infinity };
+  }
+  /* the first monthly saving that reaches it in n months */
+  function goalNeed(a, n) {
+    var earn = Math.pow(1 + (a.earn || 0) / 100, 1 / 12), have = a.have || 0, unit = 0, m = 1;
+    for (var k = 0; k < n; k++) { have *= earn; unit = unit * earn + m; if ((k + 1) % 12 === 0) m *= 1 + (a.saveUp || 0) / 100; }
+    return Math.max(0, (a.price * Math.pow(1 + (a.priceUp || 0) / 100, n / 12) - have) / unit);
+  }
+  /* Tehran Stock Exchange: price after a capital increase. cash and bonus are percentages; par value 100 tomans; dps: dividend per share. */
+  function capital(a) {
+    var c = (a.cash || 0) / 100, b = (a.bonus || 0) / 100, par = 100;
+    if (!(a.price > 0) || !(c + b > 0 || a.dps > 0)) return null;
+    var after = (a.price - (a.dps || 0) + par * c) / (1 + c + b), q = a.qty || 0;
+    return { after: after, right: after - par, change: after / a.price - 1, rights: q * c, bonusQty: q * b, pay: q * c * par,
+             before: q * a.price, shares: q * (1 + c + b), value: q * (1 + c + b) * after, dividend: q * (a.dps || 0), worth: q * c * (after - par) };
+  }
+  /* A security with no coupon (Islamic Treasury bills): yield to maturity */
+  function maturity(a) {
+    var paid = a.price * (1 + (a.fee || 0) / 100);
+    if (!(paid > 0) || !(a.days > 0) || !(a.face > 0)) return null;
+    var k = a.face / paid;
+    return { paid: paid, total: k - 1, simple: (k - 1) * 365 / a.days, yearly: Math.pow(k, 365 / a.days) - 1, qty: a.sum ? Math.floor(a.sum / paid) : 0 };
+  }
+  /* What an offer to send money really delivers, against the market rate */
+  function transfer(a) {
+    var got = Math.max(0, a.amount - (a.fixed || 0)) * (1 - (a.pct || 0) / 100) * a.rate, fair = a.amount * a.market;
+    return { got: got, cost: fair - got, costPct: fair ? (fair - got) / fair : NaN, real: got / a.amount };
+  }
+
   /* market/latest.json -> the value of one unit of each thing, in tomans */
   function rates(d) {
     var ir = d.iran || {}, g = d.global || {}, fx = d.forex || {};
@@ -252,7 +399,9 @@
 
   var API = { parse: parse, fmt: fmt, pct: pct, faDigits: faDigits, wordsFa: wordsFa, wordsEn: wordsEn, human: human, gold: gold, gold18World: gold18World,
               coin: coin, COINS: COINS, g2j: g2j, when: when, loan: loan, deposit: deposit, rent: rent, tax: tax, TAX_1405: TAX_1405, average: average, profitLoss: profitLoss,
-              recover: recover, position: position, landed: landed, convert: convert, rates: rates };
+              recover: recover, position: position, landed: landed, convert: convert, rates: rates,
+              j2g: j2g, parseDay: parseDay, dayOut: dayOut, today: today, inflation: inflation, LABOUR: LABOUR, payslip: payslip, yearEnd: yearEnd, averageDay: averageDay,
+              instalments: instalments, WEIGHTS: WEIGHTS, QUOTE: QUOTE, goal: goal, goalNeed: goalNeed, capital: capital, maturity: maturity, transfer: transfer };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   root.DitomanTools = API;
   if (!doc) return;
@@ -273,6 +422,9 @@
     unit: UNITS.map(function (u) { return [u[0], u[1], u[2]]; }),
     carat: [["18", "۱۸ عیار (۷۵۰)", "18k (750)"], ["24", "۲۴ عیار (شمش)", "24k (bullion)"], ["22", "۲۲ عیار", "22k"], ["21.6", "۲۱٫۶ عیار (۹۰۰)", "21.6k (900)"], ["21", "۲۱ عیار", "21k"], ["14", "۱۴ عیار", "14k"]],
     coin: [["emami", "سکه‌ی امامی (طرح جدید)", "Emami coin (new design)"], ["bahar", "سکه‌ی بهار آزادی (طرح قدیم)", "Bahar Azadi coin (old design)"], ["half", "نیم‌سکه", "Half coin"], ["quarter", "ربع‌سکه", "Quarter coin"]],
+    rcur: [["USD", "دلار آمریکا", "US dollar"], ["EUR", "یورو", "Euro"], ["GBP", "پوند انگلیس", "British pound"], ["AED", "درهم امارات", "UAE dirham"], ["TRY", "لیر ترکیه", "Turkish lira"], ["CHF", "فرانک سوئیس", "Swiss franc"]],
+    weight: [["g", "گرم", "Gram"], ["mesghal", "مثقال", "Mesghal (4.6083 g)"], ["oz", "اونس (تروا)", "Troy ounce"], ["sut", "سوت (میلی‌گرم)", "Sut (milligram)"], ["nokhod", "نخود", "Nokhod (1/24 mesghal)"], ["tola", "توله", "Tola"], ["kg", "کیلوگرم", "Kilogram"]],
+    shift: [["0", "نوبت‌کاری ندارم", "No shift work"], ["10", "صبح و عصر (۱۰٪)", "Morning and evening (10%)"], ["15", "صبح، عصر و شب (۱۵٪)", "Morning, evening and night (15%)"], ["22.5", "صبح و شب، یا عصر و شب (۲۲٫۵٪)", "Morning and night, or evening and night (22.5%)"]],
     cur: [["USD", "دلار آمریکا", "US dollar"], ["CNY", "یوان چین", "Chinese yuan"], ["EUR", "یورو", "Euro"], ["AED", "درهم امارات", "UAE dirham"], ["TRY", "لیر ترکیه", "Turkish lira"]]
   };
   function fill(el) {
@@ -311,6 +463,7 @@
       var k = i.getAttribute("data-k");
       if (i.type === "radio") { if (i.checked) o[k] = i.value; }
       else if (i.tagName === "SELECT") o[k] = i.value;
+      else if (i.classList.contains("ft-d")) o[k] = parseDay(i.value);
       else o[k] = parse(i.value);
     });
     return o;
@@ -338,6 +491,7 @@
     el.addEventListener("input", function (e) {
       var t = e.target;
       if (t.classList && t.classList.contains("ft-n")) { t.removeAttribute("data-auto"); regroup(t); }
+      if (!EN && t.classList && t.classList.contains("ft-d") && /\d/.test(t.value)) { var at = t.selectionStart; t.value = faDigits(t.value); try { t.setSelectionRange(at, at); } catch (x) {} }
       run();
     });
     el.addEventListener("change", run);
@@ -577,6 +731,170 @@
       if (!R) return;
       var c = inp(el, "cur").value, a = inp(el, "buyRate"), b = inp(el, "customsRate");
       [a, b].forEach(function (i) { if (i && (i.value === "" || i.getAttribute("data-auto") === "1") && isFinite(R[c])) { setIn(i, R[c], 0); i.setAttribute("data-auto", "1"); } });
+      run();
+    };
+    inp(el, "cur").addEventListener("change", setRate);
+    withRates(function (r) { R = r; setRate(); });
+  };
+
+  // ---------- the second set (25 December 2026) ----------
+  function Hu(n) { var h = human(n); return h ? h + " " + TOMAN : ""; }
+  function z0(x) { return isFinite(x) ? x : 0; }
+  /* «آبان ۱۴۰۵» / "Aban 1405 (Oct–Nov 2026)" */
+  function solarMonth(y, m) {
+    if (!EN) return SOLAR[m - 1] + " " + faDigits(y);
+    var a = j2g(y, m, 1), b = j2g(y, m, 29);
+    return SOLAR_EN[m - 1] + " " + y + " (" + MONTH[a[1] - 1] + (a[0] === b[0] ? "" : " " + a[0]) + "–" + MONTH[b[1] - 1] + " " + b[0] + ")";
+  }
+
+  TOOLS.infl = function (el) {
+    var C = JSON.parse(el.getAttribute("data-cpi")), P = {}, years = Object.keys(C.y).sort(), months = Object.keys(C.m).sort();
+    years.forEach(function (y) { P[y] = { index: C.y[y], pos: +y + 0.5, name: L("میانگین سال " + faDigits(y), y + " average (" + (+y + 621) + "/" + String(+y + 622).slice(2) + ")") }; });
+    months.forEach(function (k) { var y = +k.slice(0, 4), m = +k.slice(5); P[k] = { index: C.m[k], pos: y + (m - 0.5) / 12, name: solarMonth(y, m) }; });
+    var last = months[months.length - 1], group = function (label, keys, on) {
+      return '<optgroup label="' + label + '">' + keys.map(function (k) { return '<option value="' + k + '"' + (k === on ? " selected" : "") + ">" + P[k].name + "</option>"; }).join("") + "</optgroup>";
+    };
+    [["at", "1400"], ["to", last]].forEach(function (x) {
+      inp(el, x[0]).innerHTML = group(L("ماه به ماه", "Month by month"), months.slice().reverse(), x[1]) + group(L("میانگین سال", "Yearly average"), years.slice().reverse(), x[1]);
+    });
+    mount(el, function (v) {
+      var a = P[v.at], b = P[v.to], r = inflation({ amount: v.amount, at: a, to: b });
+      if (!r) return { value: "—", valueH: "", times: "—", growth: "—", yearly: "—", left: "—", lost: "—", word: "" };
+      return { value: T(r.value), valueH: Hu(r.value), times: fmt(r.times, 2) + L(" برابر", "x"), growth: pct(r.growth, 1), yearly: isFinite(r.yearly) ? pct(r.yearly, 1) : "—",
+               left: T(r.left), lost: r.lost > 0 ? { t: pct(r.lost, 1), tone: "down" } : pct(-r.lost, 1),
+               word: L("سبدی که در " + a.name + " با " + T(v.amount) + " خریده می‌شد، در " + b.name + " " + T(r.value) + " قیمت دارد.",
+                       "A basket that cost " + T(v.amount) + " in " + a.name + " costs " + T(r.value) + " in " + b.name + ".") };
+    });
+  };
+
+  TOOLS.pay = function (el) {
+    mount(el, function (v) {
+      var r = payslip({ base: v.base, seniority: z0(v.seniority), days: v.days, married: v.married === "yes", children: z0(v.children), overtime: z0(v.overtime), night: z0(v.night),
+                        friday: z0(v.friday), shift: parseFloat(v.shift) || 0, other: z0(v.other) });
+      if (!r) return { net: "—", netH: "", gross: "—", baseOut: "—", allow: "—", extra: "—", insurance: "—", tax: "—", hour: "—", over: "—", employer: "—", low: "" };
+      return { net: T(r.net), netH: Hu(r.net), gross: T(r.gross), baseOut: T(r.wage + r.seniority), allow: T(r.allow), extra: T(r.extra + r.other), insurance: T(r.insurance), tax: T(r.tax),
+               hour: T(r.hour), over: T(r.hour * 1.4), employer: T(r.employer),
+               low: v.base < LABOUR.day * 30 - 1 ? L("این مزد از حداقل مزد سال ۱۴۰۵ برای کار تمام‌وقت (" + T(LABOUR.day * 30) + " برای ۳۰ روز) کمتر است.",
+                                                     "This is below the 1405 minimum wage for full-time work (" + T(LABOUR.day * 30) + " for 30 days).") : "" };
+    });
+  };
+
+  TOOLS.eidi = function (el) {
+    mount(el, function (v) {
+      var r = yearEnd({ wage: v.wage, days: v.days, years: z0(v.years), leave: z0(v.leave) });
+      if (!r) return { total: "—", totalH: "", bonus: "—", severance: "—", leave: "—", taxable: "—", floor: "—", cap: "—", note: "" };
+      return { total: T(r.total), totalH: Hu(r.total), bonus: T(r.bonus), severance: T(r.severance), leave: T(r.leave), taxable: T(r.taxable), floor: T(r.floor), cap: T(r.cap),
+               note: r.capped ? L("عیدی شما به سقف قانونی رسیده است: ۹۰ روز حداقل مزد. کارفرما می‌تواند بیشتر بدهد، ولی ملزم نیست.",
+                                  "Your bonus has reached the legal ceiling of 90 days of the minimum wage. An employer may pay more but does not have to.") : "" };
+    });
+  };
+
+  TOOLS.ras = function (el) {
+    var body = el.querySelector("[data-rows]"), now = today(), d0 = function (n) { var b = dayOut(n).box; return EN ? b : faDigits(b); };
+    qsa(body, "[data-rd]").forEach(function (i) { if (!i.value) i.value = d0(now + parseInt(i.getAttribute("data-in"), 10)); });
+    if (!inp(el, "base").value) inp(el, "base").value = d0(now);
+    var tpl = body.querySelector("[data-row]").cloneNode(true);
+    var run = mount(el, function (v) {
+      var bad = 0, rows = qsa(body, "[data-row]").map(function (r) {
+        var a = parse(r.querySelector("[data-ra]").value), i = r.querySelector("[data-rd]"), d = parseDay(i.value), wrong = i.value !== "" && !isFinite(d);
+        i.parentNode.setAttribute("data-wrong", wrong ? "1" : ""); if (wrong) bad++;
+        return { amount: a, day: d };
+      });
+      var base = isFinite(v.base) ? v.base : now, r = averageDay(rows, base, z0(v.monthly));
+      show(el, "[data-now]", z0(v.monthly) > 0);
+      var note = bad ? L("یک یا چند تاریخ درست نیست. تاریخ را مثل ۱۴۰۵/۱۱/۱۵ بنویسید.", "One or more dates are not valid. Write them like 1405/11/15 or 2027-02-04.") : "";
+      if (!r) return { day: "—", dayH: "", total: "—", days: "—", now: "—", firstLast: "—", note: note };
+      var o = dayOut(r.day), D = function (n) { return fmt(n) + L(" روز", n === 1 ? " day" : " days"); };
+      return { day: EN ? o.world : o.solar, dayH: EN ? o.solar : o.world, total: T(r.total), days: D(Math.round(r.days)), now: T(r.now), firstLast: D(r.last - r.first), note: note };
+    });
+    el.querySelector("[data-add]").addEventListener("click", function () {
+      var r = tpl.cloneNode(true); qsa(r, "input").forEach(function (i) { i.value = ""; }); body.appendChild(r); r.querySelector("input").focus(); run();
+    });
+    body.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del]") : null;
+      if (b && qsa(body, "[data-row]").length > 1) { b.closest("[data-row]").remove(); run(); }
+    });
+  };
+
+  TOOLS.inst = function (el) {
+    mount(el, function (v) {
+      var r = instalments({ cash: v.cash, down: z0(v.down), pay: v.pay, n: v.n }), E = { yearly: "—", yearlyH: "", nominal: "—", monthly: "—", total: "—", extra: "—", extraPct: "—", fair: "—", note: "" };
+      if (!r) return E;
+      var fair = loan({ P: r.owed, rate: 23, n: v.n });
+      return { yearly: pct(r.yearly, 1), nominal: pct(r.nominal, 1), monthly: pct(r.monthly, 2), total: T(r.total), extra: { t: T(r.extra), tone: r.extra > 0 ? "down" : "up" }, extraPct: pct(r.extraPct, 1),
+               fair: fair ? T(fair.pay) : "—",
+               note: r.cheap ? L("جمع پرداخت شما از قیمت نقدی کمتر است؛ عددها را دوباره ببینید.", "You would pay less than the cash price; check the figures.") : "" };
+    });
+  };
+
+  TOOLS.gunit = function (el) {
+    var run = mount(el, function (v) {
+      var g = v.w * WEIGHTS[v.unit], k = parseFloat(v.carat), g18 = g * k / 18, G = L(" گرم", " g");
+      if (!isFinite(g)) return { value: "—", valueH: "", grams: "—", mesghal: "—", ounce: "—", sut: "—", pure: "—", g18: "—" };
+      return { value: T(g18 * v.p18), valueH: Hu(g18 * v.p18), grams: fmt(g, 4) + G, mesghal: fmt(g / MESGHAL, 4), ounce: fmt(g / OZ, 5), sut: fmt(g * 1000, 1), pure: fmt(g * k / 24, 4) + G, g18: fmt(g18, 4) + G };
+    });
+    withRates(function (r) { if (!r) return; auto(el, "p18", r.G18, 0); run(); });
+  };
+
+  TOOLS.quote = function (el) {
+    var gram = NaN, run = mount(el, function (v) {
+      var g18 = v.q / QUOTE;
+      return { g18: T(g18), g18H: Hu(g18), g24: T(g18 * 24 / 18), g705: T(v.q / MESGHAL), market: isFinite(gram) ? T(gram) : "—",
+               gap: isFinite(gram) && isFinite(g18) ? pct(g18 / gram - 1, 2) : "—" };
+    });
+    withRates(function (r) { if (!r) return; gram = r.G18; auto(el, "q", r.G18 * QUOTE, 0); run(); });
+  };
+
+  TOOLS.goal = function (el) {
+    mount(el, function (v) {
+      var a = { price: v.price, have: z0(v.have), monthly: z0(v.monthly), priceUp: z0(v.priceUp), earn: z0(v.earn), saveUp: z0(v.saveUp) }, r = goal(a), n = Math.round(v.want);
+      if (!r) return { time: "—", timeH: "", then: "—", put: "—", grown: "—", need: "—", note: "" };
+      var need = n > 0 && n <= 1200 ? T(goalNeed(a, n)) : "—";
+      if (r.months === Infinity) return { time: L("نمی‌رسید", "Out of reach"), timeH: "", then: "—", put: "—", grown: "—", need: need,
+        note: L("با این عددها قیمت هدف تندتر از پس‌انداز شما بالا می‌رود. پس‌انداز ماهانه یا بازده را بیشتر کنید.", "With these figures the price rises faster than your savings. Raise the monthly saving or the return.") };
+      var y = Math.floor(r.months / 12), m = r.months % 12;
+      var time = r.months === 0 ? L("همین حالا", "Right now") : EN ? [y ? y + (y > 1 ? " years" : " year") : "", m ? m + (m > 1 ? " months" : " month") : ""].filter(Boolean).join(" and ")
+        : [y ? fmt(y) + " سال" : "", m ? fmt(m) + " ماه" : ""].filter(Boolean).join(" و ");
+      return { time: time, timeH: r.months > 11 ? L(fmt(r.months) + " ماه", fmt(r.months) + " months") : "", then: T(r.price), put: T(r.put), grown: T(r.have - r.put), need: need, note: "" };
+    });
+  };
+
+  TOOLS.cap = function (el) {
+    mount(el, function (v) {
+      var r = capital({ price: v.price, qty: z0(v.qty), cash: z0(v.cash), bonus: z0(v.bonus), dps: z0(v.dps) }), hasR = z0(v.cash) > 0;
+      if (!r) return { after: "—", change: "—", right: "—", rights: "—", bonusQty: "—", pay: "—", before: "—", value: "—", note: "" };
+      return { after: T(r.after, 1), change: { t: pct(r.change, 1), tone: tone(r.change) }, right: hasR ? T(r.right, 1) : "—", rights: hasR ? fmt(r.rights) : "—", bonusQty: r.bonusQty ? fmt(r.bonusQty) : "—",
+               pay: hasR ? T(r.pay) : "—", before: T(r.before), value: T(r.value),
+               note: hasR && r.right < 0 ? L("قیمت تئوریک زیر ارزش اسمی (۱۰۰ تومان) است؛ پذیره‌نویسی حق تقدم با این قیمت به صرفه نیست.", "The theoretical price is below par (100 tomans); taking up the rights does not pay at this price.") : "" };
+    });
+  };
+
+  TOOLS.ytm = function (el) {
+    var now = today(), box = inp(el, "mat"), b = dayOut(now + 300).box;
+    if (!box.value) box.value = EN ? b : faDigits(b);
+    mount(el, function (v) {
+      var d = v.mat - now, r = maturity({ price: v.price, face: v.face, fee: z0(v.fee), days: d, sum: v.sum });
+      box.parentNode.setAttribute("data-wrong", isFinite(v.mat) && d > 0 ? "" : "1");
+      if (!r) return { yearly: "—", simple: "—", total: "—", days: "—", qty: "—", spent: "—", gain: "—",
+                       note: isFinite(v.mat) && d <= 0 ? L("سررسید باید بعد از امروز باشد.", "The maturity date has to be after today.") : isFinite(v.mat) ? "" : L("سررسید را مثل ۱۴۰۶/۰۵/۲۵ بنویسید.", "Write the maturity date like 1406/05/25 or 2027-08-16.") };
+      return { yearly: { t: pct(r.yearly, 2), tone: tone(r.yearly) }, simple: pct(r.simple, 2), total: pct(r.total, 2), days: fmt(d) + L(" روز", " days"), qty: r.qty ? fmt(r.qty) : "—",
+               spent: r.qty ? T(r.qty * r.paid) : "—", gain: r.qty ? T(r.qty * (v.face - r.paid)) : "—", note: "" };
+    });
+  };
+
+  TOOLS.remit = function (el) {
+    var R = null, run = mount(el, function (v) {
+      var a = transfer({ amount: v.amount, rate: v.rateA, fixed: z0(v.fixA), pct: z0(v.pctA), market: v.market }), b = transfer({ amount: v.amount, rate: v.rateB, fixed: z0(v.fixB), pct: z0(v.pctB), market: v.market });
+      var d = a.got - b.got, ok = isFinite(d), cost = function (x) { return isFinite(x.cost) ? { t: T(x.cost) + (EN ? " (" + pct(x.costPct, 1) + ")" : " (" + pct(x.costPct, 1) + ")"), tone: x.cost > 0 ? "down" : "up" } : "—"; };
+      return { best: !ok ? "—" : Math.abs(d) < 1 ? L("هر دو یکی است", "Both deliver the same") : d > 0 ? L("پیشنهاد اول", "Offer one") : L("پیشنهاد دوم", "Offer two"),
+               bestH: ok && Math.abs(d) >= 1 ? L(T(Math.abs(d)) + " بیشتر به دست گیرنده می‌رسد", T(Math.abs(d)) + " more reaches the recipient") : "",
+               gotA: T(a.got), gotB: T(b.got), costA: cost(a), costB: cost(b), realA: T(a.real), realB: T(b.real) };
+    });
+    var setRate = function () {
+      if (!R) return;
+      var m = R[inp(el, "cur").value];
+      [["market", m], ["rateA", m * 0.985], ["rateB", m * 0.995]].forEach(function (x) { auto(el, x[0], Math.round(x[1] / 10) * 10, 0); });
+      qsa(el, "[data-unit]").forEach(function (n) { n.textContent = inp(el, "cur").value; });
       run();
     };
     inp(el, "cur").addEventListener("change", setRate);
