@@ -84,6 +84,10 @@
 - خطای شناخته‌شده: ۱۸ یافته‌ی قدیمی `search` در صفحه‌ی اول شش زبان دیگر، با تأیید مدیر پذیرفته و در فهرست انتظار `PLAN-2027-Q1.md` ثبت شد.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)
 
+### 2026-12-24 · Economy & markets · Economics in simple language
+- گزارش آموزشی دوزبانه «اقتصاد به زبان ساده»: معنی و تاریخ علم اقتصاد (نخستین کرسی دانشگاهی، هاله ۱۷۲۷؛ آدام اسمیت ۱۷۷۶؛ آکسفورد، هاروارد و کمبریج)، نگاه امروز، ده شاخه، اقتصاد ایران از شش پنجره با سرانه، ده اقتصاددان (شش نفر درگذشته و چهار نفر زنده، دو نفر ایرانی: حسین عظیمی آرانی و محمدهاشم پسران)، نقشه یادگیری شش‌قدمی، چهار پرسش پرتکرار و ۵۵ منبع. خط زمان دوزبانه، سه عکس ویکی‌مدیا کامنز (Aminlakestani، CC BY-SA 4.0؛ Kaihsu Tai، مالکیت عمومی؛ موزه آقاخان، CC BY 2.5)، PDF، کارت فهرست، واژه پیوند خودکار در data/links.json و پیوند «بیشتر بخوانید» در 18 صفحه نزدیک. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, photos, PDF, listings, link terms, related links). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-24 · Mining & industry · Iran's bentonite (South Khorasan)
 - گزارش مرجع دوزبانه بنتونیت (۱۱ بخش، پرسش‌های پرتکرار، جدول جهان و ایران از USGS، معدن‌ها و ذخیره به تفکیک شهرستان، قیمت صادراتی و زنجیره ارزش)، با پنج پرونده شرکت تازه (صنایع تولید پودر بندر امام، درین کاشان، زرین خاک قاین، آتیه فولاد سنگان، کانی کاو کاشان)، سه عکس ویکی‌مدیا کامنز (Paul Peter / CSIRO، CC BY 3.0؛ Olivier Lemoine و Vyacheslav Bukharov، CC BY-SA 4.0)، PDF، کارت فهرست و واژه پیوند خودکار در data/links.json. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only (article, five company records, photos, PDF, listings, link terms). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
