@@ -31,8 +31,8 @@ FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
 def data(path):
     """a data file, from the same place as the pages"""
     if LIVE:
-        ask = urllib.request.Request(BASE + path, headers={"User-Agent": "Mozilla/5.0 (Ditoman tools check, headless)", "Cache-Control": "no-cache"})
-        return json.loads(urllib.request.urlopen(ask, timeout=30).read().decode("utf-8"))
+        with urllib.request.urlopen(BASE + path, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
