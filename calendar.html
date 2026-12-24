@@ -277,7 +277,8 @@
     function ahead(d, today) {   // the newest edition: only what has not passed yet, day by day
       var list = (d.today || []).concat(d.week || []).filter(function (e) { return (e.date || d.date) >= today; });
       if (!list.length) return "";
-      list.sort(function (a, b) { var x = a.date || d.date, y = b.date || d.date; return x < y ? -1 : x > y ? 1 : 0; });
+      function at(e) { return (e.date || d.date) + toEn(e.tehran || "").replace(/[^\d:]/g, ""); }   // day, then hour; an all-day event comes first
+      list.sort(function (a, b) { var x = at(a), y = at(b); return x < y ? -1 : x > y ? 1 : 0; });
       var last = "";
       return '<article class="day">' + shots(d) + '<div class="day-body"><h2 dir="rtl" lang="fa">پیش رو در این هفته</h2><h2 dir="ltr" lang="en" style="text-align:left">Coming up this week</h2>' +
         list.map(function (e) {

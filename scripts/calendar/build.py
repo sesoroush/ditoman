@@ -17,7 +17,7 @@ Data file (all text plain, no HTML; Persian may contain Latin numbers like 3.75�
             "date": "2026-10-28"},                               # weekly edition: the day of the key event
   "today": [ {"fa": "...", "note_fa": "...", "tehran": "17:15", "lisbon": "13:45", "en": "...", "expected": "..."} ],   # 0-3 items
   "weekly": true,                        # the week's edition: "today" is [], every event is in "week" with its own date
-  "week":  [ {"day_fa": "پنجشنبه", "date": "2026-10-29", "fa": "...", "note_fa": "...", "tehran": "16:00", "lisbon": "12:30", "en": "...", "expected": "..."} ],  # 0-8 items; the image shows the first 4, the page all of them
+  "week":  [ {"day_fa": "پنجشنبه", "date": "2026-10-29", "fa": "...", "note_fa": "...", "tehran": "16:00", "lisbon": "12:30", "en": "...", "expected": "..."} ],  # 0-8 items, the most important first; the image shows the first 6 of a weekly edition (else 4), the page all of them
   "sources": ["https://..."]
 }
 The story shows the key event plus the first two "today" items (or the first week items if today has fewer).
@@ -40,7 +40,16 @@ def e(s): return html.escape(str(s or ""))
 def nums(s):
     """Escape and wrap Latin numbers/percentages so they read left-to-right inside Persian text."""
     return re.sub(r"~?[\d.]+(?:[–-][\d.]+)?%?", lambda m: '<span class="ltr">' + m.group(0) + "</span>", e(s))
+def shown(d):
+    """The week's events on the image: the first ones of the list (the most important), a weekly edition in order of day and hour."""
+    if not d.get("weekly"):
+        return d.get("week", [])[:4]
+    return sorted(d.get("week", [])[:6], key=lambda w: (w.get("date") or "", re.sub(r"[^\d:]", "", str(w.get("tehran") or ""))))
+def all_day(it):
+    return not re.search(r"\d", f'{it.get("tehran")}{it.get("lisbon")}')
 def chip(it, cls="chip"):
+    if all_day(it):
+        return f'<div class="{cls}"><span class="t">{e(it["tehran"])}</span></div>'
     return f'<div class="{cls}"><span class="t">Tehran {e(it["tehran"])}</span><span class="s">· Lisbon {e(it["lisbon"])}</span></div>'
 
 def page(css, body, title):
@@ -120,7 +129,7 @@ def build(d):
     h1 = f'{e(d["headline_fa"])} <span class="hl">{e(d["headline_hl"])}</span>'
 
     rows_today = "".join(f'<div class="row"><div class="what"><b>{e(t["fa"])}</b><span>{nums(t.get("note_fa"))}</span></div>{chip(t)}</div>' for t in d.get("today", [])[:3])
-    rows_week = "".join(f'<div class="row"><div class="what"><b><span class="day">{e(w.get("day_fa"))}</span>{e(w["fa"])}</b><span>{nums(w.get("note_fa"))}</span></div>{chip(w)}</div>' for w in d.get("week", [])[:4])
+    rows_week = "".join(f'<div class="row"><div class="what"><b><span class="day">{e(w.get("day_fa"))}</span>&zwnj;{e(w["fa"])}</b><span>{nums(w.get("note_fa"))}</span></div>{chip(w)}</div>' for w in shown(d))
     post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_FA).format(en="MARKET CALENDAR", fa="تقویم بازار") +
             f'<div class="head"><h1>{h1}</h1><div class="date"><span class="fa">{fa_date}</span><span class="en">{EN_WD[wd]}, {dd} {EN_M[m-1]} {y}</span></div></div>'
             f'<div class="hero"><div class="stamp">{"مهم‌ترین رویداد هفته" if d.get("weekly") else "مهم‌ترین خبر روز"}</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k["fa"])}</h2><p>{nums(k.get("body_fa"))}</p></div>'
@@ -171,8 +180,9 @@ def build_en(d):
     def exp(it):
         return f'Expected: {e(it["expected"])}' if it.get("expected") else ""
     def row(it, day=""):
+        when = "All day" if all_day(it) else f'Tehran {e(tt(it))}</span><span class="s">· Lisbon {e(it["lisbon"])}'
         return (f'<div class="row"><div class="what"><b>{day}{e(it.get("en") or "")}</b><span>{exp(it)}</span></div>'
-                f'<div class="chip"><span class="t">Tehran {e(tt(it))}</span><span class="s">· Lisbon {e(it["lisbon"])}</span></div></div>')
+                f'<div class="chip"><span class="t">{when}</span></div></div>')
     def wday(w):
         try:
             wy, wm, wdd = map(int, w["date"].split("-"))
@@ -180,7 +190,7 @@ def build_en(d):
         except Exception:
             return ""
     rows_today = "".join(row(t) for t in d.get("today", [])[:3] if t.get("en"))
-    rows_week = "".join(row(w, wday(w)) for w in d.get("week", [])[:4] if w.get("en"))
+    rows_week = "".join(row(w, wday(w)) for w in shown(d) if w.get("en"))
     post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_EN).format(en="MARKET CALENDAR", fa="").replace('<span class="dot"></span><span style="font-family:Vaz;letter-spacing:0;color:var(--teal)"></span>', "") +
             f'<div class="head"><h1>{head}</h1><div class="date"><span class="en">{EN_WD_LONG[wd]}, {dd} {EN_M_LONG[m-1]} {y}</span></div></div>'
             f'<div class="hero"><div class="stamp">KEY EVENT</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k.get("en") or k.get("kick_en"))}</h2>'
