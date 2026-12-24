@@ -15,13 +15,13 @@ This is an explicit manager order, i.e. a FREEZE exception for SEO work (same ba
 | Phase | State | Notes |
 |---|---|---|
 | A. Scouting (repo, rules, build chain, inventory) | done | sections 3-6 below |
-| B. Deep audit, 14 dimensions + adversarial verification + completeness critic | **running in the session of 23 Dec; results not saved yet** | when finished, results go to `reports/` here. If `reports/` holds no `findings.json`, run the audit again (section 7) |
+| B. Deep audit, 14 dimensions + adversarial verification + completeness critic | **re-run started 24 Dec (session 2, branch `claude/eager-carson-iajod5`, main@846c5327)**; results not saved yet | when finished, results go to `reports/` here. If `reports/` holds no `findings.json`, run the audit again (section 7) |
 | C. Synthesis: prioritised fix plan (in-rules fixes vs. proposals that need the manager) | not started | |
 | D. Implementation in the build scripts (source of truth), on the branch | not started | |
 | E. Verification: full build of base and candidate, output diff, browser layout comparison (320/390/768/1440, fa + en), lab LCP/CLS, adversarial code review | not started | harness in `tools/` |
 | F. Record (CHANGELOG.md entry `CL-…`, QA_REPORT.md entry `QA-C-…`), commit, push branch, Persian report to the manager | not started | |
 
-Branch: `claude/festive-edison-9rkulw` in `sesoroush/ditoman`, based on `main@9cbb8f7e`. A new session has its own designated branch: fetch this branch, merge it into yours, continue there, and say so in the final report.
+Branches: session 1 `claude/festive-edison-9rkulw` (based on `main@9cbb8f7e`); session 2 (24 Dec) continues on `claude/eager-carson-iajod5`, which contains session 1's branch and `main@846c5327`. The newest of the two is the one to fetch. A new session has its own designated branch: fetch this branch, merge it into yours, continue there, and say so in the final report.
 
 ## 3. Rules that bind this work
 
