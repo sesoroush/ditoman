@@ -43,6 +43,13 @@ for name, latest, today, want in CASES:
     got = top(latest, today)
     bad += got != want
     print("ok  " if got == want else "FAIL", name, "" if got == want else f"got {got}, want {want}")
+# a world price with yesterday's number under today's time: the strip's source does not agree, so the close stays
+brent = {"quotes": {"brent": {"value": 90.75, "quoted_at": "2026-12-24T21:09:16+03:30"}}, "global": {"brent": {"value": 88.11}}}
+agreed = {**brent, "global": {"brent": {"value": 90.1}}}
+for name, latest, want in (("Brent: the second source disagrees", brent, False), ("Brent: the second source agrees", agreed, True)):
+    got = B.quote("brent", latest) is not None
+    bad += got != want
+    print("ok  " if got == want else "FAIL", name)
 missing = [a[1] for a in B.ASSETS if a[1] not in B.EACH]
 print("FAIL no sentence name for: " + ", ".join(missing) if missing else "ok   every asset has its name for the sentence")
 sys.exit(1 if bad or missing else 0)

@@ -36,6 +36,9 @@
     if (!(v > 0) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+03:30$/.test(at) || at.slice(11, 19) === "00:00:00") return;
     var newer = at.slice(0, 10) > shown.slice(0, 10) || (shown.length > 10 && at > shown);
     if (!newer || !(Math.abs(v / was - 1) <= 0.25)) return;
+    // world prices: only when the strip's own source agrees (the same limit as in build_price_pages.py)
+    var two = ((j.global || {})[{ btc: "btc", gold_oz: "gold", silver_oz: "silver", brent: "brent" }[key]] || {}).value;
+    if (two && Math.abs(v / two - 1) > 0.02) return;
     var on = day(at), hm = at.slice(11, 16), val = box.querySelector(".pp-val " + mine), now = box.querySelector(".pp-now");
     if (!on || !val || !now) return;
 

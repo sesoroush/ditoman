@@ -119,6 +119,10 @@ TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # Iran kee
 # the same quotes under their older names, for a market/latest.json written before "quotes" was added
 IRAN = {"usd_free": "usd", "eur": "eur", "aed": "aed", "cny": "cny", "gold18_gram": "gold18_gram", "coin_emami": "coin_emami"}
 MAX_STEP = 0.25   # a quote this far from the last close is taken for a mistake in the source, not for a price
+# World prices have a second source in the same file (the price strip's). TGJU sometimes keeps yesterday's number under
+# today's time (Brent, 24 Dec 2026: 90.75 against 88.11): apart by more than this, the page keeps the last close.
+WORLD = {"btc": "btc", "gold_oz": "gold", "silver_oz": "silver", "brent": "brent"}
+MAX_APART = 0.02
 WEEKDAY = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]
 
 
@@ -218,7 +222,13 @@ def quote(key, latest):
         value, at = float(q["value"]), datetime.datetime.fromisoformat(q["quoted_at"])
     except (KeyError, TypeError, ValueError):
         return None
-    return (at.astimezone(TEHRAN), value) if at.tzinfo and value > 0 else None
+    if not at.tzinfo or value <= 0:
+        return None
+    other = ((latest.get("global") or {}).get(WORLD.get(key, "")) or {}).get("value")
+    if other and abs(value / other - 1) > MAX_APART:
+        print(f"::notice title=Price page::{key}: quote {value} left out, the price strip has {other}")
+        return None
+    return at.astimezone(TEHRAN), value
 
 
 def with_quote(rows, q, today):
