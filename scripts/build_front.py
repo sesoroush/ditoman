@@ -1916,8 +1916,9 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
      "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
      ["berlin-housing-rents-150000.html", "rent-or-buy-home-iran.html", "iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
       "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
-     [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
-      ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
+     [("bank-maskan.html", "بانک مسکن", "Bank Maskan")]
+     + ([("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide")] if GUIDES_PUBLIC else [])
+     + [("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
 ]
 
 
