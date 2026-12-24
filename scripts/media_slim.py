@@ -53,7 +53,8 @@ PDF_DPI, PDF_Q = 150, (80, 86, 92)
 PDF_LOGO_DPI = 300
 PDF_MIN_PX = 900                     # a small figure keeps this many pixels, so zooming in still shows its detail
 PDF_MEAN, PDF_PAGE = 0.96, 0.98      # one picture inside a PDF; a whole rendered page
-SIZE_WARN_MB = 900
+# manager, 24 Dec 2026: 930 up to and including 7 January 2027 (UTC), then 900 again by itself
+SIZE_WARN_MB = 930 if time.strftime("%Y-%m-%d", time.gmtime()) <= "2027-01-07" else 900
 MARK = "ditoman-slim"                # written into pictures the builders already made light (EXIF Software)
 SOURCES = re.compile(r"^(telegram|preview|assets/books|assets/brand-src|data/iran/wiki/bank-media)/|/tg[^/]*$|/pdf-cover\.jpg$"
                      r"|^social/[^/]+/(thumb|card)\.webp$|^social/[^/]+/[^/]*site-16x9-(800|1600)\.webp$")
