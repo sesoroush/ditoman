@@ -38,6 +38,24 @@
   .le-rules { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.8; }
   .le-rules a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 720px) { .le-reward { grid-template-columns: 1fr; padding: 22px 20px; } }
+  .le-ledger { margin-top: 18px; padding: 26px; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--surface); }
+  .le-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-weight: 800; font-size: 1.15rem; }
+  .le-count b { font-size: clamp(3.2rem, 14vw, 5rem); line-height: 1.15; }
+  .le-dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px; margin: 14px 0 12px; }
+  .le-dots > * { display: block; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+  .le-dots .on { background: #FFAD00; border-color: #FFAD00; }
+  .le-dots .next { border-color: #FFAD00; border-width: 2px; animation: leNext 2s ease-in-out infinite; }
+  @keyframes leNext { 50% { background: rgba(255,173,0,.4); } }
+  @media (prefers-reduced-motion: reduce) { .le-dots .next { animation: none; } }
+  .le-left { font-weight: 800; }
+  .le-chain { list-style: none; margin: 20px 0 6px; padding: 0; }
+  .le-chain li { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .le-chain li + li::before { content: ""; position: absolute; inset-inline-start: 18px; top: -13px; height: 26px; width: 2px; background: #FFAD00; }
+  .le-chain b { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #FFAD00; color: #1a1300; font-weight: 800; }
+  .le-chain li > span { flex: 1; font-weight: 800; }
+  .le-chain small { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); }
+  .le-chain a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
+  @media (max-width: 520px) { .le-ledger { padding: 20px 16px; } .le-dots { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 330px; } }
   .le-lessons { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
   .le-lessons a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 700; line-height: 1.5; height: 100%; transition: border-color .2s ease, transform .2s ease; }
   .le-lessons a:hover { border-color: rgba(87,217,199,.6); transform: translateY(-2px); }
@@ -232,6 +250,7 @@
             <li lang="en" hidden data-fae="3a257d9a3a"></li>
           </ul>
         </div>
+        <div class="le-ledger" id="leLedger" hidden></div>
       </div>
     </section>
 
@@ -324,7 +343,7 @@
   </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNbWwSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBgRiHH4byIEEU+76mQyNCJ8alVLJCANgcPcyTPjWgtIkQp3drZeFdVzOD5YpdMr6NSPESRUYlyEfgkcD1bL0UimXdx3NYvHaIpWjTZx6soV09QnnnOYAS/sqP5kmDzGtdPpFCmLJdbJYVyb3coU9QEBuyv1MJTYWHv5OYn7ekruYaU/cg9TwzGZEnriAmh6hajvfWJZRKW1Usni6mf2WHbTq8/q/20y054=-->
 
 
-  <script src="learn-earn.js?v=20261113d" defer></script>
+  <script src="learn-earn.js?v=20261224" defer></script>
   <script src="menu.js?v=20261204b" defer></script>
 <script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="join-bar.js?v=20261116b" defer></script>

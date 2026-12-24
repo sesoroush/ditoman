@@ -8,8 +8,8 @@
   var CONFIG = {
     rewardFa: "۵۰۰٬۰۰۰ TMN",
     rewardEn: "500,000 TMN",
-    capFa: "برای ۱٬۰۰۰ نفر اول",
-    capEn: "For the first 1,000 people",
+    capFa: "برای ۱۰۰ نفر اول",
+    capEn: "For the first 100 people",
     telegram: "Ditoman_tm", // receives claims as channel direct messages
     bale: "Ditoman",    // Bale channel ble.ir/Ditoman
     pass: 8,
@@ -167,6 +167,54 @@
   // reward box
   $("leReward").innerHTML = both(CONFIG.rewardFa, CONFIG.rewardEn);
   if (CONFIG.capFa) $("leCap").innerHTML = both(CONFIG.capFa, CONFIG.capEn);
+
+  // public counter: every reward paid so far, read from learn-earn-ledger.json.
+  // The stage and its reward follow the number of payments, so the page moves on by itself.
+  function amount(n) { return { fa: faNum(String(n).replace(/\B(?=(\d{3})+$)/g, "٬")) + " TMN", en: String(n).replace(/\B(?=(\d{3})+$)/g, ",") + " TMN" }; }
+  function day(iso) {
+    var d = new Date(iso + "T12:00:00Z"), o = { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" };
+    try { return { fa: new Intl.DateTimeFormat("fa-IR-u-ca-persian", o).format(d), en: new Intl.DateTimeFormat("en-GB", o).format(d) }; }
+    catch (e) { return { fa: faNum(iso), en: iso }; }
+  }
+  function ledger(d) {
+    var paid = d.payouts.length, si = 0;
+    while (si < d.stages.length - 1 && paid >= d.stages[si].to) si++;
+    var st = d.stages[si], next = d.stages[si + 1];
+    var a = st.tmn && amount(st.tmn);
+    $("leReward").innerHTML = a ? both(a.fa, a.en) : both("به‌زودی اعلام می‌شود", "To be announced");
+    var from = st.from, to = st.to;
+    $("leCap").innerHTML = !to ? both("از نفر " + faNum(from) + " به بعد", "From person " + from + " on")
+      : from === 1 ? both("برای " + faNum(to) + " نفر اول", "For the first " + to + " people")
+      : both("برای نفر " + faNum(from) + " تا " + faNum(to), "For people " + from + " to " + to);
+    // an open or undecided stage has no size of its own: keep showing the finished one
+    if (!to && si) { from = d.stages[si - 1].from; to = d.stages[si - 1].to; paid = Math.min(paid, to); }
+    var size = to - from + 1, inStage = paid - from + 1, dots = "";
+    for (var i = 0; i < size && size <= 400; i++) {
+      var p = d.payouts[from - 1 + i];
+      dots += p ? '<a class="on" href="https://bscscan.com/tx/' + esc(p.tx) + '" target="_blank" rel="noopener" tabindex="-1"></a>'
+        : "<i" + (i === inStage ? ' class="next"' : "") + "></i>";
+    }
+    var left = size - inStage;
+    var rows = d.payouts.slice(-10).reverse().map(function (p) {
+      var w = day(p.date), m = amount(p.tmn);
+      return '<li><b>' + both(faNum(p.n), String(p.n)) + "</b><span>" + both(m.fa, m.en) + "<small>" + both(w.fa, w.en) + "</small></span>" +
+        '<a href="https://bscscan.com/tx/' + esc(p.tx) + '" target="_blank" rel="noopener">' + both("دیدن تراکنش", "View transaction") + "</a></li>";
+    }).join("");
+    $("leLedger").innerHTML =
+      '<p class="le-label">' + both("شمارنده‌ی زنده‌ی پاداش", "Live reward counter") + "</p>" +
+      '<p class="le-count"><b>' + both(faNum(inStage), String(inStage)) + "</b>" + both("از " + faNum(size) + " نفر پاداش گرفته‌اند", "of " + size + " people rewarded") + "</p>" +
+      '<div class="le-dots" aria-hidden="true">' + dots + "</div>" +
+      '<p class="le-left">' + (left ? both(faNum(left) + " جای خالی مانده است", left + " places left") : both("این مرحله کامل شد", "This stage is complete")) + "</p>" +
+      (next && st.to ? '<p class="le-note">' + (next.tmn
+        ? both("از نفر " + faNum(next.from) + " به بعد، پاداش " + amount(next.tmn).fa + " می‌شود.", "From person " + next.from + ", the reward becomes " + amount(next.tmn).en + ".")
+        : both("از نفر " + faNum(next.from) + " به بعد، پاداش هر نفر کمتر می‌شود. مقدار آن پیش از شروع همان مرحله همین‌جا اعلام می‌شود.", "From person " + next.from + ", the reward per person is smaller. The amount will be announced here before that stage starts.")) + "</p>" : "") +
+      '<ol class="le-chain">' + rows + "</ol>" +
+      '<p class="le-note">' + both("هر پاداش یک تراکنش عمومی روی BNB Smart Chain است و هر کسی می‌تواند آن را بررسی کند. نام کسی منتشر نمی‌شود.", "Every reward is a public transaction on BNB Smart Chain that anyone can check. No names are published.") + "</p>";
+    $("leLedger").hidden = false;
+  }
+  if ($("leLedger") && window.fetch) {
+    fetch("learn-earn-ledger.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(ledger).catch(function () {});
+  }
 
   // lesson list
   $("leLessons").innerHTML = LESSONS.map(function (l, i) {
