@@ -1,20 +1,54 @@
-"""One-off live check of the peoples and languages atlas (branch claude/live-check only)."""
-import re, urllib.request, urllib.error
-S='iran-peoples-languages-atlas'; B='https://ditoman.com/'
-def get(u):
-    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (DitomanLiveCheck)','Cache-Control':'no-cache'})
+#!/usr/bin/env python3
+"""Live check of ditoman.com from a GitHub runner (Issue #11, 4 Dec 2026): every picture the homepages and the newest
+reports ask for must answer 200, and http:// must lead to https://. Prints a Markdown report; exit 1 on any failure."""
+import re, sys, urllib.request, urllib.error, html
+
+BASE = "https://ditoman.com/"
+PAGES = sys.argv[1:] or ["", "index.en.html", "index.de.html", "index.ar.html",
+                         "bitcoin-50k-trust-or-new-era.html", "xdrive-personalized-cancer-treatment.html", "markets.html", "technology.html"]
+
+def get(url, method="GET"):
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": "DitomanLiveCheck/1.0"})
     try:
-        with urllib.request.urlopen(r,timeout=40) as x: return x.status,x.read()
-    except urllib.error.HTTPError as e: return e.code,b''
-for f,yes,no in ((S+'.html',['bushehr-deylam.webp','isfahan-naqsh-e-jahan.webp','map-fa-2.webp','کلیمیان','از سده هشتم میلادی','شهر زیارت امام رضا','<th>دین</th>'],['کانال‌های ترکی','پایبندی','یهودیان','جامعه‌های مهاجر','fars.webp','مدرسه نرفته']),
-                 (S+'.en.html',['bushehr-deylam.webp','isfahan-naqsh-e-jahan.webp','map-en-2.webp','New Persian','shrine of Imam Reza','<th>Religion</th>'],['Turkish channels','observance','migrant communities','never been to school'])):
-    c,b=get(B+f+'?check=2'); t=b.decode('utf-8','replace'); print('PAGE',f,c,len(b),'missing:',[x for x in yes if x not in t],'left over:',[x for x in no if x in t])
-    P=sorted(set(re.findall(r'(?:src|href|content)="((?:https?://[^"]*?/)?photos/'+S+r'/[^"]+)"',t))); bad=[]
-    for p in P:
-        u=p if p.startswith('http') else B+p; k,_=get(u)
-        if k!=200: bad.append((k,u))
-    print('  pictures',len(P),'not 200:',bad)
-c,b=get(B+'pdf/'+S+'.pdf?check=2'); print('PDF',c,len(b))
-c,b=get('https://t.me/s/Ditoman_tm?q='+S); t=b.decode('utf-8','replace'); ids=re.findall(r'data-post="Ditoman_tm/(\d+)"',t); print('TELEGRAM',c,'posts with this link:',ids)
-for w in ('کلیمی','کم‌گویشورترین زبان‌ها','خوزستان، زبان‌های دیرینه'): print('  has',w,w in t)
-for w in ('یهودی','به چند صدا بندند'): print('  still has',w,w in t)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.geturl(), (r.read() if method == "GET" else b""), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, url, b"", {}
+    except Exception as e:
+        return 0, url, str(e).encode(), {}
+
+fails, lines = [], ["## Live check, ditoman.com", ""]
+st, final, _, hdr = get("http://ditoman.com/")
+lines.append(f"- http://ditoman.com/ -> {st} {final} ({'HTTPS' if final.startswith('https://') else 'NOT redirected to HTTPS'})")
+if not final.startswith("https://"):
+    fails.append("http does not redirect to https")
+st, _, _, hdr = get(BASE)
+lines.append(f"- https://ditoman.com/ -> {st}; Strict-Transport-Security: {hdr.get('Strict-Transport-Security', 'none')}")
+seen = {}
+for p in PAGES:
+    st, _, body, _ = get(BASE + p)
+    src = body.decode("utf-8", "ignore")
+    refs = set(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', src))
+    for ss in re.findall(r'\bsrcset="([^"]+)"', src):
+        refs.update(x.strip().split(" ")[0] for x in ss.split(","))
+    for m in re.findall(r'<meta property="og:image" content="([^"]+)"', src):
+        refs.add(m)
+    bad = []
+    for u in sorted(refs):
+        u = html.unescape(u)
+        if u.startswith("data:"):
+            continue
+        full = u if u.startswith("http") else BASE + u.lstrip("/")
+        if full not in seen:
+            seen[full] = get(full, "HEAD")[0]
+        if seen[full] != 200:
+            bad.append(f"{seen[full]} {full}")
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', src)
+    lines.append(f"- /{p} -> {st}; pictures {len(refs)}, failing {len(bad)}; og:image {og.group(1) if og else 'none'}")
+    lines += [f"  - {b}" for b in bad]
+    fails += bad
+    if st != 200:
+        fails.append(f"/{p} {st}")
+lines += ["", f"Pictures checked: {len(seen)}. Failures: {len(fails)}."]
+print("\n".join(lines))
+sys.exit(1 if fails else 0)
