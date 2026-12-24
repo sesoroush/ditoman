@@ -13,7 +13,7 @@ import os
 BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")   # another port: TOOLS_BASE=http://localhost:8767/
 PAGES = ["tools", "currency-converter", "gold-calculator", "coin-bubble-calculator", "loan-calculator", "deposit-calculator",
          "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator"]
-WIDTHS = [(390, 844), (768, 1024), (1440, 900)]
+WIDTHS = [(320, 640), (390, 844), (768, 1024), (1440, 900)]
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
 R = json.loads((ROOT / "market/latest.json").read_text(encoding="utf-8"))
 USD, G18, COIN = (R["iran"][k]["value_toman"] for k in ("usd", "gold18_gram", "coin_emami"))
@@ -66,6 +66,7 @@ async def checks(pg, page, lang, bad):
         await pg.wait_for_timeout(400)
         half = json.loads((ROOT / "market/series/coin_half.json").read_text())["data"][-1][1]
         await expect(bad, "half coin bubble", n(await out(pg, "coin", "bubble")), half - intr / 2)
+        if not re.search(r"۱۴" if lang == "fa" else r"20\d\d", await out(pg, "coin", "day")): bad.append("no day beside the half coin's price")
     if page == "loan-calculator":
         r = 23 / 1200; pay = 500e6 * r * (1 + r) ** 36 / ((1 + r) ** 36 - 1)
         await expect(bad, "loan instalment", n(await out(pg, "loan", "pay")), pay)
@@ -128,10 +129,19 @@ async def main():
                     await pg.wait_for_timeout(700)
                     over = await pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if over > 1: bad.append(f"sideways scroll of {over}px")
+                    out_of_box = await pg.evaluate("""[...document.querySelectorAll('.ft-res dd, .ft-res dt, .ft-big')].filter(e => {
+                        const b = e.closest('.ft-res').getBoundingClientRect(), r = e.getBoundingClientRect();
+                        return e.offsetParent && (r.left < b.left + 8 || r.right > b.right - 8 || e.scrollWidth > e.clientWidth + 1) }).map(e => e.textContent.slice(0, 30))""")
+                    if out_of_box: bad.append("figure outside its card: " + "; ".join(out_of_box[:3]))
+                    double = await pg.evaluate("[...document.querySelectorAll('.ft-in input, .ft-in select')].filter(e => parseFloat(getComputedStyle(e).borderTopWidth)).length")
+                    if double: bad.append(f"{double} field(s) with a second border")
                     empty = await pg.evaluate("[...document.querySelectorAll('.ft-big')].filter(e => e.textContent.trim() === '—' || !e.textContent.trim()).length")
                     if empty: bad.append(f"{empty} empty main result(s)")
                     fa_left = await pg.evaluate("[...document.querySelectorAll('main *')].filter(e => e.children.length === 0 && e.offsetParent && /[\\u0600-\\u06FF]/.test(e.textContent) && !e.closest('[data-o]')).map(e => e.textContent.slice(0, 40))")
                     if lang == "en" and fa_left: bad.append("Persian text on the English page: " + "; ".join(fa_left[:4]))
+                    stamps = await pg.evaluate("[...document.querySelectorAll('[data-rates-stamp]')].map(e => e.textContent)")
+                    for x in stamps:   # the day is always there, not only a clock time
+                        if not re.search(r"۱۴\d\d" if lang == "fa" else r"\d{1,2} [A-Z][a-z]{2} 20\d\d", x): bad.append("no date in the rates line: " + x[:60])
                     if w == 390: await checks(pg, page, lang, bad)
                     bad += ["JS: " + e for e in errs]
                     seen += 1

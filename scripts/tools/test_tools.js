@@ -20,6 +20,17 @@ same("fmt en", T.fmt(25036900.456, 2, true), "25,036,900.46");
 same("fmt neg fa", T.fmt(-1500, 0, false), "\u200E−۱٬۵۰۰");
 same("pct", T.pct(0.075, 1, false), "۷٫۵٪");
 
+// dates: Tehran clock and Solar Hijri day, on a working day (clock time) and on a holiday (day only)
+same("when working day fa", T.when("2026-12-24T16:59:52+03:30", false), "۳ دی ۱۴۰۵، ساعت ۱۶:۵۹");
+same("when working day en", T.when("2026-12-24T16:59:52+03:30", true), "24 Dec 2026, 16:59 Tehran time");
+same("when holiday fa", T.when("2026-12-22T00:00:00+03:30", false), "۱ دی ۱۴۰۵");
+same("when holiday en", T.when("2026-12-22T00:00:00+03:30", true), "22 Dec 2026");
+same("when plain day", T.when("2026-12-23", false), "۲ دی ۱۴۰۵");
+same("when utc past midnight in Tehran", T.when("2026-12-23T21:10:00+00:00", false), "۳ دی ۱۴۰۵، ساعت ۰۰:۴۰");
+same("when nothing", T.when("", false) + T.when("x", true), "");
+[["2026-03-21", "1405,1,1"], ["2027-03-20", "1405,12,29"], ["2027-03-21", "1406,1,1"], ["2025-03-20", "1403,12,30"], ["2025-03-21", "1404,1,1"], ["2029-03-20", "1408,1,1"]].forEach(([g, j]) =>
+  same("solar day of " + g, T.g2j(...g.split("-").map(Number)).join(","), j));
+
 // words
 same("words 0", T.wordsFa(0), "صفر");
 same("words 1000", T.wordsFa(1000), "یک هزار");

@@ -21,8 +21,12 @@ html[data-lang="en"] .ft-hero h1 { font-family: "Marcellus", Georgia, serif; fon
 .ft-in input { direction: ltr; text-align: right; font-weight: 600; }
 html[data-lang="en"] .ft-in input { text-align: left; }
 .ft-in select { appearance: auto; cursor: pointer; }
+/* the frame and the focus ring belong to .ft-in: the site-wide form rule would draw a second box inside it */
+body:not(#_) .ft .ft-in :is(input, select), body:not(#_) .ft .ft-in :is(input, select):focus, body:not(#_) .ft .ft-in :is(input, select):focus-visible { border: 0 !important; border-radius: 0 !important; outline: 0 !important; box-shadow: none !important; }
 .ft-in em { flex: none; display: flex; align-items: center; padding: 0 12px; background: #FBF6EF; border-inline-start: 1px solid #e2d5c5; color: #5c5248; font-style: normal; font-size: .82rem; white-space: nowrap; }
 .ft-h { display: block; font-size: .8rem; color: #5c5248; margin-top: 5px; line-height: 1.75; }
+.ft-day { margin: -8px 0 14px; }
+.ft-day:empty { display: none; }
 .ft-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .ft-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
 .ft-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
@@ -45,8 +49,10 @@ html[data-lang="en"] .ft-in input { text-align: left; }
 .ft-hum { color: #cfc6bb; font-size: .9rem; min-height: 1.5em; line-height: 1.7; }
 .ft-rows { margin: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); }
 .ft-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); font-size: .92rem; line-height: 1.7; }
-.ft-rows dt { color: #cfc6bb; }
-.ft-rows dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; color: #fff; }
+.ft-rows dt { color: #cfc6bb; min-width: 0; }
+.ft-rows dd { flex: none; margin: 0; font-weight: 600; text-align: end; white-space: nowrap; color: #fff; }   /* a figure is never broken in two */
+.ft-text ~ .ft-rows dt { flex: none; }
+.ft .ft-text ~ .ft-rows dd { flex: 0 1 auto; white-space: normal; overflow-wrap: break-word; }   /* amounts in words */
 .ft-res [data-tone="up"] { color: #7BE0A0; }
 .ft-res [data-tone="down"] { color: #FF9A9A; }
 .ft-word { color: #cfc6bb; font-size: .86rem; line-height: 1.8; margin-top: 12px !important; }
@@ -81,6 +87,7 @@ html[data-lang="en"] .ft-how h2 { font-family: "Marcellus", Georgia, serif; font
 .ft-how p { margin: 0 0 12px; }
 .ft-how ul, .ft-how ol { margin: 0 0 12px; padding-inline-start: 22px; }
 .ft-fx { background: #fff; border: 1px solid #e2d5c5; border-inline-start: 5px solid #192B78; border-radius: 6px; padding: 12px 16px; margin: 12px 0 14px; line-height: 2.1; font-weight: 500; color: #090909; }
+.ft-fx bdi { display: inline-block; max-width: 100%; }
 .ft-note { background: #fff; border: 1px solid #e2d5c5; border-inline-start: 5px solid #C44B27; border-radius: 6px; padding: 14px 16px; font-size: .9rem; line-height: 1.95; color: #3b332c; margin-top: 30px; max-width: 760px; }
 .ft-note b { color: #090909; }
 
@@ -108,6 +115,9 @@ html[data-lang="en"] .ft-sec { font-family: "Marcellus", Georgia, serif; font-we
   .ft-form { padding: 16px 14px 4px; }
   .ft-res { padding: 18px 16px; }
   .ft-in em { padding: 0 9px; font-size: .78rem; }
+  .ft-tb { font-size: .8rem; }   /* the whole table on a phone screen, without scrolling sideways */
+  .ft-tb th, .ft-tb td { padding: 9px 6px; }
+  .ft-tb th { white-space: normal; vertical-align: bottom; line-height: 1.6; }
 }
 @media (max-width: 380px) { .ft-2, .ft-3 { grid-template-columns: minmax(0, 1fr); } }
 @media print { .ft-res { background: #fff; color: #000; border: 1px solid #000; } .ft-res *, .ft-big { color: #000 !important; } }
