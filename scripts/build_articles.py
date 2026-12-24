@@ -140,7 +140,7 @@ def build(x, items):
     if ph:   # the photo replaces the cover at the top of the page; the cover file stays for social media and link previews
         s = re.sub(r'<div class="hero-image">.*?</div>', lambda m: figure(ph), s, count=1, flags=re.S)
     d = F.DESKS[x["desk"]]
-    by = (f'<div class="ar-by"><i aria-hidden="true"></i><b>{t("دیتومان", "Ditoman")}</b><span>{F.day(x["date"])} {t("۲۰۲۶", "2026")}</span>'
+    by = (f'<div class="ar-by"><i aria-hidden="true"></i><b>{t("دیتومان", "Ditoman")}</b><span>{F.day(x["date"])}{t("", " 2026")}</span>'
           f'<a href="{d["href"]}">{t(d["fa"], d["en"])}</a></div>')
     s = re.sub(r'(<p class="subtitle" lang="en">.*?</p>)', lambda m: m.group(1) + "\n" + by, s, count=1, flags=re.S)
     rel = [y for y in items if y["desk"] == x["desk"] and y["u"] != name and y["k"] == "story"][:3]

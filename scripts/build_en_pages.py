@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_links import strip  # noqa: E402  (cross-links are re-added by build_links.py, the last step)
 import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: other languages keep it)
 import h1fix as H1  # noqa: E402
+import seo_titles  # noqa: E402
 BASE = "https://ditoman.com/"
 SKIP = {"404.html"}
 FA = re.compile(r"[؀-ۿ]")
@@ -410,7 +411,7 @@ def make_en(src, name, names, static=True):
         if twin.exists():
             m = re.search(r"<title>(.*?)</title>", twin.read_text(encoding="utf-8"), re.S)
             if m and not FA.search(m.group(1)):
-                en_title = html.unescape(m.group(1).strip())
+                en_title = seo_titles.own(html.unescape(m.group(1).strip()))
     en_title = META.get(name, {}).get("en", {}).get("title") or en_title
     s = src
     # language of the document
@@ -472,7 +473,8 @@ def art_meta():
 
 def main():
     for k, v in list(company_meta().items()) + list(art_meta().items()):  # hand-written scripts/meta.json wins
-        META.setdefault(k, v)
+        hand = META.get(k, {})
+        META[k] = {lang: {**v.get(lang, {}), **hand.get(lang, {})} for lang in ("fa", "en")}   # field by field
         if v["en"]["desc"]:
             EN_DESC.setdefault(k, v["en"]["desc"])
     pages = sorted(p for p in ROOT.glob("*.html") if not p.name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")) and p.name not in SKIP)

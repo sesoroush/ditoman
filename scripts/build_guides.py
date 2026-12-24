@@ -352,7 +352,7 @@ def guide(slug):
     src = "".join(f'<li><a href="{s["url"]}"{"" if s["url"].endswith(".html") else " target=\"_blank\" rel=\"noopener noreferrer\""}>{t(s["fa"], s["en"])}</a></li>' for s in g["sources"])
     ag = "".join(f'<li><b>{t(AGENCIES[a]["fa"], AGENCIES[a]["en"])}</b><small>{t(g["agency_note"]["fa"], g["agency_note"]["en"])}</small><a href="{AGENCIES[a]["url"]}" target="_blank" rel="noopener noreferrer">{AGENCIES[a]["url"].split("//")[1].rstrip("/")}</a></li>' for a in g["agencies"])
     rel = "".join(f"<li>{topic_link(BY_ID[i])}</li>" for i in g["related"])
-    hist = "".join(f'<li>{t(F.day(h["date"]) + " ۲۰۲۶", h["date"])}: {t(h["fa"], h["en"])}</li>' for h in g["history"])
+    hist = "".join(f'<li>{t(F.day(h["date"]), h["date"])}: {t(h["fa"], h["en"])}</li>' for h in g["history"])
     sec = [("short", "پاسخ کوتاه", "Short answer"), ("steps", "مراحل", "Steps"), ("docs", "مدارک", "Documents"), ("mistakes", "اشتباه‌های رایج", "Common mistakes"),
            ("problem", "اگر کار پیش نرفت", "If it goes wrong"), ("faq", "پرسش‌های رایج", "Questions"), ("sources", "منابع", "Sources")]
     toc = "".join(f'<a href="#{k}">{t(fa, en)}</a>' for k, fa, en in sec[1:])
@@ -363,7 +363,7 @@ def guide(slug):
         {crumbs(("guides.html", "راهنمای زندگی و کسب‌وکار", "Life & Business Guides"), (pg(c), c["fa"], c["en"]))}
         <span class="gd-kick">{t(c["fa"], c["en"])}</span>
         <h1>{t(g["title"]["fa"], g["title"]["en"])}</h1>
-        <div class="gd-meta"><span><b>{t("آخرین بررسی منابع", "Sources last checked")}:</b> {t(F.day(g["checked"]) + " ۲۰۲۶", g["checked"])}</span>
+        <div class="gd-meta"><span><b>{t("آخرین بررسی منابع", "Sources last checked")}:</b> {t(F.day(g["checked"]), g["checked"])}</span>
           <span><b>{t("وضعیت", "Status")}:</b> {t(g["review"]["fa"], g["review"]["en"])}</span><span><b>{t("محدوده", "Where")}:</b> {t("ایران", "Iran")}</span></div>
         <div class="gd-short" id="short">{t(g["short"]["fa"], g["short"]["en"])}</div>
         <nav class="gd-toc">{toc}</nav>

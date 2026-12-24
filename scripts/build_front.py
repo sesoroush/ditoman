@@ -18,9 +18,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import media_site  # pictures served from the media site: repository paths in, media addresses out
 from image_quality import valid as valid_image
+from bourse_hall import g2j   # Gregorian -> Solar Hijri
 
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-FA_MONTH = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
+SOLAR_MONTH = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
 EN_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # one desk = one colour, the same six colours as the cover standard
@@ -128,9 +129,15 @@ def fa_num(s):
     return str(s).translate(FA_DIG)
 
 
+def solar(y, m, d):
+    """A Gregorian day as readers of the Persian pages see it: «۱ دی ۱۴۰۵» (23 Dec 2026)."""
+    jy, jm, jd = g2j(y, m, d)
+    return f"{fa_num(jd)} {SOLAR_MONTH[jm - 1]} {fa_num(jy)}"
+
+
 def day(d):
     y, m, dd = (int(p) for p in d.split("-"))
-    return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
+    return t(solar(y, m, dd), f"{dd} {EN_MONTH[m - 1]}")
 
 
 def when(x):
@@ -141,7 +148,7 @@ def when(x):
     loc = ts.astimezone(TEHRAN)
     hm = f"{loc.hour:02d}:{loc.minute:02d}"
     return (f'<time datetime="{ts.strftime("%Y-%m-%dT%H:%M:%SZ")}">'
-            f'{t(f"{fa_num(loc.day)} {FA_MONTH[loc.month - 1]}، {fa_num(hm)}", f"{loc.day} {EN_MONTH[loc.month - 1]}, {hm} Tehran")}</time>')
+            f'{t(f"{solar(loc.year, loc.month, loc.day)}، {fa_num(hm)}", f"{loc.day} {EN_MONTH[loc.month - 1]}, {hm} Tehran")}</time>')
 
 
 _FIRST = {}
@@ -574,25 +581,33 @@ def latest(items):
     </section>"""
 
 
+# the price pages, linked in plain text under the home page's prices (23 Dec 2026): readers and search engines reach them
+PRICE_LINKS = [("usd-price.html", "دلار", "Dollar"), ("eur-price.html", "یورو", "Euro"), ("cny-price.html", "یوان", "Yuan"),
+               ("gbp-price.html", "پوند", "Pound"), ("aed-price.html", "درهم", "Dirham"), ("gold-18k-price.html", "طلای ۱۸ عیار", "18k gold"),
+               ("silver-price.html", "نقره", "Silver"), ("bitcoin-price.html", "بیت‌کوین", "Bitcoin"), ("brent-oil-price.html", "نفت برنت", "Brent oil")]
+
+
+def price_links():
+    links = "".join(f'<a href="{u}">{t(fa, en)}</a>' for u, fa, en in PRICE_LINKS if (ROOT / u).exists())
+    return f'<p class="fp-stamp fp-plinks"><span>{t("نمودار و تاریخچه:", "Chart and history:")}</span>{links}</p>' if links else ""
+
+
 def market_numbers():
     m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))
     ir, gl = m["iran"], m["global"]
 
     def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
-        # 18 Dec 2026: no change (0.00% once rounded) is neutral, without an arrow; a missing change shows nothing
+        # no change (0.00% once rounded) and a missing change show nothing (23 Dec 2026)
         try:
             chg = float(chg)
         except (TypeError, ValueError):
             chg = None
-        if chg is None or chg != chg:
+        if chg is None or chg != chg or round(chg, 2) == 0:
             move = ""
         else:
             pct = t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")
-            if round(chg, 2) == 0:
-                move = f'<span class="fp-chg fl">{pct}</span>'
-            else:
-                up = chg > 0
-                move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
+            up = chg > 0
+            move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
         return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
                 f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>{move}</div>')
 
@@ -606,12 +621,13 @@ def market_numbers():
     cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"].get("chg"), "میلیون تومان", "M toman"))
     b = gl["btc"]["value"]
     cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"].get("chg"), "دلار", "USD"))
-    ts = datetime.datetime.fromisoformat(m["fetched_utc"])
-    stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
-    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
+    ts = datetime.datetime.fromisoformat(m["fetched_utc"].replace("Z", "+00:00"))
+    ts = (ts if ts.tzinfo else ts.replace(tzinfo=datetime.timezone.utc)).astimezone(TEHRAN)
+    stamp_fa = f"{solar(ts.year, ts.month, ts.day)}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت تهران"
+    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} Tehran"
     return (f'<div class="fp-nums">{"".join(cells)}</div>'
             f'<p class="fp-stamp"><span>{t("آخرین به‌روزرسانی: " + stamp_fa, "Last updated: " + stamp_en)}</span>'
-            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>')
+            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>{price_links()}')
 
 
 def headline(x):
@@ -653,6 +669,12 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     </section>"""
 
 
+def no_zero(tagline, sep):
+    """A company's one line without a part whose share rounds to 0.00% (the card of the day; 23 Dec 2026)."""
+    parts = [p for p in tagline.split(sep) if not re.search(r"(?<![\d۰-۹])(?:0\.0+%|۰٫۰+٪)", p)]
+    return (sep + " ").join(p.strip() for p in parts) or tagline
+
+
 def navigator():
     nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
     colors = {g["id"]: g["color"] for g in nav["groups"]}
@@ -682,7 +704,7 @@ def navigator():
           <img src="companies/{pick['slug']}/cover.webp" alt="" loading="lazy" />
           <span class="fp-comp-b"><small>{t("شرکت امروز", "Company of the day")}</small>
           <b>{t(esc(pick['name']['fa']), esc(pick['name']['en']))}</b>
-          <span>{t(esc(pick['tagline']['fa'][:110]), esc(pick['tagline']['en'][:110]))}</span></span>
+          <span>{t(esc(no_zero(pick['tagline']['fa'], '؛')[:110]), esc(no_zero(pick['tagline']['en'], ';')[:110]))}</span></span>
         </a>
       </div>
       <div class="fp-pils">{cells}</div>
@@ -2301,7 +2323,8 @@ EDITION_REPORTS = ["fusion-l-h-transition-solved", "universities-in-the-age-of-a
 
 
 def _title_in(page):
-    s = (ROOT / page).read_text(encoding="utf-8")
+    import seo_titles
+    s = seo_titles.plain((ROOT / page).read_text(encoding="utf-8"))
     m = re.search(r"<title>(.*?)</title>", s, re.S)   # the page's own language (its h1 may be bilingual)
     words = re.sub(r"<[^>]+>", "", m.group(1)).split(" | ")[0]
     return re.sub(r"\s+", " ", html.unescape(words)).strip()

@@ -1,11 +1,13 @@
 """SEO guard, run by .github/workflows/seo.yml after the build: prints warnings (never fails the build)
 for pages that miss the basics: title, description, canonical, an H1, a Persian title on Persian pages,
 an English title on English pages, and <img> without alt."""
-import pathlib, re, sys, collections, datetime, xml.etree.ElementTree as ET
+import html, pathlib, re, sys, collections, datetime, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "preflight"))
+import descriptions  # noqa: E402
 FA = re.compile(r"[؀-ۿ]")
 LANG = re.compile(r"\.(en|ar|tr|ru|zh|pt|es|fr|de)\.html$")
 BASE = "https://ditoman.com/"
@@ -104,6 +106,7 @@ def audit_sitemaps(heads, now):
 
 warn = []
 heads = {}
+snippets = {"fa": {}, "en": {}}   # {page: (description, its own text)}, for the shared or misplaced descriptions
 for p in sorted(ROOT.glob("*.html")):
     if p.name == "404.html":
         continue
@@ -124,6 +127,10 @@ for p in sorted(ROOT.glob("*.html")):
     # Chinese characters carry about two Latin characters of meaning each, so they count double here
     if not dm or len(dm.group(1)) + len(re.findall(r"[\u4e00-\u9fff]", dm.group(1))) < 30:
         warn.append((p.name, "no description (or shorter than 30 characters)"))
+    if dm and lang in snippets:
+        own = re.search(r"<main\b.*</main>", s, re.S)
+        own = re.sub(r"<!--.*?-->|<(script|style|svg)\b.*?</\1>|<[^>]+>", " ", own.group(0) if own else "", flags=re.S)
+        snippets[lang][p.name] = (html.unescape(dm.group(1)), html.unescape(title + " " + own))
     if 'rel="canonical"' not in s:
         warn.append((p.name, "no canonical"))
     if not re.search(r"<h1\b", s):
@@ -132,6 +139,11 @@ for p in sorted(ROOT.glob("*.html")):
     noalt = [m for m in re.findall(r"<img\b[^>]*>", body) if " alt=" not in m]
     if noalt:
         warn.append((p.name, f"{len(noalt)} image(s) without an alt attribute"))
+for pages in snippets.values():   # the preflight fails on these two; here they are printed, so publishing goes on
+    for group in descriptions.shared(pages):
+        warn.append((group[0], "the same description on: " + ", ".join(group)))
+    for name, owner in descriptions.foreign(pages):
+        warn.append((name, "the description belongs to " + owner))
 sitemap_warnings = audit_sitemaps(heads, datetime.datetime.now(datetime.timezone.utc))
 for name, msg in sitemap_warnings[:100]:
     print(f"::warning file={name}::{msg}")
