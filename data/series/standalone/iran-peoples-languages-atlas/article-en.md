@@ -82,7 +82,7 @@ We tend to treat four things as one:
 - Descent is a family's story over time, and it can have several branches.
 - Citizenship is a legal tie to a country.
 
-Names have histories too. Qashqai is the name of a tribal confederation that, as [Pierre Oberling writes](https://www.iranicaonline.org/articles/qasqai-tribal-confederacy-i/), brought together clans of Turkic, Lori, Kurdish and Arab origin. A shared name is sometimes the result of generations of living together.
+Names have histories too. Qashqai is the name of a tribal confederation that, as [Pierre Oberling writes](https://www.iranicaonline.org/articles/qasqai-tribal-confederacy-i/), brought together clans of Turkic, Lori, Kurdish and Arab origin. A shared name is sometimes the result of centuries of living together.
 
 In the town of Juneqan in Chaharmahal and Bakhtiari, researchers found [Bakhtiari and Qashqai Turkic](https://doi.org/10.1080/00210862.2020.1755957) in balance: one town, two mother tongues, one bazaar.
 
