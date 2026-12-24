@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en" data-lang-lock="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>Iran's Peoples and Languages: An Atlas of 31 Provinces | Ditoman</title>
+<meta name="description" content="How many languages tell Iran&#x27;s stories? From three pieces of gold in a Balochi tale to seven forms of the word for sun" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/iran-peoples-languages-atlas.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/iran-peoples-languages-atlas.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/iran-peoples-languages-atlas.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/iran-peoples-languages-atlas.en.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="Iran&#x27;s Peoples and Languages: An Atlas of 31 Provinces | Ditoman" />
+<meta property="og:description" content="How many languages tell Iran&#x27;s stories? From three pieces of gold in a Balochi tale to seven forms of the word for sun" />
+<meta property="og:url" content="https://ditoman.com/iran-peoples-languages-atlas.en.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/iran-peoples-languages-atlas/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="Iran&#x27;s Peoples and Languages: An Atlas of 31 Provinces | Ditoman" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Iran&#x27;s Peoples and Languages: An Atlas of 31 Provinces | Ditoman" />
+<meta name="twitter:description" content="How many languages tell Iran&#x27;s stories? From three pieces of gold in a Balochi tale to seven forms of the word for sun" />
+<meta name="twitter:image" content="https://ditoman.com/editorial/iran-peoples-languages-atlas/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="Ditoman — latest reports" href="https://ditoman.com/feed.en.xml" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/iran-peoples-languages-atlas.en.html#article",
+   "mainEntityOfPage": "https://ditoman.com/iran-peoples-languages-atlas.en.html",
+   "headline": "Iran's Peoples and Languages: An Atlas of 31 Provinces",
+   "description": "How many languages tell Iran's stories? From three pieces of gold in a Balochi tale to seven forms of the word for sun",
+   "image": "https://ditoman.com/editorial/iran-peoples-languages-atlas/16x9-800.webp",
+   "inLanguage": "en",
+   "datePublished": "2026-12-24T10:50:00Z",
+   "dateModified": "2026-12-24",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "Editor-in-chief of Ditoman; editor of the Economy & Markets desk",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "Ditoman documents Iran's industry and technology with market data, fact checks and free finance and crypto lessons, in Persian and English.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Ditoman",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Iran's Peoples and Languages: An Atlas of 31 Provinces",
+     "item": "https://ditoman.com/iran-peoples-languages-atlas.en.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.en.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.en.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="index.en.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="index.en.html"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.en.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></p><div class="menu-grid"><a class="menu-tile" href="posts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></span></a><a class="menu-tile" href="technology.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></span></a><a class="menu-tile" href="lights-on.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="fact-check.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="press.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></span></a><a class="menu-tile" href="world.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></span></a><a class="menu-tile" href="shorts.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خبرهای کوتاه</span><span class="i-en" lang="en">News in brief</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="calendar.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></p><div class="menu-grid"><a class="menu-tile" href="iran.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="companies.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="markets-atlas.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></span></a><a class="menu-tile" href="iran-services.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></span></a><a class="menu-tile" href="navigator.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="learn-earn.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a><a class="menu-tile" href="tmn.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><a class="menu-tile" href="account.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="health.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a><a class="menu-tile" href="culture.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="about.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></span></a><a class="menu-tile" href="editorial.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="photo-credits.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></span></a><a class="menu-tile" href="contact.en.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1:eNrtW9tu47gZvu9TEL7Yq1IWdXaRDDAzu20WWO8u2kF6uaBlxmItS4Iky8nct+hF36NAb/o6M+jL9CMl+RAnshzHixrNIDYpHn6K3//zP5lzFQk+Ffm731xNZUXCmBfF9SBMk5LLROQk4dUAfbztmeQ8mQ5IlIu764FMpuLeEIkRlYt4QHguOY35RMTXg29lmS54Mnh3VWQ8aWfHMxLP6B3fa6bF/KEhEMnpVCTXgzJfCowbqoHvruRitvMKdLUgbUURJEUeNl3DlZgMp/X66KKVRWNZCRoFjoGuTI8tRHlouGPp4YTd/5b0IkysgyOZ5dVD7fsBWclpGV0PLJMBUCFnEV7JsQBDjMqXf//nH1/+9fXvX//65Z9f/zYgwzUU+4CK5JUBBcHnABVJsxXfOojmeqztdUH5mOQzOK6HMTPYB9GxNyDaXgNiK4Vb6A05xBlS3W4eVZBN5gXEnDT/IO61gGdpURZrAd/FWGqUYp7MrgeKAT/wUhTl9jJ75BY8n4veBL/DKUwXD+QbMq7nddLmS2w1LQFQT/Ifed5NMUqXhUxmPcm9z8NIliIsl7kA95YynmIyXr4h07kU5kVJGqezh56r/SmUIgkFyH9aT+1cQUKcNpqqocpDhdeBpb7HTPIjr+SMl2neuUisxK+gadJXZPR48lPSTVXwvDdFNbaTWtLupCfFPyzlVOwIytUQNFrK21ZDHaVcbQkkJ8uyTNdEFyJZ0kkJwnJaP31QD+VDJqA39NBGWYl7rDMVGHXH40I0rcoe5WncUPqZJ+KRufkpEwlRfY92Uy8MSX9aF0rsSK6LJ/Srnr9K8+kh6Y9jUkD4ZZpssGqKen+oACqFni52kdPLZGpbZJFtQGo2Wr/0U4ivcp5t661tkhlQiwv13vV77XagPdtqiQ6dt8d7y97tvf8slwomvtNYylgMemjTRUkluKxaqxmppFh9SO+vByYxieXg72n+ZbyMCMAau8SJmFMx78b9TMYBCaIA38yqCy9yB+ROxhCUJE3wPgWkaQ7RC5d5LpLyI/RH3rbSxqIwI1g3wUCIkGfXgzxdKvdnq/kvqUzadm1lqtnTklTSIy3I+sR1QNptUU4E1SFsFDFv7APBirpjZqFy649Z3RBcAqbPG9E+8B40qieLLWSTOWPPULWYGQ51DO+9RSyiSDAyMiC+ZuQYDt80MmOEj/MD8/U0oslUlgEOjZqaOgPMNtzIMNkYQ9r6JbBsxzHpw6VuR+VEFtmEsXhEfTIivgLarMAP5twyc8xAwayoFzmVdwnA9nbR+oB+0GU7EfcRsSt7zFxdQKyD+kmXNhlF6pu5KFign1DoR5/4kWbSjf/5EpjS6cn2YcSOZ/uqLIC+t1hBoZyoa/i6ZIwrXaU+jS6yiRmaxDVsqpUYawpYYUz3DY9bBpbCR41WcxwjeNwGpXcRxuSZUKAPlw6FBiefFhZEntZILHIU9Db3iKcBN6mtWGIao1tYG7+ilsHerzuJGnsRJ2U/WuoFfEf0dLJp0LIO/GJoK5yO5lvhDfn3yKhycTaY4UPYfYLhxC48ygzUqH07ugjQdwLKPoAfCjBPdkrdyNtyhlCrmLVuMKlFrRsH8FvQShH1tnt2h2IutSLvImT/URS+4YOOJtFQx2evE+yN01zsR7MvifgmaTo/Z8THuI1jVTMTtYrZN8GmidrU/qy9Y397HLUxkUBlQmNeht5DLjQ/zikIl7Hy8s7mF9h8BIe4NeksCJmhqgzqTwcnFrScTxHOMALPwILGU10ob8ALhziN7UG4E5rUpRhnQm8yE+zSQQ1rQxcTPkRTddvqZfjaMFXfkIYPx4UzArnr6HwunVlQHx6Xg29mrpnBiA/+eO83zyqYrH07D+EPGKS+FINUXsWOa4a6UKaOZi4+YO4l8OZGAwzuLMRUhqD9K+nVb3nJsWqZIi93WiItl6E4X9LHj+HwEyUIPg3UuQsit7qIDNrPGpjjNCWPRTLlZ/NWkN/xKuZol8RRuRwk1AKYKlelZezLgLVOnZEWqqPwzXJRFOdzBZmtwN1yCJX/p4JPX2UFqmC7A7WxavaVCrMj/zIkGvCRXChwjpPrdIFR8nxqwjJvvTigwN9XZmUUK6kOEBRZkPFAA23VQFs6ceNG1kVkHzVuD2TCk/n/UtyD+DHyYyhlJe++knAHeDuRQ5STBIvs6vJSfuqAnlZZr5mKa46C+Q4/2tIwEuH8DefDOP8eaBGN1nG/e4QhVi/f0iYvtphiMRF5EcnsV/ItdZ5mO4f/Er9S58ro+RJmTwSO248UOfyxyuYH2qBU/sUkyAjuLJBnMmVniSTqe00nMbtcvHG5N5c/jX9E3DYXTzF4h1RGV9mTsJNHJBsurNQvchnPRE4r18imd7gVw/OZuk/3ywSD5wM4fxqcFFdc1IVMJOfuBLDJ/8/t3p/XyO2ctrraYdom6bJ8u4TyfOJK4XOUsyDUBU3gEr9FeS++pdJCSLI0luGRuV51WTt8k+mumE4j1MM4t5fzmvt0x9jkjxFPcF1vO7P37MW8SJuIJt1bllnxu+GwNBZi2Bj2X8rFi+3AnukSsZjlfLErTLtrT2JhyHy4vi79Skt/QMKoa1khS84NZCqw8qdXXfk7Rblr6Xw5kXNeb/p1l/6jpty19mq1MmRSlFyxRW+/ueJuqIQ0H77aq3zfLrIn8u1d0s3D5l7qsPkfIf8F4+wb1g==-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="en" src="editorial/iran-peoples-languages-atlas/16x9-800.webp" srcset="editorial/iran-peoples-languages-atlas/16x9-400.webp 400w, editorial/iran-peoples-languages-atlas/16x9-800.webp 800w, editorial/iran-peoples-languages-atlas/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A woman and a man in local dress play the dotar on an earthen rooftop, with the town of Khaf behind them" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="en">Two dotar players in Khaf, Razavi Khorasan, 21 April 2023. Archive photo: Mahshad Jalalian, Wikimedia Commons, CC BY-SA 4.0, cropped.</span></p></div>
+<div class="lesson-badge"><span lang="en">Culture &amp; life · Inside Iran</span></div>
+
+<h1 lang="en">Iran's Peoples and Languages: An Atlas of 31 Provinces</h1>
+
+<p class="subtitle" lang="en">How many languages tell Iran's stories? From three pieces of gold in a Balochi tale to seven forms of the word for sun</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-en" lang="en">Economy &amp; Markets desk · Edited by <a href="author-sma.en.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="en">66 languages</b><span lang="en">Living indigenous languages in Ethnologue's count</span></div>
+<div class="stat"><b lang="en">30 and 30</b><span lang="en">UNESCO World Heritage sites and intangible heritage elements</span></div>
+<div class="stat"><b lang="en">17 of 76</b><span lang="en">World craft cities and villages, 2014 to 2025</span></div>
+<div class="stat"><b lang="en">$2.4</b><span lang="en">Handicraft exports per Iranian, year to March 2025: room to grow</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right"></div>
+<div class="lesson-content en" id="en-content">
+<blockquote>An old man buried three pieces of gold and told his three sons where to dig. When they turned the soil, only two were there. A woman in Sistan told this tale in Balochi. To find the third piece, someone had to put one question to three people and listen to how their answers differed. This article does the same with Iran.</blockquote>
+<h2 data-sh>At a glance</h2>
+<p>This page is a reference: the peoples of Iran, their languages and dialects, the landscapes, rituals and history behind them, what they make possible today and where they may go next, with a map and 31 frames from 31 provinces. Sources are linked beside the figures.</p>
+<div class="tw"><table><thead><tr><th>Measure</th><th>Figure</th><th>In plain words</th></tr></thead><tbody><tr><td>Living indigenous languages</td><td><a href="https://www.ethnologue.com/country/IR" rel="noopener">66</a></td><td>Ethnologue's count; other lists differ, because the line between a language and a dialect is not drawn the same way everywhere</td></tr><tr><td>Language families</td><td>5</td><td>Indo-European, Turkic, Semitic, Kartvelian and Dravidian, plus Iranian Sign Language</td></tr><tr><td>UNESCO World Heritage</td><td><a href="iran-unesco.en.html">30 sites</a></td><td>From Susa, settled in the 5th millennium BCE, to Alamut, inscribed in 2026</td></tr><tr><td>UNESCO intangible heritage</td><td><a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">30 elements</a></td><td>From Nowruz and the dotar to cradles and lullabies, inscribed in 2026</td></tr><tr><td>World craft cities and villages</td><td><a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">17 of 76</a></td><td>More than a fifth of the world list for 2014 to 2025</td></tr><tr><td>UNESCO Creative Cities</td><td><a href="https://www.tehrantimes.com/news/505774/" rel="noopener">6</a></td><td>Isfahan, Rasht, Bandar Abbas, Sanandaj, Kermanshah and Kashan</td></tr><tr><td>Mobile pastoralists</td><td><a href="https://amar.org.ir/Portals/0/Articles/roosta.pdf" rel="noopener">251,000 households</a></td><td>1.4% of the population, managing 34% of the country's sheep and goats</td></tr><tr><td>Handicraft exports, year to March 2025</td><td><a href="https://www.mehrnews.com/news/6570264/" rel="noopener">$223 million</a></td><td>About $2.4 per Iranian; Ditoman's calculation for 93 million people</td></tr></tbody></table></div>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/map-en.webp" alt="31 provinces in six regions" width="1465" height="1404" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">31 provinces in six regions; each number is the number of its frame in section 7. Map: Ditoman, from boundaries by <a href="https://data.humdata.org/dataset/cod-ab-irn" rel="noopener">OCHA and geoBoundaries</a>, © OpenStreetMap contributors, <a href="https://creativecommons.org/licenses/by/3.0/igo/" rel="noopener">CC BY 3.0 IGO</a>, and the coastline of <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. The map does not show where peoples live and is not a legal document.</figcaption></figure>
+<p>Shortcuts: <a href="iran-peoples-languages-atlas.en.html#en-s2">Peoples of Iran</a> · <a href="iran-peoples-languages-atlas.en.html#en-s4">Language and dialect</a> · <a href="iran-peoples-languages-atlas.en.html#en-s5">Language figures</a> · <a href="iran-peoples-languages-atlas.en.html#en-s6">Landscape</a> · <a href="iran-peoples-languages-atlas.en.html#en-s7">31 provinces</a> · <a href="iran-peoples-languages-atlas.en.html#en-s8">Background</a> · <a href="iran-peoples-languages-atlas.en.html#en-s9">Rituals</a> · <a href="iran-peoples-languages-atlas.en.html#en-s11">Potential</a> · <a href="iran-peoples-languages-atlas.en.html#en-s12">Future</a></p>
+<h2 data-sh id="en-s1"><span class="check-number">1.</span> Three sons, two pieces of gold</h2>
+<p>What language was the first story you remember told in?</p>
+<p>Bibi Jan Nourzaei told the tale of the gold, and Maryam Nourzaei, a linguist at Uppsala University, <a href="https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13" rel="noopener">recorded and published it</a>. Between 2007 and 2018 she sat with <a href="https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8" rel="noopener">23 storytellers</a> in villages around Zahak, Milok, Zabol and Zahedan: 13 men and 10 women, aged 30 to 85. The men were drivers, farmers, gardeners, shepherds and camel herders. The women kept house. All but one had never been to school.</p>
+<p>Every one of them had two languages, Balochi and Sistani Persian. Three also knew Brahui and Pashto.</p>
+<p>Now imagine handing one of these 23 people a form with a single box for "language". Whatever they write will be true, and whatever they write will leave part of them out.</p>
+<p>The short answer to the question "how many languages tell Iran's stories?" is dozens. The long answer is the rest of this page.</p>
+<h2 data-sh id="en-s2"><span class="check-number">2.</span> Who lives in Iran?</h2>
+<p>Iran's official statistics do not count ethnicity. As <a href="https://www.iranicaonline.org/articles/iran-v1-peoples-survey/" rel="noopener">Richard Frye wrote in Encyclopaedia Iranica</a>, the only official measure that comes close is the language of the home. So any percentage you see for an ethnic group is an estimate, not a census figure. We give none here.</p>
+<p>The table follows geography, not size or importance. Provincial borders are not the borders of any people, and one family can belong in several rows.</p>
+<div class="tw"><table><thead><tr><th>People</th><th>Language and varieties</th><th>Where mostly recorded</th><th>One documented marker</th></tr></thead><tbody><tr><td>Gilaks</td><td>Gilaki, <a href="https://www.iranicaonline.org/articles/gilan-x/" rel="noopener">eastern and western</a></td><td>Gilan</td><td>Rasht, a UNESCO City of Gastronomy since 2015</td></tr><tr><td>Talysh</td><td>Talyshi</td><td>Western Gilan and Ardabil</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.gilan" rel="noopener">About 200,000</a> speakers in Gilan</td></tr><tr><td>Mazandaranis</td><td>Mazandarani (Tabari)</td><td>Mazandaran and its neighbours</td><td>Tales that open with <a href="https://n-fallah.blogfa.com/post/110" rel="noopener">"atte ruz"</a>, one day</td></tr><tr><td>Turkmens</td><td><a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Turkmen</a></td><td>Golestan and northern Khorasan</td><td><a href="https://ich.unesco.org/en/RL/turkmen-style-needlework-art-01876" rel="noopener">Turkmen needlework</a> on the UNESCO list</td></tr><tr><td>Azerbaijani Turks</td><td>Azerbaijani Turkic; <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Tabrizi, Urmian, Ardabili and Zanjani</a> varieties</td><td>East and West Azerbaijan, Ardabil, Zanjan and parts of central provinces</td><td>Tabriz, <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of carpet weaving</a></td></tr><tr><td>Tats</td><td><a href="https://doi.org/10.1017/S0025100323000270" rel="noopener">Tati</a></td><td>Qazvin, Alborz, Markazi, Tehran, Zanjan, Ardabil, Gilan and North Khorasan</td><td>People of Takestan call their language Siaydiniji</td></tr><tr><td>Kurds</td><td>Central Kurdish (Sorani), Kurmanji, Southern Kurdish and Hawrami</td><td>Kurdistan, Kermanshah, Ilam, West Azerbaijan and northern Khorasan</td><td>Sanandaj, a UNESCO City of Music since 2019</td></tr><tr><td>Laks</td><td>Laki</td><td>Lorestan, Hamadan, Kermanshah and Ilam</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.lorestan" rel="noopener">About 490,000</a> speakers in Lorestan</td></tr><tr><td>Lurs</td><td>Northern and Southern Lori</td><td>Lorestan, Kohgiluyeh and Boyer-Ahmad, Ilam, Hamadan, Khuzestan and Fars</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.kohgiluyeh_va_boyer_ahmad" rel="noopener">About 510,000</a> speakers of Southern Lori in Kohgiluyeh and Boyer-Ahmad</td></tr><tr><td>Bakhtiaris</td><td>Bakhtiari, one of the Lori group</td><td>Chaharmahal and Bakhtiari, Khuzestan, Isfahan and Lorestan</td><td>Two great branches, <a href="https://www.iranicaonline.org/articles/iran-v1-peoples-survey/" rel="noopener">Haft Lang and Chahar Lang</a></td></tr><tr><td>Persians</td><td>Persian, with many accents and dialects</td><td>Across the country</td><td><a href="https://ich.unesco.org/en/USL/naqqali-iranian-dramatic-story-telling-00535" rel="noopener">Naqqali</a>, dramatic storytelling, on the UNESCO list</td></tr><tr><td>Qashqais</td><td><a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Qashqai Turkic</a></td><td>Fars and neighbouring provinces</td><td><a href="https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382" rel="noopener">Carpet weaving in Fars</a> on the UNESCO list</td></tr><tr><td>Laris and Achomis</td><td>Larestani (Achomi)</td><td>Southern Fars and western Hormozgan</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.hormozgan" rel="noopener">About 140,000</a> speakers in Hormozgan</td></tr><tr><td>Arabs</td><td>Arabic</td><td>Khuzestan, Bushehr, Hormozgan and Ilam</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral" rel="noopener">About 1.6 million</a> speakers in Khuzestan</td></tr><tr><td>Bandaris</td><td>Bandari</td><td>Hormozgan</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.hormozgan" rel="noopener">About 920,000</a> speakers</td></tr><tr><td>Baloch</td><td>Balochi</td><td>Sistan and Baluchestan, Hormozgan and southern Kerman</td><td>Kalpourgan, <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft Village of pottery</a></td></tr><tr><td>Sistanis</td><td>Sistani Persian</td><td>Zabol, Zahak and the Hamun basin</td><td>The bilingual storytellers of <a href="https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=8" rel="noopener">the Uppsala study</a></td></tr><tr><td>Brahuis</td><td>Brahui, a Dravidian language</td><td>Sistan and Baluchestan</td><td><a href="https://eldp.access.preservica.com/dk0731/" rel="noopener">About one hour</a> of recordings in the world archive of endangered languages</td></tr><tr><td>Khorasani Turks</td><td><a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Khorasani Turkic</a></td><td>North and Razavi Khorasan</td><td><a href="https://ich.unesco.org/en/RL/music-of-the-bakhshis-of-khorasan-00381" rel="noopener">Music of the bakhshis</a> on the UNESCO list</td></tr><tr><td>Kurds of Khorasan</td><td>Kurmanji</td><td>Northern Khorasan</td><td><a href="https://www.iranicaonline.org/articles/iran-v1-peoples-survey/" rel="noopener">About half a million people</a>, whose move dates from Safavid times</td></tr><tr><td>Khalaj</td><td>Khalaj</td><td>Between Qom and Arak</td><td>A separate branch, <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">among the most archaic Turkic languages</a></td></tr><tr><td>Armenians</td><td>Armenian</td><td>Tehran, Isfahan and Azerbaijan</td><td><a href="https://ich.unesco.org/en/RL/pilgrimage-to-the-st-thaddeus-apostle-monastery-01571" rel="noopener">Pilgrimage to Saint Thaddeus</a> on the UNESCO list</td></tr><tr><td>Assyrians and Chaldeans</td><td>Neo-Aramaic</td><td>Urmia and Tehran</td><td>A story <a href="https://nena.ames.cam.ac.uk/audio/268/" rel="noopener">kept at the University of Cambridge</a></td></tr><tr><td>Georgians</td><td>Georgian</td><td>Fereydunshahr, Isfahan</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.esfahan" rel="noopener">About 14,000</a> speakers</td></tr><tr><td>Mandaeans</td><td>Neo-Mandaic, Arabic and Persian</td><td>Khuzestan</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral" rel="noopener">About 100</a> speakers of Neo-Mandaic</td></tr><tr><td>Zoroastrians</td><td>Zoroastrian Dari and Persian</td><td>Yazd, Kerman and Tehran</td><td>The Sadeh festival, <a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">UNESCO 2023</a></td></tr><tr><td>Jews</td><td>Persian and Judeo-Iranian varieties</td><td>Large cities</td><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.lorestan" rel="noopener">Judeo-Borujerdi</a>, with about 20 speakers</td></tr></tbody></table></div>
+<p>The table has 27 rows and is still incomplete. Today's migrant communities are not in it, and for some small groups too little fieldwork has been published.</p>
+<h2 data-sh id="en-s3"><span class="check-number">3.</span> "Where are you from?" has several answers</h2>
+<p>Picture someone born in Karaj whose father is from Sanandaj, whose mother's family came from Tabriz, and who speaks Persian with her sister. If she says "I'm from Karaj", which part of the story have we heard?</p>
+<p>We tend to treat four things as one:</p>
+<ul><li>Birthplace is an address on a map.</li><li>Mother tongue is the language we learned first, which may not be the one we use at home today.</li><li>Descent is a family's story over time, and it can have several branches.</li><li>Citizenship is a legal tie to a country.</li></ul>
+<p>Names have histories too. Qashqai is the name of a tribal confederation that, as <a href="https://www.iranicaonline.org/articles/qasqai-tribal-confederacy-i/" rel="noopener">Pierre Oberling writes</a>, brought together clans of Turkic, Lori, Kurdish and Arab origin. A shared name is sometimes the result of generations of living together.</p>
+<p>In the town of Juneqan in Chaharmahal and Bakhtiari, researchers found <a href="https://doi.org/10.1080/00210862.2020.1755957" rel="noopener">Bakhtiari and Qashqai Turkic</a> in balance: one town, two mother tongues, one bazaar.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/wool.webp" alt="A Qashqai woman spinning wool" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A Qashqai woman spinning wool. Archive photo, 2021: <a href="https://commons.wikimedia.org/wiki/File:Qashqai_nomad_making_yarn_01.jpg" rel="noopener">abbas hosseinimanesh</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<h2 data-sh id="en-s4"><span class="check-number">4.</span> Language, dialect or accent?</h2>
+<p>We hear an accent in pronunciation. A dialect also differs in words and grammar. Two languages are usually far enough apart that their speakers need to learn before they understand each other. But these are not ruled lines, and everyone has an accent, newsreaders included.</p>
+<p>One example: in Chaharmahal and Bakhtiari, the Atlas of the Languages of Iran recorded <a href="https://doi.org/10.1017/jlg.2021.8" rel="noopener">30 varieties in 26 places</a>. In the Iranian varieties of that single province, three everyday words took these forms:</p>
+<div class="tw"><table><thead><tr><th>Word</th><th>Recorded forms</th><th>Count</th></tr></thead><tbody><tr><td>Sun</td><td>aftaʋ, āftaʋ, aftoʋ, aftay, oftaʋ, oftoʋ, ofto</td><td>7</td></tr><tr><td>Night</td><td>šaʋ, šay, šey, šeʋ, šoʋ, šö, še</td><td>7</td></tr><tr><td>Water</td><td>aʋ, oʋ, o, ay</td><td>4</td></tr></tbody></table></div>
+<p>Seven forms of "sun" are not seven languages. They show how sound shifts, village by village.</p>
+<p>Linguists group languages by kinship, like families. These families have living members in Iran:</p>
+<div class="tw"><table><thead><tr><th>Family</th><th>Examples in Iran</th><th>Note</th></tr></thead><tbody><tr><td>Indo-European, Iranian branch</td><td>Persian, Kurdish, Lori, Bakhtiari, Laki, Gilaki, Mazandarani, Talyshi, Tati, Semnani, Balochi, Larestani, Bashkardi and Kumzari</td><td>In linguistics "Iranian" names a group of related languages, not a citizenship</td></tr><tr><td>Indo-European, other branches</td><td>Armenian; Kholosi, from the Indic branch</td><td>Kholosi lives in <a href="https://www.iranicaonline.org/articles/kholosi/" rel="noopener">two villages, Kholos and Gotav</a>, in Bastak, Hormozgan</td></tr><tr><td>Turkic</td><td>Azerbaijani, Qashqai, Khorasani, Turkmen, Sonqori and Khalaj</td><td>Khalaj is <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">a branch of its own</a></td></tr><tr><td>Semitic</td><td>Arabic, Neo-Aramaic and Neo-Mandaic</td><td>Neo-Mandaic has about 100 speakers in Khuzestan</td></tr><tr><td>Kartvelian</td><td>Georgian</td><td>In Fereydunshahr, about a thousand kilometres from Georgia</td></tr><tr><td>Dravidian</td><td>Brahui</td><td>Most of its relatives are in southern India</td></tr><tr><td>Sign languages</td><td>Iranian Sign Language</td><td>In Kermanshah <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22003.html" rel="noopener">38 signers</a> watched short films and retold the stories with their hands</td></tr></tbody></table></div>
+<h2 data-sh id="en-s5"><span class="check-number">5.</span> The language map of 11 provinces</h2>
+<p>Since 2009 the <a href="https://iranatlas.net/index.html" rel="noopener">Atlas of the Languages of Iran</a> has been estimating people's mother tongues settlement by settlement. It is unfinished, but it has figures for these 11 provinces. Names appear in order of speakers.</p>
+<div class="tw"><table><thead><tr><th>Province and map year</th><th>Estimated mother-tongue speakers</th></tr></thead><tbody><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.hormozgan" rel="noopener">Hormozgan, 2015</a></td><td>Bandari 920,000; Persian 190,000; Larestani 140,000; Balochi 110,000; Arabic 31,000; Bashkardi 25,000; Fars group 24,000; Kholosi 1,700; Kumzari 350</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.chahar_mahal_va_bakhtiari" rel="noopener">Chaharmahal and Bakhtiari, 2015</a></td><td>Bakhtiari 520,000; Turkic 150,000; Urban Charmahali 61,000; Persian 59,000; Rural Charmahali 51,000</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.kordestan" rel="noopener">Kurdistan, 2016</a></td><td>Central Kurdish 1.2 million; Hawrami 120,000; Southern Kurdish 110,000; Turkic 61,000</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.ilam" rel="noopener">Ilam, 2017</a></td><td>Elami Kurdish 280,000; Northern Lori 62,000; Kurdali 53,000; Laki 50,000; Kalhuri 47,000; Arabic 18,000; Shuhani 8,900; Hinimini 7,400; Khezeli 4,000</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.bushehr" rel="noopener">Bushehr, 2017</a></td><td>Fars group 690,000; Arabic 98,000; Persian 38,000; Turkic 6,700</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.hamadan" rel="noopener">Hamadan, 2021</a></td><td>Turkic 610,000; Persian 590,000; Northern Lori 370,000; Laki 99,000; Southern Kurdish 41,000; Central Kurdish 5,000</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.esfahan" rel="noopener">Isfahan, 2022</a></td><td>Persian 3.9 million; Lori-Bakhtiari 330,000; Turkic 280,000; Central Plateau languages 170,000; Georgian 14,000; Biyabanaki 3,200; Armenian 1,800</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.gilan" rel="noopener">Gilan, 2022</a></td><td>Persian 1.4 million; Gilaki 650,000; Turkic 200,000; Talyshi 200,000; South Alborz 11,000; Kurdish 10,000; Lori 3,300; Tati 660</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.lorestan" rel="noopener">Lorestan, 2023</a></td><td>Laki 490,000; Northern Lori 450,000; Persian 380,000; Borujerdi and Silakhori 220,000; Bakhtiari 200,000; Turkic 13,000; Judeo-Borujerdi 20</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral" rel="noopener">Khuzestan, 2024</a> (long-established languages only)</td><td>Arabic 1.6 million; Bakhtiari 940,000; Dezfuli and Shushtari 310,000; Persian 240,000; Bahmei 190,000; Behbahani and Qanavati 140,000; Northern Lori 120,000; Southern Kurdish 39,000; Qashqai 22,000; Neo-Mandaic 100</td></tr><tr><td><a href="https://iranatlas.net/index.html?module=module.language-distribution.kohgiluyeh_va_boyer_ahmad" rel="noopener">Kohgiluyeh and Boyer-Ahmad, 2024</a></td><td>Southern Lori 510,000; Persian 150,000; Qashqai 10,000; Bakhtiari 9,700; Arabic 6,200</td></tr></tbody></table></div>
+<p>Three things to keep in mind:</p>
+<ul><li>The atlas itself warns that these figures are not the size of any ethnic group and do not show multilingualism.</li><li>"Fars group" is a set of southern dialects, not standard Persian. The "mixed" category is left out to keep the table short.</li><li>The Khuzestan map counts long-established languages. People whose home language has recently become standard Persian are not in it.</li></ul>
+<p>Gilan shows why that matters. On the map that counts every language, Persian is the mother tongue of 1.4 million people and Gilaki of 650,000. The atlas notes that the first generation of this shift understands its parents' language, and the second understands far less.</p>
+<h2 data-sh id="en-s6"><span class="check-number">6.</span> How landscape makes culture</h2>
+<p>Language, dress and food were not made in a vacuum. Each was an answer to a piece of land and a kind of weather.</p>
+<div class="tw"><table><thead><tr><th>Landscape</th><th>The problem</th><th>People's answer</th><th>Where to see it</th></tr></thead><tbody><tr><td>Caspian shore</td><td>Heavy rain, wet ground</td><td>Rice paddies, pitched roofs, houses raised off the damp</td><td>Gilan and Mazandaran</td></tr><tr><td>Zagros</td><td>Hard winters, seasonal pasture</td><td>Migration, black tents, <a href="https://whc.unesco.org/en/list/1647/" rel="noopener">terraced gardens</a></td><td>Hawraman, Bakhtiari country and Dena</td></tr><tr><td>Dry plateau</td><td>Little water, much sun</td><td><a href="iran-unesco.en.html#qanat">Qanats</a>, windcatchers, sunken courtyards</td><td>Yazd, Gonabad and Maymand</td></tr><tr><td>Persian Gulf and Makran</td><td>Heat, humidity and wind</td><td>Lenj boats, date groves, <a href="https://ich.unesco.org/en/decisions/6.COM/8.10" rel="noopener">names for the winds</a></td><td>Laft, Bushehr and Chabahar</td></tr><tr><td>Hamun and the east</td><td>Fierce wind, seasonal water</td><td>Windmills, thick walls, farming that follows the river</td><td>Sistan and Khaf</td></tr></tbody></table></div>
+<p>Pastoral nomads are a living example. <a href="https://amar.org.ir/Portals/0/Articles/roosta.pdf" rel="noopener">Their 251,000 households</a> are 1.4% of the population and manage 34% of the country's sheep and goats, about 24 times their share of the people.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/paddy.webp" alt="Planting rice in a paddy in Gilan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Planting rice in a paddy in Gilan. Archive photo, 2024: <a href="https://commons.wikimedia.org/wiki/File:Rice_planting_in_gilan.jpg" rel="noopener">Erfawwn</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, cropped.</figcaption></figure>
+<p>In the south, knowledge of the weather is stored in words. Lenj sailors had a name for each wind, and read the wind's name, the colour of the water and the height of the waves together to forecast the weather. In 2011 UNESCO placed this knowledge on its list of heritage in need of urgent safeguarding.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/lenj.webp" alt="A lenj and its crew off Chabahar" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A lenj and its crew off Chabahar. Archive photo, 2011: <a href="https://commons.wikimedia.org/wiki/File:Lenj_Boat_1.jpg" rel="noopener">Amirhossein Nikroo</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped.</figcaption></figure>
+<p>Beneath the plateau lies a city of water. Eleven of Iran's qanats, Qasabeh in Gonabad among them, still carry groundwater down a gentle slope to villages and fields without a pump or a wire.</p>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/qanat.webp" alt="Inside the Qasabeh qanat, Gonabad" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Inside the Qasabeh qanat, Gonabad. Archive photo: <a href="https://commons.wikimedia.org/wiki/File:Ghasabe_Qanats_of_Gonabad.jpg" rel="noopener">Tavasoli mohsen</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<h2 data-sh id="en-s7"><span class="check-number">7.</span> 31 provinces, 31 frames</h2>
+<p>Each frame holds four things: languages, a cultural marker, a marker of land or history, and a door into the province's towns. Go straight to a province:</p>
+<ul><li>North: <a href="iran-peoples-languages-atlas.en.html#en-gilan">Gilan</a> · <a href="iran-peoples-languages-atlas.en.html#en-mazandaran">Mazandaran</a> · <a href="iran-peoples-languages-atlas.en.html#en-golestan">Golestan</a></li><li>Northwest: <a href="iran-peoples-languages-atlas.en.html#en-east-azerbaijan">East Azerbaijan</a> · <a href="iran-peoples-languages-atlas.en.html#en-west-azerbaijan">West Azerbaijan</a> · <a href="iran-peoples-languages-atlas.en.html#en-ardabil">Ardabil</a> · <a href="iran-peoples-languages-atlas.en.html#en-zanjan">Zanjan</a></li><li>West and Zagros: <a href="iran-peoples-languages-atlas.en.html#en-kurdistan">Kurdistan</a> · <a href="iran-peoples-languages-atlas.en.html#en-kermanshah">Kermanshah</a> · <a href="iran-peoples-languages-atlas.en.html#en-ilam">Ilam</a> · <a href="iran-peoples-languages-atlas.en.html#en-lorestan">Lorestan</a> · <a href="iran-peoples-languages-atlas.en.html#en-hamadan">Hamadan</a> · <a href="iran-peoples-languages-atlas.en.html#en-chaharmahal">Chaharmahal and Bakhtiari</a> · <a href="iran-peoples-languages-atlas.en.html#en-kohgiluyeh">Kohgiluyeh and Boyer-Ahmad</a></li><li>South: <a href="iran-peoples-languages-atlas.en.html#en-khuzestan">Khuzestan</a> · <a href="iran-peoples-languages-atlas.en.html#en-fars">Fars</a> · <a href="iran-peoples-languages-atlas.en.html#en-bushehr">Bushehr</a> · <a href="iran-peoples-languages-atlas.en.html#en-hormozgan">Hormozgan</a></li><li>East: <a href="iran-peoples-languages-atlas.en.html#en-sistan-baluchestan">Sistan and Baluchestan</a> · <a href="iran-peoples-languages-atlas.en.html#en-south-khorasan">South Khorasan</a> · <a href="iran-peoples-languages-atlas.en.html#en-razavi-khorasan">Razavi Khorasan</a> · <a href="iran-peoples-languages-atlas.en.html#en-north-khorasan">North Khorasan</a></li><li>Centre and desert: <a href="iran-peoples-languages-atlas.en.html#en-tehran">Tehran</a> · <a href="iran-peoples-languages-atlas.en.html#en-alborz">Alborz</a> · <a href="iran-peoples-languages-atlas.en.html#en-qazvin">Qazvin</a> · <a href="iran-peoples-languages-atlas.en.html#en-qom">Qom</a> · <a href="iran-peoples-languages-atlas.en.html#en-markazi">Markazi</a> · <a href="iran-peoples-languages-atlas.en.html#en-semnan">Semnan</a> · <a href="iran-peoples-languages-atlas.en.html#en-isfahan">Isfahan</a> · <a href="iran-peoples-languages-atlas.en.html#en-yazd">Yazd</a> · <a href="iran-peoples-languages-atlas.en.html#en-kerman">Kerman</a></li></ul>
+<p><strong>North: forest, rice and sea</strong></p>
+<h3 id="en-gilan">1. Gilan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/gilan.webp" alt="Masuleh, the stepped village of Gilan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Masuleh, the stepped village of Gilan. Archive photo, 2019: <a href="https://commons.wikimedia.org/wiki/File:Masuleh,_Fuman_County,_Gilan_Province,_Iran.jpg" rel="noopener">Hanieh.smd</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Gilaki has <a href="https://www.iranicaonline.org/articles/gilan-x/" rel="noopener">an eastern and a western variety</a> on either side of the Sefidrud river. Talyshi, Turkic, Tati and Kurdish are heard in the province too. Rasht has been a UNESCO City of Gastronomy since 2015, and Qasemabad a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft Village of chador-shab weaving</a> since 2019. A good place to start is <a href="rasht-grand-bazaar.en.html">Rasht Grand Bazaar</a>.</p>
+<h3 id="en-mazandaran">2. Mazandaran</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/mazandaran.webp" alt="Hyrcanian forest in northern Iran" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Hyrcanian forest in northern Iran. Archive photo, 2019: <a href="https://commons.wikimedia.org/wiki/File:Caspian_Hyrcanian_Mixed_Forests_in_Northern_Iran_14.jpg" rel="noopener">Gholamreza Rezaei Aghozgole</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, cropped.</figcaption></figure>
+<p>"Atte ruz" means one day. Nadali Fallah compared the openings of <a href="https://n-fallah.blogfa.com/post/110" rel="noopener">223 Mazandarani tales</a>: 27 began with those two words, 62 went straight in, and only three used the Persian "yeki bud, yeki nabud". Behind the tales stands the <a href="iran-unesco.en.html#hyrcanian">Hyrcanian forest</a>, whose origins go back 25 to 50 million years. See the <a href="sari-traditional-bazaar.en.html">traditional bazaar of Sari</a> as well.</p>
+<h3 id="en-golestan">3. Golestan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/golestan.webp" alt="The tower of Qabus, Gonbad-e Kavus" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The tower of Qabus, Gonbad-e Kavus. Archive photo: <a href="https://commons.wikimedia.org/wiki/File:Gonbad-e_Qabus_tower_in_Gonbad-e_Qabus_City_2.jpg" rel="noopener">ArmanGoharinasab</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Turkmen, Persian and Mazandarani are neighbours in the plain and forest. <a href="https://ich.unesco.org/en/RL/turkmen-style-needlework-art-01876" rel="noopener">Turkmen needlework</a>, taught by mothers and grandmothers, joined the UNESCO list in 2022. The brick <a href="iran-unesco.en.html#gonbad-e-qabus">tower of Qabus</a>, 53 metres tall, has stood since 1006 CE. Next stop: the <a href="gorgan-traditional-bazaar.en.html">Nalbandan bazaar in Gorgan</a>.</p>
+<p><strong>Northwest: a crossroads in the mountains</strong></p>
+<h3 id="en-east-azerbaijan">4. East Azerbaijan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/east-azerbaijan.webp" alt="A vaulted lane in the bazaar of Tabriz" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A vaulted lane in the bazaar of Tabriz. Archive photo, 2018: <a href="https://commons.wikimedia.org/wiki/File:Tabriz_Traditional_Market.jpg" rel="noopener">Alireza abbasiyan</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Azerbaijani Turkic has its own <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Tabrizi variety</a> here. The <a href="tabriz-historic-bazaar-complex.en.html">historic bazaar of Tabriz</a> has been World Heritage since 2010, and the city a World Craft City of carpet weaving since 2015. The <a href="persian-carpet-bazaar-tabriz.en.html">carpet halls</a> are where the two titles meet.</p>
+<h3 id="en-west-azerbaijan">5. West Azerbaijan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/west-azerbaijan.webp" alt="Takht-e Soleyman and the green plain of Takab" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Takht-e Soleyman and the green plain of Takab. Archive photo: <a href="https://commons.wikimedia.org/wiki/File:Takht-e_Soleyman,_West_Azerbaijan-tekab.jpg" rel="noopener">amir hossein khodayari</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Turkic, Kurdish, Armenian and Neo-Aramaic all have roots here. Yulia Davudi told <a href="https://nena.ames.cam.ac.uk/audio/268/" rel="noopener">a story in the Neo-Aramaic of Urmia</a> in Sydney, Australia, and Cambridge keeps her voice: a woman tells her husband's creditor that she will gather the wool sheep drop at her door, knit a sweater and pay the debt. <a href="iran-unesco.en.html#takht-e-soleyman">Takht-e Soleyman</a> and <a href="iran-unesco.en.html#armenian-monasteries">Saint Thaddeus</a> are World Heritage. The <a href="khoy-traditional-bazaar.en.html">bazaar of Khoy</a> is on the way.</p>
+<h3 id="en-ardabil">6. Ardabil</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/ardabil.webp" alt="The seven-arched bridge of Ardabil" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The seven-arched bridge of Ardabil. Archive photo, 2019: <a href="https://commons.wikimedia.org/wiki/File:Haft_Cheshmeh_Bridge.jpg" rel="noopener">AmirForoozan7030</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Ardabili Turkic, Talyshi and Tati live side by side. In the <a href="iran-unesco.en.html#sheikh-safi">ensemble of Sheikh Safi</a> you reach the tomb by seven stages and eight gates. The <a href="artwork-w331-ardabil-carpet.en.html">Ardabil Carpet</a>, woven for this shrine and dated 1539–40, is among the oldest dated carpets in the world. The <a href="ardabil-historic-bazaar.en.html">bazaar of Ardabil</a> is still at work.</p>
+<h3 id="en-zanjan">7. Zanjan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/zanjan.webp" alt="The dome of Soltaniyeh at nightfall" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The dome of Soltaniyeh at nightfall. Archive photo, 2022: <a href="https://commons.wikimedia.org/wiki/File:Dome_of_Soltaniyeh-Soltaniyeh-_Zanjan-ID166-%DA%AF%D9%86%D8%A8%D8%AF_%D8%B3%D9%84%D8%B7%D8%A7%D9%86%DB%8C%D9%87-%D8%B3%D9%84%D8%B7%D8%A7%D9%86%DB%8C%D9%87_-%D8%B2%D9%86%D8%AC%D8%A7%D9%86-20220630_%282%29.jpg" rel="noopener">Mhsheikholeslami</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Zanjani Turkic and Tati are neighbours. Since 2019 Zanjan has been a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of filigree</a>: fine metal wire worked like lace. The <a href="iran-unesco.en.html#soltaniyeh">dome of Soltaniyeh</a>, built between 1302 and 1312, is one of the largest brick domes in the world. Walk the <a href="zanjan-grand-bazaar.en.html">bazaar of Zanjan</a>.</p>
+<p><strong>West and the Zagros: mountain, migration and steps</strong></p>
+<h3 id="en-kurdistan">8. Kurdistan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/kurdistan.webp" alt="The stepped houses of Palangan in Hawraman" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The stepped houses of Palangan in Hawraman. Archive photo, 2017: <a href="https://commons.wikimedia.org/wiki/File:Palangan_village.jpg" rel="noopener">Bockomet</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Central Kurdish, Hawrami, Southern Kurdish and Turkic are the <a href="https://iranatlas.net/index.html?module=module.language-distribution.kordestan" rel="noopener">mother tongues of the province</a>. In <a href="iran-unesco.en.html#hawraman">Hawraman</a> houses climb the mountain like stairs. Sanandaj has been a UNESCO City of Music since 2019, and Marivan the <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of klash</a>, a hand-woven mountain shoe, since 2017. The <a href="sanandaj-traditional-bazaar.en.html">bazaar of Sanandaj</a> and the <a href="marivan-border-market.en.html">market of Marivan</a> are two ways in.</p>
+<h3 id="en-kermanshah">9. Kermanshah</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/kermanshah.webp" alt="Paveh on the mountainside, Kermanshah province" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Paveh on the mountainside, Kermanshah province. Archive photo, 2016: <a href="https://commons.wikimedia.org/wiki/File:Paveh.mokhtar.jpg" rel="noopener">Mokhtar Ghafouri / Payonfilm</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Varieties of Kurdish, Gurani, Kermanshahi Persian and <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Sonqori Turkic</a> share one province. At <a href="iran-unesco.en.html#bisotun">Bisotun</a>, 25 centuries ago, one text was carved on a cliff in three languages, and that became the key to reading cuneiform. Kermanshah has been a City of Gastronomy since 2021. Buy rice biscuits in its <a href="kermanshah-historic-bazaar.en.html">historic bazaar</a>.</p>
+<h3 id="en-ilam">10. Ilam</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/ilam.webp" alt="Razianeh gorge, Ilam" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Razianeh gorge, Ilam. Archive photo, 2014: <a href="https://commons.wikimedia.org/wiki/File:%28%28%28%D8%AA%D9%86%DA%AF%D9%87_%D8%B1%D8%A7%D8%B2%DB%8C%D8%A7%D9%86%D9%87_%D8%A7%DB%8C%D9%84%D8%A7%D9%85%29%29%29_-_panoramio_%281%29.jpg" rel="noopener">auoob farabi</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped.</figcaption></figure>
+<p>The least populous province has <a href="https://iranatlas.net/index.html?module=module.language-distribution.ilam" rel="noopener">nine varieties on the atlas</a>, from Elami Kurdish with 280,000 speakers to Shuhani and Hinimini with fewer than 9,000 each. Do not confuse its name with ancient Elam, which lay mostly in today's Khuzestan and Fars. The <a href="mehran-border-market.en.html">Mehran border market</a> is in the west of the province.</p>
+<h3 id="en-lorestan">11. Lorestan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/lorestan.webp" alt="Keeyow Lake, Khorramabad" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Keeyow Lake, Khorramabad. Archive photo, 2013: <a href="https://commons.wikimedia.org/wiki/File:Kiau_Lake_7829.jpg" rel="noopener">Meysam</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped.</figcaption></figure>
+<p>Laki, Northern Lori, Persian, Borujerdi and Bakhtiari <a href="https://iranatlas.net/index.html?module=module.language-distribution.lorestan" rel="noopener">each have hundreds of thousands of speakers</a>, and none is a majority alone. The <a href="iran-unesco.en.html#khorramabad-valley">six caves and rock shelters of the Khorramabad valley</a>, World Heritage since 2025, hold traces of human life older than any name or language we know.</p>
+<h3 id="en-hamadan">12. Hamadan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/hamadan.webp" alt="The excavation at Hegmataneh, Hamadan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The excavation at Hegmataneh, Hamadan. Archive photo, 2017: <a href="https://commons.wikimedia.org/wiki/File:Hegmataneh.jpg" rel="noopener">Behzad39</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Turkic, Hamadani Persian, Northern Lori, Laki and Kurdish <a href="https://iranatlas.net/index.html?module=module.language-distribution.hamadan" rel="noopener">in one province</a>. <a href="iran-unesco.en.html#hegmataneh">Hegmataneh</a>, capital of the Medes, became World Heritage in 2024. Lalejin has been a World Craft City of pottery since 2016 and Malayer <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">of carved furniture</a> since 2019. The <a href="hamedan-historic-bazaar.en.html">historic bazaar</a> sits at the heart of the city.</p>
+<h3 id="en-chaharmahal">13. Chaharmahal and Bakhtiari</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/chaharmahal.webp" alt="Choghakhor wetland, Chaharmahal and Bakhtiari" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Choghakhor wetland, Chaharmahal and Bakhtiari. Archive photo, 2011: <a href="https://commons.wikimedia.org/wiki/File:Chogakhor_lake_%D8%AA%D8%A7%D9%84%D8%A7%D8%A8_%DA%86%D8%BA%D8%A7%D8%AE%D9%88%D8%B1_-_panoramio_%281%29.jpg" rel="noopener">Farid Atar</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>, cropped.</figcaption></figure>
+<p>Bakhtiari, Turkic and Charmahali are the <a href="https://doi.org/10.1017/jlg.2021.8" rel="noopener">three main groups</a>. This is where seven forms of "sun" were written down. The high Zagros opens onto the Iranian plateau here, and migration is still part of the calendar of pastoral families.</p>
+<h3 id="en-kohgiluyeh">14. Kohgiluyeh and Boyer-Ahmad</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/kohgiluyeh.webp" alt="Yasuj, a city of river and trees" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Yasuj, a city of river and trees. Archive photo, 2018: <a href="https://commons.wikimedia.org/wiki/File:Yasuj_Homan_Baqerpour.jpg" rel="noopener">Homan Baqerpour</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>The atlas calls it <a href="https://iranatlas.net/index.html?module=module.language-distribution.kohgiluyeh_va_boyer_ahmad" rel="noopener">probably the most linguistically uniform province</a>, with 510,000 speakers of Southern Lori. In a country where most provinces have several mother tongues, that uniformity is the interesting exception. Yasuj, below Mount Dena, is a city of river and oak.</p>
+<p><strong>South: wind, port and palm</strong></p>
+<h3 id="en-khuzestan">15. Khuzestan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/khuzestan.webp" alt="The Manba-e Ab market in Ahvaz" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The Manba-e Ab market in Ahvaz. Archive photo, 2024: <a href="https://commons.wikimedia.org/wiki/File:Manba-e_Ab_Bazaar,_Ahvaz,_October_2024.jpg" rel="noopener">PayamAvarwand</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, cropped.</figcaption></figure>
+<p>Arabic, Bakhtiari, Dezfuli, Shushtari, Behbahani, Lori, Persian and Neo-Mandaic <a href="https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral" rel="noopener">on a single plain</a>. <a href="iran-unesco.en.html#susa">Susa</a>, <a href="iran-unesco.en.html#chogha-zanbil">Tchogha Zanbil</a> and the <a href="iran-unesco.en.html#shushtar">water system of Shushtar</a> are World Heritage. Dezful has been the <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of kapu</a>, basketry made from palm leaves, since 2023. See the bazaars of <a href="dezful-old-bazaar.en.html">Dezful</a> and <a href="shushtar-traditional-bazaar.en.html">Shushtar</a>.</p>
+<h3 id="en-fars">16. Fars</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/fars.webp" alt="Vakil Bazaar, Shiraz" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Vakil Bazaar, Shiraz. Archive photo, 2016: <a href="https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_55.jpg" rel="noopener">Diego Delso</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Persian, Qashqai, Lori, Arabic and Larestani in one province. <a href="iran-unesco.en.html#persepolis">Persepolis</a> and <a href="iran-unesco.en.html#pasargadae">Pasargadae</a> are World Heritage, and <a href="https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382" rel="noopener">carpet weaving in Fars</a>, where the weaver works without a drawn pattern, is on the UNESCO list. Shiraz became a World Craft City in 2019 and Abadeh <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">one of woodcarving</a> in 2018. <a href="vakil-bazaar-shiraz.en.html">Vakil Bazaar</a>, the <a href="lar-qeysarieh-bazaar.en.html">Qeysarieh of Lar</a> and the <a href="estahban-rainfed-fig-economy.en.html">rainfed fig orchards of Estahban</a> are three ways to know Fars.</p>
+<h3 id="en-bushehr">17. Bushehr</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/bushehr.webp" alt="The shore at Bushehr" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The shore at Bushehr. Archive photo, 2006: <a href="https://commons.wikimedia.org/wiki/File:Bushehr_Barry_Kent.JPG" rel="noopener">Robert Wielgórski</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.5/" rel="noopener">CC BY 2.5</a>, cropped.</figcaption></figure>
+<p><a href="https://iranatlas.net/index.html?module=module.language-distribution.bushehr" rel="noopener">More than a dozen dialect groups</a> of the Fars family, beside Arabic and Turkic. The skill of building and sailing the <a href="https://ich.unesco.org/en/decisions/6.COM/8.10" rel="noopener">lenj</a> survives on this shore. The <a href="bushehr-old-bazaar.en.html">old bazaar of Bushehr</a> and the <a href="genaveh-port-markets.en.html">markets of Genaveh and Deylam</a> show how the sea builds towns.</p>
+<h3 id="en-hormozgan">18. Hormozgan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/hormozgan.webp" alt="The creek and old town of Laft, Qeshm Island" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The creek and old town of Laft, Qeshm Island. Archive photo, 2018: <a href="https://commons.wikimedia.org/wiki/File:%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C_%D9%84%D8%A7%D9%81%D8%AA.jpg" rel="noopener">Morteza salehi70</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Iranian, Indic, Semitic and Turkic languages <a href="https://iranatlas.net/index.html?module=module.language-distribution.hormozgan" rel="noopener">meet here</a>. Kumzari, on Larak island, has only 350 speakers. Bandar Abbas has been a UNESCO City of Crafts since 2019. The <a href="bandar-abbas-traditional-bazaar.en.html">bazaar of Bandar Abbas</a> and the <a href="dargahan-and-qeshm-markets.en.html">markets of Dargahan and Qeshm</a> are the shortest way into port life.</p>
+<p><strong>East: wind, saffron and dotar</strong></p>
+<h3 id="en-sistan-baluchestan">19. Sistan and Baluchestan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/sistan-baluchestan.webp" alt="A farmer beside an irrigation channel in Sistan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A farmer beside an irrigation channel in Sistan. Archive photo, 2018: <a href="https://commons.wikimedia.org/wiki/File:Hamun_Solmaz_Daryani_Hamoun_2.jpg" rel="noopener">Solmaz Daryani</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Balochi, Sistani Persian, Brahui and Pashto: the languages of those 23 storytellers. <a href="iran-unesco.en.html#shahr-e-sukhteh">Shahr-e Sukhteh</a> is where the oldest known artificial eye was found. Kalpourgan has been a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft Village of pottery</a> since 2017. At one end of the province is the <a href="milak-and-zabol-border-trade.en.html">Milak border</a>, at the other the <a href="chabahar-free-zone-markets.en.html">Chabahar coast</a>.</p>
+<h3 id="en-south-khorasan">20. South Khorasan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/south-khorasan.webp" alt="Snow in Akbarieh garden, Birjand" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Snow in Akbarieh garden, Birjand. Archive photo, 2017: <a href="https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B1%D9%81_%D8%AF%D8%B1_%D8%B9%D9%85%D8%A7%D8%B1%D8%AA_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C%D9%87.jpg" rel="noopener">kazem mozaffari</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>The Persian dialects of Birjand and Qaen are the province's heritage in sound. Khorashad has been a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft Village of traditional towel weaving</a> since 2018. Akbarieh is one of the nine <a href="iran-unesco.en.html#persian-garden">Persian Gardens</a> on the World Heritage list. The ground has its own treasure: <a href="iran-bentonite-south-khorasan.en.html">bentonite</a>. See the <a href="birjand-traditional-bazaar.en.html">bazaar of Birjand</a> too.</p>
+<h3 id="en-razavi-khorasan">21. Razavi Khorasan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/razavi-khorasan.webp" alt="A dotar player in Khorasan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A dotar player in Khorasan. Archive photo, 2023: <a href="https://commons.wikimedia.org/wiki/File:Khorasan_Folk_music_instraument.jpg" rel="noopener">Mahshad Jalalian</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Khorasani Persian, Khorasani Turkic and Kurmanji side by side. The <a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">dotar</a>, two strings and a wooden bowl, has been on the UNESCO list since 2019. Mashhad has been a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of gemstones</a> since 2016. Start at the <a href="reza-bazaar-mashhad.en.html">Reza bazaar</a> and end at the <a href="nishapur-traditional-bazaar.en.html">bazaar of Nishapur</a>.</p>
+<h3 id="en-north-khorasan">22. North Khorasan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/north-khorasan.webp" alt="The Mofakham Mirror House in Bojnurd" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The Mofakham Mirror House in Bojnurd. Archive photo, 2013: <a href="https://commons.wikimedia.org/wiki/File:Mofakham_Mirror_House_by_Arashk_Rajabpour.jpg" rel="noopener">Arashk rp2</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped.</figcaption></figure>
+<p>Kurmanji, Khorasani Turkic, Persian, Turkmen and Tati in one small province. The <a href="https://ich.unesco.org/en/RL/music-of-the-bakhshis-of-khorasan-00381" rel="noopener">bakhshis</a>, storytellers with a dotar, have carried long tales in song. Their art joined the UNESCO list in 2010.</p>
+<p><strong>Centre and desert: qanat, windcatcher and capital</strong></p>
+<h3 id="en-tehran">23. Tehran</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/tehran.webp" alt="Foot traffic in Tehran&#x27;s Grand Bazaar" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Foot traffic in Tehran's Grand Bazaar. Archive photo, 2016: <a href="https://commons.wikimedia.org/wiki/File:Bazaar_de_Teher%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_45.jpg" rel="noopener">Diego Delso</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>A city with neighbours from all 31 provinces. <a href="iran-population-map.en.html">A fifth of Iranians live in Tehran and Alborz</a>, on 1.2% of the land. Persian is the shared language, yet these slopes once had their own: Shemiran spoke <a href="https://www.academia.edu/8074600/" rel="noopener">a dialect of the Tabari group</a>. The <a href="grand-bazaar-of-tehran.en.html">Grand Bazaar</a> is still the easiest place to hear the accents of Iran.</p>
+<h3 id="en-alborz">24. Alborz</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/alborz.webp" alt="Azimieh in Karaj, at the foot of the Alborz" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Azimieh in Karaj, at the foot of the Alborz. Archive photo, 2019: <a href="https://commons.wikimedia.org/wiki/File:Azimieh_Aerial_View.jpg" rel="noopener">Civilaut</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>The youngest province, formed in 2010. Karaj is home to families from all over Iran, and <a href="https://doi.org/10.1017/S0025100323000270" rel="noopener">Tati</a> and <a href="https://www.academia.edu/8074600/" rel="noopener">dialects close to Mazandarani</a> have been recorded in the foothills. Here, more than anywhere, "where are you from?" has several answers.</p>
+<h3 id="en-qazvin">25. Qazvin</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/qazvin.webp" alt="The remains of Alamut castle on its ridge, Qazvin province" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The remains of Alamut castle on its ridge, Qazvin province. Archive photo, 2008: <a href="https://commons.wikimedia.org/wiki/File:2008iran._Iran,_Alamut_Castle_%282573255326%29.jpg" rel="noopener">Ninara</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>, cropped.</figcaption></figure>
+<p>Qazvini Persian, Turkic and Tati are neighbours, and the people of Takestan call their language <a href="https://doi.org/10.1017/S0025100323000270" rel="noopener">Siaydiniji</a>. <a href="iran-unesco.en.html#alamut">Alamut and six other castles of the Alborz</a> are Iran's newest World Heritage, inscribed in 2026. In the city, the <a href="saad-al-saltaneh-caravanserai-qazvin.en.html">Saad al-Saltaneh caravanserai</a> awaits.</p>
+<h3 id="en-qom">26. Qom</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/qom.webp" alt="The great timcheh of Qom&#x27;s bazaar" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The great timcheh of Qom's bazaar. Archive photo, 2019: <a href="https://commons.wikimedia.org/wiki/File:The_Grand_Teemcheh.jpg" rel="noopener">Amir Pashaei</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Qomi Persian and, in villages between Qom and Arak, Khalaj: <a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">a branch of its own</a> among the Turkic languages, with 28,000 to 40,000 speakers. Under the domes of the <a href="qom-grand-bazaar.en.html">great timcheh of Qom's bazaar</a>, pattern and light were worked out together.</p>
+<h3 id="en-markazi">27. Markazi</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/markazi.webp" alt="The ceiling of the Kashani hall in the bazaar of Arak" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">The ceiling of the Kashani hall in the bazaar of Arak. Archive photo, 2010: <a href="https://commons.wikimedia.org/wiki/File:Kashani_Hall_of_Bazaar_of_Arak.jpg" rel="noopener">Omid Jafarnezhad</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>, cropped.</figcaption></figure>
+<p>Persian, Turkic, Khalaj and Tati meet at this crossroads. The ceiling of the Kashani hall in the <a href="arak-traditional-bazaar.en.html">bazaar of Arak</a> shows that brick can carry a pattern as well as a carpet does.</p>
+<h3 id="en-semnan">28. Semnan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/semnan.webp" alt="Rostam and the White Demon, tilework on the gate of Semnan&#x27;s citadel" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Rostam and the White Demon, tilework on the gate of Semnan's citadel. Archive photo, 2018: <a href="https://commons.wikimedia.org/wiki/File:Arg_Gate._Semnan_2.jpg" rel="noopener">Reza Sobhani</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Semnani, Sangisari, Sorkhei and Lasgerdi are <a href="https://www.ethnologue.com/country/IR" rel="noopener">four languages with international codes of their own</a>, living within a few dozen kilometres. On the gate of Semnan's citadel Rostam is still fighting the White Demon: a story told in tiles. In the province's hills lies <a href="iran-strontium-celestine-semnan.en.html">celestine</a>.</p>
+<h3 id="en-isfahan">29. Isfahan</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/isfahan.webp" alt="A carpet shop in the bazaar of Isfahan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A carpet shop in the bazaar of Isfahan. Archive photo, 2006: <a href="https://commons.wikimedia.org/wiki/File:Carpet_bazzar.JPG" rel="noopener">Koohkan</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, cropped.</figcaption></figure>
+<p>The atlas sees <a href="https://iranatlas.net/index.html?module=module.language-distribution.esfahan" rel="noopener">hundreds of local varieties</a> here, most of them no longer reaching the young, from the languages of the central plateau to the Georgian of Fereydunshahr and the Armenian of Jolfa. <a href="iran-unesco.en.html#naqsh-e-jahan">Naqsh-e Jahan square</a> is World Heritage, Isfahan has been a UNESCO City of Crafts since 2015 and Kashan a <a href="https://www.tehrantimes.com/news/505774/" rel="noopener">City of Architecture</a> since 2025. Do not miss the bazaars of <a href="grand-bazaar-of-isfahan.en.html">Isfahan</a> and <a href="kashan-historic-bazaar.en.html">Kashan</a>.</p>
+<h3 id="en-yazd">30. Yazd</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/yazd.webp" alt="Rooftops and windcatchers of Yazd" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Rooftops and windcatchers of Yazd. Archive photo, 2006: <a href="https://commons.wikimedia.org/wiki/File:Early_morning_view_of_Yazd._many_wind_catchers_and_domes_are_visible.jpg" rel="noopener">Andrehmarouti</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Yazdi Persian and Zoroastrian Dari, which is not the Dari of Afghanistan. The <a href="iran-unesco.en.html#yazd">earthen city of Yazd</a> teaches, with windcatchers and qanats, how to stay cool in the heat. Meybod has been the World Craft City of zilu since 2018 and Yazd <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">of traditional jewellery</a> since 2025. The <a href="historic-bazaar-of-yazd.en.html">bazaar of Yazd</a> and the <a href="zein-o-din-caravanserai-mehriz.en.html">Zein-o-Din caravanserai</a> are two good stops.</p>
+<h3 id="en-kerman">31. Kerman</h3>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/kerman.webp" alt="A lane in the bazaar of Kerman" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A lane in the bazaar of Kerman. Archive photo, 2016: <a href="https://commons.wikimedia.org/wiki/File:Bazaar_de_Kerman,_Ir%C3%A1n,_2016-09-22,_DD_38.jpg" rel="noopener">Diego Delso</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>Kermani Persian in the city, Bashkardi and Balochi varieties in the south. The people of <a href="iran-unesco.en.html#maymand">Maymand</a> still spend winter in homes cut into the rock. <a href="iran-unesco.en.html#bam">Bam</a> and the <a href="iran-unesco.en.html#lut">Lut desert</a> are World Heritage too, and Sirjan has been a <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">World Craft City of kilim</a> since 2017. Walk the <a href="grand-bazaar-of-kerman.en.html">bazaar of Kerman</a>.</p>
+<h2 data-sh id="en-s8"><span class="check-number">8.</span> What came before these names?</h2>
+<p>Iran's diversity is not new. Long before today's names were made, this land was a thoroughfare of languages.</p>
+<div class="tw"><table><thead><tr><th>Time</th><th>Trace</th><th>What it says</th></tr></thead><tbody><tr><td>Prehistory</td><td><a href="iran-unesco.en.html#khorramabad-valley">Caves of the Khorramabad valley</a></td><td>People lived here before any ethnic name</td></tr><tr><td>5th millennium BCE</td><td><a href="iran-unesco.en.html#susa">First layers of Susa</a></td><td>One of the oldest cities in the world, in Khuzestan</td></tr><tr><td>About 3200 to 1800 BCE</td><td><a href="https://whc.unesco.org/en/list/1456/" rel="noopener">Shahr-e Sukhteh</a></td><td>A city with separate quarters for living, working and burial</td></tr><tr><td>3rd to 1st millennium BCE</td><td><a href="https://www.iranicaonline.org/articles/iran-vii3-elamite/" rel="noopener">The Elamite language</a></td><td>A written language with no proven relatives</td></tr><tr><td>521 BCE</td><td><a href="iran-unesco.en.html#bisotun">Bisotun</a></td><td>One text in three languages: Old Persian, Elamite and Babylonian</td></tr><tr><td>Achaemenid period</td><td><a href="https://isac.uchicago.edu/publications/persepolis-fortification-tablets" rel="noopener">The Persepolis archive</a></td><td>Daily accounts kept in Elamite and Aramaic</td></tr><tr><td>3rd century CE</td><td><a href="https://www.iranicaonline.org/articles/iran/" rel="noopener">The name "Iran"</a></td><td>The form Ērān in Middle Persian</td></tr><tr><td>From the 11th century CE</td><td><a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" rel="noopener">Turkic languages</a></td><td>The Oghuz branch spreads across the plateau</td></tr><tr><td>Safavid period</td><td><a href="https://www.iranicaonline.org/articles/iran-v1-peoples-survey/" rel="noopener">Kurds move to northern Khorasan</a></td><td>A language of the west makes a home in the northeast</td></tr><tr><td>2026</td><td><a href="iran-unesco.en.html#alamut">Alamut</a> and <a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">lullabies</a></td><td>Iran's newest entries on two UNESCO lists</td></tr></tbody></table></div>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/susa.webp" alt="A painted beaker from Susa, 4th millennium BCE" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">A painted beaker from Susa, 4th millennium BCE. Photo: <a href="https://www.metmuseum.org/art/collection/search/323792" rel="noopener">The Metropolitan Museum of Art, 48.98.9</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, cropped.</figcaption></figure>
+<p>The territory of ancient Elam changed over time and is not today's Ilam province. Nor can a jar or a name give a modern family its pedigree. What can be said is this: living with several languages is at least as old here as writing.</p>
+<p>To go further, read <a href="iran-ten-ancient-discoveries.en.html">ten ancient discoveries from Iran</a>.</p>
+<h2 data-sh id="en-s9"><span class="check-number">9.</span> A year of rituals</h2>
+<p>Rituals are where neighbours meet. Most of the rows below are kept by several peoples, faiths or countries together. All are on <a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">UNESCO's intangible heritage lists</a>.</p>
+<div class="tw"><table><thead><tr><th>When</th><th>Ritual</th><th>Where and who</th><th>UNESCO</th></tr></thead><tbody><tr><td>Start of spring</td><td>Nowruz</td><td>All of Iran and neighbouring countries</td><td>2009, extended up to 2024</td></tr><tr><td>Early summer</td><td>Tirgan and Vardavar, feasts of water and rain</td><td>Zoroastrians and Armenians; shared with Armenia</td><td>2026</td></tr><tr><td>Summer</td><td><a href="https://ich.unesco.org/en/RL/pilgrimage-to-the-st-thaddeus-apostle-monastery-01571" rel="noopener">Pilgrimage to Saint Thaddeus</a></td><td>Armenians of Iran, Armenia and the world</td><td>2020</td></tr><tr><td>Early autumn</td><td>Qalishuyan, the carpet washing</td><td>Mashhad-e Ardehal, near Kashan</td><td>2012</td></tr><tr><td>Early autumn</td><td>Mehregan</td><td>Shared with Tajikistan</td><td>2024</td></tr><tr><td>Last night of autumn</td><td><a href="yalda-night-economy-1405.en.html">Yalda</a></td><td>All of Iran; shared with Afghanistan</td><td>2022</td></tr><tr><td>30 January</td><td>Sadeh, the feast of fire</td><td>Yazd and Kerman; shared with Tajikistan</td><td>2023</td></tr><tr><td>Ramadan</td><td>Iftar</td><td>Muslim families; shared with three countries</td><td>2023</td></tr><tr><td>Muharram</td><td>Ta'ziyeh, ritual drama</td><td>Towns and villages across the country</td><td>2010</td></tr></tbody></table></div>
+<figure style="margin:18px 0"><img loading="lazy" src="photos/iran-peoples-languages-atlas/monastery.webp" alt="Saint Thaddeus monastery under the night sky, West Azerbaijan" width="896" height="504" style="width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Saint Thaddeus monastery under the night sky, West Azerbaijan. Archive photo: <a href="https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg" rel="noopener">MohammadReza Domiri Ganji</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption></figure>
+<p>The census has figures on religion, but only for the answer recorded. This is the <a href="https://data.un.org/Data.aspx?d=POP&amp;f=tableCode%3A28%3BcountryCode%3A364" rel="noopener">2016 census</a> as published by the United Nations Statistics Division:</p>
+<div class="tw"><table><thead><tr><th>Answer recorded</th><th>Number</th><th>Per 100,000 people</th></tr></thead><tbody><tr><td>Muslim</td><td>79,598,054</td><td>99,589</td></tr><tr><td>Christian</td><td>130,158</td><td>163</td></tr><tr><td>Zoroastrian</td><td>23,109</td><td>29</td></tr><tr><td>Jewish</td><td>9,826</td><td>12</td></tr><tr><td>Other</td><td>40,551</td><td>51</td></tr><tr><td>Not stated</td><td>124,572</td><td>156</td></tr><tr><td>Total population</td><td>79,926,270</td><td>100,000</td></tr></tbody></table></div>
+<p>Shia and Sunni are not separated in this table, and not every religious community, the Mandaeans for example, has a row of its own. So it is not a full list of beliefs, and it does not measure observance.</p>
+<h2 data-sh id="en-s10"><span class="check-number">10.</span> Who chooses the language of the home?</h2>
+<p>A mother in Tabriz told <a href="https://doi.org/10.1017/S0047404520000287" rel="noopener">Seyed Hadi Mirvahedi</a>, a researcher at the University of Oslo, that since her child was born the Persian children's channel Pooya had been on at home, two or three hours a day. Once the child was asleep, she turned to Turkish channels.</p>
+<p>Another mother had taken a different road. She spoke only Azerbaijani with her nine-year-old son, confident that he would pick up Persian from his friends and at school.</p>
+<p>The study spoke with 13 mothers and does not set out to say who was right. Its value lies elsewhere. It shows that "home language" is not a blank on a form but a decision made each evening with a remote control.</p>
+<p>The same question returns in <a href="https://doi.org/10.1515/multi-2021-0130" rel="noopener">a study of 40 bilingual Kurdish parents in Kermanshah</a> and in <a href="https://journals.uu.se/orientaliasuecana/article/view/313" rel="noopener">the two Kholosi-speaking villages of Hormozgan</a>. In Kholos and Gotav parents are turning to Persian and Bastaki with their children, and a language with perhaps 1,700 speakers hangs on small choices like these.</p>
+<p>Three simple questions for any home:</p>
+<ul><li>Which language did the child learn first?</li><li>Which one does the child mostly answer in today?</li><li>Which older relative does the child understand, even when answering in another language?</li></ul>
+<h2 data-sh id="en-s11"><span class="check-number">11.</span> What diversity makes possible</h2>
+<p>Diversity is more than a memory. In Iran it is already an economic infrastructure, and an overlooked one.</p>
+<p>From 2014 to 2025 the World Crafts Council named <a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" rel="noopener">76 cities and villages</a> worldwide, and 17 of them are in Iran:</p>
+<div class="tw"><table><thead><tr><th>Craft</th><th>City or village</th></tr></thead><tbody><tr><td>Carpet, kilim and zilu</td><td>Tabriz, Sirjan, Meybod</td></tr><tr><td>Pottery</td><td>Lalejin, Kalpourgan</td></tr><tr><td>Local textiles and weaving</td><td>Khorashad (towels), Qasemabad (chador-shab), Kashan (cloth), Marivan (klash shoes), Dezful (kapu basketry)</td></tr><tr><td>Wood</td><td>Abadeh (carving), Malayer (carved furniture)</td></tr><tr><td>Metal and gems</td><td>Zanjan (filigree), Mashhad (gemstones), Yazd (traditional jewellery)</td></tr><tr><td>Several crafts together</td><td>Isfahan, Shiraz</td></tr></tbody></table></div>
+<p>At home, <a href="https://www.tehrantimes.com/news/530016/" rel="noopener">56 cities and 35 villages</a> hold national handicraft titles, and officials speak of <a href="https://www.mehrnews.com/news/6570264/" rel="noopener">299 craft fields</a>.</p>
+<p>Now the other half of the story. Handicraft exports were <a href="https://www.mehrnews.com/news/6570264/" rel="noopener">$223 million</a> in the year to March 2025, about $2.4 per Iranian. For the first ten months of the following year <a href="https://www.mehrnews.com/news/6854832/" rel="noopener">$163 million</a> was reported. Handwoven carpets are counted separately: in those ten months 2.43 million square metres were woven and <a href="https://www.mehrnews.com/news/6754848" rel="noopener">about $30 million</a> exported.</p>
+<p>Ditoman's reading: the gap between "17 world craft cities" and "$2.4 a head" is where the work is. At just $5 a head, exports would be about $465 million. That is simple multiplication, not a forecast. What fills the gap is story more than raw material:</p>
+<div class="tw"><table><thead><tr><th>Capacity</th><th>What exists</th><th>The next step</th></tr></thead><tbody><tr><td>Story-led travel</td><td>30 world sites, 30 listed rituals and arts</td><td>Routes built on tales, lullabies and instruments, not only monuments</td></tr><tr><td>Handicrafts</td><td>17 world craft cities and villages</td><td>A record for every piece: maker, village, method and language</td></tr><tr><td>Food</td><td>Rasht and Kermanshah, two creative cities</td><td><a href="estahban-rainfed-fig-economy.en.html">Local products with a place name</a> and written recipes</td></tr><tr><td>Language technology</td><td>Dozens of languages with little audio data</td><td>Speech corpora, keyboards and machine translation</td></tr><tr><td>Education</td><td>Bilingual children</td><td>Two-language storybooks and a map of the classroom's languages</td></tr></tbody></table></div>
+<p>Domestic travel is part of the same cycle. See <a href="iran-domestic-travel-local-economy-2026.en.html">how travel money reaches small towns</a>.</p>
+<h2 data-sh id="en-s12"><span class="check-number">12.</span> The future: three signs and five simple things to do</h2>
+<p><strong>First sign: the lullaby went global.</strong> At its 2026 session UNESCO listed <a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" rel="noopener">cradling babies and singing lullabies</a> in the names of Iran, Turkmenistan and Tajikistan. Felt making and the feasts of Tirgan and Vardavar were listed at the same session, bringing Iran's total to 30.</p>
+<p><strong>Second sign: the languages have gone digital, with few hands.</strong> In 2024 Google added <a href="https://support.google.com/translate/answer/15139004" rel="noopener">Baluchi</a> to its translator. Wikipedia has several editions in languages spoken in Iran. We read the article counts and active editors of the past 30 days from each edition's statistics page on 24 December 2026:</p>
+<div class="tw"><table><thead><tr><th>Wikipedia</th><th>Articles</th><th>Active editors in 30 days</th></tr></thead><tbody><tr><td><a href="https://fa.wikipedia.org/wiki/Special:Statistics" rel="noopener">Persian</a></td><td>1,134,368</td><td>9,449</td></tr><tr><td><a href="https://azb.wikipedia.org/wiki/Special:Statistics" rel="noopener">South Azerbaijani</a></td><td>245,010</td><td>133</td></tr><tr><td><a href="https://ckb.wikipedia.org/wiki/Special:Statistics" rel="noopener">Central Kurdish</a></td><td>85,607</td><td>201</td></tr><tr><td><a href="https://mzn.wikipedia.org/wiki/Special:Statistics" rel="noopener">Mazandarani</a></td><td>76,284</td><td>73</td></tr><tr><td><a href="https://glk.wikipedia.org/wiki/Special:Statistics" rel="noopener">Gilaki</a></td><td>48,334</td><td>36</td></tr><tr><td><a href="https://tk.wikipedia.org/wiki/Special:Statistics" rel="noopener">Turkmen</a></td><td>7,372</td><td>73</td></tr></tbody></table></div>
+<p>Some of these languages also have speakers outside Iran, and some of the articles were written by bots. Still, look at one number: in a month, 36 people kept the Gilaki Wikipedia going. One school class could double that.</p>
+<p><strong>Third sign: time is short.</strong> Researchers write that <a href="https://www.cambridge.org/core/product/B42C3DB01D1FD9E0A210B4AF9437559E" rel="noopener">many of Iran's languages are endangered</a> and some were never recorded. The world archive of endangered languages holds about <a href="https://eldp.access.preservica.com/dk0732/" rel="noopener">80 hours</a> of Balochi and about <a href="https://eldp.access.preservica.com/dk0731/" rel="noopener">one hour</a> of Brahui.</p>
+<p>Five things to do this week:</p>
+<ul><li>At home: ask the oldest member of the family to begin a story the way they heard it as a child and, with their permission, keep the recording. Note the name, village, year and language.</li><li>At school: draw the map of your class's languages. Most classes are more colourful than the teacher thinks.</li><li>Online: write one short Wikipedia article about your own village, in your own language.</li><li>In business: put the maker's name and place on every handmade piece. Buyers now buy the story too.</li><li>On the road: instead of "how much is this?" ask "what do you call this?"</li></ul>
+<p>Millions of Iranians abroad have carried these languages with them. Read their story in <a href="iran-beyond-iran-diaspora.en.html">Iran beyond Iran</a>.</p>
+<h2 data-sh id="en-s13"><span class="check-number">13.</span> Where was the third piece of gold?</h2>
+<p>Back to the three brothers.</p>
+<p>The listener knows from the start that the youngest took one piece. His brothers do not. A young woman tells them another tale and ends with a question: of the people in this story, whose deed was best?</p>
+<p>Each brother picks one. The youngest praises the thief. The gold is with you, she says, <a href="https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=46" rel="noopener">and he admits it</a>.</p>
+<p>She searched no one and accused no one. She asked a question and listened to how the answers differed.</p>
+<p>Perhaps knowing Iran is no more than that: one question, 31 provinces and the patience to listen. So the last question is yours. In your home, how did a story begin?</p>
+<h2 data-sh>Frequently asked questions</h2>
+<h3>How many living languages are there in Iran?</h3>
+<p><a href="https://www.ethnologue.com/country/IR" rel="noopener">Ethnologue counts 66 living indigenous languages</a>. No figure is final, because each list draws the line between language and dialect in its own way, and the Atlas of the Languages of Iran is not finished.</p>
+<h3>What are the ethnic groups of Iran?</h3>
+<p>Persians, Azerbaijani Turks, Kurds, Lurs, Bakhtiaris, Laks, Gilaks, Mazandaranis, Talysh, Tats, Arabs, Baloch, Sistanis, Turkmens, Qashqais, Khorasani Turks, Khalaj, Laris and Achomis, Brahuis, Armenians, Assyrians and Georgians are among the names in use. The table in section 2 gives a language, a place and a source for each.</p>
+<h3>What percentage is each ethnic group?</h3>
+<p>There is no official figure, because Iran's census does not ask about ethnicity. The percentages that circulate online are estimates and do not agree with one another.</p>
+<h3>Which languages of Iran have the fewest speakers?</h3>
+<p>Among those with a figure in the atlas: Judeo-Borujerdi about 20, Neo-Mandaic about 100, the Kumzari of Larak about 350 and Kholosi about 1,700.</p>
+<h3>Which province has the most linguistic diversity?</h3>
+<p>It depends how you count. Hormozgan has languages from four groups, Iranian, Indic, Semitic and Turkic; little Ilam has nine varieties; and Isfahan has hundreds of local ones.</p>
+<h2 data-sh>How to cite this article</h2>
+<p>Ditoman (2026). "Iran's Peoples and Languages: An Atlas of 31 Provinces." 24 December 2026. ditoman.com/iran-peoples-languages-atlas.en.html</p>
+<p>For mother-tongue figures, please also cite the page of that province in the Atlas of the Languages of Iran; those figures are the work of the atlas's researchers. If a word, name or village from your home town is missing or wrong, write to info@ditoman.com and we will correct it with a source.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Mother tongue</dt><dd>The language a child learns first; it may not be the language used at home or at school today.</dd><dt>Variety</dt><dd>A neutral word for any language, dialect or local form of speech.</dd><dt>Ancestral language</dt><dd>The atlas's term for a language used in the homes of an area before standard Persian spread there.</dd><dt>Iranian languages</dt><dd>A group of related languages in the Indo-European family, such as Persian, Kurdish, Balochi and Gilaki.</dd><dt>Intangible heritage</dt><dd>Rituals, skills, music and knowledge passed between generations, rather than buildings or objects.</dd><dt>Klash</dt><dd>A hand-woven shoe from the mountains of Kurdistan and Kermanshah.</dd><dt>Kapu</dt><dd>Basketry made with palm leaves in Dezful.</dd><dt>Zilu</dt><dd>A patterned cotton floor covering from Meybod.</dd><dt>Chador-shab</dt><dd>A colourful handwoven cloth from Gilan, tied at the waist or used to wrap bedding.</dd><dt>Bakhshi</dt><dd>A storyteller and dotar player of northern Khorasan.</dd><dt>Asbad</dt><dd>A windmill of Sistan and Khaf.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="iran-unesco.en.html">Iran's 30 World Heritage sites, with photos</a></li><li><a href="iran-ten-ancient-discoveries.en.html">Ten ancient discoveries from Iran</a></li><li><a href="iran-population-map.en.html">Iran's population map: why people live where they do</a></li><li><a href="markets-atlas.en.html">Atlas of the bazaars and markets of Iran and the world</a></li><li><a href="iran-domestic-travel-local-economy-2026.en.html">Domestic travel and the economy of small towns</a></li><li><a href="estahban-rainfed-fig-economy.en.html">Estahban's rainfed figs: 2.6 million trees</a></li><li><a href="tarif-taarof-tarefe-one-root.en.html">Tarif, taarof, tariff: one root, three words</a></li><li><a href="yalda-night-economy-1405.en.html">The economy of Yalda night</a></li><li><a href="iran-beyond-iran-diaspora.en.html">Iran beyond Iran</a></li><li><a href="culture.en.html">Arts, culture and heritage on Ditoman</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://www.ethnologue.com/country/IR" target="_blank" rel="noopener">Ethnologue | Languages of Iran</a></li><li><a href="https://ich.unesco.org/en/state/iran-islamic-republic-of-IR?info=elements-on-the-lists" target="_blank" rel="noopener">UNESCO | Iran&#x27;s 30 elements of intangible heritage</a></li><li><a href="https://www.wccinternational.org/_files/ugd/2f9924_4d19afaae2b047e6bbf305c449ea442b.pdf" target="_blank" rel="noopener">World Crafts Council | World Craft Cities 2014 to 2025</a></li><li><a href="https://www.tehrantimes.com/news/505774/" target="_blank" rel="noopener">Tehran Times | Kashan joins UNESCO&#x27;s Creative Cities</a></li><li><a href="https://amar.org.ir/Portals/0/Articles/roosta.pdf" target="_blank" rel="noopener">Statistical Centre of Iran | Mobile pastoralists</a></li><li><a href="https://www.mehrnews.com/news/6570264/" target="_blank" rel="noopener">Mehr News | Handicraft exports in 1403 and 299 fields</a></li><li><a href="https://uu.diva-portal.org/smash/get/diva2%3A1939386/FULLTEXT01.pdf#page=13" target="_blank" rel="noopener">Maryam Nourzaei, Uppsala University | Balochi oral narratives from Sistan, &quot;An Old Man&quot;</a></li><li><a href="https://www.iranicaonline.org/articles/iran-v1-peoples-survey/" target="_blank" rel="noopener">Encyclopaedia Iranica, Richard Frye | Peoples of Iran</a></li><li><a href="https://www.iranicaonline.org/articles/gilan-x/" target="_blank" rel="noopener">Encyclopaedia Iranica, Donald Stilo | Languages of Gilan</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.gilan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Gilan</a></li><li><a href="https://n-fallah.blogfa.com/post/110" target="_blank" rel="noopener">Nadali Fallah | How 223 Mazandarani tales begin and end, Farhang-e Mardom 39</a></li><li><a href="https://www.iranicaonline.org/articles/iran-vii7-turkic-languages/" target="_blank" rel="noopener">Encyclopaedia Iranica | Turkic languages of Iran</a></li><li><a href="https://ich.unesco.org/en/RL/turkmen-style-needlework-art-01876" target="_blank" rel="noopener">UNESCO | Turkmen-style needlework art</a></li><li><a href="https://doi.org/10.1017/S0025100323000270" target="_blank" rel="noopener">Journal of the International Phonetic Association, 2024 | Takestani Tati</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.lorestan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Lorestan</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.kohgiluyeh_va_boyer_ahmad" target="_blank" rel="noopener">Atlas of the Languages of Iran | Kohgiluyeh and Boyer-Ahmad</a></li><li><a href="https://ich.unesco.org/en/USL/naqqali-iranian-dramatic-story-telling-00535" target="_blank" rel="noopener">UNESCO | Naqqali, Iranian dramatic storytelling</a></li><li><a href="https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382" target="_blank" rel="noopener">UNESCO | Carpet weaving in Fars</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.hormozgan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Hormozgan</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.khuzestan_ancestral" target="_blank" rel="noopener">Atlas of the Languages of Iran | Khuzestan</a></li><li><a href="https://eldp.access.preservica.com/dk0731/" target="_blank" rel="noopener">Endangered Languages Archive | Brahui deposit</a></li><li><a href="https://ich.unesco.org/en/RL/music-of-the-bakhshis-of-khorasan-00381" target="_blank" rel="noopener">UNESCO | Music of the Bakhshis of Khorasan</a></li><li><a href="https://ich.unesco.org/en/RL/pilgrimage-to-the-st-thaddeus-apostle-monastery-01571" target="_blank" rel="noopener">UNESCO | Pilgrimage to the Saint Thaddeus monastery</a></li><li><a href="https://nena.ames.cam.ac.uk/audio/268/" target="_blank" rel="noopener">University of Cambridge | A tale in the Neo-Aramaic of Urmia, with audio</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.esfahan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Isfahan</a></li><li><a href="https://www.iranicaonline.org/articles/qasqai-tribal-confederacy-i/" target="_blank" rel="noopener">Encyclopaedia Iranica, Pierre Oberling | The Qashqai confederacy</a></li><li><a href="https://doi.org/10.1080/00210862.2020.1755957" target="_blank" rel="noopener">Iranian Studies | Juneqan, a town with two languages</a></li><li><a href="https://doi.org/10.1017/jlg.2021.8" target="_blank" rel="noopener">Anonby, Taheri-Ardali and Stone, 2021 | Chahar Mahal va Bakhtiari as a linguistic area</a></li><li><a href="https://www.iranicaonline.org/articles/kholosi/" target="_blank" rel="noopener">Encyclopaedia Iranica | Kholosi</a></li><li><a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/22003.html" target="_blank" rel="noopener">University of Hamburg, LREC 2022 | Documenting Iranian Sign Language in Kermanshah</a></li><li><a href="https://iranatlas.net/index.html" target="_blank" rel="noopener">Atlas of the Languages of Iran (ALI), Carleton University</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.chahar_mahal_va_bakhtiari" target="_blank" rel="noopener">Atlas of the Languages of Iran | Chaharmahal and Bakhtiari</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.kordestan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Kurdistan</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.ilam" target="_blank" rel="noopener">Atlas of the Languages of Iran | Ilam</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.bushehr" target="_blank" rel="noopener">Atlas of the Languages of Iran | Bushehr</a></li><li><a href="https://iranatlas.net/index.html?module=module.language-distribution.hamadan" target="_blank" rel="noopener">Atlas of the Languages of Iran | Hamadan</a></li><li><a href="https://whc.unesco.org/en/list/1647/" target="_blank" rel="noopener">UNESCO | Cultural Landscape of Hawraman</a></li><li><a href="https://ich.unesco.org/en/decisions/6.COM/8.10" target="_blank" rel="noopener">UNESCO | Building and sailing lenj boats in the Persian Gulf</a></li><li><a href="https://www.academia.edu/8074600/" target="_blank" rel="noopener">Habib Borjian, 2013 | Perso-Tabaric dialects from Shemiran to Gorgan</a></li><li><a href="https://whc.unesco.org/en/list/1456/" target="_blank" rel="noopener">UNESCO | Shahr-i Sokhta</a></li><li><a href="https://www.iranicaonline.org/articles/iran-vii3-elamite/" target="_blank" rel="noopener">Encyclopaedia Iranica | Elamite</a></li><li><a href="https://isac.uchicago.edu/publications/persepolis-fortification-tablets" target="_blank" rel="noopener">University of Chicago | Persepolis Fortification tablets</a></li><li><a href="https://www.iranicaonline.org/articles/iran/" target="_blank" rel="noopener">Encyclopaedia Iranica | The name Iran</a></li><li><a href="https://data.un.org/Data.aspx?d=POP&f=tableCode%3A28%3BcountryCode%3A364" target="_blank" rel="noopener">United Nations Statistics Division | Population of Iran by religion, 2016</a></li><li><a href="https://doi.org/10.1017/S0047404520000287" target="_blank" rel="noopener">Seyed Hadi Mirvahedi, 2020 | Family language policy in Tabriz</a></li><li><a href="https://doi.org/10.1515/multi-2021-0130" target="_blank" rel="noopener">Tamleh, Rezaei and Boivin, 2022 | Home language in Kermanshah</a></li><li><a href="https://journals.uu.se/orientaliasuecana/article/view/313" target="_blank" rel="noopener">Nourzaei, 2023 | The sociolinguistic situation of Kholosi</a></li><li><a href="https://www.tehrantimes.com/news/530016/" target="_blank" rel="noopener">Tehran Times, 14 September 2026 | National handicraft cities and villages</a></li><li><a href="https://www.mehrnews.com/news/6854832/" target="_blank" rel="noopener">Mehr News | Handicraft exports, first ten months of 1404</a></li><li><a href="https://www.mehrnews.com/news/6754848" target="_blank" rel="noopener">Mehr News | Output and exports of handwoven carpets</a></li><li><a href="https://support.google.com/translate/answer/15139004" target="_blank" rel="noopener">Google | 110 new languages in Google Translate, 2024</a></li><li><a href="https://fa.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | Persian edition statistics, 24 December 2026</a></li><li><a href="https://azb.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | South Azerbaijani edition statistics</a></li><li><a href="https://ckb.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | Central Kurdish edition statistics</a></li><li><a href="https://mzn.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | Mazandarani edition statistics</a></li><li><a href="https://glk.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | Gilaki edition statistics</a></li><li><a href="https://tk.wikipedia.org/wiki/Special:Statistics" target="_blank" rel="noopener">Wikipedia | Turkmen edition statistics</a></li><li><a href="https://www.cambridge.org/core/product/B42C3DB01D1FD9E0A210B4AF9437559E" target="_blank" rel="noopener">Iranian Studies | Endangered Iranian languages</a></li><li><a href="https://eldp.access.preservica.com/dk0732/" target="_blank" rel="noopener">Endangered Languages Archive | Balochi deposit</a></li></ul>
+<p>Method: the article grew out of a Ditoman research file, and its figures and quotations were checked against the original sources on 24 December 2026. Mother-tongue figures are pilot-phase estimates by the Atlas of the Languages of Iran, not the size of ethnic groups. For the 20 provinces without a numerical map, languages are named from Encyclopaedia Iranica and research papers. Per-person figures are Ditoman's calculations for 93 million people. Export figures reported by Mehr are officials' statements. Content managed by SMA.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.en.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer sn-all" href="posts.en.html#reports"><span class="sn-t"><small><span lang="en">This is the newest story</span></small><b><span lang="en">All stories</span></b></span></a><a class="sn sn-older" href="iran-bentonite-south-khorasan.en.html"><span class="sn-t"><small><span lang="en">Older story</span></small><b><span lang="en">Iran's bentonite: world No. 5 in the clay of a thousand uses</span></b></span></a></nav>
+<!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.en.html" aria-label="Ditoman"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="201" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></h3><a href="posts.en.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.en.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.en.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="lights-on.en.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="fact-check.en.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></a><a href="press.en.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></a><a href="world.en.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></a><a href="shorts.en.html"><span class="i-fa" lang="fa">خبرهای کوتاه</span><span class="i-en" lang="en">News in brief</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></h3><a href="prices.en.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.en.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.en.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></h3><a href="iran.en.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="companies.en.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="markets-atlas.en.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></a><a href="iran-services.en.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></a><a href="navigator.en.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></h3><a href="learn.en.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.en.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="learn-earn.en.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></a><a href="tmn.en.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><a href="account.en.html"><span class="i-fa" lang="fa">عضویت</span><span class="i-en" lang="en">Membership</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></h3><a href="automotive.en.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.en.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="health.en.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a><a href="culture.en.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></span><a href="about.en.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.en.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.en.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.en.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a><a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span><span class="i-en" lang="en">© 2022–2026 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtV81u20YQvvcptjzkVJIW5bpGIAlIHAMNGidGayDHYEiOyIWWu8RyKdoP0KKHvkeBXnLsvU9hoy+T4Y9oOV5Ji0A+2MTym2/47Xy7M54tlTKoWSKgqubeUnmL7xj9zFK+flz0uRzWn70xqvQWM9haESpTHss1LucelyneBiiD3BTCY6A5+AJiFHPvDTeqAOKd8SLbCm8K1v32l+CxSidzL9Yg07DBOEz7GHrlryNf8DX6+flpQK/KDluhOQQ/jTo4m9z+wJyIWXQQOYnOeuj01mMNT00+96KTCW0C8iynTzqNSLugh/vP//91/8/Dnw+/3//98IfHwp3qUe5Uj3LI+1N0UPqInZ7t0/015Q7RI2xycv5c8en0UfH0bFC8KXMrNYTRRFUJcttFkHnMUL5KgMG5J8mHs+99n0/O5csVYun7i3cIWrL//mUXSkpMTPt4uVZijS0y3IbOwpaf/pBXd/g2UaKiHM8WaS2fLp58H++KIUBmc4+eFleYchhTtGgY7F6qylSj3fezvCOhlRlp4JGlAL1CZ57LRElV3LEX7KqPs1FCTVVQhmrnyHoB2kqUq7riMnNkeaWTnBuqVa2R/FRzkVIwfepAY8tA8FwqukTuHJP8lnCUCRLrzRhqIxatMytfSdcCdXj2QdrIklq0opz3gYhesCHIuq9IpyV3pPu5AxNhQU5MuHzC2Hn+m3z9i1SNwDRDq7dFe/xct67F2mTGSq2cDwinC0hbS8nppnBkeUtQ9h7WPAOjtI2s1DxB14+67sBWR4BAmYJ2JOoPK9tEHaeCr9tThVVlLWCiClrkzlIvOvwdi0GubILlZlOd65l05zSreXokx16DNnQASjBcSatoU7ga5ebqPTNqhU98+1WbavpZp6du2quthBK1v/4xKNOlt4v644js9W41p2+SfaPrrc7xpAHlyhCLpnvBuYFctzFsiLE2j1jVxvWma7FsaPo2sjaLojFQuLa3DZ6VSvDEeh1QBzSQGGdfd+jjOPAiBxpGhP3E5caU1cswNEGB4bAnn0xBkw7orJ3XPsXEtPKYbgdiqVSJkmZxqSgatUZ9yLIoMNNQWBvKkDsWGHAdjmPYkVK/pntrX1rkBiCgK4cy3xw182XLvC+1rmO+gl70cVP/2jHvy900TcBlReMslaWTP4zOQduqITzap7zdJHlu4z1DbwwVbogPTNuDYbohuzIBi06iyGHOHh9nYf+f5eILTlfRJg==-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>

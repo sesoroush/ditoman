@@ -84,6 +84,10 @@
 - خطای شناخته‌شده: ۱۸ یافته‌ی قدیمی `search` در صفحه‌ی اول شش زبان دیگر، با تأیید مدیر پذیرفته و در فهرست انتظار `PLAN-2027-Q1.md` ثبت شد.
 - وضعیت بازبینی: approved (مدیر، ۲۳ دسامبر ۲۰۲۶)
 
+### 2026-12-24 · Culture & life · Iran's peoples and languages, an atlas of 31 provinces
+- مقاله مرجع دوزبانه «ایران به چند زبان قصه می‌گوید؟» بر پایه بسته‌ای که مدیر آماده کرد؛ راستی‌آزمایی و گسترش یافت: جدول ۲۷ گروه مردم، آمار زبان مادری ۱۱ استان از اطلس زبان‌های ایران، ۳۱ قاب برای ۳۱ استان، بوم، پیشینه، تقویم آیین‌ها، ظرفیت‌ها و آینده، پرسش‌های پرتکرار و شیوه ارجاع. نقشه شماره‌دار استان‌ها (OCHA / geoBoundaries، CC BY 3.0 IGO، با خط ساحلی Natural Earth)، ۳۷ عکس ویکی‌مدیا کامنز و موزه متروپولیتن با نام عکاس و مجوز زیر هر عکس، PDF، کارت فهرست و واژه پیوند خودکار در data/links.json. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only (article, photos, map, PDF, listings, link terms). No changes to templates, scripts or workflows. Anchors for every province: `#gilan` … `#kerman` (English page: `#en-gilan` … `#en-kerman`).
+
 ### 2026-12-24 · Economy & markets · Economics in simple language
 - گزارش آموزشی دوزبانه «اقتصاد به زبان ساده»: معنی و تاریخ علم اقتصاد (نخستین کرسی دانشگاهی، هاله ۱۷۲۷؛ آدام اسمیت ۱۷۷۶؛ آکسفورد، هاروارد و کمبریج)، نگاه امروز، ده شاخه، اقتصاد ایران از شش پنجره با سرانه، ده اقتصاددان (شش نفر درگذشته و چهار نفر زنده، دو نفر ایرانی: حسین عظیمی آرانی و محمدهاشم پسران)، نقشه یادگیری شش‌قدمی، چهار پرسش پرتکرار و ۵۵ منبع. خط زمان دوزبانه، سه عکس ویکی‌مدیا کامنز (Aminlakestani، CC BY-SA 4.0؛ Kaihsu Tai، مالکیت عمومی؛ موزه آقاخان، CC BY 2.5)، PDF، کارت فهرست، واژه پیوند خودکار در data/links.json و پیوند «بیشتر بخوانید» در 18 صفحه نزدیک. به دستور صریح مدیر (SMA) منتشر شد؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only (article, photos, PDF, listings, link terms, related links). No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
