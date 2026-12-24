@@ -358,6 +358,6 @@ Book summaries: [Material World](book-material-world.en.html) and [The War Below
 
 Everyone has heard of Iran's oil and copper. Few people know that the country's emptiest province sits on a clay that steel pellets and oil wells rely on.
 
-This clay is not rare, and nobody gets rich selling it by the lump. The value is in what we do to it. The Netherlands is not among the big miners and sells a tonne for 467 dollars. Iran has the mines and averages 57. What lies between those two numbers is a laboratory, a mill, a bag and a brand name, and none of them is out of reach.
+This clay is not rare, and nobody gets rich selling it by the lump. The value is in what we do to it. The Netherlands is not on the list of big producers, yet it sells a tonne for 467 dollars. Iran has the mines and averages 57. What lies between those two numbers is a laboratory, a mill, a bag and a brand name, and none of them is out of reach.
 
 For a young person in Sarayan or Qaen the lesson is plain. The treasure is not always under the ground; sometimes it is one step beyond the thing that gets loaded onto the lorry every day. Ditoman is following this file and will update it with every new document.
