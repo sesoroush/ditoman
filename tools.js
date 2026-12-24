@@ -272,7 +272,7 @@
   var OPTS = {
     unit: UNITS.map(function (u) { return [u[0], u[1], u[2]]; }),
     carat: [["18", "۱۸ عیار (۷۵۰)", "18k (750)"], ["24", "۲۴ عیار (شمش)", "24k (bullion)"], ["22", "۲۲ عیار", "22k"], ["21.6", "۲۱٫۶ عیار (۹۰۰)", "21.6k (900)"], ["21", "۲۱ عیار", "21k"], ["14", "۱۴ عیار", "14k"]],
-    coin: [["emami", "سکه‌ی امامی (طرح جدید)", "Emami coin (new design)"], ["bahar", "سکه‌ی بهار آزادی (طرح قدیم)", "Bahar Azadi coin (old design)"], ["half", "نیم‌سکه", "Half coin"], ["quarter", "ربع‌سکه", "Quarter coin"]],
+    coin: [["emami", "سکه‌ی امامی (طرح جدید)", "Emami coin (new design)"], ["bahar", "سکه‌ی بهار آزادی (طرح قدیم)", "Bahar Azadi (old design)"], ["half", "نیم‌سکه", "Half coin"], ["quarter", "ربع‌سکه", "Quarter coin"]],
     cur: [["USD", "دلار آمریکا", "US dollar"], ["CNY", "یوان چین", "Chinese yuan"], ["EUR", "یورو", "Euro"], ["AED", "درهم امارات", "UAE dirham"], ["TRY", "لیر ترکیه", "Turkish lira"]]
   };
   function fill(el) {

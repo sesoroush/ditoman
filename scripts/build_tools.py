@@ -62,6 +62,11 @@ def row2(*fields):
     return '<div class="ft-2">' + "".join(fields) + "</div>"
 
 
+def row2w(*fields):
+    """two long amounts side by side; one under the other on phones where the English page has no room for them"""
+    return '<div class="ft-2 ft-w">' + "".join(fields) + "</div>"
+
+
 def row3(*fields):
     return '<div class="ft-3">' + "".join(fields) + "</div>"
 
@@ -179,7 +184,7 @@ def app_dep():
 
 
 def app_rent():
-    form = (row2(num("dep", ("رهن (ودیعه) فعلی", "Current deposit"), "500,000,000", TOMAN), num("rent", ("اجاره‌ی ماهانه‌ی فعلی", "Current monthly rent"), "20,000,000", TOMAN))
+    form = (row2w(num("dep", ("رهن (ودیعه) فعلی", "Current deposit"), "500,000,000", TOMAN), num("rent", ("اجاره‌ی ماهانه‌ی فعلی", "Current monthly rent"), "20,000,000", TOMAN))
             + num("perM", ("نرخ تبدیل: اجاره‌ی ماهانه برای هر یک میلیون تومان رهن", "Conversion rate: monthly rent for each million tomans of deposit"), "30,000", TOMAN,
                   ("عرف بازار ۳۰ هزار تومان است (ماهی ۳ درصد). در برخی محله‌ها ۳۵ هزار تومان و بیشتر هم توافق می‌شود.", "Market custom is 30,000 tomans (3% a month). Some neighbourhoods agree 35,000 or more."))
             + seg("mode", "rent-mode", [("dep", "رهن را تغییر می‌دهم", "I change the deposit"), ("rent", "اجاره را تغییر می‌دهم", "I change the rent")], "dep")
@@ -206,7 +211,7 @@ def app_trade():
     avg = (seg("kind", "avg-kind", [("qty", "مقدار هر خرید را می‌دانم", "I know each quantity"), ("amount", "مبلغ هر خرید را می‌دانم", "I know each amount spent")], "qty")
            + '<div class="ft-rowh"><span>' + t("قیمت خرید", "Buy price") + "</span><span><span data-h-qty>" + t("مقدار", "Quantity") + "</span><span data-h-amt hidden>" + t("مبلغ خرج‌شده", "Amount spent") + "</span></span><span></span></div>"
            + '<div class="ft-rowsin" data-rows>' + in_row.format(p="280,000", q="500") + in_row.format(p="295,000", q="300") + "</div>"
-           + '<button type="button" class="ft-btn" data-add>+ ' + t("خرید دیگر", "Another purchase") + "</button>"
+           + '<button type="button" class="ft-btn" data-add>' + t("+ خرید دیگر", "+ Another purchase") + "</button>"
            + num("cur", ("قیمت فعلی (اختیاری)", "Current price (optional)"), "289,500"))
     avg_rows = [("qty", "جمع مقدار", "Total quantity"), ("cost", "جمع پول خرج‌شده", "Total spent"), ("value", "ارزش فعلی", "Value now"),
                 ("pl", "سود یا زیان", "Profit or loss"), ("plPct", "به درصد", "In per cent")]
