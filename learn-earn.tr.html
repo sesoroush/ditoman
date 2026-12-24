@@ -38,6 +38,30 @@
   .le-rules { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.8; }
   .le-rules a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 720px) { .le-reward { grid-template-columns: 1fr; padding: 22px 20px; } }
+  .le-ledger { margin-top: 18px; padding: 26px; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--surface); }
+  .le-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-weight: 800; font-size: 1.15rem; }
+  .le-count b { font-size: clamp(3.2rem, 14vw, 5rem); line-height: 1.15; }
+  .le-dots { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px; margin: 14px 0 12px; }
+  .le-dots > * { display: block; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+  .le-dots .on { background: #FFAD00; border-color: #FFAD00; }
+  .le-dots .next { border-color: #FFAD00; border-width: 2px; animation: leNext 2s ease-in-out infinite; }
+  @keyframes leNext { 50% { background: rgba(255,173,0,.4); } }
+  @media (prefers-reduced-motion: reduce) { .le-dots .next { animation: none; } }
+  .le-left { font-weight: 800; }
+  .le-plan { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .le-plan h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .le-plan table { width: 100%; max-width: 640px; border-collapse: collapse; margin-top: 12px; }
+  .le-plan th, .le-plan td { padding: 11px 8px; text-align: start; border-bottom: 1px solid var(--line); }
+  .le-plan th { font-size: .85rem; font-weight: 500; color: var(--muted); }
+  .le-plan .now td { font-weight: 800; background: rgba(255,173,0,.16); }
+  .le-chain { list-style: none; margin: 20px 0 6px; padding: 0; }
+  .le-chain li { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .le-chain li + li::before { content: ""; position: absolute; inset-inline-start: 18px; top: -13px; height: 26px; width: 2px; background: #FFAD00; }
+  .le-chain b { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #FFAD00; color: #1a1300; font-weight: 800; }
+  .le-chain li > span { flex: 1; font-weight: 800; }
+  .le-chain small { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); }
+  .le-chain a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
+  @media (max-width: 520px) { .le-ledger { padding: 20px 16px; } .le-dots { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 330px; } }
   .le-lessons { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
   .le-lessons a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 700; line-height: 1.5; height: 100%; transition: border-color .2s ease, transform .2s ease; }
   .le-lessons a:hover { border-color: rgba(87,217,199,.6); transform: translateY(-2px); }
@@ -236,6 +260,7 @@
             <li lang="tr">Ödül öğrenme içindir, kâr vaadi değildir.</li>
           </ul>
         </div>
+        <div class="le-ledger" id="leLedger" hidden></div>
       </div>
     </section>
 
@@ -317,7 +342,7 @@
   </footer>
 
 
-  <script src="learn-earn.js?v=20261113d" defer></script>
+  <script src="learn-earn.js?v=20261224" defer></script>
   <script src="menu.js?v=20261204b" defer></script>
 <script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="join-bar.js?v=20261116b" defer></script>
