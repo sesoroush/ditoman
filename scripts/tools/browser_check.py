@@ -1,0 +1,145 @@
+"""Browser check of the financial tools: every page, Persian and English, at phone, tablet and desktop widths.
+
+    python3 -m http.server 8765 &            # from the repo root
+    python3 scripts/tools/browser_check.py   # needs playwright and Chrome
+
+Fails on a JavaScript error, sideways scroll, an empty result, or a figure that differs from the expected one.
+"""
+import asyncio, json, pathlib, re, sys
+from playwright.async_api import async_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+import os
+BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")   # another port: TOOLS_BASE=http://localhost:8767/
+PAGES = ["tools", "currency-converter", "gold-calculator", "coin-bubble-calculator", "loan-calculator", "deposit-calculator",
+         "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator"]
+WIDTHS = [(390, 844), (768, 1024), (1440, 900)]
+FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
+R = json.loads((ROOT / "market/latest.json").read_text(encoding="utf-8"))
+USD, G18, COIN = (R["iran"][k]["value_toman"] for k in ("usd", "gold18_gram", "coin_emami"))
+OZ = R["global"]["gold"]["value"]
+
+
+def n(text):
+    """the first number in a result, whatever the digits"""
+    m = re.search(r"-?[\d,]+(?:\.\d+)?", text.translate(FA).replace("\u200e", "").replace("−", "-"))
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+async def out(pg, tool, key):
+    return (await pg.locator(f'[data-tool="{tool}"] [data-o="{key}"]').first.inner_text()).strip()
+
+
+async def fill(pg, tool, key, value):
+    box = pg.locator(f'[data-tool="{tool}"] [data-k="{key}"]').first
+    await box.fill("")
+    await box.type(value, delay=5)
+
+
+async def expect(bad, name, got, want, tol=1.0):
+    if got is None or abs(got - want) > tol:
+        bad.append(f"{name}: got {got}, expected {want}")
+
+
+async def checks(pg, page, lang, bad):
+    if page == "currency-converter":
+        await expect(bad, "1000 USD in tomans", n(await out(pg, "fx", "res")), 1000 * USD)
+        await fill(pg, "fx", "fee", "2")
+        await expect(bad, "with a 2% fee", n(await out(pg, "fx", "res")), 1000 * USD * 0.98)
+        await pg.locator('[data-tool="fx"] [data-swap]').click()
+        await expect(bad, "swapped: 1000 tomans in USD", n(await out(pg, "fx", "res")), 1000 / USD * 0.98, 1e-4)
+        await fill(pg, "fx", "rate", "0.5")
+        await expect(bad, "typed rate", n(await out(pg, "fx", "res")), 1000 * 0.5 * 0.98, 1e-6)
+    if page == "gold-calculator":
+        g = 5 * G18; w = g * .15; p = (g + w) * .07; v = (w + p) * .10
+        await expect(bad, "gold total", n(await out(pg, "gold", "total")), g + w + p + v)
+        await pg.locator('[data-tool="gold"] [data-k="carat"]').select_option("24")
+        await expect(bad, "24 carat value", n(await out(pg, "gold", "gold")), 5 * G18 * 24 / 18)
+        await fill(pg, "gold", "wage", "۰")   # Persian digit typed
+        g = 5 * G18 * 24 / 18
+        await expect(bad, "no wage", n(await out(pg, "gold", "total")), g + g * .07 + g * .07 * .10)
+    if page == "coin-bubble-calculator":
+        intr = OZ * USD * 8.133 * 0.9 / 31.1035
+        await expect(bad, "coin intrinsic", n(await out(pg, "coin", "intrinsic")), intr)
+        await expect(bad, "coin bubble", n(await out(pg, "coin", "bubble")), COIN - intr)
+        await pg.locator('[data-tool="coin"] [data-k="type"]').select_option("half")
+        await pg.wait_for_timeout(400)
+        half = json.loads((ROOT / "market/series/coin_half.json").read_text())["data"][-1][1]
+        await expect(bad, "half coin bubble", n(await out(pg, "coin", "bubble")), half - intr / 2)
+    if page == "loan-calculator":
+        r = 23 / 1200; pay = 500e6 * r * (1 + r) ** 36 / ((1 + r) ** 36 - 1)
+        await expect(bad, "loan instalment", n(await out(pg, "loan", "pay")), pay)
+        rows = await pg.locator('[data-tool="loan"] tbody tr').count()
+        if rows != 3: bad.append(f"loan table rows {rows}")
+        await pg.locator('[data-tool="loan"] input[value="year"]').check(force=True)
+        await fill(pg, "loan", "term", "3")
+        await expect(bad, "loan 3 years", n(await out(pg, "loan", "pay")), pay)
+    if page == "deposit-calculator":
+        await expect(bad, "deposit monthly", n(await out(pg, "dep", "monthly")), 100e6 * 0.20 / 12)
+        await pg.locator('[data-tool="dep"] input[value="compound"]').check(force=True)
+        await expect(bad, "deposit compound", n(await out(pg, "dep", "final")), 100e6 * (1 + 0.2 / 12) ** 12)
+        await fill(pg, "dep", "infl", "40")
+        await expect(bad, "deposit real", n(await out(pg, "dep", "real")), ((1 + 0.2 / 12) ** 12 / 1.4 - 1) * 100, 0.06)
+    if page == "rent-deposit-calculator":
+        await expect(bad, "new rent", n(await out(pg, "rent", "main")), 20e6 + 200e6 * 0.03)
+        await pg.locator('[data-tool="rent"] input[value="rent"]').check(force=True)
+        await expect(bad, "new deposit", n(await out(pg, "rent", "main")), 500e6 + 10e6 / 0.03)
+        await expect(bad, "full deposit", n(await out(pg, "rent", "fullDep")), 500e6 + 20e6 / 0.03)
+    if page == "salary-tax-calculator":
+        await expect(bad, "tax on 90m", n(await out(pg, "tax", "tax")), 5.5e6)
+        await fill(pg, "tax", "income", "150000000")
+        await expect(bad, "tax on 150m", n(await out(pg, "tax", "tax")), 19e6)
+        await expect(bad, "net", n(await out(pg, "tax", "net")), 131e6)
+    if page == "trade-calculator":
+        await expect(bad, "average", n(await out(pg, "avg", "avg")), (280000 * 500 + 295000 * 300) / 800)
+        await pg.locator('[data-tool="avg"] [data-add]').click()
+        row = pg.locator('[data-tool="avg"] [data-row]').nth(2)
+        await row.locator("[data-rp]").type("300000"); await row.locator("[data-rx]").type("200")
+        await expect(bad, "average of three", n(await out(pg, "avg", "avg")), (280000 * 500 + 295000 * 300 + 300000 * 200) / 1000)
+        await expect(bad, "p/l net", n(await out(pg, "pl", "net")), 300e6 - 280e6 - 280e6 * .0025 - 300e6 * .0025)
+        await expect(bad, "position size", n(await out(pg, "risk", "qty")), 1e9 * .01 / 2500)
+        await expect(bad, "recovery", n(await out(pg, "risk", "need")), 25, 0.01)
+    if page == "number-to-words":
+        got = await out(pg, "words", "fa")
+        if got != "بیست و پنج میلیون و سی و شش هزار و نهصد تومان": bad.append("words: " + got)
+        await pg.locator('[data-tool="words"] input[value="rial"]').check(force=True)
+        if "ریال" not in await out(pg, "words", "fa"): bad.append("words rial")
+    if page == "import-cost-calculator":
+        cif = 10 * 1000 + 1500 + 100; cv = cif * USD
+        want = cif * USD + cv * .15 + cv * 1.15 * .10 + 50e6
+        await expect(bad, "landed cost", n(await out(pg, "imp", "total")), want, 2)
+        await expect(bad, "per unit", n(await out(pg, "imp", "perUnit")), want / 1000, 1)
+
+
+async def main():
+    bad_all, seen = [], 0
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        for page in PAGES:
+            for lang in ("fa", "en"):
+                for w, h in WIDTHS:
+                    ctx = await b.new_context(viewport={"width": w, "height": h})
+                    pg = await ctx.new_page()
+                    bad, errs = [], []
+                    pg.on("pageerror", lambda e: errs.append(str(e)))
+                    pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)
+                    await pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
+                    await pg.goto(BASE + page + (".en.html" if lang == "en" else ".html"), wait_until="load")
+                    await pg.wait_for_timeout(700)
+                    over = await pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                    if over > 1: bad.append(f"sideways scroll of {over}px")
+                    empty = await pg.evaluate("[...document.querySelectorAll('.ft-big')].filter(e => e.textContent.trim() === '—' || !e.textContent.trim()).length")
+                    if empty: bad.append(f"{empty} empty main result(s)")
+                    fa_left = await pg.evaluate("[...document.querySelectorAll('main *')].filter(e => e.children.length === 0 && e.offsetParent && /[\\u0600-\\u06FF]/.test(e.textContent) && !e.closest('[data-o]')).map(e => e.textContent.slice(0, 40))")
+                    if lang == "en" and fa_left: bad.append("Persian text on the English page: " + "; ".join(fa_left[:4]))
+                    if w == 390: await checks(pg, page, lang, bad)
+                    bad += ["JS: " + e for e in errs]
+                    seen += 1
+                    for x in bad: bad_all.append(f"{page} [{lang} {w}] {x}")
+                    await ctx.close()
+        await b.close()
+    for x in bad_all: print("FAIL", x)
+    print(f"{seen} page views checked; {len(bad_all)} problem(s)")
+    sys.exit(1 if bad_all else 0)
+
+asyncio.run(main())
