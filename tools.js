@@ -39,6 +39,30 @@
     return (en == null ? EN : en) ? fmt(x * 100, d == null ? 1 : d, true) + "%" : fmt(x * 100, d == null ? 1 : d, false) + "٪";
   }
 
+  // ---------- dates ----------
+  var SOLAR = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  var MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  /* Gregorian -> Solar Hijri day, [year, month, day] */
+  function g2j(gy, gm, gd) {
+    var before = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334], gy2 = gm > 2 ? gy + 1 : gy;
+    var days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + before[gm - 1];
+    var jy = -1595 + 33 * Math.floor(days / 12053); days %= 12053;
+    jy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    return days < 186 ? [jy, 1 + Math.floor(days / 31), 1 + days % 31] : [jy, 7 + Math.floor((days - 186) / 30), 1 + (days - 186) % 30];
+  }
+  /* A moment as Tehran reads it: «۳ دی ۱۴۰۵، ساعت ۱۶:۵۹» / "24 Dec 2026, 16:59 Tehran time". A plain day, or midnight, shows the day only. */
+  function when(v, en) {
+    en = en == null ? EN : en;
+    var day = /^\d{4}-\d\d-\d\d$/.test(v || ""), dt = new Date(day ? v + "T00:00:00+03:30" : v || NaN);
+    if (isNaN(dt)) return "";
+    var th = new Date(dt.getTime() + 12600000);   // Iran keeps UTC+3:30 all year
+    var h = th.getUTCHours(), m = th.getUTCMinutes(), hm = h || m ? (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m : "";
+    if (en) return th.getUTCDate() + " " + MONTH[th.getUTCMonth()] + " " + th.getUTCFullYear() + (hm ? ", " + hm + " Tehran time" : "");
+    var j = g2j(th.getUTCFullYear(), th.getUTCMonth() + 1, th.getUTCDate());
+    return faDigits(j[2]) + " " + SOLAR[j[1] - 1] + " " + faDigits(j[0]) + (hm ? "، ساعت " + faDigits(hm) : "");
+  }
+
   // ---------- numbers in words ----------
   var FA_ONE = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
   var FA_TEN = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
@@ -222,12 +246,12 @@
       GBP: usd * f("GBP/USD"), TRY: usd / f("USD/TRY"), JPY: usd / f("USD/JPY"), CHF: usd / f("USD/CHF"),
       BTC: usd * gl("btc"), G18: t("gold18_gram"), COIN: t("coin_emami"),
       oz: gl("gold"), btcUsd: gl("btc"),
-      updated: ir.usd && ir.usd.updated || "", quoted: ir.usd && ir.usd.quoted_at || "", fetched: d.fetched_utc || ""
+      quoted: ir.usd && ir.usd.quoted_at || "", fetched: d.fetched_utc || ""
     };
   }
 
   var API = { parse: parse, fmt: fmt, pct: pct, faDigits: faDigits, wordsFa: wordsFa, wordsEn: wordsEn, human: human, gold: gold, gold18World: gold18World,
-              coin: coin, COINS: COINS, loan: loan, deposit: deposit, rent: rent, tax: tax, TAX_1405: TAX_1405, average: average, profitLoss: profitLoss,
+              coin: coin, COINS: COINS, g2j: g2j, when: when, loan: loan, deposit: deposit, rent: rent, tax: tax, TAX_1405: TAX_1405, average: average, profitLoss: profitLoss,
               recover: recover, position: position, landed: landed, convert: convert, rates: rates };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   root.DitomanTools = API;
@@ -328,12 +352,8 @@
   var RATES = null, waiting = [];
   function stamp(r) {
     if (!r) return L("نرخ روز در دسترس نبود؛ نرخ را خودتان وارد کنید.", "Today's rates could not be loaded; enter the rate yourself.");
-    var when = r.updated;
-    if (EN || !when) {
-      var dt = new Date(r.quoted || r.fetched);
-      when = isNaN(dt) ? "" : dt.toLocaleDateString(EN ? "en-GB" : "fa-IR", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Tehran" });
-    }
-    return L("نرخ بازار آزاد تهران، " + when + " · منبع: شبکه‌ی اطلاع‌رسانی طلا و ارز (TGJU) و بازارهای جهانی", "Tehran open-market rates, " + when + " · Source: TGJU and world markets");
+    var at = when(r.quoted) || when(r.fetched);
+    return L("نرخ بازار آزاد تهران، " + at + " · منبع: شبکه‌ی اطلاع‌رسانی طلا و ارز (TGJU) و بازارهای جهانی", "Tehran open-market rates, " + at + " · Source: TGJU and world markets");
   }
   function withRates(fn) {
     if (RATES !== null) { fn(RATES || null); return; }
@@ -344,17 +364,18 @@
     if (pre) { done(rates(pre)); return; }
     fetch("market/latest.json", { cache: "no-cache" }).then(function (x) { return x.json(); }).then(function (d) { done(rates(d)); }).catch(function () { done(null); });
   }
+  /* the last daily price of a series: fn(value, "YYYY-MM-DD") */
   function lastOf(key, fn) {
     var pre = root.DITOMAN_SERIES && root.DITOMAN_SERIES[key];
-    if (pre) { fn(pre); return; }
-    fetch("market/series/" + key + ".json").then(function (x) { return x.json(); }).then(function (d) { var a = d.data || []; fn(a.length ? a[a.length - 1][1] : NaN); }).catch(function () { fn(NaN); });
+    if (pre) { fn(pre[1], pre[0]); return; }
+    fetch("market/series/" + key + ".json").then(function (x) { return x.json(); }).then(function (d) { var a = d.data || [], z = a[a.length - 1]; if (z) fn(z[1], z[0]); else fn(NaN, ""); }).catch(function () { fn(NaN, ""); });
   }
 
   // ---------- the tools ----------
   var TOOLS = {};
 
   TOOLS.fx = function (el) {
-    var R = { IRT: 1, IRR: 0.1 };
+    var R = { IRT: 1, IRR: 0.1 }, usdtDay = "";
     var unit = function (k) { return UNITS.filter(function (u) { return u[0] === k; })[0]; };
     var run = mount(el, function (v) {
       var a = unit(v.from), b = unit(v.to), fa = R[v.from], fb = R[v.to];
@@ -370,6 +391,7 @@
         res: isFinite(res) ? fmt(res, res < 10 ? 6 : b[3]) + " " + nameB : "—",
         resH: b[0] === "IRT" || b[0] === "IRR" ? human(res) + (human(res) ? " " + nameB : "") : "",
         line: isFinite(rate) ? L("هر ۱ " + nameA + " = " + fmt(rate, rate < 1 ? 8 : 2) + " " + nameB, "1 " + nameA + " = " + fmt(rate, rate < 1 ? 8 : 2) + " " + nameB) : L("برای این واحد نرخ روز نداریم؛ نرخ را در کادر «نرخ تبدیل» وارد کنید.", "No rate for this unit today; type one in the rate box."),
+        day: usdtDay && !custom && (v.from === "USDT" || v.to === "USDT") ? L("نرخ تتر، آخرین نرخ روزانه‌ی ثبت‌شده است: " + usdtDay, "Tether is at its last recorded daily price: " + usdtDay) : "",
         feeAmt: isFinite(v.fee) && v.fee > 0 && isFinite(res) ? fmt(v.amount * rate * v.fee / 100, b[3]) + " " + nameB : "—",
         all: { t: "", html: list }
       };
@@ -382,7 +404,7 @@
       run();
     });
     qsa(el, 'select[data-k="from"], select[data-k="to"]').forEach(function (s) { s.addEventListener("change", function () { var r = inp(el, "rate"); if (r) { r.value = ""; r.setAttribute("data-auto", "1"); } run(); }); });
-    withRates(function (r) { if (!r) return; UNITS.forEach(function (u) { if (isFinite(r[u[0]])) R[u[0]] = r[u[0]]; }); run(); lastOf("usdt", function (x) { if (isFinite(x)) { R.USDT = x; run(); } }); });
+    withRates(function (r) { if (!r) return; UNITS.forEach(function (u) { if (isFinite(r[u[0]])) R[u[0]] = r[u[0]]; }); run(); lastOf("usdt", function (x, day) { if (isFinite(x)) { R.USDT = x; usdtDay = when(day); run(); } }); });
   };
 
   TOOLS.gold = function (el) {
@@ -401,7 +423,7 @@
   };
 
   TOOLS.coin = function (el) {
-    var market = {};
+    var market = {}, days = {};
     var run = mount(el, function (v) {
       var c = coin({ oz: v.oz, usd: v.usd, weight: COINS[v.type], mint: isFinite(v.mint) ? v.mint : 0, market: v.market });
       var word = !isFinite(c.bubble) ? "" : c.bubble > 0 ? L("حباب مثبت: قیمت بازار بالاتر از ارزش طلای سکه است.", "Positive premium: the market price is above the value of the gold in the coin.")
@@ -409,7 +431,8 @@
       return {
         bubble: T(c.bubble), bubbleH: human(c.bubble) ? human(c.bubble) + " " + TOMAN : "", bubblePct: pct(c.bubblePct),
         intrinsic: T(c.intrinsic), marketOut: T(v.market), implied: T(c.impliedUsd), weight: fmt(COINS[v.type], 3) + " " + L("گرم", "g"),
-        pure: fmt(COINS[v.type] * COIN_FINE, 3) + " " + L("گرم", "g"), word: word
+        pure: fmt(COINS[v.type] * COIN_FINE, 3) + " " + L("گرم", "g"), word: word,
+        day: days[v.type] && inp(el, "market").getAttribute("data-auto") === "1" ? L("آخرین نرخ روزانه‌ی ثبت‌شده: " + days[v.type], "Last recorded daily price: " + days[v.type]) : ""
       };
     });
     var setMarket = function () {
@@ -422,8 +445,8 @@
     withRates(function (r) {
       if (!r) return;
       auto(el, "oz", r.oz, 2); auto(el, "usd", r.USD, 0); market.emami = r.COIN; setMarket();
-      lastOf("coin_half", function (x) { market.half = x; setMarket(); });
-      lastOf("coin_quarter", function (x) { market.quarter = x; setMarket(); });
+      lastOf("coin_half", function (x, day) { market.half = x; days.half = when(day); setMarket(); });
+      lastOf("coin_quarter", function (x, day) { market.quarter = x; days.quarter = when(day); setMarket(); });
     });
   };
 

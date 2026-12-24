@@ -32,7 +32,7 @@ F.LIVE = "--draft" not in sys.argv
 import build_en_pages as E  # noqa: E402
 
 t = F.t
-V = "20261223a"   # version of tools.js and tools.css in the page addresses
+V = "20261224a"   # version of tools.js and tools.css in the page addresses
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام و اجاره | دیتومان", "Iran Finance Calculators: Gold, Currency, Loan, Rent | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
@@ -119,7 +119,7 @@ def app_fx():
             + sel("to", ("به", "To"), "unit", "IRT")
             + row2(num("rate", ("نرخ تبدیل", "Exchange rate"), "", hint=("با نرخ روز پر می‌شود. اگر صرافی شما نرخ دیگری می‌دهد، همان را بنویسید.", "Filled in with today's rate. If your exchange shop quotes another rate, type that.")),
                    num("fee", ("کارمزد صرافی یا حواله", "Exchange or transfer fee"), "0", PCT)))
-    tail = ('<p class="ft-word" data-o="line"></p><p class="ft-res-l" style="margin-top:16px">' + t("همین مبلغ به واحدهای دیگر", "The same amount in other units")
+    tail = ('<p class="ft-word" data-o="line"></p><p class="ft-word" data-o="day"></p><p class="ft-res-l" style="margin-top:16px">' + t("همین مبلغ به واحدهای دیگر", "The same amount in other units")
             + '</p><dl class="ft-rows" data-o="all"></dl>')
     return tool("fx", form, result(("مبلغ دریافتی", "You get"), "res", [("feeAmt", "کارمزد کسرشده", "Fee deducted")], "resH", tail)) + STAMP
 
@@ -147,6 +147,7 @@ def app_coin():
                                                                                        "Ditoman does not record the Bahar Azadi coin's daily price yet; enter its market price yourself.") + "</p>"
             + row2(num("oz", ("اونس جهانی طلا", "World gold ounce"), "", ("دلار", "USD")), num("usd", ("دلار بازار آزاد", "Open-market dollar"), "", TOMAN))
             + num("market", ("قیمت سکه در بازار", "The coin's market price"), "", TOMAN, RATE_HINT)
+            + '<p class="ft-h ft-day" data-o="day"></p>'
             + num("mint", ("حق ضرب (اختیاری)", "Minting charge (optional)"), "0", TOMAN,
                   ("برخی فعالان بازار مبلغی برای هزینه‌ی ضرب به ارزش طلا اضافه می‌کنند. اگر نمی‌دانید، صفر بماند.", "Some traders add a sum for minting to the gold value. If unsure, leave it at zero.")))
     rows = [("bubblePct", "حباب، به درصدِ ارزش ذاتی", "Premium, as % of intrinsic value"), ("intrinsic", "ارزش ذاتی", "Intrinsic value"), ("marketOut", "قیمت بازار", "Market price"),
@@ -327,8 +328,8 @@ TOOLS = [
          lede=("مبلغ وام، نرخ سود و مدت بازپرداخت را وارد کنید تا قسط ماهانه، جمع سودی که می‌پردازید و جدول سال‌به‌سال بدهی را ببینید. محاسبه با همان فرمولی است که بانک‌های ایران به کار می‌برند.",
                "Enter the loan amount, the annual rate and the term to see the monthly instalment, the total interest and a year-by-year table of the debt. The calculation uses the formula Iranian banks apply."),
          how=[("h2", "فرمول قسط وام", "The instalment formula"),
-              ("fx", "قسط ماهانه = اصل وام × r × (۱ + r)ⁿ ÷ ((۱ + r)ⁿ − ۱)<br>r = نرخ سود سالانه (به درصد) ÷ ۱۲۰۰ ، n = تعداد قسط‌ها",
-               "Monthly instalment = loan × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)<br>r = annual rate (in per cent) ÷ 1200, n = number of instalments"),
+              ("fx", "قسط ماهانه = <bdi dir=\"ltr\">P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)</bdi><br>P = اصل وام<br>r = نرخ سود سالانه (به درصد) ÷ ۱۲۰۰<br>n = تعداد قسط‌ها",
+               "Monthly instalment = P × r × (1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)<br>P = loan amount<br>r = annual rate (in per cent) ÷ 1200<br>n = number of instalments"),
               ("p", "در این روش همه‌ی قسط‌ها برابرند، ولی سهم سود و اصل در هر قسط فرق می‌کند: در قسط‌های اول بیشترِ پول بابت سود می‌رود و هرچه جلوتر می‌روید سهم اصل بیشتر می‌شود. جدول سال‌به‌سال همین را نشان می‌دهد.",
                "Every instalment is the same size, but the split between interest and principal changes: early instalments are mostly interest, and the share of principal grows as you go. The year-by-year table shows exactly that."),
               ("h2", "وام قرض‌الحسنه", "Qard al-hasan loans"),
@@ -351,7 +352,7 @@ TOOLS = [
               ("p", "بانک‌ها سود را روزشمار حساب می‌کنند؛ برای همین سود ماه‌های ۳۱ روزه کمی بیشتر و ماه‌های کوتاه‌تر کمی کمتر از این عدد است. اگر پیش از سررسید پول را بردارید، بانک معمولاً نرخ پایین‌تری حساب می‌کند.",
                "Banks count interest by the day, so a 31-day month pays slightly more than this figure and a shorter month slightly less. If you withdraw before maturity the bank usually applies a lower rate."),
               ("h2", "سود مرکب", "Compound interest"),
-              ("fx", "مبلغ پایان دوره = سپرده × (۱ + نرخ ماهانه)ⁿ", "Amount at the end = deposit × (1 + monthly rate)ⁿ"),
+              ("fx", "مبلغ پایان دوره = سپرده × (۱ + نرخ ماهانه) به توان تعداد ماه‌ها", "Amount at the end = deposit × (1 + monthly rate) to the power of the number of months"),
               ("p", "اگر سود هر ماه را برندارید و روی سپرده بماند، ماه بعد به خودِ سود هم سود می‌رسد. در این حالت نرخ مؤثر سالانه بالاتر از نرخ اسمی است.",
                "If you leave each month's interest in the account, the next month's interest is paid on it too. The effective annual rate is then higher than the stated rate."),
               ("h2", "سود واقعی", "Real return"),
