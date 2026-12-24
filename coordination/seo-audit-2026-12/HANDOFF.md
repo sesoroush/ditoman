@@ -15,7 +15,8 @@ This is an explicit manager order, i.e. a FREEZE exception for SEO work (same ba
 | Phase | State | Notes |
 |---|---|---|
 | A. Scouting (repo, rules, build chain, inventory) | done | sections 3-6 below |
-| B. Deep audit, 14 dimensions + adversarial verification + completeness critic | **re-run started 24 Dec (session 2, branch `claude/eager-carson-iajod5`, main@846c5327)**; results not saved yet | when finished, results go to `reports/` here. If `reports/` holds no `findings.json`, run the audit again (section 7) |
+| B. Deep audit, 14 dimensions + adversarial verification + completeness critic | **partial (24 Dec)** | `reports/`: crawl, schema, links, news finished, findings **not verified**. Not run: onpage, perf, assets, content, i18n, keywords, mobile, tech, code, render, critic (usage limit). Verify before fixing anything from this list |
+| **Priority job (manager, 24 Dec): SEO phases 2-4 to main** | in progress | separate branch `claude/seo-phases-2-4-main` (the approved diff of `claude/seo-fix-2026-12-23` on fresh main). Push to main only 24 Dec 22:00 to 25 Dec 06:00 UTC, fast-forward, seo_new = 0 and changed_page_errors = 0, no report or Telegram post in the last 15 minutes, no site-size or books job running. The feedback row (E) is not part of it: the Q1 session publishes it |
 | C. Synthesis: prioritised fix plan (in-rules fixes vs. proposals that need the manager) | not started | |
 | D. Implementation in the build scripts (source of truth), on the branch | not started | |
 | E. Verification: full build of base and candidate, output diff, browser layout comparison (320/390/768/1440, fa + en), lab LCP/CLS, adversarial code review | not started | harness in `tools/` |
