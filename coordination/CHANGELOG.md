@@ -9,6 +9,15 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### CL-2026-12-24-07 — حذف بخش «خبرهای کوتاه»
+- نوع: ساختار و منو (دستور مدیر، ۲۴ دسامبر ۲۰۲۶؛ استثنای FREEZE) · شاخه: `claude/hopeful-ramanujan-g8x74f` · وضعیت: منتظر تأیید مدیر برای ادغام
+- دلیل: از ۵ دسامبر فقط یک نوبت منتشر شد، کار روزانه‌ای برایش ساخته نشده بود، و مرور مطبوعات ایران همان کار را هر روز کامل‌تر انجام می‌دهد.
+- حذف شد: `shorts.html`، `shorts.en.html`، `shorts/index.json`، `shorts/og.webp`، `scripts/news/shorts.py`، و لینک‌ها در `scripts/nav_v2.py` (منو و پانویس) و `scripts/build_search.py` (میان‌برهای «تازه‌ها»).
+- `redirects/shorts.html` و `redirects/shorts.en.html` (تازه): نشانی قدیم که در تلگرام رفته، به `press.html` و `press.en.html` می‌رود (`permalink` جکیل، noindex).
+- `news-feeds.yml`: اجرای ساعتی برداشته شد، چون فقط همین بخش از صف تیترها می‌خواند. اجرای دستی مانده است.
+- ماند: عکس کارت ۵ دسامبر، چون آرشیو پست‌های تلگرام (`telegram/feed.json`) آن را نشان می‌دهد.
+- صفحه‌های ساخته‌شده و sitemap در این شاخه نیستند؛ پس از ادغام «Search upkeep» منوی همه‌ی صفحه‌ها را دوباره می‌سازد.
+
 ### 2026-12-24 · Economy & technology · Iran–China contracts and the AI talks
 - گزارش دوزبانه `iran-china-contracts-ai-2026`: خبر گفت‌وگوی شانگهای، جدول زمانی ۲۰۱۶ تا ۲۰۲۶، کارنامه هشت پروژه، تجارت، فرصت‌ها و پرسش‌های پرتکرار. نمودار دوزبانه، دو عکس ویکی‌مدیا کامنز (King of Hearts و Masih mahmudi، CC BY-SA 4.0)، PDF و کارت فهرست. بدون داوری سیاسی. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.

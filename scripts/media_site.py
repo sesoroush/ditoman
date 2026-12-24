@@ -38,7 +38,7 @@ SETTLE_DAYS = 2
 NEVER = ("brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
 FEEDS = ("feed.xml", "feed.en.xml", "news-sitemap.xml")   # full addresses
-LISTS = ("press/index.json", "world/index.json", "calendar/index.json", "shorts/index.json", "market/reports/index.json",
+LISTS = ("press/index.json", "world/index.json", "calendar/index.json", "market/reports/index.json",
          "market/staples.json", "market/latest.json", "telegram/feed.json")   # lists page scripts fetch; never rewritten
 LD = re.compile(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
