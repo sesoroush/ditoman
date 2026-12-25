@@ -1,27 +1,14 @@
 name: live-check
 on: workflow_dispatch
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
-  preflight-without-relinking:
+  find:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/iran-visual-2026-12-25, fetch-depth: 0 }
-      - name: The official checks; only the 43-minute internal-link rebuild is left out, on both sides alike
-        run: |
-          set -euo pipefail
-          base=$(git rev-parse origin/main); h="$RUNNER_TEMP/suite"; mkdir "$h"
-          git archive "$base" scripts/preflight | tar -x -C "$h"
-          sed -i 's/ build_links / /' "$h/scripts/preflight/build.sh"; grep -n 'for script in' "$h/scripts/preflight/build.sh"
-          bash "$h/scripts/preflight/run.sh" "$base" "$(git rev-parse HEAD)" "$RUNNER_TEMP/r"
-      - if: always()
-        run: |
-          python3 - <<'P'
-          import json,os
-          r=json.load(open(os.environ['RUNNER_TEMP']+'/r/candidate/comparison.json'))
-          for k,v in r.items():
-              print('RES',k,len(v) if isinstance(v,(list,dict)) else v)
-          for k in ('introduced_browser','seo_new','core_seo','visual','drift_new','lost_edits','changed_page_errors','missing','browser_fail'):
-              for x in (list(r.get(k) or [])[:40]): print('ITEM',k,json.dumps(x,ensure_ascii=False)[:300])
-          P
+        with: { sparse-checkout: tools-tmp }
+      - run: python3 tools-tmp/job.py
+      - run: |
+          cd out && git init -q && git config user.name ditoman-bot && git config user.email bot@ditoman.com
+          git add . && git commit -q -m "Photo candidates (temporary, never merged)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/iran-photos-out
