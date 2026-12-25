@@ -13,4 +13,4 @@ Approved by the manager (SMA) on 24 December 2026: site at 08:00 and Telegram at
     python3 $P/run.py $R push-telegram     # sends once; prints the message ids
     python3 $P/run.py $R status            # changes nothing
 
-The pages in `payload/pages/` were built on 24 December with the site's own scripts. "Search upkeep" renews their menu, links and metadata after the push, as for every report.
+The pages in `payload/pages/` were rebuilt on 25 December, 05:16 UTC, with the site's own scripts. "Search upkeep" renews their menu, links and metadata after the push, as for every report.
