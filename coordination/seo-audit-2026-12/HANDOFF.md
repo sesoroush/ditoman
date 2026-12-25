@@ -108,3 +108,9 @@ Follow the setup in section 4, then run `tools/audit-workflow.js` through the Wo
 4. Measure LCP/CLS before and after on the same local server (`serve.py`), medians of several runs.
 5. Have the diff reviewed adversarially (correctness, idempotency, side effects on other editions and on the bots) before committing.
 6. One commit for scripts + CHANGELOG/QA_REPORT, pushed to the branch. Then report to the manager in Persian: what changed, measured effect, what needs approval, and the list of actions only the manager can take (Search Console, Publisher Center, Bing, DNS/HTTPS).
+
+## Update 25 Dec 2026: SEO phases 2 to 4 are live
+- Pushed to main once, fast-forward, at 00:55 UTC: c1d38781 (branch `claude/seo-phases-2-4-main`; CHANGELOG CL-2026-12-24-03 to -05).
+- Official preflight on 61f111fc (run 51676348105) and an offline build of c1d38781: seo_new 0, changed_page_errors 0; only the exceptions accepted by the manager were red.
+- The first Search upkeep run could not push (other sessions pushed two minutes later); the next one did (5032bda9, 01:57 UTC). All 157 search titles checked on the live site; 24 live pages at 390 and 1440 px without overflow, broken images or JS errors.
+- Open: `scripts/preflight/descriptions.py` gives a false warning for `index.en.html` in Search upkeep (warning only). The rest of the audit (10 dimensions, verification, synthesis) has not started.
