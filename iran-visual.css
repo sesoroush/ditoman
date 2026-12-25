@@ -1,0 +1,33 @@
+/* Iran Navigator photo sections (scripts/iran_visual.py; 25 Dec 2026) */
+.iv-hero{position:relative;height:min(78vh,720px);min-height:440px;overflow:hidden;background:#0b0d10;color:#fff}
+.iv-hs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}.iv-hs.on{opacity:1;pointer-events:auto}
+.iv-hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none}.iv-hs.on img{animation:iv-z 9s ease-out both}
+@keyframes iv-z{from{transform:scale(1)}to{transform:scale(1.05)}}
+.iv-hs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.28) 45%,rgba(0,0,0,.12) 100%)}
+.iv-hs figcaption{position:absolute;z-index:2;inset-inline-end:max(20px,calc((100vw - 1180px)/2));bottom:30px;text-align:end;display:grid;gap:2px;font-size:.92rem;max-width:44%;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.iv-hs figcaption b{font-size:1.02rem}.iv-ht{position:absolute;z-index:3;inset-inline-start:max(20px,calc((100vw - 1180px)/2));bottom:64px;max-width:min(760px,64%);text-shadow:0 2px 14px rgba(0,0,0,.6);pointer-events:none}
+.iv-k{color:#FFD000;font:700 .82rem/1 var(--en,sans-serif);letter-spacing:.2em}
+body:not(#_) .iv-ht h1{color:#fff!important;font-size:clamp(2.6rem,7vw,5.4rem)!important;line-height:1.2!important;margin:8px 0 4px!important;font-weight:800!important}
+body:not(#_) .iv-ht p{color:#fff!important;font-size:clamp(1.1rem,2vw,1.5rem);margin:0;font-weight:600}
+.iv-dots{position:absolute;z-index:4;inset-inline-start:max(20px,calc((100vw - 1180px)/2));bottom:26px;display:flex;align-items:center;gap:2px}
+.iv-dots button{width:34px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}.iv-dots button::before{content:"";position:absolute;inset:10px 3px;height:4px;border-radius:2px;background:rgba(255,255,255,.5)}.iv-dots button.on::before{background:#FFD000}
+.iv-dots .iv-stop::before{inset:5px 11px;width:10px;height:13px;border-radius:0;background:none;border-inline:3.5px solid #fff}.iv-hero.off .iv-stop::before{border:0;border-block:7px solid transparent;border-left:12px solid #fff;height:0;width:0}
+.iv-cr bdi{font-family:Poppins,Arial,sans-serif}.iv-cr{color:inherit!important;opacity:.85;font-size:.74rem;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:2px}
+.iv-border{height:46px;background:#1a1216 url(img/iran-visual/ardabil-border.webp) center/auto 100% repeat-x;border-block:3px solid #FFD000}
+.iv-r{margin:46px 0}.iv-rh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+body:not(#_) .iv-rh h2{font-size:clamp(1.6rem,3vw,2.2rem)!important;margin:0!important;padding:0!important;color:#090909!important}.iv-rh p{margin:4px 0 0;color:#5c5248}
+.iv-ar{display:flex;gap:8px;flex:none}.iv-ar button{width:44px;height:44px;border-radius:50%;border:1px solid #090909;background:#090909;cursor:pointer;position:relative}
+.iv-ar button::before{content:"";position:absolute;top:16px;left:15px;width:9px;height:9px;border-top:2.4px solid #FFD000;border-right:2.4px solid #FFD000;transform:rotate(45deg)}
+.iv-ar button[data-d="-1"]::before{left:18px;transform:rotate(-135deg)}[dir=rtl] .iv-ar button::before{left:18px;transform:rotate(-135deg)}[dir=rtl] .iv-ar button[data-d="-1"]::before{left:15px;transform:rotate(45deg)}
+.iv-t{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.iv-t::-webkit-scrollbar{display:none}
+.iv-c{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#101f22;color:#fff}.iv-t .iv-c{flex:0 0 min(78%,520px);scroll-snap-align:start}
+.iv-c img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.iv-c figcaption{position:absolute;inset:auto 0 0;padding:64px 16px 12px;display:grid;gap:1px;background:linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.55) 55%,transparent);font-size:.93rem;line-height:1.6}.iv-c figcaption b{font-size:1.16rem}
+.iv-ancient{background:#0f2a2f;margin-inline:-20px;padding:28px 20px 30px;border-radius:14px;border-top:5px solid #FFD000}body:not(#_) .iv-ancient h2{color:#fff!important}.iv-ancient .iv-rh p{color:#c9dcda}.iv-ancient .iv-ar button{background:#FFD000;border-color:#FFD000}.iv-ancient .iv-ar button::before{border-color:#090909}.iv-ancient figcaption span{color:#FFD000}
+.iv-carpet{position:relative;margin:46px 0;padding:34px 24px 26px;border-radius:14px;color:#fff;background:linear-gradient(rgba(16,10,14,.12),rgba(16,10,14,.3)),url(img/iran-visual/ardabil-field.webp) center/cover;border:6px solid #1a1216;outline:2px solid #FFD000;outline-offset:-8px}
+.iv-cb{background:rgba(12,8,12,.84);padding:16px 20px;border-radius:8px;margin-bottom:18px}body:not(#_) .iv-carpet h2{color:#fff!important;margin:0 0 6px!important;font-size:clamp(1.5rem,3vw,2.1rem)!important}body:not(#_) .iv-cb p{color:#fff!important;margin:0 0 6px;line-height:1.95}
+.iv-c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.iv-hero{height:76vh;height:76svh;min-height:430px}.iv-ht{bottom:150px;max-width:calc(100% - 40px)}.iv-hs figcaption{inset-inline:20px;bottom:54px;max-width:none;text-align:start}.iv-border{height:34px}.iv-c3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.iv-c3 .iv-c{flex:0 0 80%;scroll-snap-align:start}.iv-ancient{margin-inline:-10px;padding-inline:14px}.iv-carpet{padding:24px 14px 18px}.iv-ar button{width:40px;height:40px}.iv-ar button::before{top:14px!important;margin-left:-2px}}
+@media(prefers-reduced-motion:reduce){.iv-hs,.iv-hs.on img{transition:none;animation:none}}
+.iv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.iv-main{padding-bottom:80px}
