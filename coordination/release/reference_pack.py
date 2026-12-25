@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_companies as B  # noqa: E402
+import fa_only  # noqa: E402  (Persian pages keep their English packed away; it is unpacked before the change)
 
 ARTICLES = ["iran-top-500-companies", "iran-bank-card-sheba-codes"]
 PAGES = """
@@ -124,14 +125,15 @@ def main():
     for name in REPEAT:
         for ext, langs in ((".html", ("fa", "en")), (".en.html", ("en",))):
             p = ROOT / (name + ext)
-            t = src = p.read_text(encoding="utf-8")
+            src = p.read_text(encoding="utf-8")
+            t = back = fa_only.restore(src)
             for slug, old in OLD.items():
                 new = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))["tagline"]
                 for lang in langs:
                     for esc in (html.escape, lambda s: html.escape(s, quote=False), str):
                         n += t.count(esc(old[lang]))
                         t = t.replace(esc(old[lang]), esc(new[lang]))
-            if t != src:
+            if t != back:
                 p.write_text(t, encoding="utf-8")
     for slug in ARTICLES:
         subprocess.run([sys.executable, "scripts/series/build_article.py", f"data/series/standalone/{slug}"], cwd=ROOT, check=True)
