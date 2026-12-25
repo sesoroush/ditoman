@@ -38,7 +38,7 @@ import tool_icons as I  # noqa: E402
 
 t = F.t
 V = "20261225a"   # version of tools.js and tools.css in the page addresses
-V_HUB = "20261225r"   # version of tools-hub.js and tools-hub.css (tools.html only)
+V_HUB = "20261225s"   # version of tools-hub.js and tools-hub.css (tools.html only)
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
@@ -542,7 +542,7 @@ def credits():
         if p["licence_url"]:
             lic = '<a href="' + e(p["licence_url"]) + '" rel="noopener license">' + lic + "</a>"
         rows.append("<li><span>" + t(*names[key]) + '</span> <a href="' + e(p["page"]) + '" rel="noopener"><bdi translate="no">' + e(p["author"] or "Wikimedia Commons") + "</bdi></a> " + lic + "</li>")
-    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است و برای این کارت‌ها از زمینه جدا، بریده و کوچک شده.", "The photos come from Wikimedia Commons, cut out from their backgrounds, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
+    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است (پرچم‌ها از مجموعه‌ی flag-icons) و برای این کارت‌ها از زمینه جدا، بریده و کوچک شده.", "The photos come from Wikimedia Commons (the flags from flag-icons), cut out from their backgrounds, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
 
 
 # other words people type for the same tool
