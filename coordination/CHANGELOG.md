@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-25 · Lights On · Iran's pickle industry
+- گزارش دوزبانه `shirvan-pickle-industry-iran-export` (۱۲ بخش، پرسش‌های پرتکرار، ۴۱ منبع): خیار شیروان و روستای زوارم، ظرفیت چهار قطب کشور، شش قیمت بازار داخل، صادرات دو ردیف گمرکی ۲۰۰۱۱۰ و ۰۷۱۱۴۰ در WITS (۱۲٫۲ میلیون دلار در ۲۰۲۳)، مقایسه ایران و هند در عراق، حساب یک بسته ۷۰۰ گرمی، هفت ایده و نقشه ۹۰ روزه. دو نمودار دوزبانه، چهار عکس ویکی‌مدیا کامنز (CC BY-SA 3.0، CC BY-SA 4.0، CC BY 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### 2026-12-25 · Lights On · Eleven industries, export capacity and jobs
 - گزارش دوزبانه `iran-eleven-industries-export-capacity`: ۱۱ صنعت با ظرفیت رشد، مقایسه با ترکیه، پاکستان و عربستان، ارزش هر کیلو صادرات، سرانه، نردبان پنج‌پله، شغل‌ها و نمایشگاه‌ها. دو نمودار دوزبانه، عکس Maasaak (ویکی‌مدیا کامنز، CC BY-SA 4.0)، PDF، کارت فهرست و واژه‌های پیوند داخلی در `data/links.json`. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
