@@ -217,6 +217,29 @@ def listing():
         p.write_text(t, encoding="utf-8")
 
 
+def repeat():
+    """The one-line descriptions that changed, on the pages that repeat them. Safe to run twice."""
+    n = 0
+    for name in REPEAT:
+        for ext, langs in ((".html", ("fa", "en")), (".en.html", ("en",))):
+            p = ROOT / (name + ext)
+            src = p.read_text(encoding="utf-8")
+            t = back = fa_only.restore(src)
+            for slug, old in OLD.items():
+                new = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))["tagline"]
+                for lang in langs:
+                    pairs = {}   # each spelling once; a new line that begins with the old one must not grow on every pass
+                    for esc in (html.escape, lambda s: html.escape(s, quote=False), str):
+                        pairs.setdefault(esc(old[lang]), esc(new[lang]))
+                    for a, b in pairs.items():
+                        either = re.compile("|".join(sorted((re.escape(a), re.escape(b)), key=len, reverse=True)))
+                        n += sum(m.group(0) == a for m in either.finditer(t))
+                        t = either.sub(lambda m: b, t)
+            if t != back:
+                p.write_text(t, encoding="utf-8")
+    return n
+
+
 def finish():
     """After the chain: only the pack's own files stay changed; the site's own upkeep run does the rest after the push."""
     def git(*a):
@@ -262,24 +285,7 @@ def main():
             fresh, kept = fresh + bool(c.get("faq")), kept + (not c.get("faq"))
         (ROOT / f"{slug}.html").write_text(page, encoding="utf-8")
         lang_unify.fix(ROOT / f"{slug}.html")   # the generator leaves out lang.js; without it the English page hides its text
-    n = 0
-    for name in REPEAT:
-        for ext, langs in ((".html", ("fa", "en")), (".en.html", ("en",))):
-            p = ROOT / (name + ext)
-            src = p.read_text(encoding="utf-8")
-            t = back = fa_only.restore(src)
-            for slug, old in OLD.items():
-                new = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))["tagline"]
-                for lang in langs:
-                    pairs = {}   # each spelling once; a new line that begins with the old one must not grow on every pass
-                    for esc in (html.escape, lambda s: html.escape(s, quote=False), str):
-                        pairs.setdefault(esc(old[lang]), esc(new[lang]))
-                    for a, b in pairs.items():
-                        either = re.compile("|".join(sorted((re.escape(a), re.escape(b)), key=len, reverse=True)))
-                        n += sum(m.group(0) == a for m in either.finditer(t))
-                        t = either.sub(lambda m: b, t)
-            if t != back:
-                p.write_text(t, encoding="utf-8")
+    n = repeat()
     for slug in ARTICLES:
         subprocess.run([sys.executable, "scripts/series/build_article.py", f"data/series/standalone/{slug}"], cwd=ROOT, check=True)
     print(f"{len(PAGES)} company pages (questions kept on {kept}, new on {fresh}); {n} one-line descriptions; {len(ARTICLES)} articles")
