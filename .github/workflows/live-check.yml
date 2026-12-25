@@ -1,5 +1,5 @@
 name: Live site check
-# Branch claude/empty-places-live only: opens the published pages of CL-2026-12-24-06, 10 and 12 and prints what a reader gets.
+# Branch claude/empty-places-live only: opens the published pages of CL-2026-12-24-06, 10, 12 and CL-2026-12-25-01 and prints what a reader gets.
 # Read-only; changes nothing on the site.
 on:
   workflow_dispatch:
@@ -15,6 +15,7 @@ jobs:
       - name: Read the published pages
         run: |
           pip install --quiet --upgrade playwright && playwright install --with-deps chromium >/dev/null 2>&1
+          python3 scripts/diag/bourse_hours_live.py | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/diag/empty_places_live.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
