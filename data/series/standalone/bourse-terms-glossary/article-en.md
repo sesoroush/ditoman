@@ -76,11 +76,11 @@ The last price is that of the final trade. The closing price is the day's volume
 
 ### Daily price limit · damaneh-ye navasan
 
-The most a share price may rise or fall in a day. The regulator sets it and changes it from time to time.
+The most a share price may rise or fall in a day. Since 22 December 2026 it is 5% either way for shares on both exchanges (previously 3%); the Base Market has its own rule.
 
 ### Base volume · hajm-e mabna
 
-The number of shares that must trade in a day for the closing price to reflect the full move. With less trading, it moves less.
+An old rule: until a set number of shares had traded, the closing price did not reflect the full move of the day. Since 22 December 2025 it has been one share for every symbol, so in practice it is gone.
 
 ### Buy and sell queues · saf-e kharid
 
@@ -180,7 +180,7 @@ Raising a company's registered capital. The money comes from shareholders, retai
 
 ### Rights · hagh-e taghaddom
 
-A current shareholder's priority to buy new shares at par. It has a deadline; if neither used nor sold, it lapses or is auctioned.
+A current shareholder’s priority to buy new shares at par. By law the period is at least sixty days, and the right itself can be sold. Shares not taken up in time are offered to others.
 
 ### Bonus shares · saham-e jayezeh
 
@@ -218,7 +218,7 @@ A fund that buys gold coin and bar certificates: a way to hold gold in small amo
 
 ### Leveraged fund · sandoogh-e ahromi
 
-A fund with two classes: ordinary units with a capped return, and premium units whose gains and losses are multiplied. The premium units are high-risk.
+A fund with two classes: ordinary units with a capped return, and premium units whose gains and losses are multiplied. The premium units are high-risk and, since 22 December 2026, may move up to 8% a day.
 
 ### Treasury bills · akhza
 

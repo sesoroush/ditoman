@@ -10,11 +10,11 @@ A natural person is a human being; a legal person is a company or institution wi
 
 ### Limited liability company · mas'ooliat mahdood
 
-A company with at least two partners, each liable for its debts only up to their capital. The most common form for small businesses.
+A company with at least two partners, each liable for its debts only up to their capital. A common form for small businesses.
 
 ### Private joint-stock company · sahami khas
 
-A company with at least three shareholders whose shares are not offered to the public. It carries more weight in tenders and loans.
+A company with at least three shareholders whose capital is divided into shares. The founders put up the capital at formation and shares are not offered to the public.
 
 ### Public joint-stock company · sahami am
 
@@ -38,7 +38,7 @@ The figure declared at registration. It does not show how much money the company
 
 ### Partnership interest · sahm-osh-sherkeh
 
-Each partner's share in a limited liability company. Selling it needs a notarised deed and the consent of most partners.
+Each partner’s share in a limited liability company. Transferring it needs a notarised deed and the consent of partners who hold at least three-quarters of the capital and are also a majority in number.
 
 ### Board and chief executive
 
@@ -54,7 +54,7 @@ Whose signature binds the company. Before signing a contract, check the latest n
 
 ### Minutes · soorat-jaleseh
 
-The formal record of decisions by the meeting or board. Changes of manager, address or capital take effect once registered.
+The formal record of decisions by the meeting or board. Decisions such as electing managers or changing the capital or the articles must be sent to the companies registry.
 
 ## 2. Registration and permits
 
@@ -94,7 +94,7 @@ A company whose technology has been assessed and approved by the science vice-pr
 
 ### Tax file · parvandeh-ye maliati
 
-Registering a business with the tax authority. Required from the start, even before there is income.
+Registering a business with the tax authority, even before there is income. By law, business owners have four months from the start of work to notify the tax office.
 
 ### Economic code · shomareh-ye eghtesadi
 
@@ -102,7 +102,7 @@ The tax identifier of buyer and seller on an invoice. For companies it is the sa
 
 ### Tax return · ezhar-nameh
 
-The yearly statement of income and costs filed by the business. Not filing brings penalties and loss of exemptions.
+The yearly statement of income and costs filed by the business. Not filing is penalised, and filing on time is, with a few exceptions in the law, a condition for using any exemption.
 
 ### Corporate income tax · maliat-e amalkard
 
@@ -126,11 +126,11 @@ The system where every business's electronic invoices are recorded and from whic
 
 ### Electronic invoice · sooratehesab
 
-An invoice with a unique 22-character number recorded in the taxpayers system. A paper invoice alone is not enough for tax credit.
+An invoice with a unique tax number that is stored in the tax memory and recorded in the taxpayers system.
 
 ### Tax memory · hafezeh-ye maliati
 
-The identifier that links your sales software or device to the taxpayers system.
+An electronic memory, in hardware or software, that stores invoices and passes them to the taxpayers system. Each one has a unique ID assigned by the tax authority.
 
 ### Assessment and final notice · barg-e tashkhis
 
@@ -138,11 +138,11 @@ The assessment is the proposed tax and can be contested within a deadline. The f
 
 ### Exemption and zero rate
 
-Both mean no tax is due. With a zero rate, filing a return is a condition of the benefit; with an exemption too, ask the tax authority what you must file.
+No tax is paid in either case. With a zero rate, the tax authority still assesses the income and then applies a rate of zero. Filing the return on time is a condition of both, with a few exceptions in the law.
 
 ### Note 100 fixed tax · tabsareh-ye 100
 
-An option for small businesses with sales below a yearly ceiling to fill in a short form instead of a full return and pay a fixed tax. The ceiling changes every year.
+An option for small sole businesses, not companies, with sales below a yearly ceiling: a short form instead of a full return, and a fixed tax. The ceiling changes every year.
 
 ### Tax clearance certificate · mofasa-hesab
 
@@ -198,11 +198,11 @@ A written agreement on pay, hours and length of work. A worker is covered by lab
 
 ### Social security insurance · ta'min-e ejtema'i
 
-Health, unemployment and pension cover. Employer and worker each pay a part, and the record can be checked online.
+Health, unemployment and pension cover. By law the worker pays 7% of wages and the employer 20%, plus 3% for unemployment insurance. The record can be checked online.
 
 ### Payroll insurance list · list-e bimeh
 
-The monthly list of staff and wages the employer sends to social security. Late filing is fined.
+The monthly list of staff and wages the employer sends to social security. Each month’s premium is due by the last day of the following month; late payment is fined.
 
 ### Severance pay · sanavat
 
@@ -210,8 +210,8 @@ A payment at the end of employment: one month of the latest wage for each year w
 
 ### New Year bonus · eydi
 
-The year-end payment to workers: sixty days of base pay, up to a legal ceiling.
+The year-end payment to workers: for a full year, sixty days of the latest wage, capped at ninety days of the legal minimum wage. Shorter service is paid pro rata.
 
 ### Contract insurance clearance (Article 38)
 
-Proof that insurance on a contract has been settled. The client holds back part of the contractor's money until it is presented.
+Proof that insurance on a contract has been settled. By law, five per cent of the total contract price is paid to the contractor only once it is presented.

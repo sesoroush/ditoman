@@ -76,7 +76,7 @@ Proof of safety for food, medicine, plants and animals. Without it goods are hel
 
 The form in which the owner declares type, quantity and value. The declarant is responsible for its accuracy.
 
-### Cottage number · kotazh
+### Declaration number · kotazh
 
 The registration number of a customs declaration. Each shipment is tracked by it.
 
@@ -86,11 +86,11 @@ The base for import charges: the price of goods plus freight and insurance to th
 
 ### Import charges · hoghoogh-e voroodi
 
-The sum of two things: a customs duty that is the same for most goods and a commercial levy that differs by product.
+The sum of the customs duty, set in the law at 4% of the value of the goods, the commercial levy, and other sums customs collects by law. Customs service fees are separate.
 
 ### Commercial levy · sood-e bazargani
 
-The variable part of import charges, set yearly per product to protect local makers or lower prices.
+The variable part of import charges, set per product by the Council of Ministers to protect local makers or lower prices.
 
 ### Tariff · ta'refeh
 
@@ -126,11 +126,11 @@ An international document that lets a sealed truck cross several borders without
 
 ### Bonded warehouse · anbar-e gomroki
 
-Where goods wait before clearance and payment. Storage is charged by the day.
+Where goods are kept before clearance and payment. The legal limit is three months, and storage is charged by the day.
 
 ### Abandoned goods · matrookeh
 
-Goods not cleared within the legal time, which may then be sold.
+Goods not cleared within the legal period: three months from delivery to the customs warehouse, extendable by up to two months on a written request with good reason. After that they may be sold.
 
 ## 4. Shipping and insurance
 

@@ -6,7 +6,7 @@ What separates Paya from Satna, what is a yellow cheque, and how much is a hemat
 
 ### Short-term deposit · sepordeh-ye kootah-moddat
 
-An account you can draw on at any time, earning low interest on the minimum balance.
+An account you can draw on at any time. It earns low interest, worked out on the lowest balance of the month.
 
 ### Long-term deposit · sepordeh-ye boland-moddat
 
@@ -22,7 +22,7 @@ The provisional return Iranian banks pay in advance; the final figure is settled
 
 ### Daily-accrued interest · roozshomar
 
-Interest worked out on each day's balance rather than the month's lowest.
+Interest worked out on each day’s balance rather than the month’s lowest. Ordinary short-term deposits moved to the monthly method in early 2019.
 
 ### Interest-free account · gharz-ol-hasaneh
 
@@ -102,23 +102,23 @@ A digital form of the rial issued by the central bank. It is not a cryptocurrenc
 
 ### Sayad cheque · check-e sayadi
 
-Iran's current cheques, each with a 16-digit ID that must be registered online. Banks do not accept an unregistered one.
+Iran’s current cheques, each with a 16-digit ID that must be registered in the Sayad system. By law banks do not pay an unregistered one, and bearer cheques are banned.
 
 ### Registering and confirming a cheque · sabt-e check
 
-The issuer enters the amount, date and payee, and the payee must confirm. Passing it on also happens only by registering the transfer.
+The issuer enters the amount, date and payee, and the payee confirms them. Passing it on is also done by registering the transfer, not by signing the back.
 
 ### Cheque credit colour · rang-e etebar
 
-A colour showing the issuer's record: white means no bounced cheques; yellow, orange, brown and red mean an increasingly poor history.
+The issuer’s record as a colour. White: no bounced cheques, or all cleared; yellow: one, or up to 5 million toman; orange: 2 to 4, or up to 20 million; brown: 5 to 10, or up to 50 million; red: more than that.
 
 ### Bounced cheque · check-e bargashti
 
-A cheque the issuer's account could not cover. The holder gets a certificate of non-payment and can use it to take legal action.
+A cheque the bank has not paid, usually for lack of funds. The holder gets a certificate of non-payment with a tracking code and can use it to take legal action.
 
 ### Adverse record · soo'-e asar
 
-The negative mark left by a bounced cheque. It blocks new chequebooks and loans until the debt is settled and cleared.
+The negative mark left by a bounced cheque and reported to all banks. Until it is cleared, banks do not open new accounts or issue cards and chequebooks, and loans are blocked.
 
 ### Bank-guaranteed cheque · check-e tazmini
 
@@ -180,13 +180,13 @@ A method in which the bank pays the seller only on proof that goods were shipped
 
 ### Overdue loans · motalebat-e mo'avvagh
 
-Loans past their due date and unpaid. A large share of them is a sign of a weak bank.
+In the news, loans that have not been repaid. In the central bank’s classes, 2 to 6 months late is “past due”, 6 to 18 months “overdue” and beyond that “doubtful”; together they are “non-performing”. A large share is a sign of a weak bank.
 
 ## 5. Money and monetary policy
 
 ### Toman and rial
 
-The rial is the official unit, but people speak in toman. One toman is 10 rials; count the zeros again before any transfer.
+The rial is the official unit, but people speak in toman. One toman is 10 rials; count the zeros again before any transfer. A law removing four zeros has also passed, making one new rial equal to 10,000 of today’s, but as of December 2026 no start date had been announced.
 
 ### Hemat
 
