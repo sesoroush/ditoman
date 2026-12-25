@@ -188,6 +188,10 @@ def listing():
         assert t.count(grid) == 1, name
         new = "".join(card(m, en_page) for m in metas if f'href="{m["slug"]}{".en" if en_page else ""}.html"' not in t)
         p.write_text(t.replace(grid, grid + new), encoding="utf-8")
+    p = ROOT / "data" / "tags.json"   # the automatic choice was wrong for both (oil and gas; world trade), so it is set by hand
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["override"].update({f"{s}.html": v for s, v in TAGS.items()})
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     p = ROOT / "data" / "tags-assigned.json"
     d = json.loads(p.read_text(encoding="utf-8"))
     d.update({f"{s}.html": v for s, v in TAGS.items()})
