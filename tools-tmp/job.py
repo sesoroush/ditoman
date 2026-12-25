@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,time,io,html
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'DitomanBot/1.0 (https://ditoman.com; editorial photo selection)'}
-T={'fx':['United States dollar banknotes','100 dollar bills','Euro banknotes'],'ingot':['Gold bars','Gold bullion bars','gold ingots'],'remit':['Airport departure Tehran','world map pins','airplane window wing'],'loan':['House keys','keys on table','handshake contract'],'deposit':['Stacks of coins','Euro coins pile','pile of coins'],'installment':['Smartphones display store','iPhone hand holding','car dealership Iran','Refrigerators store'],'tax':['Calculator','desk calculator paper'],'worker':['Workers factory Tehran','textile factory Iran','welding sparks'],'plant':['Seedling','young plant soil','germinating seedling'],'pen':['Fountain pen','fountain pen nib','Persian calligraphy pen'],'clock':['Pocket watch','alarm clock','old clock'],'cal':['Calendar desk','wall calendar','diary planner pen'],'cheque':['signing document','signature pen paper','notebook pen'],'worker2':['Isfahan steel worker','Iran Khodro production line','carpenter workshop Iran'],'grow':['wheat field Iran','construction crane Tehran','tower crane construction']}
+T={'deposit':['Coins','coins money pile','coin stack'],'ingot':['Gold bullion','Goldbarren'],'clock':['Pocket watch','Wall clock','Clock face'],'phone':['Smartphone','Mobile phone shop','iPhone'],'worker':['Steelworker','Factory Iran','Isfahan metalwork bazaar craftsman','Welder'],'words':['Nastaliq','Persian calligraphy','Siyah mashq'],'plane':['Airplane wing sunset','Imam Khomeini Airport','airport departures board'],'keys':['House key','Door key lock','keys'],'build':['Tehran construction crane','Tower crane','house construction bricks'],'newspaper':['Financial newspaper','newspaper stock prices'],'dates':['Persian calendar','desk diary','planner notebook']}
 def get(u,n=7):
     for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
@@ -13,7 +13,7 @@ def topic(kv):
     k,qs=kv; seen={}
     for q,extra in [(q,' incategory:"Quality images"') for q in qs]+[(q,'') for q in qs]:
         p=dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap filew:>1200'+extra,gsrnamespace=6,gsrlimit=20,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=420)
-        time.sleep(1.5); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
+        time.sleep(2.5); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
         for pg in sorted((json.loads(d).get('query',{}).get('pages',{}) if d else {}).values(),key=lambda x:x.get('index',99)):
             ii=pg['imageinfo'][0]; m=ii.get('extmetadata',{}); lic=m.get('LicenseShortName',{}).get('value','')
             if not re.match(r'(CC BY(-SA)?|CC0|Public domain|No restrictions)',lic,re.I) or 'NC' in lic: continue
