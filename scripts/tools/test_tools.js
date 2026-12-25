@@ -106,5 +106,68 @@ near("imp sale", im.sale, im.total / 1000 * 1.2, 1e-6);
 near("convert", T.convert(500, 310700, 1, 0), 155350000, 1e-6); near("convert fee", T.convert(1000, 289500, 1, 2), 283710000, 1e-6);
 const R = T.rates(JSON.parse(require("fs").readFileSync(__dirname + "/../../market/latest.json", "utf8")));
 same("rates usd is a number", R.USD > 1000, true); same("rates gbp cross", R.GBP > R.USD, true); same("rates gold", R.G18 > 1e6, true);
+
+// ---------- the second set ----------
+// the calendar both ways, for every day of two centuries
+{ let bad = 0;
+  for (let d = Date.UTC(1900, 0, 1); d < Date.UTC(2100, 0, 1); d += 864e5) { const u = new Date(d), j = T.g2j(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate()), g = T.j2g(...j);
+    if (Date.UTC(g[0], g[1] - 1, g[2]) !== d) bad++; }
+  same("solar and Gregorian days agree both ways", bad, 0); }
+near("typed solar date", T.parseDay("۱۴۰۵/۱۱/۱۵"), Date.UTC(2027, 1, 4) / 864e5, 0); near("typed Gregorian date", T.parseDay("2027-02-04"), Date.UTC(2027, 1, 4) / 864e5, 0);
+near("typed the other way round", T.parseDay("15-11-1405"), T.parseDay("14051115"), 0); near("leap day", T.parseDay("1403/12/30"), Date.UTC(2025, 2, 20) / 864e5, 0);
+["1405/12/30", "1405/13/1", "1405/7/31", "2027-02-30", "", "1405/11", "abc"].forEach(x => same("no such day: " + x, Number.isNaN(T.parseDay(x)), true));
+same("day in words fa", T.dayOut(T.parseDay("1405/11/15"), false).solar + "|" + T.dayOut(T.parseDay("1405/11/15"), false).world, "۱۵ بهمن ۱۴۰۵|۴ فوریه ۲۰۲۷");
+same("day in words en", T.dayOut(T.parseDay("1405/11/15"), true).solar + "|" + T.dayOut(T.parseDay("1405/11/15"), true).world, "15 Bahman 1405|4 Feb 2027");
+same("today in Tehran, just after midnight there", T.dayOut(T.today(Date.UTC(2026, 11, 24, 20, 31)), true).world, "25 Dec 2026"); same("and just before", T.dayOut(T.today(Date.UTC(2026, 11, 24, 20, 29)), true).world, "24 Dec 2026");
+
+// the price index file reproduces the inflation rates the Statistical Centre published
+const C = JSON.parse(require("fs").readFileSync(__dirname + "/../../data/cpi-iran.json", "utf8")), P = (k, b) => (C.m[k] / C.m[b] - 1) * 100;
+near("Aban 1405 on a year before", P("1405-08", "1404-08"), 91.0, 0.05); near("Aban 1405 on Mehr", P("1405-08", "1405-07"), 4.7, 0.05); near("Bahman 1404 on a year before", P("1404-11", "1403-11"), 68.1, 0.05);
+near("Azar 1404 on a year before", P("1404-09", "1403-09"), 52.6, 0.05); near("Esfand 1404 on a year before", P("1404-12", "1403-12"), 71.8, 0.05);
+{ const k = Object.keys(C.m).sort(), sum = a => a.reduce((x, y) => x + C.m[y], 0); near("twelve months to Aban 1405", (sum(k.slice(-12)) / sum(k.slice(-24, -12)) - 1) * 100, 80.1, 0.05);
+  for (let y = 1396; y <= 1404; y++) near("yearly inflation " + y, (C.y[y] / C.y[y - 1] - 1) * 100, C.rate[y], 0.11); same("the last month is in the file", C.m[C.last] > 0 && k[k.length - 1] === C.last, true); }
+let f = T.inflation({ amount: 100e6, at: { index: 100, pos: 1400.5 }, to: { index: 400, pos: 1404.5 } });
+near("inflation value", f.value, 400e6, 1e-6); near("inflation a year", f.yearly, Math.SQRT2 - 1, 1e-12); near("inflation, cash kept", f.left, 25e6, 1e-6); near("inflation, lost", f.lost, 0.75, 1e-12);
+
+// pay in 1405, against figures published for minimum-wage workers (in rials: 202,977,615 single, 207,627,615 married; hour 756,050)
+let w = T.payslip({ base: 16625550, seniority: 0, days: 30 });
+near("minimum wage, single, net", w.net * 10, 202977615, 0.5); near("hourly wage", w.hour * 10, 756050, 0.6); near("minimum wage, no tax", w.tax, 0, 1e-9);
+w = T.payslip({ base: 16625550, seniority: 0, days: 30, married: true }); near("minimum wage, married, net", w.net * 10, 207627615, 0.5); near("insurance", w.insurance * 10, 15627885, 0.5);
+w = T.payslip({ base: 16625550, seniority: 0, days: 30, married: true, children: 2 }); near("child allowance carries no insurance", w.insurance * 10, 15627885, 0.5); near("child allowance", w.children, 2 * 1662555, 1e-6);
+w = T.payslip({ base: 16625550, seniority: 500000, days: 30, overtime: 10, night: 5, friday: 4, shift: 15 });
+{ const h = 17125550 / 30 / 7.33; near("overtime, night, Friday, shift", w.extra, 10 * h * 1.4 + 5 * h * .35 + 4 * h * .4 + 17125550 * .15, 1e-6); }
+near("31 days", T.payslip({ base: 30e6, seniority: 0, days: 31 }).wage, 31e6, 1e-6); near("half a month of allowances", T.payslip({ base: 30e6, seniority: 0, days: 15 }).housing, 1.5e6, 1e-6);
+w = T.payslip({ base: 200e6, seniority: 0, days: 30 }); near("insurance ceiling", w.insurance, 7 * 554185 * 30 * .07, 1e-6); near("tax after insurance", w.tax, T.tax(w.gross - w.insurance).tax, 1e-9);
+
+// bonus and severance: 60 and 90 days of the minimum wage, as published
+let b = T.yearEnd({ wage: 16625550, days: 365, years: 1, leave: 0 });
+near("bonus floor", b.bonus, 33251100, 1e-6); near("severance of one year", b.severance, 16625550, 1e-6); near("nothing taxable", b.taxable, 0, 1e-9);
+b = T.yearEnd({ wage: 60e6, days: 365, years: 2.5, leave: 6 }); near("bonus ceiling", b.bonus, 49876650, 1e-6); near("taxable part", b.taxable, 9876650, 1e-6); near("severance 2.5 years", b.severance, 150e6, 1e-6); near("leave", b.leave, 12e6, 1e-6); same("ceiling flagged", b.capped, true);
+near("half a year", T.yearEnd({ wage: 16625550, days: 182.5, years: 0, leave: 0 }).bonus, 33251100 / 2, 1e-6);
+
+// cheques: the example on the page, and today's worth
+let q = T.averageDay([{ amount: 100, day: 1030 }, { amount: 200, day: 1090 }], 1000); near("average date", q.day, 1070, 0); near("average days", q.days, 70, 1e-9); near("total", q.total, 300, 1e-9); near("without a return, worth the total", q.now, 300, 1e-9);
+near("worth today at 2% a month", T.averageDay([{ amount: 100, day: 1030 }, { amount: 200, day: 1060 }], 1000, 2).now, 100 / 1.02 + 200 / 1.02 ** 2, 1e-9);
+
+// instalments: the annuity turned round, the "3% a month" example, and a price with no extra
+near("the rate of a 23% loan comes back", T.instalments({ cash: 100e6, pay: 3870972.16, n: 36 }).nominal, 0.23, 1e-6);
+let i3 = T.instalments({ cash: 100e6, pay: 136e6 / 12, n: 12 }); near("3% a month on the whole debt, monthly", i3.monthly, 0.051, 0.0005); near("and a year", i3.yearly, 0.81, 0.005);
+near("no extra, no rate", T.instalments({ cash: 120e6, down: 0, pay: 10e6, n: 12 }).yearly, 0, 1e-12); near("extra", T.instalments({ cash: 80e6, down: 20e6, pay: 7e6, n: 12 }).extra, 24e6, 1e-6);
+
+// gold units
+near("quote to 18k gram", T.QUOTE, 4.3318, 0.00001); near("nokhod", T.WEIGHTS.nokhod, 0.192, 0.0001); near("ounce", T.WEIGHTS.oz, 31.1035, 1e-9);
+
+// savings goal
+same("ten months", T.goal({ price: 1000, have: 0, monthly: 100 }).months, 10); same("already there", T.goal({ price: 1000, have: 1000, monthly: 0 }).months, 0); same("never", T.goal({ price: 1e9, have: 0, monthly: 1000, priceUp: 40 }).months, Infinity);
+{ const a = { price: 1e9, have: 3e8, priceUp: 35, earn: 25, saveUp: 30 }, m = T.goalNeed(a, 24), r = T.goal({ ...a, monthly: m * 1.000001 }); same("the saving it asks for gets there on time", r.months, 24); same("a little less does not", T.goal({ ...a, monthly: m * 0.999 }).months > 24, true); }
+
+// capital increase: the published example (6,000 rials, 200% in cash -> 2,666 and 1,666 rials), bonus shares, a dividend, and nothing gained or lost
+let k = T.capital({ price: 600, cash: 200, qty: 1000 }); near("theoretical price", k.after * 10, 2666.67, 0.01); near("right", k.right * 10, 1666.67, 0.01); near("money needed", k.pay, 200000, 1e-9); near("nothing gained or lost", k.value - k.pay, k.before, 1e-6);
+near("bonus shares", T.capital({ price: 600, bonus: 20 }).after, 500, 1e-9); near("dividend and bonus", T.capital({ price: 600, bonus: 100, dps: 100 }).after, 250, 1e-9);
+
+// Treasury bills and transfers
+let z = T.maturity({ price: 80000, face: 100000, days: 365, sum: 1e6 }); near("yield over a year", z.yearly, 0.25, 1e-12); near("bills bought", z.qty, 12, 0); near("half a year", T.maturity({ price: 80000, face: 100000, days: 182.5 }).yearly, 0.5625, 1e-12); near("with a fee", T.maturity({ price: 80000, face: 100000, days: 365, fee: 1 }).yearly, 100000 / 80800 - 1, 1e-12);
+let x = T.transfer({ amount: 1000, rate: 300, fixed: 10, pct: 1, market: 310 }); near("received", x.got, 990 * .99 * 300, 1e-9); near("real cost", x.cost, 310000 - 990 * .99 * 300, 1e-9);
+
 console.log(fail ? fail + " of " + n + " checks FAILED" : "all " + n + " checks passed");
 process.exit(fail ? 1 : 0);

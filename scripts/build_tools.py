@@ -1,4 +1,6 @@
-"""Financial tools (ابزارهای مالی) — tools.html, ten calculator pages and their English twins.
+"""Financial tools (ابزارهای مالی) — tools.html, twenty calculator pages and their English twins.
+
+The first ten are here; the second ten (25 Dec 2026) are in build_tools_more.py, with a note on what to renew every spring.
 
     python3 scripts/build_tools.py            # live pages + English twins
     python3 scripts/build_tools.py --draft    # same pages, noindex
@@ -16,7 +18,7 @@ when prices change. Rebuild only when the text, a formula or a legal figure chan
 The committed pages are not this script's raw output: they are the pages after the site build (canonical,
 hreflang, structured data, Persian-only packing, cross-links), because the pre-publication QA compares every
 changed page with what the build exports. After rerunning this script, run the chain in scripts/preflight/build.sh
-in a scratch checkout and commit the 22 pages it leaves.
+in a scratch checkout and commit the 42 pages it leaves.
 
 Added 23 Dec 2026 on the manager's instruction (a FREEZE exception, see coordination/CHANGELOG.md).
 """
@@ -30,11 +32,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_front as F  # noqa: E402
 F.LIVE = "--draft" not in sys.argv
 import build_en_pages as E  # noqa: E402
+import build_tools_more as M  # noqa: E402
 
 t = F.t
-V = "20261224a"   # version of tools.js and tools.css in the page addresses
+V = "20261225a"   # version of tools.js and tools.css in the page addresses
 HUB = "tools.html"
-HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام و اجاره | دیتومان", "Iran Finance Calculators: Gold, Currency, Loan, Rent | Ditoman")
+HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
 
 
@@ -254,7 +257,7 @@ def app_imp():
 
 
 TOOLS = [
-    dict(slug="currency-converter", icon="M4 8h13l-3-3 M20 16H7l3 3", app=app_fx,
+    dict(slug="currency-converter", group="gold", icon="M4 8h13l-3-3 M20 16H7l3 3", app=app_fx,
          name=("مبدل ارز و تومان", "Currency converter"),
          card=("دلار، یورو، درهم، لیر، یوان، تتر و طلا به تومان، با نرخ بازار آزاد", "Dollar, euro, dirham, lira, yuan, tether and gold in tomans, at open-market rates"),
          title=("مبدل ارز به تومان با نرخ بازار آزاد؛ دلار، یورو، درهم | دیتومان", "Toman Currency Converter at Tehran Market Rates | Ditoman"),
@@ -274,7 +277,7 @@ TOOLS = [
               ("h2", "اگر از خارج پول می‌فرستید", "If you are sending money from abroad"),
               ("p", "مبلغی که به دست گیرنده می‌رسد به دو چیز بستگی دارد: نرخی که صرافی می‌دهد و کارمزد حواله. نرخ صرافی را در کادر «نرخ تبدیل» و کارمزد را به درصد بنویسید تا مبلغ دریافتی را ببینید. نرخ خرید صرافی معمولاً کمی پایین‌تر از نرخ اعلام‌شده‌ی بازار است، پس پیش از حواله از دو سه صرافی نرخ بگیرید.",
                "What reaches the recipient depends on two things: the rate the exchange shop gives and the transfer fee. Put the shop's rate in the rate box and the fee as a percentage to see the amount received. A shop's buying rate is usually a little below the quoted market rate, so ask two or three shops before you send.")]),
-    dict(slug="gold-calculator", icon="M5 17l3-9h8l3 9z M9 8l1.5-3h3L15 8", app=app_gold,
+    dict(slug="gold-calculator", group="gold", icon="M5 17l3-9h8l3 9z M9 8l1.5-3h3L15 8", app=app_gold,
          name=("قیمت طلا با اجرت", "Gold price calculator"),
          card=("قیمت نهایی طلا در طلافروشی: ارزش طلا، اجرت، سود فروشنده و مالیات", "The full price in a jewellery shop: gold value, making charge, seller's profit and VAT"),
          title=("محاسبه‌ی قیمت طلا با اجرت، سود و مالیات ۱۴۰۵ | دیتومان", "Iran Gold Price Calculator: Wage, Profit and VAT | Ditoman"),
@@ -299,7 +302,7 @@ TOOLS = [
               ("fx", "هر گرم ۱۸ عیار بر پایه‌ی بازار جهانی = اونس جهانی × دلار آزاد ÷ ۳۱٫۱۰۳۵ × ۰٫۷۵", "18k gram implied by world markets = world ounce × open-market dollar ÷ 31.1035 × 0.75"),
               ("p", 'فاصله‌ی قیمت بازار داخلی با این عدد را «حباب طلا» می‌گویند و ابزار آن را هم نشان می‌دهد. قیمت <a href="gold-ounce-price.html">اونس جهانی</a> و <a href="usd-price.html">دلار آزاد</a> هر کدام صفحه‌ی خود را دارند.',
                'The gap between the local market price and this figure is known as the gold "bubble", and the tool shows it too. The <a href="gold-ounce-price.html">world ounce</a> and the <a href="usd-price.html">open-market dollar</a> each have their own page.')]),
-    dict(slug="coin-bubble-calculator", icon="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M12 8v8 M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3", app=app_coin,
+    dict(slug="coin-bubble-calculator", group="gold", icon="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M12 8v8 M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3", app=app_coin,
          name=("حباب سکه", "Coin premium (bubble)"),
          card=("ارزش ذاتی و حباب سکه‌ی امامی، نیم‌سکه و ربع‌سکه از اونس جهانی و دلار", "Intrinsic value and premium of the Emami, half and quarter coins from the ounce and the dollar"),
          title=("محاسبه‌ی حباب سکه؛ ارزش ذاتی سکه‌ی امامی، نیم و ربع | دیتومان", "Iran Gold Coin Premium (Bubble) Calculator | Ditoman"),
@@ -323,7 +326,7 @@ TOOLS = [
                'If the coin carried no premium, its market price would imply a dollar rate. Traders call it the coin\'s dollar, and comparing it with the <a href="usd-price.html">open-market dollar</a> shows whether the coin market is running ahead of the currency market or behind it. A large or small premium is not, on its own, a signal to buy or sell.'),
               ("p", 'قیمت و نمودار هر سکه: <a href="emami-coin-price.html">سکه‌ی امامی</a>، <a href="half-coin-price.html">نیم‌سکه</a> و <a href="quarter-coin-price.html">ربع‌سکه</a>.',
                'Price and chart of each coin: <a href="emami-coin-price.html">Emami coin</a>, <a href="half-coin-price.html">half coin</a> and <a href="quarter-coin-price.html">quarter coin</a>.')]),
-    dict(slug="loan-calculator", icon="M4 9l8-5 8 5 M6 10v8 M10 10v8 M14 10v8 M18 10v8 M4 20h16", app=app_loan,
+    dict(slug="loan-calculator", group="save", icon="M4 9l8-5 8 5 M6 10v8 M10 10v8 M14 10v8 M18 10v8 M4 20h16", app=app_loan,
          name=("اقساط وام", "Loan instalments"),
          card=("قسط ماهانه، جمع سود و جدول سال‌به‌سال بدهی با فرمول بانک‌ها", "Monthly instalment, total interest and a year-by-year table, with the banks' formula"),
          title=("محاسبه‌ی اقساط وام بانکی با فرمول بانک مرکزی | دیتومان", "Iran Loan Instalment Calculator | Ditoman"),
@@ -343,7 +346,7 @@ TOOLS = [
               ("h2", "پیش از گرفتن وام", "Before you borrow"),
               ("p", 'نرخ سود تنها هزینه‌ی وام نیست. اگر بانک بخواهد بخشی از وام را به‌صورت سپرده نگه دارید یا مبلغی را از پیش بلوکه کند، نرخ مؤثر وام بالاتر از نرخ قرارداد می‌شود. جمع بازپرداخت را با درآمد ماهانه‌ی خود بسنجید، نه فقط مبلغ قسط را. برای مقایسه با سود سپرده، <a href="deposit-calculator.html">ابزار سود سپرده</a> را ببینید.',
                'The rate is not the only cost of a loan. If the bank asks you to keep part of it on deposit or blocks a sum in advance, the effective rate is higher than the contract rate. Weigh the total repaid against your monthly income, not only the instalment. To compare with deposit interest, see the <a href="deposit-calculator.html">deposit calculator</a>.')]),
-    dict(slug="deposit-calculator", icon="M5 20V10 M10 20V6 M15 20v-8 M20 20V4 M3 20h18", app=app_dep,
+    dict(slug="deposit-calculator", group="save", icon="M5 20V10 M10 20V6 M15 20v-8 M20 20V4 M3 20h18", app=app_dep,
          name=("سود سپرده", "Deposit interest"),
          card=("سود ماهانه، سود مرکب و بازده واقعی سپرده پس از تورم", "Monthly interest, compound interest and the real return after inflation"),
          title=("محاسبه‌ی سود سپرده‌ی بانکی؛ ماهانه، مرکب و واقعی | دیتومان", "Iran Bank Deposit Interest Calculator | Ditoman"),
@@ -364,7 +367,7 @@ TOOLS = [
               ("fx", "بازده واقعی = (۱ + بازده اسمی) ÷ (۱ + تورم) − ۱", "Real return = (1 + nominal return) ÷ (1 + inflation) − 1"),
               ("p", 'سود واقعی یعنی سود پس از کم‌کردن تورم. اگر نرخ سود ۲۰ درصد و تورم ۳۰ درصد باشد، با وجود سودی که گرفته‌اید قدرت خرید پولتان کم شده است. برای سنجیدن یک سپرده‌ی گذشته در برابر دلار و طلا، <a href="prices.html#profit">ترازوی دیتومان</a> را امتحان کنید.',
                'Real return is what is left after inflation. At 20% interest and 30% inflation, your money buys less despite the interest you received. To measure a past deposit against the dollar and gold, try <a href="prices.html#profit">the Ditoman scale</a>.')]),
-    dict(slug="rent-deposit-calculator", icon="M4 11l8-7 8 7 M6 10v10h12V10 M10 20v-5h4v5", app=app_rent,
+    dict(slug="rent-deposit-calculator", group="save", icon="M4 11l8-7 8 7 M6 10v10h12V10 M10 20v-5h4v5", app=app_rent,
          name=("تبدیل رهن و اجاره", "Rent and deposit"),
          card=("رهن را کم یا زیاد کنید و اجاره‌ی جدید را ببینید؛ رهن کامل و اجاره‌ی کامل", "Raise or lower the deposit and see the new rent; full deposit and full rent"),
          title=("تبدیل رهن به اجاره و اجاره به رهن؛ فرمول و ماشین‌حساب | دیتومان", "Iran Rent and Deposit (Rahn) Converter | Ditoman"),
@@ -384,7 +387,7 @@ TOOLS = [
               ("h2", "هر طرف چه در نظر بگیرد؟", "What each side should weigh"),
               ("p", 'برای مستأجر، رهن بیشتر یعنی پرداخت ماهانه‌ی کمتر، ولی پولی که در رهن است در آن مدت کار دیگری نمی‌کند. برای مالک، رهن بیشتر یعنی نقدینگی امروز و اجاره‌ی ماهانه‌ی کمتر. نرخ تبدیلی که توافق می‌کنید در عمل نرخ سود همین پول است: ۳۰ هزار تومان برای هر میلیون یعنی ماهی ۳ درصد. گزارش‌های <a href="housing.html">معماری، ساختمان و مسکن</a> دیتومان را هم ببینید.',
                'For the tenant, a larger deposit means a lower monthly payment, but the money sits idle for the term. For the landlord it means cash today and less rent each month. The rate you agree is in effect the interest rate on that money: 30,000 tomans per million is 3% a month. See also Ditoman\'s reports on <a href="housing.html">architecture, building and housing</a>.')]),
-    dict(slug="salary-tax-calculator", icon="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6", app=app_tax,
+    dict(slug="salary-tax-calculator", group="work", icon="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6", app=app_tax,
          name=("مالیات حقوق ۱۴۰۵", "Salary tax 1405"),
          card=("مالیات ماهانه‌ی حقوق با جدول پلکانی قانون بودجه‌ی ۱۴۰۵، پله‌به‌پله", "Monthly salary tax under the 1405 budget-law brackets, step by step"),
          title=("محاسبه‌ی مالیات حقوق ۱۴۰۵ با جدول پلکانی | دیتومان", "Iran Salary Tax Calculator 1405 (2026–27) | Ditoman"),
@@ -405,7 +408,7 @@ TOOLS = [
               ("p", 'مبنای محاسبه جمع حقوق و مزایا پس از کسر معافیت‌های قانونی است. کارفرما مالیات را هر ماه از حقوق کم می‌کند و به سازمان امور مالیاتی می‌پردازد. اگر در طول سال حقوق شما تغییر کند یا پاداش و عیدی بگیرید، محاسبه‌ی کارفرما ممکن است با این برآورد ماهانه کمی فرق داشته باشد. نشانی سامانه‌های مالیاتی در <a href="iran-services.html">سامانه‌های ایران</a> آمده است.',
                'The base is salary plus benefits after the legal exemptions. The employer withholds the tax each month and pays it to the tax administration. If your pay changes during the year, or you receive a bonus, the employer\'s calculation can differ a little from this monthly estimate. Addresses of the tax systems are in the <a href="iran-services.html">Iran Services Directory</a>.'),
               ("p", "جدول سال ۱۴۰۶ پس از تصویب قانون بودجه‌ی آن سال به این صفحه اضافه می‌شود.", "The 1406 table will be added to this page once that year's budget law is passed.")]),
-    dict(slug="trade-calculator", icon="M4 19h16 M6 15l4-5 3 3 5-7 M18 6v4h-4", app=app_trade,
+    dict(slug="trade-calculator", group="market", icon="M4 19h16 M6 15l4-5 3 3 5-7 M18 6v4h-4", app=app_trade,
          name=("ماشین‌حساب معامله", "Trade calculator"),
          card=("میانگین خرید پله‌ای، سود و زیان پس از کارمزد، حجم معامله و حد ضرر", "Average cost of staged buys, profit and loss after fees, position size and stop-loss"),
          title=("ماشین‌حساب معامله؛ میانگین خرید، سود و زیان، حد ضرر | دیتومان", "Trade Calculator: Average Cost, Profit, Position Size | Ditoman"),
@@ -431,7 +434,7 @@ TOOLS = [
               ("fx", "حجم معامله = (سرمایه × درصد ریسک) ÷ فاصله‌ی قیمت ورود تا حد ضرر", "Position size = (capital × risk %) ÷ distance from entry to stop-loss"),
               ("p", 'در این روش اول تعیین می‌کنید در بدترین حالت چند درصد از سرمایه را حاضرید از دست بدهید، بعد حجم خرید را طوری می‌گیرید که اگر قیمت به حد ضرر رسید، زیان از همان مقدار بیشتر نشود. درس‌های رایگان سواد مالی دیتومان را در <a href="learn.html">بخش آموزش</a> ببینید.',
                'You first decide what share of your capital you are prepared to lose in the worst case, then size the purchase so that a move to the stop-loss costs no more than that. Ditoman\'s free finance lessons are in the <a href="learn.html">Learn section</a>.')]),
-    dict(slug="number-to-words", icon="M5 6h14 M5 12h9 M5 18h12 M17 10l2 2-2 2", app=app_words,
+    dict(slug="number-to-words", group="business", icon="M5 6h14 M5 12h9 M5 18h12 M17 10l2 2-2 2", app=app_words,
          name=("عدد به حروف", "Number to words"),
          card=("مبلغ را به حروف فارسی ببینید؛ برای چک، قرارداد و فاکتور، به تومان و ریال", "An amount written out in Persian words for cheques, contracts and invoices, in tomans and rials"),
          title=("تبدیل عدد به حروف؛ مبلغ چک به تومان و ریال | دیتومان", "Number to Persian Words: Toman and Rial Amounts | Ditoman"),
@@ -451,7 +454,7 @@ TOOLS = [
                       ("بسیاری بعد از مبلغ کلمه‌ی «تمام» را هم می‌نویسند تا چیزی به آن اضافه نشود.", "Many people write the word tamam (\"in full\") after the amount so nothing can be added."),
                       ("عدد را با جداکننده‌ی هزارگان بنویسید تا خواندنش ساده باشد.", "Write the figures with thousands separators so they are easy to read."),
                       ("چک صیادی باید در سامانه‌ی صیاد هم ثبت شود؛ مبلغی که آنجا ثبت می‌کنید باید با مبلغ روی برگه‌ی چک یکی باشد.", "A Sayad cheque must also be registered in the Sayad system; the amount you register there has to match the amount on the cheque.")])]),
-    dict(slug="import-cost-calculator", icon="M3 8l9-4 9 4v9l-9 4-9-4z M3 8l9 4 9-4 M12 12v9", app=app_imp,
+    dict(slug="import-cost-calculator", group="business", icon="M3 8l9-4 9 4v9l-9 4-9-4z M3 8l9 4 9-4 M12 12v9", app=app_imp,
          name=("قیمت تمام‌شده‌ی واردات", "Import landed cost"),
          card=("از قیمت کارخانه تا انبار شما: حمل، بیمه، حقوق ورودی، ارزش افزوده و هزینه‌های داخلی", "From factory price to your warehouse: freight, insurance, duty, VAT and local costs"),
          title=("قیمت تمام‌شده‌ی واردات؛ حقوق ورودی و ارزش افزوده | دیتومان", "Iran Import Landed Cost Calculator: Duty and VAT | Ditoman"),
@@ -472,6 +475,11 @@ TOOLS = [
               ("p", "عوارض ویژه‌ی برخی کالاها، هزینه‌ی ثبت سفارش، بازرسی و استاندارد، دموراژ کانتینر و خواب سرمایه در این برآورد نیست، مگر آن‌که خودتان در «هزینه‌های داخلی» بیاورید. مالیات بر ارزش افزوده‌ای که هنگام واردات می‌پردازید، معمولاً هنگام فروش به‌عنوان اعتبار مالیاتی حساب می‌شود؛ جزئیات را از مشاور مالیاتی خود بپرسید.",
                "Special levies on some goods, order-registration costs, inspection and standards, container demurrage and the cost of capital tied up are not in this estimate unless you add them under local costs. VAT paid on import is usually credited against VAT on sales; check the details with your tax adviser.")]),
 ]
+
+TOOLS += M.tools(sys.modules[__name__])
+GROUPS = [("gold", "طلا، ارز و حواله", "Gold, currency and transfers"), ("save", "وام، پس‌انداز، خرید و اجاره", "Loans, savings, purchases and rent"),
+          ("work", "حقوق و کار", "Pay and work"), ("market", "بورس و معامله", "Stocks and trading"), ("business", "چک، واردات و کسب‌وکار", "Cheques, imports and business")]
+assert {x["group"] for x in TOOLS} == {g[0] for g in GROUPS}
 
 MORE = [("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، رمزارز و مواد غذایی", "Dollar, gold, coins, crypto and food staples", "M4 16l5-6 4 3 7-8"),
         ("prices.html#when", "قیمت در تاریخ خرید", "Price on the day you bought", "قیمت آن ماه، قیمت امروز و درصد تغییر", "The price that month, today's price and the change", "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"),
@@ -499,7 +507,8 @@ def wrap(inner):
 
 
 def tool_page(x):
-    others = "".join('<a href="' + o["slug"] + '.html">' + t(*o["name"]) + "</a>" for o in TOOLS if o is not x)
+    near = [o for o in TOOLS if o is not x and o["group"] == x["group"]] + [o for o in TOOLS if o["group"] != x["group"]]   # the closest tools first
+    others = "".join('<a href="' + o["slug"] + '.html">' + t(*o["name"]) + "</a>" for o in near)
     body = (head([("markets.html", ("اقتصاد و بازار", "Economy &amp; Markets")), (HUB, ("ابزارهای مالی", "Financial tools")), (None, x["name"])],
                  ("ابزارهای مالی دیتومان", "Ditoman financial tools"), x["h1"], x["lede"])
             + x["app"]() + how(x["how"]) + '<div class="ft-note">' + t(*NOTE) + "</div>"
@@ -509,20 +518,21 @@ def tool_page(x):
 
 
 def hub_page():
-    cards = "".join(card(x["slug"] + ".html", x["name"], x["card"], x["icon"]) for x in TOOLS)
+    cards = "".join('<h2 class="ft-sec">' + t(g_fa, g_en) + '</h2><div class="ft-grid">'
+                    + "".join(card(x["slug"] + ".html", x["name"], x["card"], x["icon"]) for x in TOOLS if x["group"] == g) + "</div>" for g, g_fa, g_en in GROUPS)
     more = "".join(card(h, (fa, en), (sfa, sen), p) for h, fa, en, sfa, sen, p in MORE)
     body = (head([("markets.html", ("اقتصاد و بازار", "Economy &amp; Markets")), (None, ("ابزارهای مالی", "Financial tools"))],
                  ("اقتصاد و بازار", "Economy &amp; Markets"), ("ابزارهای مالی دیتومان", "Financial tools and calculators for Iran"),
-                 ("ده ماشین‌حساب برای تصمیم‌های مالی روزمره: از قیمت تمام‌شده‌ی طلا و حباب سکه تا قسط وام، رهن و اجاره و مالیات حقوق. نرخ‌ها از بازار آزاد تهران می‌آید، فرمول هر ابزار زیر آن نوشته شده و هیچ عددی از شما ذخیره نمی‌شود.",
-                  "Ten calculators for everyday money decisions in Iran: the full price of gold jewellery, the premium on gold coins, loan instalments, rent and deposit, salary tax and more. Rates come from Tehran's open market, each tool shows its formula, and nothing you type is stored."))
-            + '<h2 class="ft-sec">' + t("ماشین‌حساب‌ها", "Calculators") + '</h2><div class="ft-grid">' + cards + "</div>"
+                 ("بیست ماشین‌حساب برای تصمیم‌های مالی روزمره: از قیمت طلا و حباب سکه تا قسط وام، رهن و اجاره، حقوق و عیدی، تورم و راس چک. نرخ‌ها از بازار آزاد تهران می‌آید، فرمول هر ابزار زیر آن نوشته شده و هیچ عددی از شما ذخیره نمی‌شود.",
+                  "Twenty calculators for everyday money decisions in Iran: gold and coins, loans and deposits, rent, take-home pay and the new-year bonus, inflation, cheques and more. Rates come from Tehran's open market, each tool shows its formula, and nothing you type is stored."))
+            + cards
             + '<h2 class="ft-sec">' + t("قیمت‌ها و نمودارها", "Prices and charts") + '</h2><div class="ft-grid">' + more + "</div>"
             + '<div class="ft-note">' + t("<b>این ابزارها ماشین‌حساب‌اند، نه توصیه‌ی مالی، مالیاتی یا حقوقی.</b> عددها برآوردند و تصمیم با خود شماست. همه‌ی محاسبه‌ها در مرورگر خودتان انجام می‌شود. اگر عددی نادرست دیدید یا ابزار دیگری لازم دارید، از صفحه‌ی <a href=\"contact.html\">تماس</a> به ما بگویید.",
                                          "<b>These are calculators, not financial, tax or legal advice.</b> The figures are estimates and the decision is yours. Every calculation runs in your own browser. If you spot a wrong figure or need another tool, tell us through the <a href=\"contact.html\">contact page</a>.") + "</div>")
     return F.shell(HUB, HUB_TITLE[0], HUB_TITLE[1],
-                   "ده ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، اقساط وام، سود سپرده، رهن و اجاره، مالیات حقوق و هزینه‌ی واردات.",
+                   "بیست ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، وام، سپرده، رهن و اجاره، حقوق و عیدی ۱۴۰۵، تورم و راس چک.",
                    wrap(body), active="markets",
-                   desc_en="Ten free calculators at today's Tehran market rates: gold with making charge, coin premium, currency, loans, deposits, rent, salary tax and import cost.")
+                   desc_en="Twenty free calculators at Tehran market rates: gold with making charge, coin premium, currency, loans, rent, take-home pay, bonus, inflation and cheques.")
 
 
 def main():

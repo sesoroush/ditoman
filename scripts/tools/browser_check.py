@@ -23,7 +23,9 @@ BASE = os.environ.get("TOOLS_BASE", "http://localhost:8765/")
 LIVE = BASE.startswith("https://")
 SHOTS = os.environ.get("TOOLS_SHOTS")
 PAGES = ["tools", "currency-converter", "gold-calculator", "coin-bubble-calculator", "loan-calculator", "deposit-calculator",
-         "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator"]
+         "rent-deposit-calculator", "salary-tax-calculator", "trade-calculator", "number-to-words", "import-cost-calculator",
+         "inflation-calculator", "payroll-calculator", "eidi-severance-calculator", "cheque-date-calculator", "installment-calculator",
+         "gold-unit-converter", "savings-goal-calculator", "capital-increase-calculator", "treasury-yield-calculator", "remittance-calculator"]
 WIDTHS = [(320, 640), (390, 844), (768, 1024), (1440, 900)]
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
 
@@ -38,7 +40,8 @@ def data(path):
 
 def rates(d):
     """the figures the checks use, from the price file the page itself received"""
-    global USD, G18, COIN, OZ
+    global USD, G18, COIN, OZ, EUR
+    EUR = d["iran"]["eur"]["value_toman"]
     USD, G18, COIN = (d["iran"][k]["value_toman"] for k in ("usd", "gold18_gram", "coin_emami"))
     OZ = d["global"]["gold"]["value"]
 
@@ -136,6 +139,68 @@ async def checks(pg, page, lang, bad):
         want = cif * USD + cv * .15 + cv * 1.15 * .10 + 50e6
         await expect(bad, "landed cost", n(await out(pg, "imp", "total")), want, 2)
         await expect(bad, "per unit", n(await out(pg, "imp", "perUnit")), want / 1000, 1)
+    if page == "inflation-calculator":
+        cpi = json.loads((ROOT / "data/cpi-iran.json").read_text(encoding="utf-8"))
+        await expect(bad, "100m of 1400 now", n(await out(pg, "infl", "value")), 100e6 * cpi["m"][cpi["last"]] / 100)
+        await pg.locator('[data-tool="infl"] [data-k="at"]').select_option("1403-08"); await pg.locator('[data-tool="infl"] [data-k="to"]').select_option("1405-08")
+        await expect(bad, "month to month", n(await out(pg, "infl", "times")), round(cpi["m"]["1405-08"] / cpi["m"]["1403-08"], 2), 0.001)
+        await expect(bad, "yearly", n(await out(pg, "infl", "yearly")), ((cpi["m"]["1405-08"] / cpi["m"]["1403-08"]) ** 0.5 - 1) * 100, 0.06)
+    if page == "payroll-calculator":
+        await expect(bad, "net pay", n(await out(pg, "pay", "net")), 22325550 * 0.93)
+        await pg.locator('[data-tool="pay"] input[value="yes"]').check(force=True); await fill(pg, "pay", "children", "2"); await fill(pg, "pay", "overtime", "20")
+        extra = 20 * 17125550 / 30 / 7.33 * 1.4
+        await expect(bad, "married, two children, overtime", n(await out(pg, "pay", "net")), (22825550 + extra) * 0.93 + 2 * 1662555)
+        await fill(pg, "pay", "base", "10000000")
+        if not await out(pg, "pay", "low"): bad.append("no warning below the minimum wage")
+    if page == "eidi-severance-calculator":
+        await expect(bad, "bonus and severance", n(await out(pg, "eidi", "total")), 33251100 + 16625550)
+        await fill(pg, "eidi", "wage", "60000000")
+        await expect(bad, "ceiling", n(await out(pg, "eidi", "bonus")), 49876650)
+        await expect(bad, "taxable", n(await out(pg, "eidi", "taxable")), 9876650)
+    if page == "cheque-date-calculator":
+        await expect(bad, "days to the average", n(await out(pg, "ras", "days")), 87, 0)
+        await pg.locator('[data-tool="ras"] [data-add]').click()
+        row = pg.locator('[data-tool="ras"] [data-row]').nth(3)
+        await row.locator("[data-ra]").type("450000000"); await row.locator("[data-rd]").type("1410/01/01")
+        await fill(pg, "ras", "base", "1409/12/29")
+        if not re.search(r"۱۴۰" if lang == "fa" else r"20[23]\d", await out(pg, "ras", "day")): bad.append("average date: " + await out(pg, "ras", "day"))
+        await row.locator("[data-rd]").fill("1405/12/30")
+        if not await out(pg, "ras", "note"): bad.append("a day that does not exist passes")
+    if page == "installment-calculator":
+        lo, hi = 1e-9, 1.0
+        for _ in range(200):
+            m = (lo + hi) / 2
+            lo, hi = (m, hi) if 7e6 * (1 - (1 + m) ** -12) / m > 60e6 else (lo, m)
+        await expect(bad, "real yearly rate", n(await out(pg, "inst", "yearly")), ((1 + lo) ** 12 - 1) * 100, 0.06)
+        await expect(bad, "extra", n(await out(pg, "inst", "extra")), 24e6)
+    if page == "gold-unit-converter":
+        await expect(bad, "a mesghal", n(await out(pg, "gunit", "value")), 4.6083 * G18)
+        await expect(bad, "quote", n(await out(pg, "quote", "g18")), G18, 1)
+        await fill(pg, "quote", "q", "۱۰۰۰۰۰۰۰۰")
+        await expect(bad, "typed quote", n(await out(pg, "quote", "g18")), 1e8 / 4.331802)
+    if page == "savings-goal-calculator":
+        have, price, m, months = 3e8, 1e9, 25e6, 0
+        while have < price:
+            have = have * 1.25 ** (1 / 12) + m; price *= 1.35 ** (1 / 12); months += 1
+            if months % 12 == 0: m *= 1.3
+        await expect(bad, "price by then", n(await out(pg, "goal", "then")), price, 2)
+        await fill(pg, "goal", "monthly", "0"); await fill(pg, "goal", "have", "1000")
+        if (await out(pg, "goal", "time")) not in ("نمی‌رسید", "Out of reach"): bad.append("goal out of reach: " + await out(pg, "goal", "time"))
+    if page == "capital-increase-calculator":
+        await expect(bad, "theoretical price", n(await out(pg, "cap", "after")), 266.7, 0.05)
+        await expect(bad, "right", n(await out(pg, "cap", "right")), 166.7, 0.05)
+        await fill(pg, "cap", "cash", "0"); await fill(pg, "cap", "bonus", "50")
+        await expect(bad, "bonus shares", n(await out(pg, "cap", "after")), 400, 0.05)
+    if page == "treasury-yield-calculator":
+        await expect(bad, "yield", n(await out(pg, "ytm", "yearly")), (1.25 ** (365 / 300) - 1) * 100, 0.01)
+        await fill(pg, "ytm", "mat", "1390/01/01")
+        if not await out(pg, "ytm", "note"): bad.append("a maturity in the past passes")
+    if page == "remittance-calculator":
+        a, b = round(EUR * 0.985 / 10) * 10, round(EUR * 0.995 / 10) * 10
+        await expect(bad, "offer one", n(await out(pg, "remit", "gotA")), 1000 * a, 10001)
+        await expect(bad, "offer two", n(await out(pg, "remit", "gotB")), 985 * b, 10001)
+        await fill(pg, "remit", "rateA", "300000"); await fill(pg, "remit", "rateB", "299000"); await fill(pg, "remit", "fixB", "0")
+        await expect(bad, "typed offers", n(await out(pg, "remit", "gotA")), 300e6)
 
 
 async def main():
