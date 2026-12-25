@@ -1,12 +1,14 @@
 name: live-check
 on: workflow_dispatch
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   find:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools-tmp }
-      - run: python3 tools-tmp/${{ 'job.py' }}
-      - uses: actions/upload-artifact@v4
-        with: { name: photos, path: out, retention-days: 3 }
+      - run: python3 tools-tmp/job.py
+      - run: |
+          cd out && git init -q && git config user.name ditoman-bot && git config user.email bot@ditoman.com
+          git add . && git commit -q -m "Photo candidates (temporary, never merged)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/iran-photos-out
