@@ -333,7 +333,10 @@
         }
       });
       var prev = fa.previousElementSibling;
+      // An element with both halves of its own (a section tag: .i-fa and .i-en inside one link) is no English half of the
+      // Persian element after it; it was hidden on Persian pages until 25 Dec 2026.
       if (prev && !prev.hasAttribute("lang") && !prev.hasAttribute("data-en") &&
+          !(prev.querySelector(".i-fa") && prev.querySelector(".i-en")) &&
           (prev.tagName === fa.tagName || /fa-sub|fa-line|mt-fa|co-fa|hero-fa/.test(fa.className))) {
         prev.setAttribute("lang", "en");
         prev.classList.add("lang-en");
