@@ -4,9 +4,11 @@
 Run once, from the repository root, after the manager's approval and on a fresh merge with main:
     python3 coordination/release/reference_pack.py
 Then python3 scripts/build_search.py once (the tags are chosen from the search index), the usual chain
-(scripts/preflight/build.sh), the two PDFs, and
+(scripts/preflight/build.sh), scripts/section_index.py, the two PDFs, and
     python3 coordination/release/reference_pack.py --finish
-which puts every file that is not part of the pack back as it is on the branch. Then the official QA run.
+which puts every file that is not part of the pack back as it is on the branch. Commit, then scripts/build_seo.py and
+--finish once more (the two new pages get their publication time from that commit). Then the official QA run: its
+browser part, scripts/preflight/browser.py, is the one that sees a page whose text is hidden.
 If the push falls on another day, change DAY.
 
 Why not scripts/build_companies.py: it rewrites all 178 company pages and drops the "questions" section that was put
@@ -101,8 +103,9 @@ PHOTOS = {
 }
 # The day of the push, as it stands on the two story cards.
 DAY = {"fa": "۴ دی ۱۴۰۵", "en": "25 Dec 2026"}
-TAGS = {"iran-top-500-companies": ["companies", "iran-economy", "stock-market"],
-        "iran-bank-card-sheba-codes": ["personal-finance", "iran-economy", "technology"]}
+# The tag that leads to a section of the site stands last: lang.js hides it on Persian pages when a word tag follows it.
+TAGS = {"iran-top-500-companies": ["iran-economy", "stock-market", "companies"],
+        "iran-bank-card-sheba-codes": ["iran-economy", "technology", "personal-finance"]}
 # Phrases that scripts/build_links.py turns into a link to the page (it uses only those the page itself contains).
 TERMS = {"iran-top-500-companies": {"fa": ["۵۰۰ شرکت برتر ایران", "۵۰۰ شرکت برتر"], "en": ["top 500 companies"]},
          "iran-bank-card-sheba-codes": {"fa": ["شش رقم اول کارت", "کد شبا"], "en": ["card prefix", "SHEBA code"]}}
