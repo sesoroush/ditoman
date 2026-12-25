@@ -1650,7 +1650,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, sh
 
 def credits_page(items):
     by_slug = {x["u"][:-5]: x for x in items}
-    kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related")}
+    kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related"), "subject": ("موضوعی", "Subject")}
     rows = []
     for slug, ph in PHOTOS.items():
         x = by_slug.get(slug)
