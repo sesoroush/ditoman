@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,time,io,html
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'DitomanBot/1.0 (https://ditoman.com; editorial photo selection)'}
-T={'bonsai':['Bonsai Juniperus','Bonsai Acer','National Bonsai Museum','Bonsai Pinus'],'tree':['olive tree isolated','Bonsai Ausstellung','oak tree solitary field'],'home':['Einfamilienhaus modern Architektur','contemporary house architecture','Bauhaus villa white cube','Haus Flachdach'],'tower':['residential tower Tehran','apartment building Tehran','modern apartment building balconies'],'hour':['Sanduhr','hourglass sand timer wood'],'key':['Schlüssel','antique key iron','door key brass'],'bull':['Charging Bull New York','bronze bull figurine Louvre'],'piggy':['Sparschwein','money box ceramic pig']}
+T={'bonsai':['bonsai','bonsai tree pot'],'home':['modern house architecture','modern villa','detached house modern'],'key':['old key','brass key'],'piggy':['Sparschwein']}
 def get(u,n=7):
     for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
@@ -13,7 +13,7 @@ def topic(kv):
     k,qs=kv; seen={}
     for q,extra in [(q,' incategory:"Quality images"') for q in qs]+[(q,'') for q in qs]:
         p=dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap filew:>1000'+extra,gsrnamespace=6,gsrlimit=20,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=500)
-        time.sleep(1.6); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
+        time.sleep(4); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
         for pg in sorted((json.loads(d).get('query',{}).get('pages',{}) if d else {}).values(),key=lambda x:x.get('index',99)):
             ii=pg['imageinfo'][0]; m=ii.get('extmetadata',{}); lic=m.get('LicenseShortName',{}).get('value','')
             if not re.match(r'(CC BY(-SA)?|CC0|Public domain|No restrictions)',lic,re.I) or 'NC' in lic: continue
