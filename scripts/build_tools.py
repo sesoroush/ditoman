@@ -23,6 +23,7 @@ in a scratch checkout and commit the 42 pages it leaves.
 Added 23 Dec 2026 on the manager's instruction (a FREEZE exception, see coordination/CHANGELOG.md).
 """
 import html
+import json
 import pathlib
 import re
 import sys
@@ -37,7 +38,7 @@ import tool_icons as I  # noqa: E402
 
 t = F.t
 V = "20261225a"   # version of tools.js and tools.css in the page addresses
-V_HUB = "20261225h"   # version of tools-hub.js and tools-hub.css (tools.html only)
+V_HUB = "20261225p"   # version of tools-hub.js and tools-hub.css (tools.html only)
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
@@ -521,10 +522,27 @@ def tool_page(x):
     return F.shell(x["slug"] + ".html", x["title"][0], x["title"][1], x["desc"][0], wrap(body), active="markets", desc_en=x["desc"][1])
 
 
+PHOTOS = json.loads((ROOT / "data/tools-photos.json").read_text(encoding="utf-8"))
+
+
 def tile_card(key, href, name, sub, words=""):
-    """A card of the hub: icon tile, bold name, one line on what it answers. `words` helps the search box (both languages)."""
-    return ('<a class="tl-c" href="' + href + '"' + (' data-w="' + html.escape(words, quote=True) + '"' if words else "") + ">" + I.tile(key)
+    """A card of the hub: a photo of what the tool is for, its icon on the edge, a bold name and one line on what it answers.
+    `words` helps the search box (both languages). The photo is decoration: the name says the same thing."""
+    return ('<a class="tl-c" href="' + href + '"' + (' data-w="' + html.escape(words, quote=True) + '"' if words else "") + '><span class="tl-p"><img src="img/tools/' + PHOTOS[key]["file"]
+            + '" alt="" width="720" height="405" loading="lazy" decoding="async" /></span>' + I.tile(key)
             + '<span class="tl-t"><b>' + t(*name) + "</b><small>" + t(*sub) + "</small></span></a>")
+
+
+def credits():
+    """Who took each photo, under which licence (data/tools-photos.json)."""
+    e, rows = lambda x: html.escape(x, quote=True), []
+    names = {x["slug"]: x["name"] for x in TOOLS} | {m[0]: (m[1], m[2]) for m in MORE}
+    for key, p in PHOTOS.items():
+        lic = "<span>" + (t("مالکیت عمومی", "Public domain") if p["licence"] == "Public domain" else e(p["licence"])) + "</span>"
+        if p["licence_url"]:
+            lic = '<a href="' + e(p["licence_url"]) + '" rel="noopener license">' + lic + "</a>"
+        rows.append("<li><span>" + t(*names[key]) + '</span> <a href="' + e(p["page"]) + '" rel="noopener"><bdi translate="no">' + e(p["author"] or "Wikimedia Commons") + "</bdi></a> " + lic + "</li>")
+    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است و برای این کارت‌ها بریده و کوچک شده.", "The photos come from Wikimedia Commons, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
 
 
 # other words people type for the same tool
@@ -564,7 +582,7 @@ def hub_page():
                   "Twenty calculators for everyday money decisions in Iran: gold and coins, loans and deposits, rent, take-home pay and the new-year bonus, inflation, cheques and more. Rates come from Tehran's open market, each tool shows its formula, and nothing you type is stored."))
             + quick() + bar + cards
             + '<div class="ft-note">' + t("<b>این ابزارها ماشین‌حساب‌اند، نه توصیه‌ی مالی، مالیاتی یا حقوقی.</b> عددها برآوردند و تصمیم با خود شماست. همه‌ی محاسبه‌ها در مرورگر خودتان انجام می‌شود. اگر عددی نادرست دیدید یا ابزار دیگری لازم دارید، از صفحه‌ی <a href=\"contact.html\">تماس</a> به ما بگویید.",
-                                         "<b>These are calculators, not financial, tax or legal advice.</b> The figures are estimates and the decision is yours. Every calculation runs in your own browser. If you spot a wrong figure or need another tool, tell us through the <a href=\"contact.html\">contact page</a>.") + "</div>")
+                                         "<b>These are calculators, not financial, tax or legal advice.</b> The figures are estimates and the decision is yours. Every calculation runs in your own browser. If you spot a wrong figure or need another tool, tell us through the <a href=\"contact.html\">contact page</a>.") + "</div>" + credits())
     return F.shell(HUB, HUB_TITLE[0], HUB_TITLE[1],
                    "بیست ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، وام، سپرده، رهن و اجاره، حقوق و عیدی ۱۴۰۵، تورم و راس چک.",
                    wrap(body, hub=True), active="markets",
