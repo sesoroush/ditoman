@@ -33,9 +33,11 @@ import build_front as F  # noqa: E402
 F.LIVE = "--draft" not in sys.argv
 import build_en_pages as E  # noqa: E402
 import build_tools_more as M  # noqa: E402
+import tool_icons as I  # noqa: E402
 
 t = F.t
 V = "20261225a"   # version of tools.js and tools.css in the page addresses
+V_HUB = "20261225h"   # version of tools-hub.js and tools-hub.css (tools.html only)
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
@@ -502,8 +504,10 @@ def head(crumbs, kick, h1, lede):
     return ('<div class="ft-hero"><nav class="ft-crumb" aria-label="breadcrumb">' + trail + '</nav><span class="ft-kick">' + t(*kick) + "</span><h1>" + t(*h1) + "</h1><p>" + t(*lede) + "</p></div>")
 
 
-def wrap(inner):
-    return '<link rel="stylesheet" href="tools.css?v=' + V + '" /><div class="ft">' + inner + '</div><script src="tools.js?v=' + V + '" defer></script>'
+def wrap(inner, hub=False):
+    own = '<link rel="stylesheet" href="tools-hub.css?v=' + V_HUB + '" />' if hub else ""
+    js = "tools-hub.js?v=" + V_HUB if hub else "tools.js?v=" + V
+    return '<link rel="stylesheet" href="tools.css?v=' + V + '" />' + own + '<div class="ft">' + inner + '</div><script src="' + js + '" defer></script>'
 
 
 def tool_page(x):
@@ -517,21 +521,53 @@ def tool_page(x):
     return F.shell(x["slug"] + ".html", x["title"][0], x["title"][1], x["desc"][0], wrap(body), active="markets", desc_en=x["desc"][1])
 
 
+def tile_card(key, href, name, sub, words=""):
+    """A card of the hub: icon tile, bold name, one line on what it answers. `words` helps the search box (both languages)."""
+    return ('<a class="tl-c" href="' + href + '"' + (' data-w="' + html.escape(words, quote=True) + '"' if words else "") + ">" + I.tile(key)
+            + '<span class="tl-t"><b>' + t(*name) + "</b><small>" + t(*sub) + "</small></span></a>")
+
+
+# other words people type for the same tool
+WORDS = {"currency-converter": "دلار یورو درهم لیر پوند ارز تتر dollar euro exchange", "gold-calculator": "اجرت طلافروشی مالیات jewellery", "coin-bubble-calculator": "امامی بهار آزادی emami",
+         "gold-unit-converter": "مثقال گرم اونس سوت ounce", "remittance-calculator": "صرافی ارسال پول transfer money", "loan-calculator": "بانک قسط تسهیلات mortgage bank",
+         "deposit-calculator": "بانک سود مرکب interest", "rent-deposit-calculator": "خانه مستاجر مسکن ودیعه house", "inflation-calculator": "گرانی ارزش پول cpi",
+         "installment-calculator": "موبایل خودرو نسیه instalment", "savings-goal-calculator": "خرید خانه ماشین save", "salary-tax-calculator": "مالیات کارمند tax",
+         "payroll-calculator": "دستمزد کارگر بیمه اضافه کاری wage", "eidi-severance-calculator": "پاداش تسویه حساب مرخصی bonus", "trade-calculator": "سهام حد ضرر میانگین stop loss",
+         "capital-increase-calculator": "سهام عدالت حق تقدم rights", "treasury-yield-calculator": "اخزا اوراق بدهی bond", "number-to-words": "چک مبلغ حروف amount",
+         "import-cost-calculator": "گمرک ترخیص چین حمل customs", "cheque-date-calculator": "راس گیری سررسید cheque check"}
+
+
+def quick():
+    """A working converter on the hub itself; tools-hub.js fills it from market/latest.json. Hidden until the rate has arrived."""
+    opt = "".join(f'<option value="{v}">{fa} | {en}</option>' for v, fa, en in (("usd", "دلار", "US dollar"), ("eur", "یورو", "Euro"), ("aed", "درهم", "UAE dirham"), ("cny", "یوان", "Chinese yuan"),
+                                                                               ("gold18_gram", "گرم طلای ۱۸", "18k gold, gram"), ("coin_emami", "سکه امامی", "Emami coin")))
+    return ('<form class="tl-q" id="tlQuick" hidden><label class="tl-ql" for="tlAmt">' + t("همین حالا حساب کنید", "Try it now") + "</label>"
+            '<div class="tl-qf"><input id="tlAmt" type="text" inputmode="decimal" autocomplete="off" value="100" dir="ltr" />'
+            '<select id="tlCur" aria-label="ارز | Currency">' + opt + '</select></div><output class="tl-qo" id="tlOut" for="tlAmt tlCur" aria-live="polite"></output>'
+            '<p class="tl-qn"><span id="tlWhen"></span> <a href="currency-converter.html">' + t("مبدل کامل", "Full converter") + "</a></p></form>")
+
+
 def hub_page():
-    cards = "".join('<h2 class="ft-sec">' + t(g_fa, g_en) + '</h2><div class="ft-grid">'
-                    + "".join(card(x["slug"] + ".html", x["name"], x["card"], x["icon"]) for x in TOOLS if x["group"] == g) + "</div>" for g, g_fa, g_en in GROUPS)
-    more = "".join(card(h, (fa, en), (sfa, sen), p) for h, fa, en, sfa, sen, p in MORE)
+    groups = [(g, fa, en, [(x["slug"], x["slug"] + ".html", x["name"], x["card"], WORDS.get(x["slug"], "")) for x in TOOLS if x["group"] == g]) for g, fa, en in GROUPS]
+    groups.append(("prices", "قیمت‌ها و نمودارها", "Prices and charts", [(h, h, (fa, en), (sfa, sen), "") for h, fa, en, sfa, sen, _ in MORE]))
+    chip = {"gold": ("طلا و ارز", "Gold and currency"), "save": ("وام و پس‌انداز", "Loans and savings"), "work": ("حقوق", "Pay"), "market": ("بورس", "Stocks"),
+            "business": ("چک و واردات", "Cheques and imports"), "prices": ("قیمت‌ها", "Prices")}
+    bar = ('<div class="tl-bar" id="tlBar" hidden><label class="tl-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+           '<input id="tlFind" type="search" autocomplete="off" aria-label="جست‌وجوی ابزار | Find a tool" data-fa="دنبال چه حسابی هستید؟" data-en="What do you need to work out?" placeholder="دنبال چه حسابی هستید؟" /></label>'
+           '<div class="tl-chips" role="group"><button type="button" class="on" data-g="" aria-pressed="true">' + t("همه", "All") + "</button>"
+           + "".join('<button type="button" data-g="' + g + '" aria-pressed="false">' + t(*chip[g]) + "</button>" for g, *_ in groups) + "</div></div>")
+    cards = "".join('<section class="tl-g" data-g="' + g + '"><h2>' + t(fa, en) + '</h2><div class="tl-grid">' + "".join(tile_card(*c) for c in cs) + "</div></section>" for g, fa, en, cs in groups)
+    cards += '<p class="tl-none" id="tlNone" hidden>' + t("ابزاری با این نام پیدا نشد. واژه‌ی ساده‌تری بنویسید، مثل «طلا» یا «حقوق».", "No tool matches that. Try a simpler word, such as gold or pay.") + "</p>"
     body = (head([("markets.html", ("اقتصاد و بازار", "Economy &amp; Markets")), (None, ("ابزارهای مالی", "Financial tools"))],
                  ("اقتصاد و بازار", "Economy &amp; Markets"), ("ابزارهای مالی دیتومان", "Financial tools and calculators for Iran"),
                  ("بیست ماشین‌حساب برای تصمیم‌های مالی روزمره: از قیمت طلا و حباب سکه تا قسط وام، رهن و اجاره، حقوق و عیدی، تورم و راس چک. نرخ‌ها از بازار آزاد تهران می‌آید، فرمول هر ابزار زیر آن نوشته شده و هیچ عددی از شما ذخیره نمی‌شود.",
                   "Twenty calculators for everyday money decisions in Iran: gold and coins, loans and deposits, rent, take-home pay and the new-year bonus, inflation, cheques and more. Rates come from Tehran's open market, each tool shows its formula, and nothing you type is stored."))
-            + cards
-            + '<h2 class="ft-sec">' + t("قیمت‌ها و نمودارها", "Prices and charts") + '</h2><div class="ft-grid">' + more + "</div>"
+            + quick() + bar + cards
             + '<div class="ft-note">' + t("<b>این ابزارها ماشین‌حساب‌اند، نه توصیه‌ی مالی، مالیاتی یا حقوقی.</b> عددها برآوردند و تصمیم با خود شماست. همه‌ی محاسبه‌ها در مرورگر خودتان انجام می‌شود. اگر عددی نادرست دیدید یا ابزار دیگری لازم دارید، از صفحه‌ی <a href=\"contact.html\">تماس</a> به ما بگویید.",
                                          "<b>These are calculators, not financial, tax or legal advice.</b> The figures are estimates and the decision is yours. Every calculation runs in your own browser. If you spot a wrong figure or need another tool, tell us through the <a href=\"contact.html\">contact page</a>.") + "</div>")
     return F.shell(HUB, HUB_TITLE[0], HUB_TITLE[1],
                    "بیست ماشین‌حساب مالی رایگان با نرخ روز بازار آزاد: قیمت طلا با اجرت، حباب سکه، مبدل ارز، وام، سپرده، رهن و اجاره، حقوق و عیدی ۱۴۰۵، تورم و راس چک.",
-                   wrap(body), active="markets",
+                   wrap(body, hub=True), active="markets",
                    desc_en="Twenty free calculators at Tehran market rates: gold with making charge, coin premium, currency, loans, rent, take-home pay, bonus, inflation and cheques.")
 
 
