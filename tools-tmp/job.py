@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,time,io,html
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'DitomanBot/1.0 (https://ditoman.com; editorial photo selection)'}
-T={'necklace':['gold necklace','wedding rings gold pair','gold bangle bracelets','gold earrings Iran'],'globe':['intitle:globe Earth globe stand','Globus Erdglobus','school globe'],'house':['Modellhaus','dollhouse exterior','miniature house souvenir','wooden house model toy','model railway house'],'safe':['Tresor','bank vault door','antique safe','money safe combination lock'],'bull':['Charging Bull','Wall Street bull statue','Bulle Börse Frankfurt','toy bull Schleich'],'binoc':['binoculars','magnifying glass isolated','Lupe'],'fishbowl':['goldfish','fishbowl','Goldfisch'],'tablet':['tablet computer iPad front','laptop isolated white background'],'cart':['Einkaufswagen','bread sangak','shopping basket wicker'],'phone':['iPhone front white','smartphone isolated']}
+T={'car':['Paykan car','Iran Khodro Samand','Saipa Pride car','Peugeot 405 Iran'],'house':['Lego house','toy house wood','gingerbread house','villa house exterior front'],'house2':['Einfamilienhaus','small house facade blue sky','apartment building modern facade sky'],'safe':['treasure chest','Geldschrank','strongbox iron chest','Panzerschrank','safe Milner'],'bull':['bull statue bronze','bull sculpture','Stier Skulptur']}
 def get(u,n=7):
     for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
