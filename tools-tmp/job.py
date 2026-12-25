@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,time,io,html
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'DitomanBot/1.0 (https://ditoman.com; editorial photo selection)'}
-T={'casio':['Casio DJ-120','Casio electronic calculator desk'],'space':['Iran satellite image MODIS','Persian Gulf from space Iran'],'power':['Karun dam Iran','Iran wind farm Manjil','Karun-3 dam'],'heritage':['Naqsh-e Jahan Square','Sheikh Lotfollah Mosque dome','Nasir al-Mulk Mosque'],'people':['Nowruz Iran celebration people','Iran children colorful','Chaharshanbe Suri'],'jar':['terracotta vase museum Iran','olla jar terracotta']}
+T={'casio':['Casio calculator desktop'],'space':['Iran satellite','Iran from space NASA'],'jar':['terracotta jar','pottery jug Iran'],'people':['Iran people festival','Iranian nomad girl colorful dress']}
 def get(u,n=7):
     for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
@@ -13,7 +13,7 @@ def topic(kv):
     k,qs=kv; seen={}
     for q,extra in [(q,' incategory:"Quality images"') for q in qs]+[(q,'') for q in qs]:
         p=dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap filew:>1000'+extra,gsrnamespace=6,gsrlimit=20,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=500)
-        time.sleep(8); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
+        time.sleep(15); d=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p))
         for pg in sorted((json.loads(d).get('query',{}).get('pages',{}) if d else {}).values(),key=lambda x:x.get('index',99)):
             ii=pg['imageinfo'][0]; m=ii.get('extmetadata',{}); lic=m.get('LicenseShortName',{}).get('value','')
             if not re.match(r'(CC BY(-SA)?|CC0|Public domain|No restrictions)',lic,re.I) or 'NC' in lic: continue
