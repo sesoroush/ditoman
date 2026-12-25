@@ -38,7 +38,7 @@ import tool_icons as I  # noqa: E402
 
 t = F.t
 V = "20261225a"   # version of tools.js and tools.css in the page addresses
-V_HUB = "20261225p"   # version of tools-hub.js and tools-hub.css (tools.html only)
+V_HUB = "20261225q"   # version of tools-hub.js and tools-hub.css (tools.html only)
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
@@ -526,10 +526,10 @@ PHOTOS = json.loads((ROOT / "data/tools-photos.json").read_text(encoding="utf-8"
 
 
 def tile_card(key, href, name, sub, words=""):
-    """A card of the hub: a photo of what the tool is for, its icon on the edge, a bold name and one line on what it answers.
+    """A card of the hub: one real object on a plain ground, its icon on the edge, a bold name and one line on what it answers.
     `words` helps the search box (both languages). The photo is decoration: the name says the same thing."""
     return ('<a class="tl-c" href="' + href + '"' + (' data-w="' + html.escape(words, quote=True) + '"' if words else "") + '><span class="tl-p"><img src="img/tools/' + PHOTOS[key]["file"]
-            + '" alt="" width="720" height="405" loading="lazy" decoding="async" /></span>' + I.tile(key)
+            + '" alt="" width="' + str(PHOTOS[key]["width"]) + '" height="' + str(PHOTOS[key]["height"]) + '" loading="lazy" decoding="async" /></span>' + I.tile(key)
             + '<span class="tl-t"><b>' + t(*name) + "</b><small>" + t(*sub) + "</small></span></a>")
 
 
@@ -542,7 +542,7 @@ def credits():
         if p["licence_url"]:
             lic = '<a href="' + e(p["licence_url"]) + '" rel="noopener license">' + lic + "</a>"
         rows.append("<li><span>" + t(*names[key]) + '</span> <a href="' + e(p["page"]) + '" rel="noopener"><bdi translate="no">' + e(p["author"] or "Wikimedia Commons") + "</bdi></a> " + lic + "</li>")
-    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است و برای این کارت‌ها بریده و کوچک شده.", "The photos come from Wikimedia Commons, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
+    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است و برای این کارت‌ها از زمینه جدا، بریده و کوچک شده.", "The photos come from Wikimedia Commons, cut out from their backgrounds, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
 
 
 # other words people type for the same tool
