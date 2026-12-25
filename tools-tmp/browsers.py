@@ -1,6 +1,6 @@
 import subprocess,sys,time,os
 from playwright.sync_api import sync_playwright
-srv=subprocess.Popen([sys.executable,'-m','http.server','8799'],cwd='site',stdout=-3,stderr=-3); time.sleep(1.5); prob=n=0; os.makedirs('out',exist_ok=True)
+srv=subprocess.Popen([sys.executable,'-c','import http.server as h;h.ThreadingHTTPServer(("",8799),h.SimpleHTTPRequestHandler).serve_forever()'],cwd='site',stdout=-3,stderr=-3); time.sleep(1.5); prob=n=0; os.makedirs('out',exist_ok=True)
 with sync_playwright() as p:
     D=p.devices; pc=dict(viewport=dict(width=1440,height=860))
     for name,eng,opt in [('chrome-pc',p.chromium,pc),('firefox-pc',p.firefox,pc),('safari-mac',p.webkit,pc),('android',p.chromium,D['Pixel 7']),('iphone',p.webkit,D['iPhone 13']),('iphone-se',p.webkit,D['iPhone SE']),('ipad',p.webkit,D['iPad (gen 7)']),('firefox-small',p.firefox,dict(viewport=dict(width=390,height=780)))]:
@@ -10,6 +10,9 @@ with sync_playwright() as p:
             H=pg.evaluate('document.documentElement.scrollHeight')
             for y in range(0,H,400): pg.evaluate('y=>window.scrollTo(0,y)',y); pg.wait_for_timeout(110)
             pg.wait_for_timeout(500)
+            for _ in range(20):
+                if pg.evaluate("[...document.querySelectorAll('.tl-p img')].every(i=>i.complete&&i.naturalWidth)"): break
+                pg.wait_for_timeout(500)
             r=pg.evaluate("({lost:[...document.querySelectorAll('.tl-p img')].filter(i=>!i.naturalWidth).length,n:document.querySelectorAll('.tl-c').length,over:document.documentElement.scrollWidth-document.documentElement.clientWidth,out:document.getElementById('tlOut').textContent,flat:[...document.querySelectorAll('.tl-p')].filter(e=>e.offsetHeight<60).length})")
             pg.evaluate('scrollTo(0,600)'); pg.wait_for_timeout(300); pg.screenshot(path=f'out/{name}-{f}.jpg',type='jpeg',quality=70)
             pg.fill('#tlFind',q); pg.wait_for_timeout(200); k=pg.evaluate("[...document.querySelectorAll('.tl-c')].filter(e=>e.offsetWidth).length"); pg.fill('#tlFind','')
