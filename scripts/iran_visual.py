@@ -10,7 +10,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 V = json.loads((ROOT / "data" / "iran" / "visual.json").read_text(encoding="utf-8"))
 IMG = "img/iran-visual/"
-HEAD = '<link rel="stylesheet" href="iran-visual.css?v=20261225" />'
+HEAD = '<link rel="stylesheet" href="iran-visual.css?v=20261225c" />'
 EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="   # one clear pixel until the script brings the photo
 SCRIPT = '<script src="iran-visual.js?v=20261225" defer></script>'
 
@@ -22,9 +22,9 @@ def _g():
 
 def _credit(n):
     G, p = _g(), V["photos"][n]
-    lic = G.t({"fa": "مالکیت عمومی", "en": "Public domain"}) if p["licence"] == "Public domain" else f'<bdi translate="no">{G.keep(G.e(p["licence"]))}</bdi>'
-    return (f'<a class="iv-cr" href="{G.e(p["source"])}" target="_blank" rel="noopener">{G.t(G.UI["photo"])}: '
-            f'<bdi translate="no">{G.keep(G.e(p["author"]))}</bdi>, {lic}</a>')
+    lic = "<span>" + G.t({"fa": "مالکیت عمومی", "en": "Public domain"}) + "</span>" if p["licence"] == "Public domain" else f'<bdi translate="no">{G.keep(G.e(p["licence"]))}</bdi>'
+    return (f'<a class="iv-cr" href="{G.e(p["source"])}" target="_blank" rel="noopener"><span>{G.t(G.UI["photo"])}</span>'
+            f'<span class="iv-au"><bdi translate="no">{G.keep(G.e(p["author"]))}</bdi></span>{lic}</a>')   # ": " and ", " come from the style sheet: lang.js hides loose text beside a language pair
 
 
 def _alt(o):
