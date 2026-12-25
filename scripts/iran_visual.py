@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 V = json.loads((ROOT / "data" / "iran" / "visual.json").read_text(encoding="utf-8"))
 IMG = "img/iran-visual/"
 HEAD = '<link rel="stylesheet" href="iran-visual.css?v=20261225" />'
+EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="   # one clear pixel until the script brings the photo
 SCRIPT = '<script src="iran-visual.js?v=20261225" defer></script>'
 
 
@@ -50,7 +51,7 @@ def hero():
     for i, x in enumerate(V["hero"]):
         d, first = ("", 'fetchpriority="high"') if i == 0 else ("data-", 'loading="lazy"')
         slides.append(f'<figure class="iv-hs{"" if i else " on"}"><picture><source media="(max-width:700px)" {d}srcset="{IMG}hero-{x["img"]}-m.webp" />'
-                      f'<img {d}src="{IMG}hero-{x["img"]}.webp" width="1920" height="960" {first} {_alt(x["t"])} /></picture>{_caption(x)}</figure>')
+                      f'<img {f"src={chr(34)}{EMPTY}{chr(34)} " if i else ""}{d}src="{IMG}hero-{x["img"]}.webp" width="1920" height="960" {first} {_alt(x["t"])} /></picture>{_caption(x)}</figure>')
     dots = "".join(f'<button type="button"{"" if i else " class=" + chr(34) + "on" + chr(34)}>{_sr("نمایش عکس", "Show photo")}</button>' for i in range(len(slides)))
     return (f'<section class="iv-hero">{"".join(slides)}<div class="iv-ht"><span class="iv-k" translate="no">{G.keep("IRAN NAVIGATOR")}</span>'
             f'<h1>{G.t(G.NAV["title"])}</h1><p>{G.t(V["tagline"])}</p></div>'
