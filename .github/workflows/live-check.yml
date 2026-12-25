@@ -2,13 +2,34 @@ name: live-check
 on: workflow_dispatch
 permissions: { contents: write }
 jobs:
-  find:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: tools-tmp }
-      - run: python3 tools-tmp/job.py
+        with: { ref: claude/iran-visual-2026-12-25, fetch-depth: 0 }
+      - run: python3 -m pip install --quiet pillow
+      - name: Build the page the way the site does
+        run: |
+          export PYTHONHASHSEED=0
+          cat > /tmp/hub.py <<'P'
+          import sys; sys.path.insert(0,'scripts')
+          import build_iran as B, inspect
+          src=inspect.getsource(B.main); print(src)
+          P
+          python3 /tmp/hub.py
+          python3 - <<'P'
+          import sys,re,inspect; sys.path.insert(0,'scripts')
+          import build_iran as B
+          src=inspect.getsource(B.main)
+          # only the hub page: same preparation as main(), without the branch pages
+          keep=[l for l in src.split('\n') if 'branch_page(' not in l and 'homepage(' not in l and 'shared_css(' not in l and not re.match(r'\s+for b in',l)]
+          ns=dict(B.__dict__); exec('\n'.join(keep),ns); ns['main']()
+          P
+          git status --short | head
+          for s in build_markets_atlas build_chrome build_nav build_en_pages build_ar_pages build_lang_pages build_seo make_thumbs build_search build_links audit_editorial_images seo/check; do echo "== $s $(date +%T)"; python3 scripts/$s.py > /tmp/log 2>&1 || { tail -20 /tmp/log; exit 1; }; tail -1 /tmp/log; done
+          echo CHANGED; git diff --stat | tail -40; git status --short | grep '??' | head
       - run: |
-          cd out && git init -q && git config user.name ditoman-bot && git config user.email bot@ditoman.com
-          git add . && git commit -q -m "Photo candidates (temporary, never merged)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/iran-photos-out
+          git config user.name ditoman-bot; git config user.email bot@ditoman.com
+          git add iran.html iran.??.html && git commit -q -m "Iran Navigator pages in ten languages, built with the site's own steps"
+          git push -q origin HEAD:refs/heads/claude/iran-visual-built -f
