@@ -914,7 +914,7 @@ html[data-lang="en"] .ld-more i { transform: rotate(135deg); }
 const st=document.getElementById("bh-stamp"),late=document.getElementById("bh-late");
 if(st&&late){const ref=st.getAttribute("data-ref"),lim=+st.getAttribute("data-late-after")||1;let n=Infinity;
  if(ref){const tn=new Date(Date.now()+12600000),today=Date.UTC(tn.getUTCFullYear(),tn.getUTCMonth(),tn.getUTCDate()),
-  closed=tn.getUTCHours()*60+tn.getUTCMinutes()>=750;n=0;
+  closed=tn.getUTCHours()*60+tn.getUTCMinutes()>=(today>=Date.UTC(2026,11,29)?780:750);n=0;
   for(let d=Date.parse(ref+"T00:00:00Z")+864e5;d<=today;d+=864e5){const w=new Date(d).getUTCDay();
    if(w!==4&&w!==5&&(d<today||closed))n++;}}
  late.hidden=!(n>lim);}
@@ -947,7 +947,7 @@ q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();mv(1
 document.addEventListener("click",e=>{if(!document.getElementById("bhq").contains(e.target)){box.hidden=true;q.setAttribute("aria-expanded","false")}});
 }
     </script>
-    <script src="bourse-live.js?v=20261223b" defer></script>
+    <script src="bourse-live.js?v=20261229" defer></script>
   </main>
 
   <footer class="fo fo2">

@@ -39,7 +39,12 @@ def g2j(gy, gm, gd):
 
 
 TEHRAN = timezone(timedelta(hours=3, minutes=30))   # Iran has kept standard time all year since 2022
-CLOSE = (12, 30)        # the continuous session ends 12:30 Tehran time; a day counts as a session only after that
+def close_of(day):
+    """End of the continuous session, Tehran time: 13:00 from Tuesday 8 Dey 1405 (29 Dec 2026), 12:30 before that
+    (Tehran Stock Exchange notice of 23 Azar 1405). A day counts as a session only after it."""
+    return (13, 0) if (day.year, day.month, day.day) >= (2026, 12, 29) else (12, 30)
+
+
 TRADING = {5, 6, 0, 1, 2}   # Saturday to Wednesday (Python weekday numbers)
 LATE_AFTER = 1          # PLAN-2027-Q1 task 1: "delayed" when the data is more than one trading day old
 
@@ -96,7 +101,7 @@ def sessions_after(day, now):
     here, so they count as sessions: during a holiday the label can appear a day early, never late."""
     n, d = 0, day + timedelta(days=1)
     while d <= now.date():
-        if d.weekday() in TRADING and (d < now.date() or (now.hour, now.minute) >= CLOSE):
+        if d.weekday() in TRADING and (d < now.date() or (now.hour, now.minute) >= close_of(d)):
             n += 1
         d += timedelta(days=1)
     return n
@@ -322,7 +327,7 @@ def body(t, esc):
 const st=document.getElementById("bh-stamp"),late=document.getElementById("bh-late");
 if(st&&late){{const ref=st.getAttribute("data-ref"),lim=+st.getAttribute("data-late-after")||1;let n=Infinity;
  if(ref){{const tn=new Date(Date.now()+12600000),today=Date.UTC(tn.getUTCFullYear(),tn.getUTCMonth(),tn.getUTCDate()),
-  closed=tn.getUTCHours()*60+tn.getUTCMinutes()>=750;n=0;
+  closed=tn.getUTCHours()*60+tn.getUTCMinutes()>=(today>=Date.UTC(2026,11,29)?780:750);n=0;
   for(let d=Date.parse(ref+"T00:00:00Z")+864e5;d<=today;d+=864e5){{const w=new Date(d).getUTCDay();
    if(w!==4&&w!==5&&(d<today||closed))n++;}}}}
  late.hidden=!(n>lim);}}
@@ -355,7 +360,7 @@ q.addEventListener("keydown",e=>{{if(e.key==="ArrowDown"){{e.preventDefault();mv
 document.addEventListener("click",e=>{{if(!document.getElementById("bhq").contains(e.target)){{box.hidden=true;q.setAttribute("aria-expanded","false")}}}});
 }}
     </script>
-    <script src="bourse-live.js?v=20261223b" defer></script>"""
+    <script src="bourse-live.js?v=20261229" defer></script>"""
 
 
 CSS = """
