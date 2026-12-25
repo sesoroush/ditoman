@@ -1,3 +1,4 @@
+import os; os.makedirs('out',exist_ok=True); open('out/x','w').write('x')
 import subprocess,sys,time
 from playwright.sync_api import sync_playwright
 srv=subprocess.Popen([sys.executable,'-c','import http.server as h;h.ThreadingHTTPServer(("",8799),h.SimpleHTTPRequestHandler).serve_forever()'],cwd='site',stdout=-3,stderr=-3); time.sleep(1.5); prob=n=0
@@ -7,7 +8,7 @@ with sync_playwright() as p:
         opt={k:v for k,v in opt.items() if k!='default_browser_type'}; br=eng.launch(); cx=br.new_context(**opt); cx.route('**/*',lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
         for l in ['','en.','ar.','de.','es.','fr.','pt.','ru.','tr.','zh.']:
             pg=cx.new_page(); er=[]; pg.on('pageerror',lambda e:er.append(str(e)[:120])); pg.goto('http://localhost:8799/iran.'+l+'html',wait_until='domcontentloaded'); pg.wait_for_timeout(700); pg.locator('#glance').scroll_into_view_if_needed()
-            for y in range(12): pg.evaluate('scrollBy(0,250)'); pg.wait_for_timeout(80)
+            for y in range(26): pg.evaluate('scrollBy(0,250)'); pg.wait_for_timeout(80)
             for _ in range(20):
                 if pg.evaluate("[...document.querySelectorAll('.ng-bg')].every(i=>i.complete&&i.naturalWidth)"): break
                 pg.wait_for_timeout(400)
