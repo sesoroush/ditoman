@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-25 · Industry · Iran's eyewear industry
+- گزارش مرجع دوزبانه `iran-eyewear-lens-industry` (۱۴ بخش، پرسش‌های پرتکرار): تاریخ عینک در جهان و ایران، ماده و ساخت عدسی، آمار WITS واردات ۲۰۲۱ تا ۲۰۲۵ با محاسبه سرانه و میانگین، دوازده برند، عینک هوشمند ۲۰۲۶ و فرصت‌ها؛ با چهار پرونده شرکت تازه (عادل لنز، آذین دید فراز نوین، توس اپتیک، آیبک طب)، نمودار دوزبانه، پنج تصویر ویکی‌مدیا کامنز (مالکیت عمومی، CC BY 2.0، CC BY 4.0، CC BY-SA 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
+
 ### CL-2026-12-25-06 — ابزارهای مالی، دسته‌ی دوم: ده ماشین‌حساب تازه (منتشر شد)
 - نوع: feature (ادامه‌ی دستور مدیر، ۲۳ و ۲۴ دسامبر ۲۰۲۶، برای کار بیشتر روی ابزارهای مالی؛ استثنای FREEZE فقط با تأیید صریح او). شاخه: `claude/market-tools-set2`. تأیید مدیر: ۲۵ دسامبر ۲۰۲۶، ۰۹:۰۶ لیسبون («باید آپلود شه روی سایت تست بشه»)؛ ۱۲:۱۵ خواست به‌جای شب، همین امروز برود. آزمون رسمی 51708685444 بی یافته‌ی تازه (فقط ۱۸ خطای قدیمی search)؛ از مبنای آن آزمون تا این انتشار هیچ کد سایتی روی main عوض نشده است.
 - چه اضافه می‌شود، هر کدام فارسی و انگلیسی: `inflation-calculator`، `payroll-calculator`، `eidi-severance-calculator`، `cheque-date-calculator`، `installment-calculator`، `gold-unit-converter`، `savings-goal-calculator`، `capital-increase-calculator`، `treasury-yield-calculator`، `remittance-calculator`. فهرست `tools.html` بیست ابزار را در پنج گروه نشان می‌دهد.
