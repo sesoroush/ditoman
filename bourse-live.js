@@ -48,6 +48,9 @@
   }
   function set(id, html) { var e = document.getElementById(id); if (e) e.innerHTML = html; return e; }
 
+  /* the continuous session ends at 13:00 from Tuesday 8 Dey 1405 (29 Dec 2026), at 12:30 before that */
+  function closing(d) { return d >= Date.UTC(2026, 11, 29) ? 780 : 750; }
+
   function flags(day) {
     /* "delayed" as the page builder counts it: more than data-late-after finished sessions since the data's day */
     var late = document.getElementById("bh-late"), open = document.getElementById("bh-open");
@@ -55,11 +58,11 @@
     var mins = tn.getUTCHours() * 60 + tn.getUTCMinutes(), w = tn.getUTCDay(), n = 0, lim = +st.getAttribute("data-late-after") || 1;
     for (var d = Date.parse(day + "T00:00:00Z") + 864e5; d <= today; d += 864e5) {
       var wd = new Date(d).getUTCDay();
-      if (wd !== 4 && wd !== 5 && (d < today || mins >= 750)) n++;
+      if (wd !== 4 && wd !== 5 && (d < today || mins >= closing(today))) n++;
     }
     if (late) late.hidden = !(n > lim);
     /* "market open" only when the file itself is of today's session and the clock is inside it */
-    if (open) open.hidden = !(Date.parse(day + "T00:00:00Z") === today && w !== 4 && w !== 5 && mins >= 540 && mins < 750);
+    if (open) open.hidden = !(Date.parse(day + "T00:00:00Z") === today && w !== 4 && w !== 5 && mins >= 540 && mins < closing(today));
   }
 
   function render(j) {

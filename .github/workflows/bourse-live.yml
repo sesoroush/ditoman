@@ -1,7 +1,8 @@
 name: Bourse live
 
 # Near-live Tehran Stock Exchange and Fara Bourse data for bourse.html (manager's order, 23 Dec 2026).
-# One run stays up for the whole trading session (Saturday to Wednesday, 08:30 to 13:10 Tehran) and asks the source
+# One run stays up for the whole trading session (Saturday to Wednesday, 08:30 to 13:40 Tehran; the continuous
+# session ends at 13:00 and closing trades at 13:30 since 29 Dec 2026) and asks the source
 # every few minutes (scripts/bourse/live.py: TSETMC, and when it does not answer, Rahavard 365).
 # Each new answer goes to two places, and the page (bourse-live.js) uses the newer one:
 #   1. branch live-data, file bourse.json: one commit, replaced each time; read by the browser within minutes.
@@ -47,7 +48,7 @@ jobs:
         run: |
           if [ "$GITHUB_REF_NAME" != "main" ]; then echo "mode=test" >> "$GITHUB_OUTPUT"; echo "test run on $GITHUB_REF_NAME"; exit 0; fi
           W="$(TZ=Asia/Tehran date +%u)"; T="$((10#$(TZ=Asia/Tehran date +%H%M)))"
-          if [ "$W" = 4 ] || [ "$W" = 5 ] || [ "$T" -lt 830 ] || [ "$T" -ge 1310 ]; then
+          if [ "$W" = 4 ] || [ "$W" = 5 ] || [ "$T" -lt 830 ] || [ "$T" -ge 1340 ]; then
             # by hand outside the session: one round (the last session's data), then the end
             if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$ATTEMPT" = "1" ]; then echo "mode=live" >> "$GITHUB_OUTPUT"; echo "once=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "mode=off" >> "$GITHUB_OUTPUT"; echo "outside the session (Tehran weekday $W, time $T)"; exit 0
@@ -81,7 +82,7 @@ jobs:
         env: { ONCE: "${{ steps.gate.outputs.once }}" }
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          end="$(TZ=Asia/Tehran date -d "13:10" +%s)"; if [ "$ONCE" = "1" ]; then end=0; fi; fast_until="$(TZ=Asia/Tehran date -d "12:45" +%s)"
+          end="$(TZ=Asia/Tehran date -d "13:40" +%s)"; if [ "$ONCE" = "1" ]; then end=0; fi; fast_until="$(TZ=Asia/Tehran date -d "13:15" +%s)"
           dirty=0; last_main=0; empty=0
           to_branch() {
             blob="$(git hash-object -w market/bourse/live.json)"
