@@ -3,7 +3,8 @@
 
 Run once, from the repository root, after the manager's approval and on a fresh merge with main:
     python3 coordination/release/reference_pack.py
-Then the usual chain (scripts/preflight/build.sh or the steps in data/series/README.md) and the official QA run.
+Then python3 scripts/build_search.py once (the tags are chosen from the search index), the usual chain
+(scripts/preflight/build.sh), the two PDFs, and the official QA run. If the push falls on another day, change DAY.
 
 Why not scripts/build_companies.py: it rewrites all 178 company pages and drops the "questions" section that was put
 straight into the pages of 128 companies (786aa70a, 13 Dec 2026) and exists in no data file. This helper builds only the
@@ -77,6 +78,30 @@ OLD = {
     }
 }
 REPEAT = ["companies", "classic", "iran-technology"]
+# Both photos were already on the site (company pages); "retrieved" is the day the site first took them.
+PHOTOS = {
+    "iran-top-500-companies": {
+        "kind": "archive", "retrieved": "2026-12-10", "title": "Iran Khodro factory.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Iran_Khodro_factory.jpg",
+        "author": "Hamed Malekpour / Tasnim News Agency", "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "caption": {"fa": "خط تولید ایران‌خودرو، هفتمین شرکت فهرست. عکس آرشیوی.",
+                    "en": "The production line at Iran Khodro, seventh on the list. Archive photo."}},
+    "iran-bank-card-sheba-codes": {
+        "kind": "archive", "retrieved": "2026-12-11", "title": "Bank Melli, Tabriz.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Bank_Melli,_Tabriz.jpg",
+        "author": "F4fluids", "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "caption": {"fa": "شعبه‌ی بانک ملی ایران در تبریز. عکس آرشیوی.",
+                    "en": "A Bank Melli Iran branch in Tabriz. Archive photo."}},
+}
+# The day of the push, as it stands on the two story cards.
+DAY = {"fa": "۴ دی ۱۴۰۵", "en": "25 Dec 2026"}
+TAGS = {"iran-top-500-companies": ["companies", "iran-economy", "stock-market"],
+        "iran-bank-card-sheba-codes": ["personal-finance", "iran-economy", "technology"]}
+# Phrases that scripts/build_links.py turns into a link to the page (it uses only those the page itself contains).
+TERMS = {"iran-top-500-companies": {"fa": ["۵۰۰ شرکت برتر ایران", "۵۰۰ شرکت برتر"], "en": ["top 500 companies"]},
+         "iran-bank-card-sheba-codes": {"fa": ["شش رقم اول کارت", "کد شبا"], "en": ["card prefix", "SHEBA code"]}}
 
 
 def two(fa, en):
@@ -111,7 +136,14 @@ def section(rows):
 
 
 def register():
-    """The two articles get their picture in data/editorial.json; both stay out of the lead, so the day's news keeps it."""
+    """The two articles get their picture in data/editorial.json and its credit in data/photos.json; both stay out of
+    the lead, so the day's news keeps it."""
+    p = ROOT / "data" / "photos.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    for s, ph in PHOTOS.items():
+        d.setdefault(s, {"file": f"editorial/{s}/16x9", "sizes": {"400": [400, 225], "800": [800, 450], "1600": [1600, 900]},
+                         **ph, "focus": "50% 50%"})
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     p = ROOT / "data" / "editorial.json"
     d = json.loads(p.read_text(encoding="utf-8"))
     for s in ARTICLES:
@@ -125,8 +157,56 @@ def register():
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def card(m, en_page):
+    """The story card of an article, in the form the cards of classic.html have (data/series/README.md, step 7)."""
+    e, s = html.escape, m["slug"]
+    art = "".join(
+        f'<img loading="lazy" lang="{lang}" src="editorial/{s}/16x9-800.webp" srcset="'
+        + ", ".join(f"editorial/{s}/16x9-{w}.webp {w}w" for w in (400, 800, 1600))
+        + f'" sizes="(max-width: 600px) 84px, 112px" width="800" height="450" alt="{e(m["alt_" + lang])}">' for lang in ("fa", "en"))
+    fa = lambda x: "" if en_page else x
+    return f"""          <a class="co-card" data-kicker="اقتصاد و بازار | ECONOMY &amp; MARKETS" href="{s}{".en" if en_page else ""}.html">
+            <div class="co-art">{art}</div>
+            <div class="co-body">
+              <span class="co-cat cat-markets"><span lang="fa">اقتصاد و بازار</span><span lang="en">Economy &amp; markets</span></span>
+              <h3>{e(m["title_en"], quote=False)}{fa(' <span lang="fa">' + e(m["title_fa"], quote=False) + "</span>")}</h3>
+              <span class="co-time">{fa(f'<span lang="fa">{DAY["fa"]}</span>')}<span lang="en">{DAY["en"]}</span></span>
+              <p>{e(m["desc_en"], quote=False)}</p>
+{fa('              <p class="co-fa" lang="fa">' + e(m["desc_fa"], quote=False) + "</p>" + chr(10))}            </div>
+          </a>
+"""
+
+
+def listing():
+    """What every report gets on the day it is published: its card at the top of the story grid (the desks, the photo
+    credits, the feeds and the tags read the cards), its tags and the phrases that link to it. Safe to run twice."""
+    metas = [json.loads((ROOT / "data" / "series" / "standalone" / s / "meta.json").read_text(encoding="utf-8")) for s in ARTICLES]
+    for name, en_page in (("classic.html", False), ("classic.en.html", True)):
+        p = ROOT / name
+        t = p.read_text(encoding="utf-8")
+        grid = '<div class="co-grid story-grid">\n'
+        assert t.count(grid) == 1, name
+        new = "".join(card(m, en_page) for m in metas if f'href="{m["slug"]}{".en" if en_page else ""}.html"' not in t)
+        p.write_text(t.replace(grid, grid + new), encoding="utf-8")
+    p = ROOT / "data" / "tags-assigned.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d.update({f"{s}.html": v for s, v in TAGS.items()})
+    p.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    p = ROOT / "data" / "links.json"
+    t, head = p.read_text(encoding="utf-8"), ' "topics": {\n'
+    assert t.count(head) == 1
+    known = json.loads(t)["topics"]
+    new = {s: v for s, v in TERMS.items() if s not in known}
+    if new:
+        rows = "\n".join("  " + x for x in json.dumps(new, ensure_ascii=False, indent=1)[2:-2].splitlines())
+        t = t.replace(head, head + "\n".join(x[1:] for x in rows.splitlines()) + ",\n")
+        assert set(json.loads(t)["topics"]) == set(known) | set(new)
+        p.write_text(t, encoding="utf-8")
+
+
 def main():
     register()
+    listing()
     kept = fresh = 0
     for slug in PAGES:
         c = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))
