@@ -7,6 +7,13 @@ TZ = D.timezone(D.timedelta(hours=3, minutes=30))
 CASES = [((2026, 12, 28), 12, 20, True), ((2026, 12, 28), 12, 40, False), ((2026, 12, 29), 8, 50, False), ((2026, 12, 29), 9, 5, True),
          ((2026, 12, 29), 12, 45, True), ((2026, 12, 29), 13, 0, False), ((2027, 1, 5), 12, 59, True), ((2027, 1, 5), 13, 20, False)]
 wrong = 0
+def handler(body):
+    def go(r):
+        u = r.request.url
+        if re.search(r"/(live|bourse)\.json", u): r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=body)
+        elif re.search(r"google-analytics|googletagmanager|doubleclick", u): r.abort()
+        else: r.continue_()
+    return go
 with sync_playwright() as p:
     b = p.chromium.launch()
     base = b.new_context().request.get(B + "market/bourse/live.json?v=" + str(int(time.time()))).json()
@@ -16,12 +23,7 @@ with sync_playwright() as p:
             now = D.datetime(*day, h, m, tzinfo=TZ)
             j = dict(base, session_date="%04d-%02d-%02d" % day, fetched_utc=(now - D.timedelta(minutes=3)).astimezone(D.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
             c = b.new_context(viewport={"width": 390, "height": 860}); er = []; scripts = []
-            def route(r, j=j):
-                u = r.request.url
-                if re.search(r"/(live|bourse)\.json", u): r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=json.dumps(j))
-                elif re.search(r"google-analytics|googletagmanager|doubleclick", u): r.abort()
-                else: r.continue_()
-            c.route("**/*", route)
+            c.route("**/*", handler(json.dumps(j)))
             if ".en." in page: c.add_init_script("try{localStorage.setItem('ditoman-lang','en')}catch(e){}")
             pg = c.new_page(); pg.on("pageerror", lambda e: er.append(str(e)[:120])); pg.on("request", lambda r: scripts.append(r.url) if "bourse-live.js" in r.url else None)
             pg.clock.set_fixed_time(now); pg.goto(B + page + "?v=" + str(int(time.time())), wait_until="load", timeout=45000); pg.wait_for_timeout(900)
