@@ -1455,6 +1455,15 @@ body:not(#_) .fp-chg.fl { color: #5C5248; }
 @media (max-width: 400px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 150px !important; max-width: 150px !important; } }
 @media (max-width: 360px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 118px !important; max-width: 118px !important; } }
 
+/* art encyclopedia: a card the filter leaves out is really gone (its display:grid was stronger than the hidden attribute; 24 Dec 2026) */
+.art-grid .k-card[hidden] { display: none !important; }
+/* editors' page: the cards of the team, as on the About page (they stood there without any style; 24 Dec 2026) */
+.pp-main .tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.pp-main .tr-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; color: var(--text); text-decoration: none; text-align: start; font: inherit; transition: border-color .15s, transform .15s; }
+.pp-main a.tr-card:hover { border-color: var(--mint); transform: translateY(-2px); }
+.pp-main .tr-card b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: var(--mint); }
+.pp-main .tr-card span.d { display: block; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
+
 /* skin:start (written by scripts/build_chrome.py, do not edit here) */
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
 @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
@@ -2142,15 +2151,6 @@ body:not(#_) .ng-group > h2[data-sh],body:not(#_) .topic > .topic-head > h2[data
 body:not(#_) .ng-group > h2[data-sh]::before{display: none;}
 @media (max-width: 600px){body:not(#_) .ng-group > h2[data-sh],body:not(#_) .topic > .topic-head > h2[data-sh]{font-size: 25px;}}
 /* sh:end */
-
-/* art encyclopedia: a card the filter leaves out is really gone (its display:grid was stronger than the hidden attribute; 24 Dec 2026) */
-.art-grid .k-card[hidden] { display: none !important; }
-/* editors' page: the cards of the team, as on the About page (they stood there without any style; 24 Dec 2026) */
-.pp-main .tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-.pp-main .tr-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; color: var(--text); text-decoration: none; text-align: start; font: inherit; transition: border-color .15s, transform .15s; }
-.pp-main a.tr-card:hover { border-color: var(--mint); transform: translateY(-2px); }
-.pp-main .tr-card b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: var(--mint); }
-.pp-main .tr-card span.d { display: block; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
 /* nav-v2:start */
 /* Navigation v2 (11 Dec 2026), Persian and English pages only: written by scripts/nav_v2.py */
 body[data-nav="2"] .hd2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
