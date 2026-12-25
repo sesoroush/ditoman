@@ -264,10 +264,8 @@ def section_menu():
 
 
 def hero():
+    """The title and tagline stand on the opening photos (iran_visual.hero); here only the introduction."""
     return f'''<section class="ng-hero">
-      <span class="ng-kicker" translate="no">{keep("IRAN NAVIGATOR")}</span>
-      <h1>{t(NAV["title"])}</h1>
-      <p class="ng-tagline">{t(NAV["tagline"])}</p>
       <p class="ng-sub">{t(NAV["subtitle"])}</p>
       <p class="ng-intro">{t(NAV["intro"])}</p>
     </section>'''
@@ -386,7 +384,9 @@ def bank_alt():
 
 
 def top():
-    return "\n    ".join((hero(), glance(), map_band(), pillars(), services_link(), compare(), updates(), search()))
+    import iran_visual as V
+    return "\n    ".join((hero(), glance(), V.rail("nature"), map_band(), V.rail("ancient"), pillars(), services_link(),
+                          V.rail("faith"), compare(), V.carpet(), updates(), search()))
 
 
 def services_link():
