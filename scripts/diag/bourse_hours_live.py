@@ -1,4 +1,4 @@
-"""CL-2026-12-25-01 on the published site: the exchange page's "market is open" badge at set times (read-only).
+"""CL-2026-12-25-07 on the published site: the exchange page's "market is open" badge at set times (read-only).
 The page and its scripts are the live ones; only the clock and the day written in the data file are set by the test."""
 import datetime as D, json, time, re
 from playwright.sync_api import sync_playwright
