@@ -110,7 +110,23 @@ def section(rows):
             f'</h2><dl class="k-faq-list" style="display:block;margin:0">{body}</dl></section>\n    ')
 
 
+def register():
+    """The two articles get their picture in data/editorial.json; both stay out of the lead, so the day's news keeps it."""
+    p = ROOT / "data" / "editorial.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    for s in ARTICLES:
+        d.setdefault(s, {"kind": "photo", "file": f"editorial/{s}/16x9",
+                         "sizes": {"400": [400, 225], "800": [800, 450], "1600": [1600, 900]},
+                         "og": f"editorial/{s}/og.jpg", "focus": "50% 50%", "pdf_focus": "50% 50%"})
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    p = ROOT / "data" / "front.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["not_lead"] += [f"{s}.html" for s in ARTICLES if f"{s}.html" not in d["not_lead"]]
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
+    register()
     kept = fresh = 0
     for slug in PAGES:
         c = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))

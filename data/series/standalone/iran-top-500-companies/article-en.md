@@ -608,6 +608,10 @@ The line-up changes a great deal from year to year. Of the 500 names for fiscal 
 
 208 names are listed as holdings, with their subsidiaries' sales included. Nouri Petrochemical and Bandar Imam Petrochemical, for example, are ranked separately from their parent, Persian Gulf Petrochemical Industries. Adding up all 500 therefore counts some sales twice, and the total should not be read as the size of the economy.
 
+### A bank’s figure is not like a factory’s
+
+Banks and insurers stand in the same table as refineries and factories, but their income is of a different kind. [EcoIran makes the same point about the top ten](https://ecoiran.com/%D8%A8%D8%AE%D8%B4-%DA%A9%D8%B3%D8%A8-%DA%A9%D8%A7%D8%B1-9/126801-%D9%86%D9%82%D8%B4%D9%87-%D9%82%D8%AF%D8%B1%D8%AA-%D8%A8%D9%86%DA%AF%D8%A7%D9%87-%D9%87%D8%A7-%D8%A8%D8%B1-%D8%A7%D8%B3%D8%A7%D8%B3-%D9%81%D8%B1%D9%88%D8%B4): comparing a bank’s figure directly with an industrial company’s can mislead.
+
 ### The rank comes from sales, not profit or value
 
 A company can have large sales and still lose money. For market value and share prices, see the [bourse hall](bourse.en.html).
