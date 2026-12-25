@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-25 · Lights On · Eleven industries, export capacity and jobs
+- گزارش دوزبانه `iran-eleven-industries-export-capacity`: ۱۱ صنعت با ظرفیت رشد، مقایسه با ترکیه، پاکستان و عربستان، ارزش هر کیلو صادرات، سرانه، نردبان پنج‌پله، شغل‌ها و نمایشگاه‌ها. دو نمودار دوزبانه، عکس Maasaak (ویکی‌مدیا کامنز، CC BY-SA 4.0)، PDF، کارت فهرست و واژه‌های پیوند داخلی در `data/links.json`. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-25 · Industry · Iran's eyewear industry
 - گزارش مرجع دوزبانه `iran-eyewear-lens-industry` (۱۴ بخش، پرسش‌های پرتکرار): تاریخ عینک در جهان و ایران، ماده و ساخت عدسی، آمار WITS واردات ۲۰۲۱ تا ۲۰۲۵ با محاسبه سرانه و میانگین، دوازده برند، عینک هوشمند ۲۰۲۶ و فرصت‌ها؛ با چهار پرونده شرکت تازه (عادل لنز، آذین دید فراز نوین، توس اپتیک، آیبک طب)، نمودار دوزبانه، پنج تصویر ویکی‌مدیا کامنز (مالکیت عمومی، CC BY 2.0، CC BY 4.0، CC BY-SA 4.0)، PDF و کارت فهرست. به دستور صریح مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows. Photo candidates removed from assets/brand-src and assets/fetch.txt.
