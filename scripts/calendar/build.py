@@ -1,5 +1,7 @@
-"""Ditoman daily market calendar: renders the post (1080x1350) and story (1080x1920)
-images from one day's data file and adds the day to calendar/index.json for the website.
+"""Ditoman market calendar: renders the post (1080x1350) and story (1080x1920)
+images from one edition's data file and adds it to calendar/index.json for the website.
+Since 26 Dec 2026 there is one edition a week, on Saturday, for that week (manager, 24 Dec 2026); it carries
+"weekly": true, and the page (calendar.html) shows only its events that are still ahead.
 
 Usage:  python3 scripts/calendar/build.py calendar/data/2026-10-28.json
 
@@ -11,9 +13,11 @@ Data file (all text plain, no HTML; Persian may contain Latin numbers like 3.75�
   "key":   {"kick_en": "FOMC RATE DECISION", "fa": "تصمیم نرخ بهرهٔ آمریکا",
             "story_fa": "تصمیم نرخ بهرهٔ فدرال رزرو",          # optional, shorter title for the story
             "body_fa": "...one or two sentences...", "story_note_fa": "...short...",
-            "tehran": "21:30", "lisbon": "18:00", "en": "US Fed (FOMC) rate decision", "expected": "Hold 3.75–4.00%"},
+            "tehran": "21:30", "lisbon": "18:00", "en": "US Fed (FOMC) rate decision", "expected": "Hold 3.75–4.00%",
+            "date": "2026-10-28"},                               # weekly edition: the day of the key event
   "today": [ {"fa": "...", "note_fa": "...", "tehran": "17:15", "lisbon": "13:45", "en": "...", "expected": "..."} ],   # 0-3 items
-  "week":  [ {"day_fa": "پنجشنبه", "date": "2026-10-29", "fa": "...", "note_fa": "...", "tehran": "16:00", "lisbon": "12:30", "en": "...", "expected": "..."} ],  # 0-4 items
+  "weekly": true,                        # the week's edition: "today" is [], every event is in "week" with its own date
+  "week":  [ {"day_fa": "پنجشنبه", "date": "2026-10-29", "fa": "...", "note_fa": "...", "tehran": "16:00", "lisbon": "12:30", "en": "...", "expected": "..."} ],  # 0-8 items, the most important first; the image shows the first 6 of a weekly edition (else 4), the page all of them
   "sources": ["https://..."]
 }
 The story shows the key event plus the first two "today" items (or the first week items if today has fewer).
@@ -36,7 +40,16 @@ def e(s): return html.escape(str(s or ""))
 def nums(s):
     """Escape and wrap Latin numbers/percentages so they read left-to-right inside Persian text."""
     return re.sub(r"~?[\d.]+(?:[–-][\d.]+)?%?", lambda m: '<span class="ltr">' + m.group(0) + "</span>", e(s))
+def shown(d):
+    """The week's events on the image: the first ones of the list (the most important), a weekly edition in order of day and hour."""
+    if not d.get("weekly"):
+        return d.get("week", [])[:4]
+    return sorted(d.get("week", [])[:6], key=lambda w: (w.get("date") or "", re.sub(r"[^\d:]", "", str(w.get("tehran") or ""))))
+def all_day(it):
+    return not re.search(r"\d", f'{it.get("tehran")}{it.get("lisbon")}')
 def chip(it, cls="chip"):
+    if all_day(it):
+        return f'<div class="{cls}"><span class="t">{e(it["tehran"])}</span></div>'
     return f'<div class="{cls}"><span class="t">Tehran {e(it["tehran"])}</span><span class="s">· Lisbon {e(it["lisbon"])}</span></div>'
 
 def page(css, body, title):
@@ -116,10 +129,10 @@ def build(d):
     h1 = f'{e(d["headline_fa"])} <span class="hl">{e(d["headline_hl"])}</span>'
 
     rows_today = "".join(f'<div class="row"><div class="what"><b>{e(t["fa"])}</b><span>{nums(t.get("note_fa"))}</span></div>{chip(t)}</div>' for t in d.get("today", [])[:3])
-    rows_week = "".join(f'<div class="row"><div class="what"><b><span class="day">{e(w.get("day_fa"))}</span>{e(w["fa"])}</b><span>{nums(w.get("note_fa"))}</span></div>{chip(w)}</div>' for w in d.get("week", [])[:4])
+    rows_week = "".join(f'<div class="row"><div class="what"><b><span class="day">{e(w.get("day_fa"))}</span>&zwnj;{e(w["fa"])}</b><span>{nums(w.get("note_fa"))}</span></div>{chip(w)}</div>' for w in shown(d))
     post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_FA).format(en="MARKET CALENDAR", fa="تقویم بازار") +
             f'<div class="head"><h1>{h1}</h1><div class="date"><span class="fa">{fa_date}</span><span class="en">{EN_WD[wd]}, {dd} {EN_M[m-1]} {y}</span></div></div>'
-            f'<div class="hero"><div class="stamp">مهم‌ترین خبر روز</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k["fa"])}</h2><p>{nums(k.get("body_fa"))}</p></div>'
+            f'<div class="hero"><div class="stamp">{"مهم‌ترین رویداد هفته" if d.get("weekly") else "مهم‌ترین خبر روز"}</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k["fa"])}</h2><p>{nums(k.get("body_fa"))}</p></div>'
             f'<div class="time"><div class="lab">به وقت تهران</div><div class="big">{e(k["tehran"])}</div><div class="sm">Lisbon {e(k["lisbon"])}</div></div></div>'
             + (f'<div class="sec"><h3><span class="fa">بقیهٔ امروز</span><span class="en">Also today</span></h3>{rows_today}</div>' if rows_today else "")
             + (f'<div class="sec"><h3><span class="fa">{e(d.get("week_label_fa","بقیهٔ هفته"))}</span><span class="en">{e(d.get("week_label_en","This week"))}</span></h3>{rows_week}</div>' if rows_week else "")
@@ -131,10 +144,10 @@ def build(d):
         picks.append(t)
     items = "".join(f'<div class="item{" top" if i == 0 else ""}"><div class="n">{i+1}</div><div class="body"><b>{e(p["fa"])}</b><p>{nums(p.get("note_fa"))}</p>{chip(p)}</div></div>' for i, p in enumerate(picks))
     ahead = not d.get("today") and d.get("week_label_fa")
-    s_en, s_fa = ("NEXT WEEK", "هفتهٔ آینده") if ahead else ("TODAY", "امروز")
+    s_en, s_fa = ("THIS WEEK", "این هفته") if d.get("weekly") else ("NEXT WEEK", "هفتهٔ آینده") if ahead else ("TODAY", "امروز")
     story = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_FA).format(en=s_en, fa=s_fa) +
              f'<div class="head"><div class="date">{fa_date}<span class="en">{dd} {EN_M[m-1]} {y}</span></div><h1>{str(len(picks)).translate(FA_DIG)} خبر مهمِ <span class="hl">{s_fa}</span></h1></div>'
-             f'<div class="items">{items}</div><div class="note">آمار قیمت‌ها: <span class="hl">امروز ساعت ۱۸:۰۰ تهران</span></div>' + FOOT + "</div>")
+             f'<div class="items">{items}</div><div class="note">' + ('قیمت‌ها، <span class="hl">هر روز ظهر و شب</span>' if d.get("weekly") else 'آمار قیمت‌ها: <span class="hl">امروز ساعت ۱۸:۰۰ تهران</span>') + '</div>' + FOOT + "</div>")
     return fa_date, page(POST_CSS, post, "post"), page(STORY_CSS, story, "story")
 
 EN_WD_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -159,7 +172,7 @@ def build_en(d):
     wd = datetime.date(y, m, dd).weekday()
     k = d["key"]
     ahead = not d.get("today") and d.get("week_label_fa")
-    head = "The week ahead" if ahead else "Today's key event"
+    head = "The week in markets" if d.get("weekly") else "The week ahead" if ahead else "Today's key event"
     fa_re = re.compile(r"[\u0600-\u06FF]")
     def tt(it):  # Tehran time, or the English word when the data has a Persian one ("all day", "morning")
         t = it.get("tehran") or ""
@@ -167,8 +180,9 @@ def build_en(d):
     def exp(it):
         return f'Expected: {e(it["expected"])}' if it.get("expected") else ""
     def row(it, day=""):
+        when = "All day" if all_day(it) else f'Tehran {e(tt(it))}</span><span class="s">· Lisbon {e(it["lisbon"])}'
         return (f'<div class="row"><div class="what"><b>{day}{e(it.get("en") or "")}</b><span>{exp(it)}</span></div>'
-                f'<div class="chip"><span class="t">Tehran {e(tt(it))}</span><span class="s">· Lisbon {e(it["lisbon"])}</span></div></div>')
+                f'<div class="chip"><span class="t">{when}</span></div></div>')
     def wday(w):
         try:
             wy, wm, wdd = map(int, w["date"].split("-"))
@@ -176,7 +190,7 @@ def build_en(d):
         except Exception:
             return ""
     rows_today = "".join(row(t) for t in d.get("today", [])[:3] if t.get("en"))
-    rows_week = "".join(row(w, wday(w)) for w in d.get("week", [])[:4] if w.get("en"))
+    rows_week = "".join(row(w, wday(w)) for w in shown(d) if w.get("en"))
     post = ('<div class="page">' + MAST.replace("LOGOSRC",LOGO_EN).format(en="MARKET CALENDAR", fa="").replace('<span class="dot"></span><span style="font-family:Vaz;letter-spacing:0;color:var(--teal)"></span>', "") +
             f'<div class="head"><h1>{head}</h1><div class="date"><span class="en">{EN_WD_LONG[wd]}, {dd} {EN_M_LONG[m-1]} {y}</span></div></div>'
             f'<div class="hero"><div class="stamp">KEY EVENT</div><div class="txt"><div class="kick">{e(k.get("kick_en"))}</div><h2>{e(k.get("en") or k.get("kick_en"))}</h2>'
@@ -254,7 +268,8 @@ def main(path):
         "headline_fa": f'{d["headline_fa"]} {d["headline_hl"]}'.strip(),
         "post": f"calendar/{date}-post.png", "story": f"calendar/{date}-story.png",
         "post_en": (f"calendar/{date}-post-en.webp" if (out / f"{date}-post-en.webp").exists() else f"calendar/{date}-post-en.png"),
-        "today": [{"key": True, "fa": k["fa"], "en": k.get("en", ""), "tehran": k["tehran"], "lisbon": k["lisbon"],
+        **({"weekly": True} if d.get("weekly") else {}),
+        "today": [{"key": True, **({"date": k["date"]} if k.get("date") else {}), "fa": k["fa"], "en": k.get("en", ""), "tehran": k["tehran"], "lisbon": k["lisbon"],
                    "note_fa": k.get("body_fa", ""), "expected": k.get("expected", "")}] + d.get("today", []),
         "week": d.get("week", []), "sources": d.get("sources", []),
     })

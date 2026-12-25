@@ -1,5 +1,5 @@
 /* Ditoman price strip: one line of prices under the site header, on every page.
-   Swipe it sideways; any price opens the prices page.
+   Swipe it sideways; a price opens its own page (usd-price.html, ...), the first and last items open the prices page.
 
    First it shows the site's own market file (market/latest.json, refreshed by the market workflow),
    so it works everywhere the site works. Then it asks Nobitex and CoinGecko for live tether and
@@ -28,12 +28,18 @@
   var both = function (fa, e) { return '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
   var data = {}, live = false, stamp = "";
 
+  // each price has its own page, in Persian and English; the other editions open the prices page (24 Dec 2026)
+  var PAGES = { usdt: "usdt-price", usd: "usd-price", cny: "cny-price", gold18: "gold-18k-price", coin: "emami-coin-price",
+    btc: "bitcoin-price", xau: "gold-ounce-price", brent: "brent-oil-price", eur: "eur-price" };
+  var own = !document.documentElement.hasAttribute("data-site-lang");
+
   function item(key, fa, e, value, unitFa, unitEn, chg) {
     var c = "";
     if (chg != null && !isNaN(chg) && Math.abs(chg) >= 0.005) {
       c = '<i class="' + (chg >= 0 ? "up" : "dn") + '">' + (chg >= 0 ? "▲" : "▼") + " " + Math.abs(chg).toFixed(2) + "%</i>";
     }
-    return '<a class="tk-item" data-k="' + key + '" href="' + pricesUrl + '"><span class="tk-l">' + both(fa, e) + "</span><b>" + value +
+    var url = own && PAGES[key] ? PAGES[key] + (en ? ".en.html" : ".html") : pricesUrl;
+    return '<a class="tk-item" data-k="' + key + '" href="' + url + '"><span class="tk-l">' + both(fa, e) + "</span><b>" + value +
       "</b><small>" + both(unitFa, unitEn) + "</small>" + c + "</a>";
   }
 
@@ -65,9 +71,23 @@
     track.scrollLeft = keep;
   }
 
+  // Tehran time (the eight other editions keep the reader's own time); Persian pages add the Solar Hijri day: «۱ دی ۱۴۰۵، ۲۱:۳۴» (23 Dec 2026)
   function hhmm(dt) {
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return p(dt.getHours()) + ":" + p(dt.getMinutes());
+    if (isNaN(dt)) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; }, th = new Date(dt.getTime() + 12600000);   // Iran keeps UTC+3:30 all year
+    if (document.documentElement.hasAttribute("data-site-lang")) return p(dt.getHours()) + ":" + p(dt.getMinutes());
+    var hm = p(th.getUTCHours()) + ":" + p(th.getUTCMinutes()), lang = document.documentElement.lang || "fa";
+    if (en || lang.slice(0, 2) === "en") return hm + " Tehran";
+    if (lang.slice(0, 2) !== "fa") return hm;
+    var fa = function (x) { return String(x).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }, day = "";
+    try {
+      var o = {};
+      new Intl.DateTimeFormat("en-US-u-ca-persian", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(th).forEach(function (x) { o[x.type] = x.value; });
+      var m = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"][o.month - 1];
+      if (m && +o.day && +o.year) day = fa(+o.day) + " " + m + " " + fa(+o.year) + "، ";
+    } catch (e) {}
+    return '<bdi dir="rtl">' + day + fa(hm) + "</bdi>";   // the strip runs left to right
   }
 
   fetch("market/latest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {

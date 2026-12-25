@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import fa_only  # noqa: E402  (the English half of a Persian page)
+import seo_titles  # noqa: E402  (a page's own title, not its search title)
 SKIP = {"404.html"}
 TEXT_LIMIT = 2400  # characters of body text kept per page
 FA = re.compile(r"[؀-ۿ]")
@@ -155,7 +156,7 @@ def news_pages():
         name = path.name
         if name in SKIP or name.count(".") > 1 or re.fullmatch(r"book(?:s|-.*)\.html", name):
             continue   # book summaries are not news, even those with a card on the classic homepage
-        src = fa_only.restore(path.read_text(encoding="utf-8"))
+        src = seo_titles.plain(fa_only.restore(path.read_text(encoding="utf-8")))
         if 'name="robots" content="noindex' in src:
             continue
         if classify(name, src, stories, iran_pages)[2] in ("story", "report"):
@@ -182,7 +183,7 @@ def build_local_indexes(entries):
             path = ROOT / (filename[:-5] + "." + lang + ".html")
             if not path.is_file():
                 continue
-            src = fa_only.restore(path.read_text(encoding="utf-8"))
+            src = seo_titles.plain(fa_only.restore(path.read_text(encoding="utf-8")))
             if "noindex" in meta(src, "robots").lower():
                 continue
             title = re.search(r"<title>(.*?)</title>", src, re.S)
@@ -246,7 +247,6 @@ def update_report_archive(entries):
         tools = [
             ("press", "خلاصه اخبار ایران", "Iran press review"),
             ("world", "خلاصه اخبار جهان", "World news digest"),
-            ("shorts", "خبرهای کوتاه روز", "News in brief"),
             ("prices", "قیمت‌ها و گزارش بازار", "Prices and market reports"),
             ("learn", "آموزش", "Lessons"),
             ("books", "کتابخانه", "Library"),
@@ -358,7 +358,7 @@ def main():
         name = path.name
         if name in SKIP or name.endswith((".en.html", ".ar.html", ".zh.html", ".tr.html", ".ru.html", ".pt.html", ".es.html", ".fr.html", ".de.html")):
             continue
-        src = fa_only.restore(path.read_text(encoding="utf-8"))
+        src = seo_titles.plain(fa_only.restore(path.read_text(encoding="utf-8")))
         if 'name="robots" content="noindex' in src:
             continue
         parser = Text()
@@ -386,7 +386,7 @@ def main():
         twin = ROOT / (name[:-5] + ".en.html")
         if FA.search(en_title) and twin.exists():
             # Persian-only <title> (2 Dec 2026): the English title comes from the English twin
-            tt = re.search(r"<title>(.*?)</title>", twin.read_text(encoding="utf-8"), re.S)
+            tt = re.search(r"<title>(.*?)</title>", seo_titles.plain(twin.read_text(encoding="utf-8")), re.S)
             if tt:
                 parts = [x.strip() for x in clean(tt.group(1)).split("|") if x.strip() and x.strip().lower() not in brand]
                 if parts and not FA.search(parts[0]):

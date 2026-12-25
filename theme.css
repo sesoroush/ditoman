@@ -1151,7 +1151,17 @@ html[data-lang="fa"] .tk-item b, html[data-lang="fa"] .tk-item i, html[data-lang
     width: min(300px, 26vw); margin-block: auto; aspect-ratio: 1 / 1; height: auto; max-height: 100%;
     background: url("img/neon-logo.webp") center / contain no-repeat; opacity: .95; pointer-events: none;
   }
+  /* The emblem is out of the flow, so this block keeps its place free: the emblem as skin.css draws it (240px, 22vw on
+     small laptops), its ring, the scrollbar and some air. Nothing here can run under it at any width or font size (24 Dec 2026) */
+  .page-hero .wrap { padding-inline-end: calc(min(240px, 22vw) + 44px); }
+  #price-summary small a { display: inline-block; }   /* prices.html: the source name goes to the next line whole */
 }
+/* prices pages: a chart keeps its drawn width, so without this the page stayed as wide as the old screen after a phone was
+   turned upright or a window was made narrower (24 Dec 2026) */
+.ph-grid > * { min-width: 0; }
+/* photo-credits.html: its list shares a class name with the cards of "Latest" (.pc) and had taken their 92px second column,
+   frame and fill. The list is one column of rows again, as it was approved on 2 Dec 2026 (24 Dec 2026) */
+section.pc { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; border-radius: 0; background: none; }
 
 /* ===== Hybrid editorial pass (21 Nov 2026): shorter intro, stronger lead story, editorial first row, learning band ===== */
 /* 1. Intro: one title, one sentence, the three pillars as small links */
@@ -1444,6 +1454,15 @@ body:not(#_) .fp-chg.fl { color: #5C5248; }
 @media (max-width: 520px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 176px !important; max-width: 176px !important; } }
 @media (max-width: 400px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 150px !important; max-width: 150px !important; } }
 @media (max-width: 360px) { body[data-nav="2"]:not(#_):not(#_) header.hd2 .hd2-bar .brand img.brand-wm-en { width: 118px !important; max-width: 118px !important; } }
+
+/* art encyclopedia: a card the filter leaves out is really gone (its display:grid was stronger than the hidden attribute; 24 Dec 2026) */
+.art-grid .k-card[hidden] { display: none !important; }
+/* editors' page: the cards of the team, as on the About page (they stood there without any style; 24 Dec 2026) */
+.pp-main .tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.pp-main .tr-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; color: var(--text); text-decoration: none; text-align: start; font: inherit; transition: border-color .15s, transform .15s; }
+.pp-main a.tr-card:hover { border-color: var(--mint); transform: translateY(-2px); }
+.pp-main .tr-card b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: var(--mint); }
+.pp-main .tr-card span.d { display: block; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
 
 /* skin:start (written by scripts/build_chrome.py, do not edit here) */
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }

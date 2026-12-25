@@ -29,7 +29,7 @@ Most of the goods we use travelled by ship somewhere along their route. Without 
 
 **Lesson note:** When a good becomes expensive or scarce, think about its sea route too.
 
-~ In Ditoman: [Book summary: How the World Ran Out of Everything](book-how-the-world-ran-out-of-everything.html)
+~ In Ditoman: [Book summary: The Box](book-the-box.html)
 
 ### Lesson 2. Secrecy has a cost
 

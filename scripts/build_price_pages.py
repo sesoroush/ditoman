@@ -5,9 +5,15 @@
 
 People search for one price at a time ("قیمت دلار", "قیمت سکه امامی", "قیمت طلای ۱۸ عیار"), so each asset
 gets its own page with the latest daily price, its change over a day, a week, a month and a year, a one-year
-chart, the last 30 trading days and one row per Iranian year since the series starts. Everything is read from
-market/series/<key>.json (daily closes, TGJU and Yahoo Finance, written by scripts/history.py) and drawn as plain
+chart, the last 30 trading days, the average of each recent month and one row per Iranian year since the series
+starts. Daily closes are read from market/series/<key>.json (TGJU, written by scripts/history.py) and drawn as plain
 HTML and SVG: search engines read the numbers without running any script.
+
+Today's rate (24 Dec 2026): TGJU adds a day to its table only after that day's market has closed, so a page made from
+the closes alone always showed the day before as "today". The latest quote in market/latest.json (scripts/fetch_prices.py,
+"quotes") is now the last row until the close arrives, with its own time written beside it. On a day without a market the
+quote still carries the last trading day, and the page shows that day's close. A small script in the page takes a newer
+quote from the same file, which the price strip refreshes through the day.
 
 First run: writes <slug>.html as a full page (header and footer of contact.html; build_chrome.py, build_en_pages.py
 and build_seo.py then give it the site header, its English twin and its metadata).
@@ -32,6 +38,7 @@ TEMPLATE = ROOT / "contact.html"
 
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 J_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
+J_MONTHS_EN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"]
 EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # slug, series key, unit ("toman" or "usd"), decimals, Persian name, English name, group, a short note (fa, en)
@@ -85,10 +92,38 @@ ASSETS = [
      "نفت برنت معیار جهانی قیمت نفت خام است. درآمد نفتی ایران، بودجه‌ی دولت و بازار ارز همه به آن حساس‌اند.",
      "Brent is the world benchmark for crude oil. Iran's oil income, the state budget and the currency market are all sensitive to it."),
 ]
+# one unit of each asset, as a sentence says it
+EACH = {
+    "usd_free": ("هر دلار آمریکا در بازار آزاد", "one US dollar on the open market"),
+    "eur": ("هر یورو در بازار آزاد", "one euro on the open market"),
+    "gbp": ("هر پوند انگلیس در بازار آزاد", "one British pound on the open market"),
+    "aed": ("هر درهم امارات در بازار آزاد", "one UAE dirham on the open market"),
+    "try": ("هر لیر ترکیه در بازار آزاد", "one Turkish lira on the open market"),
+    "cny": ("هر یوان چین در بازار آزاد", "one Chinese yuan on the open market"),
+    "usd_nima": ("هر دلار در سامانه‌ی نیما", "one US dollar in the NIMA system"),
+    "usdt": ("هر تتر", "one tether (USDT)"),
+    "btc": ("هر بیت‌کوین", "one bitcoin"),
+    "gold18_gram": ("هر گرم طلای ۱۸ عیار", "one gram of 18-karat gold"),
+    "coin_emami": ("هر سکه امامی", "one Emami gold coin"),
+    "coin_half": ("هر نیم سکه", "one half gold coin"),
+    "coin_quarter": ("هر ربع سکه", "one quarter gold coin"),
+    "gold_oz": ("هر اونس طلا", "one troy ounce of gold"),
+    "silver_oz": ("هر اونس نقره", "one troy ounce of silver"),
+    "brent": ("هر بشکه نفت برنت", "one barrel of Brent crude"),
+}
 GROUPS = {"fx": ("ارز", "Currencies"), "gold": ("طلا و سکه", "Gold and coins"), "crypto": ("رمزارز", "Crypto"),
           "world": ("بازار جهانی", "World markets")}
-SOURCE = {"toman": ("TGJU (tgju.org)، قیمت پایانی روز", "TGJU (tgju.org), daily close"),
-          "usd": ("Yahoo Finance، قیمت پایانی روز", "Yahoo Finance, daily close")}
+SOURCE = ("TGJU (tgju.org)", "TGJU (tgju.org)")   # every series, the dollar-priced ones too: see "source" in market/series/*.json
+LATEST = ROOT / "market" / "latest.json"
+TEHRAN = datetime.timezone(datetime.timedelta(hours=3, minutes=30))   # Iran keeps UTC+3:30 all year
+# the same quotes under their older names, for a market/latest.json written before "quotes" was added
+IRAN = {"usd_free": "usd", "eur": "eur", "aed": "aed", "cny": "cny", "gold18_gram": "gold18_gram", "coin_emami": "coin_emami"}
+MAX_STEP = 0.25   # a quote this far from the last close is taken for a mistake in the source, not for a price
+# World prices have a second source in the same file (the price strip's). TGJU sometimes keeps yesterday's number under
+# today's time (Brent, 24 Dec 2026: 90.75 against 88.11): apart by more than this, the page keeps the last close.
+WORLD = {"btc": "btc", "gold_oz": "gold", "silver_oz": "silver", "brent": "brent"}
+MAX_APART = 0.02
+WEEKDAY = ["دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه"]
 
 
 # ---------- dates and numbers ----------
@@ -147,6 +182,20 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def clock(at, lang="fa"):
+    return f"ساعت {fa(at.strftime('%H:%M'))}" if lang == "fa" else at.strftime("%H:%M")
+
+
+def moved(v, lang="fa"):
+    """A change in words, for a sentence: «۸٫۴٪ گران‌تر», "8.4% higher"."""
+    if round(v, 1) == 0:
+        return "تقریباً بی‌تغییر" if lang == "fa" else "about the same"
+    size = f"{abs(v):,.1f}"
+    if lang == "fa":
+        return fa(size.replace(",", "٬").replace(".", "٫")) + "٪ " + ("گران‌تر" if v > 0 else "ارزان‌تر")
+    return f"{size}% {'higher' if v > 0 else 'lower'}"
+
+
 # ---------- data ----------
 def load(key):
     f = SERIES / f"{key}.json"
@@ -161,6 +210,41 @@ def load(key):
             continue
     rows.sort()
     return rows
+
+
+def quote(key, latest):
+    """(Tehran time, value) of the latest quote of a series, or None."""
+    q = (latest.get("quotes") or {}).get(key)
+    if not q:
+        q = (latest.get("iran") or {}).get(IRAN.get(key, "")) or {}
+        q = {"value": q.get("value_toman"), "quoted_at": q.get("quoted_at")}
+    try:
+        value, at = float(q["value"]), datetime.datetime.fromisoformat(q["quoted_at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not at.tzinfo or value <= 0:
+        return None
+    other = ((latest.get("global") or {}).get(WORLD.get(key, "")) or {}).get("value")
+    if other and abs(value / other - 1) > MAX_APART:
+        print(f"::notice title=Price page::{key}: quote {value} left out, the price strip has {other}")
+        return None
+    return at.astimezone(TEHRAN), value
+
+
+def with_quote(rows, q, today):
+    """(rows, time): the closes plus the latest quote as the last row, when it is of a later day than the last close.
+    The time is None when the last row is a daily close; TGJU stamps a day that is over with 00:00:00."""
+    if not rows or not q or not rows[-1][0] < q[0].date() <= today:
+        return rows, None
+    at, value = q
+    if abs(value / rows[-1][1] - 1) > MAX_STEP:
+        print(f"::warning title=Price page::quote {value} of {at:%Y-%m-%d %H:%M} left out: too far from the last close {rows[-1][1]}")
+        return rows, None
+    return rows + [(at.date(), value)], (at if at.time() != datetime.time(0) else None)
+
+
+def current(key, latest, today):
+    return with_quote(load(key), quote(key, latest), today)
 
 
 def at_or_before(rows, day):
@@ -184,6 +268,14 @@ def by_jyear(rows):
     for d, v in rows:
         years.setdefault(jal(d)[0], []).append((d, v))
     return years
+
+
+def by_jmonth(rows):
+    """[((year, month), closes)] of the Iranian months, oldest first."""
+    months = {}
+    for d, v in rows:
+        months.setdefault(jal(d)[:2], []).append((d, v))
+    return sorted(months.items())
 
 
 # ---------- drawing ----------
@@ -223,8 +315,10 @@ def BYLINE(name):
         return ""
 
 
-def region(a, rows, all_assets, en=False):
+def region(a, rows, at, usdt, all_assets, en=False):
+    """rows: the closes, and the latest quote as the last row when `at`, its time, is given (see with_quote)."""
     slug, key, unit, dec, name_fa, name_en, group, note_fa, note_en = a
+    closes = rows[:-1] if at else rows
     last_d, last_v = rows[-1]
     prev = rows[-2] if len(rows) > 1 else None
     d1 = (last_v / prev[1] - 1) * 100 if prev else None
@@ -234,7 +328,6 @@ def region(a, rows, all_assets, en=False):
 
     extra = ""
     if key == "btc":
-        usdt = load("usdt")
         tp = at_or_before(usdt, last_d)
         if tp and (last_d - tp[0]).days <= 4:
             extra = (f'<p class="pp-alt">{t("معادل تومانی (با نرخ تتر همان روز): ", "In tomans (at that day&#39;s tether rate): ")}'
@@ -266,12 +359,13 @@ def region(a, rows, all_assets, en=False):
     for i in range(len(last30) - 1, 0, -1):
         d, v = last30[i]
         c = (v / last30[i - 1][1] - 1) * 100
-        trs.append(f'<tr><td>{t(jdate(d), jdate(d, "en"))}</td><td>{t(num(v, dec), num(v, dec, "en"))}</td>'
+        sofar = at and i == len(last30) - 1   # today's row, before the close: until when
+        trs.append(f'<tr><td>{t(jdate(d) + (f" (تا {clock(at)})" if sofar else ""), jdate(d, "en") + (f" (until {clock(at, "en")})" if sofar else ""))}</td><td>{t(num(v, dec), num(v, dec, "en"))}</td>'
                    f'<td class="{cls(c)}">{t(pct(c), pct(c, "en"))}</td></tr>')
 
     # one row per Iranian year, newest first
     yrs = []
-    for y, rs in sorted(by_jyear(rows).items(), reverse=True):
+    for y, rs in sorted(by_jyear(closes).items(), reverse=True):
         o, c = rs[0][1], rs[-1][1]
         h, l = max(v for _, v in rs), min(v for _, v in rs)
         ch = (c / o - 1) * 100
@@ -281,28 +375,57 @@ def region(a, rows, all_assets, en=False):
                    f'<td>{t(num(h, dec), num(h, dec, "en"))}</td><td class="{cls(ch)}">{t(pct(ch), pct(ch, "en"))}</td></tr>')
     first_d = rows[0][0]
 
+    # the average of the closes in each of the last 13 Iranian months, newest first
+    months, mts = by_jmonth(closes), []
+    for i in range(len(months) - 1, max(len(months) - 14, 0), -1):
+        (my, mm), rs = months[i]
+        avg = lambda x: sum(v for _, v in x) / len(x)
+        m, h, l = avg(rs), max(v for _, v in rs), min(v for _, v in rs)
+        ch = (m / avg(months[i - 1][1]) - 1) * 100
+        now_ = (my, mm) == jal(last_d)[:2]
+        lab_fa = f"{J_MONTHS[mm - 1]} {fa(my)}" + (" (تا امروز)" if now_ else "")
+        lab_en = f"{J_MONTHS_EN[mm - 1]} {my} (" + ("to date" if now_ else f"{jdate(rs[0][0], 'en')} to {jdate(rs[-1][0], 'en')}") + ")"
+        mts.append(f'<tr><th scope="row">{t(lab_fa, lab_en)}</th><td>{t(num(m, dec), num(m, dec, "en"))}</td>'
+                   f'<td>{t(num(l, dec), num(l, dec, "en"))}</td><td>{t(num(h, dec), num(h, dec, "en"))}</td>'
+                   f'<td class="{cls(ch)}">{t(pct(ch), pct(ch, "en"))}</td></tr>')
+
+    # the price in one sentence, with its own time: it stays true after the numbers above it are refreshed
+    each_fa, each_en = EACH[key]
+    day_fa = f"{WEEKDAY[last_d.weekday()]} {jdate(last_d)}"
+    day_en = f"{last_d.strftime('%A')} {jdate(last_d, 'en')}"
+    say_fa = (f"{day_fa}، {clock(at)} به وقت تهران، " if at else f"در پایان روز {day_fa}، ") + f"{each_fa} {num(last_v, dec)} {u_fa} بود"
+    say_en = (f"On {day_en} at {clock(at, 'en')} Tehran time, " if at else f"At the close of {day_en}, ") + f"{each_en} was {num(last_v, dec, 'en')} {u_en}"
+    if prev:
+        gap = round(last_v - prev[1], dec)
+        say_fa += (f"؛ {num(abs(gap), dec)} {u_fa} {'بیشتر' if gap > 0 else 'کمتر'} از قیمت پایانی {jdate(prev[0])}" if gap
+                   else f"؛ برابر با قیمت پایانی {jdate(prev[0])}")
+        say_en += (f", {num(abs(gap), dec, 'en')} {u_en} {'more' if gap > 0 else 'less'} than the close of {jdate(prev[0], 'en')}" if gap
+                   else f", the same as the close of {jdate(prev[0], 'en')}")
+    say_fa, say_en = say_fa + ".", say_en + "."
+    m1, y1 = change(rows, 30), change(rows, 365)
+    more_fa = f" این قیمت نسبت به یک ماه پیش {moved(m1)} و نسبت به یک سال پیش {moved(y1)} است." if m1 is not None and y1 is not None else ""
+    more_en = f" That is {moved(m1, 'en')} than a month ago and {moved(y1, 'en')} than a year ago.".replace("about the same than", "about the same as") if more_fa else ""
+
     # related pages: same group first
     rel = [x for x in all_assets if x[0] != slug and x[6] == group] + [x for x in all_assets if x[0] != slug and x[6] != group]
     rel_html = "".join(f'<a class="pp-rel" href="{link(x[0] + ".html")}">{t("قیمت " + x[4], x[5])}</a>' for x in rel[:10])
 
     # questions people ask, answered from the same numbers
     q1_fa = f"قیمت {name_fa} امروز چقدر است؟"
-    a1_fa = (f"در آخرین قیمت ثبت‌شده ({jdate(last_d)}) هر واحد {name_fa} {num(last_v, dec)} {u_fa} بود"
-             + (f" که نسبت به روز معاملاتی قبل {re.sub(r'<[^>]+>', '', pct(d1))} تغییر داشت." if d1 is not None else "."))
+    a1_fa = say_fa
     q2_fa = f"بیشترین و کمترین قیمت {name_fa} در یک سال گذشته چقدر بوده است؟"
     a2_fa = (f"در ۳۶۵ روز گذشته بیشترین قیمت {num(hi52[1], dec)} {u_fa} ({jdate(hi52[0])}) و "
              f"کمترین {num(lo52[1], dec)} {u_fa} ({jdate(lo52[0])}) بوده است.")
     q3_fa = f"داده‌ی قیمت {name_fa} در دیتومان از کجا می‌آید؟"
-    a3_fa = (f"از {SOURCE[unit][0]}، که دیتومان دو بار در روز می‌خواند و از {jdate(first_d)} به این سو بایگانی کرده است. "
+    a3_fa = (f"از {SOURCE[0]}، که دیتومان دو بار در روز می‌خواند و از {jdate(first_d)} به این سو بایگانی کرده است. "
              "این صفحه فقط برای آگاهی است و توصیه‌ی خرید یا فروش نیست.")
     q1_en = f"What is the {name_en} price today?"
-    a1_en = (f"At the latest recorded price ({jdate(last_d, 'en')}) one unit of {name_en} was {num(last_v, dec, 'en')} {u_en}"
-             + (f", a change of {pct(d1, 'en')} on the previous trading day." if d1 is not None else "."))
+    a1_en = say_en
     q2_en = f"What were the highest and lowest {name_en} prices in the past year?"
     a2_en = (f"Over the past 365 days the highest price was {num(hi52[1], dec, 'en')} {u_en} ({jdate(hi52[0], 'en')}) and the lowest "
              f"{num(lo52[1], dec, 'en')} {u_en} ({jdate(lo52[0], 'en')}).")
     q3_en = f"Where does Ditoman's {name_en} price data come from?"
-    a3_en = (f"From {SOURCE[unit][1]}, read twice a day and archived since {jdate(first_d, 'en')}. "
+    a3_en = (f"From {SOURCE[1]}, read twice a day and archived since {jdate(first_d, 'en')}. "
              "This page is for information only and is not advice to buy or sell.")
     qa = [(q1_fa, a1_fa, q1_en, a1_en), (q2_fa, a2_fa, q2_en, a2_en), (q3_fa, a3_fa, q3_en, a3_en)]
     faq_html = "".join(f'<details class="pp-q"><summary>{t(qf, qe)}</summary><p>{t(af, ae)}</p></details>' for qf, af, qe, ae in qa)
@@ -312,25 +435,38 @@ def region(a, rows, all_assets, en=False):
                              for qf, af, qe, ae in qa]}
     ld = json.dumps(faq_ld, ensure_ascii=False).replace("</", "<\\/")
 
-    src_fa, src_en = SOURCE[unit]
+    src_fa, src_en = SOURCE
+    if at:
+        when_ = (f'{t("آخرین نرخ: ", "Latest rate: ")}<time datetime="{at.isoformat()}">'
+                 f'{t(jdate(last_d) + "، " + clock(at) + " به وقت تهران", jdate(last_d, "en") + ", " + clock(at, "en") + " Tehran time")}</time><br />'
+                 f'{t(f"قیمت پایانی {jdate(prev[0])}: {num(prev[1], dec)} {u_fa}", f"Close of {jdate(prev[0], "en")}: {num(prev[1], dec, "en")} {u_en}")}')
+    else:
+        when_ = (f'{t("آخرین قیمت پایانی: ", "Latest daily close: ")}<time datetime="{last_d.isoformat()}">'
+                 f'{t(jdate(last_d), jdate(last_d, "en"))}</time>')
+    # a change that is 0.0% once rounded shows no badge (23 Dec 2026)
+    day_badge = "" if d1 is None or round(d1, 1) == 0 else (
+        f'<span class="pp-chg {cls(d1)}">{t(pct(d1), pct(d1, "en"))} <small>'
+        f'{t("نسبت به روز معاملاتی قبل", "on the previous trading day")}</small></span>')
     return f"""{START}
     <div class="k-bar">
       <span><a href="{link('index.html')}">{t("دیتومان", "Ditoman")}</a> <span aria-hidden="true">›</span> <a href="{link('prices.html')}">{t("قیمت‌های بازار", "Market prices")}</a> <span aria-hidden="true">›</span> {t(name_fa, name_en)}</span>
       <div class="k-toggle" role="group" aria-label="Language"><button type="button" lang="fa" data-set="fa">فارسی</button><button type="button" data-set="en">English</button></div>
     </div>
-    <section class="tr-hero pp-hero">
+    <section class="tr-hero pp-hero" data-key="{key}" data-dec="{dec}" data-val="{last_v:.10g}">
       <p class="tr-kicker">{t("قیمت روز · " + GROUPS[group][0], "Today's price · " + GROUPS[group][1])}</p>
       <h1>{t("قیمت " + name_fa + " امروز", name_en + " price today" + (" in Iran" if unit == "toman" else ""))}</h1>
       {BYLINE(slug + ".html")}
       <div class="pp-now">
         <b class="pp-val">{t(num(last_v, dec) + " <small>" + u_fa + "</small>", num(last_v, dec, "en") + " <small>" + u_en + "</small>")}</b>
-        <span class="pp-chg {cls(d1)}">{t(pct(d1), pct(d1, "en"))} <small>{t("نسبت به روز معاملاتی قبل", "on the previous trading day")}</small></span>
+        {day_badge}
       </div>
       {extra}
-      <p class="pp-when">{t("آخرین قیمت پایانی: ", "Latest daily close: ")}<time datetime="{last_d.isoformat()}">{t(jdate(last_d), jdate(last_d, "en"))}</time><br />{t("منبع: " + src_fa, "Source: " + src_en)}</p>
+      <p class="pp-when">{when_}<br />{t("منبع: " + src_fa, "Source: " + src_en)}</p>
     </section>
+    {NEWER}
     <section class="tr-sec">
       <h2>{t("تغییر قیمت " + name_fa, name_en + ": price change")}</h2>
+      <p>{t(say_fa + more_fa, say_en + more_en)}</p>
       <div class="pp-facts">{fact_html}</div>
       <p class="dim pp-range">{t(f"بیشترین قیمت ۳۶۵ روز گذشته: {num(hi52[1], dec)} {u_fa} ({jdate(hi52[0])})؛ کمترین: {num(lo52[1], dec)} {u_fa} ({jdate(lo52[0])}).", f"Past 365 days: high {num(hi52[1], dec, 'en')} {u_en} ({jdate(hi52[0], 'en')}), low {num(lo52[1], dec, 'en')} {u_en} ({jdate(lo52[0], 'en')}).")}</p>
     </section>
@@ -344,6 +480,12 @@ def region(a, rows, all_assets, en=False):
       <tbody>{"".join(trs)}</tbody></table></div>
     </section>
     <section class="tr-sec">
+      <h2>{t("میانگین قیمت " + name_fa + " در هر ماه", name_en + ": monthly averages")}</h2>
+      <p class="dim">{t("میانگین قیمت‌های پایانی هر ماه شمسی، کمترین و بیشترین قیمت پایانی آن ماه و تغییر میانگین نسبت به ماه قبل.", "The average of the daily closes in each Iranian month, the month's lowest and highest close, and the change of the average from the month before.")}</p>
+      <div class="pp-tw"><table class="pp-table"><thead><tr><th scope="col">{t("ماه", "Month")}</th><th scope="col">{t("میانگین (" + u_fa + ")", "Average (" + u_en + ")")}</th><th scope="col">{t("کمترین", "Low")}</th><th scope="col">{t("بیشترین", "High")}</th><th scope="col">{t("تغییر", "Change")}</th></tr></thead>
+      <tbody>{"".join(mts)}</tbody></table></div>
+    </section>
+    <section class="tr-sec">
       <h2>{t("قیمت " + name_fa + " در هر سال", name_en + " by Iranian year")}</h2>
       <p class="dim">{t("اولین و آخرین قیمت پایانی هر سال شمسی، کمترین و بیشترین قیمت آن سال و تغییر از اول تا آخر سال.", "First and last daily close of each Iranian (solar Hijri) year, the year's low and high, and the change from first to last.")}</p>
       <div class="pp-tw"><table class="pp-table"><thead><tr><th scope="col">{t("سال", "Year")}</th><th scope="col">{t("اول سال", "First")}</th><th scope="col">{t("آخر سال", "Last")}</th><th scope="col">{t("کمترین", "Low")}</th><th scope="col">{t("بیشترین", "High")}</th><th scope="col">{t("تغییر", "Change")}</th></tr></thead>
@@ -352,7 +494,7 @@ def region(a, rows, all_assets, en=False):
     <section class="tr-sec">
       <h2>{t(name_fa + " چیست؟", "About the " + name_en)}</h2>
       <p>{t(note_fa, note_en)}</p>
-      <p class="dim">{t("قیمت‌ها پایانی روز هستند و ممکن است با قیمت لحظه‌ای صرافی یا طلافروشی فرق داشته باشند. این صفحه توصیه‌ی سرمایه‌گذاری نیست.", "Prices are daily closes and can differ from the live price at an exchange shop or jeweller. This page is not investment advice.")}</p>
+      <p class="dim">{t("قیمت بالای صفحه آخرین نرخ ثبت‌شده است و عددهای جدول‌ها و نمودار قیمت پایانی هر روز. این قیمت‌ها ممکن است با قیمت لحظه‌ای صرافی یا طلافروشی فرق داشته باشند. این صفحه توصیه‌ی سرمایه‌گذاری نیست.", "The price at the top is the latest recorded rate; the tables and the chart show daily closes. Prices can differ from the live price at an exchange shop or jeweller. This page is not investment advice.")}</p>
     </section>
     <section class="tr-sec">
       <h2>{t("پرسش‌های رایج", "Common questions")}</h2>
@@ -434,6 +576,10 @@ TOGGLE = """<script>
   set(document.documentElement.getAttribute("data-lang-lock") === "en" || saved === "en" ? "en" : "fa");
 })();
 </script>"""
+
+
+# price-now.js: a newer quote from market/latest.json, which the price strip refreshes through the day
+NEWER = '<script src="price-now.js?v=20261224" defer></script>'
 
 
 def titles(a, first_year):
@@ -521,27 +667,35 @@ def update_meta(entries):
 
 def main():
     built, metas, created = [], {}, []
+    try:
+        latest = json.loads(LATEST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        latest = {}
+    today = datetime.datetime.now(TEHRAN).date()
+    usdt = current("usdt", latest, today)[0]
+    live = []
     for a in ASSETS:
         rows = load(a[1])
         if len(rows) < 40 or (datetime.date.today() - rows[-1][0]).days > 30:   # missing or stale series: no page
             continue
         built.append(a)
     for a in built:
-        rows = load(a[1])
+        rows, at = current(a[1], latest, today)
+        live += [a[1]] if at else []
         tf, df, te, de = titles(a, rows[0][0].year)
         name = a[0] + ".html"
         metas[name] = {"fa": {"title": tf, "desc": df}, "en": {"title": te, "desc": de}}
         fa_path, en_path = ROOT / name, ROOT / (a[0] + ".en.html")
         if not fa_path.exists():
-            fa_path.write_text(new_page(a, tf, df, region(a, rows, built)), encoding="utf-8")
+            fa_path.write_text(new_page(a, tf, df, region(a, rows, at, usdt, built)), encoding="utf-8")
             created.append(name)
         else:
-            put_region(fa_path, region(a, rows, built))
+            put_region(fa_path, region(a, rows, at, usdt, built))
         if en_path.exists():
-            put_region(en_path, region(a, rows, built, en=True))
+            put_region(en_path, region(a, rows, at, usdt, built, en=True))
     update_meta(metas)
     update_prices_hub(built)
-    print(f"{len(built)} price pages; new: {', '.join(created) or 'none'}")
+    print(f"{len(built)} price pages; new: {', '.join(created) or 'none'}; today's rate on {len(live)}: {', '.join(live) or 'none'}")
 
 
 if __name__ == "__main__":

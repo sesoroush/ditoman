@@ -179,7 +179,6 @@ UI = {
     "record": {"fa": "به زبان عدد", "en": "In numbers"},
     "timeline": {"fa": "مسیر", "en": "The path so far"},
     "exports": {"fa": "بازارهای صادراتی", "en": "Export markets"},
-    "open": {"fa": "هنوز تأیید نشده", "en": "Not yet confirmed"},
     "sources": {"fa": "منابع", "en": "Sources"},
     "checked": {"fa": "آخرین بررسی:", "en": "Last checked:"},
     "art": {"fa": "تصویرسازی", "en": "Illustration"},
@@ -338,8 +337,8 @@ def company_page(c):
     sources = "".join(
         f'<li id="src{s["id"]}"><span>[{s["id"]}]</span><a href="{e(s["url"])}" target="_blank" rel="noopener noreferrer">{(f'<span lang="fa">{e(s["title"])}</span><span lang="en">{e(s["title_en"])}</span>' if s.get("title_en") else e(s["title"]))}</a></li>'
         for s in c["sources"])
-    open_items = "".join(f'<li class="i-fa" lang="fa">{e(x)}</li>' for x in c["unconfirmed"]["fa"]) + \
-                 "".join(f'<li class="i-en" lang="en">{e(x)}</li>' for x in c["unconfirmed"]["en"])
+    # c["unconfirmed"] is the desk's own list of what is still to be checked; it is not printed (manager, 24 Dec 2026).
+    # A caveat about something that is on the page goes beside that fact, in its value or label.
     exports_html = ""
     if c.get("exports"):
         ex = c["exports"]
@@ -402,11 +401,6 @@ def company_page(c):
     {related_sec}
 
     {exports_html}
-
-    <section class="k-sec">
-      <h2>{t(UI["open"])}</h2>
-      <ul class="k-open">{open_items}</ul>
-    </section>
 
     <section class="k-sec">
       <h2>{t(UI["sources"])}</h2>

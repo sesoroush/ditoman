@@ -43,7 +43,6 @@ PAGES = {
         "items": [("#map", None, "نقشه", "Map"),
                   (("شش شاخه، از نزدیک|The six branches, up close", "the-six-branches-up-close"), None, "شش شاخه", "Branches"),
                   ("#entry", None, "ورود", "Entry"),
-                  ("#outline", None, "دوازده فصل", "Chapters"),
                   ("#sources", None, "منابع", "Sources")],
     },
     "iran-services.html": {

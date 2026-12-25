@@ -2,9 +2,8 @@ name: News feeds
 # Collects headlines from Iranian business outlets into data/news/inbox.json.
 # It publishes nothing: an editorial pass reads the inbox, checks the numbers
 # at the source and writes anything that goes out.
+# Hourly schedule removed with the short-news section (24 Dec 2026): nothing else read the inbox. Run by hand if needed.
 on:
-  schedule:
-    - cron: "23 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

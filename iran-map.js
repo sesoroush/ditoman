@@ -103,7 +103,7 @@
         t.style.cssText = "inset-inline-start:" + (r.x + gap / 2) + "px;top:" + (r.y + gap / 2) + "px;width:" + Math.max(r.w - gap, 1) + "px;height:" + Math.max(r.h - gap, 1) +
           "px;--k:" + (0.62 - Math.min(i, 12) * 0.035);
         t.setAttribute("aria-label", (document.documentElement.lang || "fa") === "fa" ? c.fa + " · " + c.en : c.en);
-        t.innerHTML = mid ? "<b>" + both({ fa: c.sym, en: c.short }) + "</b>" + (big ? '<span class="nm">' + both({ fa: c.fa, en: c.en }) + '</span><span class="vl">' + both(c.val || D.pending) + "</span>" : "") : "";
+        t.innerHTML = mid ? "<b>" + both({ fa: c.sym, en: c.short }) + "</b>" + (big ? '<span class="nm">' + both({ fa: c.fa, en: c.en }) + '</span>' + (c.val ? '<span class="vl">' + both(c.val) + "</span>" : "") : "") : "";
         t.addEventListener("click", function () { open(c); });
         box.appendChild(t);
         tiles.push({ el: t, c: c });
@@ -147,8 +147,8 @@
     var fam = c.fam ? D.items.filter(function (x) { return x.fam === c.fam && x !== c; }) : [];
     var sib = D.items.filter(function (x) { return x.sub === c.sub && x.b === c.b && x !== c && fam.indexOf(x) < 0; }).slice(0, 6);
     var rank = (c.approx ? "≈" : "") ;
-    var facts = c.facts.map(function (f) {
-      return '<div class="' + (f.v ? "" : "pending") + '"><dt>' + both(f.k) + "</dt><dd>" + both(f.v || D.pending) + "</dd></div>";
+    var facts = c.facts.filter(function (f) { return f.v; }).map(function (f) {   // only what we have
+      return "<div><dt>" + both(f.k) + "</dt><dd>" + both(f.v) + "</dd></div>";
     }).join("");
     sheet.style.setProperty("--c", c.color);
     sheet.innerHTML =
@@ -156,7 +156,7 @@
       '<p class="ir-sheet-k">' + both({ fa: "رتبه‌ی " + rank + fa(c.rank) + " · " + c.sym, en: "Rank " + rank + c.rank }) + "</p>" +
       "<h3>" + both({ fa: c.fa, en: c.en }) + "</h3>" +
       '<p class="ir-sheet-path">' + both(c.bname) + " › " + both(c.subname) + "</p>" +
-      '<p class="ir-sheet-v">' + both(c.val || D.pending) + "</p>" +
+      (c.val ? '<p class="ir-sheet-v">' + both(c.val) + "</p>" : "") +
       '<dl class="ir-sheet-facts">' + facts + "</dl>" +
       (fam.length ? '<p class="ir-sheet-h">' + both({ fa: "هم‌خانواده · " + c.famname.fa, en: "Same family · " + c.famname.en }) + '</p><div class="ir-sheet-rels">' + chipsFor(fam) + "</div>" : "") +
       (sib.length ? '<p class="ir-sheet-h">' + both({ fa: "هم‌رشته", en: "Same sub-branch" }) + '</p><div class="ir-sheet-rels">' + chipsFor(sib) + "</div>" : "") +

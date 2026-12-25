@@ -73,12 +73,40 @@ def zinc_te():
     mc = re.search(r'id="pch"[^>]*>\s*([-+]?[\d\.]+)%', h)
     return {"value": v, "chg": float(mc.group(1)) if mc else None, "source": "Trading Economics LME zinc"}
 
+# The price pages (scripts/build_price_pages.py): the latest TGJU quote of every series in market/series, in the
+# series' own unit and with TGJU's own time. A quote without a price or a time is left out, never guessed (24 Dec 2026).
+def series_quotes(cur):
+    from history import SERIES   # series key -> (TGJU code, description[, "usd"]); the rest are rial, kept in toman
+    out = {}
+    for key, spec in SERIES.items():
+        item = cur.get(spec[0])
+        stamp = str(item.get("ts") or "") if isinstance(item, dict) else ""
+        digits = re.sub(r"[^\d.]", "", str(item.get("p"))) if stamp else ""
+        if not digits or not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", stamp):
+            continue
+        value = float(digits) / (1 if len(spec) > 2 and spec[2] == "usd" else 10)
+        if value <= 0:
+            continue
+        row = {"value": round(value, 4 if value < 10 else 2),
+               "quoted_at": datetime.datetime.fromisoformat(stamp).replace(tzinfo=ZoneInfo("Asia/Tehran")).isoformat()}
+        try:
+            row["chg"] = float(item.get("dp")) * (-1 if item.get("dt") == "low" else 1)
+        except (TypeError, ValueError):
+            pass
+        out[key] = row
+    return out
+
 # Iran open-market rates from TGJU (values in rial)
 TGJU = {"usd": "price_dollar_rl", "eur": "price_eur", "aed": "price_aed", "cny": "price_cny", "gold18_gram": "geram18", "coin_emami": "sekee"}
 try:
     raw = get("https://call1.tgju.org/ajax.json")
     j = json.loads(raw)
     cur = j.get("current", {})
+    try:
+        result["quotes"] = series_quotes(cur)
+        print("price pages, quotes: " + "; ".join(f"{k} {q['value']:,} at {q['quoted_at'][:19]}" for k, q in result["quotes"].items()), file=sys.stderr)
+    except Exception as e:   # the price pages then show the last daily close, as before
+        result["errors"]["quotes"] = repr(e)[:300]
     try: result["global"]["zinc"] = zinc_tgju(cur)
     except Exception as e: result["errors"]["zinc_tgju"] = repr(e)[:600]
     try:

@@ -18,9 +18,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import media_site  # pictures served from the media site: repository paths in, media addresses out
 from image_quality import valid as valid_image
+from bourse_hall import g2j   # Gregorian -> Solar Hijri
 
 FA_DIG = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-FA_MONTH = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
+SOLAR_MONTH = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
 EN_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # one desk = one colour, the same six colours as the cover standard
@@ -33,7 +34,9 @@ DESKS = {
                "sub": {"fa": "دستاوردها و فرصت‌ها؛ کسانی که چراغ کار و تولید را روشن نگه داشته‌اند", "en": "Achievements and opportunities: the people who keep work and production going"}},
     "learn": {"fa": "آموزش", "en": "Learn", "color": "#0B8F88", "href": "learn.html"},
     "library": {"fa": "کتابخانه", "en": "Library", "color": "#0B8F88", "href": "books.html"},
-    "check": {"fa": "راستی‌آزمایی", "en": "News check", "color": "#F5A100", "href": "posts.html"},
+    "check": {"fa": "راستی‌آزمایی", "en": "News check", "color": "#F5A100", "href": "fact-check.html",
+              "sub": {"fa": "ادعاها و خبرهای پرتکرار را با منبع اصلی می‌سنجیم و می‌گوییم چه تأیید شد، چه رد شد و چه هنوز معلوم نیست.",
+                      "en": "We test widely shared claims and news against their original sources, and say what holds up, what does not and what is still unknown."}},
 }
 
 # Option B (appendix A of the master document): light reading surface, lapis for Iran Navigator,
@@ -77,7 +80,7 @@ MORE = [
                                         (None, "ورزش", "Sports", "health")]),
     (("داده و ابزار", "Data & tools"), [("prices.html", "قیمت‌ها", "Prices", "prices"), ("calendar.html", "تقویم بازار", "Market calendar", "calendar"),
                                       ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
-                                      ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper"), ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper"), ("account.html", "عضویت", "Membership", "learn")]),
+                                      ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper"), ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper")]),
     (("یادگیری", "Learning"), [("learn-earn.html", "یاد بگیر، توکن بگیر", "Learn and earn", "tmn"),
                                ("guides-emergency.html" if GUIDES_PUBLIC else None, "اتفاقی افتاده؟", "Something happened?", "calendar")]),
     (("دیتومان", "Ditoman"), [("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper"),
@@ -128,9 +131,15 @@ def fa_num(s):
     return str(s).translate(FA_DIG)
 
 
+def solar(y, m, d):
+    """A Gregorian day as readers of the Persian pages see it: «۱ دی ۱۴۰۵» (23 Dec 2026)."""
+    jy, jm, jd = g2j(y, m, d)
+    return f"{fa_num(jd)} {SOLAR_MONTH[jm - 1]} {fa_num(jy)}"
+
+
 def day(d):
     y, m, dd = (int(p) for p in d.split("-"))
-    return t(f"{fa_num(dd)} {FA_MONTH[m - 1]}", f"{dd} {EN_MONTH[m - 1]}")
+    return t(solar(y, m, dd), f"{dd} {EN_MONTH[m - 1]}")
 
 
 def when(x):
@@ -141,7 +150,7 @@ def when(x):
     loc = ts.astimezone(TEHRAN)
     hm = f"{loc.hour:02d}:{loc.minute:02d}"
     return (f'<time datetime="{ts.strftime("%Y-%m-%dT%H:%M:%SZ")}">'
-            f'{t(f"{fa_num(loc.day)} {FA_MONTH[loc.month - 1]}، {fa_num(hm)}", f"{loc.day} {EN_MONTH[loc.month - 1]}, {hm} Tehran")}</time>')
+            f'{t(f"{solar(loc.year, loc.month, loc.day)}، {fa_num(hm)}", f"{loc.day} {EN_MONTH[loc.month - 1]}, {hm} Tehran")}</time>')
 
 
 _FIRST = {}
@@ -550,8 +559,9 @@ def dek(x, lang):
 
 
 def tools():
-    items = [("fact-check.html", "راستی‌آزمایی", "Fact check", "منبع و شواهد خبر", "Check news sources", "M4 12l5 5 11-11"), ("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
-             ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای امروز", "Today's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
+    items = [("fact-check.html", "راستی‌آزمایی", "Fact check", "ادعاها، سنجیده با منبع", "Claims tested against sources", "M4 12l5 5 11-11"), ("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
+             ("tools.html", "ابزارهای مالی", "Financial tools", "طلا، ارز، وام، اجاره، مالیات", "Gold, currency, loans, rent, tax", "M6 3h12v18H6z M9 7h6 M9 11h.01 M12 11h.01 M15 11h.01 M9 15h.01 M12 15h.01 M15 15h.01"),
+             ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای هفته", "The week's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
              ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
              ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
     cells = "".join(
@@ -574,25 +584,33 @@ def latest(items):
     </section>"""
 
 
+# the price pages, linked in plain text under the home page's prices (23 Dec 2026): readers and search engines reach them
+PRICE_LINKS = [("usd-price.html", "دلار", "Dollar"), ("eur-price.html", "یورو", "Euro"), ("cny-price.html", "یوان", "Yuan"),
+               ("gbp-price.html", "پوند", "Pound"), ("aed-price.html", "درهم", "Dirham"), ("gold-18k-price.html", "طلای ۱۸ عیار", "18k gold"),
+               ("silver-price.html", "نقره", "Silver"), ("bitcoin-price.html", "بیت‌کوین", "Bitcoin"), ("brent-oil-price.html", "نفت برنت", "Brent oil")]
+
+
+def price_links():
+    links = "".join(f'<a href="{u}">{t(fa, en)}</a>' for u, fa, en in PRICE_LINKS if (ROOT / u).exists())
+    return f'<p class="fp-stamp fp-plinks"><span>{t("نمودار و تاریخچه:", "Chart and history:")}</span>{links}</p>' if links else ""
+
+
 def market_numbers():
     m = json.loads((ROOT / "market" / "latest.json").read_text(encoding="utf-8"))
     ir, gl = m["iran"], m["global"]
 
     def cell(fa, en, value_fa, value_en, chg, unit_fa, unit_en):
-        # 18 Dec 2026: no change (0.00% once rounded) is neutral, without an arrow; a missing change shows nothing
+        # no change (0.00% once rounded) and a missing change show nothing (23 Dec 2026)
         try:
             chg = float(chg)
         except (TypeError, ValueError):
             chg = None
-        if chg is None or chg != chg:
+        if chg is None or chg != chg or round(chg, 2) == 0:
             move = ""
         else:
             pct = t(fa_num(f"{abs(chg):.2f}") + "٪", f"{abs(chg):.2f}%")
-            if round(chg, 2) == 0:
-                move = f'<span class="fp-chg fl">{pct}</span>'
-            else:
-                up = chg > 0
-                move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
+            up = chg > 0
+            move = f'<span class="fp-chg {"up" if up else "dn"}">{"▲" if up else "▼"} {pct}</span>'
         return (f'<div class="fp-num"><span class="fp-num-l">{t(fa, en)}</span><b>{t(value_fa, value_en)}</b>'
                 f'<span class="fp-num-u">{t(unit_fa, unit_en)}</span>{move}</div>')
 
@@ -606,12 +624,13 @@ def market_numbers():
     cells.append(cell("طلای ۱۸ عیار", "18K gold, gram", fa_num(f"{g:.2f}"), f"{g:.2f}", ir["gold18_gram"].get("chg"), "میلیون تومان", "M toman"))
     b = gl["btc"]["value"]
     cells.append(cell("بیت‌کوین", "Bitcoin", fa_num(f"{b:,.0f}"), f"{b:,.0f}", gl["btc"].get("chg"), "دلار", "USD"))
-    ts = datetime.datetime.fromisoformat(m["fetched_utc"])
-    stamp_fa = f"{fa_num(ts.day)} {FA_MONTH[ts.month - 1]}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت جهانی"
-    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} UTC"
+    ts = datetime.datetime.fromisoformat(m["fetched_utc"].replace("Z", "+00:00"))
+    ts = (ts if ts.tzinfo else ts.replace(tzinfo=datetime.timezone.utc)).astimezone(TEHRAN)
+    stamp_fa = f"{solar(ts.year, ts.month, ts.day)}، ساعت {fa_num(ts.strftime('%H:%M'))} به وقت تهران"
+    stamp_en = f"{ts.day} {EN_MONTH[ts.month - 1]}, {ts.strftime('%H:%M')} Tehran"
     return (f'<div class="fp-nums">{"".join(cells)}</div>'
             f'<p class="fp-stamp"><span>{t("آخرین به‌روزرسانی: " + stamp_fa, "Last updated: " + stamp_en)}</span>'
-            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>')
+            f'<a href="prices.html">{t("همه‌ی قیمت‌ها", "All prices")}</a></p>{price_links()}')
 
 
 def headline(x):
@@ -653,6 +672,12 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
     </section>"""
 
 
+def no_zero(tagline, sep):
+    """A company's one line without a part whose share rounds to 0.00% (the card of the day; 23 Dec 2026)."""
+    parts = [p for p in tagline.split(sep) if not re.search(r"(?<![\d۰-۹])(?:0\.0+%|۰٫۰+٪)", p)]
+    return (sep + " ").join(p.strip() for p in parts) or tagline
+
+
 def navigator():
     nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
     colors = {g["id"]: g["color"] for g in nav["groups"]}
@@ -682,7 +707,7 @@ def navigator():
           <img src="companies/{pick['slug']}/cover.webp" alt="" loading="lazy" />
           <span class="fp-comp-b"><small>{t("شرکت امروز", "Company of the day")}</small>
           <b>{t(esc(pick['name']['fa']), esc(pick['name']['en']))}</b>
-          <span>{t(esc(pick['tagline']['fa'][:110]), esc(pick['tagline']['en'][:110]))}</span></span>
+          <span>{t(esc(no_zero(pick['tagline']['fa'], '؛')[:110]), esc(no_zero(pick['tagline']['en'], ';')[:110]))}</span></span>
         </a>
       </div>
       <div class="fp-pils">{cells}</div>
@@ -1666,8 +1691,8 @@ AUTO_CATS = [
      ["zangan-motor-dongfeng-huge-iran.html", "iran-vehicles.html"],
      [("iran-industry.html", "خودروسازان و قطعه‌سازان بورسی", "Listed carmakers and parts makers")]),
     ("im", "خودروی وارداتی", "Imported",
-     "سه مسیر واردات، شرایط هرکدام، و بازار جهانی که از آن می‌آید",
-     "The three import routes, the conditions on each, and the world market they come from",
+     "واردات رسمی و مناطق آزاد، قاعده‌های گمرک، و بازار جهانی که خودرو از آن می‌آید",
+     "Official and free-zone imports, customs rules, and the world market the cars come from",
      ["iran-free-zone-car-imports-1405.html", "zangan-motor-dongfeng-huge-iran.html", "tariff-hybrid-customs-iran-2026.html", "iran-car-imports-decade.html", "rolls-royce-zeekr-ultra-luxury-redefined.html", "iran-car-import-rules-and-prices.html", "ford-cologne-end-of-car-production.html",
       "tesla-emag-german-engineering-robots.html"],
      [("china-iran-rail-trade-routes.html", "مسیرهای تجاری و ترانزیت", "Trade routes and transit")]),
@@ -1756,8 +1781,6 @@ def guides_band():
           <span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>
         <a class="gb-main" href="companies.html"><b>{t("بانک شرکت‌ها", "Company bank")}</b>
           <span>{t("پرونده‌ی شرکت‌های ایرانی با منبع", "Records of Iranian companies, with sources")}</span></a>
-        <p class="gb-note">{t("راهنماهای زندگی روزمره، مسکن، خودرو و حقوق پس از اعتبارسنجی منابع رسمی منتشر می‌شوند.",
-                              "Guides to everyday life, housing, cars and rights are published once their official sources are verified.")}</p>
       </div>
     </section>"""
     cats = json.loads((ROOT / "data" / "guides" / "categories.json").read_text(encoding="utf-8"))
@@ -1792,17 +1815,16 @@ def auto_band(items):
 
 
 def automotive(items):
-    """The cars hub, in three categories a reader recognises (Iranian-built, imported, classic),
-    with rules and market running across all three, and an honest note on what is not open yet."""
+    """The cars hub, in the categories a reader recognises (Iranian-built, imported, and classic once it has a report),
+    with rules and market running across them. Only published reports: no "coming soon" (manager, 24 Dec 2026)."""
     by = {x["u"]: x for x in items}
 
     cats = ""
     for key, fa, en, dfa, den, slugs, links in AUTO_CATS:
         mine = [by[u] for u in slugs if u in by]
-        if mine:
-            inner = f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>'
-        else:
-            inner = f'<p class="au-note">{t("هنوز گزارشی در این دسته منتشر نشده است.", "No report is published in this category yet.")}</p>'
+        if not mine:   # a category opens with its first report (manager, 24 Dec 2026: nothing without content on the site)
+            continue
+        inner = f'<div class="fp-three">{"".join(card(x) for x in mine)}</div>'
         extra = "".join(f'<a href="{h}"><b>{t(a, b)}</b></a>' for h, a, b in links)
         extra = f'<div class="au-links au-more">{extra}</div>' if extra else ""
         cats += f"""
@@ -1812,24 +1834,6 @@ def automotive(items):
       {inner}{extra}
     </section>"""
 
-    rules = [("سه مسیر واردات", "The three import routes",
-              "تجاری، خودروی سنگین کارکرده، و سهمیه‌ی ایرانیان مقیم خارج؛ قانون هرکدام جداست",
-              "Commercial, used heavy vehicles, and the quota for Iranians abroad: each under its own law"),
-             ("تعرفه و حقوق ورودی", "Tariffs and import duties",
-              "آخرین وضعیت اعلام‌شده، با تاریخ و با تفکیک اینکه نقل‌قول است یا مصوبه",
-              "The latest stated position, dated, and marked as a quotation or a resolution"),
-             ("سن خودرو و استاندارد", "Age limits and standards",
-              "سقف سن، حجم موتور، استاندارد آلایندگی و تأییدیه‌های لازم",
-              "Age caps, engine size, emissions standards and the approvals required")]
-    rules_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("به‌زودی", "soon")}</em></li>' for a, b, c, d in rules)
-
-    plan = [("قیمت خودرو", "Car prices", "قیمت کارخانه، آگهی و معامله جدا، با شهر، تاریخ و منبع", "Factory, listed and traded prices kept apart, with city, date and source"),
-            ("مشخصات و مقایسه", "Specs and comparison", "موتور، مصرف، ایمنی و گارانتی؛ داده‌ی سازنده جدا از آزمون مستقل", "Engine, consumption, safety and warranty; maker data kept apart from independent tests"),
-            ("خودروی کلاسیک", "Classic cars", "ارزش‌گذاری، اصالت، قطعه و نگهداری؛ با معیار روشن", "Valuation, provenance, parts and upkeep, on a stated standard"),
-            ("سوخت و هزینه‌ی نگهداری", "Fuel and running costs", "نرخ رسمی سوخت با تاریخ و ابزار هزینه‌ی سالانه", "Official fuel prices with dates, and an annual cost tool"),
-            ("موتورسیکلت و خودروی سنگین", "Motorcycles and heavy vehicles", "همان استاندارد داده، جدا از خودروی سواری", "The same data standard, kept apart from cars")]
-    plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
-
     body = f"""
     <section class="hub-hero" style="--dk:#C44B27">
       <h1>{t("خودرو", "Cars")}</h1>
@@ -1838,10 +1842,15 @@ def automotive(items):
       <p>{t("در زندگی روزمره، خودرو هم وسیلهٔ رفت‌وآمد است، هم بخشی از دارایی خانواده و گاهی ابزار کار. هزینهٔ تعمیر یک تاکسی می‌تواند درآمد راننده و دسترسی مسافر به حمل‌ونقل را تغییر دهد. از همین زاویه به فرهنگ خرید و فروش و اثر تصمیم‌های خانوادگی بر بازار می‌پردازیم. قیمت‌های به‌روز را هرجا دادهٔ معتبر داشته باشیم، با منبع و تاریخ منتشر می‌کنیم.",
             "A car can get a family around, hold part of its savings or help someone earn a living. The cost of repairing a taxi can affect both a driver’s income and passengers’ access to transport. We look at how people buy and sell cars and how household decisions shape the market. When reliable current prices are available, we publish them with the source and date.")}</p>
     </section>{cats}
-    <section class="fp-sec au-rules au-plan dm-sec" id="rules"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
+    <section class="fp-sec au-rules dm-sec" id="rules"><div class="fp-head"><h2>{t("قوانین و تعرفه", "Rules and tariffs")}</h2></div>
       <p class="au-note">{t("هر مورد با تاریخ می‌آید، و روشن می‌کنیم که نقل‌قول مقام است یا متن مصوبه. متن رسمی فارسی ملاک است.",
                            "Each item carries its date, and we say whether it is an official's statement or the text of a resolution. The official Persian text governs.")}</p>
-      <ul>{rules_html}</ul></section>
+      <div class="au-links">
+        <a href="tariff-hybrid-customs-iran-2026.html"><b>{t("طبقه‌بندی هیبریدها و ترخیص", "Hybrid classification and clearance")}</b>
+          <span>{t("بخشنامه‌ی گمرک، ۲۲ آذر ۱۴۰۵؛ هفت گام از خرید خارجی تا ترخیص", "The customs circular of 13 December 2026; seven steps from purchase abroad to release")}</span></a>
+        <a href="iran-free-zone-car-imports-1405.html"><b>{t("واردات خودرو به مناطق آزاد", "Car imports to the free zones")}</b>
+          <span>{t("توقف، بازگشایی و توقف دوباره؛ اثر آن بر قیمت و چهار سؤال پیش از پرداخت", "Pause, reopening and pause again; the effect on prices, and four questions before you pay")}</span></a>
+      </div></section>
     <section class="fp-sec au-rules dm-sec" id="market"><div class="fp-head"><h2>{t("بازار", "The market")}</h2></div>
       <p class="au-note">{t("دیتومان جدول قیمت روزانه منتشر نمی‌کند، چون منبع داده‌ی رسمی یا دارای مجوز برای قیمت لحظه‌ای ندارد. به‌جایش توضیح می‌دهد بازار چرا حرکت می‌کند.",
                            "Ditoman does not publish a daily price table, because it has no official or licensed source for live prices. It explains why the market moves instead.")}</p>
@@ -1850,14 +1859,10 @@ def automotive(items):
           <span>{t("برای سنجیدن قیمت خودرو در برابر تورم و ارز", "To weigh car prices against inflation and the currency")}</span></a>
         <a href="iran-transport.html"><b>{t("حمل‌ونقل، راه و بندر", "Transport, roads and ports")}</b>
           <span>{t("حوزه‌ی حمل‌ونقل در ایران نویگیتر", "The transport area of Iran Navigator")}</span></a>
-      </div></section>
-    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
-      <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد.",
-                           "Each section opens only once its official or licensed data source, date and method are settled.")}</p>
-      <ul>{plan_html}</ul></section>"""
+      </div></section>"""
     return shell("automotive.html", "خودرو | دیتومان", "Cars | Ditoman",
-                 "خودرو در دیتومان: ایرانی، وارداتی و کلاسیک، به اضافه‌ی قوانین واردات و تحلیل بازار، با منبع و تاریخ.", body, active="auto",
-                 desc_en="Cars on Ditoman: Iranian-built, imported and classic, plus import rules and market analysis, with sources and dates.")
+                 "خودرو در دیتومان: ایرانی و وارداتی، قوانین واردات و تحلیل بازار، با منبع و تاریخ.", body, active="auto",
+                 desc_en="Cars on Ditoman: Iranian-built and imported, import rules and market analysis, with sources and dates.")
 
 
 # ---------- housing, building and architecture (12 Dec 2026, manager's request) ----------
@@ -1894,8 +1899,9 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
      "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
      ["berlin-housing-rents-150000.html", "rent-or-buy-home-iran.html", "iran-housing-paradox-stagflation-1405.html", "uk-housing-affordability-25-year-low.html", "real-profit-toman-dollar-gold.html", "household-economy.html",
       "dubai-abu-dhabi-capital-security-mirage.html", "lesson43.html"],
-     [("bank-maskan.html", "بانک مسکن", "Bank Maskan"), ("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide"),
-      ("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
+     [("bank-maskan.html", "بانک مسکن", "Bank Maskan")]
+     + ([("guides-property.html", "راهنمای املاک و مسکن", "Property and housing guide")] if GUIDES_PUBLIC else [])
+     + [("prices.html", "قیمت ارز و طلا", "Currency and gold prices")]),
 ]
 
 
@@ -1945,7 +1951,7 @@ HOUSING_SIDE = {"architecture": ("معماران و بناها", "Architects and
 
 
 def housing(items):
-    """The architecture, building and housing hub, in the order a building lives, with an honest note on what is not open yet."""
+    """The architecture, building and housing hub, in the order a building lives. Only what the site already has."""
     by = {x["u"]: x for x in items}
     cats, jump = "", []
     for key, fa, en, dfa, den, slugs, links in HOUSING_CATS:
@@ -1953,16 +1959,6 @@ def housing(items):
         if g:
             cats += g
             jump.append((key, fa, en))
-    plan = [("قیمت و اجاره", "Prices and rent", "شاخص رسمی قیمت و اجاره‌بها به تفکیک شهر، با منبع و تاریخ (بانک مرکزی، مرکز آمار)",
-             "Official price and rent indices by city, with source and date (Central Bank, Statistical Centre)"),
-            ("وام و تسهیلات مسکن", "Mortgages and housing loans", "سقف وام، نرخ سود و شرایط هر طرح، از متن مصوبه و بانک عامل",
-             "Loan caps, interest rates and the terms of each scheme, from the resolution and the lending bank"),
-            ("پروژه‌ها و بناهای تازه", "New projects and buildings", "پروژه‌های مسکونی، تجاری و برج‌ها؛ سازنده، مجوز و وضعیت ساخت از منبع رسمی",
-             "Residential and commercial projects and towers: builder, permits and progress from official sources"),
-            ("مصالح ساختمانی", "Building materials", "سیمان، فولاد، کاشی و شیشه؛ تولید و شرکت‌های بورسی", "Cement, steel, tiles and glass: output and listed companies"),
-            ("معماری معاصر ایران", "Contemporary Iranian architecture", "بناها و معماران معاصر، با عکس آزاد و منبع", "Buildings and architects of today, with free photos and sources"),
-            ("قانون خرید، اجاره و پیش‌فروش", "Buying, renting and pre-sale rules", "قرارداد، سند و پیش‌فروش؛ متن قانون با تاریخ", "Contracts, title deeds and pre-sales: the law, dated")]
-    plan_html = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span><em>{t("در دست آماده‌سازی", "in preparation")}</em></li>' for a, b, c, d in plan)
     body = f"""
     <section class="hub-hero" style="--dk:#3E7CB1">
       <h1>{t("معماری، ساختمان و مسکن", "Architecture, building and housing")}</h1>
@@ -1973,11 +1969,7 @@ def housing(items):
       <p>{t("ساخت‌وساز هم یکی از بزرگ‌ترین بخش‌های اقتصاد است و ده‌ها صنعت، از فولاد و سیمان تا کاشی و لوازم خانگی، را با خود حرکت می‌دهد. هر عدد با منبع و تاریخ می‌آید.",
             "Construction is also one of the largest parts of the economy, and it moves dozens of industries with it, from steel and cement to tiles and home appliances. Every figure comes with its source and date.")}</p>
       {dm_jump(jump)}
-    </section>{cats}
-    <section class="fp-sec au-plan dm-sec" id="plan"><div class="fp-head"><h2>{t("بخش‌هایی که آماده می‌شوند", "Sections in preparation")}</h2></div>
-      <p class="au-note">{t("هر بخش فقط وقتی باز می‌شود که منبع داده‌ی رسمی یا دارای مجوز، تاریخ و روش آن روشن باشد. دیتومان قیمت ملک را از آگهی‌ها به‌عنوان قیمت معامله منتشر نمی‌کند.",
-                           "Each section opens only once its official or licensed data source, date and method are settled. Ditoman does not publish listing prices as transaction prices.")}</p>
-      <ul>{plan_html}</ul></section>"""
+    </section>{cats}"""
     return shell("housing.html", "معماری، ساختمان و مسکن | دیتومان", "Architecture, building and housing | Ditoman",
                  "معماری، ساختمان و مسکن در دیتومان: هنر معماری، بناها و پروژه‌های مسکونی و تجاری، صنعت ساختمان و بازار مسکن، با منبع و تاریخ.", body, active="housing",
                  desc_en="Architecture, building and housing on Ditoman: the art of architecture, landmark, residential and commercial buildings, the building industry and the housing market, with sources and dates.")
@@ -1997,6 +1989,42 @@ TOPICS = {
                            "weight-loss-drugs-economy-glp1.html", "brain-computer-interface-mental-privacy.html"],
                "links": []},
 }
+
+
+# ---------- fact check (24 Dec 2026, manager: a page with content or no page): the desk's published checks, then the
+# seven questions a reader can use. It grows by itself: every report filed under the fact-check desk is listed here.
+CHECK_STEPS = [
+    ("منبع اولیه", "Original source", "خبر از کجا آمده و آیا سند آن را می‌توان دید؟", "Where did the news come from, and can its document be seen?"),
+    ("مالک رسانه", "Who owns the outlet", "مالک، منابع مالی و حق رأی رسانه چگونه تعریف شده است؟", "How are its owner, funding and voting rights defined?"),
+    ("دو منبع مستقل", "Two independent sources", "آیا دو منبع مستقل واقعاً آن را تأیید کرده‌اند، یا همه از یک خبرگزاری نقل می‌کنند؟", "Have two independent sources really confirmed it, or do they all repeat one wire report?"),
+    ("تاریخ، مکان و زمینه", "Date, place and context", "آیا تاریخ و مکان درست است و خبر در زمینه‌ی خودش آمده است؟", "Are the date and place right, and is the news told in its own context?"),
+    ("تصویر و ویدئو", "Picture and video", "آیا قدیمی، دستکاری‌شده یا خارج از زمینه است؟", "Is it old, altered or out of context?"),
+    ("واقعیت یا نظر", "Fact or opinion", "آیا درباره‌ی واقعیتی قابل‌بررسی است، یا نظر، پیش‌بینی و تبلیغ؟", "Is it about a fact that can be checked, or an opinion, a forecast or advertising?"),
+    ("شاهد خلاف", "Evidence against", "چه شواهدی می‌تواند ادعا را نقض کند؟", "What evidence could prove the claim wrong?"),
+]
+
+
+def factcheck(items):
+    d = DESKS["check"]
+    cards = "".join(card(x) for x in items if x["desk"] == "check")
+    steps = "".join(f"<li><b>{t(a, b)}</b><span>{t(q, qe)}</span></li>" for a, b, q, qe in CHECK_STEPS)
+    body = f"""
+    <section class="hub-hero" style="--dk:{d['color']}">
+      <h1>{t(d['fa'], "Fact check")}</h1>
+      <p>{t(d['sub']['fa'], d['sub']['en'])}</p>
+    </section>
+    <section class="fp-sec dm-sec" id="reports"><div class="fp-head"><h2>{t("گزارش‌ها", "Reports")}</h2></div><section class="hub-grid">{cards}</section></section>
+    <section class="fp-sec au-plan dm-sec" id="how"><div class="fp-head"><h2>{t("چگونه یک ادعا را بررسی کنیم؟", "How to check a claim")}</h2></div>
+      <ul>{steps}</ul></section>
+    <section class="fp-sec dm-sec" id="more"><div class="fp-head"><h2>{t("بیشتر", "More")}</h2></div>
+      <div class="au-links">
+        <a href="editorial.html"><b>{t("خط‌مشی تحریریه", "Editorial policy")}</b>
+          <span>{t("هر عدد منبع دارد و اشتباه اصلاح می‌شود", "Every number has a source, and mistakes are corrected")}</span></a>
+        <a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener noreferrer"><b translate="no">Google Fact Check Explorer</b>
+          <span>{t("جست‌وجو در راستی‌آزمایی‌های جهان؛ نبودن نتیجه به معنی درست یا نادرست بودن خبر نیست", "Search checks published around the world; no result does not mean a claim is true or false")}</span></a>
+      </div></section>"""
+    return shell(d["href"], "راستی‌آزمایی خبرها و ادعاها با منبع | دیتومان", "Fact checks: claims and news tested against sources | Ditoman",
+                 d["sub"]["fa"], body, active="check", desc_en=d["sub"]["en"])
 
 
 def topic_hub(key, items):
@@ -2301,7 +2329,8 @@ EDITION_REPORTS = ["fusion-l-h-transition-solved", "universities-in-the-age-of-a
 
 
 def _title_in(page):
-    s = (ROOT / page).read_text(encoding="utf-8")
+    import seo_titles
+    s = seo_titles.plain((ROOT / page).read_text(encoding="utf-8"))
     m = re.search(r"<title>(.*?)</title>", s, re.S)   # the page's own language (its h1 may be bilingual)
     words = re.sub(r"<[^>]+>", "", m.group(1)).split(" | ")[0]
     return re.sub(r"\s+", " ", html.unescape(words)).strip()
@@ -2415,6 +2444,8 @@ def main():
                                  "نمای بازار بورس و فرابورس تهران، جست‌وجوی همه‌ی شرکت‌های بورسی، بزرگ‌ترین شرکت‌ها، آموزش و تاریخچه‌ی بورس ایران.",
                                  bourse_hall.body(t, esc), desc_en="Tehran Stock Exchange and Fara Bourse: market view, a search of every listed company, the largest companies, learning and history.")
     en_titles["bourse.html"] = "Tehran Stock Exchange and Iran stock market: listed companies and market view | Ditoman"
+    pages["fact-check.html"] = factcheck(items)
+    en_titles["fact-check.html"] = "Fact checks: claims and news tested against sources | Ditoman"
     for k, d in TOPICS.items():
         pages[d["href"]] = topic_hub(k, items)
         en_titles[d["href"]] = f"{d['en']} | Ditoman"

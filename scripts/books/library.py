@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild the book library on books.html from data/books/catalog.json and data/books/state.json.
 
-Persian and English each get: the table of published summaries and the categorised grid of all
-books in the catalog (a card links to its summary once the page exists). Run from the repo root.
+Persian and English each get: the table of published summaries, the categorised grid of the books that have
+one (every card opens a summary), and one closed list of the catalog's other books, which have none yet
+(manager, 24 Dec 2026: no card that leads nowhere). Run from the repo root.
 """
 import html, re, sys
 
@@ -29,37 +30,63 @@ a.bc{transition:transform .15s ease,box-shadow .15s ease}a.bc:hover{transform:tr
 .bc .a{margin-top:auto;font-size:12px;font-weight:700;color:#F2F0E9}.bc .ae{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:#9fb0bd;direction:ltr;text-align:left}
 .bc .dm{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);font-size:9px;letter-spacing:.25em;color:#57D9C7;direction:ltr;text-align:left;font-family:Inter,sans-serif}
 .bc .rd{align-self:flex-start;margin-top:8px;padding:2px 9px;border-radius:20px;background:#57D9C7;color:#0a1a2b;font-size:10.5px;font-weight:800}
-.bc .sn{align-self:flex-start;margin-top:8px;padding:2px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.22);color:#9fb0bd;font-size:10.5px;font-weight:600}
-div.bc{opacity:.82}
 .bks[dir=ltr] .bc .tf{font-size:15px;line-height:1.3}
 .lesson-content a.bc,.lesson-content a.bc:hover{text-decoration:none;border-bottom:0}
 .bdesc{font-size:12.5px;line-height:1.6;color:#b9c6c9;margin-top:6px}
 .bwrap{display:flex;flex-direction:column}
+.bq{margin:26px 0;padding:0 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px}
+.bq>summary{cursor:pointer;padding:14px 0;font-weight:800}.bq h4{margin:20px 0 4px;font-size:15px}
+.bq .bwrap{display:block;padding:9px 0;border-top:1px solid rgba(127,127,127,.25);font-size:14px;line-height:1.7}
+.bq .bwrap i{font-style:normal;display:block;font-size:12.5px;opacity:.8}.bq .bwrap:target{background:rgba(255,208,0,.18)}
 </style>"""
 e = lambda t: html.escape(str(t), quote=False)
 
 
-def card(b, c, ready, en):
-    tag, close = (f'<a class="bc" href="{b["slug"]}.html" style="--c:{c["color"]}">', "</a>") if ready else (f'<div class="bc" style="--c:{c["color"]}">', "</div>")
+def card(b, c, en):
     # one id per card: the Persian card has the plain slug (books.html#book-x), its English copy on the same page -en.
     # In books.en.html build_en_pages.card_ids() turns them round, so the same address works in both languages.
+    tag = f'<a class="bc" href="{b["slug"]}.html" style="--c:{c["color"]}">'
     if en:
-        rd = '<span class="rd">Summary ready</span>' if ready else '<span class="sn">Summary soon</span>'
-        return (f'<div class="bwrap" id="{b["slug"]}-en">{tag}<span class="k">{e(c["en"])} · {b["year"]}</span><span class="tf">{e(b["en"])}</span>{rd}'
-                f'<span class="a">{e(b["authors_en"])}</span><span class="dm">DITOMAN</span>{close}<div class="bdesc">{e(b["note_en"])}</div></div>')
-    rd = '<span class="rd">خلاصه آماده است</span>' if ready else '<span class="sn">خلاصه به‌زودی</span>'
+        return (f'<div class="bwrap" id="{b["slug"]}-en">{tag}<span class="k">{e(c["en"])} · {b["year"]}</span><span class="tf">{e(b["en"])}</span><span class="rd">Summary ready</span>'
+                f'<span class="a">{e(b["authors_en"])}</span><span class="dm">DITOMAN</span></a><div class="bdesc">{e(b["note_en"])}</div></div>')
     return (f'<div class="bwrap" id="{b["slug"]}">{tag}<span class="k">{e(c["fa"])} · {fa_num(b["year"])}</span><span class="tf">{e(b["fa"])}</span>'
-            f'<span class="te">{e(b["en"])}</span>{rd}<span class="a">{e(b["authors_fa"])}</span><span class="ae">{e(b["authors_en"])}</span>'
-            f'<span class="dm">DITOMAN</span>{close}<div class="bdesc">{e(b["note_fa"])}</div></div>')
+            f'<span class="te">{e(b["en"])}</span><span class="rd">خلاصه آماده است</span><span class="a">{e(b["authors_fa"])}</span><span class="ae">{e(b["authors_en"])}</span>'
+            f'<span class="dm">DITOMAN</span></a><div class="bdesc">{e(b["note_fa"])}</div></div>')
 
 
 def grid(cat, ready, en):
     out = f'<div class="bks" dir="{"ltr" if en else "rtl"}">'
     for c in cat["categories"]:
-        books = [b for b in cat["books"] if b["cat"] == c["key"]]
+        books = [b for b in cat["books"] if b["cat"] == c["key"] and b["slug"] in ready]
+        if not books:
+            continue
         small = "" if en else f' <small style="color:#9fb0bd;font-weight:500">{e(c["en"])}</small>'
-        out += f'<h3><i style="background:{c["color"]}"></i>{e(c["en"] if en else c["fa"])}{small}</h3><div class="bgrid">' + "".join(card(b, c, b["slug"] in ready, en) for b in books) + "</div>"
+        out += f'<h3><i style="background:{c["color"]}"></i>{e(c["en"] if en else c["fa"])}{small}</h3><div class="bgrid">' + "".join(card(b, c, en) for b in books) + "</div>"
     return out + "</div>"
+
+
+def waiting(cat, ready, en):
+    """The books on the list without a summary: one closed list by field, plain text. A row keeps the id of its card,
+    so an address like books.html#book-x (reports link to some of them) still opens the list at that book."""
+    left = [b for b in cat["books"] if b["slug"] not in ready]
+    if not left:
+        return ""
+    out = ""
+    for c in cat["categories"]:
+        rows = [b for b in left if b["cat"] == c["key"]]
+        if rows:
+            out += f'<h4>{e(c["en"] if en else c["fa"])}</h4>' + "".join(
+                f'<div class="bwrap" id="{b["slug"]}-en"><b>{e(b["en"])}</b><i>{e(b["authors_en"])}, {b["year"]}</i></div>' if en else
+                f'<div class="bwrap" id="{b["slug"]}"><b>{e(b["fa"])}</b><i>{e(b["authors_fa"])}، {fa_num(b["year"])} · <bdi>{e(b["en"])}</bdi></i></div>' for b in rows)
+    head = f"The {len(left)} books on our list that have no summary yet" if en else f"فهرست {fa_num(len(left))} کتابی که هنوز خلاصه ندارند"
+    return f'\n<details class="bq" dir="{"ltr" if en else "rtl"}"><summary>{head}</summary>{out}</details>' + ("" if en else OPEN_AT)
+
+
+# an address with #book-x of a book in the closed list opens the list at that book
+OPEN_AT = ('<script>(function(){function go(){var h=location.hash.slice(1),d;if(h.indexOf("book-")!==0)return;'
+           '[h,h+"-en",h+"-fa"].some(function(i){var n=document.getElementById(i),x=n&&n.closest("details.bq");'
+           'if(!x||!x.getClientRects().length)return false;x.open=true;n.scrollIntoView({block:"center"});return true})}'
+           'addEventListener("hashchange",go);if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>')
 
 
 def table(cat, state, en):
@@ -113,16 +140,16 @@ def refresh():
     p = ROOT / "books.html"
     s = fa_only.restore(p.read_text(encoding="utf-8"))
     en_at = lambda t: t.index('<div class="lesson-content en"')
-    more = more_en = ""   # the heading and the intro carry the live count, so the text stays right as books are added
-    fa_lib = (f'<h3><span class="check-number">2.</span> کتابخانه‌ی دیتومان؛ {fa_num(n)} کتاب در {fa_num(k)} حوزه</h3>\n'
-              f"<p>{fa_num(n)} کتاب برای شناخت اقتصاد، پول، فناوری و آینده‌ی جهان، در {fa_num(k)} حوزه: از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان.{more} "
-              "هر روز خلاصه‌ی یک کتاب در کانال دیتومان منتشر می‌شود؛ کارت‌هایی که برچسب «خلاصه آماده است» دارند به صفحه‌ی خلاصه‌ی کامل می‌روند؛ خلاصه‌ی بقیه به‌نوبت آماده می‌شود و برچسب «خلاصه به‌زودی» دارند.</p>\n"
-              f"{CSS}\n{grid(cat, ready, False)}\n"
+    done = len(ready & {b["slug"] for b in cat["books"]}) + len(LEGACY)
+    fa_lib = (f'<h3><span class="check-number">2.</span> کتابخانه‌ی دیتومان در {fa_num(k)} حوزه</h3>\n'
+              f"<p>خلاصه‌ی کتاب‌هایی برای شناخت اقتصاد، پول، فناوری و آینده‌ی جهان، در {fa_num(k)} حوزه: از رمزارز و فین‌تک تا اقتصاد، سرمایه‌گذاری، توسعه، اقتصاد سیاسی، هوش مصنوعی، اقتصاد رفتاری، تجارت و آینده‌ی جهان. "
+              "هر کارت به صفحه‌ی خلاصه‌ی کامل همان کتاب می‌رود. هر روز خلاصه‌ی یک کتاب هم در کانال دیتومان منتشر می‌شود.</p>\n"
+              f"{CSS}\n{grid(cat, ready, False)}{waiting(cat, ready, False)}\n"
               "<blockquote>کارت‌ها طراحی دیتومان‌اند، نه جلد اصلی کتاب‌ها. عنوان فارسی، ترجمه‌ی دیتومان از عنوان اصلی است و ممکن است با نام ترجمه‌های منتشرشده در ایران فرق داشته باشد. این فهرست انتخاب تحریریه است، نه رتبه‌بندی فروش.</blockquote>")
-    en_lib = (f'<h3><span class="check-number">2.</span> The Ditoman library: {n} books in {k} fields</h3>\n'
-              f"<p>{n} books to understand the economy, money, technology and the future, in {k} fields: from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy.{more_en} "
-              "One book summary goes out on the Ditoman channel every day; cards marked “Summary ready” open the full summary; the rest are marked “Summary soon” and are being prepared in turn.</p>\n"
-              f"{grid(cat, ready, True)}\n"
+    en_lib = (f'<h3><span class="check-number">2.</span> The Ditoman library in {k} fields</h3>\n'
+              f"<p>Summaries of books to understand the economy, money, technology and the future, in {k} fields: from crypto and fintech to economics, investing, development, political economy, AI, behavioural economics, trade and the future of the world economy. "
+              "Each card opens the full summary of that book. One summary also goes out on the Ditoman channel every day.</p>\n"
+              f"{grid(cat, ready, True)}{waiting(cat, ready, True)}\n"
               "<blockquote>The cards are Ditoman designs, not the books' jackets. The list is an editorial selection, not a sales ranking.</blockquote>")
 
     def fa_first(t):
@@ -145,8 +172,8 @@ def refresh():
     s = put(s, "books-lib-en", en_lib, en_first)
     s = put(s, "books-table-fa", table(cat, state, False), table_first(False))
     s = put(s, "books-table-en", table(cat, state, True), table_first(True))
-    s = re.sub(r'<div class="stat"><b lang="fa">[^<]*</b><b lang="en">[^<]*</b><span lang="fa">کتاب در کتابخانه</span>',
-               f'<div class="stat"><b lang="fa">{fa_num(n)}</b><b lang="en">{n}</b><span lang="fa">کتاب در کتابخانه</span>', s, count=1)
+    s = re.sub(r'<div class="stat"><b lang="fa">[^<]*</b><b lang="en">[^<]*</b><span lang="fa">(?:کتاب در کتابخانه|خلاصه‌ی کتاب)</span><span lang="en">[^<]*</span>',
+               f'<div class="stat"><b lang="fa">{fa_num(done)}</b><b lang="en">{done}</b><span lang="fa">خلاصه‌ی کتاب</span><span lang="en">book summaries</span>', s, count=1)
     # the twelve newest summaries as plain links at the top of the page (common.recent_html), right under the hero
     top = '<section class="section"><div class="container">\n<div class="language-toggle">'
     if "<!-- books-new:start -->" not in s:
