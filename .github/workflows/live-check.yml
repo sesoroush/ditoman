@@ -14,7 +14,7 @@ jobs:
         with: { sparse-checkout: scripts/diag, sparse-checkout-cone-mode: false }
       - name: Read the published pages
         run: |
-          pip install --quiet playwright==1.49.1 && playwright install --with-deps chromium >/dev/null 2>&1
+          pip install --quiet --upgrade playwright && playwright install --with-deps chromium >/dev/null 2>&1
           python3 scripts/diag/empty_places_live.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
