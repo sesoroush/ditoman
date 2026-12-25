@@ -885,7 +885,10 @@ def private_section(branches):
 
 def hub_page(branches):
     s = DATA["section"]
-    body = f"""  <main class="k-main wrap">
+    import iran_visual as V
+    body = f"""  <main class="k-main iv-main">
+    {V.hero()}
+    <div class="wrap">
     {toggle(t(UI["section"]))}
     <div class="ng-layout">
       {G.section_menu()}
@@ -899,6 +902,7 @@ def hub_page(branches):
         <p class="ir-note">{t(s["method"])} <a href="companies.html">{t(UI["all"])}</a></p>
         <div class="ir-notice"><span>{t(UI["notice"])}</span><span>{t(UI["reviewed"])}</span></div>
       </div>
+    </div>
     </div>
   </main>
 <script>
@@ -922,7 +926,8 @@ def hub_page(branches):
   set(); new MutationObserver(set).observe(document.body, {{ attributes: true, attributeFilter: ["data-lang"] }});
 }})();
 </script>"""
-    return page("Iran Navigator | ایران نویگیتر | Ditoman", G.NAV["intro"]["en"], "iran.html", body, G.CSS)
+    out = page("Iran Navigator | ایران نویگیتر | Ditoman", G.NAV["intro"]["en"], "iran.html", body, G.CSS)
+    return out.replace("</head>", f"  {V.HEAD}\n</head>", 1).replace("</body>", f"{V.SCRIPT}\n</body>", 1)
 
 
 def homepage(branches):

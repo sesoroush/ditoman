@@ -4,11 +4,21 @@
   var panel = document.getElementById("menuPanel");
   if (!btn || !panel) return;
 
+  // the panel opens on the side of its button, below the black bar; theme.css reads both distances
+  function place() {
+    var b = btn.getBoundingClientRect(), bar = btn.closest(".hd2-bar") || btn;
+    var rtl = getComputedStyle(panel.parentNode).direction === "rtl", w = document.documentElement.clientWidth;
+    panel.style.setProperty("--mp-x", Math.max(0, Math.round(rtl ? w - b.right : b.left)) + "px");
+    panel.style.setProperty("--mp-top", Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px");
+  }
+  window.addEventListener("resize", function () { if (btn.getAttribute("aria-expanded") === "true") place(); });
+
   function setOpen(open) {
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.classList.toggle("menu-open", open);
     if (open) {
+      place();   // after the page scrollbar is gone, so the button is measured where it stays
       panel.hidden = false;
       requestAnimationFrame(function () { panel.classList.add("show"); });
       var first = panel.querySelector("a");

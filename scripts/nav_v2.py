@@ -921,13 +921,29 @@ header.hd2 .hd2-tabs a { flex: 1; display: flex; align-items: center; justify-co
 header.hd2 .hd2-tabs a.active { color: #090909 !important; }
 header.hd2 .hd2-tabs a.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 4px; background: #FFD000; }
 header.hd2 .hd2-tabs a:focus-visible, header.hd2 .hd2-tl:focus-visible { outline: 2px solid #FFD000; outline-offset: -4px; }
-/* the menu: a side drawer at the far end of the bar (left in Persian, right in English) */
-header.hd2 .menu-panel.mp { position: fixed !important; top: 0 !important; bottom: 0 !important; inset-inline-end: 0 !important; inset-inline-start: auto !important;
-  width: min(400px, 88vw) !important; height: 100% !important; overflow-y: auto; overscroll-behavior: contain; z-index: 120 !important;
+/* the menu opens on the side of its own button: right in Persian, left in English (25 Dec 2026).
+   menu.js measures the button: --mp-top is the lower edge of the black bar, --mp-x the button's distance from the start edge.
+   Phones: a side drawer below the bar, so the button that closes it stays visible. */
+header.hd2 .menu-panel.mp { position: fixed !important; top: var(--mp-top, 96px) !important; bottom: 0 !important; inset-inline-start: 0 !important; inset-inline-end: auto !important;
+  width: min(400px, 88vw) !important; height: auto !important; max-height: none !important; box-sizing: border-box !important; overflow-y: auto; overscroll-behavior: contain; z-index: 120 !important;
   background: #0e1012 !important; box-shadow: 0 0 40px rgba(0,0,0,.45); padding: 18px 0 60px !important; opacity: 1 !important;
-  transform: translateX(-100%) !important; transition: transform .22s ease !important; }
-html[dir="ltr"] header.hd2 .menu-panel.mp, html[data-lang="en"] header.hd2 .menu-panel.mp { transform: translateX(100%) !important; }
+  transform: translateX(100%) !important; transition: transform .22s ease !important; }
+html[dir="ltr"] header.hd2 .menu-panel.mp, html[data-lang="en"] header.hd2 .menu-panel.mp { transform: translateX(-100%) !important; }
 header.hd2 .menu-panel.mp.show, html[dir="ltr"] header.hd2 .menu-panel.mp.show, html[data-lang="en"] header.hd2 .menu-panel.mp.show { transform: none !important; }
+/* computers and tablets: right under the button */
+@media (min-width: 768px) {
+  header.hd2 .menu-panel.mp { bottom: auto !important; inset-inline-start: var(--mp-x, max(16px, calc((100% - 1180px) / 2))) !important;
+    width: 400px !important; max-height: calc(100vh - var(--mp-top, 96px) - 16px) !important; max-height: calc(100dvh - var(--mp-top, 96px) - 16px) !important; padding-bottom: 24px !important; }
+  header.hd2 .menu-panel.mp:not(.show), html[dir="ltr"] header.hd2 .menu-panel.mp:not(.show), html[data-lang="en"] header.hd2 .menu-panel.mp:not(.show) {
+    opacity: 0 !important; transform: translateY(-8px) !important; }
+}
+/* section titles in the menu, every language: bold saffron with a full saffron line under each, so sections stand apart (25 Dec 2026) */
+header .menu-panel.mp .mp-h, header .menu-panel.mp .mp-col + .mp-col .mp-h { color: #FFD000 !important; font-size: 1.06rem !important; font-weight: 800 !important; line-height: 1.5 !important; letter-spacing: 0 !important;
+  margin: 30px 0 6px !important; padding: 0 0 7px !important; border-bottom: 2px solid #FFD000 !important; }
+header .menu-panel.mp .mp-h * { color: inherit !important; font-weight: inherit !important; }
+header .menu-panel.mp .mp-col:first-child .mp-h { margin-top: 4px !important; }
+html[data-lang="en"] header .menu-panel.mp .mp-h, html[dir="ltr"] header .menu-panel.mp .mp-h { font-size: 0.98rem !important; letter-spacing: 0.04em !important; }
+@media (min-width: 1000px) { header:not(.hd2) .menu-panel.mp .mp-col .mp-h, header:not(.hd2) .menu-panel.mp .mp-col + .mp-col .mp-h { margin-top: 0 !important; } }
 header.hd2 .mp .mp-cols { display: block !important; }
 header.hd2 .mp .menu-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
 body[data-nav="2"].menu-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 110; }
