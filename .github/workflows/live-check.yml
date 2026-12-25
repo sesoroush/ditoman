@@ -1,27 +1,23 @@
 name: live-check
 on: workflow_dispatch
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
-  preflight-without-relinking:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/iran-visual-2026-12-25, fetch-depth: 0 }
-      - name: The official checks; only the 43-minute internal-link rebuild is left out, on both sides alike
-        run: |
-          set -euo pipefail
-          base=$(git rev-parse origin/main); h="$RUNNER_TEMP/suite"; mkdir "$h"
-          git archive "$base" scripts/preflight | tar -x -C "$h"
-          sed -i 's/ build_links / /' "$h/scripts/preflight/build.sh"; grep -n 'for script in' "$h/scripts/preflight/build.sh"
-          bash "$h/scripts/preflight/run.sh" "$base" "$(git rev-parse HEAD)" "$RUNNER_TEMP/r"
-      - if: always()
-        run: |
-          python3 - <<'P'
-          import json,os
-          r=json.load(open(os.environ['RUNNER_TEMP']+'/r/candidate/comparison.json'))
-          for k,v in r.items():
-              print('RES',k,len(v) if isinstance(v,(list,dict)) else v)
-          for k in ('introduced_browser','seo_new','core_seo','visual','drift_new','lost_edits','changed_page_errors','missing','browser_fail'):
-              for x in (list(r.get(k) or [])[:40]): print('ITEM',k,json.dumps(x,ensure_ascii=False)[:300])
-          P
+        with: { ref: claude/tools-hub-2026-12-25, fetch-depth: 0 }
+      - run: python3 -m pip install --quiet pillow
+      - run: |
+          export PYTHONHASHSEED=0
+          python3 scripts/build_tools.py
+          # only the list page is new; the calculators stay exactly as published
+          git diff --name-only | grep '\.html$' | grep -vxE 'tools(\.en)?\.html' | xargs -r git checkout --
+          git status --short
+          for s in build_markets_atlas build_chrome build_nav build_en_pages build_ar_pages build_lang_pages build_seo make_thumbs build_search build_links audit_editorial_images seo/check; do echo "== $s $(date +%T)"; python3 scripts/$s.py > /tmp/log 2>&1 || { tail -20 /tmp/log; exit 1; }; tail -1 /tmp/log; done
+          git diff --stat -- 'tools*'
+      - run: |
+          git config user.name ditoman-bot; git config user.email bot@ditoman.com
+          git add tools.html tools.en.html && git commit -q -m "Financial tools list, built with the site's own steps"
+          git push -q origin HEAD:refs/heads/claude/tools-hub-built -f
