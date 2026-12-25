@@ -4,11 +4,11 @@ from playwright.sync_api import sync_playwright
 srv=subprocess.Popen([sys.executable,'-c','import http.server as h;h.ThreadingHTTPServer(("",8799),h.SimpleHTTPRequestHandler).serve_forever()'],cwd='site',stdout=-3,stderr=-3); time.sleep(1.5); prob=n=0
 with sync_playwright() as p:
     D=p.devices; pc=dict(viewport=dict(width=1440,height=860))
-    for name,eng,opt in [('chrome-pc',p.chromium,pc),('firefox-pc',p.firefox,pc),('safari-mac',p.webkit,pc),('android',p.chromium,D['Pixel 7']),('iphone',p.webkit,D['iPhone 13']),('iphone-se',p.webkit,D['iPhone SE']),('ipad',p.webkit,D['iPad (gen 7)'])]:
+    for name,eng,opt in [('iphone-se',p.webkit,D['iPhone SE'])]:
         opt={k:v for k,v in opt.items() if k!='default_browser_type'}; br=eng.launch(); cx=br.new_context(**opt); cx.route('**/*',lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
         for l in ['','en.','ar.','de.','es.','fr.','pt.','ru.','tr.','zh.']:
             pg=cx.new_page(); er=[]; pg.on('pageerror',lambda e:er.append(str(e)[:120])); pg.goto('http://localhost:8799/iran.'+l+'html',wait_until='domcontentloaded'); pg.wait_for_timeout(700); pg.locator('#glance').scroll_into_view_if_needed()
-            for y in range(26): pg.evaluate('scrollBy(0,250)'); pg.wait_for_timeout(80)
+            for i in range(10): pg.evaluate("i=>document.querySelectorAll('.ng-pic')[i].scrollIntoView({behavior:'instant'})",i); pg.wait_for_timeout(150)
             for _ in range(20):
                 if pg.evaluate("[...document.querySelectorAll('.ng-bg')].every(i=>i.complete&&i.naturalWidth)"): break
                 pg.wait_for_timeout(400)
