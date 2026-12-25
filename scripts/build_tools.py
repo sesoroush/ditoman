@@ -38,7 +38,7 @@ import tool_icons as I  # noqa: E402
 
 t = F.t
 V = "20261225a"   # version of tools.js and tools.css in the page addresses
-V_HUB = "20261225q"   # version of tools-hub.js and tools-hub.css (tools.html only)
+V_HUB = "20261225r"   # version of tools-hub.js and tools-hub.css (tools.html only)
 HUB = "tools.html"
 HUB_TITLE = ("ابزارهای مالی؛ ماشین‌حساب طلا، ارز، وام، حقوق و تورم | دیتومان", "Iran Finance Calculators: Gold, Loans, Pay, Inflation | Ditoman")
 TOMAN, PCT = ("تومان", "tomans"), ("٪", "%")
