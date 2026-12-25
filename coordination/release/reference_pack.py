@@ -4,7 +4,10 @@
 Run once, from the repository root, after the manager's approval and on a fresh merge with main:
     python3 coordination/release/reference_pack.py
 Then python3 scripts/build_search.py once (the tags are chosen from the search index), the usual chain
-(scripts/preflight/build.sh), the two PDFs, and the official QA run. If the push falls on another day, change DAY.
+(scripts/preflight/build.sh), the two PDFs, and
+    python3 coordination/release/reference_pack.py --finish
+which puts every file that is not part of the pack back as it is on the branch. Then the official QA run.
+If the push falls on another day, change DAY.
 
 Why not scripts/build_companies.py: it rewrites all 178 company pages and drops the "questions" section that was put
 straight into the pages of 128 companies (786aa70a, 13 Dec 2026) and exists in no data file. This helper builds only the
@@ -208,7 +211,33 @@ def listing():
         p.write_text(t, encoding="utf-8")
 
 
+def finish():
+    """After the chain: only the pack's own files stay changed; the site's own upkeep run does the rest after the push."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    keep = {f"{s}{e}" for s in PAGES + ARTICLES + REPEAT for e in (".html", ".en.html")} | {f"pdf/{s}.pdf" for s in ARTICLES}
+    keep |= {"search-index.json", "sitemap.xml", *(f"data/{x}.json" for x in ("editorial", "front", "photos", "links", "tags"))}
+    rows = [(x[:2].strip(), x[3:]) for x in git("status", "--porcelain", "-uall").splitlines()]
+    rows = [(st, p) for st, p in rows if p not in keep and not p.startswith(("coordination/", "data/companies/", "data/series/"))]
+    back = [p for st, p in rows if st in ("M", "D")]
+    for i in range(0, len(back), 200):
+        git("checkout", "--", *back[i:i + 200])
+    for st, p in rows:
+        if st == "??":
+            (ROOT / p).unlink()
+    p = ROOT / "data" / "tags-assigned.json"   # the list of the branch plus the two pages
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d.update({f"{s}.html": v for s, v in TAGS.items()})
+    p.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    p = ROOT / "pdf" / "index.json"            # the download button: the list of the branch plus the two files
+    names = set(json.loads(p.read_text(encoding="utf-8"))) | {s for s in ARTICLES if (ROOT / "pdf" / f"{s}.pdf").exists()}
+    p.write_text(json.dumps(sorted(names), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(back)} other files put back; {len(git('status', '--porcelain', '-uall').splitlines())} files in the pack")
+
+
 def main():
+    if "--finish" in sys.argv:
+        return finish()
     register()
     listing()
     kept = fresh = 0
@@ -230,9 +259,13 @@ def main():
             for slug, old in OLD.items():
                 new = json.loads((ROOT / "data" / "companies" / f"{slug}.json").read_text(encoding="utf-8"))["tagline"]
                 for lang in langs:
+                    pairs = {}   # each spelling once; a new line that begins with the old one must not grow on every pass
                     for esc in (html.escape, lambda s: html.escape(s, quote=False), str):
-                        n += t.count(esc(old[lang]))
-                        t = t.replace(esc(old[lang]), esc(new[lang]))
+                        pairs.setdefault(esc(old[lang]), esc(new[lang]))
+                    for a, b in pairs.items():
+                        either = re.compile("|".join(sorted((re.escape(a), re.escape(b)), key=len, reverse=True)))
+                        n += sum(m.group(0) == a for m in either.finditer(t))
+                        t = either.sub(lambda m: b, t)
             if t != back:
                 p.write_text(t, encoding="utf-8")
     for slug in ARTICLES:
