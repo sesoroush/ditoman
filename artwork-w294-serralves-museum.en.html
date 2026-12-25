@@ -322,7 +322,7 @@ body[data-lang="fa"] .k-card-body h3 { font: 400 2.8rem var(--fa-display); }
   document.querySelectorAll(".k-toggle button").forEach(function (b) {
     b.addEventListener("click", function () { set(b.getAttribute("data-set")); });
   });
-  set(saved === "en" ? "en" : "fa");
+  set(document.documentElement.getAttribute("data-lang-lock") === "en" || saved === "en" ? "en" : "fa");
 })();
 </script>
 

@@ -376,7 +376,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
   document.querySelectorAll(".k-toggle button").forEach(function (b) {
     b.addEventListener("click", function () { set(b.getAttribute("data-set")); });
   });
-  set(saved === "en" ? "en" : "fa");
+  set(document.documentElement.getAttribute("data-lang-lock") === "en" || saved === "en" ? "en" : "fa");
 })();
 </script>
 

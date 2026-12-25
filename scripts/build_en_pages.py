@@ -401,6 +401,18 @@ def card_ids(s):
     return CARD_ID.sub(turn, s)
 
 
+# Layout shift (25 Dec 2026): the page's own language switch (build_companies.JS, shared by the company, art and Iran
+# pages) starts in Persian unless English was saved. On an English twin that hid the English text until lang.js ran,
+# so the hero was first drawn almost empty and then grew (CLS up to 0.6). A twin locked to English starts in English,
+# with the same line build_price_pages.py already uses. The Persian pages keep their line.
+SWITCH_START = 'set(saved === "en" ? "en" : "fa");'
+SWITCH_START_EN = 'set(document.documentElement.getAttribute("data-lang-lock") === "en" || saved === "en" ? "en" : "fa");'
+
+
+def start_in_english(s):
+    return s.replace(SWITCH_START, SWITCH_START_EN)
+
+
 def make_en(src, name, names, static=True):
     src = H1.unpromote_hero(H1.promote(src))   # the Persian page keeps only its Persian title as H1 (h1fix.py)
     old, _, en_title = titles(src, name)
@@ -460,7 +472,7 @@ def make_en(src, name, names, static=True):
                 return f'{attr}"{BASE}{en_name(t)}{rest}"'
         return m.group(0)
     s = re.sub(r'(href=)"([^"#?]*?)((?:[?#][^"]*)?)"', link, s)
-    return put_hreflang(card_ids(s), name)
+    return put_hreflang(card_ids(start_in_english(s)), name)
 
 
 def art_meta():
