@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_companies as B  # noqa: E402
 import fa_only  # noqa: E402  (Persian pages keep their English packed away; it is unpacked before the change)
+import lang_unify  # noqa: E402
 
 ARTICLES = ["iran-top-500-companies", "iran-bank-card-sheba-codes"]
 PAGES = """
@@ -250,6 +251,7 @@ def main():
             page = page[:at.start()] + section(rows) + page[at.start():]
             fresh, kept = fresh + bool(c.get("faq")), kept + (not c.get("faq"))
         (ROOT / f"{slug}.html").write_text(page, encoding="utf-8")
+        lang_unify.fix(ROOT / f"{slug}.html")   # the generator leaves out lang.js; without it the English page hides its text
     n = 0
     for name in REPEAT:
         for ext, langs in ((".html", ("fa", "en")), (".en.html", ("en",))):
