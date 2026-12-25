@@ -9,6 +9,8 @@ Then python3 scripts/build_search.py once (the tags are chosen from the search i
 which puts every file that is not part of the pack back as it is on the branch. Commit, then scripts/build_seo.py and
 --finish once more (the two new pages get their publication time from that commit). Then the official QA run: its
 browser part, scripts/preflight/browser.py, is the one that sees a page whose text is hidden.
+If main moves on after that and none of scripts/, theme.css or the pack's own files changed: merge main, take main's
+search-index.json where it conflicts, run scripts/build_search.py and --finish; the pages need no new build.
 If the push falls on another day, change DAY.
 
 Why not scripts/build_companies.py: it rewrites all 178 company pages and drops the "questions" section that was put
@@ -229,6 +231,11 @@ def finish():
     for st, p in rows:
         if st == "??":
             (ROOT / p).unlink()
+    p = ROOT / "search-index.json"             # entries of other pages stay as the site's own run last wrote them
+    old = {x["u"]: x for x in json.loads(git("show", "HEAD:search-index.json"))}
+    mine = {f"{s}.html" for s in PAGES + ARTICLES + REPEAT}
+    rows = [x if x["u"] in mine or x["u"] not in old else old[x["u"]] for x in json.loads(p.read_text(encoding="utf-8"))]
+    p.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     p = ROOT / "data" / "tags-assigned.json"   # the list of the branch plus the two pages
     d = json.loads(p.read_text(encoding="utf-8"))
     d.update({f"{s}.html": v for s, v in TAGS.items()})
