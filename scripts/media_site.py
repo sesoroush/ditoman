@@ -33,6 +33,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from picture_size import image_size  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG, STATE = ROOT / "data" / "media-site.json", ROOT / "scripts" / "media-state.json"
 SITE = "https://ditoman.com/"
@@ -132,6 +135,22 @@ def _head(text):
     return text[:m.end()] + add + text[m.end():] if m and add else text
 
 
+HERO = re.compile(r'(<div class="hero-image"><img\b)([^>]*?\ssrc="([^"]*)"[^>]*>)')
+RESERVED = re.compile(r' data-room style="aspect-ratio:auto \d+/\d+"')
+
+
+def _room(text):
+    """The main picture of 900 pages has no size in its tag, so the text under it jumps when it arrives, and from a second
+    host it arrives a little later. Its shape is written into the tag: the room is kept, nothing else changes."""
+    def one(m):
+        base = next((b for b in bases() if m.group(3).startswith(b)), None)
+        if not base or re.search(r"\s(style|width|height)=", m.group(2)):
+            return m.group(0)
+        size = image_size(ROOT / urllib.parse.unquote(m.group(3)[len(base):]))
+        return f'{m.group(1)} data-room style="aspect-ratio:auto {size[0]}/{size[1]}"{m.group(2)}' if size else m.group(0)
+    return HERO.sub(one, text)
+
+
 def _swap(text):
     full, short = _rx()
 
@@ -147,7 +166,7 @@ def served(text, name="page.html"):
     src = local(text, name)
     new = _swap(src)
     if name.endswith(".html"):
-        new = _head(new)
+        new = _room(_head(new))
     if new == src:
         return src
     if local(new, name) != src:
@@ -159,6 +178,7 @@ def served(text, name="page.html"):
 def local(text, name="page.html"):
     """Repository paths again: full ditoman.com addresses in meta tags, JSON-LD and feeds, relative ones elsewhere."""
     text = re.sub(r'<link rel="preconnect" href="[^"]*" data-media />|<script data-media>.*?</script>', "", text, flags=re.S)
+    text = RESERVED.sub("", text)
     found = [b for b in bases() if b in text]
     for b in found:
         if name.endswith(".xml"):

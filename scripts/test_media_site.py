@@ -72,6 +72,13 @@ assert 'content="https://ditoman.com/social' not in new and f'src="{BASE}social/
 assert "social/a/none.webp" in new and '"social/a/post.webp":"' in new, "post.webp of the feed is asked for as card.webp"
 assert (root / "feed.xml").read_text() == feed.replace(m.SITE, BASE)
 assert m.served(new) == new, "twice changes nothing"
+# the main picture gets its shape in the tag, so the page does not jump; only when it has no size of its own
+real = root / "social/a/hero.png"; real.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * 8 + (1254).to_bytes(4, "big") + (836).to_bytes(4, "big"))
+m.save({**m.state(), "social/a/hero.png": [0, m.blob(real), "2026-01-01"]})
+hero = '<meta charset="utf-8" /><div class="hero-image"><img lang="fa" src="social/a/hero.png" srcset="social/a/hero.png 9w" alt="x"></div>'
+assert ' data-room style="aspect-ratio:auto 1254/836" lang="fa" src="' + BASE in m.served(hero) and m.local(m.served(hero)) == hero
+sized = hero.replace("<img ", '<img width="5" height="5" '); assert "data-room" not in m.served(sized) and m.local(m.served(sized)) == sized
+real.unlink(); m.save({k: v for k, v in m.state().items() if k in PICS})
 assert m.local(new) == page and m.local((root / "feed.xml").read_text(), "feed.xml") == feed
 assert not m.check()
 
