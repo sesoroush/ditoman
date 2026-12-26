@@ -41,8 +41,8 @@ jobs:
         run: |
           python3 scripts/pages_trim.py
           python3 scripts/media_site.py plan
+          python3 scripts/media_site.py live 400 --heal   # those already moved, before new ones (move asks each new one itself)
           python3 scripts/media_site.py move
-          python3 scripts/media_site.py live --heal
           python3 scripts/media_site.py apply
           python3 scripts/pages_trim.py
       - name: Published size and growth, both sites

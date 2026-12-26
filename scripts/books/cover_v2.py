@@ -159,6 +159,11 @@ def make(slug, out=None, english=None):
         pg.goto(tmp.as_uri(), wait_until="load")
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(400)
+        # A title over two lines, or text that reaches the footer: step the title down from 130 px (never below 90).
+        size = pg.evaluate("""()=>{const t=document.querySelector('.t'),h=document.querySelector('.hk'),f=document.querySelector('.foot');
+          let s=130; const fits=()=>Math.round(t.getBoundingClientRect().height/(s*1.14))<=2 && h.getBoundingClientRect().bottom<=f.getBoundingClientRect().top-20;
+          while(s>90 && !fits()){s-=5; t.style.fontSize=s+'px'}
+          return s}""")
         ok = pg.evaluate("""()=>{const r=document.querySelector('.hk').getBoundingClientRect(),f=document.querySelector('.foot').getBoundingClientRect();
           const t=document.querySelector('.t').getBoundingClientRect(),R=document.querySelector('.R').getBoundingClientRect();
           return [Math.round(r.bottom),Math.round(f.top),Math.round(t.left),Math.round(R.left)]}""")
@@ -178,7 +183,7 @@ def make(slug, out=None, english=None):
     im.save(out / "post.webp", "WEBP", quality=90, method=6); media_slim.fit(out / "post.webp", im)
     im.resize((1200, 675), Image.LANCZOS).save(out / "card.webp", "WEBP", quality=82, method=6)
     im.crop((60, 150, 700, 790)).resize((240, 240), Image.LANCZOS).save(out / "thumb.webp", "WEBP", quality=78, method=6)
-    print(f"cover v2 {slug}: hook ends {ok[0]}, footer starts {ok[1]}")
+    print(f"cover v2 {slug}: title {size}px, hook ends {ok[0]}, footer starts {ok[1]}")
     if ok[0] > ok[1] - 20:
         print("COVER TEXT DOES NOT FIT: shorten the hook or the title")
         return 2

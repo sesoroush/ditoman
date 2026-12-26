@@ -15,8 +15,9 @@ address a reader's browser asks for changes, and only for a picture that already
 A picture whose file changed after it moved is served from ditoman.com again until the media site has the new one.
 The old address stays published for hold_days after no page names it (scripts/pages_trim.py reads left_out()).
 
-  python3 scripts/media_site.py plan | move [--limit-mb N] | apply [pages] | restore [pages] | check | live [--heal] | report
+  python3 scripts/media_site.py plan | move [--limit-mb N] | apply [pages] | restore [pages] | check | live [n] [--heal] | report
 """
+import collections
 import datetime
 import functools
 import hashlib
@@ -27,8 +28,13 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from picture_size import image_size  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG, STATE = ROOT / "data" / "media-site.json", ROOT / "scripts" / "media-state.json"
@@ -129,6 +135,22 @@ def _head(text):
     return text[:m.end()] + add + text[m.end():] if m and add else text
 
 
+HERO = re.compile(r'(<div class="hero-image"><img\b)([^>]*?\ssrc="([^"]*)"[^>]*>)')
+RESERVED = re.compile(r' data-room style="aspect-ratio:auto \d+/\d+"')
+
+
+def _room(text):
+    """The main picture of 900 pages has no size in its tag, so the text under it jumps when it arrives, and from a second
+    host it arrives a little later. Its shape is written into the tag: the room is kept, nothing else changes."""
+    def one(m):
+        base = next((b for b in bases() if m.group(3).startswith(b)), None)
+        if not base or re.search(r"\s(style|width|height)=", m.group(2)):
+            return m.group(0)
+        size = image_size(ROOT / urllib.parse.unquote(m.group(3)[len(base):]))
+        return f'{m.group(1)} data-room style="aspect-ratio:auto {size[0]}/{size[1]}"{m.group(2)}' if size else m.group(0)
+    return HERO.sub(one, text)
+
+
 def _swap(text):
     full, short = _rx()
 
@@ -144,7 +166,7 @@ def served(text, name="page.html"):
     src = local(text, name)
     new = _swap(src)
     if name.endswith(".html"):
-        new = _head(new)
+        new = _room(_head(new))
     if new == src:
         return src
     if local(new, name) != src:
@@ -156,6 +178,7 @@ def served(text, name="page.html"):
 def local(text, name="page.html"):
     """Repository paths again: full ditoman.com addresses in meta tags, JSON-LD and feeds, relative ones elsewhere."""
     text = re.sub(r'<link rel="preconnect" href="[^"]*" data-media />|<script data-media>.*?</script>', "", text, flags=re.S)
+    text = RESERVED.sub("", text)
     found = [b for b in bases() if b in text]
     for b in found:
         if name.endswith(".xml"):
@@ -280,14 +303,47 @@ def manifest(i):
         return None
 
 
-def answers(rel):
-    """The picture answers at its media address with the size of the file here."""
-    e = state()[rel]
-    try:
-        s, h, _ = get(config()["sites"][e[0]]["base"] + urllib.parse.quote(rel), "HEAD")
-        return s == 200 and int(h.get("Content-Length", -1)) == (ROOT / rel).stat().st_size and h.get("Content-Type", "").startswith("image/")
-    except Exception:
+WHY = collections.Counter()   # why pictures did not answer, for the log: a limit (429), a time-out, a wrong size ...
+THREADS = 8                   # at a time; the media host is asked politely
+SILENT = []                   # pictures that did not answer after every pause; past 60 the rest are not asked at all
+
+
+def answers(rel, tries=4):
+    """The picture answers at its media address with the size of the file here. A refusal because of too many questions
+    (429, 403, 5xx) or a lost connection says nothing about the picture: it is asked again after a pause."""
+    if len(SILENT) > 60:
         return False
+    e = state()[rel]
+    url = config()["sites"][e[0]]["base"] + urllib.parse.quote(rel)
+    for n in range(tries):
+        wait = 3 * 3 ** n
+        try:
+            s, h, _ = get(url, "HEAD")
+            if s == 200 and int(h.get("Content-Length", -1)) == (ROOT / rel).stat().st_size and h.get("Content-Type", "").startswith("image/"):
+                return True
+            why = f"answer {s}, {h.get('Content-Length')} bytes, {h.get('Content-Type')}"
+            wait = 3
+        except urllib.error.HTTPError as exc:
+            why = f"HTTP {exc.code}"
+            if exc.code == 404:
+                WHY[why] += 1
+                return False
+            if (exc.headers.get("Retry-After") or "").isdigit():
+                wait = min(60, int(exc.headers["Retry-After"]))
+        except Exception as exc:
+            why = f"{type(exc).__name__}: {exc}"[:90]
+        WHY[why] += 1
+        if n < tries - 1:
+            time.sleep(wait)
+    SILENT.append(rel)
+    return False
+
+
+def why():
+    if WHY:
+        print("media site: answers other than the picture: " + "; ".join(f"{k} ({v})" for k, v in WHY.most_common(6)))
+        WHY.clear()
+    SILENT.clear()
 
 
 def move(limit_mb=None):
@@ -311,8 +367,9 @@ def move(limit_mb=None):
         if limit_mb and size > limit_mb * 1e6:
             break
         todo.append((rel, now))
-    with ThreadPoolExecutor(16) as ex:
+    with ThreadPoolExecutor(THREADS) as ex:
         ok = list(ex.map(lambda x: answers(x[0]), todo))
+    why()
     bad = [r for (r, _), k in zip(todo, ok) if not k]
     if todo and len(bad) > max(5, len(todo) // 50):
         sys.exit(f"media site: {len(bad)} of {len(todo)} pictures do not answer; nothing moved. First: {bad[:5]}")
@@ -334,24 +391,29 @@ def check():
 
 
 def live(sample=None, heal=False):
-    """Every moved picture answers at its media address (or a sample of n). heal: one that does not, asked three times,
-    goes back to its address on ditoman.com. When a whole media site is silent nothing is changed: that is an outage,
-    and the pages ask the old address themselves (_head)."""
-    import time
+    """Every moved picture is in its media site's manifest with the content the pages expect (one question for all), and
+    answers at its address: all of them, or n a day in turn (GitHub limits how many questions one machine may ask).
+    heal: one that does not goes back to its address on ditoman.com. When a whole media site is silent nothing is
+    changed: that is an outage, and the pages ask the old address themselves (_head)."""
     from concurrent.futures import ThreadPoolExecutor
-    rels = [r for r in state() if good(r)]
-    if sample and len(rels) > sample:
-        rels = rels[::max(1, len(rels) // sample)]
-    with ThreadPoolExecutor(16) as ex:
-        bad = [r for r, k in zip(rels, ex.map(answers, rels)) if not k]
-    for _ in range(2 if heal else 0):
-        if bad:
-            time.sleep(45)
-            bad = [r for r in bad if not answers(r)]
-    print(f"media site: {len(rels)} pictures asked, {len(bad)} do not answer {bad[:10]}")
+    rels = sorted(r for r in state() if good(r))
+    held = {i: (manifest(i) or {}).get("files") for i in {state()[r][0] for r in rels}}
+    if any(h is None for h in held.values()):
+        print("::error::A media site does not give its manifest. Nothing was changed.")
+        return rels
+    gone = [r for r in rels if held[state()[r][0]].get(r) != state()[r][1]]
+    ask = [r for r in rels if r not in set(gone)]
+    if sample and len(ask) > sample:
+        step = -(-len(ask) // sample)
+        ask = ask[datetime.datetime.now(datetime.timezone.utc).date().toordinal() % step::step]
+    with ThreadPoolExecutor(THREADS) as ex:
+        silent = [r for r, k in zip(ask, ex.map(answers, ask)) if not k]
+    why()
+    bad = gone + silent
+    print(f"media site: {len(rels)} moved, {len(gone)} not in the manifest as expected; {len(ask)} asked, {len(silent)} do not answer {bad[:10]}")
     if heal and bad:
-        if len(bad) > len(rels) // 2:
-            print(f"::error::The media site is silent ({len(bad)} of {len(rels)} pictures). Nothing was changed.")
+        if len(gone) > len(rels) // 2 or len(silent) > len(ask) // 2:
+            print(f"::error::The media site is silent ({len(gone)} of {len(rels)} not in the manifest, {len(silent)} of {len(ask)} no answer). Nothing was changed.")
             return bad
         st = dict(state())
         for r in bad:

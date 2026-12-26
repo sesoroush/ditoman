@@ -72,6 +72,13 @@ assert 'content="https://ditoman.com/social' not in new and f'src="{BASE}social/
 assert "social/a/none.webp" in new and '"social/a/post.webp":"' in new, "post.webp of the feed is asked for as card.webp"
 assert (root / "feed.xml").read_text() == feed.replace(m.SITE, BASE)
 assert m.served(new) == new, "twice changes nothing"
+# the main picture gets its shape in the tag, so the page does not jump; only when it has no size of its own
+real = root / "social/a/hero.png"; real.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * 8 + (1254).to_bytes(4, "big") + (836).to_bytes(4, "big"))
+m.save({**m.state(), "social/a/hero.png": [0, m.blob(real), "2026-01-01"]})
+hero = '<meta charset="utf-8" /><div class="hero-image"><img lang="fa" src="social/a/hero.png" srcset="social/a/hero.png 9w" alt="x"></div>'
+assert ' data-room style="aspect-ratio:auto 1254/836" lang="fa" src="' + BASE in m.served(hero) and m.local(m.served(hero)) == hero
+sized = hero.replace("<img ", '<img width="5" height="5" '); assert "data-room" not in m.served(sized) and m.local(m.served(sized)) == sized
+real.unlink(); m.save({k: v for k, v in m.state().items() if k in PICS})
 assert m.local(new) == page and m.local((root / "feed.xml").read_text(), "feed.xml") == feed
 assert not m.check()
 
@@ -93,6 +100,23 @@ assert PICS[0] not in moved() and PICS[0] not in m.left_out() and 'src="social/a
 sh("add", "-A"); sh("commit", "-qm", "2"); put(PICS[0]); m.move()
 assert PICS[0] not in moved(), "changed today: stays on the main site for two days"
 sh("commit", "-q", "--amend", "--no-edit", "--date=2026-01-02T00:00:00Z", when="2026-01-02T00:00:00Z"); m.move(); assert PICS[0] in moved()
+
+# a refusal (too many questions) is asked again; a site that only refuses changes nothing
+class Busy(Quiet):
+    left = 0
+    def do_HEAD(self):
+        if Busy.left > 0:
+            Busy.left -= 1
+            self.send_response(429); self.send_header("Content-Length", "0"); self.end_headers()
+        else: super().do_HEAD()
+srv.RequestHandlerClass = functools.partial(Busy, directory=str(web))
+Busy.left = 3; assert m.live(heal=True) == [] and moved() == set(PICS), "a short refusal moves nothing back"
+Busy.left = 999; assert len(m.live(heal=True)) == 3 and moved() == set(PICS); Busy.left = 0
+# the manifest names other content than the pages expect: that picture goes back
+keep = (web / "manifest.json").read_text(); bad = json.loads(keep); bad["files"][PICS[1]] = "0" * 16
+(web / "manifest.json").write_text(json.dumps(bad)); assert m.live(1, heal=True) == [] and moved() == {PICS[0], PICS[2]}
+(web / "manifest.json").write_text(keep); m.move(); assert moved() == set(PICS)
+(web / "manifest.json").rename(web / "m"); assert len(m.live(heal=True)) == 3 and moved() == set(PICS); (web / "m").rename(web / "manifest.json")
 
 # a picture that stops answering goes back; a silent media site changes nothing
 (web / PICS[2]).unlink(); assert m.live(heal=True) == [] and moved() == set(PICS[:2])
