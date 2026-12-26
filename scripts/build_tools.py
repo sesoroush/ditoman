@@ -542,7 +542,7 @@ def credits():
         if p["licence_url"]:
             lic = '<a href="' + e(p["licence_url"]) + '" rel="noopener license">' + lic + "</a>"
         rows.append("<li><span>" + t(*names[key]) + '</span> <a href="' + e(p["page"]) + '" rel="noopener"><bdi translate="no">' + e(p["author"] or "Wikimedia Commons") + "</bdi></a> " + lic + "</li>")
-    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است (پرچم‌ها از مجموعه‌ی flag-icons) و برای این کارت‌ها از زمینه جدا، بریده و کوچک شده.", "The photos come from Wikimedia Commons (the flags from flag-icons), cut out from their backgrounds, cropped and resized for these cards.") + "</p><ul>" + "".join(rows) + "</ul></details>"
+    return '<details class="tl-cr"><summary>' + t("عکس‌های این صفحه", "Photos on this page") + "</summary><p>" + t("عکس‌ها از ویکی‌مدیا کامنز است (پرچم‌ها از مجموعه‌ی flag-icons) و برای این کارت‌ها از زمینه جدا، بریده و کوچک شده. رنگ قلک به فیروزه‌ای تغییر داده شده است.", "The photos come from Wikimedia Commons (the flags from flag-icons), cut out from their backgrounds, cropped and resized for these cards. The money jar was recoloured in turquoise.") + "</p><ul>" + "".join(rows) + "</ul></details>"
 
 
 # other words people type for the same tool
