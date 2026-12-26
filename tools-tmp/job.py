@@ -1,7 +1,7 @@
 import json,urllib.request,urllib.parse,os,re,time,io,html
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'DitomanBot/1.0 (https://ditoman.com; editorial photo selection)'}
-T={'kolak':['turquoise glazed jar Iran','turquoise glazed jug Iran','turquoise blue pottery Iran','سفال فیروزه ای','قلک سفالی'],'met':['jar Kashan turquoise glaze','Persian turquoise vase','Seljuk turquoise jug'],'lalejin':['Lalejin pottery','سفال لالجین'],'bank':['ceramic money box green glaze','money box pottery glazed green']}
+T={'jar':['jar turquoise glaze','turquoise jar','turquoise glazed vase','fritware turquoise jar'],'jug':['ewer turquoise glaze','jug turquoise Iran','turquoise pottery'],'kash':['Kashan jar','Parthian glazed jar','blue glazed jar Iran'],'bank':['Spardose Keramik','pottery money box','tirelire']}
 def get(u,n=7):
     for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
