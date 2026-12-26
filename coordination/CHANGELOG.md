@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-26 · Economy & markets · independence behind closed doors: leaving the parental home (news desk)
+- گزارش دوزبانه `youth-independence-leaving-parental-home-iran` از پیش‌نویس آماده مدیر (PDF): سن ترک خانه والدین در اروپا (یورواستات ۲۰۲۵)، شواهد ایران (داده ۱۹۸۴ تا ۲۰۱۶)، بیکاری جوانان بهار ۱۴۰۵ و سهم مسکن از خرج خانوار شهری ۱۴۰۴؛ عددهایی که منبعشان باز نشد حذف شد. عکس آرشیوی همان پیش‌نویس: ساختمان‌های تهران، ۲۰۰۸ (Farzaaaad2000، CC BY-SA 3.0، برش‌خورده)، مربع شبکه‌ها با نشان D، PDF و کارت فهرست. پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-26 · Lights On · two Iranian physicists in the top 100 women scientists list (news desk)
 - گزارش دوزبانه `iran-women-physicists-top-100-ad-index-2027` از میز خبر: مریم زینلی (صنعتی شریف) و عبیده جعفری (صنعتی اصفهان) در فهرست ۱۰۰ زن دانشمند برتر AD Scientific Index نسخه ۲۰۲۷؛ عددها با چهار منبع سنجیده شد و روش رتبه‌بندی (شاخص اچ) توضیح داده شد. عکس واقعی آشکارساز CMS که مدیر روی کارت گذاشت (فقط برش و تغییر اندازه؛ نام عکاس و مجوز روی کارت نیامده و از مدیر خواسته شد)، مربع شبکه‌ها با نشان D، PDF و کارت فهرست. پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
