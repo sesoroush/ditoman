@@ -2262,3 +2262,16 @@ body[data-nav="2"] .fo2 .fo-eds a:hover, body[data-nav="2"] .fo2 .fo-eds a:focus
 body[data-nav="2"] .fo2 .fo-eds-h { margin-inline-end: 4px; }
 @media (max-width: 900px) { body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-nav="2"] .fo2 .fo-base2 { flex-direction: column; align-items: flex-start; } }
 /* nav-v2:end */
+
+/* carpet:start  Persian carpet as a quiet signature (26 Dec 2026). Source of both images: the Ardabil Carpet, 1539-40, public domain (data/iran/visual.json). */
+/* 1. every page: the carpet's border runs along the top of the footer */
+body footer.fo { background: #090909 url(img/carpet-band.webp) center top / auto 30px repeat-x !important; padding-top: 30px !important; }
+/* 2. home page: "Know Iran through data" is framed by the carpet's border, above and below */
+body[data-fp="o"] .fp > #navigator.fp-nav { padding: 52px 0 46px !important; border: 0 !important; background: url(img/carpet-band.webp) center top / auto 30px repeat-x, url(img/carpet-band.webp) center bottom / auto 30px repeat-x !important; }
+body[data-fp="o"] .fp > #navigator.fp-nav::before { display: none; }
+/* 3. arts, culture and heritage: the opening block */
+.fp > .hub-hero:has(+ #encyclopedia) { padding: clamp(34px, 6vw, 64px) clamp(18px, 4vw, 44px) !important; border: 0 !important; border-radius: 12px; background: linear-gradient(90deg, rgba(16, 10, 14, .5), rgba(16, 10, 14, .82)), #4a1420 url(img/carpet-field.webp) center / cover !important; }
+html[data-lang="en"] .fp > .hub-hero:has(+ #encyclopedia), html[dir="ltr"] .fp > .hub-hero:has(+ #encyclopedia) { background: linear-gradient(270deg, rgba(16, 10, 14, .5), rgba(16, 10, 14, .82)), #4a1420 url(img/carpet-field.webp) center / cover !important; }
+body:not(#_):not(#_) .fp > .hub-hero:has(+ #encyclopedia) :is(h1, p, h1 *, p *) { color: #fff !important; }
+@media (max-width: 700px) { body footer.fo { background-size: auto 24px !important; padding-top: 24px !important; } }
+/* carpet:end */
