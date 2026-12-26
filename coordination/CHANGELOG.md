@@ -9,6 +9,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-26 · News desk · five reports with real photos supplied by management
+- پنج گزارش دوزبانه از میز خبر، هر کدام با عکس واقعی که مدیر روی کارت گذاشته بود (فقط برش و تغییر اندازه)، PDF، مربع شبکه‌ها با نشان D و کارت فهرست: `china-belt-road-private-firms-ecrl` (پل راه‌آهن ساحل شرقی مالزی، angys، CC BY-SA 4.0)، `liqvan-cheese-ripening-caves` (روستای لیقوان، Mr.farshbaf، CC BY-SA 4.0)، `frankincense-supply-traceability` (درخت کندر در وادی دوکه، Krzysztof Ziarnek, Kenraiz، CC BY-SA 4.0)، `unusual-buildings-converted-into-homes` (برج مراقبت فِرن، عکس آرشیوی، Peter Moore، CC BY-SA 2.0)، `iran-budget-1406-salary-rise-tax-exemption` (ساختمان مجلس، عکس آرشیوی، Ataramesh، CC BY-SA 4.0؛ فقط بُعد اقتصادی، بدون نام مقام و بدون داوری، طبق تأیید مدیر).
+- ثبت در `data/editorial.json`، `data/photos.json`، `data/tags-assigned.json`، `pdf/index.json` و `sitemap.xml` (ده خط تازه، دستی). `search-index.json` و صفحه اول را workflowهای خود سایت می‌سازند. پست تلگرام هر گزارش جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-26 · Learn · Irving Kahn and the margin of safety (news desk)
 - گزارش دوزبانه `irving-kahn-86-years-margin-of-safety` از میز خبر: زندگی کاری ایروینگ کان (۱۹۰۵ تا ۲۰۱۵)، معامله ۳۰۰ دلاری ژوئن ۱۹۲۹، شاگردی بنجامین گراهام، حاشیه امنیت و درس‌های آن؛ با بلومبرگ، وال‌استریت ژورنال، فوروارد و ویکی‌پدیا سنجیده شد. فقط بُعد اقتصادی و آموزنده. عکس آرشیوی داده مدیر: جمعیت مقابل بورس نیویورک، ۱۹۲۹ (کتابخانه کنگره آمریکا، بدون محدودیت شناخته‌شده برای انتشار، برش‌خورده) به جای کارت داده قبلی؛ مربع شبکه‌ها با نشان D، PDF و کارت فهرست. انتشار با تأیید مدیر (SMA)؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
