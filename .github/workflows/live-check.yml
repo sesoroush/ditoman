@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: helper, sparse-checkout: tools-tmp }
       - uses: actions/checkout@v4
-        with: { ref: claude/iran-glance-map-2026-12-25, path: site }
+        with: { ref: claude/tools-hub-2026-12-25, path: site }
       - run: pip install --quiet playwright && playwright install --with-deps chromium firefox webkit > /tmp/i.log 2>&1 || (tail -20 /tmp/i.log; exit 1)
       - run: python3 helper/tools-tmp/browsers.py
       - if: always()
