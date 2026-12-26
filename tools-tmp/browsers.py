@@ -4,7 +4,7 @@ srv=subprocess.Popen([sys.executable,'-c','import http.server as h;h.ThreadingHT
 with sync_playwright() as p:
     D=p.devices; pc=dict(viewport=dict(width=1440,height=860))
     for name,eng,opt in [('chrome-pc',p.chromium,pc),('firefox-pc',p.firefox,pc),('safari-mac',p.webkit,pc),('android',p.chromium,D['Pixel 7']),('iphone',p.webkit,D['iPhone 13']),('iphone-se',p.webkit,D['iPhone SE']),('ipad',p.webkit,D['iPad (gen 7)']),('firefox-small',p.firefox,dict(viewport=dict(width=390,height=780)))]:
-        opt={k:v for k,v in opt.items() if k!='default_browser_type'}; br=eng.launch(); cx=br.new_context(**opt); cx.route('**/*',lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
+        opt={k:v for k,v in opt.items() if k!='default_browser_type'}; br=eng.launch(); cx=br.new_context(locale='fa-IR',**opt); cx.route('**/*',lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
         for f,q in(('tools.html','طلا'),('tools.en.html','gold')):
             pg=cx.new_page(); er=[]; pg.on('pageerror',lambda e:er.append(str(e)[:120])); pg.goto('http://localhost:8799/'+f,wait_until='domcontentloaded'); pg.wait_for_timeout(900)
             H=pg.evaluate('document.documentElement.scrollHeight')
