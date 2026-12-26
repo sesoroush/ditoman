@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-26 · News & analysis · XSTO A6 wheel-legged robot (news desk, waiting for a real photo)
+- گزارش دوزبانه `xsto-a6-wheel-legged-robot-balance` از میز خبر (ورودی: ویدئوی اینترستینگ اینجینیرینگ): ربات چرخ‌پای ۵ کیلویی A6 از XSTO، عددهای سازنده، توضیح آونگ وارونه، مقایسه با Ascento و DIABLO و آمار ۲۰۲۵ فدراسیون جهانی رباتیک؛ ده منبع. فقط متن (meta.json، دو مقاله و فایل تلگرام) روی شاخه `desk/2026-12-26-xsto-a6-wheel-legged-robot-balance` است. شش عبارت جست‌وجو در ویکی‌انبار عکس آزادی از خود ربات نداد؛ طبق استاندارد تصویر، صفحه، PDF، مربع و کارت فهرست تا رسیدن عکس واقعی ساخته نمی‌شود و چیزی منتشر نشده است.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-26 · News & analysis · China's CE-25A all-electric plane, first piloted flight (news desk)
 - گزارش دوزبانه `china-comac-ce-25a-electric-plane-first-piloted-flight` از میز خبر (متن از اجرای ۱۴:۴۵ UTC، هفت منبع). تصویر: به دستور مستقیم مدیر روی کارت (۲۶ دسامبر ۲۰۲۶، ۱۸:۳۸)، همان تصویری که خودش پیوست کرد؛ ساخته هوش مصنوعی است و در شرح عکس سایت (فارسی و انگلیسی) و خط اعتبار تلگرام با برچسب «تصویر مفهومی، ساخته هوش مصنوعی؛ عکس خودِ هواپیمای CE-25A نیست» آمده و در `data/editorial.json` با kind=illustration ثبت شده است (در photos.json ثبت نشد). جست‌وجوی ویکی‌انبار با پنج عبارت عکس آزادی از خود هواپیما نداد. مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
