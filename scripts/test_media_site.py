@@ -94,6 +94,23 @@ sh("add", "-A"); sh("commit", "-qm", "2"); put(PICS[0]); m.move()
 assert PICS[0] not in moved(), "changed today: stays on the main site for two days"
 sh("commit", "-q", "--amend", "--no-edit", "--date=2026-01-02T00:00:00Z", when="2026-01-02T00:00:00Z"); m.move(); assert PICS[0] in moved()
 
+# a refusal (too many questions) is asked again; a site that only refuses changes nothing
+class Busy(Quiet):
+    left = 0
+    def do_HEAD(self):
+        if Busy.left > 0:
+            Busy.left -= 1
+            self.send_response(429); self.send_header("Content-Length", "0"); self.end_headers()
+        else: super().do_HEAD()
+srv.RequestHandlerClass = functools.partial(Busy, directory=str(web))
+Busy.left = 3; assert m.live(heal=True) == [] and moved() == set(PICS), "a short refusal moves nothing back"
+Busy.left = 999; assert len(m.live(heal=True)) == 3 and moved() == set(PICS); Busy.left = 0
+# the manifest names other content than the pages expect: that picture goes back
+keep = (web / "manifest.json").read_text(); bad = json.loads(keep); bad["files"][PICS[1]] = "0" * 16
+(web / "manifest.json").write_text(json.dumps(bad)); assert m.live(1, heal=True) == [] and moved() == {PICS[0], PICS[2]}
+(web / "manifest.json").write_text(keep); m.move(); assert moved() == set(PICS)
+(web / "manifest.json").rename(web / "m"); assert len(m.live(heal=True)) == 3 and moved() == set(PICS); (web / "m").rename(web / "manifest.json")
+
 # a picture that stops answering goes back; a silent media site changes nothing
 (web / PICS[2]).unlink(); assert m.live(heal=True) == [] and moved() == set(PICS[:2])
 for r in PICS[:2]: (web / r).unlink()
