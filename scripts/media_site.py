@@ -135,20 +135,21 @@ def _head(text):
     return text[:m.end()] + add + text[m.end():] if m and add else text
 
 
-HERO = re.compile(r'(<div class="hero-image"><img\b)([^>]*?\ssrc="([^"]*)"[^>]*>)')
+IMG = re.compile(r'(<img\b)([^>]*?\ssrc="([^"]*)"[^>]*>)')
 RESERVED = re.compile(r' data-room style="aspect-ratio:auto \d+/\d+"')
 
 
 def _room(text):
-    """The main picture of 900 pages has no size in its tag, so the text under it jumps when it arrives, and from a second
-    host it arrives a little later. Its shape is written into the tag: the room is kept, nothing else changes."""
+    """The main picture of 900 pages and the pictures inside some reports have no size in their tag, so the text under them
+    jumps when they arrive, and from a second host they arrive a little later. Their shape is written into the tag: the
+    room is kept, nothing else changes ("auto": a loaded picture keeps its own shape)."""
     def one(m):
         base = next((b for b in bases() if m.group(3).startswith(b)), None)
         if not base or re.search(r"\s(style|width|height)=", m.group(2)):
             return m.group(0)
         size = image_size(ROOT / urllib.parse.unquote(m.group(3)[len(base):]))
         return f'{m.group(1)} data-room style="aspect-ratio:auto {size[0]}/{size[1]}"{m.group(2)}' if size else m.group(0)
-    return HERO.sub(one, text)
+    return IMG.sub(one, text)
 
 
 def _swap(text):
