@@ -4,10 +4,10 @@
 Run by hand (Pillow, numpy, scipy, opencv). Reads the files the owner supplied in brand/source/ and writes everything the
 site uses to brand/logo/, brand/web/, brand/svg/ and the icon files in the site root.
 
-The two wordmarks are the approved ones. Nothing is redrawn except two things the master instruction asks for on the Persian
-logo (V2, "gap + line"): a thin black gap around the ring, and the baseline stroke of the letters carried to the ring.
+The two wordmarks are the approved ones. Nothing is redrawn here. The Persian files keep their "fa-v2" names so that every
+page that already points to them shows the final logo.
 
-    Persian  fa-v2-master-hires-white.png   the owner's hi-res logo (white on black); V2 is built from it
+    Persian  fa-v3-final-white.png          the final approved logo (26 Dec 2026), white on black
     English  en-lockup-master.png           the approved serif wordmark; its round O is the geometric T emblem, redrawn as line
                                              art from emblem-neon-1536.png (the same drawing, thin white lines)
 
@@ -37,8 +37,7 @@ BLACK_DISC = np.array([0, 0, 0], np.float32)
 
 # Persian master geometry (measured on brand/source/fa-v2-master-hires-white.png, 4 Dec 2026): centre, outer and inner ring radius
 FA_CX, FA_CY, FA_RO, FA_RI = 1151.3, 352.0, 160.1, 133.9
-FA_GAP = 14            # the black gap between the ring and the letters (V2)
-FA_LINE = (357, 424)   # rows of the baseline stroke of the letters (the tail of the "ت"), carried to the ring on both sides (V2)
+FA3_CX = FA_CX + 24    # ring centre in fa-v3-final-white.png (the "و" side is 24 px longer than in the V2 master)
 WEB_HEIGHTS = {"fa": (42, 84, 126), "en": (36, 72, 108)}
 
 
@@ -76,20 +75,12 @@ def clean(a):
 
 # ---------------------------------------------------------------- Persian V2
 def persian_layers():
-    M = np.array(Image.open(SRC / "fa-v2-master-hires-white.png").convert("L")).astype(np.float32) / 255
-    H, W = M.shape
-    yy, xx = np.mgrid[0:H, 0:W]
-    D = np.hypot(xx - FA_CX, yy - FA_CY)
-    emb = np.clip((FA_RO + 1.5 - D) / 1.2 + 0.5, 0, 1)         # the emblem (ring + lines), soft edge
-    ink = M * emb
-    letters = M * (1 - emb)
-    letters *= np.clip((D - (FA_RO + FA_GAP)) / 1.2 + 0.5, 0, 1)   # V2: a thin gap all around the ring
-    y0, y1 = FA_LINE                                             # V2: the line. The stroke of the letters reaches the ring on both sides
-    for sign, extra in ((+1, 60), (-1, 34)):
-        xa, xb = sorted((int(FA_CX + sign * 140), int(FA_CX + sign * (FA_RO + FA_GAP + extra))))
-        letters[y0:y1 + 1, xa:xb] = 1.0
-    letters, ink = clean(letters), clean(ink)
-    return letters, ink, FA_CX, FA_CY, FA_RI + 3.0           # last: the radius of the disc that the sky fills (a little under the ring)
+    """The final Persian logo approved by the owner on 26 Dec 2026: the supplied artwork with the ring complete and joined to
+    both the "ت" and the "و" by the baseline stroke. The artwork is used as it is; only the ring is split off for the disc."""
+    M = np.array(Image.open(SRC / "fa-v3-final-white.png").convert("L")).astype(np.float32) / 255
+    yy, xx = np.mgrid[0:M.shape[0], 0:M.shape[1]]
+    emb = np.clip((FA_RO + 1.5 - np.hypot(xx - FA3_CX, yy - FA_CY)) / 1.2 + 0.5, 0, 1)
+    return clean(M * (1 - emb)), clean(M * emb), FA3_CX, FA_CY, FA_RI + 3.0   # last: the radius of the disc that the sky fills
 
 
 # ---------------------------------------------------------------- English

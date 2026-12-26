@@ -1464,6 +1464,19 @@ body:not(#_) .fp-chg.fl { color: #5C5248; }
 .pp-main .tr-card b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: var(--mint); }
 .pp-main .tr-card span.d { display: block; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
 
+/* carpet:start  Persian carpet as a quiet signature (26 Dec 2026). Source of both images: the Ardabil Carpet, 1539-40, public domain (data/iran/visual.json). */
+/* 1. every page: the carpet's border runs along the top of the footer */
+body footer.fo { background: #090909 url(img/carpet-band.webp) center top / auto 30px repeat-x !important; padding-top: 30px !important; }
+/* 2. home page: "Know Iran through data" is framed by the carpet's border, above and below */
+body[data-fp="o"] .fp > #navigator.fp-nav { padding: 52px 0 46px !important; border: 0 !important; background: url(img/carpet-band.webp) center top / auto 30px repeat-x, url(img/carpet-band.webp) center bottom / auto 30px repeat-x !important; }
+body[data-fp="o"] .fp > #navigator.fp-nav::before { display: none; }
+/* 3. arts, culture and heritage: the opening block */
+.fp > .hub-hero:has(+ #encyclopedia) { padding: clamp(34px, 6vw, 64px) clamp(18px, 4vw, 44px) !important; border: 0 !important; border-radius: 12px; background: linear-gradient(90deg, rgba(16, 10, 14, .5), rgba(16, 10, 14, .82)), #4a1420 url(img/carpet-field.webp) center / cover !important; }
+html[data-lang="en"] .fp > .hub-hero:has(+ #encyclopedia), html[dir="ltr"] .fp > .hub-hero:has(+ #encyclopedia) { background: linear-gradient(270deg, rgba(16, 10, 14, .5), rgba(16, 10, 14, .82)), #4a1420 url(img/carpet-field.webp) center / cover !important; }
+body:not(#_):not(#_) .fp > .hub-hero:has(+ #encyclopedia) :is(h1, p, h1 *, p *) { color: #fff !important; }
+@media (max-width: 700px) { body footer.fo { background-size: auto 24px !important; padding-top: 24px !important; } }
+/* carpet:end */
+
 /* skin:start (written by scripts/build_chrome.py, do not edit here) */
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
 @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
@@ -2105,7 +2118,7 @@ body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 0; }
 .lg { position: relative; display: none; line-height: 0; }
 .lg > img { position: relative; z-index: 1; }
 .lg-sky { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 0; --sk1: #000; --sk2: #000; --sk3: #000; --glow: rgba(0,0,0,0); --gx: 70%; --gy: 30%; background: radial-gradient(circle at var(--gx) var(--gy), var(--glow) 0, rgba(0,0,0,0) 46%), linear-gradient(165deg, var(--sk1), var(--sk2) 52%, var(--sk3)); transition: --sk1 3s ease, --sk2 3s ease, --sk3 3s ease, --glow 3s ease; }
-.lg-fa .lg-sky { left: 45.686%; top: 12.073%; width: 16.049%; }
+.lg-fa .lg-sky { left: 46.439%; top: 12.073%; width: 15.827%; }
 .lg-en .lg-sky { left: 35.98%; top: 6.951%; width: 12.99%; }
 html[data-sky="night"] .lg-sky { --sk1: #0e2257; --sk2: #0a1a48; --sk3: #060f2c; --glow: rgba(214,226,255,.42); --gx: 72%; --gy: 27%; }
 html[data-sky="dawn"] .lg-sky { --sk1: #3b3a99; --sk2: #c04a86; --sk3: #b87a22; --glow: rgba(255,214,150,.13); --gx: 50%; --gy: 86%; }

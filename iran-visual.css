@@ -38,3 +38,23 @@ body:not(#_) .iv-rh h2{font-size:clamp(1.6rem,3vw,2.2rem)!important;margin:0!imp
 /* punctuation of the photo credit (kept out of the text: lang.js) */
 .iv-au::before { content: ": "; } .iv-au::after { content: ", "; }
 .iv-ancient figcaption b *, .iv-ancient figcaption .iv-cr, .iv-ancient figcaption .iv-cr * { color: #fff !important; }
+
+/* Iran at a glance: a clear photo of what each number counts, the number on the dark foot under it */
+body .ng-glance { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+body[data-sk] .ng-stat.ng-pic, body .ng-stat.ng-pic { --pic: 200px; position: relative; isolation: isolate; overflow: hidden; gap: 2px; padding: calc(var(--pic) - 34px) 16px 13px; border: 0 !important; border-radius: 14px; background: #0b1416 !important; }
+.ng-pic .ng-bg { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: var(--pic); max-width: none; object-fit: cover; transition: transform .7s ease; }
+/* only the join between photo and foot is shaded: the photo keeps its colours */
+.ng-pic::after { content: ""; position: absolute; inset: calc(var(--pic) - 96px) 0 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 20, 22, 0) 0, rgba(11, 20, 22, .82) 66px, #0b1416 98px); }
+body[data-sk] .ng-pic :is(.ng-stat-l, .ng-stat-v, .ng-stat-u, .ng-stat-n, .ng-cap), body[data-sk] .ng-pic :is(.ng-stat-l, .ng-stat-v, .ng-stat-u, .ng-stat-n, .ng-cap) * { color: #fff !important; }
+body[data-sk] .ng-pic .ng-stat-l, body[data-sk] .ng-pic .ng-stat-l * { color: #FFD000 !important; font-size: 1.02rem; font-weight: 800; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+.ng-pic .ng-stat-v { font-size: clamp(1.7rem, 2.9vw, 2.35rem); }
+.ng-pic .ng-stat-n { margin-top: 0; padding-top: 6px; font-size: .8rem; }
+.ng-cap { margin-top: auto; padding-top: 10px; font-size: .74rem; line-height: 1.65; opacity: .82; }
+.ng-cap > span { display: block; font-weight: 700; }
+.ng-cap .iv-cr { font-size: .68rem; }
+@media (hover: hover) { .ng-pic:hover .ng-bg { transform: scale(1.06); } }
+@media (min-width: 1001px) { .ng-glance .ng-pic:nth-child(n + 9) { grid-column: span 2; --pic: 250px; } }
+@media (max-width: 1000px) { body .ng-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 480px) { body[data-sk] .ng-stat.ng-pic, body .ng-stat.ng-pic { --pic: 150px; padding-inline: 11px; } .ng-pic .ng-stat-v { font-size: 1.55rem; } .ng-pic .ng-stat-n { font-size: .74rem; } }
+@media (prefers-reduced-motion: reduce) { .ng-pic .ng-bg { transition: none; } }
+@media (max-width: 350px) { body[data-sk] .ng-pic .ng-stat-l, body[data-sk] .ng-pic .ng-stat-l * { font-size: .88rem; } }

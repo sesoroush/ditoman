@@ -186,6 +186,14 @@ CSS = """
 .pm-map path{stroke:#101F22;stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
 .pm-map path:hover,.pm-map path:focus{stroke:#fff;stroke-width:2;outline:none}
 .pm-map path.on{stroke:#FFD000;stroke-width:3}
+.pm-map path.pm-ln{fill:none;stroke:#e9e3da;stroke-width:.7;pointer-events:none;cursor:default}
+.pm-dt{fill:#fff;stroke:#101F22;stroke-width:.6}
+.pm-names{pointer-events:none}
+.pm-names text{font-family:inherit;font-size:9.6px;font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#090909;stroke:rgba(255,255,255,.55);stroke-width:1.6px;paint-order:stroke;stroke-linejoin:round}
+.pm-names text.i-en{font-size:7.8px;direction:ltr}
+.pm-names text.lt{fill:#fff;stroke:rgba(16,31,34,.6)}
+.pm-names text.pm-out{fill:#fff;stroke:#101F22;stroke-width:2.4px}
+@media (max-width:640px){.pm-map{padding:8px 4px}.pm-names text{font-size:11.4px}.pm-names text.i-en{font-size:8.8px}}
 .pm-leg{display:flex;align-items:center;gap:8px;color:#e9e3da;font-size:.78rem;margin-top:8px;flex-wrap:wrap}
 .pm-leg i{display:inline-block;width:22px;height:10px;border-radius:2px}
 .pm-card{background:#fff;border:1px solid #E2D5C5;border-radius:14px;padding:16px}
@@ -244,7 +252,7 @@ JS = r"""
     k: { v: function (r) { return r.k1; }, f: function (v) { return nf(v) + T(" در هر هزار بزرگسال", " per 1,000 adults"); }, pal: ["#EEF0FA", "#C6CCEE", "#8E99DC", "#4C5BBF", "#192B78"] },
     s: { v: function (r) { return r.s1; }, f: function (v) { return nf(v, 1) + T("٪ سهم شرکت اول", "% leader's share"); }, pal: ["#F7ECF2", "#E8BFD6", "#CF7FAE", "#A3417C", "#5E1A45"] }
   };
-  var layer = "p", sel = null, paths = box.querySelectorAll(".pm-map path");
+  var layer = "p", sel = null, paths = box.querySelectorAll(".pm-map path[data-i]"), tags = box.querySelectorAll(".pm-names text:not(.pm-out)");
   function breaks(k) {
     if (k === "h") return [1, 2, 3, 4];
     if (k === "s") return [17, 20, 23, 26];
@@ -255,6 +263,12 @@ JS = r"""
   function paint() {
     var b = breaks(layer), pal = L[layer].pal;
     paths.forEach(function (p) { var r = R[+p.getAttribute("data-i")]; p.style.fill = pal[cls(layer, L[layer].v(r), b)]; });
+    // a name is dark on a light province and light on a dark one
+    tags.forEach(function (n) {
+      var c = pal[cls(layer, L[layer].v(R[+n.getAttribute("data-n")]), b)], v = c.length === 4 ? c.replace(/([0-9a-f])/gi, "$1$1") : c;
+      var k = [1, 3, 5].map(function (i) { return parseInt(v.substr(i, 2), 16); });
+      n.classList.toggle("lt", k[0] * .3 + k[1] * .59 + k[2] * .11 < 128);
+    });
     var leg = box.querySelector(".pm-leg");
     var labs = layer === "h" ? ["0", "1", "2", "3", "4+"] : layer === "s" ? [T("زیر ۱۷٪", "<17%"), T("۱۷ تا ۲۰٪", "17–20%"), T("۲۰ تا ۲۳٪", "20–23%"), T("۲۳ تا ۲۶٪", "23–26%"), T("۲۶٪ و بیشتر", "26%+")] : [T("کم", "Low"), "", "", "", T("زیاد", "High")];
     leg.innerHTML = pal.map(function (c, i) { return '<span><i style="background:' + c + '"></i> ' + FD(labs[i]) + "</span>"; }).join("");
@@ -316,11 +330,42 @@ JS = r"""
 """
 
 
+# The name of every province stands on the map. index in GEO["provinces"]: (x, y, Persian lines, English lines[, leader end x, y]).
+# A province too small for its name has the name beside the country, with a line to it.
+NAMES = {
+    "West Azerbaijan": (-8, 142, "آذربایجان|غربی", "West|Azerbaijan", 34, 92), "East Azerbaijan": (61, 59, "آذربایجان|شرقی", "East|Azerb."), "Ardabil": (106, 47, "اردبیل", "Ardabil"),
+    "Gilan": (146, 84, "گیلان", "Gilan"), "Kurdistan": (77, 129, "کردستان", "Kurdistan"), "Kermanshah": (62, 162, "کرمانشاه", "Kermanshah"), "Ilam": (22, 226, "ایلام", "Ilam", 60, 200),
+    "Khuzestan": (127, 237, "خوزستان", "Khuzestan"), "North Khorasan": (329, 72, "خراسان|شمالی", "North|Khorasan"), "Golestan": (281, 76, "گلستان", "Golestan"),
+    "Razavi Khorasan": (383, 128, "خراسان|رضوی", "Razavi|Khorasan"), "South Khorasan": (392, 229, "خراسان|جنوبی", "South|Khorasan"), "Sistan and Baluchestan": (422, 372, "سیستان و|بلوچستان", "Sistan and|Baluchestan"),
+    "Bushehr": (140, 336, "بوشهر", "Bushehr", 186, 334), "Hormozgan": (304, 371, "هرمزگان", "Hormozgan"), "Mazandaran": (214, 111, "مازندران", "Mazandaran"), "Semnan": (281, 134, "سمنان", "Semnan"),
+    "Zanjan": (110, 100, "زنجان", "Zanjan"), "Qazvin": (170, 40, "قزوین", "Qazvin", 153, 108), "Markazi": (143, 172, "مرکزی", "Markazi"), "Isfahan": (208, 200, "اصفهان", "Isfahan"),
+    "Chaharmahal and Bakhtiari": (44, 296, "چهارمحال و|بختیاری", "Chaharmahal|and Bakhtiari", 164, 236), "Kohgiluyeh and Buyer Ahmad": (62, 344, "کهگیلویه و|بویراحمد", "Kohgiluyeh and|Buyer Ahmad", 170, 278),
+    "Fars": (240, 332, "فارس", "Fars"), "Kerman": (340, 298, "کرمان", "Kerman"), "Hamadan": (117, 144, "همدان", "Hamadan"), "Lorestan": (103, 192, "لرستان", "Lorestan"), "Yazd": (306, 212, "یزد", "Yazd"),
+    "Qom": (177, 158, "قم", "Qom"), "Tehran": (240, 40, "تهران", "Tehran", 196, 128), "Alborz": (206, 22, "البرز", "Alborz", 173, 115)}
+
+
+def names(rows):
+    """Text on the map. It is hidden from screen readers (each province is already a named button) and lets clicks through."""
+    out = []
+    for i, r in enumerate(rows):
+        x, y, fa, en, *to = NAMES[r["en"]]
+        if to:
+            n = len(fa.split("|"))
+            y0 = y + 3 if to[1] > y + 20 else y - 3
+            out.append(f'<path class="pm-ln" d="M{x},{y0 + (n - 1) * 5} {to[0]},{to[1]}"/><circle class="pm-dt" cx="{to[0]}" cy="{to[1]}" r="1.7"/>')
+        for lang, name in (("i-fa", fa), ("i-en", en)):
+            parts = name.split("|")
+            y1 = y - (len(parts) - 1) * 5.2
+            out.append(f'<text class="{lang}{" pm-out" if to else ""}" data-n="{i}" x="{x}" y="{y1:g}">' + "".join(f'<tspan x="{x}" dy="{0 if k == 0 else 10.4}">{html.escape(w)}</tspan>' for k, w in enumerate(parts)) + "</text>")
+    return '<g class="pm-names" aria-hidden="true">' + "".join(out) + "</g>"
+
+
 def section():
     rows, national = data()
     ins = insights(rows, national)
     tp, ta = ins.pop("tot")
-    vb = " ".join(str(x) for x in GEO["viewBox"])
+    x0, y0, w0, h0 = GEO["viewBox"]
+    vb = f"{x0 - 36} {y0} {w0 + 36} {h0}"  # room on the left for the names that stand beside the country
     paths = "".join(f'<path d="{r["d"]}" data-i="{i}" tabindex="0" role="button" aria-label="{html.escape(r["fa"])} | {html.escape(r["en"])}"><title>{html.escape(r["fa"])} | {html.escape(r["en"])}</title></path>' for i, r in enumerate(rows))
     js_rows = [{k: r[k] for k in ("fa", "en", "cf", "ce", "p", "a", "h", "tx", "tv", "tc", "vc", "pa", "ps")} for r in rows]
     payload = json.dumps({"rows": js_rows, "tot": [tp, ta], "ins": ins}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -348,7 +393,7 @@ def section():
       <div id="pm">
         <div class="pm-tabs" role="group" aria-label="لایه | Layer">{tabs}</div>
         <div class="pm-grid">
-          <figure class="pm-map"><svg viewBox="{vb}" role="group" aria-label="نقشه‌ی استان‌های ایران | Map of Iran's provinces">{paths}</svg>
+          <figure class="pm-map"><svg viewBox="{vb}" role="group" aria-label="نقشه‌ی استان‌های ایران | Map of Iran's provinces">{paths}{names(rows)}</svg>
             <figcaption class="pm-leg"></figcaption></figure>
           <div><div class="pm-card" aria-live="polite"></div>
             <label class="hd2-sr" for="pmPick">{t("انتخاب استان", "Choose a province")}</label>

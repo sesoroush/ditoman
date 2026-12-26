@@ -10,7 +10,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 V = json.loads((ROOT / "data" / "iran" / "visual.json").read_text(encoding="utf-8"))
 IMG = "img/iran-visual/"
-HEAD = '<link rel="stylesheet" href="iran-visual.css?v=20261225c" />'
+HEAD = '<link rel="stylesheet" href="iran-visual.css?v=20261225e" />'
 EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="   # one clear pixel until the script brings the photo
 SCRIPT = '<script src="iran-visual.js?v=20261225" defer></script>'
 

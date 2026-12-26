@@ -2,6 +2,14 @@
 
 If you have time for one question at a stand in Tehran this December, ask the maker what their first customer wanted changed after using the product. The answer can tell you more about an invention than a shelf full of awards.
 
+## Opening day, 26 December: 41 science parks and about 300 technologies
+
+The fair opened today at Iran Mall. Before the opening, the secretary of the national Research and Technology headquarters [told ANA](https://ana.ir/fa/news/1107580/%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%BE%DA%98%D9%88%D9%87%D8%B4-%D9%88-%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C-%D8%A8%D8%A7-%D8%B9%D8%B1%D8%B6%D9%87-530-%D9%85%D8%AD%D8%B5%D9%88%D9%84-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D9%BE%D8%A7%D8%B3%D8%AE-%D8%A8%D9%87-%D9%86%DB%8C%D8%A7%D8%B2%D9%87%D8%A7%DB%8C-%D8%B5%D9%86%D8%B9%D8%AA) that 41 science and technology parks, 335 technology units and 530 products had applied for the thematic section, and that about 300 technologies were selected after review, fewer than one per applying unit. The section has 15 thematic pavilions on about 4,700 square metres of one floor.
+
+[Mehr News](https://www.mehrnews.com/news/7053876/%DB%B2%DB%B2-%D9%85%D8%AD%D8%B5%D9%88%D9%84-%D9%81%D9%86%D8%A7%D9%88%D8%B1%D8%A7%D9%86%D9%87-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%BE%DA%98%D9%88%D9%87%D8%B4-%D9%88-%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C-%D8%B1%D9%88%D9%86%D9%85%D8%A7%DB%8C%DB%8C-%D8%B4%D8%AF) also reported the unveiling of 22 products from 21 universities, research institutes, parks and science towns, in fields ranging from medical equipment to agriculture, water and artificial intelligence.
+
+Alongside the fair, [our new report on Sina's surgery simulator](sina-surgical-simulator-training-before-operating-room.html) looks at how to judge the value of a training technology. We have not confirmed that Sina is taking part this year.
+
 ## When and where is the fair?
 
 Iran’s 27th Exhibition of Research and Technology Achievements and Tech Market runs from Saturday 26 to Tuesday 29 December 2026 at the Iran Mall Exhibition Centre in Tehran. Visiting hours are 9 am to 5 pm local time. The [University of Tehran Science and Technology Park](https://utstpark.ir/research-achievements-2/), which runs the specialist fintech secretariat, lists industrial needs, investment opportunities and new customers for technology companies among the priorities.
