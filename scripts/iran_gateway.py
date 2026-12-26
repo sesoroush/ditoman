@@ -277,6 +277,13 @@ def t_keep_en(obj):
     return f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en" translate="no">{keep(e(obj["en"]))}</span>'
 
 
+def stat_photo(ph):
+    """The photo behind an indicator, its place and its photographer."""
+    return (f'<img class="ng-bg" src="img/iran-visual/{ph["file"]}.webp" width="800" height="600" alt="" loading="lazy" decoding="async" />'
+            f'<span class="ng-cap"><span>{t(ph["subject"])}</span><a class="iv-cr" href="{e(ph["url"])}" target="_blank" rel="noopener"><span>{t(UI["photo"])}</span>'
+            f'<span class="iv-au"><bdi translate="no">{keep(e(ph["author"]))}</bdi></span><bdi translate="no">{keep(e(ph["licence"]))}</bdi></a></span>')
+
+
 def glance():
     cards = []
     for g in NAV["glance"]:
@@ -290,9 +297,9 @@ def glance():
             go = f' <a class="ng-stat-go" href="{e(g["href"])}">{t({"fa": "بیشتر ←", "en": "More →"})}</a>'
         link = f'<b>{name}</b>' if g["url"].startswith("#") else f'<a href="{e(g["url"])}" target="_blank" rel="noopener">{name}</a>'
         cards.append(
-            f'<div class="ng-stat" style="--g:{color}"><span class="ng-stat-l">{t(g["label"])}</span>'
+            f'<div class="ng-stat ng-pic" style="--g:{color}"><span class="ng-stat-l">{t(g["label"])}</span>'
             f'<span class="ng-stat-v">{t(g["value"])}</span>{unit}'
-            f'<span class="ng-stat-n"><span>{t(g["note"])}</span><span class="ng-src">{t(UI["source"])}</span>{link}{go}</span></div>')
+            f'<span class="ng-stat-n"><span>{t(g["note"])}</span><span class="ng-src">{t(UI["source"])}</span>{link}{go}</span>{stat_photo(g["photo"])}</div>')
     return f'''<section class="ng-sec" id="glance">
       <h2>{t(UI["glance_title"])}</h2>
       <p class="ng-lead">{t(UI["glance_lead"])}</p>

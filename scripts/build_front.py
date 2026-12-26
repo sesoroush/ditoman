@@ -715,9 +715,24 @@ def navigator():
     </section>"""
 
 
+def book_today():
+    """«کتاب امروز»: the book with the newest posted_at in data/books/state.json, with its title and picture from
+    search-index.json. None when that book cannot be found there (learn_library then picks a card as before)."""
+    try:
+        state = json.loads((ROOT / "data" / "books" / "state.json").read_text(encoding="utf-8"))
+        posted = [(datetime.datetime.fromisoformat(v["posted_at"]), slug) for slug, v in state.items() if v.get("posted_at")]
+        page = max(posted)[1] + ".html"
+        x = next(x for x in json.loads(media_site.read(ROOT / "search-index.json")) if x["u"] == page)
+        if x.get("t") and x.get("f") and valid_image(x.get("i")) and (ROOT / page).exists():
+            return x
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, StopIteration):
+        pass
+    return None
+
+
 def learn_library(items):
     lesson = next(x for x in items if x["k"] == "lesson")
-    book = next(x for x in items if x["desk"] == "library")
+    book = book_today() or next(x for x in items if x["desk"] == "library")
 
     def box(x, lab_fa, lab_en, more, more_fa, more_en):
         return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{cover(x)}</span>'
