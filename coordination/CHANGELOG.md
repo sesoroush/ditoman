@@ -1472,3 +1472,7 @@
 ### 2026-12-27 · Telegram · ULTRA BLUE truck-loading robot (management request in chat)
 - پست ویدیویی `telegram/ultra-blue-robot-truck-loading.md` (ورودی: ریل اینستاگرام Interesting Engineering؛ ویدیو: کانال رسمی Bastian Solutions). بدون مقاله سایت.
 - Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-27 · News & analysis · overdue national ID cards by the end of winter (news desk)
+- گزارش دوزبانه `iran-national-smart-id-card-backlog-1405` از میز خبر (ورودی: خبر وعده رئیس سازمان ثبت احوال): تحویل همه کارت‌های ملی معوق تا پایان زمستان ۱۴۰۵، صدور و تحویل حداکثر ۲۰روزه از بهار ۱۴۰۶، حدود ۷٫۵ میلیون کارت معوق هنگام آغاز کار رئیس کنونی، اعتبار شناسنامه‌های جلد قرمز، و مقایسه با داده بانک جهانی (ID4D) و کارت بدون تراشه پاکستان. متن خبرگزاری صداوسیما خوانده شد؛ زومیت، دیده‌بان ایران، همشهری آنلاین و خبرآنلاین فقط در حد تیتر. نه منبع، یک محاسبه دیتومان. عکس از خود موضوع (پله دوم) از ویکی‌انبار: `Iranian national identity card.jpg`، Samanmer2002، مالکیت عمومی، برش‌خورده (اصل در `assets/brand-src/photos/desk-idcard-iran.1.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه. خط‌های desk-idcard از `assets/fetch.txt` و نامزدهای استفاده‌نشده پاک شد.
+- Content only. No changes to templates, scripts or workflows.
