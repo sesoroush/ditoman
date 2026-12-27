@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-27 · Economy & markets · why tomatoes get dear in winter (news desk)
+- گزارش دوزبانه `iran-tomato-price-winter-supply-gap-1405` از میز خبر (ورودی: خبر فارس درباره گوجه ۳۹۸ تا ۵۳۰ هزار تومانی و موز ۳۷۰ تا ۳۹۵ هزار تومانی در غرب تهران): منطق فصلی قیمت گوجه در برابر موز وارداتی، پیش‌بینی تولید ۱٫۲ میلیون تن گوجه زمستانه و مقایسه تولید و سرانه با ترکیه، مصر و جهان (فائو ۲۰۲۲). متن خبرهای ایرانی باز نشد و فقط تیتر هفت رسانه نقل شده؛ هشت منبع، چهار محاسبه دیتومان. عکس مرتبط (پله سوم) از ویکی‌انبار: `Tomatoes at a market in Maracaibo.jpg`، Wilfredo Rodríguez (Wilfredor)، CC0، برش‌خورده، با برچسب «بازار ایران نیست» (اصل در `assets/brand-src/photos/desk-tomato-stall.3.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Economy & markets · UK Boxing Day footfall (news desk)
 - گزارش دوزبانه `uk-boxing-day-footfall-discounts-spread-2026` از میز خبر (ورودی: چهار عکس از صفحه گاردین، ۲۷ دسامبر ۲۰۲۶): افت ۹٫۴ درصدی خریداران باکسینگ‌دی بریتانیا به شمارش MRI Software، عددهای سنسورماتیک و نظرسنجی بارکلیز (به نقل از ایونینگ استاندارد)؛ شش منبع، یک محاسبه دیتومان (سرانه). برای ایران و همسایگان عدد مشابهی در منابع نبود. عکس آرشیوی از ویکی‌انبار: `Oxford Street December 2006.jpeg`، Ysangkok، مالکیت عمومی، برش‌خورده (اصل در `assets/brand-src/photos/desk-boxing-x1.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
