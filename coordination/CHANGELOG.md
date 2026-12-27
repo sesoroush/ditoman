@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-27 · Lights on · Iran canned and ready food exports (Claude, manager's request)
+- گزارش دوزبانه `iran-canned-food-ready-meals-export`: کنسرو ماهی، رب و خورشت آماده؛ مقایسه صادرات ۲۰۲۳ (WITS) با همسایگان، واردات عراق و امارات، پنج ایده استارتاپی. رقم‌های تولید برآورد سندیکاست. عکس مرتبط از ویکی‌انبار (Alice Wiegand، CC BY-SA 4.0) با برچسب. پرونده شرکت‌های کنسروی هنوز ساخته نشده.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Economy & markets · why tomatoes get dear in winter (news desk)
 - گزارش دوزبانه `iran-tomato-price-winter-supply-gap-1405` از میز خبر (ورودی: خبر فارس درباره گوجه ۳۹۸ تا ۵۳۰ هزار تومانی و موز ۳۷۰ تا ۳۹۵ هزار تومانی در غرب تهران): منطق فصلی قیمت گوجه در برابر موز وارداتی، پیش‌بینی تولید ۱٫۲ میلیون تن گوجه زمستانه و مقایسه تولید و سرانه با ترکیه، مصر و جهان (فائو ۲۰۲۲). متن خبرهای ایرانی باز نشد و فقط تیتر هفت رسانه نقل شده؛ هشت منبع، چهار محاسبه دیتومان. عکس مرتبط (پله سوم) از ویکی‌انبار: `Tomatoes at a market in Maracaibo.jpg`، Wilfredo Rodríguez (Wilfredor)، CC0، برش‌خورده، با برچسب «بازار ایران نیست» (اصل در `assets/brand-src/photos/desk-tomato-stall.3.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
