@@ -12,6 +12,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-27 · Science & technology · AI, homework and exams: a lesson for startups (Claude, manager's request in chat)
+- گزارش دوزبانه `ai-homework-up-exams-down-startup-lesson` (ورودی: دو اسکرین‌شات از پست اینستاگرام اکونومیست): پژوهش CEPR روی ۲۶٬۸۱۱ دانش‌آموز، آزمایش‌های ترکیه (PNAS)، کنیا (Management Science) و هاروارد (Scientific Reports)، جدول عددها، جدول ۱۵ تا ۵۰ سال و سه ایده استارتاپی؛ نُه منبع. به خواست مدیر برای سرعت، پست تلگرام (۱۹:۱۰ لیسبون) پیش از صفحه رفت و لینک گزارش پس از زنده شدن صفحه به آن اضافه می‌شود. نمودار اکونومیست استفاده نشد؛ عکس آرشیوی از ویکی‌انبار (Arash.pt، CC BY-SA 4.0، شریف ۲۰۱۶، برشی متفاوت از گزارش زنان در مدیریت).
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Economy & markets · China's shipbuilding and Iran's chance (Claude, manager's request)
 - گزارش دوزبانه `china-shipbuilding-rise-iran-shipyards`: پنجاه سال کشتی‌سازی چین، خریداران، فولاد و نیروی کار، قرارداد نفتکش‌های ایران و چین، جایگاه ایران و ترکیه، چهار گام پیشنهادی، کروز، فرهنگ دریا و دو روایت سیاسی و امنیتی. نمودار تحویل کشتی، پنج عکس دارای مجوز از ویکی‌انبار، PDF و پیوند به پرونده شش شرکت. وضعیت امروز کارگاه‌های بندرعباس و بوشهر و رقم رسمی تازه کل کارکنان چین تأیید نشد و در متن آمده است.
 - Content only. No changes to templates, scripts or workflows.
