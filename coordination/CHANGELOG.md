@@ -21,12 +21,13 @@
 
 ### 2026-12-27 · Economy & markets · China's shipbuilding and Iran's chance (Claude, manager's request)
 - گزارش دوزبانه `china-shipbuilding-rise-iran-shipyards`: پنجاه سال کشتی‌سازی چین، خریداران، فولاد و نیروی کار، قرارداد نفتکش‌های ایران و چین، جایگاه ایران و ترکیه، چهار گام پیشنهادی، کروز، فرهنگ دریا و دو روایت سیاسی و امنیتی. نمودار تحویل کشتی، پنج عکس دارای مجوز از ویکی‌انبار، PDF و پیوند به پرونده شش شرکت. وضعیت امروز کارگاه‌های بندرعباس و بوشهر و رقم رسمی تازه کل کارکنان چین تأیید نشد و در متن آمده است.
+- منتشر شد: سایت ۲۷ دسامبر، پست تلگرام ساعت ۱۹:۳۶ به وقت لیسبون (پیام‌های ۱۳۴۶ و ۱۳۴۷). پس از انتشار، توضیح چهار عکس در هر دو زبان از آدرس خام پاک شد. دو خط `ship-adora` در `assets/fetch.txt` دیگر لازم نیست و با تغییر بعدی آن فهرست پاک شود.
 - Content only. No changes to templates, scripts or workflows.
 
 ### 2026-12-27 · Company records · shipbuilding and marine industry (Claude, manager's request)
 - پنج پرونده تازه در بانک شرکت‌ها، فارسی و انگلیسی: `isoico`، `sadra`، `arvandan-shipbuilding`، `nitc`، `khouzestan-oxin-steel`؛ و پیوندهای مرتبط در پرونده `irisl`. دسته تازه «کشتی‌سازی و صنایع دریایی» در `companies.html`. هر عدد منبع و تاریخ دارد؛ رقم‌های گفته خود شرکت‌ها برچسب دارند.
 - عکس‌ها از ویکی‌انبار: Dastaan.tk (CC BY-SA 4.0) و Kees Torn (CC BY-SA 2.0). صدرا، اروندان و اکسین هنوز عکس آزاد ندارند و طرح خنثی گرفته‌اند.
-- گزارش بلند کشتی‌سازی چین و ایران روی شاخه جدا آماده می‌شود و تا تأیید مدیر منتشر نمی‌شود.
+- گزارش بلند کشتی‌سازی چین و ایران همان روز پس از تأیید مدیر منتشر شد (مدخل بالا).
 - Content only. No changes to templates, scripts or workflows.
 
 ### 2026-12-27 · Lights on · Iran canned and ready food exports (Claude, manager's request)
