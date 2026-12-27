@@ -33,7 +33,7 @@ PATTERNS = [
     (re.compile(r"^(\d+) دقیقه$"), lambda m: minutes(m[1])),
     (re.compile(r"^قدم (\d+)$"), lambda m: f"الخطوة {m[1]}"),
     # company tiles of the Iran Navigator branch pages ("همت" is a thousand billion toman, 10^12)
-    (re.compile(r"^رتبه‌ی (\d+) · (.+)$"), lambda m: f"المرتبة {m[1]} · {m[2]}"),
+    (re.compile(r"^رتبه‌ی (\*?\d+) · (.+)$"), lambda m: f"المرتبة {m[1]} · {m[2]}"),
     (re.compile(r"^([\d.]+) همت( \(\d{4}\))?$"), lambda m: f"{m[1]} تريليون تومان{m[2] or ''}"),
     (re.compile(r"^([\d.]+) میلیارد تومان( \(\d{4}\))?$"), lambda m: f"{m[1]} مليار تومان{m[2] or ''}"),
     (re.compile(rf"^(\d+) ({MONTHS_RE})$"), lambda m: greg(m[1], m[2])),

@@ -788,7 +788,7 @@ def map_section(branches, only=None):
                   + (" The map shows the 240 largest; every company is in the list below." if len(items) > 240 else "")}
     return (f'<p class="ir-map-hint">{t(hint)}</p><div class="ir-map" role="group"></div>'
             f'<script type="application/json" id="ir-map-data">{data}</script>'
-            f'<script src="iran-map.js?v=6" defer></script>')
+            f'<script src="iran-map.js?v=7" defer></script>')
 
 
 TOP_JS = r"""

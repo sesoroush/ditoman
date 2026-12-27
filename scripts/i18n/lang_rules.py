@@ -34,7 +34,7 @@ BN = {"zh": "{}亿土曼", "tr": "{} milyar toman", "ru": "{} млрд тома�
 
 
 def tiles(lang, t):
-    m = re.match(r"^Rank (\d+)$", t)
+    m = re.match(r"^Rank (\*?\d+)$", t)
     if m:
         return RANK[lang].format(m[1])
     m = re.match(r"^(\d+(?:\.\d+)?) (trn|bn) toman( \(\d{4}\))?$", t)
