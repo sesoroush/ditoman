@@ -52,12 +52,13 @@ def main(src, out):
     except subprocess.CalledProcessError:
         state = {}
     mine = {rel for rel, e in state.items() if e[0] == CONF["site"]}
-    blobs = {}
+    blobs, ids = {}, set()
     for row in git("ls-tree", "-r", "-z", "HEAD").split("\0"):
         if row:
             meta, rel = row.split("\t", 1)
             if rel in mine:
                 blobs[rel] = meta.split()[2][:16]
+                ids.add(meta.split()[2])
     old = live()
     lost = sorted(set(old.get("files", {})) - set(blobs))
     if lost:
@@ -71,6 +72,9 @@ def main(src, out):
         say(f"Nothing new: {len(blobs)} pictures, {old['bytes'] / 1e6:.0f} MB.")
         return output("publish", "no")
     if blobs:
+        # all pictures in one request; the checkout below would ask for them one by one (about 5 a second), and still does if this fails
+        subprocess.run(["git", "-C", src, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "origin", "--no-tags", "--no-write-fetch-head",
+                        "--recurse-submodules=no", "--filter=blob:none", "--stdin"], text=True, input="\n".join(sorted(ids)) + "\n")
         subprocess.run(["git", "-C", src, "checkout", "-q", "HEAD", "--pathspec-from-file=-", "--pathspec-file-nul"], check=True,
                        text=True, input="\0".join(f":(literal){r}" for r in sorted(blobs)))
     out = pathlib.Path(out)
