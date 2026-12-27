@@ -22,7 +22,8 @@ def localise(page, lang, tr, name, pages):
     side = "fa" if lang == "ar" else "en"   # the copy of the text that this edition shows
 
     def put(o, f=tr):
-        o[side] = f(o[side]) or o[side]
+        # "بله" alone is the Bale messenger in the Arabic word list; in the company facts it means yes
+        o[side] = "نعم" if side == "fa" and o[side] == "بله" else f(o[side]) or o[side]
 
     def one(m):
         d = json.loads(m[2])
