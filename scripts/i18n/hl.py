@@ -9,7 +9,7 @@ HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 INDEXED = {"fa", "en"}
 # Exception (manager, 27 Dec 2026): Iran Navigator is lasting reference content, not news, so its pages are offered to
 # search engines in every language they exist in (hreflang, sitemap, normal robots tag). Add the next pages here.
-OPEN_PAGES = {"iran", "iran-resources", "iran-industry", "iran-tourism", "iran-energy", "iran-transport"}
+OPEN_PAGES = {"iran", "iran-resources", "iran-industry", "iran-tourism", "iran-energy", "iran-transport", "iran-population-map"}
 ORDER = ["fa", "en", "ar", "zh", "tr", "ru", "pt", "es", "fr", "de"]
 
 
