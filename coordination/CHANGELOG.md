@@ -9,6 +9,12 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-27 · Company records · shipbuilding and marine industry (Claude, manager's request)
+- پنج پرونده تازه در بانک شرکت‌ها، فارسی و انگلیسی: `isoico`، `sadra`، `arvandan-shipbuilding`، `nitc`، `khouzestan-oxin-steel`؛ و پیوندهای مرتبط در پرونده `irisl`. دسته تازه «کشتی‌سازی و صنایع دریایی» در `companies.html`. هر عدد منبع و تاریخ دارد؛ رقم‌های گفته خود شرکت‌ها برچسب دارند.
+- عکس‌ها از ویکی‌انبار: Dastaan.tk (CC BY-SA 4.0) و Kees Torn (CC BY-SA 2.0). صدرا، اروندان و اکسین هنوز عکس آزاد ندارند و طرح خنثی گرفته‌اند.
+- گزارش بلند کشتی‌سازی چین و ایران روی شاخه جدا آماده می‌شود و تا تأیید مدیر منتشر نمی‌شود.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Lights on · Iran canned and ready food exports (Claude, manager's request)
 - گزارش دوزبانه `iran-canned-food-ready-meals-export`: کنسرو ماهی، رب و خورشت آماده؛ مقایسه صادرات ۲۰۲۳ (WITS) با همسایگان، واردات عراق و امارات، پنج ایده استارتاپی. رقم‌های تولید برآورد سندیکاست. عکس مرتبط از ویکی‌انبار (Alice Wiegand، CC BY-SA 4.0) با برچسب. پرونده شرکت‌های کنسروی هنوز ساخته نشده.
 - Content only. No changes to templates, scripts or workflows.
