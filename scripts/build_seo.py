@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import seo_titles  # noqa: E402
 from picture_size import image_size  # noqa: E402
+from i18n.hl import OPEN_PAGES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ditoman.com/"
@@ -569,7 +570,7 @@ def process(path):
     want('og:image:alt', f'<meta property="og:image:alt" content="{e(title)}" />')
     # indexable pages: search may show the large picture (Google Discover, image results); noindex pages
     # already carry their own robots tag and are left alone
-    if page_lang(name) not in SITEMAP_LANGS and base_of(name) != "index.html":
+    if not open_to_search(name):
         # the other eight editions keep only their homepage in search until they are expanded (10 Dec 2026, manager):
         # the pages stay online for readers who arrive on them, but search engines are asked not to index them.
         # Add the language to SITEMAP_LANGS to bring it back (this tag then returns to the normal one).
@@ -615,7 +616,12 @@ def process(path):
 # a young domain gets little crawl attention, so the other editions stay online (without hreflang, see i18n/hl.py),
 # but are left out of sitemap.xml and news-sitemap.xml until they are expanded. Add a code here to list them again.
 # Their homepages (index.<lang>.html) are indexable and are listed.
+# Iran Navigator pages (hl.OPEN_PAGES) are listed in every language too (manager, 27 Dec 2026).
 SITEMAP_LANGS = {"fa", "en"}
+
+
+def open_to_search(name):
+    return page_lang(name) in SITEMAP_LANGS or base_of(name) == "index.html" or base_of(name)[:-5] in OPEN_PAGES
 
 
 class _RobotsMeta(HTMLParser):
@@ -645,7 +651,7 @@ def has_noindex(text):
 
 
 def eligible_for_sitemap(path):
-    return ((page_lang(path.name) in SITEMAP_LANGS or base_of(path.name) == "index.html")
+    return (open_to_search(path.name)
             and not has_noindex(path.read_text(encoding="utf-8")))
 
 

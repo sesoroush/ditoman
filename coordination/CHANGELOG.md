@@ -16,6 +16,13 @@
 ### 2026-12-27 · Science & technology · humanoid or purpose-built factory robots (news desk)
 - گزارش دوزبانه `humanoid-robots-factory-kawasaki-purpose-built` از میز خبر (ورودی: اسکرین‌شات پست اینستاگرام فایننشال تایمز): گفته مدیرعامل صنایع سنگین کاوازاکی درباره ربات انسان‌نما در تولید انبوه (گفت‌وگوی ۲۷ دسامبر ۲۰۲۶؛ متن اصلی پشت دیوار اشتراک است و نقل‌قول‌ها از سه رسانه بازگوکننده آمده)، نمونه‌های طرف مقابل (ب‌ام‌و و فیگر، شفلر، پژوهش فراونهوفر به نقل از تی‌تری‌ان)، عددهای نیمه نخست ۲۰۲۶ کانترپوینت ریسرچ و آمار ۲۰۲۵ فدراسیون جهانی رباتیک؛ هشت منبع، سه محاسبه دیتومان. برای ایران و همسایگان عددی در منابع نبود. عکس مرتبط (پله سوم) از ویکی‌انبار: `AGIBOT-X2- by JxFile MWC26.jpg`، Jorge Jaramillo، CC BY 4.0، برش‌خورده، با برچسب «ربات کاوازاکی نیست» (اصل در `assets/brand-src/photos/desk-humanoid-x5.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
+### CL-2026-12-27-03 — ایران نویگیتر در هشت زبان، بخش اول
+- نوع: محتوا، زبان‌ها و SEO (دستور مدیر، ۲۶ دسامبر: «تو هر 8 زبان ایران ناویگیتر رو کلا بیار»؛ ۲۷ دسامبر پس از دیدن تصویر: «آره نشون میده … ترجیحاً رو همه زبونا بیاریم بالا کم کم»؛ استثنای FREEZE).
+- ۲۴ صفحه‌ی تازه: `iran-resources`، `iran-industry`، `iran-tourism` در ar، tr، ru، zh، pt، es، fr، de. ترجمه‌ها در `data/i18n/src/<lang>-20261227-navigator-1.json`.
+- صفحه‌ی اول هشت زبان با بخش ایران نویگیتر شروع می‌شود (`NAV_EDITION` در `scripts/build_front.py`).
+- دکمه‌ی زبان: `EDITIONS` در `lang.js` باید با `scripts/lang_pages.json` هماهنگ بماند.
+- گوگل: صفحه‌های `OPEN_PAGES` (`scripts/i18n/hl.py`) در همه‌ی زبان‌ها index، hreflang و sitemap دارند؛ بقیه‌ی صفحه‌های هشت زبان مثل قبل noindex می‌مانند.
+- مانده: نقشه‌ی جمعیت، انرژی، حمل‌ونقل، یونسکو؛ سپس فناوری و شرکت‌ها.
 
 ### 2026-12-27 · Economy & markets · year-end crypto analysis (management request in chat)
 - گزارش دوزبانه `crypto-year-end-analysis-2026` (متن و قالب تأییدشده مدیر در چت): قیمت‌ها از Revolut X، PCE، ETF، Glassnode، سه سناریو تا ۳۱ دسامبر و اعلام بررسی هفتگی از دوشنبه ۴ ژانویه. عکس Satheesh Sankaran (ویکی‌انبار، CC BY 2.0). PDF و پست تلگرام.
