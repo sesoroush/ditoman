@@ -1464,3 +1464,7 @@
 - نقطه‌ی بازگشت: `backup-2026-12-03-before`، `backup-2026-12-03-stage2`، `backup-2026-12-03-prepublish`؛ شاخه‌ی `stage-b-2026-12-03`
 - چه تغییر کرد: منوی اصلی و «همه‌ی بخش‌ها»، صفحه‌ی اول مرحله‌ی B، صفحه‌های automotive/culture/health (فارسی و انگلیسی)، نوار اشتراک‌گذاری در ده زبان، حذف همه‌ی برچسب‌های «به‌زودی».
 - وضعیت بازبینی: pending
+
+### 2026-12-27 · Telegram · ULTRA BLUE truck-loading robot (management request in chat)
+- پست ویدیویی `telegram/ultra-blue-robot-truck-loading.md` (ورودی: ریل اینستاگرام Interesting Engineering؛ ویدیو: کانال رسمی Bastian Solutions). بدون مقاله سایت.
+- Content only. No changes to templates, scripts or workflows.
