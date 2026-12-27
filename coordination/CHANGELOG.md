@@ -20,6 +20,10 @@
 ### CL-2026-12-27 — پرونده ریپل و XRP کامل شد (Claude، دستور مدیریت)
 - صفحه what-is-xrp-ripple-escrow-2027 (همان نشانی): تاریخچه، آزمایش ۳۶۵ میلی‌ثانیه، مرور ۲۰۲۶، ارزش‌گذاری و سه سناریوی ۲۰۲۷، عکس تازه (susi-paku / Pakutaso)، PDF و پست تلگرام.
 
+### 2026-12-27 · Economy & markets · women in management, world and Iran (management request in chat)
+- گزارش دوزبانه `women-in-management-iran-world-2026`: گزارش سازمان بین‌المللی کار (۳ نوامبر ۲۰۲۶)، مقایسه با کشورها، آمار ایران (لینکا، بانک جهانی، دانشجویان، دانش‌بنیان، مشارکت اقتصادی). عکس آرشیوی ویکی‌انبار (Arash.pt، CC BY-SA 4.0، برش‌خورده)، مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Economy & markets · Japan's megabanks in India (news desk)
 - گزارش دوزبانه `japan-megabanks-india-credit-boom` از میز خبر (ورودی: اسکرین‌شات پست سی‌ان‌بی‌سی): سرمایه‌گذاری بیش از ۷ میلیارد دلاری ژاپن در هند (آوریل تا سپتامبر ۲۰۲۶)، سه معامله MUFG و شریرام فایننس (بیانیه رسمی ۸ آوریل ۲۰۲۶)، SMBC و یس بانک، میزوهو و آوندوس، رشد اعتبار هند و مفهوم سرمایه صبور؛ نُه منبع. صفحه اصلی سی‌ان‌بی‌سی از محیط میز باز نشد و متنش از بازنشر دیلی سان خوانده شد؛ سرانه محاسبه دیتومان است. عکس آرشیوی از ویکی‌انبار با روش fetch-assets: `Skyscrapers in Marunouchi, Tokyo 20190420 1.jpg`، DXR، CC BY-SA 4.0، برش‌خورده (اصل در `assets/brand-src/photos/desk-japan-india-marunouchi.3.jpg`؛ نامزدهای دیگر و خط‌های fetch میز پاک شد). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
 - Content only. No changes to templates, scripts or workflows.
