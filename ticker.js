@@ -1,5 +1,5 @@
 /* Ditoman price strip: one line of prices under the site header, on every page.
-   Swipe it sideways; a price opens its own page (usd-price.html, ...), the first and last items open the prices page.
+   Swipe it sideways; a price opens its own page (usd-price.html, ...), the first item opens the prices page.
 
    First it shows the site's own market file (market/latest.json, refreshed by the market workflow),
    so it works everywhere the site works. Then it asks Nobitex and CoinGecko for live tether and
@@ -56,7 +56,6 @@
     if (d.xau) h += item("xau", "اونس طلا", "Gold, ounce", nf(d.xau.v), "دلار", "USD", d.xau.c);
     if (d.brent) h += item("brent", "نفت برنت", "Brent oil", nf(d.brent.v, 1), "دلار", "USD", d.brent.c);
     if (d.eur) h += item("eur", "یورو", "Euro", nf(d.eur.v), "تومان", "toman", d.eur.c);
-    h += '<a class="tk-item tk-all" href="' + pricesUrl + '">' + both("همه‌ی قیمت‌ها و نمودارها ←", "All prices and charts →") + "</a>";
     if (run) {   // two copies on one belt: when the belt has moved by one copy, it starts again without a jump
       bar.classList.add("tk-run");
       track.innerHTML = '<div class="tk-belt"><div>' + h + '</div><div aria-hidden="true">' + h.replace(/<a /g, '<a tabindex="-1" ') + "</div></div>";
