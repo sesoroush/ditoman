@@ -9,6 +9,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-27 · Science & technology · humanoid or purpose-built factory robots (news desk)
+- گزارش دوزبانه `humanoid-robots-factory-kawasaki-purpose-built` از میز خبر (ورودی: اسکرین‌شات پست اینستاگرام فایننشال تایمز): گفته مدیرعامل صنایع سنگین کاوازاکی درباره ربات انسان‌نما در تولید انبوه (گفت‌وگوی ۲۷ دسامبر ۲۰۲۶؛ متن اصلی پشت دیوار اشتراک است و نقل‌قول‌ها از سه رسانه بازگوکننده آمده)، نمونه‌های طرف مقابل (ب‌ام‌و و فیگر، شفلر، پژوهش فراونهوفر به نقل از تی‌تری‌ان)، عددهای نیمه نخست ۲۰۲۶ کانترپوینت ریسرچ و آمار ۲۰۲۵ فدراسیون جهانی رباتیک؛ هشت منبع، سه محاسبه دیتومان. برای ایران و همسایگان عددی در منابع نبود. عکس مرتبط (پله سوم) از ویکی‌انبار: `AGIBOT-X2- by JxFile MWC26.jpg`، Jorge Jaramillo، CC BY 4.0، برش‌خورده، با برچسب «ربات کاوازاکی نیست» (اصل در `assets/brand-src/photos/desk-humanoid-x5.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-27 · Economy & markets · year-end crypto analysis (management request in chat)
 - گزارش دوزبانه `crypto-year-end-analysis-2026` (متن و قالب تأییدشده مدیر در چت): قیمت‌ها از Revolut X، PCE، ETF، Glassnode، سه سناریو تا ۳۱ دسامبر و اعلام بررسی هفتگی از دوشنبه ۴ ژانویه. عکس Satheesh Sankaran (ویکی‌انبار، CC BY 2.0). PDF و پست تلگرام.
 - Content only. No changes to templates, scripts or workflows.
