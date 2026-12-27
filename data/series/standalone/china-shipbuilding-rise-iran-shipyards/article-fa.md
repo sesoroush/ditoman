@@ -54,7 +54,7 @@
 
 ## ۴. پنج کلید این رشد
 
-- برنامه و پول: پس از آن که کشتی‌سازی در ۲۰۰۶ صنعت راهبردی شد، سهم چین در چند سال [از ۲۵ به ۵۰ درصد](https://cepr.org/article/chinas-hidden-shipbuilding-subsidies) رسید.
+- برنامه و پول: پس از آن که کشتی‌سازی در ۲۰۰۶ صنعت راهبردی شد، سهم چین، در سنجه یک پژوهش دانشگاهی، در چند سال [از ۲۵ به ۵۰ درصد](https://cepr.org/article/chinas-hidden-shipbuilding-subsidies) رسید.
 - رقابت، بعد مقیاس: گروه دولتی در ۱۹۹۹ دو تکه شد و بیست سال بعد دوباره یکی شد؛ این بار به شکل بزرگ‌ترین کشتی‌ساز جهان.
 - زنجیره کامل در خانه: سازندگان چینی موفقیت‌شان را نتیجه [زنجیره صنعتی کاملی](https://www.hellenicshippingnews.com/chinas-shipbuilders-ride-crest-of-global-success/) می‌دانند که چند دهه طول کشید تا ساخته شود.
 - شاگردی کردن: برای کشتی کروز سراغ [کارنیوال آمریکا و فینکانتیری ایتالیا](https://maritime-executive.com/article/china-delivers-its-second-large-domestically-built-cruise-ship) رفتند و کار را کنار آن‌ها یاد گرفتند.
@@ -88,7 +88,7 @@
 
 ایران هم مشتری این کارخانه‌ها بوده است. در اوت ۲۰۰۹ [شرکت ملی نفتکش](nitc.html) یکجا [۱۲ سوپرتانکر ۳۱۸ هزار تنی](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) سفارش داد: شش فروند به دالیان و شش فروند به شانگهای. ارزش قرارداد را [۱٫۲](https://gcaptain.com/iran-taps-tanker-shipping-network/) تا ۱٫۵ میلیارد دلار نوشته‌اند.
 
-چین فقط کشتی نفروخت؛ [بانک صادرات و واردات چین](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) در تأمین پول خرید هم بود. پنج فروند در ۲۰۱۲ و هفت فروند در ۲۰۱۳ تحویل شد. این دوازده کشتی روی هم ۳٫۸ میلیون تن ظرفیت داشتند؛ برابر یک‌چهارم [ناوگان سال ۲۰۱۷](https://www.opex.ir/en/news/20224/Iran-Tanker-Co-Looking-Closely-at-VLCC-Orders) شرکت.
+چین فقط کشتی نفروخت؛ [بانک صادرات و واردات چین](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) در تأمین پول خرید هم سهم داشت. پنج فروند در ۲۰۱۲ و هفت فروند در ۲۰۱۳ تحویل شد. این دوازده کشتی روی هم ۳٫۸ میلیون تن ظرفیت داشتند؛ برابر یک‌چهارم [ناوگان سال ۲۰۱۷](https://www.opex.ir/en/news/20224/Iran-Tanker-Co-Looking-Closely-at-VLCC-Orders) شرکت.
 
 تحویل‌ها مدتی عقب افتاد. رسانه‌های تخصصی آن را به تحریم نسبت دادند و شرکت، [وضع بد بازار](https://shipandbunker.com/news/world/272388-irans-nitc-delays-tanker-delivery) را دلیل دانست.
 
@@ -133,7 +133,7 @@
 
 بندرهای قشم از اول فروردین تا ۱۲ آذر ۱۴۰۵ [۲٫۹ میلیون مسافر و ۶۸۳ هزار خودرو](https://akharinkhabar.ir/money/11099171/%D8%B1%DA%A9%D9%88%D8%B1%D8%AF-%D8%AC%D8%A7%D8%A8%D9%87-%D8%AC%D8%A7%DB%8C%DB%8C-%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%AF%D8%B1-%D8%A8%D9%86%D8%A7%D8%AF%D8%B1-%D9%82%D8%B4%D9%85%D8%9B-%D9%86%D8%B2%D8%AF%DB%8C%DA%A9-%D8%A8%D9%87-%DB%B3-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86-%D9%86%D9%81%D8%B1-%D8%B3%D9%81%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86%D8%AF) جابه‌جا کردند؛ روزی حدود ۱۱ هزار نفر. ناوگان مسیر کیش هم [نوسازی می‌خواهد](https://qfanews.ir/%D8%AA%D8%B1%D8%AF%D8%AF-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%AF%D8%B1%DB%8C%D8%A7%DB%8C%DB%8C-%DA%A9%DB%8C%D8%B4-%D8%AF%D8%B1-%D8%AF%D9%88%D8%B1%D8%A7%D9%86-%D8%AC%D9%86%DA%AF%D8%9B-%D9%86%D8%A7/1405/06/31/news/freezone/kish/). این بازار همین امروز هست.
 
-اروندان نشان داده که شدنی است. «هوتن یک» را با [۱۲۰ شغل مستقیم](https://tarabaran.com/maritime-transport/arvandan-shipbuilding-launches-800-ton-tanker/) و [در حدود ۲۰ ماه](https://inn.ir/news/article/168181/%D8%A2%D8%A8%E2%80%8C%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D9%86%D8%A7%D9%88%D8%B1-800-%D8%AA%D9%86%DB%8C-%C2%AB%D9%87%D9%88%D8%AA%D9%86-%DB%8C%DA%A9%C2%BB-%D8%AF%D8%B1-%DA%A9%D8%B4%D8%AA%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A7%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86) ساخت. هزینه‌اش حدود ۵ میلیون دلار اعلام شد، در برابر ۷ میلیون دلار در خارج، و ۳ میلیون دلار آن در داخل خرج شد.
+اروندان نشان داده که شدنی است. «هوتن یک» را با [۱۲۰ شغل مستقیم](https://tarabaran.com/maritime-transport/arvandan-shipbuilding-launches-800-ton-tanker/) و [در حدود ۲۰ ماه](https://inn.ir/news/article/168181/%D8%A2%D8%A8%E2%80%8C%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D9%86%D8%A7%D9%88%D8%B1-800-%D8%AA%D9%86%DB%8C-%C2%AB%D9%87%D9%88%D8%AA%D9%86-%DB%8C%DA%A9%C2%BB-%D8%AF%D8%B1-%DA%A9%D8%B4%D8%AA%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A7%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86) ساخت. وزیر کار هزینه‌اش را حدود ۵ میلیون دلار اعلام کرد، در برابر ۷ میلیون دلار در خارج؛ ۳ میلیون دلار آن در داخل خرج شد.
 
 ### تعمیر کشتی
 

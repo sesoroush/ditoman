@@ -54,7 +54,7 @@ The kind of ship has changed as well. In 2025 China won the most orders in [16 o
 
 ## 4. Five keys to this growth
 
-- A plan, and money: after shipbuilding became strategic in 2006, China's share went [from 25 to 50 percent](https://cepr.org/article/chinas-hidden-shipbuilding-subsidies) within a few years.
+- A plan, and money: after shipbuilding became strategic in 2006, China's share, as one academic study measures it, went [from 25 to 50 percent](https://cepr.org/article/chinas-hidden-shipbuilding-subsidies) within a few years.
 - Competition first, scale later: the state group was cut in two in 1999 and joined again twenty years later, this time as the world's largest shipbuilder.
 - A complete chain at home: Chinese builders credit [a full industrial chain](https://www.hellenicshippingnews.com/chinas-shipbuilders-ride-crest-of-global-success/) that took decades to put together.
 - Being an apprentice: for cruise ships they went to [Carnival of the United States and Fincantieri of Italy](https://maritime-executive.com/article/china-delivers-its-second-large-domestically-built-cruise-ship) and learned beside them.
@@ -88,7 +88,7 @@ The main job is not at a desk. In one private yard of about 10,000 people, [2,70
 
 Iran has been a customer of these yards. In August 2009 the [National Iranian Tanker Company](nitc.en.html) ordered [12 supertankers of 318,000 tonnes](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) at once: six from Dalian and six from Shanghai. Reports put the value at [$1.2 billion](https://gcaptain.com/iran-taps-tanker-shipping-network/) to $1.5 billion.
 
-China did not only sell the ships; [the Export-Import Bank of China](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) was also part of the finance. Five were delivered in 2012 and seven in 2013. Together the twelve could carry 3.8 million tonnes, equal to a quarter of the company's [2017 fleet](https://www.opex.ir/en/news/20224/Iran-Tanker-Co-Looking-Closely-at-VLCC-Orders).
+China did not only sell the ships; [the Export-Import Bank of China](https://www.tradewindsnews.com/weekly/279279/future-of-nitc-vlccs-in-doubt) also had a part in the finance. Five were delivered in 2012 and seven in 2013. Together the twelve could carry 3.8 million tonnes, equal to a quarter of the company's [2017 fleet](https://www.opex.ir/en/news/20224/Iran-Tanker-Co-Looking-Closely-at-VLCC-Orders).
 
 Deliveries slipped for a time. The trade press linked the delay to sanctions; the company pointed to [a poor market](https://shipandbunker.com/news/world/272388-irans-nitc-delays-tanker-delivery).
 
@@ -133,7 +133,7 @@ There are four doors, and they open one after another. This order is Ditoman's s
 
 Between 21 March and 3 December 2026 the ports of Qeshm moved [2.9 million passengers and 683,000 vehicles](https://akharinkhabar.ir/money/11099171/%D8%B1%DA%A9%D9%88%D8%B1%D8%AF-%D8%AC%D8%A7%D8%A8%D9%87-%D8%AC%D8%A7%DB%8C%DB%8C-%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%AF%D8%B1-%D8%A8%D9%86%D8%A7%D8%AF%D8%B1-%D9%82%D8%B4%D9%85%D8%9B-%D9%86%D8%B2%D8%AF%DB%8C%DA%A9-%D8%A8%D9%87-%DB%B3-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86-%D9%86%D9%81%D8%B1-%D8%B3%D9%81%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86%D8%AF), about 11,000 people a day. The fleet on the Kish route [needs renewal](https://qfanews.ir/%D8%AA%D8%B1%D8%AF%D8%AF-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%AF%D8%B1%DB%8C%D8%A7%DB%8C%DB%8C-%DA%A9%DB%8C%D8%B4-%D8%AF%D8%B1-%D8%AF%D9%88%D8%B1%D8%A7%D9%86-%D8%AC%D9%86%DA%AF%D8%9B-%D9%86%D8%A7/1405/06/31/news/freezone/kish/) as well. This market exists today.
 
-Arvandan has shown it can be done. It built Hootan 1 with [120 direct jobs](https://tarabaran.com/maritime-transport/arvandan-shipbuilding-launches-800-ton-tanker/) in [about 20 months](https://inn.ir/news/article/168181/%D8%A2%D8%A8%E2%80%8C%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D9%86%D8%A7%D9%88%D8%B1-800-%D8%AA%D9%86%DB%8C-%C2%AB%D9%87%D9%88%D8%AA%D9%86-%DB%8C%DA%A9%C2%BB-%D8%AF%D8%B1-%DA%A9%D8%B4%D8%AA%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A7%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86). The announced cost was about $5 million against $7 million abroad, and $3 million of it was spent at home.
+Arvandan has shown it can be done. It built Hootan 1 with [120 direct jobs](https://tarabaran.com/maritime-transport/arvandan-shipbuilding-launches-800-ton-tanker/) in [about 20 months](https://inn.ir/news/article/168181/%D8%A2%D8%A8%E2%80%8C%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C-%D8%B4%D9%86%D8%A7%D9%88%D8%B1-800-%D8%AA%D9%86%DB%8C-%C2%AB%D9%87%D9%88%D8%AA%D9%86-%DB%8C%DA%A9%C2%BB-%D8%AF%D8%B1-%DA%A9%D8%B4%D8%AA%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A7%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86). The labour minister put the cost at about $5 million, against $7 million abroad; $3 million of it was spent at home.
 
 ### Ship repair
 
