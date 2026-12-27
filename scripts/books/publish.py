@@ -19,6 +19,11 @@ def main(slug):
     assert b and state.get(slug, {}).get("prepared") and (ROOT / f"{slug}.html").exists(), f"{slug} is not prepared: run build.py first"
     assert not state[slug].get("posted"), f"{slug} already went to Telegram on {state[slug]['posted']}"
     assert (ROOT / "social" / slug / "post.png").exists(), "banner missing"
+    try:      # the current logo on a banner drawn before 26 Dec 2026; a problem here never stops the post
+        import logo_stamp
+        print("banner:", logo_stamp.stamp(slug))
+    except Exception as err:  # noqa: BLE001
+        print("banner: logo check skipped:", err)
     meta = json.loads((DATA / slug / "meta.json").read_text(encoding="utf-8"))
     d = dates(tehran_today())
     text = telegram_text(slug, meta)

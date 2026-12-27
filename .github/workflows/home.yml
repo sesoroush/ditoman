@@ -80,7 +80,9 @@ jobs:
             if git diff --quiet -- index.html index.en.html; then echo "home page unchanged; nothing to commit"; exit 0; fi
             git add index.html index.en.html
             git commit -m "Home page: newest articles first"
-            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git status --short | head -n 20
+            # files the build touched but does not own must not stop the rebase (26 Dec 2026, seven failed runs)
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
             # main moved (another publish): start again from the newest main, so the home page includes it
             git rebase --abort 2>/dev/null || true
             git fetch origin main && git reset --hard origin/main
