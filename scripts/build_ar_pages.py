@@ -30,6 +30,7 @@ BASE = "https://ditoman.com/"
 # index.ar.html is the Arabic edition home page made by build_front.edition("ar") (3 Dec 2026).
 AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
+AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html"]   # Iran Navigator branch pages (27 Dec 2026)
 AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
 AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses-2c-iran-water', 'iran-crypto-sanctions-pressure']]
@@ -193,6 +194,8 @@ def make_ar(src, name):
         target, rest = m.group(2), m.group(3) or ""
         if target in AR_PAGES:
             return f'{m.group(1)}"{ar_name(target)}{rest}"'
+        if (ROOT / (target[:-5] + ".en.html")).exists():   # like the other seven languages (27 Dec 2026)
+            return f'{m.group(1)}"{target[:-5]}.en.html{rest}"'
         return m.group(0)
     s = re.sub(r'(href=)"([a-z0-9\-]+\.html)(#[^"]*)?"', link, s)
     # Arabic editions of the cover images (scripts/ar_covers.py), where they exist

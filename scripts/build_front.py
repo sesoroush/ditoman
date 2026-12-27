@@ -2351,6 +2351,10 @@ def _title_in(page):
     return re.sub(r"\s+", " ", html.unescape(words)).strip()
 
 
+# language home pages: Iran Navigator cards, page and the number of the area whose photo it shows (data/iran/navigator.json)
+NAV_EDITION = [("iran", 1), ("iran-resources", 3), ("iran-energy", 4), ("iran-transport", 5), ("iran-industry", 9), ("iran-tourism", 12)]
+
+
 def edition(lang):
     """Persian-shell source of index.<lang>.html; the language builders translate it."""
     global LIVE
@@ -2374,6 +2378,22 @@ def edition(lang):
         ttl = esc(_title_in(page))
         cards.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img">{img}</span><span class="fp-body">{pill(x)}'
                      f'<b class="fp-t" translate="no"><!--i18n:keep-->{ttl}<!--/i18n:keep--></b></span></a>')
+    # Iran Navigator comes first on the eight language home pages (manager, 26 Dec 2026): its main page and every branch
+    # page that exists in this language, with the navigator's own photos and their credits
+    import iran_gateway as NG
+    pillar = {x["n"]: x for x in NG.NAV["pillars"]}
+    nav = []
+    for n, no in NAV_EDITION:
+        page = ROOT / f"{n}.{lang}.html"
+        if not page.exists():
+            continue
+        x = pillar[no]
+        src = re.search(r'src="([^"]+)"', NG.img(x)).group(1)
+        nm = t("ایران نویگیتر", "Iran Navigator") if n == "iran" else t(x["name"]["fa"], x["name"]["en"])
+        nav.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img"><img src="{src}" alt="" width="800" height="600" loading="lazy" /></span>'
+                   f'<span class="fp-body"><b class="fp-t">{nm}</b>'
+                   f'<span class="ed-cr" translate="no"><!--i18n:keep-->{esc(x["photo"]["author"])}, {esc(x["photo"]["licence"])}<!--/i18n:keep--></span></span></a>')
+    nav_sec = (f'<section class="wrap ed-sec"><h2>{t("ایران نویگیتر", "Iran Navigator")}</h2><div class="ed-grid ed-nav">{"".join(nav)}</div></section>' if nav else "")
     full = "https://ditoman.com/index.en.html"
     guide = (("guides.en.html", "راهنمای زندگی و کسب‌وکار", "Life & business guides") if GUIDES_PUBLIC else
              ("navigator.en.html", "راهنمای مجوزها", "Licence guide"))
@@ -2395,6 +2415,7 @@ def edition(lang):
       <div class="ed-act"><a class="fp-cta" href="iran.html">{t("ایران نویگیتر", "Iran Navigator")}</a><a class="btn-ghost" href="{full}">{t("نسخه‌ی کامل انگلیسی", "Full English edition")}</a></div>
     </div>
   </section>
+  {nav_sec}
   <section class="wrap ed-sec"><h2>{t("گزارش‌ها به زبان شما", "Reports in your language")}</h2><div class="ed-grid">{"".join(cards)}</div></section>
   <section class="wrap ed-sec"><h2>{t("ابزارها", "Tools")}</h2><div class="ed-tiles">{tools}</div></section>
   <section class="wrap ed-sec"><h2>{t("بیشتر به انگلیسی", "More in English")}</h2><div class="ed-more">{more}</div></section>
@@ -2414,6 +2435,7 @@ html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit
 .ed .fp-card .fp-img {{ aspect-ratio: 3 / 2; overflow: hidden; display: block; background: #efe4d6; }}
 .ed .fp-card .fp-img img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 .ed .fp-card .fp-t {{ color: #090909; font-weight: 600; line-height: 1.5; }}
+.ed-cr {{ display: block; margin-top: 6px; color: #5c5248; font-size: 0.78rem; font-weight: 400; direction: ltr; text-align: start; }}
 .ed-tiles {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }}
 .ed-tile {{ display: block; padding: 14px 2px; border-bottom: 1px solid #e2d5c5; color: #090909 !important; text-decoration: none; }}
 .ed-tile b {{ display: block; font-weight: 600; }} .ed-tile span {{ display: block; color: #5c5248; font-size: 0.9rem; }}
