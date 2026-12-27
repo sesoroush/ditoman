@@ -103,8 +103,13 @@ jobs:
           git config user.email "ditoman-bot@users.noreply.github.com"
           git add prices.html prices.en.html '*-price.html' '*-price.en.html' scripts/meta.json market/latest.json market/reports market/stories market/history market/series market/caption.txt || true
           git commit -m "Daily market report $(date -u +%Y-%m-%d)" || echo "nothing to commit"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # main often moves at the same moment (26 Dec 2026: the evening report was lost on one rejected push): try again
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "try $i did not push; again in 15 seconds"; sleep 15
+          done
+          echo "::error title=Price report not saved::six tries did not push"; exit 1
 
       - name: One-time Telegram skip (Soroush's request, 25 Nov 2026 morning only)
         id: tgskip
@@ -146,5 +151,9 @@ jobs:
           cat market/telegram-response.json
           git add market/telegram-response.json
           git commit -m "Telegram response $(date -u +%Y-%m-%dT%H:%MZ)" || true
-          git pull --rebase origin main && git push origin HEAD:main || true
+          # this file is what keeps a second run from posting the same report twice, so one rejected push must not lose it
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then break; fi
+            git rebase --abort 2>/dev/null || true; sleep 15
+          done
           [ -s resp.json ] && jq -e '.ok' resp.json > /dev/null

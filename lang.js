@@ -333,7 +333,10 @@
         }
       });
       var prev = fa.previousElementSibling;
+      // An element with both halves of its own (a section tag: .i-fa and .i-en inside one link) is no English half of the
+      // Persian element after it; it was hidden on Persian pages until 25 Dec 2026.
       if (prev && !prev.hasAttribute("lang") && !prev.hasAttribute("data-en") &&
+          !(prev.querySelector(".i-fa") && prev.querySelector(".i-en")) &&
           (prev.tagName === fa.tagName || /fa-sub|fa-line|mt-fa|co-fa|hero-fa/.test(fa.className))) {
         prev.setAttribute("lang", "en");
         prev.classList.add("lang-en");
@@ -476,8 +479,17 @@
   });
   // Each language has its own address (X.html and X.en.html); the switch moves between them
   // so links, bookmarks and search results always open in the language they show.
+  var EDITIONS = "learn prices tmn learn-earn lesson01 lesson02 lesson03 lesson04 lesson05 lesson06 lesson07 lesson08 lesson09 lesson10 lesson11 lesson12 lesson13 lesson14 lesson15 lesson16 lesson17 lesson18 lesson19 lesson20 lesson21 lesson22 lesson23 lesson24 lesson25 lesson26 lesson27 lesson28 lesson29 lesson30 iran fusion-l-h-transition-solved universities-in-the-age-of-ai water-from-desert-air-iran saxo-outrageous-predictions-2027 ford-cologne-end-of-car-production south-korea-trillion-dollar-exports satoshi-era-bitcoin-awakens world-crosses-2c-iran-water iran-crypto-sanctions-pressure bitcoin-50k-trust-or-new-era xdrive-personalized-cancer-treatment eco-summit-tehran-regional-trade iran-solar-528mw-dec-2026 creative-destruction-schumpeter-economic-progress information-overload-uncertainty-tolerance medicine-beyond-earth-iss-research rolls-royce-zeekr-ultra-luxury-redefined gulf-shared-economic-security starlink-dual-use-connectivity iran-industry iran-resources iran-tourism iran-energy iran-transport";
   function switchTo(to) {
     var alt = document.querySelector('link[rel="alternate"][hreflang="' + to + '"]');
+    // Pages that exist in all ten languages (scripts/lang_pages.json). The eight extra editions carry no hreflang link while
+    // they are kept out of search, so the switch finds them by name instead of going to that language's home page.
+    var here = (location.pathname.split("/").pop() || "index.html").replace(/(\.(en|ar|zh|tr|ru|pt|es|fr|de))?(\.html)?$/, "");
+    if (!alt && (" " + EDITIONS + " ").indexOf(" " + here + " ") >= 0) {
+      if (/^(fa|en)$/.test(to)) { try { localStorage.setItem(KEY, to); } catch (e) {} }
+      location.href = here + (to === "fa" ? "" : "." + to) + ".html" + location.hash;
+      return;
+    }
     // Arabic exists for a first set of pages; elsewhere the switch opens the Arabic home page
     if (/^(ar|zh|tr|ru|pt|es|fr|de)$/.test(to) && !alt) { location.href = (location.protocol === "file:" ? "" : location.origin + "/") + "index." + to + ".html"; return; }
     try { localStorage.setItem(KEY, to); } catch (e) {}

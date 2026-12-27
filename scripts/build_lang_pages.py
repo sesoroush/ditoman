@@ -21,6 +21,7 @@ from build_links import strip  # noqa: E402  (cross-links are re-added by build_
 import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: other languages keep it)
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
+import mapdata  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_en_pages  # noqa: E402
 import lang_rules  # noqa: E402
@@ -131,6 +132,7 @@ def run(lang, names):
             s = s.replace('<meta property="og:type"', f'<meta property="og:locale" content="{LOCALE[lang]}" />\n  <meta property="og:type"', 1)
         s = light(s)
         s = translate_body(s, name)
+        s = mapdata.localise(s, lang, lambda t: tr(t, name), lambda t: D.get(norm(t)), names)
         if f"{name}.html" in build_en_pages.STATIC_EN:
             # translated text into the markup and the hidden Persian copy out, as on the English twin (3 Dec 2026):
             # search engines see one language per page, and the page is lighter

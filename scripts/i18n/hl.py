@@ -7,6 +7,9 @@ HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 # Only editions that search engines may index take part in hreflang (build_seo.SITEMAP_LANGS); the other
 # editions are noindex except their homepage, so hreflang never points at (or comes from) a noindex page.
 INDEXED = {"fa", "en"}
+# Exception (manager, 27 Dec 2026): Iran Navigator is lasting reference content, not news, so its pages are offered to
+# search engines in every language they exist in (hreflang, sitemap, normal robots tag). Add the next pages here.
+OPEN_PAGES = {"iran", "iran-resources", "iran-industry", "iran-tourism", "iran-energy", "iran-transport"}
 ORDER = ["fa", "en", "ar", "zh", "tr", "ru", "pt", "es", "fr", "de"]
 
 
@@ -24,7 +27,7 @@ def url(base, lang):
 
 
 def indexable(base, lang):
-    return lang in INDEXED or base == "index"
+    return lang in INDEXED or base == "index" or base in OPEN_PAGES
 
 
 def block(name):

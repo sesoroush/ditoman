@@ -24,8 +24,35 @@ R = {
 }
 
 
+# company tiles of the Iran Navigator branch pages: "Rank 14", "353.2 trn toman", "709 bn toman (1403)".
+# trn is 10^12 and bn 10^9: Portuguese, Spanish, French and German name them on the long scale; Chinese counts in 10^12 and 10^8
+RANK = {"zh": "第{}位", "tr": "{}. sıra", "ru": "{}-е место", "pt": "{}.º lugar", "es": "Puesto {}", "fr": "Rang {}", "de": "Rang {}"}
+TRN = {"zh": "{}万亿土曼", "tr": "{} trilyon toman", "ru": "{} трлн томанов", "pt": "{} biliões de tomans", "es": "{} billones de tomanes",
+       "fr": "{} billions de tomans", "de": "{} Bio. Toman"}
+BN = {"zh": "{}亿土曼", "tr": "{} milyar toman", "ru": "{} млрд томанов", "pt": "{} mil milhões de tomans", "es": "{} mil millones de tomanes",
+      "fr": "{} milliards de tomans", "de": "{} Mrd. Toman"}
+
+
+def tiles(lang, t):
+    m = re.match(r"^Rank (\*?\d+)$", t)
+    if m:
+        return RANK[lang].format(m[1])
+    m = re.match(r"^(\d+(?:\.\d+)?) (trn|bn) toman( \(\d{4}\))?$", t)
+    if not m:
+        return None
+    n = m[1]
+    if m[2] == "bn" and lang == "zh":
+        n = f"{float(n) * 10:g}"
+    if lang != "zh":
+        n = n.replace(".", ",")
+    return (TRN if m[2] == "trn" else BN)[lang].format(n) + (m[3] or "")
+
+
 def apply(lang, t):
     r = R[lang]
+    out = tiles(lang, t)
+    if out:
+        return out
     m = re.match(rf"^(\d+) ({MONRE}) · (\d+) min read$", t)
     if m:
         return r["date"](m[1], m[2]) + " · " + r["read"](m[3])

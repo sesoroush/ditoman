@@ -47,6 +47,9 @@ jobs:
         with:
           ref: main
 
+      - name: Install Pillow (the current logo on older banners)
+        run: python3 -m pip install --quiet pillow || true
+
       - name: Pick and prepare the post
         id: pick
         env:
@@ -73,7 +76,7 @@ jobs:
         if: steps.pick.outputs.file != '' && !(github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false')
         run: |
           git config user.name "ditoman-bot"; git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- telegram index.html data/books/state.json
+          git add -A -- telegram index.html data/books/state.json "social/${{ steps.pick.outputs.slug }}"
           git commit -m "Book of the day (${{ steps.pick.outputs.slot }}): ${{ steps.pick.outputs.slug }}"
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

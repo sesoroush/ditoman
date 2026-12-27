@@ -7,6 +7,9 @@
   var src = document.getElementById("ir-map-data");
   if (!host || !src) return;
   var D = JSON.parse(src.textContent);
+  /* the eight other languages: labels and links written into the data by scripts/i18n/mapdata.py */
+  var T = D.T || null, side = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fa";
+  function lab(i, v) { var s = T[i].replace("{}", v); return { fa: s, en: s }; }
   if (D.z) {
     D.items = D.z.map(function (z) {
       var facts = D.K.map(function (k) { return { k: k, v: null }; });
@@ -15,7 +18,7 @@
       return { rank: z.r, sym: z.s, fa: z.fa, en: z.en, w: z.w, short: z.en.replace(/\s*\(.*?\)/g, ""), approx: !!z.a, val: z.v,
         b: z.b, bname: D.B[z.b], sub: z.u, subname: D.U[z.u], g: D.only ? z.u : z.b, gname: D.only ? D.U[z.u] : D.B[z.b],
         color: D.C[z.c], fam: z.f || null, famname: z.f ? D.F[z.f] : null, facts: facts,
-        href: D.only ? null : "iran-" + z.b + ".html#leaders" };
+        href: D.only ? null : (D.H ? D.H[z.b] : "iran-" + z.b + ".html") + "#leaders" };
     });
   }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,7 +72,7 @@
   legend.className = "ir-map-legend";
   legend.innerHTML = glist.map(function (g) {
     return '<button type="button" data-g="' + g.key + '" style="--c:' + g.color + '"><i></i>' + both(g.name) +
-      '<small>' + both({ fa: fa(g.n) + " شرکت", en: g.n + (g.n === 1 ? " company" : " companies") }) + "</small></button>";
+      '<small>' + both(T ? lab(g.n === 1 ? 0 : 1, g.n) : { fa: fa(g.n) + " شرکت", en: g.n + (g.n === 1 ? " company" : " companies") }) + "</small></button>";
   }).join("");
   host.parentNode.insertBefore(legend, host);
 
@@ -102,7 +105,7 @@
         var big = r.w > 120 && r.h > 76, mid = r.w > 54 && r.h > 34;
         t.style.cssText = "inset-inline-start:" + (r.x + gap / 2) + "px;top:" + (r.y + gap / 2) + "px;width:" + Math.max(r.w - gap, 1) + "px;height:" + Math.max(r.h - gap, 1) +
           "px;--k:" + (0.62 - Math.min(i, 12) * 0.035);
-        t.setAttribute("aria-label", (document.documentElement.lang || "fa") === "fa" ? c.fa + " · " + c.en : c.en);
+        t.setAttribute("aria-label", (document.documentElement.lang || "fa") === "fa" ? c.fa + " · " + c.en : c[side]);
         t.innerHTML = mid ? "<b>" + both({ fa: c.sym, en: c.short }) + "</b>" + (big ? '<span class="nm">' + both({ fa: c.fa, en: c.en }) + '</span>' + (c.val ? '<span class="vl">' + both(c.val) + "</span>" : "") : "") : "";
         t.addEventListener("click", function () { open(c); });
         box.appendChild(t);
@@ -152,15 +155,15 @@
     }).join("");
     sheet.style.setProperty("--c", c.color);
     sheet.innerHTML =
-      '<button type="button" class="ir-sheet-x" aria-label="بستن">×</button>' +
-      '<p class="ir-sheet-k">' + both({ fa: "رتبه‌ی " + rank + fa(c.rank) + " · " + c.sym, en: "Rank " + rank + c.rank }) + "</p>" +
+      '<button type="button" class="ir-sheet-x" aria-label="' + (T ? T[6] : "بستن") + '">×</button>' +
+      '<p class="ir-sheet-k">' + both(T ? lab(2, rank + c.rank) : { fa: "رتبه‌ی " + rank + fa(c.rank) + " · " + c.sym, en: "Rank " + rank + c.rank }) + "</p>" +
       "<h3>" + both({ fa: c.fa, en: c.en }) + "</h3>" +
       '<p class="ir-sheet-path">' + both(c.bname) + " › " + both(c.subname) + "</p>" +
       (c.val ? '<p class="ir-sheet-v">' + both(c.val) + "</p>" : "") +
       '<dl class="ir-sheet-facts">' + facts + "</dl>" +
-      (fam.length ? '<p class="ir-sheet-h">' + both({ fa: "هم‌خانواده · " + c.famname.fa, en: "Same family · " + c.famname.en }) + '</p><div class="ir-sheet-rels">' + chipsFor(fam) + "</div>" : "") +
-      (sib.length ? '<p class="ir-sheet-h">' + both({ fa: "هم‌رشته", en: "Same sub-branch" }) + '</p><div class="ir-sheet-rels">' + chipsFor(sib) + "</div>" : "") +
-      (c.href ? '<a class="ir-sheet-go" href="' + c.href + '">' + both({ fa: "رفتن به شاخه‌ی " + c.bname.fa + " ←", en: "Open the " + c.bname.en + " branch →" }) + "</a>" : "");
+      (fam.length ? '<p class="ir-sheet-h">' + both(T ? lab(3, c.famname[side]) : { fa: "هم‌خانواده · " + c.famname.fa, en: "Same family · " + c.famname.en }) + '</p><div class="ir-sheet-rels">' + chipsFor(fam) + "</div>" : "") +
+      (sib.length ? '<p class="ir-sheet-h">' + both(T ? lab(4, "") : { fa: "هم‌رشته", en: "Same sub-branch" }) + '</p><div class="ir-sheet-rels">' + chipsFor(sib) + "</div>" : "") +
+      (c.href ? '<a class="ir-sheet-go" href="' + c.href + '">' + both(T ? lab(5, c.bname[side]) : { fa: "رفتن به شاخه‌ی " + c.bname.fa + " ←", en: "Open the " + c.bname.en + " branch →" }) + "</a>" : "");
     sheet.hidden = false;
     requestAnimationFrame(function () { sheet.classList.add("show"); });
     sheet.querySelector(".ir-sheet-x").addEventListener("click", close);

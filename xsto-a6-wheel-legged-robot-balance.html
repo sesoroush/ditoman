@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" /><!--fae-go--><script>(function(){try{var k="ditoman-lang",s=localStorage,q=(location.search.match(/[?&]lang=(fa|en)(?:&|$)/)||[])[1],v=s.getItem(k)==="en",t=/Telegram/i.test(navigator.userAgent)||/(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(document.referrer);if(q==="en"||(v&&!q&&!t)){s.setItem(k,"en");location.replace("xsto-a6-wheel-legged-robot-balance.en.html"+location.search.replace(/([?&])lang=en(&|$)/,"$1").replace(/[?&]$/,"")+location.hash)}else if(v)s.setItem(k,"fa")}catch(e){}})()</script><!--/fae-go-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟</title>
+<meta name="description" content="ربات چرخ‌پای A6 از شرکت چینی XSTO با ۵ کیلوگرم وزن روی دو چرخ تعادل می‌گیرد و می‌پرد. عددهای سازنده، راز تعادل، کاری که خودش نمی‌کند و درسی برای کارگاه و…" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/xsto-a6-wheel-legged-robot-balance.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟" />
+<meta property="og:description" content="ربات چرخ‌پای A6 از شرکت چینی XSTO با ۵ کیلوگرم وزن روی دو چرخ تعادل می‌گیرد و می‌پرد. عددهای سازنده، راز تعادل، کاری که خودش نمی‌کند و درسی برای کارگاه و…" />
+<meta property="og:url" content="https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/xsto-a6-wheel-legged-robot-balance/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟" />
+<meta name="twitter:description" content="ربات چرخ‌پای A6 از شرکت چینی XSTO با ۵ کیلوگرم وزن روی دو چرخ تعادل می‌گیرد و می‌پرد. عددهای سازنده، راز تعادل، کاری که خودش نمی‌کند و درسی برای کارگاه و…" />
+<meta name="twitter:image" content="https://ditoman.com/editorial/xsto-a6-wheel-legged-robot-balance/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html#article",
+   "mainEntityOfPage": "https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html",
+   "headline": "ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟",
+   "description": "ربات چرخ‌پای A6 از شرکت چینی XSTO با ۵ کیلوگرم وزن روی دو چرخ تعادل می‌گیرد و می‌پرد. عددهای سازنده، راز تعادل، کاری که خودش نمی‌کند و درسی برای کارگاه و…",
+   "image": "https://ditoman.com/editorial/xsto-a6-wheel-legged-robot-balance/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sa.html#person",
+    "name": "SA",
+    "url": "https://ditoman.com/author-sa.html",
+    "jobTitle": "ویراستار میز علم و فناوری",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "datePublished": "2026-12-27T10:34:32Z",
+   "dateModified": "2026-12-27T10:34:32Z",
+   "keywords": "فناوری, چین, آمریکا",
+   "articleSection": "علم و فناوری",
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "علم و فناوری",
+     "item": "https://ditoman.com/technology.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟",
+     "item": "https://ditoman.com/xsto-a6-wheel-legged-robot-balance.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/xsto-a6-wheel-legged-robot-balance/16x9-800.webp" srcset="editorial/xsto-a6-wheel-legged-robot-balance/16x9-400.webp 400w, editorial/xsto-a6-wheel-legged-robot-balance/16x9-800.webp 800w, editorial/xsto-a6-wheel-legged-robot-balance/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="ربات دوچرخ و پادار A6 با بدنه خاکستری و مشکی که روی چمن، روی دو چرخ خود ایستاده است" onerror="this.parentElement.style.display='none'"><span lang="en" hidden data-fae="aa0577b212"></span><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">ربات A6 روی چمن. تصویر: XSTO، شرکت سازنده (قاب ویدئوی معرفی محصول)، <a href="https://www.xstomobility.com/products/wheeled-bipedal-robot-a6" rel="noopener">صفحه رسمی محصول</a>. برش‌خورده و تغییر اندازه داده‌شده؛ تصویر را مدیریت دیتومان در اختیار گذاشته است.</span><span lang="en" hidden data-fae="bfab2e9f84"></span></p></div>
+<div class="lesson-badge"><span lang="en" hidden data-fae="1dc5846a16"></span><span lang="fa">خبر و تحلیل · علم و فناوری</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">ربات ۵ کیلویی دوچرخ که می‌پرد و نمی‌افتد؛ A6 چطور کار می‌کند؟</h1>
+<div lang="en" hidden data-fae="59d5bb0f52"></div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">۴ کیلومتر در ساعت، ۳ ساعت کار با هر شارژ و تحمل افت ۵۰ سانتی‌متری؛ تعادل خودکار است، اما مسیر را انسان با دسته کنترل نشان می‌دهد</p>
+<p class="subtitle" lang="en" hidden data-fae="83ba6959bf"></p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز علم و فناوری · ویرایش: <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span><span class="i-en" lang="en" hidden data-fae="eea03f2b98"></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۵ کیلوگرم</b><b lang="en" hidden data-fae="f9f010b990"></b><span lang="fa">وزن ربات A6</span><span lang="en" hidden data-fae="14b23c8834"></span></div>
+<div class="stat"><b lang="fa">۵۰ سانتی‌متر</b><b lang="en" hidden data-fae="076d93e9a9"></b><span lang="fa">بیشینه افت عمودی، به گفته سازنده</span><span lang="en" hidden data-fae="9b23f257de"></span></div>
+<div class="stat"><b lang="fa">۳ ساعت</b><b lang="en" hidden data-fae="e64764cff5"></b><span lang="fa">کار با هر شارژ</span><span lang="en" hidden data-fae="771e54f2f2"></span></div>
+<div class="stat"><b lang="fa">۱٬۳۹۹ دلار</b><b lang="en" hidden data-fae="3a93394386"></b><span lang="fa">قیمت در فروشگاه رسمی آمریکا، ۲۶ دسامبر ۲۰۲۶</span><span lang="en" hidden data-fae="7c7f1bafa7"></span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>یک ربات ۵ کیلویی روی دو چرخ می‌ایستد، با پاهایش می‌پرد، کج می‌شود و از لبه‌ای نیم‌متری پایین می‌آید بدون اینکه بیفتد. نامش A6 است و سازنده‌اش شرکتی است که تا امروز بیشتر با ویلچر برقی شناخته می‌شد.</blockquote>
+<p>در این گزارش با هم می‌بینیم این ربات چیست، چطور تعادلش را نگه می‌دارد، کدام عددها را خود شرکت اعلام کرده، چه کاری را هنوز خودش انجام نمی‌دهد و چه درسی برای کارگاه و دانشگاه دارد.</p>
+<p>این ربات این هفته با یک ویدئوی کوتاه نشریه <a href="https://www.instagram.com/reel/Dha8mhtAei8/" rel="noopener">اینترستینگ اینجینیرینگ</a> دوباره دیده شد؛ خود محصول دست‌کم از مهر ۱۴۰۴ (اکتبر ۲۰۲۵) معرفی شده است.</p>
+<h2 data-sh>در یک نگاه</h2>
+<ul><li>چه چیزی: A6، ربات دوچرخِ پادار از شرکت چینی XSTO؛ وزن ۵ کیلوگرم، قد قابل‌تنظیم از ۲۶ تا ۳۶ سانتی‌متر.</li></ul>
+<ul><li>چه می‌کند: روی دو چرخ تعادل می‌گیرد، حدود ۱۵ سانتی‌متر می‌پرد و به گفته سازنده افت ۵۰ سانتی‌متری را تحمل می‌کند.</li></ul>
+<ul><li>عددهای اعلام‌شده: بیشینه سرعت ۴ کیلومتر در ساعت، ۳ ساعت کار با هر شارژ، ۳ ساعت زمان شارژ.</li></ul>
+<ul><li>قیمت: ۱٬۳۹۹ دلار در فروشگاه رسمی شرکت در آمریکا (۲۶ دسامبر ۲۰۲۶؛ قیمت فهرست ۱٬۹۹۹ دلار).</li></ul>
+<ul><li>آنچه خودش انجام نمی‌دهد: مسیر را خودش پیدا نمی‌کند. به نوشته سازنده، ربات با دسته کنترل هدایت می‌شود و ناوبری خودکار قابلیت استاندارد آن نیست.</li></ul>
+<ul><li>نگاه دیتومان: همه این عددها از خود سازنده است و آزمون مستقلی ندیده‌ایم. خبر خوب این است که سکوی آموزشی رباتیک، کوچک و ارزان‌تر شده است.</li></ul>
+<h2 data-sh id="s1"><span class="check-number">۱.</span> چرا این خبر مهم است؟</h2>
+<p>ربات چرخ‌دار سریع و کم‌مصرف است، اما پشت یک پله می‌ماند. ربات پادار از پله بالا می‌رود، اما کند و پرمصرف است. ربات «چرخ‌پا» می‌خواهد هر دو را با هم داشته باشد: روی زمین صاف بغلتد و جلوی مانع، پاهایش را به کار بگیرد.</p>
+<p>این فکر تازه نیست؛ تازگی‌اش در اندازه و قیمت است. آنچه چند سال پیش پروژه پایانی یک گروه دانشجویی در یک دانشگاه بزرگ بود، حالا در یک جعبه ۵ کیلویی و با قیمت یک لپ‌تاپ خوب فروخته می‌شود. برای دانشجو، هنرستان و کارگاه کوچک، این یعنی دسترسی آسان‌تر به یک ابزار یادگیری.</p>
+<h2 data-sh id="s2"><span class="check-number">۲.</span> سازنده کیست؟</h2>
+<p>XSTO نام تجاری شرکت «نوآوری شیائوشن‌تونگ جونگ‌شان» است که در سال ۲۰۱۶ در شهر جونگ‌شان در استان گوانگ‌دونگ چین پایه‌گذاری شد. <a href="https://www.xsto.com/" rel="noopener">وب‌سایت شرکت</a> محصول‌های اصلی‌اش را ویلچر برقی و هوشمند، وسیله‌های خودتعادل و ربات‌های پله‌پیما معرفی می‌کند و می‌گوید به بیش از ۱۲۰ کشور و منطقه صادرات دارد. این عدد گفته خود شرکت است.</p>
+<p>نکته آموزنده همین‌جاست: ویلچر خودتعادل و ربات دوچرخ یک مسئله مشترک دارند، یعنی سرپا نگه داشتن جسمی که ذاتاً می‌خواهد بیفتد. شرکتی که این مسئله را برای حمل انسان حل کرده، دانش آن را به محصولی تازه برده است.</p>
+<h2 data-sh id="s3"><span class="check-number">۳.</span> ربات چه شکلی است و چه می‌کند؟</h2>
+<p>A6 دو چرخ دارد و هر چرخ با یک پای تاشو به بدنه وصل است. با خم و راست شدن پاها، قد ربات از ۲۶ تا ۳۶ سانتی‌متر تغییر می‌کند. به نوشته <a href="https://en.xsto.com/innovation-exploration-details/1.html" rel="noopener">صفحه فنی شرکت</a>، ربات ۱۰ درجه آزادی و ۶ موتور پرگشتاور دارد.</p>
+<p>ربات با یک دسته کنترل بی‌سیم (بلوتوث) از فاصله ۱۰ تا ۱۵ متری هدایت می‌شود. می‌توان دوربین، حسگر لیزری و حسگرهای دیگر به آن افزود و شرکت می‌گوید برای «توسعه ثانویه»، یعنی برنامه‌نویسی و سفارشی‌سازی به دست خریدار، آماده است.</p>
+<p><a href="https://www.xstomobility.com/products/wheeled-bipedal-robot-a6" rel="noopener">فروشگاه رسمی شرکت</a> کاربردهایی مثل آموزش، پژوهش، گشت‌زنی در یک محدوده و همراهی را نام می‌برد و می‌گوید ربات از شیب ۳۵ درجه بالا می‌رود.</p>
+<h2 data-sh id="s4"><span class="check-number">۴.</span> عددهای کلیدی</h2>
+<div class="tw"><table><thead><tr><th>شاخص</th><th>عدد</th><th>واحد</th><th>تاریخ</th><th>منبع</th></tr></thead><tbody><tr><td>وزن ربات</td><td>۵</td><td>کیلوگرم</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>قد قابل‌تنظیم</td><td>۲۶ تا ۳۶</td><td>سانتی‌متر</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>بیشینه سرعت</td><td>۴</td><td>کیلومتر در ساعت</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>ارتفاع پرش</td><td>۱۵ (در بخش دیگری ۱۵٫۵)</td><td>سانتی‌متر</td><td>۲۰۲۶</td><td>صفحه فنی و فروشگاه XSTO</td></tr><tr><td>بیشینه افت عمودی</td><td>۵۰</td><td>سانتی‌متر</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>باتری</td><td>۲۲٫۲ ولت، ۲٫۵ آمپرساعت</td><td>حدود ۵۵ وات‌ساعت (حساب دیتومان)</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>کار با هر شارژ</td><td>۳</td><td>ساعت</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>زمان شارژ</td><td>۳</td><td>ساعت</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>برد دسته کنترل</td><td>۱۰ تا ۱۵</td><td>متر</td><td>۲۰۲۶</td><td>صفحه فنی XSTO</td></tr><tr><td>قیمت در فروشگاه رسمی آمریکا</td><td>۱٬۳۹۹ (فهرست: ۱٬۹۹۹)</td><td>دلار</td><td>۲۶ دسامبر ۲۰۲۶</td><td>فروشگاه XSTO</td></tr><tr><td>قیمت در گزارش رسانه‌ای</td><td>حدود ۲٬۰۰۰</td><td>دلار</td><td>۱۱ ژوئیه ۲۰۲۶</td><td>اتواولوشن</td></tr><tr><td>فروش جهانی ربات خدماتی حرفه‌ای</td><td>نزدیک ۲۵۰ هزار (رشد ۲۴ درصد)</td><td>دستگاه</td><td>سال ۲۰۲۵</td><td>فدراسیون جهانی رباتیک</td></tr><tr><td>فروش جهانی ربات خدماتی خانگی</td><td>نزدیک ۳۴٫۲ میلیون (رشد ۳۷ درصد)</td><td>دستگاه</td><td>سال ۲۰۲۵</td><td>فدراسیون جهانی رباتیک</td></tr></tbody></table></div>
+<p>دو حساب ساده از دیتومان: اگر باتری ۵۵ وات‌ساعتی در ۳ ساعت خالی شود، مصرف میانگین ربات حدود ۱۸ وات است؛ در حد یک لامپ کم‌مصرف. و اگر ۳۴٫۲ میلیون ربات خانگی را بر جمعیت حدود ۸٫۲ میلیاردی جهان تقسیم کنیم، سرانه فروش سال ۲۰۲۵ حدود ۴ دستگاه برای هر هزار نفر می‌شود. هر دو عدد برآورد است، نه آمار رسمی.</p>
+<h2 data-sh id="s5"><span class="check-number">۵.</span> چطور نمی‌افتد؟</h2>
+<p>یک جارو را کف دست‌تان سرپا نگه دارید. برای اینکه نیفتد، دست‌تان مدام به همان سمتی می‌رود که جارو کج شده است. مهندسان به این مسئله «آونگ وارونه» می‌گویند و ربات دوچرخ دقیقاً همین کار را می‌کند.</p>
+<p>حسگری در بدنه، زاویه و سرعت کج شدن را پیوسته اندازه می‌گیرد. رایانه ربات حساب می‌کند چرخ‌ها چقدر و به کدام سمت بچرخند تا پایه دوباره زیر مرکز جرم برگردد. پاها هم کار فنر را می‌کنند: پیش از پرش جمع می‌شوند، هنگام فرود ضربه را می‌گیرند و وقتی یک چرخ روی بلندی است، بدنه را تراز نگه می‌دارند.</p>
+<p>XSTO روش کنترلش را نام نبرده و فقط از «الگوریتم‌های هوش مصنوعی اختصاصی» برای بازیابی تعادل پس از ضربه حرف می‌زند. اما در نمونه‌های دانشگاهی، روش روشن است. برای مثال، <a href="https://arxiv.org/html/2407.21500v2" rel="noopener">مقاله فنی ربات دیابلو</a> (۲۰۲۴) توضیح می‌دهد که تعادل آن ربات با یک کنترل‌کننده کلاسیک روی همین مدل آونگ وارونه حفظ می‌شود.</p>
+<h2 data-sh id="s6"><span class="check-number">۶.</span> چه کاری را خودش انجام نمی‌دهد؟</h2>
+<p>ویدئوی اینترستینگ اینجینیرینگ از «یک کاری که ربات به‌تنهایی نمی‌تواند» حرف می‌زند. پاسخ را در صفحه خود سازنده پیدا کردیم: A6 تعادلش را خودش نگه می‌دارد، اما مسیرش را خودش پیدا نمی‌کند.</p>
+<p>شرکت در بخش پرسش‌وپاسخ صفحه فنی می‌نویسد که این ربات با دسته کنترل کار می‌کند و ناوبری خودکار قابلیت استاندارد آن نیست. یعنی تعادل خودکار است، ولی تصمیمِ کجا رفتن با انسان است.</p>
+<p>یک نکته برای دقت: گزارش <a href="https://www.autoevolution.com/news/i-m-trying-to-figure-out-what-to-use-this-self-balancing-autonomous-robot-for-it-s-still-cool-272715.html" rel="noopener">اتواولوشن</a> (۱۱ ژوئیه ۲۰۲۶) ربات را «خودران» توصیف کرده است. ما گفته خود سازنده را ملاک گرفتیم. ناوبری خودکار با افزودن حسگر و برنامه‌نویسی شدنی است، اما در جعبه نیست.</p>
+<p>سه چیز دیگر هم اعلام نشده است: وزنی که ربات می‌تواند حمل کند، نوع پردازنده و نتیجه هیچ آزمون مستقلی از عددهای بالا.</p>
+<h2 data-sh id="s7"><span class="check-number">۷.</span> جهان کجاست؟</h2>
+<p>ربات چرخ‌پا چند سال است در آزمایشگاه‌ها ساخته می‌شود. دو نمونه شناخته‌شده را کنار A6 می‌گذاریم:</p>
+<div class="tw"><table><thead><tr><th>ربات</th><th>سازنده</th><th>سال</th><th>وزن</th><th>کار با هر شارژ</th><th>نکته</th></tr></thead><tbody><tr><td>Ascento 2</td><td>دانشجویان مهندسی دانشگاه ETH زوریخ، سوئیس</td><td>۲۰۲۰</td><td>۱۰٫۴ کیلوگرم</td><td>حدود ۱٫۵ ساعت</td><td>سرعت ۸ کیلومتر در ساعت، پرش ۴۰ سانتی‌متر</td></tr><tr><td>DIABLO</td><td>شرکت دایرکت درایو و دانشگاه سون یات‌سن، چین</td><td>۲۰۲۴</td><td>۲۲٫۹ کیلوگرم</td><td>تا ۳ ساعت</td><td>حمل ۴ کیلوگرم بار در حالت ایستاده</td></tr><tr><td>A6</td><td>XSTO، چین</td><td>۲۰۲۵</td><td>۵ کیلوگرم</td><td>۳ ساعت</td><td>سرعت ۴ کیلومتر در ساعت، پرش ۱۵ سانتی‌متر</td></tr></tbody></table></div>
+<p>عددهای Ascento از <a href="https://newatlas.com/robotics/ascento-wheeled-legged-robot/" rel="noopener">نیو اطلس</a> (۱۲ ژوئن ۲۰۲۰) و عددهای دیابلو از مقاله فنی خود آن است.</p>
+<p>مقایسه روشن است: A6 از هر دو سبک‌تر، کندتر و کم‌پرش‌تر است. این ربات برای رکورد ساخته نشده؛ برای این ساخته شده که روی میز کلاس و کارگاه جا شود.</p>
+<p>تصویر بزرگ‌تر را <a href="https://www.media-outreach.com/news/germany/2026/09/30/491164/global-sales-of-professional-service-robots-surge-24/" rel="noopener">فدراسیون جهانی رباتیک</a> در ۳۰ سپتامبر ۲۰۲۶ داد: در سال ۲۰۲۵ نزدیک ۲۵۰ هزار ربات خدماتی حرفه‌ای در جهان فروخته شد (۲۴ درصد بیشتر از سال قبل) و نزدیک ۳۴٫۲ میلیون ربات خدماتی خانگی (۳۷ درصد بیشتر). در همان سال حدود ۷ هزار ربات انسان‌نما فروخته شد. این آمار از ۲۳۸ سازنده جمع شده و به کل صنعت تعمیم داده نشده است.</p>
+<p>برای ایران و همسایگان، آمار رسمی فروش یا ساخت ربات چرخ‌پا پیدا نکردیم و عددی هم نساختیم.</p>
+<h2 data-sh id="s8"><span class="check-number">۸.</span> درس و فرصت</h2>
+<p>درس اول: دانشِ یک محصول را می‌شود به محصول بعدی برد. XSTO کنترل تعادل را از ویلچر به ربات آورد. هر کارگاهی که در یک فن عمیق شده، می‌تواند بپرسد این فن در کدام محصول دیگر به کار می‌آید.</p>
+<p>درس دوم: «خودکار» را دقیق بخوانیم. تعادل خودکار با ناوبری خودکار فرق دارد. پیش از خرید هر دستگاه هوشمند، بپرسیم کدام کار را خودش می‌کند و کدام کار با ماست. این همان عادت <a href="lesson06.html">پنج پرسش پیش از خرید</a> است.</p>
+<p>درس سوم: عدد سازنده، ادعاست تا وقتی کسی مستقل آن را بسنجد. ارتفاع پرش در یک صفحه شرکت ۱۵ و در صفحه دیگر ۱۵٫۵ سانتی‌متر آمده است؛ اختلاف کوچک است، اما یادآوری می‌کند که عدد را باید با منبع و تاریخش خواند.</p>
+<p>فرصت: مسئله آونگ وارونه یکی از تمرین‌های کلاسیک درس کنترل در دانشکده‌های مهندسی است و قطعه‌هایش، یعنی موتور، حسگر و برد کنترل، ابزار آشنای آزمایشگاه‌های رباتیک‌اند. گزارش <a href="farre-iran-2026-technology-industry.html">فرّ ایران</a> صد فناوری ایرانی را مرور می‌کند؛ سکوی آموزشی رباتیک هم محصولی است که بازارش مدرسه، هنرستان و دانشگاه است و ساختنش از همکاری دانشگاه و کارگاه شروع می‌شود.</p>
+<h2 data-sh id="s9"><span class="check-number">۹.</span> برای یادگیری بیشتر</h2>
+<p>اگر می‌خواهید بدانید ربات‌ها با کار و شغل چه می‌کنند، <a href="book-rise-of-the-robots.html">خلاصه کتاب ظهور ربات‌ها</a> و <a href="book-human-machine.html">خلاصه کتاب انسان به‌علاوه ماشین</a> را بخوانید.</p>
+<p>گزارش <a href="ai-future-of-work.html">وقتی شغل‌ها تغییر می‌کنند</a> همین پرسش را برای ایران باز می‌کند و <a href="china-hightech-october.html">جهش فناوری پیشرفته چین</a> زمینه صنعتی این خبر را نشان می‌دهد.</p>
+<p>درس‌های کوتاه دیتومان را هم در <a href="learn-earn.html">یاد بگیر، توکن بگیر</a> پیدا می‌کنید.</p>
+<p>آخرین به‌روزرسانی: ۵ دی ۱۴۰۵ (۲۶ دسامبر ۲۰۲۶).</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>ربات چرخ‌پا</dt><dd>رباتی که چرخ‌هایش سرِ پاهای تاشو سوار است تا هم بغلتد و هم از مانع بگذرد.</dd><dt>آونگ وارونه</dt><dd>جسمی که مرکز جرمش بالای تکیه‌گاه است و بدون کنترل پیوسته می‌افتد.</dd><dt>درجه آزادی</dt><dd>هر حرکت مستقلی که یک ربات می‌تواند انجام دهد.</dd><dt>توسعه ثانویه</dt><dd>برنامه‌نویسی و سفارشی‌سازی یک محصول آماده به دست خریدار.</dd><dt>ناوبری خودکار</dt><dd>پیدا کردن مسیر و رفتن به مقصد بدون هدایت انسان.</dd><dt>ربات خدماتی</dt><dd>رباتی که بیرون از خط تولید کارخانه برای انسان کاری انجام می‌دهد.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="book-rise-of-the-robots.html">خلاصه کتاب ظهور ربات‌ها</a></li><li><a href="book-human-machine.html">خلاصه کتاب انسان به‌علاوه ماشین</a></li><li><a href="ai-future-of-work.html">وقتی شغل‌ها تغییر می‌کنند؛ هوش مصنوعی، کار و راه پیش‌روی ایران</a></li><li><a href="farre-iran-2026-technology-industry.html">فرّ ایران؛ ۱۰۰ فناوری ایرانی در مسیر ساخت آینده اقتصاد</a></li><li><a href="china-hightech-october.html">جهش فناوری پیشرفته چین</a></li><li><a href="lesson06.html">پنج پرسش پیش از خرید</a></li><li><a href="learn-earn.html">یاد بگیر، توکن بگیر</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://en.xsto.com/innovation-exploration-details/1.html" target="_blank" rel="noopener">XSTO | صفحه فنی ربات چرخ‌دار دوپای A6 (جدول مشخصات و پرسش‌وپاسخ)</a></li><li><a href="https://www.xstomobility.com/products/wheeled-bipedal-robot-a6" target="_blank" rel="noopener">فروشگاه رسمی XSTO | ربات A6، قیمت و مشخصات، دیده‌شده در ۲۶ دسامبر ۲۰۲۶</a></li><li><a href="https://www.xsto.com/" target="_blank" rel="noopener">XSTO | وب‌سایت شرکت (سال پایه‌گذاری، محصول‌ها)</a></li><li><a href="https://www.autoevolution.com/news/i-m-trying-to-figure-out-what-to-use-this-self-balancing-autonomous-robot-for-it-s-still-cool-272715.html" target="_blank" rel="noopener">اتواولوشن | گزارش ربات خودتعادل A6، ۱۱ ژوئیه ۲۰۲۶</a></li><li><a href="https://www.roboticgizmos.com/xsto-a6-ai-balanced/" target="_blank" rel="noopener">روباتیک گیزموز | معرفی ربات A6، ۲۴ اکتبر ۲۰۲۵</a></li><li><a href="https://www.instagram.com/reel/Dha8mhtAei8/" target="_blank" rel="noopener">اینترستینگ اینجینیرینگ | ویدئوی کوتاه ربات A6، دسامبر ۲۰۲۶</a></li><li><a href="https://newatlas.com/robotics/ascento-wheeled-legged-robot/" target="_blank" rel="noopener">نیو اطلس | ربات دوچرخ و دوپای Ascento، ۱۲ ژوئن ۲۰۲۰</a></li><li><a href="https://arxiv.org/html/2407.21500v2" target="_blank" rel="noopener">آرکایو | مقاله فنی ربات DIABLO، ۱ اوت ۲۰۲۴</a></li><li><a href="https://www.media-outreach.com/news/germany/2026/09/30/491164/global-sales-of-professional-service-robots-surge-24/" target="_blank" rel="noopener">فدراسیون جهانی رباتیک | فروش جهانی ربات‌های خدماتی حرفه‌ای ۲۴ درصد رشد کرد، ۳۰ سپتامبر ۲۰۲۶</a></li><li><a href="https://www.automate.org/robotics/industry-insights/the-service-robot-market-is-scaling-just-not-where-the-hype-is" target="_blank" rel="noopener">انجمن A3 | بازار ربات خدماتی بزرگ می‌شود، ۱ اکتبر ۲۰۲۶</a></li></ul>
+<p>منابع تا ۵ دی ۱۴۰۵ (۲۶ دسامبر ۲۰۲۶) بررسی شد. همه مشخصات ربات گفته سازنده است و آزمون مستقلی دیده نشده. ظرفیت ۵۵ وات‌ساعت، مصرف میانگین ۱۸ وات و سرانه ۴ دستگاه برای هر هزار نفر محاسبه دیتومان است. مدیریت تولید محتوا: SMA.</p>
+</div>
+<div id="en-content" class="lesson-content en" lang="en" hidden data-fae="8a7c60238f"></div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en" hidden data-fae="0f9b34815e"></span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><!--fae-t:1679d3afa9-->عضویت در تلگرام<!--/fae-t--></a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><!--fae-t:bad57ef783-->اینستاگرام<!--/fae-t--></a>
+<a class="button" href="index.html"><!--fae-t:3a78695388-->خانه<!--/fae-t--></a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en" hidden data-fae="8b80649796"></span></span><a class="i-fa" lang="fa" href="posts.html?q=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C">فناوری</a><span class="i-en" lang="en" hidden data-fae="13c82c8fb9"></span><a class="i-fa" lang="fa" href="posts.html?q=%DA%86%DB%8C%D9%86">چین</a><span class="i-en" lang="en" hidden data-fae="e8030d7e06"></span><a class="i-fa" lang="fa" href="posts.html?q=%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7">آمریکا</a><span class="i-en" lang="en" hidden data-fae="6f5b89376d"></span></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer" href="cd-sales-comeback-gen-z-physical-music.html"><span class="sn-t"><small><span lang="fa">خبر جدیدتر</span><span lang="en" hidden data-fae="af8ababe20"></span></small><b><span lang="fa" dir="rtl">بازگشت سی‌دی؛ چرا نسل زد دوباره موسیقی را در دست می‌گیرد؟</span><span lang="en" hidden data-fae="00bb0b07fc"></span></b></span></a><a class="sn sn-older" href="alzheimers-tau-gene-silencing-injection-trial.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en" hidden data-fae="af044a3505"></span></small><b><span lang="fa" dir="rtl">تزریق خاموش‌کننده ژن تاو؛ گام نخست یک داروی تازه آلزایمر</span><span lang="en" hidden data-fae="633ddb8e11"></span></b></span></a></nav>
+<!-- storynav:end -->
+<!--fae:eNrNXGmTG0dy/SsVDMsiY9G4zyF3NoaiKI0srXbFkbm7wQhHdXcBKE6jC+pjMJDXv8vf/cv8MrP6AAZziPRu+AM5QKO7jqzMly8P4D+f9fth2A/7s2X07Ew9e5VvdaoSna5+/+GZST88O79aG/XVGxW5jclVqKPrM7Vb79U3JlV/UzudFrnalLmNlC1UhGfXLolf9WiY82cd9aw/m8aLkVnoBQ8fHow96ato86oXyp3LRTgazwcTc3ohb12SuJ3SiUtXrQkGo2g+jObLUCbQKkp0nuMhG9Bj7SHUOjNLvN66vMi762KT/OGX31+ZaJ26xK32tNn6zaueluHH4RAzzEfj06t6b+xqXSi3VAUEdTFVmQtd0V7fdLaIR3opAvjO2VS5VF2ZxKwyveE74mgyH0/1YHp6ij+aXa7+VelUJ/vc5up//lu9i6xJI4OrRWvF9ZwjPZtPF5PRfE4jfoujk6uL0WgxHs2nJ47iXwad0WJRncVkEU+gFsvJkG+N7Y2KdaGD9eDgoQs1UdcrVexcsFsbbCmW7UMWulAfy802P4NC7Fg2f3l39SMJKNQYIjL5qx6G5dmmo1Ech3MzGJwWwIVamdQEuU2waZuuVL7GHEuXqYvk17WxG5N9iYlmoy9UYvJcFbpUEPONS8q0MCbLW6KZLifhfDGCVn6auvyc2sLEXwz77wpdmByrkytK3ldqM5sNzGS8HC6Hp7f0c27U1mQqWutsZVrrm0Wz5SCEusxOP/inzOLcsTsSqVsubWR1on5+p/LCZaajhlP1xkRmE2LwYX84bQ09H4UaWrEIlzz0tt56XoaFLRJzuP3zsbre9NYdNcIRllneWi90MVZasfmqOHPbl9WpKuinLgu30YWNOiosC9yHB3Po/M4Wa7zLzMYVhs4Qak272Gno7laWqGfRtD8czZe13lWLpJN1aRA5HGlaKD4gG/Naq4u4khf7xOBibPNtovdnqUuxrfMP6aswcdH1LyWmrtRWVDUvsJmcbBJqrFiN847orqzYAuFgrLiYGJ3iD20+AxjlJH9saK2TZbAxRWZwRwzp0GMOO1/qJCF1dTcm66rLgoQT4Rq0RcBCxqIJNvoa0iXhEdLixPbqOnW7VEGDbaLwUm2ghsme1R6WFhVQBFkuzsRmeRe222wRG96eX5KWYMzMbF1WqB3W59y1KtzKYP5MwUZ3ZKi0GBGGxfbIXoHl18ZAArQ2f7Qd3GyjtVraVZnBF5BHUMvMbfh5v+qOjGhJrjZJVOxwZ4qRY6fCPQ1nkqVsm2/Uaueya+jCVmFfGtu1EFZuiz07E0g8S2USW3RJS3hjV/WCd1qcEtu7NTvZ8M4YbHOduXJFGofhsf0bGxteBIzeW/a6KIBQvd5ut+vaFJpAkNzFVnoZ5Np7s9bzzbq4MHbeg25lJsEzqXNboFEGrbqE1kESBZ3x1+nKpsAaS85Jn79koWwzF5dR4bcNRcFijWEHQOqvcksmAzFgn3mhfowK5+12Um12PRTkzdfnFySuFZ/Fq956SJ+WyfmrxJ6/9zK3QMFas0Q5Aqjuqsbl+ri+WmO1eX1sDM4v2Sw6lZ2uxbPp+GMJyYSJP2wATOHUaArTxxox+aseVnF3LXTyZzXYn7YvHZKZDCYEI1AJLDqKXBaTPDEHrZPtAjqJTwEAB5hzcvaLNHUlJowrNYVAoFv51uDSMaDBaZcHONx8hOkzIxdPzsMwfKbEa1Zw7IX5ZX4XmNXzY2B+qRKLM98ynmOcxWLx4lGB3jGlM+zTQwihBaC0q64qualc7/MD64bgYF/HUEzwSYBGkJDG4rwJxFO3cSXm1Dd2BTzHEVpZgRbU1FkMK93q0CYw2JOLf2PJF6QQCVnnmTKw7r0/G2hYZjyxrBXTHzgDBO7QN/AUZDKpg5RjA9OLCf7hagvZ6cq5WKVEkWzuly7btVEu+EHqBGdQADk33gYZu/KNrvccrY2GHhzuobG92tPkA9i9eOXKMeHR6DpISzpZfDjoeper3oMm86ExJsEjAi3+UFnuFl7okDPhniWhAC3HsP5go5ULBVKsYIF5YbakUIzMXXWhDqw7SuwmlAOnG+VZhgWVM3XGyFu3M1mwLtNVtqcBToAEPIthC2Dp48r6jP0d2fASclQrACsRAPwj+6kcJI2V4qpyIdQjwnL1dosDyA+BGzCsK0XCuQlS5vZX45XPeJvQmekqVn4CeU2KrpNgjwEJVz/CA7IvJF0svU7ojeLz3+iP+KTlS/A0fAM9i5FWTqYH/iJWIePVQghCd6u8O5QlOHLvrGCJ3kLqXfW2PSOBLPNvC6+u8mjtXCJujFWrdm0d0csN0QcFpLekdFHEVNXh7lpLCwxwF/gb5Rs+pnzDlvI5tiVSlJbSMQm3oiNhRgLHHv+2RkiVA2PVX6x2OU4Rtr9Sl8DSG7H7Ji7qQOg4fMNyG/YHU/pbD9Chd+RbNCz+mxJkMqaRcF435OrEYk/731uoNbveU562clM7E+I8DXlYhs+8oUK0F4ideE5DijqKQDIQL0QS3jgBKxWbG0t+iR8rcG/A1kP3sBXgk9wzM2zJO3JP/hhWYVfmlngVH+KGML4gEQ6G8FAQkVgRc0Wzggxz2jy0QM6qOoOWywB85xRDbCD+tsXYvLqZKEqGZUCt1RY7PSNNO9xfs3fP0e/GZjgnrBW8mHYFt76piB1mIdJHw5TQf3b+sIl4L+qb6qLMoNZ7H/Vj10RwCUSq4+H7YFQ3pB5inpHOsj0jsHHbxDD+FtDLVG4mkiuk2aZsC0CEStoPWcLoMUsYtSxBFxUOV56QeXBirwVzYteykCsJ43mdLcJiNCT0EdE7kXfhJiyakMEFOEJ7BApCHDIRI2JoPE7i4DRJ1KSdZhk4dU+ycGLpqnKDbYalLo4Z0V3rMWljPLa22QDambhMXscGKp7kvQGHsQ9YGJbUINpWr9jUOnSYJJBBH3azAjdm7rTEi9gxc1MQGDYSgOr8UpLHzm6ccI0W+F+eYCA7i5UQED5/nZQG+FesX7T5CAsE02LzoIkcZMGomOZA7TQif00oDB0gumPS3IniOw5w5ELOoUSIs46BW53azVRaW5kzFkfioLkQE4MjEMNhpDCJ2244wOwwilvBNIoWNvSaGQRYstvYXAAz3IuKlHsmFS33dz/6VdjEB1khTs8bbxDarYnhAFlzAj09dYg17WTOySiZaqJXcNPgACVUGKdoMDCvsoMRcvieCJx4q1nkshvyvVp2xTIi+FrbbQv9GlPypGM0CUQ1iGpsm2M/Zbzjx4x3XBvvv5m9R8y8MtF2UqDY0VAcneAPOFyMPxm9PP8BjrYkIeA1vX/LnLN+S1mb+s0bXTSfvEMAEPm3PRqsVw1MBu/Hj89/kviT7Re3xHxxUr+6XtUvJQ3j37ADPjYx+oyn8mNfNDHX+nCCChvqC5Q//eR5rqrQqH5s3GwAodJnDP0dArzjxcOCnw8m3Qmcdm52xP5ffMo+PKCyhh9P+4O+tZtyo0D8Cn6AIsXmePr/N3J7zVx+34ww7A7Vv3fUEHu7aKQm4e1kAheknjeRkM6AfYAyG734jDUcZxD9s6P6FQeynzHBVzQwOx67+YeM36B8Kw17mzSJ1xBeOsjIM3bh48RznfN7grZGrbx7qC+Im/iMpT2cZG0m5uD/ORHRMyURfP0Zbo6xOd0W0Z3UbHtN9yh0vRRENSa22ifzjnRs2On3+w/NPRio70pQt4N5KcY3lCUnZ3B36m8SF5Iv0Yn4e7ikJVw17qWrcPG0MiHLzZAJpSnVcNKnFann5VYNx180YkFMVhycTHNqnE1L2TFh/LcmNkJeaOqffED/+CLhtfNyw77/oQWOxrDYjYXDwwS0ytHsH7LKnncaPe+juOYhXADkMrcb4sRYsKd+HiTOlKXIU5AjFLBRWYnoMaYwAdrg81SHZBLhekb4GGd6x7lkSa/NQdgLil04HwolgOMlwrDaB7m+Yd7KJDQskxC0itJJy0MB1UKtQiMEENiIpTCQCTAi3YRyC9syqaUhs88xTCjDdDix6Y+KMzDE+PmusWKRM6BR7jznVAVHDF312hFVxJSUat1QlaXDyYMW28GkOUn+IdYxeYx1TGrW8a3bScTAeWy9RzzUihDeFRJahZnDkVWhEja9x5EAURLQ9ivHaRqOgqQK0JGPKZPpc+sbdyO8fqez2KdtIFIfm9PYljNYRDe7dYJZSgiSU6I7PzyzKXk7QwJL4zIpN0DQOrS7Lwrk7ZlbHVFNgafWdCBrmqvmqxcVpfZQyBEPsXObljgkPLkRliVLKWxC6StKVNG0lOHmjJZwa45xeCtXLZ0lgllCvyVZokgZ5LnMFwkoMgXfl0oRB2NUby4UglGm6mHGQqTVIQiQYgAlKDLh+GDtGSdyNjhzmZojM2ycuHC+pcclbb7nOA6BwpKCec05aggwhABCEdHaYXDHBbmYj7Q6zEY6CUULkgmjEJtXzJFFyhESliXZs0bIjP51cpf4OucdfBBEMc/axS9ZFbdGk4xSCB47+vAMp4z1I7YDPFxcKp2sHHOLHBpAwXeGIOaGaxJ1fU4vC055KkAPZNBVl2krURZAU6+hI1AMQiY5VlkBZxG3hqtXOKX7Ujk6u7U3XZeteuSve8Nxf9YdDib9/s3wVMTS9sRk/E4U7c3lxevvf6xq6QhjngM6xi86vCuu1HBBikJcjbeSS2jVqiSXsS0EndjeeZJWZBmWpK3Ol8hY+ytDCipDgonG5sGM3PQxUJmeyEPgKI/z+EcJiHsqS76GVekBqQAzlNRbru/B+PJw7A/Puuq9kbwdS1en+a6RNWfcfQKK6FBVQmpVAOmjugrok8q1xt4pQDQBv0zw9uLPNBfdcki8Ogdh+A6qa/xRNuGlwMI/pF6hXp+oWb9EvB/Z2OfSMvZRkjAGSeAMlVSz2yCZ0qI4Fx1FZaaj/dk9mRqK9A9IF4f6VLzo2WATFJwpCwoXSIEkgJ0FVCalSwjhA1LV4DDjFzQb96kBLCSwRYAbqQIbRM4lwXA2nCHyui/5c0QEYW++ZPy8zRtfQDR5lNnwIJWm85bsWdG4bLAipfRZkLaGNSlOdXHfkW0dzJWCX7LemM+iyuQwL2gyL+0SBx00/NRDsQQWE4TuthVNCG7f0p7baRrKY/iULrkHZh+sSFV5UU44cTpup0IIBijfKYpd7LfG82bK9busST3BtsuEu4ZI848LW1U3UVVpB0e6MQ+h0OwxFJq1UIiUuk6HCnFj62hB0Ps7RaHcF4OoFCfIackNhpRgdJzpJv3PqbwH4+ZCC+sCfLukUeE4AuloqH0L9KiiOxfTM7+9J2Z3fhLP4FM2P5CC1e/+itnrN++rFIRP+xxHzXL5j654PONzkRObcGpYBwNtaPY1oZwqSF9ffav+ViJyW3fUO2DXryYjytCOKPqt8LU7Vq10kWft3Yk6jLDnvnotpfOxtM4dh0PiOOtn3tiM6mRvKOfaKuKwHr4rU/VXYAtMS/1cM4COlG/aSx238xyL9lIFEkdHCyUTII2gXRGB47qlMKYTqa7DMPjE9E3sNWnPfTzr+EA83FPwtDiM1M+fbG1wmW92uAvhAGtdQD+lS8QHfD0tA1Qc25uOAPLJgtYfzU5d0DjCbgZDwCwAkxTjRY0SngVVq/JtMIKjR8TpMMfMLjWzucBpRPXF2qtTTMGVCMARVYVNVSnaGe4ZIPkxeaacOSIvblyiCizhn5h+RS0RtTAv5SYc/oRlyKzKozCHMS5runxCk0brp2TEOdtBHjCj0kvjKFcmQ4S875FH6vUXvVG/N14MBtNxb8WpgIDjy8Atg3a+IvDpADkS+MYS5h8Mx/f39Twa4+PcVoSJ7EIszhuxn42KkotratRX70BAm2zPmRRMEQAf5UgeSKvgTDAaV6kZqHeEl8+H4y9a9UaanoviEreI9pzKctyTGVHPRzMZ7wVcMmPPjNe1LiFnZ+O7a2HCRXNKEEDuqN3GMRzNVV5ut4k13mN77+zL9k0Fbbd2CdHuGAFd1iKOVGW/zKgO4allSigecmfOrmKyqWsyAJWJUGOVZIKyqoroz+1un0N+2GVCC9zo2LBHLrcPudv5Y+52Xrvb77lrUUpSW6JUlOfYN57Wfw6yJAZKLjKgABhL9iVa7iDzFSyB1lp+qbkFj5KUJlU0q+inih35OFrlcCGwvHtK9Owbs+QjpRIf87aYQlorEWx+TX18NL/Or308LtW1am1S9eXbdq4kOgEFM81p+j2CBpzB1sCYPjyr6TbMD3syyzJJ9sII+XI7jmPeVX/QMEXwd4nUw3IvZau9bwCQ2n6nteCPLqxjljouaiUY6HNK9PhIY+9KUu2m8r5GzFBQXzFleoRkesiSttT+tMUpl+RsfykpfIPJVfkEWeUh0awkQ3zzjPtWhCg3PQIMo3bj20BzGBmdSZsw1hkY62Pyj03lhUaQ7jrRsTrWqssoXI6Rz2HsdKzSj7PSWw74qY+lTbI5BrOSXnFymgctXXXHbM5VNCmvg/E3e/6xMYMz39VwlL6q901BO+iiySKbcw680uuIkMAw1TJtCsYdOHnTVUtNEvQW8FYw/W6XiHU9XOgQGXbE62vApdUZt+LkNGfTS6bD/DjrsYQ9msACqgLC+KDpxg9qVGsU4y3dzcDWjrEyQ61xOZ/PGsCWQRR0j9Vp090PPvXy4cY29uvXZkei0rVtAmFzCsCyayN9YJWIjvuWBKjrTJA1Xozk1zkCYywoSKBVNN7urxIGUaEJvZDUpnQaPwSmi8fAdFGD6dsyY+CpNt/KmTjqEpSWYu+uYkcaSivh1cHCKQNufMDWHKEUmSA1ogwUIMrzrWOD19xQho28P0nXR2c/+cICTrIibEejsgcNNqAvUNHTA35Lt6jfqR/kpuM41FRK0oysbbAsC84OLAPaXmvg95R2/A47BYuuymTc05A3Kd4KmJjFkZ7JOTcT0EJ0sGaOGK0DJ03JrVmq/i7p+MA9itkUT9Z09Xv9J+9MOVnfM8iOi/QQ9thy+E1xVHq1BVWFiOviAG5x9AH911rQ99wlzn2TeHEEsZSALreEQQjaj0twJ7qs3/ECwCXzXGfiqV/FCf4VJ8JixBEFPkIYU6Wr2N58nhqmUfUTGum0azUKEURW35kini0tltxzQZusmyippoEJaP7LY6RsTc/JZ5n9MOftC0E3klUmXkb7a1wflSfy+isLRBIRqxUVNjaTv5Hujqbvp578a2qNOnBJmI1SPBVg8R7JtzWjvTvVXlOP+Kd7emv4PSUcbb42cQ1y4tHrZhs/xcn0Uj3FW8sBKS+xLIxv1GMrpIsxJ1+F9Veyqb/IkhficNrbaVHqO0pR1JlfzUyDLM+3w2FcToJgVzoim2jT1oRgQ+boxUcdyec/EZRtuGZMKur7rX8Lrr0myuix6OweaJN+6LsD3wdth2OeQLcTA/4WRDtTF5edBtUJv74kPw/7gVSpkHbPJJ/qqc/UALHQKX/Mx8hpOl68Io12m/09838Oqp4Y7gTtfPsI7Tw5ypPQ9J6m+Cq7JFQvr/Sw+VqZXCf/fjDr5/QtFpS2KzDIf4QIEK5PRe8cDv2dUh3vfcXztbTOiVp3jruJnudbEynptqJdv73484t75PXZHXtPXf5hI5/sJpPV++Z4aoHCui3uY1FxqzNs5W6TyZN2UnVeP12+Ry3Z6jlH5YSelBno1C3TT5Hl/4OayBM2frBKSMBTM19GO2rEbg7ssPXmUVl4ir+yv26cZBnpfKA+AXDSh8XxE4/KJ6vUNzwYllx9B/fisoqw4/pbKKyu1aKH44Nvoz1h3Y9/f+4JC76v7vn3g+/weYk3Iv4tGv9pCdwnrL1O6WK1V02/RYebLw6+YCNfHuWohJLVUJFW+veR5T9cX3+KFmd/sTdYoiSX4U/VNHjj3p4GS/UVrBycMsZpFNSqzUGL4H4gVQX6RjsF2QN1Ua6oMUMqBo/qyz8vv/tUvXsk4wuZ/YaOOPHe1PzWuZsLfiIkUq8TH3WtphVVAWfJiUrkVKk63HsgwX5AqAgfR3BIzcRB6gg3YV1MBtf7LdhQ/jTpXIyqzBy5oqu1OdzrQXpBS6/ToA0f0zskYuu7rH1WmSN+KJnUk+4EaeoCkZH/8sqBz+P4sF1hrqvL+ctT3xjkSgW5ScnjSH8ddQREXPmikQZz9f6wka4K7h/oUeN1nGrw7aqv/PfV8YleSbvcux8uqriz/gmEeTjvT8eL2aL1GxD3/zLB+ZVetX/UYBEOR8vhZBbf89MZJ7uiO34nXnqt4bTuT2azcDiQHy+wm9XBzyLkWUQvY0uVX53U/qmdYve66J1MbzC9XQTzfr8LtrCVIXJWut8+ytiPovBi11Gfvgw1/8QBBtNqBHq1o+3YXw2d1PONvg12NqZvTOKj7e0LtRjeYJLZFG9wI3+GG+lB6k3gLC3eL/itTug1f6k1M5JUg01G1+TpTnxPsyqq1s019deVpACX6B0dl4MRZy6jejqoUncLXU2LrxNpwuDfS+j6X0v4/Zf0cwlfQmFYC5b98ViPJv3JaaX6MaEsMCdy2rqznOtQh2bYv/fHTE48Fep4MjPL2XxET11WVII/WupwaBbL+fj+36epmECz76663HAvkxSVay0HTc109bsFbM0+h8DM4kXnn/P1nGrS6gtWgAkYJNEvSUOQPlHLH22hKqUxdDQYI3jivytYy9FMx7PpOFouJyd+4qWumMtvvJh5f9SPZ6Y//bRfQuGAtQpcq989MUb3AUXhYv4kHKt/x0Zvti/bDQqxya/ph26+jvnHVQ5+tQGuEWQQPOCwn0kut34DJMJQ2ZlN4fRs8bIwtwXiyciHlmfcI0oZFvmkfgtmsQQ2nY3IYM/fXYjvqiW8XCz7g364WPRP/Z4RNyhAvP/1vxovPlA=--></main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNY2wSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBgRiHH4byIEEU+76mQyNCJ8alVLJCANgcPcyTPjWgtIkQp3drZeFdVzOD5YpdMr6NSPESRUYlyEfgkcD1bL0UimXdx3NYvHaIpWjTZx6soV09QnnnOYAS/sqP5kmDzGtdPpFCmLJdbJYVyb3coU9QEBuyv1MJTYWHv5OYn7ekruYaU/cg9TwzGZEnriAmh6hajvfWJZRKW1Usni6mf2WHbTq8/q/6gA06E=-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+</body>
+</html>
