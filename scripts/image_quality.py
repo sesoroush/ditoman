@@ -50,6 +50,11 @@ def problem(path, role="cover"):
 def valid(path, role="cover"):
     return bool(path) and problem(path, role) is None
 
+def _size(p):
+    from PIL import Image
+    with Image.open(p) as im:
+        return im.size
+
 def changed(base):
     paths = subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",base,"HEAD","--","social","editorial","photos"],cwd=ROOT,text=True).splitlines()
     errors = []
@@ -57,6 +62,9 @@ def changed(base):
         name = Path(path).name
         if name in {"site-16x9.webp","en-site-16x9.webp"}:
             role = "wide"
+        elif name in {"card.webp","post.webp"} and Path(path).parent.name.startswith("book-") and (ROOT / path).with_name("post.png").exists() \
+                and _size((ROOT / path).with_name("post.png")) == (1600, 900):
+            role = "wide"        # book banners, template v2 (cover_v2.py): 1600x900 and 1200x675
         elif name in {"card.webp","en-card.webp","tg.png","tg.webp","post.webp"}:
             role = "square"
         elif name in {"16x9-800.webp","16x9-1600.webp","og.jpg","photo-800.webp","photo-1600.webp"}:
