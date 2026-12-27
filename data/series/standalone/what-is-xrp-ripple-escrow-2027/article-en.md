@@ -1,5 +1,81 @@
-# What is XRP? Inside Ripple’s billion-unit January unlock
+# Ripple and XRP: from an idea to a bank
 
+In 2026 Ripple won a US trust bank charter, its stablecoin reached about $2.9 billion and XRP lost more than half its price. This file sets out the history, the latest news and a way to value the token.
+
+## Latest: a test ledger closed in 365 milliseconds
+
+Luke Judges, a global partner lead at Ripple, published [results from an independent experiment](https://bsc.news/news/xrp-ledger-350ms-ledger-closes-test). The median ledger close was 365 milliseconds, against about 3,850 on the main network, close to ten times faster. Reported peak throughput was 2,963 transactions per second.
+
+The test ran on five validators in Germany, the United States and Singapore, on a separate network called Challenger Alphanet. It is a personal project that Ripple has not endorsed. The main network is unchanged, and changing it would need new software and validator votes.
+
+## The timeline
+
+- 2004: Ryan Fugger built [Ripplepay](https://decrypt.co/resources/xrp), a trust-based payment idea.
+- 2011 and 2012: David Schwartz, Jed McCaleb and Arthur Britto built the [XRP Ledger](https://xrpl.org/about/history), launched in June 2012.
+- September 2012: the company took shape with Chris Larsen and became Ripple Labs in 2013.
+- December 2017: Ripple locked 55 billion XRP [in escrow](https://xrpl.org/blog/2017/explanation-of-ripples-xrp-escrow).
+- December 2020: the US securities regulator sued Ripple.
+- July 2023: a court held that exchange sales of XRP were not securities offerings, while institutional sales were.
+- August 2025: [the case closed](https://www.mexc.com/learn/article/is-xrp-dead-the-case-is-closed-the-etfs-are-live-now-what-/1) with a $125 million penalty in place.
+- November 2025: US spot XRP funds began trading.
+- March 2026: a joint US regulatory interpretation [named XRP a digital commodity](https://www.mexc.com/learn/article/is-xrp-dead-the-case-is-closed-the-etfs-are-live-now-what-/1).
+- October 2026: Ripple received [final approval for a national trust bank](https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below).
+
+## Why Ripple matters
+
+The problem is real: moving money across borders is still slow and costly. The ledger settles in seconds, and XRP can act as a short bridge between two currencies.
+
+The company now reaches beyond XRP, with the [RLUSD dollar stablecoin](https://www.tokenpost.com/news/investing/78043), custody, treasury software and institutional brokerage. Its trust bank takes no deposits and makes no loans.
+
+Growth at Ripple the company is not the same as demand for XRP. Holding XRP gives no share in the company.
+
+## 2026: the company rose, the price fell
+
+XRP opened the year near $1.84 and now trades near [$0.80](https://www.coinglass.com/currencies/XRP). Its 2025 peak was about $3.65. By mid-December it was [down about 59 percent](https://www.tokenpost.com/news/investing/78043) for the year, against 49 percent for bitcoin and 52 percent for ether.
+
+- RLUSD reached about $2.9 billion, and Moody’s gave its long-term deposits an [A2 rating](https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below).
+- Robinhood and Standard Chartered announced new work with RLUSD.
+- XRP funds, after drawing more than $1 billion, saw outflows in November and December.
+- Ripple [moved its quantum-safety target from 2028 to 2027](https://coinstats.app/ai/a/latest-news-for-ripple).
+- Lending amendments on the ledger lacked validator support and lost their December dates.
+
+## How to value XRP
+
+Price per unit says little alone. Price times circulating supply gives market value: about 63.75 billion units at $0.80, near $51 billion.
+
+First lens, payments. Suppose $100 billion a year flows through XRP. If each unit turns over 100 times a year, only about $1 billion of XRP is needed; at 10 times, about $10 billion. A faster ledger improves service but does not by itself raise the price.
+
+Second lens, supply. The initial cap was 100 billion. Part of Ripple’s holding is still locked and released monthly. Fees destroy a very small amount.
+
+Third lens, infrastructure: real transaction counts, tokenised assets and market depth. Lab capacity is not real use.
+
+Fourth lens, competition. Stablecoins, Ripple’s RLUSD included, can carry many payments without holding a volatile asset.
+
+## Three scenarios to the end of 2027
+
+These are Ditoman scenario estimates, not a firm forecast or a recommendation to buy or sell. We assume about 67 billion units in circulation at end-2027. The market value ranges are our analytical judgement, not the output of a statistical model.
+
+| Scenario | Conditions | Market value, $ billion | Implied price, $ |
+| --- | --- | --- | --- |
+| Cautious | Weak crypto market, fund outflows continue | 30 to 45 | 0.45 to 0.67 |
+| Middle | Calm market, rising ledger use, modest inflows | 45 to 80 | 0.67 to 1.19 |
+| Optimistic | Crypto upcycle, clearer law, measurable bank use of XRP | 80 to 160 | 1.19 to 2.39 |
+
+For comparison, Standard Chartered had a [$7 figure](https://247wallst.com/investing/cryptocurrency/2026/09/13/what-will-xrp-be-worth-by-2028/) for 2027. On this supply assumption it needs a market value near $470 billion, more than nine times today’s. The bank cut its 2026 target from $8 to $2.80, and the market is far lower still.
+
+## What to watch in 2027
+
+- 1 January: three escrows totalling one billion XRP reach their release time.
+- The coming quarters: votes and rollout for post-quantum security.
+- Lending amendments: will validators give enough support?
+- A [proposal to burn 30.8 billion escrowed XRP](https://www.tradingview.com/news/tradingview:b2cb13746f9de:0-key-facts-xrp-escrow-burn-proposed-migration-shifts-to-2027-365-millisecond-closes-shown/): one developer’s idea, not yet put to a formal vote.
+- The main gauge: real, repeated use rather than partnership headlines.
+
+## From news to lessons
+
+Three short lessons complete this file: [why sending money abroad is hard](lesson15.en.html), [tokenomics and unlocks](lesson36.en.html) and [market value and volume](lesson37.en.html). Then test yourself in [Learn and Earn](learn-earn.en.html).
+
+## Three escrows and one billion units
 
 Could a billion XRP leave escrow even if nobody wanted to buy it? Yes. The clue is the recipient address on three records created more than three years ago.
 
