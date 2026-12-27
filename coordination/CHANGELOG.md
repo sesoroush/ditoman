@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-27 · Claude (project chat)
+- Telegram posts for three reports never announced: iran-top-500-companies, iran-bank-card-sheba-codes, iran-nanofilters-power-plants (square photos in social/<slug>/tg.jpg). Management's order.
+
 ## FREEZE — تا ۳۱ مارس ۲۰۲۷ (۱۱ فروردین ۱۴۰۶)
 
 از ۱۸ دسامبر ۲۰۲۶ تا ۳۱ مارس ۲۰۲۷ سایت منجمد است. **فقط محتوا** اضافه می‌شود: خبر و گزارش، خلاصه‌ی کتاب، قیمت‌ها (و پست‌های تلگرام همین محتوا).
