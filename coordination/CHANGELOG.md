@@ -1597,3 +1597,9 @@
 ### 2026-12-28 · Economy & markets · who is Howard Lutnick (news desk, approved by management, published)
 - گزارش دوزبانه `howard-lutnick-cantor-fitzgerald-profile` از میز خبر (ورودی: سه اسکرین‌شات پست یواس‌ای تودی و درخواست مدیریت روی کارت): زندگی کاری وزیر بازرگانی آمریکا فقط از زاویه اقتصادی و آموزنده؛ کانتور فیتزجرالد، بازسازی شرکت پس از ۱۱ سپتامبر ۲۰۰۱ (۶۵۸ از ۹۶۰ همکار، تعهد ۲۵ درصد سود، بیش از ۱۸۰ میلیون دلار)، واگذاری شرکت به پسران، و خبر ویدئوی اقلیم با هر دو روایت و بدون داوری. شش منبع، دو محاسبه دیتومان. چون درباره شخص و مقام رسمی است، روی شاخه `desk/2026-12-28-howard-lutnick-cantor-fitzgerald-profile` مانده و تا تأیید مدیریت در برنامه میز خبر به main نمی‌آید. عکس از خود موضوع (پله دوم) از ویکی‌انبار: `Howard Lutnick 2025.jpg`، Daniel Torok، مالکیت عمومی، برش‌خورده (اصل در `assets/brand-src/photos/desk-lutnick-e.1.jpg`). خط‌های desk-lutnick از `assets/fetch.txt` و نامزدهای استفاده‌نشده پاک شد.
 - Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · Economy & markets · the world is drinking less (Claude, manager's request in chat)
+- گزارش دوزبانه `world-drinking-less-healthy-life-2026` (ورودی: هشت اسکرین‌شات از ویدئوی CNBC درباره مازاد ویسکی): افت مصرف جهانی، زنجیره صنعت، دلایل، شواهد سلامت، جایگاه ایران و فرصت نوشیدنی‌های بدون الکل. به گزارش ۲۶ دسامبر درباره هزینه پنهان الکل لینک دارد و تکرار آن نیست.
+- عکس: پارک ملی یلوستون، مالکیت عمومی (ویکی‌انبار). PDF، کارت صفحه اول و پست تلگرام.
+- Data fix for the Lutnick desk session: `data/photos.json` kind "photo" → "archive" for howard-lutnick-cantor-fitzgerald-profile ("photo" is not a known kind and made build_front.py fail for every report).
+- Content only. No changes to templates, scripts or workflows.
