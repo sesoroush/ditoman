@@ -20,6 +20,11 @@
 - نمودار دوزبانه، چهار عکس دارای مجوز از ویکی‌انبار (عکس اصلی: Luke Hsu، CC BY-SA 2.0، ژانویه ۲۰۱۷، با برچسب آرشیوی)، PDF و کارت فهرست. پست تلگرام جدا و پس از زنده شدن صفحه می‌رود.
 - Content only. No changes to templates, scripts or workflows.
 
+### 2026-12-28 · Site · Reader feedback row under every report and book summary (Claude, approved by the manager 28 Dec after seeing the picture; CL-2026-12-28-04)
+- `feedback.js`: five buttons ("useful", "learned something new", "clear", "incomplete", "something is wrong" with a second row of four). No text box, no counts. It stands before the "follow us" box, Persian and English pages only.
+- `scripts/build_chrome.py` puts the script line on every page that `build_seo.py` counts as a report or a book summary, so Search upkeep adds it to the existing pages and to every new one; `build_ar_pages.py` and `build_lang_pages.py` take it out in the other eight languages.
+- A vote is the event `feedback` in Google Analytics and `feedback-<button>/<page>` in GoatCounter, one per browser and page. Tested on 60 pages, phone and desktop; the counters themselves were simulated.
+
 ### 2026-12-28 · Iran Navigator · UNESCO page: Iraq is 1.3 in the table of every language (Claude; CL-2026-12-28-03)
 - The correction in CL-2026-12-28-02 reached only the Persian and Arabic tables; English, Turkish, Russian, Chinese, Portuguese, Spanish, French and German still showed 1.2 while their text said 1.3. Fixed, and `scripts/build_unesco.py` now rounds both the same way.
 
