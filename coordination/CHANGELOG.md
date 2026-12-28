@@ -15,6 +15,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Economy & markets · Shetab-Mir card payments in Russia (news desk)
+- گزارش دوزبانه `iran-shetab-mir-card-payment-russia` با PDF، عکس مرتبط پرداخت با گوشی (کمیسیون اروپا، CC BY 4.0) و کارت صفحه اول.
+- سقف، کارمزد و فهرست بانک‌ها در منابع نبود و در متن همین گفته شده است.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-28 · Inside Iran · Fakoor Sanat €180m DRI contract (news desk)
 - گزارش دوزبانه `fakoor-sanat-180m-euro-dri-plant` با PDF، عکس آرشیوی فولاد مبارکه (CC BY-SA 3.0) و کارت صفحه اول.
 - پرونده تازه `fakoor-sanat` در اطلس شرکت‌ها با پیوند دوطرفه.
