@@ -2,8 +2,7 @@ name: Fetch brand images
 on:
   push:
     branches: [claude/home-cards-photos]
-    paths: [assets/fetch.txt]
-  workflow_dispatch:
+    paths: [tools/**]
 permissions:
   contents: write
 jobs:
@@ -11,10 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/fetch_assets.py || true
+        with:
+          sparse-checkout: tools
+          filter: blob:none
+      - run: pip install -q pillow && for f in tools/run/*.py; do python3 "$f"; done
       - run: |
           git config user.name "ditoman-bot"
           git config user.email "bot@ditoman.com"
-          git add assets/brand-src
-          git commit -m "Fetch brand images" || exit 0
+          git add --sparse cands
+          git commit -qm "Photo candidates (working branch)" || exit 0
           git push origin HEAD:claude/home-cards-photos
