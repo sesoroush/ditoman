@@ -15,6 +15,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Economy & markets · Taiwan's paid trash bag and the recycling business (Claude, manager's request in chat)
+- گزارش دوزبانه `taiwan-trash-pay-as-you-throw-recycling-iran` (ورودی: پنج اسکرین‌شات از ویدئوی اینستاگرام DW Environment): قاعده کیسه پولی و بازیافت رایگان در تایپه، تاریخچه ۱۹۶۸ تا ۲۰۲۶، سه منبع مالی، شش کسب‌وکار، چهار نکته راستی‌آزمایی (کیسه پولی فقط در تایپه و نیوتایپه است و کل زباله کم نشده)، مقایسه با کره، ژاپن، آلمان، ترکیه و پاکستان، عددهای ایران، شش ایده و برنامه هفت‌روزه خانه. ۵۳ منبع؛ محاسبه‌های دیتومان برچسب دارند. متن کامل چند خبر ایرانی (اکوایران، نماد اقتصاد، همشهری آنلاین، کافه‌بازار) باز نشد و همین در یادداشت صفحه آمده است.
+- نمودار دوزبانه، چهار عکس دارای مجوز از ویکی‌انبار (عکس اصلی: Luke Hsu، CC BY-SA 2.0، ژانویه ۲۰۱۷، با برچسب آرشیوی)، PDF و کارت فهرست. پست تلگرام جدا و پس از زنده شدن صفحه می‌رود.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-28 · Iran Navigator · UNESCO page: Iraq is 1.3 in the table of every language (Claude; CL-2026-12-28-03)
 - The correction in CL-2026-12-28-02 reached only the Persian and Arabic tables; English, Turkish, Russian, Chinese, Portuguese, Spanish, French and German still showed 1.2 while their text said 1.3. Fixed, and `scripts/build_unesco.py` now rounds both the same way.
 
