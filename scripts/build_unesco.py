@@ -174,7 +174,7 @@ def compare_html():
         me = ' class="un-me"' if en == "Iran" else ""
         rows += (f'<tr{me}><td>{t({"fa": fa, "en": en})}</td><td>{t({"fa": fa_digits(n), "en": str(n)})}</td>'
                  f'<td>{t({"fa": fa_digits(f"{pop:.1f}".replace(".", "٫")), "en": f"{pop:,.1f}"})}</td>'
-                 f'<td>{t({"fa": fa_digits(f"{per:.1f}".replace(".", "٫")), "en": f"{per:.1f}"})}</td></tr>')
+                 f'<td>{t({"fa": fa_digits(f"{per + 1e-9:.1f}".replace(".", "٫")), "en": f"{per + 1e-9:.1f}"})}</td></tr>')
     head = (f'<tr><th>{t({"fa": "کشور", "en": "Country"})}</th><th>{t({"fa": "آثار جهانی", "en": "Sites"})}</th>'
             f'<th>{t({"fa": "جمعیت ۲۰۲۶ (میلیون)", "en": "Population 2026 (m)"})}</th>'
             f'<th>{t({"fa": "اثر به ازای هر ۱۰ میلیون نفر", "en": "Sites per 10m people"})}</th></tr>')

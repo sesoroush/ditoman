@@ -15,6 +15,9 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Iran Navigator · UNESCO page: Iraq is 1.3 in the table of every language (Claude; CL-2026-12-28-03)
+- The correction in CL-2026-12-28-02 reached only the Persian and Arabic tables; English, Turkish, Russian, Chinese, Portuguese, Spanish, French and German still showed 1.2 while their text said 1.3. Fixed, and `scripts/build_unesco.py` now rounds both the same way.
+
 ### 2026-12-28 · Iran Navigator · UNESCO page in eight languages, new logo on its photos (Claude, manager's request; CL-2026-12-28-02)
 - `iran-unesco` in ar, tr, ru, zh, pt, es, fr, de (texts: `data/i18n/src/<lang>-20261228-navigator-4.json`; `scripts/i18n/unesco_page.py` for photo credits and numbers), with hreflang and sitemap. All seven pages of stage 1 are now in every language.
 - 85 photos in `iran/tourism/unesco`: current logo instead of the old teal emblem (`scripts/build_unesco.py`); six photos whose source is not in the repository got it on a solid plate over the old one. Photo and photographer pairs were checked against the credits on the page.
