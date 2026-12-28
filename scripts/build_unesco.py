@@ -9,7 +9,7 @@ Output: iran-unesco.html and iran/tourism/unesco/<id>-<n>.webp
 Run from the repo root:  python3 scripts/build_unesco.py
 """
 import json, pathlib, re, sys
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_iran import page, t, e, fa_digits  # noqa: E402
@@ -20,29 +20,24 @@ DATA = json.loads((ROOT / "data" / "iran" / "unesco.json").read_text(encoding="u
 SRC = ROOT / "assets" / "brand-src" / "unesco"
 OUT = ROOT / "iran" / "tourism" / "unesco"
 PICK = json.loads((ROOT / "data" / "iran" / "unesco_pick.json").read_text()) if (ROOT / "data" / "iran" / "unesco_pick.json").exists() else {}
-LOGO = Image.open(ROOT / "brand" / "archive" / "ditoman-logo-old-teal-emblem.png").convert("RGBA")
-FONT = ROOT / "scripts" / "report" / "fonts" / "BricolageGrotesque.ttf"
-FA_FONT = ROOT / "fonts" / "iranyekanx" / "IRANYekanXFaNum-Bold.woff2"
+LOGO = Image.open(ROOT / "brand" / "logo" / "ditoman-en-live.png").convert("RGBA")   # the current logo, white for dark plates (28 Dec 2026)
+LOGO = LOGO.crop(LOGO.getbbox())
 
 
 def watermark(im):
-    """Small Ditoman mark in the bottom corner: logo + DITOMAN | دیتومان."""
+    """The current Ditoman logo on a dark plate in the bottom corner."""
     im = im.convert("RGBA")
     w, h = im.size
-    s = max(w, h) / 1400
-    lg = LOGO.resize((int(46 * s), int(46 * s)), Image.LANCZOS)
-    font = ImageFont.truetype(str(FONT), int(22 * s))
-    text = "DITOMAN.COM"
-    d = ImageDraw.Draw(im)
-    tw = d.textlength(text, font=font)
-    pad = int(14 * s)
-    bw, bh = int(lg.width + tw + pad * 3), int(lg.height + pad)
-    x, y = int(22 * s), h - bh - int(22 * s)
+    k = max(w, h) / 1400
+    lh = int(34 * k)
+    lg = LOGO.resize((round(LOGO.width * lh / LOGO.height), lh), Image.LANCZOS)
+    px, py = int(18 * k), int(11 * k)
+    bw, bh = lg.width + 2 * px, lh + 2 * py
+    x, y = int(22 * k), h - bh - int(22 * k)
     plate = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    ImageDraw.Draw(plate).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=bh // 2, fill=(4, 9, 12, 150))
+    ImageDraw.Draw(plate).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=bh // 2, fill=(4, 9, 12, 165))
     im.alpha_composite(plate, (x, y))
-    im.alpha_composite(lg, (x + pad // 2, y + pad // 2))
-    ImageDraw.Draw(im).text((x + pad + lg.width + pad // 2, y + bh / 2), text, font=font, fill=(238, 246, 242, 235), anchor="lm")
+    im.alpha_composite(lg, (x + px, y + py))
     return im.convert("RGB")
 
 
@@ -75,43 +70,44 @@ def photos(site):
 TYPE = {"c": {"fa": "فرهنگی", "en": "Cultural"}, "n": {"fa": "طبیعی", "en": "Natural"}}
 
 CSS = """
-.un-tbl{overflow-x:auto;margin:14px 0}.un-tbl table{width:100%;border-collapse:collapse;font-size:.95rem}.un-tbl th,.un-tbl td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start}.un-tbl th{color:var(--muted);font-weight:600}.un-me td{color:#7ff5de;font-weight:800}.un-note{color:var(--muted);font-size:.9rem;margin:10px 0 18px}html:not([data-lang="en"]) .un-tbl table{direction:rtl}#compare,#tourism{margin-top:34px}
+.un-tbl{overflow-x:auto;margin:14px 0}.un-tbl table{width:100%;border-collapse:collapse;font-size:.95rem}.un-tbl th,.un-tbl td{padding:9px 10px;border-bottom:1px solid #dccdbd;text-align:start}.un-tbl th{color:var(--muted);font-weight:600}.un-me td{color:#0b0b0b;font-weight:800;background:#ffe88a}.un-note{color:var(--muted);font-size:.9rem;margin:10px 0 18px}html:not([data-lang="en"]) .un-tbl table{direction:rtl}#compare,#tourism{margin-top:34px}
 .un-hero { padding: 40px 0 10px; }
-.un-hero h1 { font: 400 clamp(2.4rem, 7vw, 4.8rem)/1.2 var(--fa-display); color: #eef6f2; }
+.un-hero h1 { font: 400 clamp(2.4rem, 7vw, 4.8rem)/1.2 var(--fa-display); color: #0b0b0b; }
 body[data-lang="en"] .un-hero h1 { font: 800 clamp(2.2rem, 6vw, 4.2rem)/1.05 var(--en); letter-spacing: -0.03em; }
 .un-hero p { max-width: 44em; color: var(--muted); font-size: 1.1rem; line-height: 1.9; margin-top: 14px; }
 .un-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 10px; }
-.un-stats div { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(10, 24, 32, 0.6); }
-.un-stats b, .un-stats b span { display: block; font-size: 2.1rem; font-weight: 800; color: #f472b6; line-height: 1.3; }
+.un-stats div { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fff; }
+.un-stats b, .un-stats b span { display: block; font-size: 2.1rem; font-weight: 800; color: #0f5f5c; line-height: 1.3; }
 .un-stats span { color: var(--muted); font-size: 0.92rem; }
-.un-time { display: flex; align-items: flex-end; gap: 4px; height: 150px; margin: 30px 0 6px; padding: 0 4px; border-bottom: 1px solid var(--line); }
-.un-time i { flex: 1; background: linear-gradient(180deg, #f472b6, #9d174d); border-radius: 6px 6px 0 0; min-height: 2px; position: relative; }
-.un-time i[data-n="0"] { background: rgba(255, 255, 255, 0.05); }
-.un-time i b { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; color: #fbcfe8; font-style: normal; }
+.un-time { direction: ltr; display: flex; align-items: flex-end; gap: 4px; height: 150px; margin: 30px 0 6px; padding: 0 4px; border-bottom: 1px solid var(--line); }
+.un-time i { flex: 1; background: #0f5f5c; border-radius: 6px 6px 0 0; min-height: 2px; position: relative; }
+.un-time i[data-n="0"] { background: rgba(0, 0, 0, 0.12); }
+.un-time i b { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; color: #0b0b0b; font-style: normal; }
 .un-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; margin-bottom: 30px; direction: ltr; }
 .un-odd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 40px; }
-.un-odd a { display: block; border: 1px solid color-mix(in srgb, #f472b6 40%, transparent); border-radius: 18px; padding: 16px 18px; background: rgba(244, 114, 182, 0.06); color: inherit; }
-.un-odd b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: #fbcfe8; }
-.un-odd span { color: #d6e6e3; line-height: 1.8; font-size: 0.95rem; }
+.un-odd a { display: block; border: 1px solid #dccdbd; border-radius: 18px; padding: 16px 18px; background: #fff; color: inherit; }
+.un-odd b { display: block; font-size: 1.05rem; margin-bottom: 6px; color: #0f5f5c; }
+.un-odd span { color: #2b2622; line-height: 1.8; font-size: 0.95rem; }
 .un-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.un-site { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: rgba(10, 24, 32, 0.7); scroll-margin-top: 90px; }
+.un-site { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; scroll-margin-top: 90px; }
 .un-main { position: relative; aspect-ratio: 16 / 10; background: #0b1a20; }
 .un-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .un-year { position: absolute; top: 14px; inset-inline-start: 14px; background: rgba(4, 9, 12, 0.78); color: #fff; border-radius: 999px; padding: 4px 12px; font-weight: 800; }
-.un-type { position: absolute; top: 14px; inset-inline-end: 14px; border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 700; background: #f472b6; color: #3b0a24; }
+.un-type { position: absolute; top: 14px; inset-inline-end: 14px; border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 700; background: #ffd100; color: #0b0b0b; }
 .un-type.n { background: #86efac; color: #052e16; }
 .un-body { padding: 16px 20px 18px; }
-.un-body h3 { font-size: 1.3rem; font-weight: 800; color: #eef6f2; line-height: 1.5; }
-.un-body .un-p { color: #f9a8d4; font-size: 0.9rem; margin: 2px 0 8px; }
-.un-body p { color: #d6e6e3; line-height: 1.9; }
+.un-body h3 { font-size: 1.3rem; font-weight: 800; color: #0b0b0b; line-height: 1.5; }
+.un-body .un-p { color: #0f5f5c; font-size: 0.9rem; margin: 2px 0 8px; }
+.un-body p { color: #2b2622; line-height: 1.9; }
 .un-thumbs { display: flex; gap: 8px; margin-top: 12px; }
 .un-thumbs button { flex: 1; aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: none; }
-.un-thumbs button[aria-pressed="true"] { border-color: #f472b6; }
+.un-thumbs button[aria-pressed="true"] { border-color: #0f5f5c; }
 .un-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .un-credit { margin-top: 10px; font: 0.75rem var(--en); color: var(--muted); direction: ltr; text-align: left; }
 .un-credit a { color: var(--muted); text-decoration: underline; }
 .un-src { margin: 40px 0 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.9; }
-.un-src a { color: var(--mint); }
+.un-src a { color: #0f5f5c; }
+.un-odd b span { color: inherit; font-size: inherit; line-height: inherit; }
 @media (max-width: 900px) { .un-list, .un-odd { grid-template-columns: 1fr; } .un-stats { grid-template-columns: repeat(2, 1fr); } }
 """
 
@@ -174,11 +170,11 @@ def compare_html():
         return ""
     rows = ""
     for fa, en, n, pop in c["rows"]:
-        per = n / pop * 10
+        per = int(n / pop * 100 + 0.5) / 10   # half goes up: 6 sites, 48.0 m people = 1.25 -> 1.3, as in the text
         me = ' class="un-me"' if en == "Iran" else ""
         rows += (f'<tr{me}><td>{t({"fa": fa, "en": en})}</td><td>{t({"fa": fa_digits(n), "en": str(n)})}</td>'
                  f'<td>{t({"fa": fa_digits(f"{pop:.1f}".replace(".", "٫")), "en": f"{pop:,.1f}"})}</td>'
-                 f'<td>{t({"fa": fa_digits(f"{per:.1f}".replace(".", "٫")), "en": f"{per:.1f}"})}</td></tr>')
+                 f'<td>{t({"fa": fa_digits(f"{per + 1e-9:.1f}".replace(".", "٫")), "en": f"{per + 1e-9:.1f}"})}</td></tr>')
     head = (f'<tr><th>{t({"fa": "کشور", "en": "Country"})}</th><th>{t({"fa": "آثار جهانی", "en": "Sites"})}</th>'
             f'<th>{t({"fa": "جمعیت ۲۰۲۶ (میلیون)", "en": "Population 2026 (m)"})}</th>'
             f'<th>{t({"fa": "اثر به ازای هر ۱۰ میلیون نفر", "en": "Sites per 10m people"})}</th></tr>')

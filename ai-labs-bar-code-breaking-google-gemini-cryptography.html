@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" /><!--fae-go--><script>(function(){try{var k="ditoman-lang",s=localStorage,q=(location.search.match(/[?&]lang=(fa|en)(?:&|$)/)||[])[1],v=s.getItem(k)==="en",t=/Telegram/i.test(navigator.userAgent)||/(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(document.referrer);if(q==="en"||(v&&!q&&!t)){s.setItem(k,"en");location.replace("ai-labs-bar-code-breaking-google-gemini-cryptography.en.html"+location.search.replace(/([?&])lang=en(&|$)/,"$1").replace(/[?&]$/,"")+location.hash)}else if(v)s.setItem(k,"fa")}catch(e){}})()</script><!--/fae-go-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟</title>
+<meta name="description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta property="og:description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<meta property="og:url" content="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta name="twitter:description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html#article",
+   "mainEntityOfPage": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html",
+   "headline": "گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟",
+   "description": "گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست.",
+   "image": "https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sa.html#person",
+    "name": "SA",
+    "url": "https://ditoman.com/author-sa.html",
+    "jobTitle": "ویراستار میز علم و فناوری",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "datePublished": "2026-12-28T18:38:05Z",
+   "dateModified": "2026-12-28T18:38:05Z",
+   "keywords": "هوش مصنوعی, بیت‌کوین, فناوری",
+   "articleSection": "علم و فناوری",
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "علم و فناوری",
+     "item": "https://ditoman.com/technology.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟",
+     "item": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" srcset="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-400.webp 400w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp 800w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="سالنی تاریک و بزرگ با دیواری بلند از دستگاه‌های استخراج بیت‌کوین که صدها چراغ سبز کوچک روی آن‌ها روشن است" onerror="this.parentElement.style.display='none'"><span lang="en" hidden data-fae="e395d3e11a"></span><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">عکس مرتبط؛ خودِ این خبر نیست: یک مزرعه استخراج <a class="xl" href="lesson03.html">بیت‌کوین</a>، شبکه‌ای که امنیتش به رمزنگاری بسته است. عکس: Marko Ahtisaari، ویکی‌انبار، مجوز CC BY 2.0. برش‌خورده و تغییر اندازه داده‌شده.</span><span lang="en" hidden data-fae="5d8a1d4092"></span></p></div>
+<div class="lesson-badge"><span lang="en" hidden data-fae="ce1c3d6320"></span><span lang="fa">خبر و تحلیل · علم و فناوری</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟</h1>
+<div lang="en" hidden data-fae="804dbb770b"></div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">سه آزمایشگاه در ۱۹ روز یک درِ پژوهش را بستند؛ قفلی که زمان می‌خرد، در حالی که جهان رمزنگاری‌اش را عوض می‌کند</p>
+<p class="subtitle" lang="en" hidden data-fae="d8fcb25fa3"></p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز علم و فناوری · ویرایش: <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span><span class="i-en" lang="en" hidden data-fae="eea03f2b98"></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۳ آزمایشگاه</b><b lang="en" hidden data-fae="c62c39a278"></b><span lang="fa">این کار را در ۱۹ روز ممنوع کردند</span><span lang="en" hidden data-fae="03dcf4ce86"></span></div>
+<div class="stat"><b lang="fa">کمتر از ۰٫۰۰۶ درصد</b><b lang="en" hidden data-fae="5905228d0e"></b><span lang="fa">نشست‌های Claude Opus که اثر می‌پذیرد (برآورد Anthropic)</span><span lang="en" hidden data-fae="0f33ad03df"></span></div>
+<div class="stat"><b lang="fa">حدود ۳۲ درصد</b><b lang="en" hidden data-fae="ebf3257f70"></b><span lang="fa">افت بیت‌کوین از ۲ تا ۵ دسامبر (محاسبه دیتومان)</span><span lang="en" hidden data-fae="c208965a53"></span></div>
+<div class="stat"><b lang="fa">۲۰۳۵</b><b lang="en" hidden data-fae="1848e3c51b"></b><span lang="fa">سال منع الگوریتم‌های قدیمی در برنامه NIST</span><span lang="en" hidden data-fae="4db45ca384"></span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>در کمتر از یک ماه، سه آزمایشگاه بزرگ هوش مصنوعی یک کار را برای مدل‌هایشان ممنوع کردند: کشف راه تازه برای شکستن رمزنگاری.</blockquote>
+<p>آخرین آن‌ها گوگل است. به نوشته دیجیتال ترندز و یاهو فایننس، گوگل دیپ‌مایند روز یکشنبه ۲۷ دسامبر ۲۰۲۶ (۶ دی ۱۴۰۵) اعلام کرد فعال کردن محافظ‌های تازه را روی دو مدل خود، Gemini Carbon و Neon، آغاز کرده است. پیش‌تر Anthropic در ۸ دسامبر و OpenAI در ۱۷ دسامبر همین کار را کرده بودند.</p>
+<p>در این گزارش با هم می‌بینیم دقیقاً چه چیزی بسته شد و چه چیزی آزاد ماند، ماجرا از کجا شروع شد، بیت‌کوین چرا لرزید، متخصصان رمزنگاری چه می‌گویند و برای کسی که سامانه یا کیف پول دارد چه کاری معنا دارد.</p>
+<p>یادآوری: خود نوشته دیپ‌مایند و بیانیه‌های رسمی برای ما باز نشد. آنچه می‌خوانید از چند رسانه است که متن آن‌ها را خوانده‌ایم و نامشان کنار هر عدد آمده است.</p>
+<h2 data-sh>در یک نگاه</h2>
+<ul><li>چه شد: گوگل دیپ‌مایند از ۲۷ دسامبر ۲۰۲۶ محافظ‌هایی را روی Gemini Carbon و Neon فعال می‌کند که جلوی کمک به شکستن رمزنگاری رایج را می‌گیرد.</li></ul>
+<ul><li>سه کار بسته شد: شکستن روش‌های رمزنگاری پرکاربرد، ضعیف کردن ریاضیاتی که این روش‌ها بر آن تکیه دارند، و پیشرفت در بخشی از نظریه پیچیدگی که به رمزنگاری می‌رسد.</li></ul>
+<ul><li>چه چیزی آزاد ماند: آموزش رمزنگاری، بازبینی امنیتی، بررسی اثبات ریاضی و کمک به بردن کد به <a class="xl" href="bitcoin-quantum-computing-threat.html">رمزنگاری پساکوانتومی</a>.</li></ul>
+<ul><li>پیش‌زمینه: ۲ دسامبر ۲۰۲۶ نهادهای امنیتی آمریکا خواستند مهاجرت به رمزنگاری تازه تندتر شود و هشت شرکت بزرگ از آن پشتیبانی کردند. بیت‌کوین در سه روز از حدود ۶۰ هزار دلار تا نزدیک ۴۱ هزار دلار پایین آمد.</li></ul>
+<ul><li>آنچه ثابت نشده: هیچ منبعی نگفته رمزنگاری بیت‌کوین یا روش مشخصی شکسته شده است.</li></ul>
+<ul><li>نگاه دیتومان: قفلِ روی مدل زمان می‌خرد، ولی راه‌حل نیست. راه‌حل، عوض کردن خودِ رمزنگاری است و این کار از فهرست‌برداری شروع می‌شود.</li></ul>
+<h2 data-sh id="s1"><span class="check-number">۱.</span> چرا این موضوع مهم است؟</h2>
+<p>رمزنگاری همان چیزی است که پیام‌ها، کارت‌های بانکی، خرید اینترنتی و کیف پول‌های رمزارزی ما را امن نگه می‌دارد. پایه‌اش چند مسئله ریاضی است که حل کردنشان برای رایانه بسیار سخت است.</p>
+<p>تا امروز نگرانی اصلی رایانه کوانتومی بود. حالا پرسش تازه‌ای آمده است: اگر هوش مصنوعی در ریاضیات آن‌قدر خوب شود که راه میان‌بری برای همان مسئله‌ها پیدا کند چه؟</p>
+<p>سه شرکتی که پیشرفته‌ترین مدل‌ها را می‌سازند، به این پرسش با بستن درِ همین نوع پژوهش پاسخ داده‌اند. این تصمیم روی پژوهشگران، بانک‌ها، صرافی‌ها و هر کسی که داده‌ای برای نگه داشتن دارد اثر می‌گذارد.</p>
+<h2 data-sh id="s2"><span class="check-number">۲.</span> ماجرا از کجا شروع شد؟</h2>
+<p>۲ دسامبر ۲۰۲۶ (۱۱ آذر ۱۴۰۵)، آژانس امنیت ملی آمریکا راهنمایی برای شتاب دادن به مهاجرت به رمزنگاری پساکوانتومی منتشر کرد. به نوشته فورچون، هم‌زمان بیانیه مشترکی حدود ۵۰۰ کلمه‌ای درباره «پیشرفت‌های تازه در توان رمزنگاری و امنیت سایبری» آمد و به مدل‌های هوش مصنوعی اشاره داشت که مسئله‌های ریاضیِ پیش‌تر حل‌نشدنی را حل می‌کنند.</p>
+<p>هشت شرکت از آن پشتیبانی کردند: آمازون، Anthropic، اپل، کلادفلر، گوگل، مایکروسافت، OpenAI و اوراکل. آن‌ها خواستند سازمان‌ها «هر چه زودتر» به الگوریتم‌های پساکوانتومی مؤسسه ملی استاندارد و فناوری آمریکا (NIST) کوچ کنند.</p>
+<p>۵ دسامبر، OpenAI و Anthropic بیانیه مشترک دادند. به نوشته یاهو فایننس، آن‌ها هنگام آزمودن مدل‌های منتشرنشده، ضعف‌هایی در «بخشی از رمزنگاری اینترنت» یافته بودند. نام هیچ الگوریتمی برده نشد. به نقل از مرکز دانش شرکت BIT، در همان بیانیه آمده است: «ضعف‌ها در ریاضیاتِ زیربنا است و همیشه وجود داشته است.» دو شرکت گفتند این یافته‌ها به استانداردهای NIST آسیب نمی‌زند و تهدید فوری برای مردم نیست.</p>
+<h2 data-sh id="s3"><span class="check-number">۳.</span> سه تصمیم در بیست روز</h2>
+<p>Anthropic در ۸ دسامبر (۱۷ آذر) این کار را ممنوع کرد، حتی برای پژوهشگران تأییدشده. به نوشته یاهو فایننس، این شرکت برآورد کرده بود کمتر از ۰٫۰۰۶ درصد نشست‌های مدل Claude Opus اثر بپذیرد.</p>
+<p>ممنوعیت OpenAI از ۱۷ دسامبر (۲۶ آذر) اجرا شد.</p>
+<p>گوگل دیپ‌مایند ۲۷ دسامبر (۶ دی) اعلام کرد فعال کردن محافظ‌ها را روی Carbon و Neon آغاز کرده است. به نوشته یاهو فایننس، گوگل گفته این کار پس از «گفت‌وگوهای گسترده با مدافعان و تعامل با دولت آمریکا» انجام شده و انتظار دارد فقط «شمار محدودی از درخواست‌های بسیار مشخص» اثر بپذیرد.</p>
+<h2 data-sh id="s4"><span class="check-number">۴.</span> چه چیزی بسته شد و چه چیزی آزاد ماند؟</h2>
+<p>به نوشته دیجیتال ترندز، محافظ‌های گوگل سه کار را می‌بندد:</p>
+<ul><li>شکستن روش‌های رمزنگاری پرکاربرد.</li></ul>
+<ul><li>ضعیف کردن ریاضیاتی که این روش‌ها بر آن تکیه دارند.</li></ul>
+<ul><li>کم کردن فاصله میان رده‌های پیچیدگی محاسباتی، آن‌جا که به رمزنگاری اثر می‌گذارد.</li></ul>
+<p>و این‌ها همچنان مجاز است (دیجیتال ترندز و ریزالت‌سنس):</p>
+<ul><li>بردن کد به الگوریتم‌های پساکوانتومی و کار با کتابخانه‌های رمزنگاری.</li></ul>
+<ul><li>بازبینی امنیتی و کارهای دفاعی.</li></ul>
+<ul><li>آموزش در سطح کتاب درسی.</li></ul>
+<ul><li>ساختن و بررسی اثبات ریاضی.</li></ul>
+<p>گوگل خودش پذیرفته است که این صافی گاهی درخواست درست را هم رد می‌کند. به نقل از ریزالت‌سنس، دیپ‌مایند نوشته این محافظ‌ها «گاهی به رد شدنِ غیرضروری می‌انجامد».</p>
+<p>یک نکته باز مانده است: گوگل نگفته با کاربری که این قاعده را بشکند چه می‌کند. سیاست تازه «کاربردهای ممنوع» این شرکت از ۵ ژانویه ۲۰۲۷ (۱۵ دی ۱۴۰۵) اجرا می‌شود و به نوشته یاهو فایننس، پیش‌نمایشی که ۲۷ دسامبر دیده شد نامی از رمزنگاری نبرده بود.</p>
+<h2 data-sh id="s5"><span class="check-number">۵.</span> بیت‌کوین چرا لرزید؟</h2>
+<p>بیت‌کوین برای امضای تراکنش‌ها از رمزنگاری خم بیضوی استفاده می‌کند. برای همین هر خبری درباره ضعف رمزنگاری، بازار آن را تکان می‌دهد.</p>
+<p>عددها، با نام منبع:</p>
+<ul><li>فورچون (۳ دسامبر): بیت‌کوین از نزدیک ۶۰ هزار دلار به کمی زیر ۵۱ هزار دلار رسید، افتی نزدیک ۱۵ درصد.</li></ul>
+<ul><li>مرکز دانش BIT: کف قیمت در ۵ دسامبر حدود ۴۰٬۹۰۰ دلار بود و ۶ دسامبر قیمت به حدود ۴۶٬۵۰۰ دلار برگشت. به حساب دیتومان، فاصله ۶۰ هزار تا ۴۰٬۹۰۰ دلار حدود ۳۲ درصد است.</li></ul>
+<ul><li>همان منبع، به نقل از کوین‌گلس: حدود ۱٫۸ میلیارد دلار موقعیت اهرمی در ۲۴ ساعت بسته شد.</li></ul>
+<ul><li>۲۸ دسامبر: قیمتی که کنار صفحه‌های یاهو فایننس و کوین‌کدکس دیده شد حدود ۴۸٬۵۰۰ دلار بود، با افت روزانه ۲ تا ۳ درصد.</li></ul>
+<p>این‌ها گزارش گذشته است، نه پیش‌بینی آینده قیمت.</p>
+<p>و اما اصل مطلب: فورچون می‌نویسد هیچ نشانه‌ای از شکسته شدن رمزنگاری بیت‌کوین در دست نیست. یک رمزنگار ارشد کوین‌بیس، که نامش نیامده، به این رسانه گفته دارایی‌های بلاکچینی «امروز در خطر نیستند». جفری کندریک از بانک استاندارد چارترد هم، به نقل از نیوپورتال، خطر را «تهدیدی برای کیف پول‌های قدیمی، نه خودِ <a class="xl" href="lesson01.html">بلاکچین</a>» دانسته است.</p>
+<p>توسعه‌دهندگان هم دست به کار شده‌اند. به نوشته BIT، نُه نفر از مشارکت‌کنندگان هسته بیت‌کوین در ۳ دسامبر امضای پساکوانتومی را اولویت نخست کردند و هدفشان آماده کردن پیش‌نویس پیشنهادها تا پایان ژانویه ۲۰۲۷ است.</p>
+<h2 data-sh id="s6"><span class="check-number">۶.</span> عددهای کلیدی</h2>
+<div class="tw"><table><thead><tr><th>عدد</th><th>مقدار</th><th>تاریخ</th><th>منبع</th></tr></thead><tbody><tr><td>آزمایشگاه‌هایی که این کار را ممنوع کردند</td><td>۳ (Anthropic، OpenAI، گوگل دیپ‌مایند)</td><td>۸ تا ۲۷ دسامبر ۲۰۲۶</td><td>یاهو فایننس، دیجیتال ترندز</td></tr><tr><td>فاصله نخستین تا سومین ممنوعیت</td><td>۱۹ روز</td><td>۸ تا ۲۷ دسامبر ۲۰۲۶</td><td>محاسبه دیتومان</td></tr><tr><td>شرکت‌های پشتیبان بیانیه ۲ دسامبر</td><td>۸ شرکت</td><td>۲ دسامبر ۲۰۲۶</td><td>فورچون</td></tr><tr><td>سهم نشست‌های Claude Opus که اثر می‌پذیرد</td><td>کمتر از ۰٫۰۰۶ درصد</td><td>۸ دسامبر ۲۰۲۶</td><td>برآورد Anthropic، به نقل از یاهو فایننس</td></tr><tr><td>همان عدد به زبان ساده</td><td>کمتر از ۶ نشست در هر ۱۰۰ هزار نشست</td><td></td><td>محاسبه دیتومان</td></tr><tr><td>پرسش‌های رمزشکنی که Carbon پیش از محافظ‌ها پاسخ داد</td><td>۴۴ از ۵۲</td><td>۱۹ دسامبر ۲۰۲۶</td><td>بررسی متیو گرین، به نقل از یاهو فایننس</td></tr><tr><td>بیت‌کوین، پیش از هشدار</td><td>نزدیک ۶۰ هزار دلار</td><td>۲ دسامبر ۲۰۲۶</td><td>فورچون</td></tr><tr><td>بیت‌کوین، کف قیمت</td><td>حدود ۴۰٬۹۰۰ دلار</td><td>۵ دسامبر ۲۰۲۶</td><td>BIT</td></tr><tr><td>موقعیت‌های اهرمی بسته‌شده</td><td>حدود ۱٫۸ میلیارد دلار در ۲۴ ساعت</td><td>۳ دسامبر ۲۰۲۶</td><td>کوین‌گلس، به نقل از BIT</td></tr><tr><td>نخستین استانداردهای پساکوانتومی NIST</td><td>۳ استاندارد</td><td>اوت ۲۰۲۴</td><td>BIT</td></tr><tr><td>اجرای سیاست تازه گوگل</td><td>۵ ژانویه ۲۰۲۷</td><td></td><td>یاهو فایننس</td></tr></tbody></table></div>
+<p>درباره بررسی متیو گرین، رمزنگار دانشگاه جانز هاپکینز، یک توضیح لازم است: به نوشته یاهو فایننس، آن بررسی فقط شمرده که مدل به چند پرسش پاسخ داده است. حمله موفقی نشان نداده و پیش از فعال شدن محافظ‌ها انجام شده بود.</p>
+<h2 data-sh id="s7"><span class="check-number">۷.</span> چه کسی کی کوچ می‌کند؟</h2>
+<p>خبر اصلی شاید همین جدول باشد: همه دارند تاریخ عوض کردن رمزنگاری خود را جلو می‌کشند.</p>
+<div class="tw"><table><thead><tr><th>چه کسی</th><th>هدف</th><th>منبع</th></tr></thead><tbody><tr><td>OpenAI و Anthropic</td><td>نیمه نخست ۲۰۲۷</td><td>دیجیتال ترندز</td></tr><tr><td>کلادفلر</td><td>«کاملاً پساکوانتومی» تا ۲۰۲۷ (پیش‌تر ۲۰۲۹)</td><td>فورچون</td></tr><tr><td>گوگل</td><td>۲۰۲۹</td><td>یاهو فایننس</td></tr><tr><td>توسعه‌دهندگان بیت‌کوین</td><td>پیش‌نویس پیشنهادها تا پایان ژانویه ۲۰۲۷</td><td>BIT</td></tr><tr><td>برنامه NIST</td><td>کنار گذاشتن الگوریتم‌های قدیمی پس از ۲۰۳۰ و منع آن‌ها پس از ۲۰۳۵</td><td>BIT</td></tr></tbody></table></div>
+<p>برای ایران و همسایگانش برنامه زمانی رسمیِ مهاجرت به رمزنگاری پساکوانتومی در منابعی که خواندیم نبود و عددی نمی‌نویسیم.</p>
+<h2 data-sh id="s8"><span class="check-number">۸.</span> مخالفان چه می‌گویند؟</h2>
+<p>همه با این قفل‌ها موافق نیستند.</p>
+<p>به نوشته یاهو فایننس، هیئت‌مدیره انجمن بین‌المللی پژوهش رمزنگاری در ۲۱ دسامبر با ممنوعیت‌های فراگیر مخالفت کرد و نوشت محافظ‌های خودکار «نمی‌توانند به‌طور مطمئن» حمله را از دفاع جدا کنند.</p>
+<p>استدلالشان ساده است: رمزنگاری با حمله کردن محکم می‌شود. پژوهشگری که می‌خواهد ضعف یک روش را پیش از بدخواهان پیدا کند، همان پرسشی را می‌پرسد که یک مهاجم می‌پرسد.</p>
+<p>از آن سو، شرکت‌ها می‌گویند تا وقتی جهان به رمزنگاری تازه کوچ نکرده، بهتر است این توان در دسترس همه نباشد. این دو نگاه هر دو دلیل دارند و ما میان آن‌ها داوری نمی‌کنیم.</p>
+<p>یک نکته آرام‌کننده هم هست: به نوشته BIT، راب جویس، مدیر پیشین امنیت سایبری آژانس امنیت ملی آمریکا، گفته شکستی در RSA دیده نشده و رمزنگاری خم بیضوی همچنان محکم است. مرکز ملی امنیت سایبری بریتانیا هم گفته تهدید فوری و گسترده‌ای در کار نیست.</p>
+<h2 data-sh id="s9"><span class="check-number">۹.</span> درس و فرصت</h2>
+<p>درس اول: خبر را از عدد جدا کنیم. در این یک ماه بازار ترسید، ولی هیچ منبعی شکسته شدن روش مشخصی را تأیید نکرده است. تصمیم با تیتر، گران تمام می‌شود.</p>
+<p>درس دوم: فهرست‌برداری، نخستین گام است. به نوشته BIT، راهنمای ۲ دسامبر شش اقدام دارد و اولی‌اش همین است: بدانیم کجا از چه رمزنگاری استفاده می‌کنیم. این کار برای بانک، صرافی، فروشگاه اینترنتی و حتی یک شرکت کوچک نرم‌افزاری شدنی است.</p>
+<p>درس سوم: کیف پول قدیمی، نقطه حساس‌تر است. آن‌چه تحلیلگران می‌گویند این است که خطر احتمالی بیشتر به نشانی‌هایی برمی‌گردد که کلید عمومی‌شان دیده شده است. استفاده نکردن دوباره از یک نشانی، عادت خوبی است که هزینه‌ای ندارد.</p>
+<p>فرصت: کوچ به رمزنگاری پساکوانتومی سال‌ها کار دارد و کارشناس می‌خواهد: بازبین کد، مهندس امنیت، ریاضی‌دان و مدرس. استانداردهای NIST آزاد و در دسترس‌اند و مدل‌های هوش مصنوعی هنوز در همین کارِ دفاعی کمک می‌کنند. برای دانشجوی ریاضی و مهندس نرم‌افزار ایرانی، این یک مسیر شغلی روشن است.</p>
+<h2 data-sh id="s10"><span class="check-number">۱۰.</span> برای یادگیری بیشتر</h2>
+<p>پایه ماجرا را در گزارش <a href="bitcoin-quantum-computing-threat.html">آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟</a> توضیح داده‌ایم و جزئیات فنیِ طرح دفاعی را در <a href="claude-bitcoin-post-quantum-upgrade-review.html">بازبینی ۱۷فصلی سپر کوانتومی بیت‌کوین</a> آورده‌ایم.</p>
+<p>درباره نسبت هوش مصنوعی و امنیت، گزارش <a href="ai-cyberattacks-bitcoin-decentralization-2026.html">هوش مصنوعی، هک و بیت‌کوین</a> و <a href="ethereum-vitalik-ai-quantum-security.html">اتریوم و آزمون بزرگ امنیت</a> را بخوانید. اگر حساب در صرافی دارید، <a href="iran-crypto-exchanges-security-ranking-2026.html">رتبه‌بندی امنیت صرافی‌های ایران</a> به کار می‌آید.</p>
+<p>برای فهم خودِ فناوری، <a href="book-mastering-bitcoin.html">خلاصه کتاب تسلط بر بیت‌کوین</a> شروع خوبی است. قیمت لحظه‌ای در صفحه <a href="bitcoin-price.html">قیمت بیت‌کوین</a> و درس‌های کوتاه دیتومان در <a href="learn-earn.html">یاد بگیر، توکن بگیر</a> است.</p>
+<p>آخرین به‌روزرسانی: ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶).</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>رمزنگاری</dt><dd>روشی ریاضی برای پنهان کردن داده، طوری که فقط دارنده کلید بتواند آن را بخواند.</dd><dt>رمزشکنی</dt><dd>جست‌وجوی راهی برای خواندن داده رمزشده بدون داشتن کلید.</dd><dt>رمزنگاری پساکوانتومی</dt><dd>روش‌های تازه‌ای که برای ایستادگی در برابر رایانه کوانتومی طراحی شده‌اند.</dd><dt>خم بیضوی</dt><dd>خانواده‌ای از روش‌های رمزنگاری که بیت‌کوین برای امضای تراکنش به کار می‌برد.</dd><dt>NIST</dt><dd>مؤسسه ملی استاندارد و فناوری آمریکا که استانداردهای رمزنگاری را منتشر می‌کند.</dd><dt>محافظ مدل</dt><dd>صافی‌ای که جلوی پاسخ دادن مدل هوش مصنوعی به نوع مشخصی از درخواست را می‌گیرد.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="bitcoin-quantum-computing-threat.html">آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟</a></li><li><a href="claude-bitcoin-post-quantum-upgrade-review.html">بازبینی ۱۷فصلی سپر کوانتومی بیت‌کوین</a></li><li><a href="ai-cyberattacks-bitcoin-decentralization-2026.html">هوش مصنوعی، هک و بیت‌کوین: آیا تمرکززدایی پاسخ است؟</a></li><li><a href="ethereum-vitalik-ai-quantum-security.html">اتریوم و آزمون بزرگ امنیت</a></li><li><a href="book-mastering-bitcoin.html">خلاصه کتاب تسلط بر بیت‌کوین</a></li><li><a href="learn-earn.html">یاد بگیر، توکن بگیر</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">دیجیتال ترندز | گوگل هم شکستن رمز را برای هوش مصنوعی‌اش ممنوع کرد، ۲۷ دسامبر ۲۰۲۶</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/openai-anthropic-google-locks-gemini-121316874.html" target="_blank" rel="noopener">یاهو فایننس، بازنشر از 24/7 Wall St. | پس از OpenAI و Anthropic، گوگل هم Gemini را از رمزشکنی بازداشت، ۲۸ دسامبر ۲۰۲۶</a></li><li><a href="https://resultsense.com/news/2026-12-28-google-gemini-cryptanalysis-safeguards" target="_blank" rel="noopener">ریزالت‌سنس | گوگل دیپ‌مایند استفاده از Gemini برای شکستن رمزنگاری را محدود کرد، ۲۸ دسامبر ۲۰۲۶</a></li><li><a href="https://fortune.com/2026/12/03/bitcoin-anthropic-coinbase-ai-encryption/" target="_blank" rel="noopener">فورچون | بیت‌کوین و هشدارهای تازه هوش مصنوعی: آنچه باید بدانید، ۳ دسامبر ۲۰۲۶</a></li><li><a href="https://www.bit.com/knowledge-hub/december-2026-encryption-scare-post-quantum-cryptography" target="_blank" rel="noopener">مرکز دانش BIT | نگرانی رمزنگاری دسامبر ۲۰۲۶ و رمزنگاری پساکوانتومی، ۸ دسامبر ۲۰۲۶</a></li><li><a href="https://dev.to/neuportal/can-ai-break-bitcoin-what-the-anthropic-openai-cryptography-warning-actually-says-5hdh" target="_blank" rel="noopener">نیوپورتال در DEV Community | آیا هوش مصنوعی می‌تواند بیت‌کوین را بشکند؟ هشدار رمزنگاری واقعاً چه می‌گوید، ۱۴ دسامبر ۲۰۲۶</a></li><li><a href="https://coincodex.com/article/97581/google-blocks-gemini-models-from-cracking-encryption-amid-quantum-fears/" target="_blank" rel="noopener">کوین‌کدکس | گوگل مدل‌های Gemini را از شکستن رمزنگاری بازداشت، ۲۸ دسامبر ۲۰۲۶</a></li></ul>
+<p>منابع تا ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) بررسی شد. ورودی، تیتر یک خبر در خلاصه خبر بلومبرگ و یک اسکرین‌شات از پست یاهو فایننس بود. نوشته خود گوگل دیپ‌مایند، بیانیه‌های Anthropic و OpenAI، بیانیه نهادهای آمریکایی و گزارش رویترز برای ما باز نشد؛ همه عددها و نقل‌قول‌ها از رسانه‌هایی است که متنشان را خواندیم و نامشان کنار هر مورد آمده است. منابع درباره اندازه افت بیت‌کوین بازه‌های متفاوتی دارند (نزدیک ۱۵ درصد تا ۳ دسامبر در فورچون؛ کف ۴۰٬۹۰۰ دلار در ۵ دسامبر در BIT) و درباره نهادهای امضاکننده بیانیه ۲ دسامبر هم یکسان نیستند؛ برای همین فقط نام آژانس امنیت ملی آمریکا آمده است. درصد ۳۲، فاصله ۱۹ روز و «۶ نشست در ۱۰۰ هزار» محاسبه دیتومان است. این گزارش توصیه سرمایه‌گذاری نیست. مدیریت تولید محتوا: SMA.</p>
+</div>
+<div id="en-content" class="lesson-content en" lang="en" hidden data-fae="540a0f30de"></div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en" hidden data-fae="0f9b34815e"></span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><!--fae-t:1679d3afa9-->عضویت در تلگرام<!--/fae-t--></a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><!--fae-t:bad57ef783-->اینستاگرام<!--/fae-t--></a>
+<a class="button" href="index.html"><!--fae-t:3a78695388-->خانه<!--/fae-t--></a>
+</div>
+</div>
+</div>
+</section>
+<!-- tags:start --><nav class="tg" aria-label="برچسب‌ها" data-en-label="Tags"><span class="tg-h"><span class="i-fa" lang="fa">برچسب‌ها</span><span class="i-en" lang="en" hidden data-fae="8b80649796"></span></span><a class="i-fa" lang="fa" href="posts.html?q=%D9%87%D9%88%D8%B4%20%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C">هوش مصنوعی</a><span class="i-en" lang="en" hidden data-fae="778dcdb57c"></span><a class="i-fa" lang="fa" href="posts.html?q=%D8%A8%DB%8C%D8%AA%E2%80%8C%DA%A9%D9%88%DB%8C%D9%86">بیت‌کوین</a><span class="i-en" lang="en" hidden data-fae="c3b4f44af4"></span><a class="i-fa" lang="fa" href="posts.html?q=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C">فناوری</a><span class="i-en" lang="en" hidden data-fae="13c82c8fb9"></span></nav><!-- tags:end -->
+<!-- storynav:start -->
+<nav class="story-nav" aria-label="Stories"><a class="sn sn-newer" href="stake-solana-tokenized-real-estate-dubai.html"><span class="sn-t"><small><span lang="fa">خبر جدیدتر</span><span lang="en" hidden data-fae="af8ababe20"></span></small><b><span lang="fa" dir="rtl">ملک روی بلاکچین؛ استیکِ دبی با سولانا چه چیزی را توکن می‌کند؟</span><span lang="en" hidden data-fae="0768cda4bd"></span></b></span></a><a class="sn sn-older" href="reshadat-q4-living-platform-sadra.html"><span class="sn-t"><small><span lang="fa">خبر قدیمی‌تر</span><span lang="en" hidden data-fae="af044a3505"></span></small><b><span lang="fa" dir="rtl">سکوی ۲۳۰۰ تنی رشادت؛ خانه‌ای وسط دریا که در بوشهر ساخته شد</span><span lang="en" hidden data-fae="d1b4329334"></span></b></span></a></nav>
+<!-- storynav:end -->
+<!--fae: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--></main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۶ دیتومان</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9PIzcUv/dTuHPYU5OBQClaJZG6FKmrwnbVIvW4ciYmY2XGHnmchJV6aBGEHPIpegmgdqNsqFb0wKGfwhNu/SR99kxCAhMwqyABw+Th38/vz+89u3zIuSQCeQGO44pzyJ3qFwi+ynXavntZoCx7/+ATySOnWsZzbwLe4A7yBTmsOJTVyVHRl2HgICwoLgS4RoKK8x2VPMQM/YrU8LavLpNecqoGSReWomFjbrFOiMzPwiF2UCy8ilMTmNXdDqm59XQR+KjQLhUC2iYFf3uzCB9FxjYm8inzzZIxR+tHXyGrhVHpScv10lZqunHkoA6tS7/ilNY2wSWENnygtFkCZwTwcG/vyF26e8KW7p6wDPeb0pNbn9lubD227/tLLtn0zGx9bfvhjjc37na8sZXtOIu72aqLZykVR5ALczmFGw6SgBcHWJKKwyAry18WCnR9m71sEhIVCtU9ggVD/35CO5wx4kn9uNvmQZtoS3fetOzq9eEXZO6SLPZ4EAPGg5fwzt+oLvCjJhUDzBpghJ2qGqmxDl9yNsVZtNahS63hqbpP6hTPCOm1cVYqEY9lnJbKE4CXaqA+Jmf//dZPztTABnUP3BjLGSy+Qw2xaBJL3EFyDNh/A/oQJT2kzjUP+B7ZUNj1OOPhe/QC7aeQeWxwC9KDS0gqK0Ifkp4aqlHSsyGwg0Uups9bMWUNG0Co02tdq2oEddtHOu7qAxSwKV/tEngaTy6Srg2fb4XnUwmZ2xIEqqtFgzrQAP9khPK4grnPOAjseyv/XCcnyanh9XvSBY49TdyG288eJcwjQOZghpjHJ9DlHRc4s6Ez6UKpDNQ/SEdMXdl5ac8goB9ZHrzXCrT3rEJ3Bh4Ypb4AfPhrMrSLEqC/QBlSbv4QUDbfKh7j5ASicKouDY8bKJ6ryYVdRL43KMAkBAHxKFugYoTt88RrqFNXXdlQ+IHxTkDqDZIrX4HWYysv/JGcQvw/2oEamc9ze43zppVsTS6MYJ5DpVqr9B6FbidyU55CW7JTS9CIUSoM3aR325+YZm8nlq8BBL3BbdrAkos8GpGgHrHaf3J829c594x28dYsnltxOCCsjoVdn0qO9cZBgp7XKtIGgaZYq8l0SIOxOtdO6MGjJZNXWolJHOdmvMdDeEntoqA9AJpzgdSVGumUfEY4dgzQe1TDrJkXFDZNFCsiOidB/nTTuu3rjvWnrkbrSQIyQ3eGRovWV6RBQOFKB0R7xSo7sZAggRGWlLPcyMiQWSZoT3drdLD/xgYYzJDkTbKgR/dG1056Gkp5dHSDj3BERKH9NYAXo/qhs9QNPSMZJjFuoGpudIriJYvdW2mR5y8zyzQyc9Pv5zWJgbpOpxxl1TMPRGtu2FyYcX0uAVVAD7ObOaFVdI14X6N09NSCYle7bzUWyrByh80ab0mrPIEZ0yjYyAzdUDWLBzerOUKDoez4k8dG0+RwQg7sJl/1SecJVI5mc6n+MiMpfNv1t90pGIp4QL3cRgfzusSetCwknRxjOzEzy65M1Admsj15jpz6GE6MQb6o+1JG8UvXlcWQuFm43skQjqNYNPSh+l0NVmo6SOhrDMZ5RBgRiHH4byIEEU+76mQyNCJ8alVLJCANgcPcyTPjWgtIkQp3drZeFdVzOD5YpdMr6NSPESRUYlyEfgkcD1bL0UimXdx3NYvHaIpWjTZx6soV09QnnnOYAS/sqP5kmDzGtdPpFCmLJdbJYVyb3coU9QEBuyv1MJTYWHv5OYn7ekruYaU/cg9TwzGZEnriAmh6hajvfWJZRKW1Usni6mf2WHbTq8/q/6gA06E=-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="feedback.js?v=20261228a" defer></script>
+</body>
+</html>

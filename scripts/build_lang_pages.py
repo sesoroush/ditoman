@@ -22,6 +22,8 @@ import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: othe
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
 import mapdata  # noqa: E402
+import unesco_page  # noqa: E402
+from population import charts  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_en_pages  # noqa: E402
 import lang_rules  # noqa: E402
@@ -138,6 +140,11 @@ def run(lang, names):
             # search engines see one language per page, and the page is lighter
             s = build_en_pages.static_english(s)
 
+        if name.split(".")[0] == "iran-population-map":
+            s = charts.place(s, lang)
+        if name.split(".")[0] == "iran-unesco":
+            s = unesco_page.finish(s, lang)
+
         def link(m):
             t = m.group(2)
             ok = t in names
@@ -152,6 +159,7 @@ def run(lang, names):
         s = re.sub(r"social/([^/\"\s]+)/en(?:-(card|thumb))?\.webp", cover, s)
         if "i18n.css" not in s:
             s = s.replace("</head>", "  " + CSS + "\n</head>", 1)
+        s = re.sub(r'<script src="feedback\.js[^>]*></script>\n?', "", s)   # the feedback row is on the Persian and English pages only
         if f"i18n-{lang}.js" not in s:
             s = s.replace("</body>", f'<script src="i18n-{lang}.js?v=20261121a"></script>\n</body>', 1)
         # the text is in the page language, so mark it so (it inherited lang="en" from the English twin); UI toggles keep theirs

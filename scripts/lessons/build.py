@@ -266,7 +266,8 @@ def page(L, shell_head, shell_tail, prev_slug, next_slug):
 </section>
 </main>
 """
-    return head + main + shell_tail
+    raw = head + main + shell_tail
+    return enrich(raw, L) if 51 <= n <= 100 and "photo" in L else raw
 
 
 def load(path):
@@ -274,6 +275,40 @@ def load(path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod.LESSON
+
+
+def enrich(s,L):
+    import json
+    pic=json.loads((DATA.parent/"credits100.json").read_text(encoding="utf-8"))[str(L["photo"])]
+    photo='photos/learn100/p'+str(L["photo"])+'.jpg'
+    credit=[]
+    images=[]
+    for j,lang in enumerate(("en","fa")):
+        d='dir="ltr"' if not j else 'dir="rtl"'
+        alt=html.escape(pic["alt"][j],quote=True)
+        images.append(f'<img lang="{lang}" src="{photo}" width="1600" height="900" alt="{alt}" style="width:100%;height:auto">')
+        cap=esc(pic.get("caption",pic["alt"])[j]); lab=["Cropped to 16:9","برش افقی"][j]
+        credit.append(f'<p class="lz-by" lang="{lang}" {d}>{cap} {lab} · <a href="{html.escape(pic["url"],quote=True)}"><bdi>{esc(pic["author"])}</bdi></a> · <a href="{html.escape(pic["license_url"],quote=True)}"><bdi>{esc(pic["license"])}</bdi></a></p>')
+    s=re.sub(r'<div class="hero-image">.*?</div>',lambda _: '<div class="hero-image">'+''.join(images)+''.join(credit)+'</div>',s,count=1,flags=re.S)
+    s=s.replace('Reading Time','Lesson and practice').replace('زمان مطالعه','درس و تمرین')
+    s=re.sub(r'<div class="meta-box"><span lang="en">Learning Points</span>.*?</div>',lambda _:f'<div class="meta-box"><span lang="en">Step</span><span lang="fa">قدم</span><strong lang="en">{L["step"]}</strong><strong lang="fa">{fa_num(L["step"])}</strong></div>',s,count=1,flags=re.S)
+    s=s.replace('New lessons are announced first on Ditoman\'s channels.','Continue along the learning path.').replace('درس‌های تازه اول در کانال‌های دیتومان معرفی می‌شوند.','یادگیری را در همین مسیر ادامه دهید.')
+    for j,lang in enumerate(("en","fa")):
+        link=L["related"]["links"][0]
+        anchor=f'<div class="lesson-content {lang}" id="{lang}-content">'
+        end=s.index(anchor)+len(anchor)
+        box=f'<p lang="{lang}" dir="{"rtl" if j else "ltr"}" class="lz-next">{["Related lesson","درس مرتبط"][j]} · <a href="{link[0]}">{esc(link[j+1])}</a></p>'
+        s=s[:end]+box+s[end:]
+    s=re.sub(r'(<p class="answer" lang="en".*?</p>)\s*(<p class="answer" lang="fa".*?</p>)',r'<details><summary><span lang="en">Show answer and reasoning</span><span lang="fa">نمایش پاسخ و دلیل</span></summary>\1\2</details>',s)
+    s=s.replace('The answer is under each question.','Open each answer after choosing.').replace('پاسخ زیر هر پرسش آمده است.','پس از انتخاب، پاسخ را باز کنید.')
+    s=s.replace('</head>','<style>.lz-by,.lz-next{font-size:.87rem;line-height:1.75}.lz-by a,.lz-next a,main .card li a{color:inherit!important;text-decoration:underline;text-underline-offset:.2em}.quiz-item summary{cursor:pointer;font-weight:700}.lz-scroll{max-width:100%;overflow:auto}.lz-fig,.quiz-item,.card,.self-check{min-width:0;overflow-wrap:anywhere}main .lz-fig th,main .lz-fig td,main .lz-fig figcaption{color:inherit!important}main .lz-fig .lz-flow li{color:#faf8f3}main .quiz-item p.answer{color:inherit!important}main .lz-table th{white-space:normal}main .cta-row .cta,main .cta-row .button{height:auto;line-height:1.6;padding-block:9px}.hero-image .lz-by{margin:8px 0 0}@media(max-width:650px){main .lz-fig{padding:9px;margin:12px 0}main .lz-table{min-width:0;font-size:.86rem}main .lz-table td,main .lz-table th{padding:5px}}</style></head>',1)
+    s=re.sub(r'<div class="language-toggle">.*?</div>',"",s,count=1,flags=re.S)
+    s=s.replace('buttons[0].classList','buttons[0]?.classList').replace('buttons[1].classList','buttons[1]?.classList')
+    s=s.replace('englishContent.style.display','if (englishContent) englishContent.style.display').replace('persianContent.style.display','if (persianContent) persianContent.style.display')
+    s=s.replace('<div class="lesson-content fa" id="fa-content">','<div class="lesson-content fa" id="fa-content" dir="rtl">').replace('<div class="lesson-content en" id="en-content">','<div class="lesson-content en" id="en-content" dir="ltr">')
+    sys.path.insert(0,str(ROOT/"scripts"))
+    import h1fix
+    return h1fix.demote(s,"fa")
 
 
 def main():
