@@ -104,6 +104,7 @@ def header(name, en_page, names):
     base = name.replace(".en.html", ".html")
     home = "index.en.html" if en_page else "/"  # Persian home uses its canonical URL
     iran = link("iran.html", en_page, names)
+    iran_tab = "Iran Navigator" if base == "index.html" else "Inside Iran"
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
         f'<a class="hd2-tl{" hd2-bourse" if "bourse" in href else ""}{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
@@ -116,12 +117,17 @@ def header(name, en_page, names):
         f'    <div class="wrap nav hd2-bar">\n      <div class="hd2-acc">{F.MENU_BTN}</div>\n      {F.brand_link(home)}\n'
         f'      <div class="nav-right"></div>\n    </div>\n'
         f'    <nav class="hd2-tabs" aria-label="اصلی | Main">{tab(home, "خانه", "Home", base == "index.html")}'
-        f'{tab(iran, "درون ایران", "Inside Iran", base == "iran.html")}</nav>\n'
+        f'{tab(iran, "درون ایران", iran_tab, base == "iran.html")}</nav>\n'
         f'    {panel(en_page, names)}\n  </header>')
 
 
+HOME_STYLE = '<link rel="stylesheet" href="home.css">'
+
+
 def home_order(s):
-    """Home opens with the lead story and the editors' picks; the brand banner and quick links follow the news."""
+    """Preserve the order emitted by the home builder, including its access links."""
+    if HOME_STYLE not in s:
+        s = s.replace("</head>", HOME_STYLE + "\n</head>", 1)
     # Since 17 Dec 2026 build_front.py writes the home page in its final order (ten parts marked data-fs="N",
     # the banner is part 5): nothing is moved here any more.
     if 'data-fs="' in s:
@@ -154,6 +160,7 @@ def restore(s):
     """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
     every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
     s = seo_titles.plain(fa_only.restore(s))   # first: the English half of a Persian page back in its place, and its own title
+    s = s.replace(HOME_STYLE + "\n", "", 1)
     s = map_restore(desc_restore(h1_restore(foot_restore(prices_restore(s)))))
     m = STASH.search(s)
     if not m or 'class="hd2"' not in s:
@@ -189,7 +196,7 @@ def apply(s, name, names):
         s = s.replace("</header>", "</header>" + TK_NEW, 1)
     if 'data-nav="2"' not in s:
         s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-nav="2">', s, count=1)
-    s = foot_apply(s, en_page, names)
+    s = foot_apply(s, en_page, names, home=name in ("index.html", "index.en.html"))
     s = h1_apply(s, name, en_page, names)
     s = desc_apply(s, name)
     s = map_apply(s, name)
@@ -293,7 +300,7 @@ EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru
 FCOLS = [(head, [(h, fa, en) for h, fa, en, _ in items]) for head, items in COLS5]   # the same five columns as the menu
 
 
-def footer(en_page, names, logo):
+def footer(en_page, names, logo, home=False):
     t = lambda fa, en: f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en">{en}</span>'
     cols = []
     for (hfa, hen), items in FCOLS:
@@ -307,8 +314,9 @@ def footer(en_page, names, logo):
           '<a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a>')
     org_links = "".join(wp if h == "whitepaper" else f'<a href="{link(h, en_page, names)}">{t(fa, en)}</a>' for h, fa, en, _ in ORG)
     chan_links = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in CHANNELS)
+    channels = t("دنبال کنید", "Follow us") if home else t("کانال‌ها", "Channels")
     org = (f'<p><span class="fo-org-h">{t("دیتومان", "Ditoman")}</span>{org_links}</p>'
-           f'<p><span class="fo-org-h">{t("کانال‌ها", "Channels")}</span>{chan_links}</p>')
+           f'<p><span class="fo-org-h">{channels}</span>{chan_links}</p>')
     eds = " · ".join(f'<a href="index.{c}.html" hreflang="{c}" lang="{c}">{n}</a>' for c, n in EDITIONS)
     year = time.gmtime().tm_year
     return ('<footer class="fo fo2">\n    <div class="fo-in">\n'
@@ -320,7 +328,7 @@ def footer(en_page, names, logo):
             '    </div>\n  </footer>')
 
 
-def foot_apply(s, en_page, names):
+def foot_apply(s, en_page, names, home=False):
     if 'class="fo fo2"' in s:
         old = None
     else:
@@ -333,7 +341,7 @@ def foot_apply(s, en_page, names):
     logo = lg.group(0) if lg else ""
     if not en_page:
         logo = logo.replace('href="index.html"', 'href="/"', 1)
-    new = footer(en_page, names, logo)
+    new = footer(en_page, names, logo, home=home)
     if old is None:
         return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: new, s, count=1, flags=re.S)
     return s.replace(old, new + "<!--nav1f:" + pack(old) + "-->", 1)
