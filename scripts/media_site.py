@@ -41,6 +41,7 @@ CONFIG, STATE = ROOT / "data" / "media-site.json", ROOT / "scripts" / "media-sta
 SITE = "https://ditoman.com/"
 PICTURE = (".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif")
 SETTLE_DAYS = 2
+SMALL = re.compile(r"^(social/[^/]+/)(post|1-cover|ig1)\.webp$")   # posts.html shows card.webp for these, without naming it
 NEVER = ("brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
 FEEDS = ("feed.xml", "feed.en.xml", "news-sitemap.xml")   # full addresses
@@ -102,7 +103,7 @@ def list_map(name):
     script in the pages that fetch it (_head) changes the paths on arrival. posts.html shows card.webp for post.webp."""
     p, out = ROOT / name, {}
     for rel in sorted(set(re.findall(r'"([^"\\\s]+/[^"\\\s]+)"', p.read_text(encoding="utf-8")))) if p.exists() else ():
-        small = re.sub(r"^(social/[^/]+/)(post|1-cover|ig1)\.webp$", r"\1card.webp", rel) if name == "telegram/feed.json" else rel
+        small = SMALL.sub(r"\1card.webp", rel) if name == "telegram/feed.json" else rel
         if good(rel) and good(small):
             out[rel] = good(small)
     return out
@@ -240,8 +241,9 @@ def names():
             parts.append(t)
     text = "\n".join(parts)
     tops = {r.split("/", 1)[0] for r in state()}
-    return {m for m in re.findall(r"(?<![\w.:-])((?:%s)/[^\s\"'()<>,?#\\&]+)" % ("|".join(map(re.escape, tops)) or "(?!)"),
-                                  re.sub(r"https?://(?:www\.)?ditoman\.com/", " ", text))}
+    found = set(re.findall(r"(?<![\w.:-])((?:%s)/[^\s\"'()<>,?#\\&]+)" % ("|".join(map(re.escape, tops)) or "(?!)"),
+                           re.sub(r"https?://(?:www\.)?ditoman\.com/", " ", text)))
+    return found | {SMALL.sub(r"\1card.webp", x) for x in found}
 
 
 def left_out(named=None):

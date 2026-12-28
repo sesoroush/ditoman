@@ -131,6 +131,7 @@ def jackets():
 
 def plan():
     text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), corpus()))   # every picture path any file names
+    text |= {media_site.SMALL.sub(r"\1card.webp", x) for x in text}   # and the small copy posts.html shows for it
     keep = recent_telegram()
     fresh = recent_commits()
     if fresh is None:
@@ -147,7 +148,7 @@ def plan():
         for p in (ROOT / rel).parent.glob("*"):
             r = p.relative_to(ROOT).as_posix()
             if p.is_file() and r not in used and r not in unused:
-                if r in gone and r not in fresh:
+                if r in gone and r not in keep and r not in fresh:
                     unused[r] = p.stat().st_size
                 else:
                     used.add(r)

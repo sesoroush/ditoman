@@ -94,6 +94,10 @@ age(14); assert m.left_out() == set(PICS)
 age(20); assert m.left_out() == set(PICS[:2]) and m.state()[PICS[2]][2] == day(0), "named again: the days start again"
 (root / "y.html").unlink(); assert PICS[2] not in m.left_out()
 
+# posts.html shows card.webp for the post.webp the feed names: the old address of the card is still asked for
+(root / "telegram/feed.json").write_text('[{"thumb":"social/n/post.webp"}]'); assert "social/n/card.webp" in m.names()
+(root / "telegram/feed.json").write_text('[{"thumb":"social/a/post.webp"}]')
+
 # a changed file is served from here until the media site has it
 age(20); (root / PICS[0]).write_bytes(b"new cover"); m.good.cache_clear(); m.list_map.cache_clear()
 assert PICS[0] not in moved() and PICS[0] not in m.left_out() and 'src="social/a/card.webp"' in m.served(new)
