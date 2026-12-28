@@ -15,6 +15,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · News & analysis · World economy 2027 (news desk)
+- گزارش دوزبانه `world-economy-2027-five-things-to-watch` با PDF، عکس آرشیوی بندر آنتورپ (CC BY 4.0) و کارت صفحه اول.
+- برای ایران رقم جداگانه‌ای در منابع خوانده‌شده نبود و عددی نیامده است.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-28 · Economy & markets · Bank lending and non-oil exports (news desk)
 - گزارش دوزبانه `bank-credit-non-oil-exports-iran` با PDF، عکس آرشیوی بندر شهید رجایی (CC BY 4.0) و کارت صفحه اول.
 - متن مقاله علمی دیده نشد؛ عددها از روایت اکوایران است و ناهم‌خوانی‌های آن در متن گفته شده.
