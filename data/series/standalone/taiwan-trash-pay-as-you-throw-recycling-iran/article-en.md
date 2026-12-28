@@ -18,6 +18,10 @@ This report follows the road from the start: where it began, whose pocket pays, 
 
 - Iran: eight in ten urban households already separate at least one kind of waste, yet only about 10 percent of the country’s waste is sorted. The work and the income lie in that gap.
 
+- Prices: at the asking prices quoted for Tehran, one kilo of non-ferrous metal such as aluminium is worth as much as 40 kilos of stale bread.
+
+- The opening: Iran’s paper and fibre mills already turn old cartons and bottles into goods, and they are short of clean waste.
+
 ## 1. The rule: pay to throw away, recycle for free
 
 @@FIG photos/taiwan-trash-pay-as-you-throw-recycling-iran/beining.webp|Residents bring sorted bottles to the city’s recycling truck on Beining Road, Taipei, July 2022. Photo: [ThomasYehYeh, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disposing_sorted_waste_to_garbage_truck_on_Beining_Road_20220726.jpg), CC BY-SA 4.0, cropped.
@@ -112,9 +116,31 @@ One thread runs through all six. None of them sells “trash”. One sells time,
 
 - Pakistan has had a plant near Lahore since November 2025 that [turns old bottles into new ones](https://recyclinginside.com/news/bottle-to-bottle-pet-recycling-pakistan-novatex/): 24,000 tonnes a year.
 
+- Germany takes a deposit: 25 cents on every single-use bottle or can. TOMRA, which makes the return machines, says [98 percent](https://www.tomra.com/en/reverse-vending/media-center/feature-articles/germany-deposit-return-scheme) come back, through some 135,000 return points.
+
+- Istanbul linked bottle machines to its metro card in 2018. In about a year they took in [4.1 million bottles and cans](https://www.dailysabah.com/istanbul/2019/10/01/istanbuls-bottles-for-bus-fare-program-cleans-up-waste). For a city of 15 million that is less than one item for every three people. A metro ride cost [28 large bottles](https://www.recyclingtoday.com/news/istanbul-can-bottle-recycling-reverse-vending).
+
+Our reading: a machine alone is not enough. A deposit is your own money, so you go back for it. A tiny reward is soon forgotten.
+
 [Germany](https://www.umweltbundesamt.de/en/indicator-recycling-municipal-waste) stands at 67.5 percent for 2024 and the [EU average](https://www.eea.europa.eu/ims/waste-recycling-in-europe) at 47.7 percent for 2023. The latest nationwide [US figure](https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/national-overview-facts-and-figures-materials) dates from 2018: 32.1 percent, composting included.
 
-## 7. Iran does not start from zero
+## 7. Wet waste: the lesson from South Korea
+
+The bigger problem is not the bottle. It is the melon peel.
+
+In 1995 South Korea recycled just [2 percent](https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/) of its food waste. Now it recycles [more than 95 percent](https://aa.com.tr/en/asia-pacific/how-south-korea-won-the-battle-against-food-waste/3225193). It did three things:
+
+- It banned food waste from landfill in 2005, and from 2013 made it [compulsory](https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/) to separate it in special paid bags.
+
+- It put bins in apartment blocks that weigh the waste and charge the household’s card. In Seoul these bins cut food waste by [47,000 tonnes](https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/) in six years.
+
+- Bag sales covered [60 percent](https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/) of the scheme’s cost, and the waste became [animal feed, compost and energy](https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=265).
+
+For Iran this matters more than bottles. [65 to 70 percent](https://www.mehrnews.com/news/6308904/) of its ordinary waste is wet: 36,000 to 39,000 tonnes a day, or about 400 grams per person. When wet mixes with dry, paper gets soaked, bottles get greasy and the load loses value.
+
+In January 2021 the head of Mashhad’s waste organisation [said](https://www.tahlilbazaar.com/news/65901/%D8%B2%D8%A8%D8%A7%D9%84%D9%87-%D9%87%D8%A7%DB%8C-%D9%85%D8%B4%D9%87%D8%AF-%D8%A8%D8%B1%D9%82-%D8%AF%D8%A7%D8%B1%D9%86%D8%AF-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF%D9%87%D8%A7%DB%8C-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF-%D9%85%D8%AD%D9%84-%D8%AF%D8%B1%D8%A2%D9%85%D8%AF%D8%B2%D8%A7%DB%8C%DB%8C-%D8%B4%D9%87%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86) half of the city’s household waste turns first to water and then to leachate. So the easiest step at home is this: drain food waste before you throw it away. Seoul [asks its residents to do the same](https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/).
+
+## 8. Iran does not start from zero
 
 Long before anyone said “sorting at source”, the namaki, or salt man, was doing it in Iran’s alleys: he [took stale bread and gave salt in return](https://www.hamshahrionline.ir/news/844289). He had music too: his own voice.
 
@@ -128,7 +154,15 @@ Pieces of that chain exist:
 
 - Market: Tehran’s municipality collected about [147,000 tonnes](https://www.yjc.ir/fa/news/9157713/%D8%A2%DB%8C%D8%A7-%D9%85%D8%A7%D9%81%DB%8C%D8%A7%DB%8C-%D8%B2%D8%A8%D8%A7%D9%84%D9%87%E2%80%8C%DA%AF%D8%B1%D8%AF%DB%8C-%D8%AF%D8%A7%D8%B1%DB%8C%D9%85) of dry waste in the year to March 2026. At the prices quoted in the same report it is worth 9.2 trillion tomans, roughly $32 million, or about 62,000 tomans a kilogram.
 
-- Start-ups: [Eco](https://cafebazaar.ir/app/com.eco.citizen) reports more than 200,000 active users in six cities. [Bazist](https://cafebazaar.ir/app/com.bazistco.bazist) and Tehran municipality’s [Nomand](https://www.mehrnews.com/news/6293236/) also pick up dry waste at the door.
+- Start-ups: [Eco](eco-recycling-app.en.html), [Bazist](bazist.en.html) and Tehran municipality’s [Nomand](https://www.mehrnews.com/news/6293236/) pick up dry waste at the door.
+
+### Mashhad, Iran’s test lab
+
+This model is not only theory in Iran. By May 2025 [more than 438,000 subscribers](https://www.khabaronline.ir/news/2068428/%D9%85%D8%B4%D8%A7%D8%B1%DA%A9%D8%AA-%DB%B5%DB%B0-%D9%87%D8%B2%D8%A7%D8%B1-%D9%88%D8%A7%D8%AD%D8%AF-%D8%B5%D9%86%D9%81%DB%8C-%D9%85%D8%B4%D9%87%D8%AF-%D8%AF%D8%B1-%D8%B7%D8%B1%D8%AD-%D8%A8%D8%A7%D8%B2%DB%8C%D8%A7%D9%81%D8%AA-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF-%D8%AE%D8%B4%DA%A9) had joined Mashhad’s smart collection of dry waste: 388,000 households and 50,000 businesses.
+
+Several apps compete. Eco’s site speaks of [more than 300,000 active users](https://ecoapp.ir/) in six cities; its [app-store page](https://cafebazaar.ir/app/com.eco.citizen) says 200,000. [Bazist](https://bazistco.com/) lists about 62,000 users and 29 vehicles.
+
+One caution. In January 2021 the city’s waste chief said the recycled share of dry waste had been stuck at [10 to 11 percent](https://www.tahlilbazaar.com/news/65901/%D8%B2%D8%A8%D8%A7%D9%84%D9%87-%D9%87%D8%A7%DB%8C-%D9%85%D8%B4%D9%87%D8%AF-%D8%A8%D8%B1%D9%82-%D8%AF%D8%A7%D8%B1%D9%86%D8%AF-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF%D9%87%D8%A7%DB%8C-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF-%D9%85%D8%AD%D9%84-%D8%AF%D8%B1%D8%A2%D9%85%D8%AF%D8%B2%D8%A7%DB%8C%DB%8C-%D8%B4%D9%87%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86) for several years. We found no newer figure. An app makes it easier, but it also takes a truck that comes on time, a buyer and a rule.
 
 ### If sorting rose by just ten points
 
@@ -136,7 +170,41 @@ Suppose the sorted share went from 10 to 20 percent. That is about 2 million mor
 
 This is a Ditoman scenario, not a forecast, and collection costs have not been deducted.
 
-## 8. Six ideas to start with in Iran
+## 9. What is each kind of waste worth?
+
+@@FIG editorial/taiwan-trash-pay-as-you-throw-recycling-iran/price-en.webp|Asking price per kilogram of dry waste in Tehran, with each group’s share of total weight and value, year to March 2026. Chart and shares: Ditoman
+
+Iran’s Young Journalists Club has listed the weight and asking price of [Tehran’s 147,000 tonnes of dry waste](https://www.yjc.ir/fa/news/9157713/%D8%A2%DB%8C%D8%A7-%D9%85%D8%A7%D9%81%DB%8C%D8%A7%DB%8C-%D8%B2%D8%A8%D8%A7%D9%84%D9%87%E2%80%8C%DA%AF%D8%B1%D8%AF%DB%8C-%D8%AF%D8%A7%D8%B1%DB%8C%D9%85), group by group. Three points help at home:
+
+- One kilo of non-ferrous metal, such as aluminium, is worth as much as 40 kilos of stale bread.
+
+- Those metals are only 1.5 percent of the weight but 19 percent of the value. PET bottles are 7 percent of the weight and 16 percent of the value.
+
+- Paper and cardboard carry the market: a quarter of the weight and a quarter of the value.
+
+No patience for sorting everything? Start with cans, PET bottles and cartons. Together these three groups are a third of the weight and 60 percent of the value.
+
+That price is not what you are paid. Tehran’s municipality buys mixed dry waste at [15,200 tomans a kilogram](https://shahr.ir/news/85184/%D8%AA%D9%88%D8%B3%D8%B9%D9%87-%D9%85%D8%AE%D8%A7%D8%B2%D9%86-%D8%AF%D9%81%D9%86%DB%8C-%D8%AF%D8%B1-%DB%B8%DB%B0-%D9%86%D9%82%D8%B7%D9%87-%D8%AA%D9%87%D8%B1%D8%A7%D9%86), up from about 5,000 last year. Bandar Abbas set separate prices this summer: [20,000 tomans for PET and plastic, 10,000 for paper and cartons, 60,000 for aluminium cans](https://tejaratjonoubonline.ir/104328/%D9%86%D8%B1%D8%AE-%D8%AE%D8%B1%DB%8C%D8%AF-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-%D8%B4%D9%87%D8%B1%D9%88%D9%86%D8%AF%D8%A7%D9%86-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4/).
+
+The gap between the two prices is not all profit. Transport, sorting, washing and losses sit inside it. So do the jobs.
+
+## 10. Factories want clean waste
+
+The far end of the chain already exists in Iran.
+
+- Paper and board: [90 to 95 percent](https://donya-e-eqtesad.com/%D8%A8%D8%AE%D8%B4-%DA%A9%D8%B3%D8%A8-%DA%A9%D8%A7%D8%B1-104/4314135-paper-cardboard-industry-challenges) of this industry’s raw material is recycled. The country needs about [1.2 million tonnes](https://www.irib-news.ir/fa/news/5978428/%D8%AA%D9%88%D9%84%DB%8C%D8%AF-%D8%A8%DB%8C%D8%B4-%D8%A7%D8%B2-%DB%8C%DA%A9-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86-%D9%88-200-%D9%87%D8%B2%D8%A7%D8%B1-%D8%AA%D9%86-%DA%A9%D8%A7%D8%B1%D8%AA%D9%86-%D9%88-%D9%85%D9%82%D9%88%D8%A7-%D8%AF%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1) of packaging board a year, and the head of the producers’ syndicate says domestic output is higher than that. [Kavir Moghava Ardestan](kavir-moghava-ardestan.en.html) is one maker of recycled board.
+
+- Fibre: [Saina Delijan](saina-delijan-fiber.en.html) turns bottles into polyester fibre, with a stated capacity of 45,000 tonnes a year. [Alyaf Nemouneh](nemouneh-fiber.en.html) in Jouybar makes 40 tonnes a day from petrochemical chips and bottle flakes.
+
+- Electronics: [Reeno](reeno-ewaste.en.html) in Qazvin takes old devices by post and pays the postage. In one research project, each tonne of phone circuit boards yielded about [400 grams of gold](https://newslan.ir/547197-2/) and 163 kilos of copper.
+
+- Tyres: [the first plant to recycle giant mining tyres](https://sinapress.ir/news/586006/%D8%A7%D9%88%D9%84%DB%8C%D9%86-%DA%A9%D8%A7%D8%B1%D8%AE%D8%A7%D9%86%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C%D8%A7%D9%81%D8%AA-%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%D9%87%D8%A7%DB%8C-%D9%81%D8%B1%D8%B3/) opened at Mouteh with technology from Isfahan University of Technology. It handles 25 tonnes a day.
+
+Where is the shortage? Around 2016 Saina’s chief executive estimated that only [40 percent](https://kohanjournal.com/%D9%85%D8%B5%D8%A7%D8%AD%D8%A8%D9%87-%D8%A8%D8%A7-%D8%AC%D9%86%D8%A7%D8%A8-%D8%A2%D9%82%D8%A7%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1-%D9%85%D8%AD%D9%85%D8%AF%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1-%D8%B9%D8%A7%D9%85/) of used bottles became flakes, about 70,000 tonnes a year, against capacity of more than 120,000 tonnes. The factory was there. The bottles were not.
+
+Our reading: Iran’s bottleneck is not machinery. It is clean, sorted waste.
+
+## 11. Six ideas to start with in Iran
 
 - **Dry-waste pickup by subscription.** Customers: apartment blocks, cafés and offices. First step: one district, one van, a fixed day. The snag: a permit and a contract with the municipality.
 
@@ -150,7 +218,7 @@ This is a Ditoman scenario, not a forecast, and collection costs have not been d
 
 - **Daily scrap prices.** Customers: homes, workshops and municipalities. First step: a daily table for a few cities. The snag: trust and honest weights.
 
-The biggest untouched reserve is idea five: [65 to 70 percent](https://www.mehrnews.com/news/6308904/) of Iran’s ordinary waste is wet, some 36,000 to 39,000 tonnes a day.
+The biggest untouched reserve is idea five, the wet waste of section seven.
 
 @@FIG photos/taiwan-trash-pay-as-you-throw-recycling-iran/pinwheel.webp|Pinwheels and wind chimes made from recycled materials in Dafeng, New Taipei, October 2024. Photo: [Junyu-K, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:202410_%E7%94%A8%E5%8F%AF%E5%9B%9E%E6%94%B6%E7%89%A9%E8%A3%BD%E4%BD%9C%E7%9A%84%E8%8A%B1%E5%BD%A2%E9%A2%A8%E8%BB%8A%E8%88%87%E9%A2%A8%E9%88%B4%E5%9C%A8%E6%9D%BF%E6%A9%8B%E5%8D%80%E5%A4%A7%E8%B1%90%E9%87%8C.jpg), CC BY 4.0, cropped.
 
@@ -164,11 +232,21 @@ Two hundred homes, each giving about 2.9 kg of dry waste a week, make 2.6 tonnes
 
 Wages, fuel, storage and losses are still to come off (Ditoman calculation: the first line uses half of Tehran’s average value for dry waste, the second the full average). The lesson is clear. The profit is in the sorting, not the collecting.
 
-## 9. Starting tonight: a seven-day plan at home
+### Where does the licence come from?
+
+- The National Permits Portal: the news site [Tabnak](https://tabnak.ir/fa/news/1201789/%D8%B5%D8%AF%D9%88%D8%B1-%D9%85%D8%AC%D9%88%D8%B2-%D8%A8%D8%A7%D8%B2%DB%8C%D8%A7%D9%81%D8%AA-%D8%B2%D8%A8%D8%A7%D9%84%D9%87-%D8%A7%D8%B2-%D8%AF%D8%B1%DA%AF%D8%A7%D9%87-%D9%85%D9%84%DB%8C-%D9%85%D8%AC%D9%88%D8%B2%D9%87%D8%A7) reports that the deregulation board recognised “collecting and selling scrap” as a registered trade. Any qualified applicant gets the licence at mojavez.ir.
+
+- A neighbourhood contract: a municipality may [hand collection to companies and individuals](https://www.ekhtebar.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF%D9%87%D8%A7/). The Competition Council has ruled that a condition not listed on the permits portal [does not count](https://irfederation.ir/cc530th14010926/).
+
+- The red line: [buying, selling or recycling medical waste is banned](https://www.ekhtebar.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D9%BE%D8%B3%D9%85%D8%A7%D9%86%D8%AF%D9%87%D8%A7/). Ask about the separate rules for batteries, bulbs and electronics too.
+
+These rules change. Before you buy the van, check the licence title and papers on the portal itself. Ditoman’s [Iran Navigator guide](navigator.en.html) maps the wider system of permits.
+
+## 12. Starting tonight: a seven-day plan at home
 
 - Day one: set out two bags, wet and dry, plus a small box for batteries and light bulbs.
 
-- Day two: rinse and flatten bottles and cans. Fold cardboard.
+- Day two: rinse and flatten bottles and cans. Fold cardboard. Drain the food waste.
 
 - Day three: find the nearest buyer, whether a recycling booth, an app or the local bread collector.
 
@@ -184,7 +262,7 @@ What should stay out of clean paper? The city of Dresden’s [Persian-language g
 
 How much money is it? For one home, about 150 kg and 2.3 million tomans a year, around $8. It will not change a life. A building with 20 flats, though, would earn close to 47 million tomans a year, enough to help with plants, cleaning or lift repairs. Call it the building’s green fund.
 
-## 10. Three things worth taking from Taiwan
+## 13. Three things worth taking from Taiwan
 
 - Make recycling easy and free. A truck that comes on time beats a hundred posters.
 
@@ -195,3 +273,33 @@ How much money is it? For one home, about 150 kg and 2.3 million tomans a year, 
 Our suggestion is a small trial: one neighbourhood, six months, a fixed collection day and the weekly weight on a public board. If the number rises, move to the next neighbourhood.
 
 Taiwan began as “Garbage Island” and walked for twenty-eight years. Iran began with the salt man and already knows half the way. Now the truck has to come on time.
+
+## 14. Common questions
+
+### Are there really no bins in Taiwan?
+
+There are some, but few. In 2015 Taipei had about 3,000 street bins, one for every 900 residents.
+
+### Why does the garbage truck play music?
+
+So people know it has arrived and bring the trash down themselves. Fewer bags are left on the street.
+
+### Where can people in Iran hand in dry waste?
+
+In Mashhad, apps such as Eco and Bazist. In Tehran, Nomand and the recycling booths. Everywhere, the local bread collector. Ask several buyers for their price.
+
+### Which waste is worth most?
+
+At Tehran’s asking prices: non-ferrous metals such as aluminium first, then electrical and electronic waste, then PET bottles.
+
+### Do bottles have to be washed?
+
+No. A quick rinse is enough, so leftover drink does not spoil the paper beside it.
+
+### Would a paid bag work in Iran?
+
+Not as the first step, in our view. Taiwan first settled who was responsible, built the fund and the trucks, and only then put a price on throwing away.
+
+### Does recycling really create jobs?
+
+Yes. Averages from 16 countries put it at about 115 jobs in recycling for every 10,000 tonnes of waste a year, against about 2 in landfill or incineration.

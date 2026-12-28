@@ -15,6 +15,12 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Economy & markets · Taiwan recycling report expanded, five recycling company records (Claude, manager's request in chat)
+- گزارش `taiwan-trash-pay-as-you-throw-recycling-iran` در همان نشانی کامل‌تر شد: زباله تر و تجربه کره جنوبی، مشهد، قیمت هر نوع پسماند خشک در تهران با نمودار دوزبانه، کارخانه‌های بازیافت ایران، حساب یک شروع کوچک، مجوزها و پرسش‌های پرتکرار. PDF از نو ساخته شد. پست تلگرام این گزارش صبح رفته است و دوباره فرستاده نمی‌شود.
+- پنج پرونده تازه در اطلس شرکت‌ها، رشته تازه «بازیافت و اقتصاد چرخشی» (`recycling`): `eco-recycling-app`، `bazist`، `saina-delijan-fiber`، `nemouneh-fiber`، `reeno-ewaste`؛ پیوند دوطرفه با گزارش و با `kavir-moghava-ardestan`. آنچه تأیید نشد در `unconfirmed` هر پرونده آمده است؛ نشان و عکس واقعی شرکت‌ها هنوز نداریم.
+- `data/links.json`: پیوند خودکار `eco-recycling-app` فقط با «اپلیکیشن اکو» ساخته می‌شود، چون «اکو» به‌تنهایی نام سازمان همکاری اقتصادی هم هست.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-28 · اقتصاد و بازار · فرزندآوری و نرخ تولد (Claude, manager's request in chat)
 
 - گزارش دوزبانه `should-we-have-a-child-birth-rates-2026` (ورودی: اسکرین‌شات‌های پست اکونومیست؛ همان کارت `y77sla4t8bkb2split01` میز خبر، که گفت‌وگوی Claude برداشت تا دوباره ساخته نشود): تولدهای ایران ۱۳۹۴ تا ۱۴۰۴، مقایسه باروری با همسایگان و جهان، دلایل تردید، وام‌ها و سبد خانوار؛ سرانه و درصدها محاسبه دیتومان. عکس مرتبط از ویکی‌انبار با روش fetch-assets: Shixart1985، CC BY 2.0، برش‌خورده (اصل در `assets/brand-src/photos/desk-baby-c.0.jpg`). Content only. No changes to templates, scripts or workflows.
