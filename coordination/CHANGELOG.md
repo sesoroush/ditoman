@@ -15,6 +15,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Economy & markets · Reshadat Q4 living platform and SADRA record (news desk)
+- گزارش دوزبانه `reshadat-q4-living-platform-sadra` (چراغ روشن · صنعت دریایی)، PDF، عکس توضیحی با مجوز CC BY-SA 2.0 و کارت صفحه اول.
+- پرونده صدرا (`data/companies/sadra.json`) با سکوهای P4 و Q4 رشادت و پیوند دوطرفه با گزارش کامل شد.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-28 · Fact check · seven "boring" high-paying remote jobs (news desk)
 - گزارش دوزبانه `boring-high-paying-remote-jobs-fact-check` از میز خبر (ورودی: لینک ویدئویی در ام‌اس‌ان؛ دو کارت با همین لینک یکی شد): ادعاهای ویدئوی مارک تیلبری (یوتیوب، ۲۰ اوت ۲۰۲۵) درباره هفت شغل دورکاری، کنار میانه دستمزد و پیش‌بینی اشتغال اداره آمار کار آمریکا (نماینده خدمات مشتریان ۴۴٬۷۷۰ دلار و منفی ۵ درصد؛ پشتیبانی رایانه ۶۲٬۸۹۰ دلار و منفی ۳ درصد) و سهم آگهی‌های دورکاری (رابرت هاف، فصل سوم ۲۰۲۶: ۴ درصد). خود ویدئو باز نشد؛ فهرست و عددهایش از رونوشت و خلاصه در سه صفحه یکسان. پنج شغل عنوان رسمی نداشت و همین در متن گفته شده. برای ایران و همسایگان عددی نوشته نشد. هشت منبع، دو محاسبه دیتومان. عکس مرتبط (پله سوم) از ویکی‌انبار: `Business woman at home in her bedroom working on her laptop. (51236863108).jpg`، Nenad Stojkovic، CC BY 2.0، برش‌خورده، با برچسب «عکس مرتبط» (اصل در `assets/brand-src/photos/desk-remotejobs-k.0.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه. خط‌های desk-remotejobs از `assets/fetch.txt` و نامزدهای استفاده‌نشده پاک شد.
 - Content only. No changes to templates, scripts or workflows.
