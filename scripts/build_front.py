@@ -702,22 +702,6 @@ def company_of_day():
     return comps[datetime.date.today().toordinal() % len(comps)] if comps else None
 
 
-def today_lines(items, lead=None):
-    """The line of the day on each of the four cards at the top of the home page. A part that is missing
-    is left out, and the card then shows its fixed line."""
-    out = {}
-    x = next((x for x in items if x["desk"] == "lights" and x["k"] == "story" and x["u"] != lead), None)
-    if x:
-        out["lights-on"] = (x["u"], re.split("[؛:]", x["f"])[0].strip(), re.split("[;:,] ", x["t"])[0].strip())
-    c = company_of_day()
-    if c:
-        out["iran-atlas"] = (c["slug"] + ".html", "شرکت امروز: " + c["name"]["fa"], "Today: " + c["name"]["en"])
-    b = book_today()
-    if b:
-        out["learning"] = (b["u"], "کتاب امروز: " + re.sub("^خلاصه(‌ی)? کتاب ", "", b["f"]).strip("«» "), "Today: " + re.sub("^Book summary: ", "", b["t"]))
-    return out
-
-
 def navigator():
     nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
     cells = "".join(
@@ -1723,6 +1707,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, sh
 
 
 def credits_page(items):
+    import home_page
     by_slug = {x["u"][:-5]: x for x in items}
     kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related"), "subject": ("موضوعی", "Subject")}
     rows = []
@@ -1747,7 +1732,7 @@ def credits_page(items):
       <p>{t("هر گزارش دو تصویر دارد: کاور طراحی‌شده برای شبکه‌های اجتماعی و یک عکس بدون نوشته برای سایت. این صفحه منبع، صاحب اثر و مجوز هر عکس را نشان می‌دهد. «واقعی» یعنی عکس خودِ موضوع گزارش، «آرشیوی» یعنی عکس واقعی ولی قدیمی‌تر از همان موضوع، و «مرتبط» یعنی عکسی واقعی که فقط موضوع را نشان می‌دهد.",
               "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
     </section>
-    <section class="pc">{''.join(rows)}</section>"""
+    <section class="pc">{home_page.credit_rows(t, keep, esc)}{''.join(rows)}</section>"""
     return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body,
                  desc_en="Source, author and licence of every photo used on Ditoman.")
 
@@ -2204,7 +2189,7 @@ body:not(#_) main.fp .dm-sec > .fp-head .fp-more { align-self: center; white-spa
 # 1 lead and editors' picks, 2 latest, 3 markets, 4 inside Iran, 5 the Tehran banner and quick paths, 6 Lights On,
 # 7 science and technology, 8 life and culture, 9 learning and TMN, 10 the footer (nav_v2.py writes it). The first
 # element of each part carries data-fs="N"; HOME_JS reports to analytics how far down each visitor came.
-HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "tehran", "lights-on", "science-tech", "life-culture", "learning", "footer"]
+HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "iran-areas", "lights-on", "science-tech", "life-culture", "learning", "footer"]
 
 
 def part(n, block):
@@ -2337,77 +2322,6 @@ def front(items):
         HOME = False
 
 
-# Keep the destination and the licence together. The images are resized WebP versions, cropped in CSS.
-HOME_ACCESS = (
-    ("lights-on", "lights-on.html", "laleh", 700, 453,
-     ("چراغ روشن", "Lights On"), ("علم و صنعت ایران", "Science and industry"), ("ببینید", "Explore"),
-     ("پتروشیمی لاله", "Laleh Petrochemical"), "Exirsanat", "https://commons.wikimedia.org/wiki/File:Lale2.jpg",
-     "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    ("iran-atlas", "companies.html", "tse", 390, 520,
-     ("اطلس ایران", "Iran Atlas"), ("شرکت‌ها و صنایع ایران", "Firms and industries"), ("پیدا کنید", "Find companies"),
-     ("ساختمان بورس تهران", "Tehran Stock Exchange"), "GTVM92",
-     "https://commons.wikimedia.org/wiki/File:Tehran_Stock_Exchange_new_building_8261.jpg",
-     "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    ("ditoman-scale", "prices.html#profit", "calculator", 434, 520,
-     ("ترازوی دیتومان", "Ditoman Scale"), ("محاسبهٔ سود واقعی", "Real trading gains"), ("حساب کنید", "Calculate"),
-     ("ماشین‌حساب", "Calculator"), "striegel",
-     "https://commons.wikimedia.org/wiki/File:Macro_of_keyboard_on_HP_50g_calculator_(21203862700).jpg",
-     "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"),
-    ("learning", "learn.html", "iranmall", 700, 325,
-     ("یادگیری", "Learning"), ("درس، کتاب و راهنما", "Books and lessons"), ("شروع کنید", "Start learning"),
-     ("کتابخانهٔ ایران‌مال", "Iran Mall library"), "Akbar Nemati",
-     "https://www.pexels.com/photo/interior-of-iran-mall-book-cafe-9212537/",
-     "Pexels", "https://www.pexels.com/license/"),
-)
-
-
-def home_access(items, lead=None):
-    """The four entries at the top. The line under a name is the day's own: newest report, company and book of the day (29 Dec 2026)."""
-    cards, today = [], today_lines(items, lead)
-    for key, href, image, width, height, title, caption, verb, *_ in HOME_ACCESS:
-        if key in today:
-            caption = tuple(esc(x) for x in today[key][1:3])
-        cards.append(f'<a id="{key}" class="home-tile" href="{href}">'
-                     f'<img src="img/home/{image}.webp" width="{width}" height="{height}" decoding="async" alt="">'
-                     f'<strong>{t(*title)}</strong><small>{t(*caption)}</small><span class="home-verb">{t(*verb)}</span></a>')
-    return f"""
-    <nav id="explore" aria-labelledby="home-intro">
-      <p id="home-intro">{t("اقتصاد و صنعت ایران، به زبان ساده و با منبع", "Iran’s economy and industry explained")}</p>
-      <div class="home-grid">{"".join(cards)}</div>
-    </nav>"""
-
-
-def home_photo_notes():
-    rows = "".join(f'<li><a href="{source}">{t(*subject)}</a> · <bdi>{author}</bdi> · '
-                   f'<a href="{terms}" rel="license"><bdi>{licence}</bdi></a></li>'
-                   for *_, subject, author, source, licence, terms in HOME_ACCESS)
-    return (f'<details class="home-credits"><summary>{t("منابع عکس‌های دسترسی سریع", "Shortcut photo credits")}</summary>'
-            f'<p>{t("عکس‌های آرشیوی با تغییر اندازه، برش و لایهٔ تیره نمایش داده می‌شوند.", "Archive photographs resized, cropped and displayed with a dark overlay.")}</p>'
-            f'<ul>{rows}</ul></details>')
-
-
-def feed_picks(items):
-    return ([x for x in items if x["k"] == "story" and x["desk"] != "markets"][:5], [x for x in items if x["desk"] == "markets"][:5])
-
-
-def home_feeds(items):
-    """Two open tabs, as readers of Iranian news sites know them: the newest reports, and economy and markets. Big headlines with a
-    photograph; without JavaScript both lists are simply there, one after the other (29 Dec 2026)."""
-    fresh, market = feed_picks(items)
-    tabs = [("new", 2, "تازه‌ها", "Latest", fresh, "posts.html"), ("market", 3, "اقتصاد و بازار", "Economy and markets", market, "markets.html")]
-    tabs = [x for x in tabs if x[4]]
-    if not tabs:
-        return ""
-    bar = "".join(f'<button type="button" role="tab" id="hf-t-{k}" aria-controls="hf-{k}" aria-selected="{"true" if not i else "false"}">{t(fa, en)}</button>'
-                  for i, (k, _n, fa, en, _x, _u) in enumerate(tabs))
-    panes = "".join(f'<section class="hf-p" role="tabpanel" id="hf-{k}" aria-labelledby="hf-t-{k}" data-fs="{n}">{"".join(row(x) for x in xs)}'
-                    f'<a class="hf-all" href="{u}">{t("همه‌ی " + fa, "All: " + en)}</a></section>' for k, n, fa, en, xs, u in tabs)
-    js = ("(function(){var b=document.querySelector('.hf-bar');if(!b)return;b.hidden=false;var t=[].slice.call(b.children);function s(x){t.forEach(function(y){var on=y===x;"
-          "y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on})}t.forEach(function(x,i){x.onclick=function(){s(x)};"
-          "x.onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var n=t[(i+1)%t.length];s(n);n.focus()}}});s(t[0])})();")
-    return f'<div class="home-feeds"><div class="hf-bar" role="tablist" hidden>{bar}</div>{panes}<script>{js}</script></div>'
-
-
 def _front(items):
     # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
     # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
@@ -2423,24 +2337,9 @@ def _front(items):
     else:
         feed = [x for x in items if x["desk"] not in ("library",)]
         lead_pool = lead_items([x for x in feed if x["k"] == "story"])
-    shown = {x["u"] for x in lead_pool[:4]}
-    rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    auto = auto_band(items)
-    fresh, market = feed_picks(rest)
-    tabbed = {x["u"] for x in fresh + market}
-    deeper = [x for x in rest if x["u"] not in tabbed]   # a report in the tabs is not repeated in the desks
-    utility = f'<div class="home-utility">{living()}{market_tools()}</div>'
-    body = (home_access(items, lead_pool[0]["u"] if lead_pool else None) + (part(1, lead(lead_pool, utility)) if lead_pool else utility)
-            + home_feeds(rest)
-            + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
-            + part(5, banner()) + quick()
-            + '<div class="home-desks">'
-            + part(6, desk_band("lights", deeper, 5, layout="feature"))
-            + part(7, desk_band("technology", deeper, 6, layout="grid3"))
-            + (video_band(feed) if not LIVE else "")
-            + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
-            + '</div>' + part(9, learn_library(items)) + tmn_band()
-            + home_photo_notes() + HOME_JS)
+    import types
+    import home_page
+    body = home_page.body(types.SimpleNamespace(**globals()), items, feed, lead_pool) + HOME_JS
     page = shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE, extra_css=HOME_CSS)
