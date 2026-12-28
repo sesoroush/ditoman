@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" /><!--fae-go--><script>(function(){try{var k="ditoman-lang",s=localStorage,q=(location.search.match(/[?&]lang=(fa|en)(?:&|$)/)||[])[1],v=s.getItem(k)==="en",t=/Telegram/i.test(navigator.userAgent)||/(^|\/\/)(t\.me|web\.telegram\.org)\//i.test(document.referrer);if(q==="en"||(v&&!q&&!t)){s.setItem(k,"en");location.replace("lesson57.en.html"+location.search.replace(/([?&])lang=en(&|$)/,"$1").replace(/[?&]$/,"")+location.hash)}else if(v)s.setItem(k,"fa")}catch(e){}})()</script><!--/fae-go-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>کدام داده را به ابزار هوش مصنوعی ندهیم؟ | آموزش دیتومان</title>
+<meta name="description" content="کارمند پذیرش برای نوشتن یک جمله کمک می‌خواهد. ابزار نویسندگی چقدر از فرم نوبت را باید ببیند؟" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+<style>
+.lz-fig { margin: 26px 0; padding: 20px; border-radius: 18px; background: rgba(87,217,199,.06); border: 1px solid rgba(87,217,199,.28); }
+.lz-fig figcaption { font-weight: 800; color: #57d9c7; margin-bottom: 14px; font-size: 1.02rem; }
+.lz-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lz-flow li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #101f22; border: 1px solid rgba(242,240,233,.12); line-height: 1.7; }
+.lz-flow b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ffad00; color: #101f22; font-weight: 800; }
+.lz-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lz-table { width: 100%; border-collapse: collapse; min-width: 460px; font-size: .95rem; }
+.lz-table th, .lz-table td { padding: 10px 12px; border-bottom: 1px solid rgba(242,240,233,.12); text-align: start; vertical-align: top; line-height: 1.6; }
+.lz-table th { color: #ffad00; font-weight: 800; white-space: nowrap; }
+.lz-lat { font-family: var(--en); direction: ltr; unicode-bidi: isolate; }
+.lz-table td:first-child { font-weight: 700; color: #f2f0e9; }
+</style>
+<style>.lz-by,.lz-next{font-size:.87rem;line-height:1.75}.lz-by a,.lz-next a,main .card li a{color:inherit!important;text-decoration:underline;text-underline-offset:.2em}.quiz-item summary{cursor:pointer;font-weight:700}.lz-scroll{max-width:100%;overflow:auto}.lz-fig,.quiz-item,.card,.self-check{min-width:0;overflow-wrap:anywhere}main .lz-fig th,main .lz-fig td,main .lz-fig figcaption{color:inherit!important}main .lz-fig .lz-flow li{color:#faf8f3}main .quiz-item p.answer{color:inherit!important}main .lz-table th{white-space:normal}main .cta-row .cta,main .cta-row .button{height:auto;line-height:1.6;padding-block:9px}.hero-image .lz-by{margin:8px 0 0}@media(max-width:650px){main .lz-fig{padding:9px;margin:12px 0}main .lz-table{min-width:0;font-size:.86rem}main .lz-table td,main .lz-table th{padding:5px}}</style>  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/lesson57.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/lesson57.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/lesson57.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/lesson57.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="کدام داده را به ابزار هوش مصنوعی ندهیم؟ | آموزش دیتومان" />
+<meta property="og:description" content="کارمند پذیرش برای نوشتن یک جمله کمک می‌خواهد. ابزار نویسندگی چقدر از فرم نوبت را باید ببیند؟" />
+<meta property="og:url" content="https://ditoman.com/lesson57.html" />
+<meta property="og:image" content="https://ditoman.com/photos/learn100/p157.jpg" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="کدام داده را به ابزار هوش مصنوعی ندهیم؟ | آموزش دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="کدام داده را به ابزار هوش مصنوعی ندهیم؟ | آموزش دیتومان" />
+<meta name="twitter:description" content="کارمند پذیرش برای نوشتن یک جمله کمک می‌خواهد. ابزار نویسندگی چقدر از فرم نوبت را باید ببیند؟" />
+<meta name="twitter:image" content="https://ditoman.com/photos/learn100/p157.jpg" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://ditoman.com/lesson57.html#article",
+   "mainEntityOfPage": "https://ditoman.com/lesson57.html",
+   "headline": "کدام داده را به ابزار هوش مصنوعی ندهیم؟",
+   "description": "کارمند پذیرش برای نوشتن یک جمله کمک می‌خواهد. ابزار نویسندگی چقدر از فرم نوبت را باید ببیند؟",
+   "image": "https://ditoman.com/photos/learn100/p157.jpg",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-ma.html#person",
+    "name": "MA",
+    "url": "https://ditoman.com/author-ma.html",
+    "jobTitle": "ویراستار میز آموزش و کتابخانه",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "آموزش",
+     "item": "https://ditoman.com/learn.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "کدام داده را به ابزار هوش مصنوعی ندهیم؟",
+     "item": "https://ditoman.com/lesson57.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en" hidden data-fae="27924e0968"></span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en" hidden data-fae="4bab06c21e"></span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en" hidden data-fae="328557dabc"></span></a>
+        <a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en" hidden data-fae="d08b3a05af"></span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en" hidden data-fae="acad6abe18"></span></a>
+        <a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en" hidden data-fae="6484c40ec4"></span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en" hidden data-fae="c70fba5bda"></span></a>
+        <a href="learn.html" class="active"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en" hidden data-fae="019d95cb55"></span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en" hidden data-fae="a4251747b4"></span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en" hidden data-fae="9f94c42545"></span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en" hidden data-fae="d95acf4cb0"></span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en" hidden data-fae="27924e0968"></span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en" hidden data-fae="4bab06c21e"></span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en" hidden data-fae="328557dabc"></span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en" hidden data-fae="d08b3a05af"></span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en" hidden data-fae="acad6abe18"></span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en" hidden data-fae="6484c40ec4"></span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en" hidden data-fae="c70fba5bda"></span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en" hidden data-fae="019d95cb55"></span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en" hidden data-fae="a4251747b4"></span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en" hidden data-fae="7b31f4580a"></span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en" hidden data-fae="3670e76e46"></span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en" hidden data-fae="69f9f38141"></span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en" hidden data-fae="d95be64000"></span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en" hidden data-fae="16d9547571"></span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en" hidden data-fae="e41ec492c3"></span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en" hidden data-fae="3958167716"></span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en" hidden data-fae="7bf7f471fb"></span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en" hidden data-fae="a4c04ba892"></span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en" hidden data-fae="d24e66be82"></span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en" hidden data-fae="fc8c843596"></span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en" hidden data-fae="c40f74bff3"></span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en" hidden data-fae="7c15e0f742"></span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en" hidden data-fae="5ab09cde42"></span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en" hidden data-fae="46fb2d3f93"></span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><span class="menu-tile i-en" lang="en" hidden data-fae="c748feb1b2"></span></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en" hidden data-fae="7547633df5"></span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en" hidden data-fae="014a2c3c1e"></span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en" hidden data-fae="9c57773854"></span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en" hidden data-fae="6d5959d227"></span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en" hidden data-fae="e420393532"></span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en" hidden data-fae="c24c315023"></span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en" hidden data-fae="57b265013d"></span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en" hidden data-fae="f64007aad7"></span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en" hidden data-fae="39f99ff6ea"></span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><span lang="en" hidden data-fae="8a1da35360"></span><img lang="fa" src="photos/learn100/p157.jpg" width="1600" height="900" alt="ردیف پوشه‌های کاغذی بر قفسه‌های بایگانی یک مرکز درمانی." style="width:100%;height:auto"><p class="lz-by" lang="en" hidden data-fae="11660cd6f9"></p><p class="lz-by" lang="fa" dir="rtl">پرونده‌های کاغذی در یک مرکز درمانی. عکس آرشیوی، ۲۰۰۷. برش افقی · <a href="https://commons.wikimedia.org/wiki/File:Shelves-of-file-folders.jpg"><bdi>Alex Gorzen</bdi></a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/"><bdi>CC BY-SA 2.0</bdi></a></p></div>
+<div class="lesson-badge" lang="en" hidden data-fae="1e2631b26f"></div>
+<div class="lesson-badge" lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none;display:table;margin-left:auto">هوش مصنوعی و فناوری</div>
+<div lang="en" hidden data-fae="9df1eaed9c"></div><!--/h1-->
+<h1 lang="fa" dir="rtl" style="text-align:right">کدام داده را به ابزار هوش مصنوعی ندهیم؟</h1>
+<p class="subtitle" lang="en" hidden data-fae="bea49ec2aa"></p>
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">کارمند پذیرش برای نوشتن یک جمله کمک می‌خواهد. ابزار نویسندگی چقدر از فرم نوبت را باید ببیند؟</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز آموزش · ویرایش: <a href="author-ma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MA</a></span><span class="i-en" lang="en" hidden data-fae="a44d9b0624"></span></p><!-- byline:end -->
+<div class="meta-grid">
+<div class="meta-box"><span lang="en" hidden data-fae="176ad23d02"></span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">سطح</span><strong lang="en" hidden data-fae="fb24da9920"></strong><strong lang="fa" dir="rtl" style="display:block">مقدماتی</strong></div>
+<div class="meta-box"><span lang="en" hidden data-fae="9364743d63"></span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">درس و تمرین</span><strong lang="en" hidden data-fae="232aa6ad03"></strong><strong lang="fa" dir="rtl" style="display:block">۵ دقیقه</strong></div>
+<div class="meta-box"><span lang="en" hidden data-fae="7383372b2d"></span><span lang="fa">قدم</span><strong lang="en" hidden data-fae="af94c687e3"></strong><strong lang="fa">۵۷</strong></div>
+<div class="meta-box"><span lang="en" hidden data-fae="e056e5a1b4"></span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">آزمونک</span><strong lang="en" hidden data-fae="e4bab55f4c"></strong><strong lang="fa" dir="rtl" style="display:block">۵ پرسش</strong></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title" lang="en" hidden data-fae="f614634449"></div>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">محتوای درس</h2>
+<p class="section-subtitle" lang="en" hidden data-fae="d24e3c61a8"></p>
+<p class="section-subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">درس را به فارسی یا انگلیسی بخوانید.</p>
+
+
+
+<div id="en-content" class="lesson-content en" lang="en" hidden data-fae="fe32f1cb94"></div>
+
+<div class="lesson-content fa" id="fa-content" dir="rtl"><p lang="fa" dir="rtl" class="lz-next">درس مرتبط · <a href="lesson54.html">برای مدل زبانی چطور دستور فارسی بنویسیم؟</a></p>
+<p lang="fa" dir="rtl" style="text-align:right">در بدفوردِ ماساچوست، جیسون والونوسکی و همکارانش می‌خواستند به کسانی که برای درمانگاه‌ها نرم‌افزار می‌سازند، پرونده‌ی تمرینی بدهند. قرار بود برنامه‌نویس بتواند سال‌ها از زندگی یک بیمار را ورق بزند.</p>
+<p lang="fa" dir="rtl" style="text-align:right">گروه یک تصمیم جالب گرفت. اگر خود بیمار هم ساخته‌ی کامپیوتر باشد، چه؟ به‌جای اینکه پرونده‌ای از بایگانی بردارند و نام صاحبش را پاک کنند، برای آدمی خیالی از روز تولدش پرونده ساختند.</p>
+<h2 data-sh><span class="check-number">۰۱.</span> ساکنان خیالی ماساچوست</h2>
+<p lang="fa" dir="rtl" style="text-align:right">این گروه با استفاده از آمار عمومی و الگوهای مراجعه به مراکز درمانی، برنامه‌ای به نام «سینتیا» ساخت. برنامه می‌توانست برای هر ساکن خیالی، رویدادهای زندگی و نوبت‌های مراجعه را پشت سر هم بچیند. در مقاله‌ای که سال ۲۰۱۷ به‌صورت آنلاین منتشر شد، پژوهشگران از آماده بودن یک میلیون پرونده‌ی ساختگی خبر دادند.</p>
+<p lang="fa" dir="rtl" style="text-align:right">تصور کنید قرار است صفحه‌ی جست‌وجوی نوبت را امتحان کنید. برایتان مهم است که با انتخاب یک تاریخ، نوبت‌های همان روز روی صفحه بیایند. اینکه صاحب آن نوبت واقعاً در خیابان کناری زندگی کند چه فرقی در کار شما دارد؟</p>
+<h2 data-sh><span class="check-number">۰۲.</span> از بدفورد تا میز پذیرش یزد</h2>
+<p lang="fa" dir="rtl" style="text-align:right">این بار شما را به یک درمانگاه فرضی در یزد دعوت می‌کنم. سارا در بخش پذیرش می‌خواهد با کمک یک ابزار عمومی هوش مصنوعی، پیام یادآوری نوبت را صمیمی‌تر بنویسد. همکارش فرم نوبت را نشانش می‌دهد. فرم ۱۴ خانه دارد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">سارا کاغذ سفیدی روی فرم می‌گذارد و جمله‌ای را که دوست دارد مسافرِ اتوبوس هم با یک نگاه روی گوشی بخواند، می‌نویسد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">«سلام، نوبت شما در [نام مرکز] برای [روز] ساعت [زمان] ثبت شده است. اگر نمی‌رسید، از [راه تماس] خبرمان کنید.»</p>
+<p lang="fa" dir="rtl" style="text-align:right">چهار جای خالی مانده است. از ۱۴ خانه، ۱۰ خانه اصلاً در پیام جایی ندارند. نکته‌ی مهم‌تر این است که حتی برای آن چهار جا هم لازم نیست موقع نوشتن متن، چیزی از روی فرم برداریم. سارا می‌تواند همین جمله‌ی ناتمام را به ابزار بدهد.</p>
+<h2 data-sh><span class="check-number">۰۳.</span> دستور سارا یک شرط کوچک دارد</h2>
+<p lang="fa" dir="rtl" style="text-align:right">سارا زیر جمله‌اش این دستور فرضی را می‌نویسد. «این یادآوری را کوتاه و دوستانه کن. نوشته‌های میان کروشه‌ها را عیناً نگه دار. اگر اطلاعاتی کم است، چیزی از خودت اضافه نکن.»</p>
+<figure class="lz-fig" dir="rtl"><figcaption>مسیر یادآوری نوبت سارا</figcaption>
+<ol class="lz-flow">
+<li><b>۱</b><span>سارا روی کاغذ نیازهای خواننده را مشخص می‌کند.</span></li>
+<li><b>۲</b><span>فقط متن دارای جای خالی را به ابزار می‌دهد.</span></li>
+<li><b>۳</b><span>جای خالی‌ها و قول‌های تازه‌ی متن را بررسی می‌کند.</span></li>
+<li><b>۴</b><span>همکارانش جای خالی‌ها را در سامانه‌ی مجاز درمانگاه پر می‌کنند.</span></li>
+</ol>
+</figure>
+<p lang="fa" dir="rtl" style="text-align:right">حالا فرض کنید ابزار در پایان پیام نوشته باشد «تا فردا فرصت دارید نوبتتان را تغییر دهید». عبارت مؤدبانه است، ولی چه کسی چنین مهلتی تعیین کرده؟ سارا آن را خط می‌زند. بعد روی کاغذ نام بلند یک مرکز خیالی را در جای خالی می‌گذارد تا ببیند خواندن پیام هنوز آسان است یا نه.</p>
+<h2 data-sh><span class="check-number">۰۴.</span> یک عکس از صفحه چه چیزهایی با خودش می‌برد؟</h2>
+<p lang="fa" dir="rtl" style="text-align:right">ممکن است برای صرفه‌جویی در وقت بخواهیم از فرم عکس بگیریم و فقط اسم را بپوشانیم. در گوشه‌ی تصویر شاید یادداشت همکار یا شماره‌ی پرونده‌ی نفر بعدی مانده باشد. گاهی هم کنار هم گذاشتن چند نشانه‌ی کوچک برای شناختن فرد کافی است.</p>
+<p lang="fa" dir="rtl" style="text-align:right">سارا در پایان یک متن آماده دارد که همکارانش می‌توانند در سامانه‌ی داخلی مجاز درمانگاه کاملش کنند. شباهت کار او به تصمیم والونوسکی همین‌جاست. هر دو اول پرسیدند برای امتحان کردن کارشان، کدام قسمت باید شبیه واقعیت باشد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">امروز یک دعوت‌نامه‌ی خیالی برای جشن محله بنویسید. نام میزبان، نشانی و زمان را خالی بگذارید. آن را به کسی بدهید و ببینید بدون پرسیدن از شما می‌فهمد هر جای خالی را با چه چیزی پر کند.</p>
+<h2 data-sh>چه برداشتی کنیم</h2>
+<p lang="fa" dir="rtl" style="text-align:right">برای تمرین می‌شود آدم‌ها را خیالی ساخت.</p>
+<p lang="fa" dir="rtl" style="text-align:right">پاک کردن اسم همیشه کافی نیست.</p>
+<p lang="fa" dir="rtl" style="text-align:right">جای خالی هم به متن معنی می‌دهد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">مهلت تازه به تأیید نیاز دارد.</p>
+<p lang="fa" dir="rtl" style="text-align:right">اطلاعات واقعی در سامانه‌ی مجاز می‌ماند.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="self-check">
+<div class="section-title" lang="en" hidden data-fae="7600072fbb"></div>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">پیش از فرستادن پیام</h2>
+<p lang="en" hidden data-fae="9d8cf12da5"></p>
+<p lang="fa" dir="rtl" style="text-align:right">درخواست دقیق‌تری بنویسید و برای آزمایش نتیجه تصمیم بگیرید.</p>
+<div class="cta-row">
+<a class="cta" href="lesson54.html"><span lang="en" hidden data-fae="24bc5335fd"></span><span lang="fa">برای مدل زبانی چطور دستور فارسی بنویسیم؟</span></a>
+<a class="button" href="lesson60.html"><span lang="en" hidden data-fae="d850c2d8a5"></span><span lang="fa">چه وقت یک آزمایش هوش مصنوعی آماده‌ی اجراست؟</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container grid-two">
+<div class="card">
+<div lang="en" hidden data-fae="dbebfb5d3a"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">مفاهیم کلیدی</h3>
+<ul lang="en" hidden data-fae="38f0e33040"></ul>
+<ul lang="fa" dir="rtl" style="padding-left:0;padding-right:22px"><li>پرونده‌ی ساختگی</li><li>اطلاعات شخصی</li><li>جای خالی مشخص</li></ul>
+</div>
+<div class="card">
+<div lang="en" hidden data-fae="15a96491da"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">اهداف یادگیری</h3>
+<ul lang="en" hidden data-fae="4ca8292cf2"></ul>
+<ul lang="fa" dir="rtl" style="padding-left:0;padding-right:22px"><li>نیاز متن را از محتوای پرونده جدا کنید.</li><li>با جای خالی مشخص درخواست بنویسید.</li><li>قول‌های بی‌پشتوانه را در بازنویسی پیدا کنید.</li></ul>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title" lang="en" hidden data-fae="689d2fe644"></div>
+<h2 class="section-title" lang="fa" dir="rtl" style="text-align:right">آزمونک</h2>
+<p class="section-subtitle" lang="en" hidden data-fae="af23c1dbbb"></p>
+<p class="section-subtitle" lang="fa" dir="rtl" style="text-align:right;margin-left:auto">ببین چه چیزی در ذهنت مانده. پس از انتخاب، پاسخ را باز کنید.</p>
+<div class="quiz-list">
+<div class="quiz-item">
+<div lang="en" hidden data-fae="a33e310c7b"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۱</h3>
+<p lang="en" hidden data-fae="bd24643f44"></p>
+<p lang="fa" dir="rtl" style="text-align:right">گروه والونوسکی چطور پرونده‌ی تمرینی ساخت؟</p>
+<p lang="en" hidden data-fae="fa3c6b0c1f"></p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. اسم‌های پرونده‌های بایگانی را عوض کردند.</p>
+<p lang="en" hidden data-fae="9048b4fb99"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. با آمار عمومی زندگی افراد خیالی را ساختند.</p>
+<p lang="en" hidden data-fae="5bd156d036"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. تاریخ‌ها را از پرونده‌های درمانگاه برداشتند.</p>
+<details><summary><span lang="en" hidden data-fae="b0583a4065"></span><span lang="fa">نمایش پاسخ و دلیل</span></summary><p class="answer" lang="en" hidden data-fae="fe00c2fccf"></p><p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: ب. سینتیا از الگوهای داده‌های عمومی برای ساختن پیشینه‌ی ساکنان خیالی استفاده می‌کند.</p></details>
+</div>
+<div class="quiz-item">
+<div lang="en" hidden data-fae="e4c13b1d01"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۲</h3>
+<p lang="en" hidden data-fae="71f238f89e"></p>
+<p lang="fa" dir="rtl" style="text-align:right">در پیش‌نویس سارا، نشانه‌ی [روز] به ابزار چه می‌گوید؟</p>
+<p lang="en" hidden data-fae="aa17ac49e5"></p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. روز در کجای متن قرار می‌گیرد</p>
+<p lang="en" hidden data-fae="2006f14149"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. مراجع برای چه روزی نوبت گرفته است</p>
+<p lang="en" hidden data-fae="fd8275119b"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. اعتبار نوبت چه روزی تمام می‌شود</p>
+<details><summary><span lang="en" hidden data-fae="b0583a4065"></span><span lang="fa">نمایش پاسخ و دلیل</span></summary><p class="answer" lang="en" hidden data-fae="b4af9dc501"></p><p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف. جای خالی نقش آن بخش از جمله را نشان می‌دهد و روز واقعی را مشخص نمی‌کند.</p></details>
+</div>
+<div class="quiz-item">
+<div lang="en" hidden data-fae="b00beb5639"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۳</h3>
+<p lang="en" hidden data-fae="c650c69a73"></p>
+<p lang="fa" dir="rtl" style="text-align:right">از فرم ۱۴ خانه‌ای، چهار جای خالی در پیام مانده است. چند خانه حذف می‌شود و چند مقدار واقعی باید به ابزار عمومی برود؟</p>
+<p lang="en" hidden data-fae="c9ba1ed527"></p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. ۱۰ خانه حذف و ۴ مقدار واقعی فرستاده می‌شود.</p>
+<p lang="en" hidden data-fae="1edbb009b8"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. ۴ خانه حذف و ۱۰ مقدار واقعی فرستاده می‌شود.</p>
+<p lang="en" hidden data-fae="a3f0f1ffbd"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. ۱۰ خانه حذف و هیچ مقدار واقعی فرستاده نمی‌شود.</p>
+<details><summary><span lang="en" hidden data-fae="b0583a4065"></span><span lang="fa">نمایش پاسخ و دلیل</span></summary><p class="answer" lang="en" hidden data-fae="22b205929b"></p><p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: ج. ۱۴ منهای ۴ یعنی ۱۰ خانه‌ی بی‌استفاده. برای چهار مورد دیگر فقط جای خالی می‌گذاریم.</p></details>
+</div>
+<div class="quiz-item">
+<div lang="en" hidden data-fae="f337792768"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۴</h3>
+<p lang="en" hidden data-fae="b46cc50fb2"></p>
+<p lang="fa" dir="rtl" style="text-align:right">همکار سارا نام را روی عکس فرم پوشانده است. چه نگرانی‌ای باقی می‌ماند؟</p>
+<p lang="en" hidden data-fae="a6130d5ad3"></p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. گوشه‌های عکس شاید هنوز اطلاعات شخصی داشته باشند.</p>
+<p lang="en" hidden data-fae="9661da48aa"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. ابزار شاید برای بهبود لحن به نام نیاز داشته باشد.</p>
+<p lang="en" hidden data-fae="78b3e360a7"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. فایل شاید برای حفظ چیدمان به تاریخ نیاز داشته باشد.</p>
+<details><summary><span lang="en" hidden data-fae="b0583a4065"></span><span lang="fa">نمایش پاسخ و دلیل</span></summary><p class="answer" lang="en" hidden data-fae="45778ffb58"></p><p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: الف. یک شماره‌ی پرونده یا یادداشت در پس‌زمینه ممکن است اطلاعات فردی را آشکار کند.</p></details>
+</div>
+<div class="quiz-item">
+<div lang="en" hidden data-fae="f7c36e7cbf"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">پرسش ۵</h3>
+<p lang="en" hidden data-fae="f214c01d52"></p>
+<p lang="fa" dir="rtl" style="text-align:right">باشگاهی برای نوشتن یادآوری تحویل لباس کمک می‌خواهد. چه چیزی را به ابزار عمومی بدهد؟</p>
+<p lang="en" hidden data-fae="85a5bb0540"></p>
+<p lang="fa" dir="rtl" style="text-align:right">الف. فهرست اعضا با نام‌های کوتاه‌شده</p>
+<p lang="en" hidden data-fae="4bd27e2c97"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ب. نمونه‌ای با جای خالی برای لباس و تاریخ</p>
+<p lang="en" hidden data-fae="c2c492e0c4"></p>
+<p lang="fa" dir="rtl" style="text-align:right">ج. عکس فهرست با شماره‌های تماس پوشیده</p>
+<details><summary><span lang="en" hidden data-fae="b0583a4065"></span><span lang="fa">نمایش پاسخ و دلیل</span></summary><p class="answer" lang="en" hidden data-fae="522b3fb626"></p><p class="answer" lang="fa" dir="rtl" style="text-align:right">پاسخ درست: ب. با نمونه‌ی خالی می‌توان لحن را سنجید و اطلاعات اعضا هم در باشگاه می‌ماند.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="card">
+<div lang="en" hidden data-fae="bbb13e4bda"></div>
+<h3 lang="fa" dir="rtl" style="text-align:right">منابع</h3>
+<ul><li><a href="https://academic.oup.com/jamia/article/25/3/230/4098271" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">Walonoski et al. · Synthea, published online in 2017</a></li><li><a href="https://synthetichealth.github.io/about.html" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">SyntheticMass · Fictional residents of Massachusetts</a></li><li><a href="https://it.umd.edu/security-privacy-audit-risk-and-compliance-services-sparcs/topic-week/comments-data-types-and-ai" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">University of Maryland · Personal information and placeholders in AI prompts</a></li><li><a href="https://synthetichealth.github.io/downloads.html" target="_blank" rel="noopener noreferrer" style="color:#7ff5de">Synthea · One million synthetic records per archive</a></li></ul>
+<p lang="en" hidden data-fae="7f6e95c71d"></p>
+<p lang="fa" dir="rtl" style="text-align:right;font-size:0.95rem">سینتیا پروژه‌ای واقعی برای شبیه‌سازی است. سارا، درمانگاه و همه‌ی پیام‌ها فرضی‌اند. این تمرین فقط به نوشتن پیش‌نویس می‌پردازد.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en" hidden data-fae="0f9b34815e"></span></h2>
+<p lang="en" hidden data-fae="14d6dfc661"></p>
+<p lang="fa" dir="rtl" style="text-align:right">یادگیری را در همین مسیر ادامه دهید.</p>
+<div class="cta-row">
+<a class="button" href="learn.html"><span lang="en" hidden data-fae="d3a2d896a8"></span><span lang="fa">بازگشت به آموزش</span></a>
+<a class="button" href="lesson56.html"><span lang="en" hidden data-fae="f14116088c"></span><span lang="fa">درس قبلی</span></a>
+<a class="button" href="lesson58.html"><span lang="en" hidden data-fae="54e8a2bb8e"></span><span lang="fa">درس بعدی</span></a>
+</div>
+</div>
+</div>
+</section>
+<!--fae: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--></main>
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en" hidden data-fae="84c06f32ae"></span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en" hidden data-fae="27924e0968"></span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en" hidden data-fae="4bab06c21e"></span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en" hidden data-fae="328557dabc"></span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en" hidden data-fae="d08b3a05af"></span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en" hidden data-fae="acad6abe18"></span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en" hidden data-fae="c70fba5bda"></span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en" hidden data-fae="69f9f38141"></span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en" hidden data-fae="d95be64000"></span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en" hidden data-fae="dd4028bd50"></span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en" hidden data-fae="019d95cb55"></span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en" hidden data-fae="3670e76e46"></span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en" hidden data-fae="6484c40ec4"></span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en" hidden data-fae="e41ec492c3"></span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en" hidden data-fae="3958167716"></span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en" hidden data-fae="2cbd39bc74"></span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en" hidden data-fae="a4c04ba892"></span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en" hidden data-fae="d24e66be82"></span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en" hidden data-fae="3b07c87b7e"></span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en" hidden data-fae="46fb2d3f93"></span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><span class="i-en" lang="en" hidden data-fae="d618b6c906"></span></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en" hidden data-fae="f393bb1755"></span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en" hidden data-fae="91fb9cd774"></span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en" hidden data-fae="2a6bf06348"></span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en" hidden data-fae="014a2c3c1e"></span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en" hidden data-fae="9c57773854"></span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en" hidden data-fae="6d5959d227"></span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en" hidden data-fae="e420393532"></span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en" hidden data-fae="c24c315023"></span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en" hidden data-fae="57b265013d"></span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en" hidden data-fae="f64007aad7"></span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en" hidden data-fae="39f99ff6ea"></span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const englishContent = document.getElementById("en-content");
+const persianContent = document.getElementById("fa-content");
+const buttons = document.querySelectorAll(".lang-button");
+
+buttons.forEach(button => button.classList.remove("active"));
+
+if (language === "en") {
+if (englishContent) englishContent.style.display = "block";
+if (persianContent) persianContent.style.display = "none";
+buttons[0]?.classList.add("active");
+} else {
+if (englishContent) englishContent.style.display = "none";
+if (persianContent) persianContent.style.display = "block";
+buttons[1]?.classList.add("active");
+}
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<!--fae:eNqNl9tu3DYQhl+F2ItcxTElkaJUpAZip22CdtOgNdCbAMWQHK5Ya6kFRa3rFn33ztquQ8VFQMCAJVLzgZz557B/b3gloDaNqXDzDdu8ng8QmBlhnr/9tPFnGD5t2AhhR2+n54vvrE9T9DCywzR6c/f6/GRxsXnJiNTbXhotZRHpJ4QYMvOqJWuhpKqKzN9CAvaCpWka54xSq74WyPu2KzsEJJxTbg+tdrxtRJn9Gz0tib0ln+whv0xttG16bZQowlwusw845xdp6k5KZUGbIsIVxJV1qziqFkVb5gavI8Q8mE0vu6pVqioDbCHeYGIGRgwW4grk+t65FqEI9D7MCXYR9jlCc2U6pVWZRD9CTN74AyQ/5TERrdO1bVzfFGGutx9IXTe4QmjQvDV1abKYKUz7O5Lpg3/yCEml61byqrFlKJ8AcnM6SG8sirosW54ptBWdMIKjKVPo+0j7H+Dod0D5n3Movq7pKlGWtm9imskfZhnTEjHnWNnL3ta1KtP7ACHgKvUVVY+2aayT5ambm+umckJ2vEyo2ykim9GcRLY6hXbKCVU5XSbWSGnPIh493uYUU0nkThWG976WMgiWfVFUKca8dU0NZYLdovW5ynq6BqlMFZaxj8OUJmYiUVZa741USjWdLMNcTSGByWNDGiOx1lIUhnYc/y80QIRKCaXLjvHD4i2u7Q2nCtD1deE19vTFHdMQbnKKAduCxqqsw/xqPAaDlDPXaIYwjdMur9OmFqapJK/LitolFejcWpw0pp1rymXmwy4nKO40SG2hsNHsBioAP4cVQnQOdaUf3ApP9nsMy1nyI7LnJDZEdPR8O/iEBzhgPDvKVwfraCtB3GGizd81WdzQSsSRXsM0HTBgZIFy12GMGOlI6zPv05mnqn2/ftyxU1peTn/SBmec1YL+CAc0AJ0N3loMtJPigqfvqeEMzNLCVrFmUKNg4liJd+ovtq0Ea45iEPTEWVUP8v5/O0iCOT8+HC4Qhc0pUs+hd7PQ+UK6ooDHp/WzW2/TQLvVq+7z4kizg4EDLcdpCXa98cfkw+ed8wty/HF38ej+Z3cf6SK/Pbn0v6/O4T5Qlne6AS7BFZZ6cyKZU6F/yfTiR0vaISEP02ncyVVkaWZrW41dYbnz5j4ndqcMzTFt1enW9Lx9VNJXRPIVfO6Ax5v3EowTRvOynH1ee4igsRWclxHeIYykphdsT7XUUBhzlBW87rSVZagfw3Q7ot3lCBQVNf6e5v7CJkUOn1f2NW/6RjZl8brGEb+Y6RyZa12pwh8L13FZjenu5EoFYMumhV8W7W/yxuZMZzrRyL5svP2e2hEzA5qnQv7Pv6DRGZY=--></body>
+</html>
