@@ -23,6 +23,8 @@ os.environ["no_proxy"] = "127.0.0.1"
 BASE = f"http://127.0.0.1:{srv.server_port}/"
 time.sleep = lambda s: None
 
+import pages_trim  # noqa: E402  (its corpus() says whether any published text names a picture)
+pages_trim.ROOT = root
 m.ROOT, m.CONFIG, m.STATE = root, root / "data/media-site.json", root / "scripts/media-state.json"
 PICS = ["social/a/card.webp", "social/a/post.webp", "photos/b/photo-800.webp"]
 for i, r in enumerate(PICS):
@@ -93,6 +95,23 @@ age(14); assert m.left_out() == set(PICS)
 (root / "y.html").write_text('<img src="photos/b/photo-800.webp">')
 age(20); assert m.left_out() == set(PICS[:2]) and m.state()[PICS[2]][2] == day(0), "named again: the days start again"
 (root / "y.html").unlink(); assert PICS[2] not in m.left_out()
+
+# a picture no page ever named gets no 14 days; one that a page named while it waited does, also when the page dropped it
+extra = ["photos/c/never.webp", "photos/c/once.webp", "photos/c/list.webp", "photos/c/post.webp"]
+for x in extra: (root / x).parent.mkdir(parents=True, exist_ok=True); (root / x).write_bytes(x.encode() * 9)
+(root / "y.html").write_text('<img src="photos/c/once.webp">'); (root / "data/more.json").write_text('["photos/c/list.webp"]'); (root / "telegram/x.md").write_text("image: photos/c/post.webp\n\nx")
+sh("add", "-A"); sh("commit", "-qm", "c", when="2026-01-01T00:00:00Z"); m.plan(); m.left_out()
+assert m.state()[extra[1]][1:] == [m.NAMED, ""] and m.state()[extra[0]][1:] == ["", ""]
+(root / "y.html").unlink(); put(*PICS, *extra); m.move()
+assert [m.state()[x][2] for x in extra] == [day(14), day(0), day(0), day(0)] and extra[0] in m.left_out() and not set(extra[1:]) & m.left_out()
+(root / "y.html").write_text('<img src="photos/c/never.webp">'); assert extra[0] not in m.left_out() and m.state()[extra[0]][2] == day(0)
+(root / "y.html").unlink(); (root / "data/more.json").unlink(); (root / "telegram/x.md").unlink()
+for x in extra: (root / x).unlink(); (web / x).unlink()
+sh("add", "-A"); sh("commit", "-qm", "d", when="2026-01-01T00:00:00Z"); put(*PICS); m.save({k: v for k, v in m.state().items() if k in PICS})
+
+# posts.html shows card.webp for the post.webp the feed names: the old address of the card is still asked for
+(root / "telegram/feed.json").write_text('[{"thumb":"social/n/post.webp"}]'); assert "social/n/card.webp" in m.names()
+(root / "telegram/feed.json").write_text('[{"thumb":"social/a/post.webp"}]')
 
 # a changed file is served from here until the media site has it
 age(20); (root / PICS[0]).write_bytes(b"new cover"); m.good.cache_clear(); m.list_map.cache_clear()
