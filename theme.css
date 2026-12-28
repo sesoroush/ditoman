@@ -1477,6 +1477,13 @@ body:not(#_):not(#_) .fp > .hub-hero:has(+ #encyclopedia) :is(h1, p, h1 *, p *) 
 @media (max-width: 700px) { body footer.fo { background-size: auto 24px !important; padding-top: 24px !important; } }
 /* carpet:end */
 
+/* Report pages that do not load site.css and keep the V4.0 header (the eight other languages): on wide screens the search, menu and
+   language buttons sat on the wrong side of the logo. Same places as on the other pages (28 Dec 2026). */
+@media (min-width: 961px) {
+  body[data-sk="a"]:not([data-nav]):not(#_) header:not(.hd2) .container.nav > .nav-right { grid-area: tools; justify-self: end; gap: 10px; }
+  body[data-sk="a"]:not([data-nav]):not(#_) header:not(.hd2) .container.nav > .nav-right > .lang-wrap { order: 0; margin: 0 !important; }
+}
+
 /* skin:start (written by scripts/build_chrome.py, do not edit here) */
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("fonts/marcellus/Marcellus-Regular.woff") format("woff"); }
 @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins/Poppins-Regular.woff") format("woff"); }
@@ -2277,10 +2284,3 @@ body[data-nav="2"] .fo2 .fo-eds a:hover, body[data-nav="2"] .fo2 .fo-eds a:focus
 body[data-nav="2"] .fo2 .fo-eds-h { margin-inline-end: 4px; }
 @media (max-width: 900px) { body[data-nav="2"] .fo2 .fo-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } body[data-nav="2"] .fo2 .fo-base2 { flex-direction: column; align-items: flex-start; } }
 /* nav-v2:end */
-
-/* Report pages that do not load site.css and keep the V4.0 header (the eight other languages): on wide screens the search, menu and
-   language buttons sat on the wrong side of the logo. Same places as on the other pages (28 Dec 2026). */
-@media (min-width: 961px) {
-  body[data-sk="a"]:not([data-nav]):not(#_) header:not(.hd2) .container.nav > .nav-right { grid-area: tools; justify-self: end; gap: 10px; }
-  body[data-sk="a"]:not([data-nav]):not(#_) header:not(.hd2) .container.nav > .nav-right > .lang-wrap { order: 0; margin: 0 !important; }
-}
