@@ -60,6 +60,10 @@ image: social/ai-homework-up-exams-down-startup-lesson/tg.jpg
 شما هوش مصنوعی را کجا نشانده‌اید؛ به‌جای فکر یا کنار فکر؟
 
 
+[🔎 گزارش کامل: جدول عددها، قاعده چهارقدمی و سه ایده استارتاپی](https://ditoman.com/ai-homework-up-exams-down-startup-lesson.html)
+
+[📄 نسخه PDF، برای ذخیره](https://ditoman.com/pdf/ai-homework-up-exams-down-startup-lesson.pdf)
+
 [🔬 پژوهش دانش‌آموزان چین](https://cepr.org/voxeu/columns/generative-ai-learning-penalty-secondary-school)
 
 [🔬 آزمایش دبیرستان ترکیه](https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education)
