@@ -503,7 +503,7 @@ def lead_items(pool):
     return [main] + [x for x in ok if x is not main][:3]
 
 
-def lead(items):
+def lead(items, utility):
     """Lead story and editors' picks, in the manner of Reuters / FT: one horizontal photo, the headline once,
     two or three lines of standfirst, the whole card clickable; picks as plain rows of equal height."""
     main, picks = items[0], items[1:4]
@@ -523,9 +523,12 @@ def lead(items):
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
       </div>
+      <div class="home-briefs">
       <div class="ld-picks">
         <span class="ld-h">{t("انتخاب تحریریه", "Editors' picks")}</span>
         {rows}
+      </div>
+      {utility}
       </div>
     </section>"""
 
@@ -2188,7 +2191,7 @@ def market_tools():
     """Part 3: the stock exchange and the market calendar, in the same box as the practical guides."""
     return f"""
     <section class="fp-sec fp-guides dm-sec" id="market-tools">
-      {head("ابزارها و تقویم بازار", "Tools and calendar", "tools.html")}
+      {head("بورس و تقویم بازار", "Bourse and calendar", "tools.html")}
       <div class="gb-in">
         <a class="gb-main" href="prices.html#profit"><b>{t("ترازوی دیتومان", "Ditoman Scale")}</b>
           <span>{t("سود معامله را با تغییر ارزش پول مقایسه کنید.", "Compare a trade’s gain with the change in the value of money.")}</span></a>
@@ -2320,16 +2323,16 @@ HOME_ACCESS = (
      ("ساختمان بورس تهران", "Tehran Stock Exchange"), "GTVM92",
      "https://commons.wikimedia.org/wiki/File:Tehran_Stock_Exchange_new_building_8261.jpg",
      "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    ("learning", "learn.html", "iranmall", 700, 325,
-     ("یادگیری", "Learning"), ("درس، کتاب و راهنما", "Lessons, books and guides"), ("شروع کنید", "Start learning"),
-     ("کتابخانهٔ ایران‌مال", "Iran Mall library"), "Akbar Nemati",
-     "https://www.pexels.com/photo/interior-of-iran-mall-book-cafe-9212537/",
-     "Pexels", "https://www.pexels.com/license/"),
     ("ditoman-scale", "prices.html#profit", "calculator", 434, 520,
      ("ترازوی دیتومان", "Ditoman Scale"), ("محاسبهٔ سود واقعی", "Real trading gains"), ("حساب کنید", "Calculate"),
      ("ماشین‌حساب", "Calculator"), "striegel",
      "https://commons.wikimedia.org/wiki/File:Macro_of_keyboard_on_HP_50g_calculator_(21203862700).jpg",
      "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"),
+    ("learning", "learn.html", "iranmall", 700, 325,
+     ("یادگیری", "Learning"), ("درس، کتاب و راهنما", "Books and lessons"), ("شروع کنید", "Start learning"),
+     ("کتابخانهٔ ایران‌مال", "Iran Mall library"), "Akbar Nemati",
+     "https://www.pexels.com/photo/interior-of-iran-mall-book-cafe-9212537/",
+     "Pexels", "https://www.pexels.com/license/"),
 )
 
 
@@ -2355,6 +2358,18 @@ def home_photo_notes():
             f'<ul>{rows}</ul></details>')
 
 
+def home_feeds(items):
+    """Keep the news feeds in the document, with a compact native disclosure for each."""
+    feeds = []
+    for n, label, content in (
+        (2, t("تازه‌ها", "Latest"), latest(items)),
+        (3, t("اقتصاد و بازار", "Economy and markets"), desk_band("markets", items, 6, numbers=True)),
+    ):
+        if content:
+            feeds.append(f'<details name="home-feeds" data-fs="{n}"><summary>{label}</summary>{content}</details>')
+    return f'<div class="home-feeds">{"".join(feeds)}</div>' if feeds else ""
+
+
 def _front(items):
     # automatic home page (17 Dec 2026): every published article by its publish time, newest first, with no
     # hand-made card; the lead is the newest, the picks the next three (scripts/home_feed.py)
@@ -2373,16 +2388,17 @@ def _front(items):
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
     auto = auto_band(items)
-    body = (home_access() + part(1, lead(lead_pool) if lead_pool else "")
-            + part(2, latest(rest))
-            + part(3, desk_band("markets", rest, 6, numbers=True)) + f'<div class="fp-pair">{living()}{market_tools()}</div>'
+    utility = f'<div class="home-utility">{living()}{market_tools()}</div>'
+    body = (home_access() + (part(1, lead(lead_pool, utility)) if lead_pool else utility)
+            + home_feeds(rest)
             + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
             + part(5, banner()) + quick()
+            + '<div class="home-desks">'
             + part(6, desk_band("lights", rest, 5, layout="feature"))
             + part(7, desk_band("technology", rest, 6, layout="grid3"))
             + (video_band(feed) if not LIVE else "")
             + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
-            + part(9, learn_library(items)) + tmn_band()
+            + '</div>' + part(9, learn_library(items)) + tmn_band()
             + home_photo_notes() + HOME_JS)
     page = shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
