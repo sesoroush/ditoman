@@ -119,7 +119,7 @@ def main():
             if mode == "commons":
                 import json
                 api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-                       "&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1600&gsrsearch="
+                       "&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1600&gsrsearch="
                        + urllib.parse.quote(url + " filetype:bitmap"))
                 res = json.loads(get(api)[0])
                 for i, pg in enumerate((res.get("query") or {}).get("pages", {}).values()):
