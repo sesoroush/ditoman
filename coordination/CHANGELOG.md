@@ -1627,3 +1627,7 @@
 - عکس: پارک ملی یلوستون، مالکیت عمومی (ویکی‌انبار). PDF، کارت صفحه اول و پست تلگرام.
 - Data fix for the Lutnick desk session: `data/photos.json` kind "photo" → "archive" for howard-lutnick-cantor-fitzgerald-profile ("photo" is not a known kind and made build_front.py fail for every report).
 - Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · News & analysis · three AI labs bar code-breaking; Google joins (news desk)
+- گزارش دوزبانه `ai-labs-bar-code-breaking-google-gemini-cryptography` از میز خبر (ورودی: تیتر «بیت‌کوین پس از هشدار رمزنگاری» در خلاصه خبر بلومبرگ و اسکرین‌شات پست یاهو فایننس؛ دو کارت هم‌موضوع ادغام شد): محافظ‌های گوگل دیپ‌مایند روی Gemini Carbon و Neon از ۲۷ دسامبر ۲۰۲۶، ممنوعیت Anthropic (۸ دسامبر) و OpenAI (۱۷ دسامبر)، آنچه بسته و آنچه آزاد ماند، بیانیه ۲ دسامبر و هشت شرکت، افت بیت‌کوین با نام منبع هر عدد، جدول زمان کوچ به رمزنگاری پساکوانتومی، نظر مخالفان و درس‌ها. نوشته خود دیپ‌مایند و بیانیه‌های رسمی باز نشد؛ همه عددها از رسانه‌هایی است که متنشان خوانده شد (در یادداشت صفحه آمده است). برای ایران و همسایگان عددی در منابع نبود. هفت منبع، سه محاسبه دیتومان. تکرار گزارش‌های ۳ تا ۲۳ دسامبر درباره کوانتوم و بیت‌کوین نیست و به آن‌ها لینک دارد. عکس مرتبط (پله سوم) از ویکی‌انبار: `Bitcoin mining farm.jpg`، Marko Ahtisaari، CC BY 2.0، برش‌خورده، با برچسب «عکس مرتبط» (اصل در `assets/brand-src/photos/desk-crypt-mining.jpg`). مربع شبکه‌ها با نشان D، PDF و کارت فهرست؛ پست تلگرام جدا و پس از زنده شدن صفحه.
+- Content only. No changes to templates, scripts or workflows.

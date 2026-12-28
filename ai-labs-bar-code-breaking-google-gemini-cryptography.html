@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟</title>
+<meta name="description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta property="og:description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<meta property="og:url" content="https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="450" />
+<meta property="og:image:alt" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟" />
+<meta name="twitter:description" content="گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html#article",
+   "mainEntityOfPage": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html",
+   "headline": "گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟",
+   "description": "گوگل دیپ‌مایند پس از Anthropic و OpenAI، مدل‌های Gemini را از کمک به شکستن رمزنگاری بازداشت. چه بسته شد، چه آزاد ماند، بیت‌کوین چرا لرزید و درس آن چیست.",
+   "image": "https://ditoman.com/editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "datePublished": "2026-12-28T18:36:58Z",
+   "dateModified": "2026-12-28T18:36:58Z",
+   "keywords": "هوش مصنوعی, امنیت سایبری, بیت‌کوین, فناوری, رمزارز",
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟",
+     "item": "https://ditoman.com/ai-labs-bar-code-breaking-google-gemini-cryptography.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a">
+<header>
+<div class="container nav">
+<a class="brand" href="index.html" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+<nav class="nav-links">
+        <a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a>
+        <a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a>
+        <a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a>
+        <a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a>
+        <a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a>
+        <a href="iran.html" class="active"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a>
+        <a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a>
+        <a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a>
+        <a href="navigator.html"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></a>
+</nav>
+      <div class="nav-right"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+</div>
+  <div class="menu-panel mp" id="menuPanel" hidden>
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌ها</span><span class="i-en" lang="en">Sections</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></span></a><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></span></a><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنماها</span><span class="i-en" lang="en">Guides</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بخش‌های دیگر</span><span class="i-en" lang="en">More sections</span></p><div class="menu-grid"><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">داده و ابزار</span><span class="i-en" lang="en">Data & tools</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات</span><span class="i-en" lang="en">Press review</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر، توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header>
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" srcset="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-400.webp 400w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp 800w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="سالنی تاریک و بزرگ با دیواری بلند از دستگاه‌های استخراج بیت‌کوین که صدها چراغ سبز کوچک روی آن‌ها روشن است" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp" srcset="editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-400.webp 400w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-800.webp 800w, editorial/ai-labs-bar-code-breaking-google-gemini-cryptography/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A large dark hall with a tall wall of bitcoin mining machines lit by hundreds of small green lights" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">عکس مرتبط؛ خودِ این خبر نیست: یک مزرعه استخراج بیت‌کوین، شبکه‌ای که امنیتش به رمزنگاری بسته است. عکس: Marko Ahtisaari، ویکی‌انبار، مجوز CC BY 2.0. برش‌خورده و تغییر اندازه داده‌شده.</span><span lang="en">Related photo, not the news itself: a bitcoin mining farm, a network whose security rests on cryptography. Photo: Marko Ahtisaari, Wikimedia Commons, CC BY 2.0. Cropped and resized.</span></p></div>
+<div class="lesson-badge"><span lang="en">News and analysis · Science and technology</span><span lang="fa">خبر و تحلیل · علم و فناوری</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">گوگل هم هوش مصنوعی را از شکستن رمزنگاری بازداشت؛ چرا مهم است؟</h1>
+<div data-h1 lang="en">Google bars Gemini from code-breaking: what three AI labs agreed</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">سه آزمایشگاه در ۱۹ روز یک درِ پژوهش را بستند؛ قفلی که زمان می‌خرد، در حالی که جهان رمزنگاری‌اش را عوض می‌کند</p>
+<p class="subtitle" lang="en">Three labs closed one door of research in 19 days: a lock that buys time while the world replaces its cryptography</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز علم و فناوری · ویرایش: <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span><span class="i-en" lang="en">Science &amp; Technology desk · Edited by <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۳ آزمایشگاه</b><b lang="en">3 labs</b><span lang="fa">این کار را در ۱۹ روز ممنوع کردند</span><span lang="en">Banned the work within 19 days</span></div>
+<div class="stat"><b lang="fa">کمتر از ۰٫۰۰۶ درصد</b><b lang="en">Under 0.006%</b><span lang="fa">نشست‌های Claude Opus که اثر می‌پذیرد (برآورد Anthropic)</span><span lang="en">Claude Opus sessions affected (Anthropic's estimate)</span></div>
+<div class="stat"><b lang="fa">حدود ۳۲ درصد</b><b lang="en">About 32%</b><span lang="fa">افت بیت‌کوین از ۲ تا ۵ دسامبر (محاسبه دیتومان)</span><span lang="en">Bitcoin's fall, 2 to 5 December (Ditoman's arithmetic)</span></div>
+<div class="stat"><b lang="fa">۲۰۳۵</b><b lang="en">2035</b><span lang="fa">سال منع الگوریتم‌های قدیمی در برنامه NIST</span><span lang="en">Year older algorithms are disallowed in NIST's plan</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<blockquote>در کمتر از یک ماه، سه آزمایشگاه بزرگ هوش مصنوعی یک کار را برای مدل‌هایشان ممنوع کردند: کشف راه تازه برای شکستن رمزنگاری.</blockquote>
+<p>آخرین آن‌ها گوگل است. به نوشته دیجیتال ترندز و یاهو فایننس، گوگل دیپ‌مایند روز یکشنبه ۲۷ دسامبر ۲۰۲۶ (۶ دی ۱۴۰۵) اعلام کرد فعال کردن محافظ‌های تازه را روی دو مدل خود، Gemini Carbon و Neon، آغاز کرده است. پیش‌تر Anthropic در ۸ دسامبر و OpenAI در ۱۷ دسامبر همین کار را کرده بودند.</p>
+<p>در این گزارش با هم می‌بینیم دقیقاً چه چیزی بسته شد و چه چیزی آزاد ماند، ماجرا از کجا شروع شد، بیت‌کوین چرا لرزید، متخصصان رمزنگاری چه می‌گویند و برای کسی که سامانه یا کیف پول دارد چه کاری معنا دارد.</p>
+<p>یادآوری: خود نوشته دیپ‌مایند و بیانیه‌های رسمی برای ما باز نشد. آنچه می‌خوانید از چند رسانه است که متن آن‌ها را خوانده‌ایم و نامشان کنار هر عدد آمده است.</p>
+<h2 data-sh>در یک نگاه</h2>
+<ul><li>چه شد: گوگل دیپ‌مایند از ۲۷ دسامبر ۲۰۲۶ محافظ‌هایی را روی Gemini Carbon و Neon فعال می‌کند که جلوی کمک به شکستن رمزنگاری رایج را می‌گیرد.</li></ul>
+<ul><li>سه کار بسته شد: شکستن روش‌های رمزنگاری پرکاربرد، ضعیف کردن ریاضیاتی که این روش‌ها بر آن تکیه دارند، و پیشرفت در بخشی از نظریه پیچیدگی که به رمزنگاری می‌رسد.</li></ul>
+<ul><li>چه چیزی آزاد ماند: آموزش رمزنگاری، بازبینی امنیتی، بررسی اثبات ریاضی و کمک به بردن کد به رمزنگاری پساکوانتومی.</li></ul>
+<ul><li>پیش‌زمینه: ۲ دسامبر ۲۰۲۶ نهادهای امنیتی آمریکا خواستند مهاجرت به رمزنگاری تازه تندتر شود و هشت شرکت بزرگ از آن پشتیبانی کردند. بیت‌کوین در سه روز از حدود ۶۰ هزار دلار تا نزدیک ۴۱ هزار دلار پایین آمد.</li></ul>
+<ul><li>آنچه ثابت نشده: هیچ منبعی نگفته رمزنگاری بیت‌کوین یا روش مشخصی شکسته شده است.</li></ul>
+<ul><li>نگاه دیتومان: قفلِ روی مدل زمان می‌خرد، ولی راه‌حل نیست. راه‌حل، عوض کردن خودِ رمزنگاری است و این کار از فهرست‌برداری شروع می‌شود.</li></ul>
+<h2 data-sh id="s1"><span class="check-number">۱.</span> چرا این موضوع مهم است؟</h2>
+<p>رمزنگاری همان چیزی است که پیام‌ها، کارت‌های بانکی، خرید اینترنتی و کیف پول‌های رمزارزی ما را امن نگه می‌دارد. پایه‌اش چند مسئله ریاضی است که حل کردنشان برای رایانه بسیار سخت است.</p>
+<p>تا امروز نگرانی اصلی رایانه کوانتومی بود. حالا پرسش تازه‌ای آمده است: اگر هوش مصنوعی در ریاضیات آن‌قدر خوب شود که راه میان‌بری برای همان مسئله‌ها پیدا کند چه؟</p>
+<p>سه شرکتی که پیشرفته‌ترین مدل‌ها را می‌سازند، به این پرسش با بستن درِ همین نوع پژوهش پاسخ داده‌اند. این تصمیم روی پژوهشگران، بانک‌ها، صرافی‌ها و هر کسی که داده‌ای برای نگه داشتن دارد اثر می‌گذارد.</p>
+<h2 data-sh id="s2"><span class="check-number">۲.</span> ماجرا از کجا شروع شد؟</h2>
+<p>۲ دسامبر ۲۰۲۶ (۱۱ آذر ۱۴۰۵)، آژانس امنیت ملی آمریکا راهنمایی برای شتاب دادن به مهاجرت به رمزنگاری پساکوانتومی منتشر کرد. به نوشته فورچون، هم‌زمان بیانیه مشترکی حدود ۵۰۰ کلمه‌ای درباره «پیشرفت‌های تازه در توان رمزنگاری و امنیت سایبری» آمد و به مدل‌های هوش مصنوعی اشاره داشت که مسئله‌های ریاضیِ پیش‌تر حل‌نشدنی را حل می‌کنند.</p>
+<p>هشت شرکت از آن پشتیبانی کردند: آمازون، Anthropic، اپل، کلادفلر، گوگل، مایکروسافت، OpenAI و اوراکل. آن‌ها خواستند سازمان‌ها «هر چه زودتر» به الگوریتم‌های پساکوانتومی مؤسسه ملی استاندارد و فناوری آمریکا (NIST) کوچ کنند.</p>
+<p>۵ دسامبر، OpenAI و Anthropic بیانیه مشترک دادند. به نوشته یاهو فایننس، آن‌ها هنگام آزمودن مدل‌های منتشرنشده، ضعف‌هایی در «بخشی از رمزنگاری اینترنت» یافته بودند. نام هیچ الگوریتمی برده نشد. به نقل از مرکز دانش شرکت BIT، در همان بیانیه آمده است: «ضعف‌ها در ریاضیاتِ زیربنا است و همیشه وجود داشته است.» دو شرکت گفتند این یافته‌ها به استانداردهای NIST آسیب نمی‌زند و تهدید فوری برای مردم نیست.</p>
+<h2 data-sh id="s3"><span class="check-number">۳.</span> سه تصمیم در بیست روز</h2>
+<p>Anthropic در ۸ دسامبر (۱۷ آذر) این کار را ممنوع کرد، حتی برای پژوهشگران تأییدشده. به نوشته یاهو فایننس، این شرکت برآورد کرده بود کمتر از ۰٫۰۰۶ درصد نشست‌های مدل Claude Opus اثر بپذیرد.</p>
+<p>ممنوعیت OpenAI از ۱۷ دسامبر (۲۶ آذر) اجرا شد.</p>
+<p>گوگل دیپ‌مایند ۲۷ دسامبر (۶ دی) اعلام کرد فعال کردن محافظ‌ها را روی Carbon و Neon آغاز کرده است. به نوشته یاهو فایننس، گوگل گفته این کار پس از «گفت‌وگوهای گسترده با مدافعان و تعامل با دولت آمریکا» انجام شده و انتظار دارد فقط «شمار محدودی از درخواست‌های بسیار مشخص» اثر بپذیرد.</p>
+<h2 data-sh id="s4"><span class="check-number">۴.</span> چه چیزی بسته شد و چه چیزی آزاد ماند؟</h2>
+<p>به نوشته دیجیتال ترندز، محافظ‌های گوگل سه کار را می‌بندد:</p>
+<ul><li>شکستن روش‌های رمزنگاری پرکاربرد.</li></ul>
+<ul><li>ضعیف کردن ریاضیاتی که این روش‌ها بر آن تکیه دارند.</li></ul>
+<ul><li>کم کردن فاصله میان رده‌های پیچیدگی محاسباتی، آن‌جا که به رمزنگاری اثر می‌گذارد.</li></ul>
+<p>و این‌ها همچنان مجاز است (دیجیتال ترندز و ریزالت‌سنس):</p>
+<ul><li>بردن کد به الگوریتم‌های پساکوانتومی و کار با کتابخانه‌های رمزنگاری.</li></ul>
+<ul><li>بازبینی امنیتی و کارهای دفاعی.</li></ul>
+<ul><li>آموزش در سطح کتاب درسی.</li></ul>
+<ul><li>ساختن و بررسی اثبات ریاضی.</li></ul>
+<p>گوگل خودش پذیرفته است که این صافی گاهی درخواست درست را هم رد می‌کند. به نقل از ریزالت‌سنس، دیپ‌مایند نوشته این محافظ‌ها «گاهی به رد شدنِ غیرضروری می‌انجامد».</p>
+<p>یک نکته باز مانده است: گوگل نگفته با کاربری که این قاعده را بشکند چه می‌کند. سیاست تازه «کاربردهای ممنوع» این شرکت از ۵ ژانویه ۲۰۲۷ (۱۵ دی ۱۴۰۵) اجرا می‌شود و به نوشته یاهو فایننس، پیش‌نمایشی که ۲۷ دسامبر دیده شد نامی از رمزنگاری نبرده بود.</p>
+<h2 data-sh id="s5"><span class="check-number">۵.</span> بیت‌کوین چرا لرزید؟</h2>
+<p>بیت‌کوین برای امضای تراکنش‌ها از رمزنگاری خم بیضوی استفاده می‌کند. برای همین هر خبری درباره ضعف رمزنگاری، بازار آن را تکان می‌دهد.</p>
+<p>عددها، با نام منبع:</p>
+<ul><li>فورچون (۳ دسامبر): بیت‌کوین از نزدیک ۶۰ هزار دلار به کمی زیر ۵۱ هزار دلار رسید، افتی نزدیک ۱۵ درصد.</li></ul>
+<ul><li>مرکز دانش BIT: کف قیمت در ۵ دسامبر حدود ۴۰٬۹۰۰ دلار بود و ۶ دسامبر قیمت به حدود ۴۶٬۵۰۰ دلار برگشت. به حساب دیتومان، فاصله ۶۰ هزار تا ۴۰٬۹۰۰ دلار حدود ۳۲ درصد است.</li></ul>
+<ul><li>همان منبع، به نقل از کوین‌گلس: حدود ۱٫۸ میلیارد دلار موقعیت اهرمی در ۲۴ ساعت بسته شد.</li></ul>
+<ul><li>۲۸ دسامبر: قیمتی که کنار صفحه‌های یاهو فایننس و کوین‌کدکس دیده شد حدود ۴۸٬۵۰۰ دلار بود، با افت روزانه ۲ تا ۳ درصد.</li></ul>
+<p>این‌ها گزارش گذشته است، نه پیش‌بینی آینده قیمت.</p>
+<p>و اما اصل مطلب: فورچون می‌نویسد هیچ نشانه‌ای از شکسته شدن رمزنگاری بیت‌کوین در دست نیست. یک رمزنگار ارشد کوین‌بیس، که نامش نیامده، به این رسانه گفته دارایی‌های بلاکچینی «امروز در خطر نیستند». جفری کندریک از بانک استاندارد چارترد هم، به نقل از نیوپورتال، خطر را «تهدیدی برای کیف پول‌های قدیمی، نه خودِ بلاکچین» دانسته است.</p>
+<p>توسعه‌دهندگان هم دست به کار شده‌اند. به نوشته BIT، نُه نفر از مشارکت‌کنندگان هسته بیت‌کوین در ۳ دسامبر امضای پساکوانتومی را اولویت نخست کردند و هدفشان آماده کردن پیش‌نویس پیشنهادها تا پایان ژانویه ۲۰۲۷ است.</p>
+<h2 data-sh id="s6"><span class="check-number">۶.</span> عددهای کلیدی</h2>
+<div class="tw"><table><thead><tr><th>عدد</th><th>مقدار</th><th>تاریخ</th><th>منبع</th></tr></thead><tbody><tr><td>آزمایشگاه‌هایی که این کار را ممنوع کردند</td><td>۳ (Anthropic، OpenAI، گوگل دیپ‌مایند)</td><td>۸ تا ۲۷ دسامبر ۲۰۲۶</td><td>یاهو فایننس، دیجیتال ترندز</td></tr><tr><td>فاصله نخستین تا سومین ممنوعیت</td><td>۱۹ روز</td><td>۸ تا ۲۷ دسامبر ۲۰۲۶</td><td>محاسبه دیتومان</td></tr><tr><td>شرکت‌های پشتیبان بیانیه ۲ دسامبر</td><td>۸ شرکت</td><td>۲ دسامبر ۲۰۲۶</td><td>فورچون</td></tr><tr><td>سهم نشست‌های Claude Opus که اثر می‌پذیرد</td><td>کمتر از ۰٫۰۰۶ درصد</td><td>۸ دسامبر ۲۰۲۶</td><td>برآورد Anthropic، به نقل از یاهو فایننس</td></tr><tr><td>همان عدد به زبان ساده</td><td>کمتر از ۶ نشست در هر ۱۰۰ هزار نشست</td><td></td><td>محاسبه دیتومان</td></tr><tr><td>پرسش‌های رمزشکنی که Carbon پیش از محافظ‌ها پاسخ داد</td><td>۴۴ از ۵۲</td><td>۱۹ دسامبر ۲۰۲۶</td><td>بررسی متیو گرین، به نقل از یاهو فایننس</td></tr><tr><td>بیت‌کوین، پیش از هشدار</td><td>نزدیک ۶۰ هزار دلار</td><td>۲ دسامبر ۲۰۲۶</td><td>فورچون</td></tr><tr><td>بیت‌کوین، کف قیمت</td><td>حدود ۴۰٬۹۰۰ دلار</td><td>۵ دسامبر ۲۰۲۶</td><td>BIT</td></tr><tr><td>موقعیت‌های اهرمی بسته‌شده</td><td>حدود ۱٫۸ میلیارد دلار در ۲۴ ساعت</td><td>۳ دسامبر ۲۰۲۶</td><td>کوین‌گلس، به نقل از BIT</td></tr><tr><td>نخستین استانداردهای پساکوانتومی NIST</td><td>۳ استاندارد</td><td>اوت ۲۰۲۴</td><td>BIT</td></tr><tr><td>اجرای سیاست تازه گوگل</td><td>۵ ژانویه ۲۰۲۷</td><td></td><td>یاهو فایننس</td></tr></tbody></table></div>
+<p>درباره بررسی متیو گرین، رمزنگار دانشگاه جانز هاپکینز، یک توضیح لازم است: به نوشته یاهو فایننس، آن بررسی فقط شمرده که مدل به چند پرسش پاسخ داده است. حمله موفقی نشان نداده و پیش از فعال شدن محافظ‌ها انجام شده بود.</p>
+<h2 data-sh id="s7"><span class="check-number">۷.</span> چه کسی کی کوچ می‌کند؟</h2>
+<p>خبر اصلی شاید همین جدول باشد: همه دارند تاریخ عوض کردن رمزنگاری خود را جلو می‌کشند.</p>
+<div class="tw"><table><thead><tr><th>چه کسی</th><th>هدف</th><th>منبع</th></tr></thead><tbody><tr><td>OpenAI و Anthropic</td><td>نیمه نخست ۲۰۲۷</td><td>دیجیتال ترندز</td></tr><tr><td>کلادفلر</td><td>«کاملاً پساکوانتومی» تا ۲۰۲۷ (پیش‌تر ۲۰۲۹)</td><td>فورچون</td></tr><tr><td>گوگل</td><td>۲۰۲۹</td><td>یاهو فایننس</td></tr><tr><td>توسعه‌دهندگان بیت‌کوین</td><td>پیش‌نویس پیشنهادها تا پایان ژانویه ۲۰۲۷</td><td>BIT</td></tr><tr><td>برنامه NIST</td><td>کنار گذاشتن الگوریتم‌های قدیمی پس از ۲۰۳۰ و منع آن‌ها پس از ۲۰۳۵</td><td>BIT</td></tr></tbody></table></div>
+<p>برای ایران و همسایگانش برنامه زمانی رسمیِ مهاجرت به رمزنگاری پساکوانتومی در منابعی که خواندیم نبود و عددی نمی‌نویسیم.</p>
+<h2 data-sh id="s8"><span class="check-number">۸.</span> مخالفان چه می‌گویند؟</h2>
+<p>همه با این قفل‌ها موافق نیستند.</p>
+<p>به نوشته یاهو فایننس، هیئت‌مدیره انجمن بین‌المللی پژوهش رمزنگاری در ۲۱ دسامبر با ممنوعیت‌های فراگیر مخالفت کرد و نوشت محافظ‌های خودکار «نمی‌توانند به‌طور مطمئن» حمله را از دفاع جدا کنند.</p>
+<p>استدلالشان ساده است: رمزنگاری با حمله کردن محکم می‌شود. پژوهشگری که می‌خواهد ضعف یک روش را پیش از بدخواهان پیدا کند، همان پرسشی را می‌پرسد که یک مهاجم می‌پرسد.</p>
+<p>از آن سو، شرکت‌ها می‌گویند تا وقتی جهان به رمزنگاری تازه کوچ نکرده، بهتر است این توان در دسترس همه نباشد. این دو نگاه هر دو دلیل دارند و ما میان آن‌ها داوری نمی‌کنیم.</p>
+<p>یک نکته آرام‌کننده هم هست: به نوشته BIT، راب جویس، مدیر پیشین امنیت سایبری آژانس امنیت ملی آمریکا، گفته شکستی در RSA دیده نشده و رمزنگاری خم بیضوی همچنان محکم است. مرکز ملی امنیت سایبری بریتانیا هم گفته تهدید فوری و گسترده‌ای در کار نیست.</p>
+<h2 data-sh id="s9"><span class="check-number">۹.</span> درس و فرصت</h2>
+<p>درس اول: خبر را از عدد جدا کنیم. در این یک ماه بازار ترسید، ولی هیچ منبعی شکسته شدن روش مشخصی را تأیید نکرده است. تصمیم با تیتر، گران تمام می‌شود.</p>
+<p>درس دوم: فهرست‌برداری، نخستین گام است. به نوشته BIT، راهنمای ۲ دسامبر شش اقدام دارد و اولی‌اش همین است: بدانیم کجا از چه رمزنگاری استفاده می‌کنیم. این کار برای بانک، صرافی، فروشگاه اینترنتی و حتی یک شرکت کوچک نرم‌افزاری شدنی است.</p>
+<p>درس سوم: کیف پول قدیمی، نقطه حساس‌تر است. آن‌چه تحلیلگران می‌گویند این است که خطر احتمالی بیشتر به نشانی‌هایی برمی‌گردد که کلید عمومی‌شان دیده شده است. استفاده نکردن دوباره از یک نشانی، عادت خوبی است که هزینه‌ای ندارد.</p>
+<p>فرصت: کوچ به رمزنگاری پساکوانتومی سال‌ها کار دارد و کارشناس می‌خواهد: بازبین کد، مهندس امنیت، ریاضی‌دان و مدرس. استانداردهای NIST آزاد و در دسترس‌اند و مدل‌های هوش مصنوعی هنوز در همین کارِ دفاعی کمک می‌کنند. برای دانشجوی ریاضی و مهندس نرم‌افزار ایرانی، این یک مسیر شغلی روشن است.</p>
+<h2 data-sh id="s10"><span class="check-number">۱۰.</span> برای یادگیری بیشتر</h2>
+<p>پایه ماجرا را در گزارش <a href="bitcoin-quantum-computing-threat.html">آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟</a> توضیح داده‌ایم و جزئیات فنیِ طرح دفاعی را در <a href="claude-bitcoin-post-quantum-upgrade-review.html">بازبینی ۱۷فصلی سپر کوانتومی بیت‌کوین</a> آورده‌ایم.</p>
+<p>درباره نسبت هوش مصنوعی و امنیت، گزارش <a href="ai-cyberattacks-bitcoin-decentralization-2026.html">هوش مصنوعی، هک و بیت‌کوین</a> و <a href="ethereum-vitalik-ai-quantum-security.html">اتریوم و آزمون بزرگ امنیت</a> را بخوانید. اگر حساب در صرافی دارید، <a href="iran-crypto-exchanges-security-ranking-2026.html">رتبه‌بندی امنیت صرافی‌های ایران</a> به کار می‌آید.</p>
+<p>برای فهم خودِ فناوری، <a href="book-mastering-bitcoin.html">خلاصه کتاب تسلط بر بیت‌کوین</a> شروع خوبی است. قیمت لحظه‌ای در صفحه <a href="bitcoin-price.html">قیمت بیت‌کوین</a> و درس‌های کوتاه دیتومان در <a href="learn-earn.html">یاد بگیر، توکن بگیر</a> است.</p>
+<p>آخرین به‌روزرسانی: ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶).</p>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>رمزنگاری</dt><dd>روشی ریاضی برای پنهان کردن داده، طوری که فقط دارنده کلید بتواند آن را بخواند.</dd><dt>رمزشکنی</dt><dd>جست‌وجوی راهی برای خواندن داده رمزشده بدون داشتن کلید.</dd><dt>رمزنگاری پساکوانتومی</dt><dd>روش‌های تازه‌ای که برای ایستادگی در برابر رایانه کوانتومی طراحی شده‌اند.</dd><dt>خم بیضوی</dt><dd>خانواده‌ای از روش‌های رمزنگاری که بیت‌کوین برای امضای تراکنش به کار می‌برد.</dd><dt>NIST</dt><dd>مؤسسه ملی استاندارد و فناوری آمریکا که استانداردهای رمزنگاری را منتشر می‌کند.</dd><dt>محافظ مدل</dt><dd>صافی‌ای که جلوی پاسخ دادن مدل هوش مصنوعی به نوع مشخصی از درخواست را می‌گیرد.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="bitcoin-quantum-computing-threat.html">آیا کوانتوم می‌تواند بیت‌کوین را بشکند؟</a></li><li><a href="claude-bitcoin-post-quantum-upgrade-review.html">بازبینی ۱۷فصلی سپر کوانتومی بیت‌کوین</a></li><li><a href="ai-cyberattacks-bitcoin-decentralization-2026.html">هوش مصنوعی، هک و بیت‌کوین: آیا تمرکززدایی پاسخ است؟</a></li><li><a href="ethereum-vitalik-ai-quantum-security.html">اتریوم و آزمون بزرگ امنیت</a></li><li><a href="book-mastering-bitcoin.html">خلاصه کتاب تسلط بر بیت‌کوین</a></li><li><a href="learn-earn.html">یاد بگیر، توکن بگیر</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">دیجیتال ترندز | گوگل هم شکستن رمز را برای هوش مصنوعی‌اش ممنوع کرد، ۲۷ دسامبر ۲۰۲۶</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/openai-anthropic-google-locks-gemini-121316874.html" target="_blank" rel="noopener">یاهو فایننس، بازنشر از 24/7 Wall St. | پس از OpenAI و Anthropic، گوگل هم Gemini را از رمزشکنی بازداشت، ۲۸ دسامبر ۲۰۲۶</a></li><li><a href="https://resultsense.com/news/2026-12-28-google-gemini-cryptanalysis-safeguards" target="_blank" rel="noopener">ریزالت‌سنس | گوگل دیپ‌مایند استفاده از Gemini برای شکستن رمزنگاری را محدود کرد، ۲۸ دسامبر ۲۰۲۶</a></li><li><a href="https://fortune.com/2026/12/03/bitcoin-anthropic-coinbase-ai-encryption/" target="_blank" rel="noopener">فورچون | بیت‌کوین و هشدارهای تازه هوش مصنوعی: آنچه باید بدانید، ۳ دسامبر ۲۰۲۶</a></li><li><a href="https://www.bit.com/knowledge-hub/december-2026-encryption-scare-post-quantum-cryptography" target="_blank" rel="noopener">مرکز دانش BIT | نگرانی رمزنگاری دسامبر ۲۰۲۶ و رمزنگاری پساکوانتومی، ۸ دسامبر ۲۰۲۶</a></li><li><a href="https://dev.to/neuportal/can-ai-break-bitcoin-what-the-anthropic-openai-cryptography-warning-actually-says-5hdh" target="_blank" rel="noopener">نیوپورتال در DEV Community | آیا هوش مصنوعی می‌تواند بیت‌کوین را بشکند؟ هشدار رمزنگاری واقعاً چه می‌گوید، ۱۴ دسامبر ۲۰۲۶</a></li><li><a href="https://coincodex.com/article/97581/google-blocks-gemini-models-from-cracking-encryption-amid-quantum-fears/" target="_blank" rel="noopener">کوین‌کدکس | گوگل مدل‌های Gemini را از شکستن رمزنگاری بازداشت، ۲۸ دسامبر ۲۰۲۶</a></li></ul>
+<p>منابع تا ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) بررسی شد. ورودی، تیتر یک خبر در خلاصه خبر بلومبرگ و یک اسکرین‌شات از پست یاهو فایننس بود. نوشته خود گوگل دیپ‌مایند، بیانیه‌های Anthropic و OpenAI، بیانیه نهادهای آمریکایی و گزارش رویترز برای ما باز نشد؛ همه عددها و نقل‌قول‌ها از رسانه‌هایی است که متنشان را خواندیم و نامشان کنار هر مورد آمده است. منابع درباره اندازه افت بیت‌کوین بازه‌های متفاوتی دارند (نزدیک ۱۵ درصد تا ۳ دسامبر در فورچون؛ کف ۴۰٬۹۰۰ دلار در ۵ دسامبر در BIT) و درباره نهادهای امضاکننده بیانیه ۲ دسامبر هم یکسان نیستند؛ برای همین فقط نام آژانس امنیت ملی آمریکا آمده است. درصد ۳۲، فاصله ۱۹ روز و «۶ نشست در ۱۰۰ هزار» محاسبه دیتومان است. این گزارش توصیه سرمایه‌گذاری نیست. مدیریت تولید محتوا: SMA.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<blockquote>In less than a month, three of the largest AI labs have banned their models from one kind of work: finding new ways to break encryption.</blockquote>
+<p>Google is the latest. According to Digital Trends and Yahoo Finance, Google DeepMind said on Sunday 27 December 2026 that it had begun rolling out new safeguards on two of its models, Gemini Carbon and Neon. Anthropic had done the same on 8 December and OpenAI on 17 December.</p>
+<p>In this report we look together at what exactly was closed and what stayed open, where the story began, why bitcoin shook, what cryptographers say, and what makes sense for anyone who runs a system or holds a wallet.</p>
+<p>A note first: DeepMind's own post and the official statements did not open for us. What follows comes from several outlets whose text we read, each named beside its figures.</p>
+<h2 data-sh>At a glance</h2>
+<ul><li>What happened: from 27 December 2026 Google DeepMind is switching on safeguards for Gemini Carbon and Neon that stop them helping to break widely used cryptography.</li></ul>
+<ul><li>Three things closed: breaking widely used cryptographic schemes, weakening the mathematics they rest on, and advances in the part of complexity theory that touches cryptography.</li></ul>
+<ul><li>What stays open: teaching cryptography, security reviews, checking mathematical proofs and helping to move code to post-quantum cryptography.</li></ul>
+<ul><li>Background: on 2 December 2026 US security agencies called for a faster move to new cryptography, and eight large companies backed the call. Bitcoin fell from about 60,000 dollars to near 41,000 dollars in three days.</li></ul>
+<ul><li>What has not been shown: no source says bitcoin's cryptography, or any named scheme, has been broken.</li></ul>
+<ul><li>Ditoman's view: a lock on the model buys time, but it is not the fix. The fix is replacing the cryptography itself, and that starts with an inventory.</li></ul>
+<h2 data-sh id="en-s1"><span class="check-number">1.</span> Why does this matter?</h2>
+<p>Cryptography is what keeps our messages, bank cards, online shopping and crypto wallets safe. It rests on a few mathematical problems that are extremely hard for a computer to solve.</p>
+<p>Until now the main worry was the quantum computer. A new question has arrived: what if AI becomes good enough at mathematics to find a shortcut to those same problems?</p>
+<p>The three companies that build the most advanced models have answered by closing the door on that kind of research. The decision affects researchers, banks, exchanges and anyone with data to protect.</p>
+<h2 data-sh id="en-s2"><span class="check-number">2.</span> Where did it begin?</h2>
+<p>On 2 December 2026 the US National Security Agency published guidance on speeding up the move to post-quantum cryptography. According to Fortune, a joint statement of about 500 words on "recent advances in cryptographic and cybersecurity capabilities" appeared at the same time, citing AI models that solve mathematical problems once thought unsolvable.</p>
+<p>Eight companies endorsed it: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. They urged organisations to move to the post-quantum algorithms of the US National Institute of Standards and Technology (NIST) "as soon as possible".</p>
+<p>On 5 December OpenAI and Anthropic issued a joint statement. According to Yahoo Finance, they had found weaknesses "in some internet cryptography" while testing unreleased models. No algorithm was named. As quoted by the knowledge hub of the firm BIT, the statement says: "The weaknesses are in the underlying mathematics and have always existed." The two companies said the findings do not affect the NIST standards and are not an immediate threat to the public.</p>
+<h2 data-sh id="en-s3"><span class="check-number">3.</span> Three decisions in twenty days</h2>
+<p>Anthropic banned the work on 8 December, including for vetted researchers. According to Yahoo Finance, the company estimated that fewer than 0.006% of Claude Opus sessions would be affected.</p>
+<p>OpenAI's ban took effect on 17 December.</p>
+<p>Google DeepMind said on 27 December that it had begun rolling out the safeguards on Carbon and Neon. According to Yahoo Finance, Google said this followed "extensive discussions with defenders and engagement with the U.S. government", and that it expects only "a limited number of very specific requests" to be affected.</p>
+<h2 data-sh id="en-s4"><span class="check-number">4.</span> What was closed, and what stayed open?</h2>
+<p>According to Digital Trends, Google's safeguards block three things:</p>
+<ul><li>Breaking widely used cryptographic schemes.</li></ul>
+<ul><li>Weakening the mathematics those schemes depend on.</li></ul>
+<ul><li>Narrowing the gaps between computational complexity classes where that affects cryptography.</li></ul>
+<p>These remain allowed (Digital Trends and Resultsense):</p>
+<ul><li>Moving code to post-quantum algorithms and building on cryptographic libraries.</li></ul>
+<ul><li>Security reviews and defensive work.</li></ul>
+<ul><li>Textbook-level study.</li></ul>
+<ul><li>Generating and checking mathematical proofs.</li></ul>
+<p>Google itself accepts that the filter will sometimes refuse a legitimate request. As quoted by Resultsense, DeepMind wrote that the guardrails "can occasionally result in unnecessary refusals".</p>
+<p>One point is still open: Google has not said what happens to a user who breaks the rule. Its revised Prohibited Use Policy takes effect on 5 January 2027, and according to Yahoo Finance the preview read on 27 December did not mention cryptography.</p>
+<h2 data-sh id="en-s5"><span class="check-number">5.</span> Why did bitcoin shake?</h2>
+<p>Bitcoin signs transactions with elliptic-curve cryptography. That is why any news about weak cryptography moves its market.</p>
+<p>The figures, each with its source:</p>
+<ul><li>Fortune (3 December): bitcoin fell from near 60,000 dollars to just below 51,000 dollars, a drop of nearly 15%.</li></ul>
+<ul><li>BIT's knowledge hub: the low on 5 December was about 40,900 dollars, and on 6 December the price recovered to about 46,500 dollars. By Ditoman's arithmetic, the distance from 60,000 to 40,900 dollars is about 32%.</li></ul>
+<ul><li>The same source, citing CoinGlass: about 1.8 billion dollars of leveraged positions were liquidated in 24 hours.</li></ul>
+<ul><li>28 December: the price shown beside the Yahoo Finance and CoinCodex pages was about 48,500 dollars, down 2 to 3% on the day.</li></ul>
+<p>These are reports of the past, not a forecast of the price.</p>
+<p>Now the main point: Fortune writes that there is no evidence bitcoin's cryptography has been cracked. A senior Coinbase cryptographer, not named, told the outlet that blockchain assets "are not at risk today". Geoffrey Kendrick of Standard Chartered, as quoted by NeuPortal, called the risk "a threat to old-fashioned Bitcoin wallets, not the blockchain itself".</p>
+<p>Developers have moved too. According to BIT, nine Bitcoin Core contributors made post-quantum signatures their top priority on 3 December, aiming for draft proposals by the end of January 2027.</p>
+<h2 data-sh id="en-s6"><span class="check-number">6.</span> Key numbers</h2>
+<div class="tw"><table><thead><tr><th>Figure</th><th>Value</th><th>Date</th><th>Source</th></tr></thead><tbody><tr><td>Labs that banned the work</td><td>3 (Anthropic, OpenAI, Google DeepMind)</td><td>8 to 27 December 2026</td><td>Yahoo Finance, Digital Trends</td></tr><tr><td>Days from the first ban to the third</td><td>19 days</td><td>8 to 27 December 2026</td><td>Ditoman's arithmetic</td></tr><tr><td>Companies backing the 2 December statement</td><td>8 companies</td><td>2 December 2026</td><td>Fortune</td></tr><tr><td>Share of Claude Opus sessions affected</td><td>Under 0.006%</td><td>8 December 2026</td><td>Anthropic's estimate, via Yahoo Finance</td></tr><tr><td>The same figure in plain terms</td><td>Fewer than 6 sessions in every 100,000</td><td></td><td>Ditoman's arithmetic</td></tr><tr><td>Cryptanalysis questions Carbon answered before the safeguards</td><td>44 of 52</td><td>19 December 2026</td><td>Matthew Green's scan, via Yahoo Finance</td></tr><tr><td>Bitcoin before the warning</td><td>Near 60,000 dollars</td><td>2 December 2026</td><td>Fortune</td></tr><tr><td>Bitcoin, the low</td><td>About 40,900 dollars</td><td>5 December 2026</td><td>BIT</td></tr><tr><td>Leveraged positions liquidated</td><td>About 1.8 billion dollars in 24 hours</td><td>3 December 2026</td><td>CoinGlass, via BIT</td></tr><tr><td>First NIST post-quantum standards</td><td>3 standards</td><td>August 2024</td><td>BIT</td></tr><tr><td>Google's revised policy takes effect</td><td>5 January 2027</td><td></td><td>Yahoo Finance</td></tr></tbody></table></div>
+<p>A word on the scan by Matthew Green, a cryptographer at Johns Hopkins University: according to Yahoo Finance, it only counted how many questions the model answered. It showed no successful attack and was run before the safeguards were switched on.</p>
+<h2 data-sh id="en-s7"><span class="check-number">7.</span> Who migrates when?</h2>
+<p>This table may be the real news: everyone is pulling forward the date for replacing their cryptography.</p>
+<div class="tw"><table><thead><tr><th>Who</th><th>Target</th><th>Source</th></tr></thead><tbody><tr><td>OpenAI and Anthropic</td><td>First half of 2027</td><td>Digital Trends</td></tr><tr><td>Cloudflare</td><td>"Fully post-quantum" by 2027 (earlier 2029)</td><td>Fortune</td></tr><tr><td>Google</td><td>2029</td><td>Yahoo Finance</td></tr><tr><td>Bitcoin developers</td><td>Draft proposals by the end of January 2027</td><td>BIT</td></tr><tr><td>NIST's plan</td><td>Older algorithms deprecated after 2030 and disallowed after 2035</td><td>BIT</td></tr></tbody></table></div>
+<p>For Iran and its neighbours we found no official timetable for post-quantum migration in the sources we read, and we give no figure.</p>
+<h2 data-sh id="en-s8"><span class="check-number">8.</span> What do the critics say?</h2>
+<p>Not everyone agrees with these locks.</p>
+<p>According to Yahoo Finance, the board of the International Association for Cryptologic Research opposed blanket bans on 21 December, writing that automated safeguards "cannot reliably distinguish" attack from defence.</p>
+<p>Their argument is simple: cryptography becomes strong by being attacked. A researcher who wants to find a weakness before a wrongdoer does asks the same question an attacker asks.</p>
+<p>The companies, for their part, say that until the world has moved to new cryptography it is better that this capability is not open to everyone. Both views have their reasons, and we do not judge between them.</p>
+<p>There is a calming note as well: according to BIT, Rob Joyce, a former cybersecurity director of the US National Security Agency, said there has been no break of RSA and that elliptic-curve cryptography remains solid. The UK's National Cyber Security Centre also said there is no immediate, widespread threat.</p>
+<h2 data-sh id="en-s9"><span class="check-number">9.</span> The lesson and the opportunity</h2>
+<p>First lesson: separate the news from the numbers. The market was frightened this month, yet no source has confirmed that any named scheme was broken. Decisions made on headlines are expensive.</p>
+<p>Second lesson: an inventory is the first step. According to BIT, the 2 December guidance lists six actions and the first is exactly this: know where you use which cryptography. A bank, an exchange, an online shop and even a small software firm can do it.</p>
+<p>Third lesson: old wallets are the more sensitive spot. What analysts say is that any risk falls mostly on addresses whose public key has been seen. Not reusing an address is a good habit that costs nothing.</p>
+<p>The opportunity: the move to post-quantum cryptography will take years and needs people: code reviewers, security engineers, mathematicians and teachers. The NIST standards are open and available, and AI models still help with exactly this defensive work. For a mathematics student or a software engineer in Iran, it is a clear career path.</p>
+<h2 data-sh id="en-s10"><span class="check-number">10.</span> Further learning</h2>
+<p>We explained the basics in <a href="bitcoin-quantum-computing-threat.en.html">Can quantum computing break bitcoin?</a> and the technical detail of the defence plan in <a href="claude-bitcoin-post-quantum-upgrade-review.en.html">the 17-chapter review of bitcoin's quantum shield</a>.</p>
+<p>On AI and security, read <a href="ai-cyberattacks-bitcoin-decentralization-2026.en.html">AI, hacking and bitcoin</a> and <a href="ethereum-vitalik-ai-quantum-security.en.html">Ethereum's big security test</a>. If you hold an account on an exchange, <a href="iran-crypto-exchanges-security-ranking-2026.en.html">Iran's crypto exchanges ranked for security</a> is useful.</p>
+<p>To understand the technology itself, the <a href="book-mastering-bitcoin.en.html">summary of Mastering Bitcoin</a> is a good start. The live price is on the <a href="bitcoin-price.en.html">bitcoin price</a> page, and Ditoman's short lessons are at <a href="learn-earn.en.html">Learn and earn</a>.</p>
+<p>Last updated: 28 December 2026.</p>
+<h2 data-sh>Short glossary</h2><dl><dt>Cryptography</dt><dd>A mathematical way of hiding data so that only the key holder can read it.</dd><dt>Cryptanalysis</dt><dd>The search for a way to read encrypted data without the key.</dd><dt>Post-quantum cryptography</dt><dd>New schemes designed to withstand a quantum computer.</dd><dt>Elliptic curve</dt><dd>A family of cryptographic schemes that bitcoin uses to sign transactions.</dd><dt>NIST</dt><dd>The US National Institute of Standards and Technology, which publishes cryptography standards.</dd><dt>Model safeguard</dt><dd>A filter that stops an AI model answering a specific kind of request.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="bitcoin-quantum-computing-threat.en.html">Can quantum computing break bitcoin?</a></li><li><a href="claude-bitcoin-post-quantum-upgrade-review.en.html">The 17-chapter review of bitcoin's quantum shield</a></li><li><a href="ai-cyberattacks-bitcoin-decentralization-2026.en.html">AI, hacking and bitcoin: is decentralisation the answer?</a></li><li><a href="ethereum-vitalik-ai-quantum-security.en.html">Ethereum's big security test</a></li><li><a href="book-mastering-bitcoin.en.html">Book summary: Mastering Bitcoin</a></li><li><a href="learn-earn.en.html">Learn and earn</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">Digital Trends | Google joins OpenAI and Anthropic in banning AI from cracking encryption, 27 December 2026</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/openai-anthropic-google-locks-gemini-121316874.html" target="_blank" rel="noopener">Yahoo Finance, from 24/7 Wall St. | After OpenAI and Anthropic, Google Locks Gemini Out of Code-Breaking, 28 December 2026</a></li><li><a href="https://resultsense.com/news/2026-12-28-google-gemini-cryptanalysis-safeguards" target="_blank" rel="noopener">Resultsense | Google DeepMind curbs Gemini use for breaking encryption, 28 December 2026</a></li><li><a href="https://fortune.com/2026/12/03/bitcoin-anthropic-coinbase-ai-encryption/" target="_blank" rel="noopener">Fortune | Bitcoin faces crisis from new AI warnings: What you need to know, 3 December 2026</a></li><li><a href="https://www.bit.com/knowledge-hub/december-2026-encryption-scare-post-quantum-cryptography" target="_blank" rel="noopener">BIT knowledge hub | December 2026 Encryption Scare: Post-Quantum Cryptography, 8 December 2026</a></li><li><a href="https://dev.to/neuportal/can-ai-break-bitcoin-what-the-anthropic-openai-cryptography-warning-actually-says-5hdh" target="_blank" rel="noopener">NeuPortal on DEV Community | Can AI Break Bitcoin? What the Anthropic–OpenAI Cryptography Warning Actually Says, 14 December 2026</a></li><li><a href="https://coincodex.com/article/97581/google-blocks-gemini-models-from-cracking-encryption-amid-quantum-fears/" target="_blank" rel="noopener">CoinCodex | Google Blocks Gemini Models From Cracking Encryption Amid Quantum Fears, 28 December 2026</a></li></ul>
+<p>Sources were checked up to 28 December 2026. The input was a headline in a Bloomberg news digest and a screenshot of a Yahoo Finance post. Google DeepMind's own post, the Anthropic and OpenAI statements, the US agencies' statement and the Reuters report did not open for us; every figure and quote comes from outlets whose text we read, named beside each item. Sources give different windows for bitcoin's fall (nearly 15% to 3 December in Fortune; a low of 40,900 dollars on 5 December in BIT) and do not agree on which agencies signed the 2 December statement, so only the National Security Agency is named. The 32%, the 19 days and the 6 sessions in 100,000 are Ditoman's arithmetic. This report is not investment advice. Content managed by SMA.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="instagram-box">
+<h2 class="section-title"><span lang="fa">با هم دنبال می‌کنیم</span><span lang="en">Follow along</span></h2>
+<div class="cta-row">
+<a class="cta" href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer">Join on Telegram</a>
+<a class="button" href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="button" href="index.html">Home</a>
+</div>
+</div>
+</div>
+</section>
+<!-- storynav:start --><!-- storynav:end -->
+</main>
+
+
+<footer class="fo">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="index.html" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a>
+      <span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">رسانه</span><span class="i-en" lang="en">Media</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & Markets</span></a><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & Technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر و فرهنگ</span><span class="i-en" lang="en">Arts & culture</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">دانش</span><span class="i-en" lang="en">Knowledge</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌ها</span><span class="i-en" lang="en">Prices</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کسب‌وکار</span><span class="i-en" lang="en">Business</span></h3><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company bank</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزها</span><span class="i-en" lang="en">Licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">مشارکت</span><span class="i-en" lang="en">Participation</span></h3><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a><span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span></div><div class="fo-col"><h3><span class="i-fa" lang="fa">اعتماد</span><span class="i-en" lang="en">Trust</span></h3><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></h3><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div></div>
+      <div class="fo-base"><span translate="no"><!--i18n:keep-->Ditoman · Est. 2022<!--/i18n:keep--></span></div>
+    </div>
+  </footer>
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="feedback.js?v=20261228a" defer></script>
+</body>
+</html>
