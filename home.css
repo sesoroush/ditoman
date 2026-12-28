@@ -487,3 +487,47 @@ body[data-nav="2"] footer.fo2 .fo-tag { color: #e3dbcf; }
   body[data-nav="2"] footer.fo2 .fo-in { padding-block: 20px; }
   body[data-nav="2"] footer.fo2 .fo-top { padding-bottom: 15px; }
 }
+
+/* 29 Dec 2026 (manager: this layout, plus what works on the most-read Iranian sites): open tabs with big headlines and photos,
+   the day's own line on the four entries, the twelve subjects with their photographs. */
+#explore .home-tile { min-height: clamp(150px, 13vw, 184px); }
+#explore strong { font-size: clamp(1.14rem, 1.7vw, 1.5rem); }
+#explore small { font-size: clamp(.84rem, 1.06vw, 1rem); font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#explore .home-verb { font-size: .84rem; padding: 5px 15px; }
+main.fp .home-feeds { display: block; margin-block: 22px 8px; }
+.hf-bar { display: flex; gap: 6px; padding: 5px; border-radius: 10px; background: #efe7da; }
+.hf-bar[hidden], .hf-p[hidden] { display: none; }
+.hf-bar button { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: none; color: #4a4239; font: inherit; font-size: clamp(.95rem, 1.2vw, 1.08rem); font-weight: 700; cursor: pointer; }
+.hf-bar button[aria-selected="true"] { background: var(--night); color: var(--gold); }
+.hf-bar button:focus-visible { outline: 3px solid #131313; outline-offset: 2px; }
+body:not(#_) main.fp .hf-p .fp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); background: none; min-height: 0; }
+body:not(#_) main.fp .hf-p .fp-thumb { display: block; width: 112px; height: 78px; border-radius: 8px; overflow: hidden; }
+body:not(#_) main.fp .hf-p .fp-thumb img { width: 100% !important; height: 100% !important; object-fit: cover; }
+body:not(#_) main.fp .hf-p .fp-row :is(b, .fp-t), body:not(#_) main.fp .hf-p .fp-row :is(b, .fp-t) * { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.7; }
+main.fp .hf-p .fp-meta { font-size: .76rem; }
+main.fp .hf-all { display: block; padding: 13px 0; color: #24211d; font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 900px) { .hf-p:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .hf-p .hf-all { align-self: center; } }
+main.fp #navigator .fp-pil { position: relative; overflow: hidden; min-height: 86px; padding: 0; border: 0; border-radius: 8px; background: #14181b; color: #fff !important; align-items: flex-end; }
+main.fp #navigator .fp-pil img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+main.fp #navigator .fp-pil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(6 8 11 / .93), rgb(6 8 11 / .18) 80%); }
+main.fp #navigator .fp-pil b { position: relative; z-index: 1; display: block; width: 100%; padding: 6px 8px; color: #fff; background: none; font-size: .82rem; }
+@media (max-width: 600px) {   /* larger type on phones, as on the most-read sites */
+  #explore .home-tile { min-height: 132px; padding: 10px 11px; }
+  #explore strong, html[lang="en"] #explore strong { font-size: 1.12rem; }
+  #explore small { font-size: .82rem; margin-block: 1px 7px; line-height: 1.5; }
+  #explore .home-verb { font-size: .82rem; padding: 4px 14px; }
+  #home-intro { font-size: 1rem; }
+  main.fp .ld-main .ld-t { font-size: 1.1rem; line-height: 1.6; }
+  main.fp .ld-main .ld-dek, main.fp .ld-main .ld-more { font-size: .84rem; }
+  main.fp .ld-main .ld-body { padding: 13px 12px; }
+  main.fp .ld-row { grid-template-columns: 48px minmax(0,1fr); gap: 8px; }
+  main.fp .ld-row .ld-rh { font-size: .87rem; line-height: 1.7; }
+  body:not(#_) main.fp .home-desks :is(.fp-t,.fp-wide-t) { font-size: .88rem; line-height: 1.75; }
+  main.fp #navigator .fp-pil { min-height: 78px; padding: 0; }
+  main.fp #navigator .fp-pil b { font-size: .78rem; text-align: start; line-height: 1.5; }
+}
+main.fp .home-desks #auto .fp-three .fp-card:nth-child(n+6) { display: none !important; }
+body:not(#_) main.fp .home-desks #auto .fp-three .fp-card:nth-child(n+6) { display: none !important; }
+/* a day without a calendar event: the guides take the full width instead of leaving half the row empty */
+body:not(#_) main.fp .fp-pair > :only-child { grid-column: 1 / -1; width: 100%; }
+body:not(#_) main.fp .fp-pair > :only-child .gb-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

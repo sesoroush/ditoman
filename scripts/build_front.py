@@ -693,6 +693,31 @@ def no_zero(tagline, sep):
     return (sep + " ").join(p.strip() for p in parts) or tagline
 
 
+def company_of_day():
+    comps = []
+    for f in sorted((ROOT / "data" / "companies").glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("status") == "published" and (ROOT / "companies" / c["slug"] / "cover.webp").exists():
+            comps.append(c)
+    return comps[datetime.date.today().toordinal() % len(comps)] if comps else None
+
+
+def today_lines(items, lead=None):
+    """The line of the day on each of the four cards at the top of the home page. A part that is missing
+    is left out, and the card then shows its fixed line."""
+    out = {}
+    x = next((x for x in items if x["desk"] == "lights" and x["k"] == "story" and x["u"] != lead), None)
+    if x:
+        out["lights-on"] = (x["u"], re.split("[؛:]", x["f"])[0].strip(), re.split("[;:,] ", x["t"])[0].strip())
+    c = company_of_day()
+    if c:
+        out["iran-atlas"] = (c["slug"] + ".html", "شرکت امروز: " + c["name"]["fa"], "Today: " + c["name"]["en"])
+    b = book_today()
+    if b:
+        out["learning"] = (b["u"], "کتاب امروز: " + re.sub("^خلاصه(‌ی)? کتاب ", "", b["f"]).strip("«» "), "Today: " + re.sub("^Book summary: ", "", b["t"]))
+    return out
+
+
 def navigator():
     nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
     cells = "".join(
@@ -2336,9 +2361,12 @@ HOME_ACCESS = (
 )
 
 
-def home_access():
-    cards = []
+def home_access(items, lead=None):
+    """The four entries at the top. The line under a name is the day's own: newest report, company and book of the day (29 Dec 2026)."""
+    cards, today = [], today_lines(items, lead)
     for key, href, image, width, height, title, caption, verb, *_ in HOME_ACCESS:
+        if key in today:
+            caption = tuple(esc(x) for x in today[key][1:3])
         cards.append(f'<a id="{key}" class="home-tile" href="{href}">'
                      f'<img src="img/home/{image}.webp" width="{width}" height="{height}" decoding="async" alt="">'
                      f'<strong>{t(*title)}</strong><small>{t(*caption)}</small><span class="home-verb">{t(*verb)}</span></a>')
@@ -2358,16 +2386,26 @@ def home_photo_notes():
             f'<ul>{rows}</ul></details>')
 
 
+def feed_picks(items):
+    return ([x for x in items if x["k"] == "story" and x["desk"] != "markets"][:5], [x for x in items if x["desk"] == "markets"][:5])
+
+
 def home_feeds(items):
-    """Keep the news feeds in the document, with a compact native disclosure for each."""
-    feeds = []
-    for n, label, content in (
-        (2, t("تازه‌ها", "Latest"), latest(items)),
-        (3, t("اقتصاد و بازار", "Economy and markets"), desk_band("markets", items, 6, numbers=True)),
-    ):
-        if content:
-            feeds.append(f'<details name="home-feeds" data-fs="{n}"><summary>{label}</summary>{content}</details>')
-    return f'<div class="home-feeds">{"".join(feeds)}</div>' if feeds else ""
+    """Two open tabs, as readers of Iranian news sites know them: the newest reports, and economy and markets. Big headlines with a
+    photograph; without JavaScript both lists are simply there, one after the other (29 Dec 2026)."""
+    fresh, market = feed_picks(items)
+    tabs = [("new", 2, "تازه‌ها", "Latest", fresh, "posts.html"), ("market", 3, "اقتصاد و بازار", "Economy and markets", market, "markets.html")]
+    tabs = [x for x in tabs if x[4]]
+    if not tabs:
+        return ""
+    bar = "".join(f'<button type="button" role="tab" id="hf-t-{k}" aria-controls="hf-{k}" aria-selected="{"true" if not i else "false"}">{t(fa, en)}</button>'
+                  for i, (k, _n, fa, en, _x, _u) in enumerate(tabs))
+    panes = "".join(f'<section class="hf-p" role="tabpanel" id="hf-{k}" aria-labelledby="hf-t-{k}" data-fs="{n}">{"".join(row(x) for x in xs)}'
+                    f'<a class="hf-all" href="{u}">{t("همه‌ی " + fa, "All: " + en)}</a></section>' for k, n, fa, en, xs, u in tabs)
+    js = ("(function(){var b=document.querySelector('.hf-bar');if(!b)return;b.hidden=false;var t=[].slice.call(b.children);function s(x){t.forEach(function(y){var on=y===x;"
+          "y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;document.getElementById(y.getAttribute('aria-controls')).hidden=!on})}t.forEach(function(x,i){x.onclick=function(){s(x)};"
+          "x.onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var n=t[(i+1)%t.length];s(n);n.focus()}}});s(t[0])})();")
+    return f'<div class="home-feeds"><div class="hf-bar" role="tablist" hidden>{bar}</div>{panes}<script>{js}</script></div>'
 
 
 def _front(items):
@@ -2388,14 +2426,17 @@ def _front(items):
     shown = {x["u"] for x in lead_pool[:4]}
     rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
     auto = auto_band(items)
+    fresh, market = feed_picks(rest)
+    tabbed = {x["u"] for x in fresh + market}
+    deeper = [x for x in rest if x["u"] not in tabbed]   # a report in the tabs is not repeated in the desks
     utility = f'<div class="home-utility">{living()}{market_tools()}</div>'
-    body = (home_access() + (part(1, lead(lead_pool, utility)) if lead_pool else utility)
+    body = (home_access(items, lead_pool[0]["u"] if lead_pool else None) + (part(1, lead(lead_pool, utility)) if lead_pool else utility)
             + home_feeds(rest)
             + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
             + part(5, banner()) + quick()
             + '<div class="home-desks">'
-            + part(6, desk_band("lights", rest, 5, layout="feature"))
-            + part(7, desk_band("technology", rest, 6, layout="grid3"))
+            + part(6, desk_band("lights", deeper, 5, layout="feature"))
+            + part(7, desk_band("technology", deeper, 6, layout="grid3"))
             + (video_band(feed) if not LIVE else "")
             + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
             + '</div>' + part(9, learn_library(items)) + tmn_band()
