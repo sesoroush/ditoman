@@ -359,9 +359,11 @@ def move(limit_mb=None):
     fresh = set(git("log", f"--since={SETTLE_DAYS}.days", "--name-only", "--pretty=format:").splitlines())
     held = [(manifest(i) or {}).get("files", {}) for i in range(len(config()["sites"]))]
     st, todo, size = dict(state()), [], 0
+    from media_slim import published_filter   # a picture that is off the main site already does not come back for 14 days
+    on_site = published_filter((ROOT / "_config.yml").read_text(encoding="utf-8"))
     for rel, e in sorted(st.items(), key=lambda x: x[0]):
         p = ROOT / rel
-        if rel in fresh or not p.exists():
+        if rel in fresh or not p.exists() or (not e[2] and not on_site(rel)):
             continue
         now = blob(p)
         if e[2] and e[1] == now or held[e[0]].get(rel) != now:

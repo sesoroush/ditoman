@@ -64,7 +64,9 @@ assert set(m.state()) == set(PICS)
 m.move(); assert not moved(), "nothing moves before the media site has it"
 put(PICS[0], PICS[1])
 m.move(); assert moved() == set(PICS[:2]), "only what answers there moves"
-put(*PICS); m.move(); assert moved() == set(PICS)
+cfg = (root / "_config.yml").read_text(); (root / "_config.yml").write_text(cfg + f'  - "{PICS[2]}"\n')
+put(*PICS); m.move(); assert moved() == set(PICS[:2]), "a picture that is off the main site stays as it is"
+(root / "_config.yml").write_text(cfg); m.move(); assert moved() == set(PICS)
 
 m.tree()
 new = (root / "x.html").read_text()
