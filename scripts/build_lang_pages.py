@@ -22,6 +22,7 @@ import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: othe
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
 import mapdata  # noqa: E402
+import unesco_page  # noqa: E402
 from population import charts  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_en_pages  # noqa: E402
@@ -141,6 +142,8 @@ def run(lang, names):
 
         if name.split(".")[0] == "iran-population-map":
             s = charts.place(s, lang)
+        if name.split(".")[0] == "iran-unesco":
+            s = unesco_page.finish(s, lang)
 
         def link(m):
             t = m.group(2)

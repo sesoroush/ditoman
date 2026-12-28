@@ -15,6 +15,11 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-28 · Iran Navigator · UNESCO page in eight languages, new logo on its photos (Claude, manager's request; CL-2026-12-28-02)
+- `iran-unesco` in ar, tr, ru, zh, pt, es, fr, de (texts: `data/i18n/src/<lang>-20261228-navigator-4.json`; `scripts/i18n/unesco_page.py` for photo credits and numbers), with hreflang and sitemap. All seven pages of stage 1 are now in every language.
+- 85 photos in `iran/tourism/unesco`: current logo instead of the old teal emblem (`scripts/build_unesco.py`); six photos whose source is not in the repository got it on a solid plate over the old one. Photo and photographer pairs were checked against the credits on the page.
+- All languages, Persian and English too: cards, numbers and the Iran row had pale text on the light background and are readable now; the chart of years ran against its axis on right-to-left pages; Iraq in the table is 1.3 as in the text.
+
 ### 2026-12-28 · Economy & markets · 2027 as a preview of 2035: Iran and the economy (Claude, manager's request in chat)
 - گزارش دوزبانه `global-heat-2027-preview-2035-iran-economy` (ورودی: چهار اسکرین‌شات از پست اینستاگرام اقلیم واشنگتن‌پست، ۲۳ دسامبر ۲۰۲۶): پیش‌بینی ۱٫۷ درجه‌ای هاسفادر برای ۲۰۲۷ و معنای «پیش‌نمایش ۲۰۳۵»، ال‌نینوی رکورددار (WMO، کوپرنیک)، وضعیت ایران (بارش پاییز، سدها، برق)، جدول مقایسه با همسایگان و جهان، چهار مسیر اثر بر اقتصاد، سبد خانوار، پنج فرصت کسب‌وکار و تقویم پیگیری. ۲۲ منبع؛ سرانه‌ها محاسبه دیتومان با برچسب. متن کامل واشنگتن‌پست از محیط کار باز نشد و همین در یادداشت صفحه آمده است.
 - دنباله گزارش `el-nino-2027-hottest-year` (۲۴ نوامبر) است، نه جایگزین آن: مبانی ال‌نینو تکرار نشده و دو صفحه به هم لینک شده‌اند (یک سطر در «بیشتر بخوانید» گزارش قبلی).

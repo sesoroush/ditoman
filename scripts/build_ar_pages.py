@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import ar_rules  # noqa: E402
 import hl  # noqa: E402
 import mapdata  # noqa: E402
+import unesco_page  # noqa: E402
 from population import charts  # noqa: E402
 
 BASE = "https://ditoman.com/"
@@ -32,7 +33,7 @@ BASE = "https://ditoman.com/"
 # index.ar.html is the Arabic edition home page made by build_front.edition("ar") (3 Dec 2026).
 AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
-AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html"]   # Iran Navigator branch pages (27 Dec 2026)
+AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html", "iran-unesco.html"]   # Iran Navigator branch pages (27 Dec 2026)
 AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
 AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses-2c-iran-water', 'iran-crypto-sanctions-pressure']]
@@ -188,6 +189,8 @@ def make_ar(src, name):
     s = mapdata.localise(s, "ar", lambda t: tr(t, name), lambda t: D.get(norm(t)), {n[:-5] for n in AR_PAGES})
     if name.split(".")[0] == "iran-population-map":
         s = charts.place(s, "ar")
+    if name.split(".")[0] == "iran-unesco":
+        s = unesco_page.finish(s, "ar")
     if name not in SKIP_DROP:
         had_h1 = "<h1" in s
         s = drop_english(s)
