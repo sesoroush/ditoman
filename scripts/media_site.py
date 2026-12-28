@@ -13,9 +13,7 @@ address a reader's browser asks for changes, and only for a picture that already
   local()   the same text with the repository paths again, byte for byte            (first step of every builder)
 
 A picture whose file changed after it moved is served from ditoman.com again until the media site has the new one.
-The old address stays published for hold_days after no page names it (scripts/pages_trim.py reads left_out()). A picture
-that no page ever named since it came has no address anyone could have linked to: it gets no such days. For that, every run
-marks a picture that still waits to move with NAMED in the place of its blob id once a page names it.
+The old address stays published for hold_days after no page names it (scripts/pages_trim.py reads left_out()).
 
   python3 scripts/media_site.py plan | move [--limit-mb N] | apply [pages] | restore [pages] | check | live [n] [--heal] | report
 """
@@ -43,8 +41,6 @@ CONFIG, STATE = ROOT / "data" / "media-site.json", ROOT / "scripts" / "media-sta
 SITE = "https://ditoman.com/"
 PICTURE = (".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif")
 SETTLE_DAYS = 2
-NAMED = "named"
-RECORDS = ("data/editorial.json",)   # the builder's own list of every file it made; no page reads it
 SMALL = re.compile(r"^(social/[^/]+/)(post|1-cover|ig1)\.webp$")   # posts.html shows card.webp for these, without naming it
 NEVER = ("brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
@@ -230,18 +226,6 @@ def tree(pages=None, back=False, write=True):
 
 # ---------------------------------------------------------------- who still names a picture
 
-def paths(text):
-    """Every path in a text that ends like a picture, wherever it starts, with the small copies posts.html shows."""
-    found = {urllib.parse.unquote(x) for x in re.findall(r"(?:%s)/[^\s\"'()<>,?#\\&]+\.(?:%s)" % (
-        "|".join(sorted({re.escape(r.split("/", 1)[0]) for r in state()})) or "(?!)", "|".join(x[1:] for x in PICTURE)), text)}
-    return found | {SMALL.sub(r"\1card.webp", x) for x in found}
-
-
-def posts():
-    """Pictures of every Telegram post: the preview of a post may link to the picture on ditoman.com."""
-    return paths("\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in (ROOT / "telegram").glob("**/*.md")))
-
-
 def names():
     """Picture paths of this site that a page, script, style sheet, feed or a list fetched by a script asks for.
     Pictures of a fetched list count only while the page's script (_head) does not send them to the media site."""
@@ -272,8 +256,6 @@ def left_out(named=None):
     out, st, dirty = set(), state(), False
     for rel, e in st.items():
         if not e[2]:
-            if rel in named and not e[1]:
-                e[1], dirty = NAMED, True
             continue
         if rel in named or not good(rel):
             if e[2] != today.isoformat():
@@ -394,18 +376,13 @@ def move(limit_mb=None):
     bad = [r for (r, _), k in zip(todo, ok) if not k]
     if todo and len(bad) > max(5, len(todo) // 50):
         sys.exit(f"media site: {len(bad)} of {len(todo)} pictures do not answer; nothing moved. First: {bad[:5]}")
-    day, moved, idle = datetime.datetime.now(datetime.timezone.utc).date(), 0, 0
-    past = (day - datetime.timedelta(days=config()["hold_days"])).isoformat()
-    from pages_trim import corpus   # every published text, not only the pages names() reads
-    text = paths(corpus(RECORDS)) | posts() if any(not st[r][1] for r, _ in todo) else ()
+    today, moved = datetime.datetime.now(datetime.timezone.utc).date().isoformat(), 0
     for (rel, now), k in zip(todo, ok):
         if k:
-            never = not st[rel][1] and rel not in text
-            idle += never
-            st[rel], moved = [st[rel][0], now, past if never else day.isoformat()], moved + (ROOT / rel).stat().st_size
+            st[rel], moved = [st[rel][0], now, today], moved + (ROOT / rel).stat().st_size
     if moved:
         save(st)
-    print(f"media site: {len(todo) - len(bad)} pictures ({moved / 1e6:.1f} MB) answer there and move now, {idle} of them never named by a page; {len(bad)} did not answer {bad[:5]}")
+    print(f"media site: {len(todo) - len(bad)} pictures ({moved / 1e6:.1f} MB) answer there and move now; {len(bad)} did not answer {bad[:5]}")
 
 
 def check():
@@ -443,7 +420,7 @@ def live(sample=None, heal=False):
             return bad
         st = dict(state())
         for r in bad:
-            st[r] = [st[r][0], NAMED, ""]
+            st[r] = [st[r][0], "", ""]
         save(st)
         print(f"::warning::{len(bad)} pictures did not answer on the media site and are served from ditoman.com again: {bad[:5]}")
         return []
