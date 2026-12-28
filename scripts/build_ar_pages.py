@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import ar_rules  # noqa: E402
 import hl  # noqa: E402
 import mapdata  # noqa: E402
+from population import charts  # noqa: E402
 
 BASE = "https://ditoman.com/"
 # posts, calendar and press are filled every day from Persian feeds; they get Arabic when the feeds do
@@ -185,6 +186,8 @@ def make_ar(src, name):
     s = build_lang_pages_light(s)
     s = translate_body(s, name)
     s = mapdata.localise(s, "ar", lambda t: tr(t, name), lambda t: D.get(norm(t)), {n[:-5] for n in AR_PAGES})
+    if name.split(".")[0] == "iran-population-map":
+        s = charts.place(s, "ar")
     if name not in SKIP_DROP:
         had_h1 = "<h1" in s
         s = drop_english(s)

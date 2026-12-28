@@ -22,6 +22,7 @@ import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: othe
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import hl  # noqa: E402
 import mapdata  # noqa: E402
+from population import charts  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_en_pages  # noqa: E402
 import lang_rules  # noqa: E402
@@ -137,6 +138,9 @@ def run(lang, names):
             # translated text into the markup and the hidden Persian copy out, as on the English twin (3 Dec 2026):
             # search engines see one language per page, and the page is lighter
             s = build_en_pages.static_english(s)
+
+        if name.split(".")[0] == "iran-population-map":
+            s = charts.place(s, lang)
 
         def link(m):
             t = m.group(2)
