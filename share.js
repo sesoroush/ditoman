@@ -13,15 +13,15 @@
   var L = {
     fa: ["اشتراک‌گذاری", "کپی لینک", "لینک کپی شد", "این مطلب را با دیگران به اشتراک بگذارید", "ایمیل", "پیامک", "دانلود PDF", "دانلود این گزارش به‌صورت PDF"],
     en: ["Share", "Copy link", "Link copied", "Share this with others", "Email", "SMS", "Download PDF", "Download this report as a PDF (Persian)"],
-    ar: ["مشاركة", "نسخ الرابط", "تم نسخ الرابط", "شارك هذا مع الآخرين"],
-    zh: ["分享", "复制链接", "链接已复制", "与他人分享"],
-    tr: ["Paylaş", "Bağlantıyı kopyala", "Bağlantı kopyalandı", "Bunu başkalarıyla paylaşın"],
-    ru: ["Поделиться", "Копировать ссылку", "Ссылка скопирована", "Поделитесь с другими"],
-    pt: ["Partilhar", "Copiar link", "Link copiado", "Partilhe com outras pessoas"],
-    es: ["Compartir", "Copiar enlace", "Enlace copiado", "Compártelo con otras personas"],
-    fr: ["Partager", "Copier le lien", "Lien copié", "Partagez-le avec d’autres"],
-    de: ["Teilen", "Link kopieren", "Link kopiert", "Mit anderen teilen"]
-  }[lang] || ["Share", "Copy link", "Link copied", "Share this with others"];
+    ar: ["مشاركة", "نسخ الرابط", "تم نسخ الرابط", "شارك هذا مع الآخرين", "البريد الإلكتروني", "رسالة نصية"],
+    zh: ["分享", "复制链接", "链接已复制", "与他人分享", "电子邮件", "短信"],
+    tr: ["Paylaş", "Bağlantıyı kopyala", "Bağlantı kopyalandı", "Bunu başkalarıyla paylaşın", "E-posta", "SMS"],
+    ru: ["Поделиться", "Копировать ссылку", "Ссылка скопирована", "Поделитесь с другими", "Эл. почта", "SMS"],
+    pt: ["Partilhar", "Copiar link", "Link copiado", "Partilhe com outras pessoas", "E-mail", "SMS"],
+    es: ["Compartir", "Copiar enlace", "Enlace copiado", "Compártelo con otras personas", "Correo", "SMS"],
+    fr: ["Partager", "Copier le lien", "Lien copié", "Partagez-le avec d’autres", "E-mail", "SMS"],
+    de: ["Teilen", "Link kopieren", "Link kopiert", "Mit anderen teilen", "E-Mail", "SMS"]
+  }[lang] || ["Share", "Copy link", "Link copied", "Share this with others", "Email", "SMS"];
 
   var canon = document.querySelector('link[rel="canonical"]');
   var url = canon ? canon.href : location.href.split("#")[0];
