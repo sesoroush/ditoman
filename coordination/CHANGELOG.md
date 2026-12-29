@@ -5,8 +5,9 @@
 ## 2026-12-29 · Claude (project chat)
 - Two articles by management order (FA+EN, PDF): bis-basel-bank-of-central-banks-history, how-countries-write-ai-rules-red-flag-act. Documented history only; no unverified claims.
 ## 2026-12-29 · CL-2026-12-29-15 · پنج گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+## 2026-12-29 · CL-2026-12-29-15 · شش گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
-- عربی و ترکی: `sina-surgical-simulator-training-before-operating-room`، `cinnagen`، `morvarid-eo`، `iranian-ground-jay-endemic-bird`، `iran-potato-harvester-mashhad`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+- عربی و ترکی: `sina-surgical-simulator-training-before-operating-room`، `cinnagen`، `morvarid-eo`، `iranian-ground-jay-endemic-bird`، `iran-potato-harvester-mashhad`، `iran-nanofilters-power-plants`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
 
 ## 2026-12-29 · CL-2026-12-29-14 · یک گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
