@@ -17,6 +17,9 @@
 - بازگشت: revert همین کامیت.
 
 ## 2026-12-29 · Claude (project chat)
+- Two desk articles (FA+EN, PDF): state-companies-408-review, mehrieh-14-coin-cap-fact-check. Telegram after pages are live.
+
+## 2026-12-29 · Claude (project chat)
 - Three desk articles (FA+EN, PDF, licensed photo): spacex-lunarlink-moon-internet, birth-order-firstborn-success-research, zcash-post-quantum-upgrade. Telegram posts follow after the pages are live.
 
 ## 2026-12-29 · Claude (project chat)
