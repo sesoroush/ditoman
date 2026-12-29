@@ -105,3 +105,13 @@ def glue(lang, t):
     for pat, to in GLUE.get(lang, ()):
         t = re.sub(pat, to, t)
     return t
+
+
+EN_CARD = ('<style>.lesson-card[data-en-only] .lz-step::after { content: "EN"; margin-inline-start: 7px; padding: 0 4px; border: 1px solid currentColor;'
+           ' border-radius: 3px; font: 600 .62rem/1.4 Inter, system-ui, sans-serif; opacity: .78; }</style>')
+
+
+def english_cards(s):
+    """Lesson cards that open the English lesson, because this language does not have it yet, say so (as on the home page)."""
+    out = re.sub(r'<a (class="lesson-card" href="[a-z0-9\-]+\.en\.html")', r'<a data-en-only \1', s)
+    return s if out == s else out.replace("</head>", EN_CARD + "\n</head>", 1)

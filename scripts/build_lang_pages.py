@@ -155,6 +155,8 @@ def run(lang, names, only=None):
             return f'{m.group(1)}{t}.{lang if ok else "en"}.html'
         s = re.sub(r'(href=(?:&quot;|["\']))([a-z0-9\-]+)(?:\.en)?\.html', link, s)
         s = re.sub(r'(href=)"(\./?)"', lambda m: f'href="index.{lang}.html"', s)
+        if name == "learn":
+            s = lang_rules.english_cards(s)
 
         def cover(m):
             folder, kind = m.group(1), m.group(2) or ""
