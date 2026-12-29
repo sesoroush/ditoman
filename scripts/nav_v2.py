@@ -104,7 +104,7 @@ def header(name, en_page, names):
     base = name.replace(".en.html", ".html")
     home = "index.en.html" if en_page else "/"  # Persian home uses its canonical URL
     iran = link("iran.html", en_page, names)
-    iran_tab = "Iran Navigator" if base == "index.html" else "Inside Iran"
+    iran_tab = "Inside Iran"   # on the home page too since 29 Dec 2026: the same words as the Persian tab and every other page
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
         f'<a class="hd2-tl{" hd2-bourse" if "bourse" in href else ""}{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
@@ -214,8 +214,6 @@ def edition(s, name, names):
     """The home page of another language, with the menu, footer and stylesheet of the Persian and English one (manager,
     29 Dec 2026). It is built afresh every time, so no copy of the old header travels with it."""
     s = home_order(apply(s, name, names))
-    a, b = s.index('<nav class="hd2-tabs"'), s.index("</nav>", s.index('<nav class="hd2-tabs"'))
-    s = s[:a] + s[a:b].replace("Iran Navigator", "Inside Iran") + s[b:]   # the same words as the Persian tab
     return re.sub(r"<!--nav(?:1|1f|2h|2d|2m):[A-Za-z0-9+/=]*-->", "", s)
 
 

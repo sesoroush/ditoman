@@ -542,7 +542,8 @@ def credit(x):
     if not ph:   # the designed cover, not a news photograph (it may hold drawn or generated imagery): said so on the lead
         return f'<span class="fp-kind">{t("طرح جلد دیتومان", "Ditoman cover design")}</span>'
 
-    return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
+    by = t(keep(ph["author"]), keep(ph["author_en"])) if ph.get("author_en") else keep(ph["author"])   # a name kept in Persian has its Latin form beside it
+    return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{by}</span></span>'
 
 
 def clip(text, n=170):

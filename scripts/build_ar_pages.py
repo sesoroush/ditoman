@@ -227,7 +227,7 @@ def make_ar(src, name):
 
 
 def main():
-    for name in AR_PAGES:
+    for name in sorted(AR_PAGES, key=lambda n: n == "index.html"):   # the home page last: its headlines are read from the pages built just before
         p = ROOT / name
         if name == "index.html":   # the Arabic edition home page (see build_front.edition)
             import build_front
