@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · Claude (project chat)
+- Expanded three short articles (Kashan ornamental fish, Divandarreh greenhouse, Mashhad potato harvester) in place to full reference length, FA+EN, new PDFs. Correction: Divandarreh first phase is 5 ha of a 10 ha site (not 10 ha operating).
+
 ## 2026-12-29 · CL-2026-12-29-06 · صفحه‌ی اول تازه در هشت زبان، با بازخوانی واژه‌ها (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه صفحه اول و همه قسمت ایران رو توی همه زبانا» و «همه رو بذار دیگه، انجام بده»)؛ استثنای FREEZE، نوع template و content.
 - `index.<ar|tr|ru|de|fr|es|pt|zh>.html` با همان چیدمان صفحه‌ی اول فارسی و انگلیسی ساخته می‌شود (`build_front.edition` از راه `home_page.body`، و `nav_v2.edition`). فقط گزارش‌ها و درس‌هایی می‌آیند که در آن زبان هستند؛ لینک به صفحه‌ی انگلیسی برچسب EN دارد. در هر اجرا آخر از همه ساخته می‌شود تا تیترها از صفحه‌های تازه بیایند.
