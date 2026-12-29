@@ -381,46 +381,55 @@ def cover(x, cls="", eager=False, kind="std"):
 
 
 def pill(x):
+    if HOME:  # These cards are already links. Never nest another link in them.
+        fa, en, _ = cat_of(x)
+        return f'<span class="dm-cat">{t(fa, en)}</span>'
     d = DESKS[x["desk"]]
     c = desk_color(x["desk"])
     return f'<span class="fp-pill" style="--dk:{c};color:{ink(c)}">{t(d["fa"], d["en"])}</span>'
 
 
-# The category label on the home page (manager, 17 Dec 2026): plain text, not a black pill. It names the report's own
-# category (سلامت، خودرو، فناوری ...), not the section it is filed under, and links to that category's page.
-CAT_PAGES = [   # (words in the report's category, Persian or English; the page); the first match wins
-    (("health", "medic", "سلامت", "پزشک", "درمان"), "health.html"),
-    (("car", "automotive", "auto", "خودرو"), "automotive.html"),
-    (("housing", "architecture", "building", "مسکن", "معماری", "ساختمان"), "housing.html"),
-    (("book", "کتاب"), "books.html"),
-    (("check", "راستی"), "fact-check.html"),
-    (("lights on", "چراغ روشن", "opportunity", "achievement", "فرصت", "دستاورد"), "lights-on.html"),
-    (("learn", "literacy", "history", "آموزش", "تاریخ", "سواد"), "learn.html"),
-    (("culture", "heritage", " art", "فرهنگ", "هنر", "میراث"), "culture.html"),
-    (("bourse", "بورس"), "bourse.html"),
-    (("tech", "science", "cyber", "energy", "media", "فناوری", "علم", "انرژی", "سایبر", "رسانه"), "technology.html"),
-]
-NOT_A_CATEGORY = ("special report", "گزارش ویژه", "")
+# Homepage labels are a presentation layer. Do not rewrite the feed or the desks used by other pages.
+# Each rule names a real landing page in both languages.
+HOME_CATEGORIES = {
+    "markets": ("بازار و اقتصاد", "Markets", "markets.html"),
+    "bourse": ("بورس", "Bourse", "bourse.html"),
+    "technology": ("فناوری", "Technology", "technology.html"),
+    "industry": ("انرژی و صنعت", "Energy & Industry", "iran-industry.html"),
+    "city": ("معماری و شهر", "Architecture & City", "housing.html"),
+    "culture": ("تاریخ و فرهنگ", "History & Culture", "culture.html"),
+    "learn": ("آموزش", "Learn", "learn.html"),
+    "library": ("کتاب", "Books", "books.html"),
+    "lights": ("درون ایران", "Inside Iran", "iran.html"),
+    "check": ("راستی‌آزمایی", "Fact Check", "fact-check.html"),
+}
+HOME_TOPICS = (
+    ("check", ("fact check", "fact-check", "راستی")),
+    ("bourse", ("bourse", "بورس")),
+    ("library", ("book", "کتاب")),
+    ("city", ("housing", "architecture", "مسکن", "معماری", "شهرسازی")),
+    ("industry", ("energy", "industry", "انرژی", "صنعت", "خودرو", "نفت")),
+    ("culture", ("culture", "history", "heritage", "تاریخ", "فرهنگ", "میراث")),
+    ("technology", ("technology", "science", "فناوری", "علم")),
+    ("learn", ("learn", "آموزش", "سواد")),
+    ("lights", ("inside iran", "lights on", "درون ایران", "چراغ روشن")),
+)
 
 
 def cat_of(x):
-    """(Persian name, English name, page or None) of a report's category."""
-    fa, en = (x.get("c") or "").strip(), (x.get("ce") or "").strip()
-    d = DESKS[x["desk"]]
-    if en.lower() in NOT_A_CATEGORY or not fa:
-        fa, en = d["fa"], d["en"]
-    u = x["u"]
-    if u in AUTO_STORIES:
-        return fa, en, "automotive.html"
-    if u in TOPICS["health"]["stories"]:
-        return fa, en, "health.html"
-    if any(u in slugs for _k, _fa, _en, _dfa, _den, slugs, _l in HOUSING_CATS):
-        return fa, en, "housing.html"
-    words = f" {en.lower()} {fa} "
-    for keys, page in CAT_PAGES:
-        if any(k in words for k in keys) and (ROOT / page).exists():
-            return fa, en, page
-    return fa, en, d["href"] if (ROOT / d["href"]).exists() else None
+    desk, page = x["desk"], x["u"]
+    if desk in ("check", "learn", "library"):
+        return HOME_CATEGORIES[desk]
+    if page in AUTO_STORIES:
+        return HOME_CATEGORIES["industry"]
+    if any(page in row[5] for row in HOUSING_CATS):
+        return HOME_CATEGORIES["city"]
+    words = (x.get("c") or "") + " " + (x.get("ce") or "").lower()
+    for key, hints in HOME_TOPICS:
+        if any(hint in words for hint in hints):
+            return HOME_CATEGORIES[key]
+    return HOME_CATEGORIES.get(desk, HOME_CATEGORIES["markets"])
+
 
 
 def cat_label(x, lead=False):
@@ -494,7 +503,7 @@ def lead_items(pool):
     return [main] + [x for x in ok if x is not main][:3]
 
 
-def lead(items):
+def lead(items, utility):
     """Lead story and editors' picks, in the manner of Reuters / FT: one horizontal photo, the headline once,
     two or three lines of standfirst, the whole card clickable; picks as plain rows of equal height."""
     main, picks = items[0], items[1:4]
@@ -514,9 +523,12 @@ def lead(items):
           <span class="ld-more">{t("ادامه‌ی گزارش", "Read the report")}<i aria-hidden="true"></i></span>
         </span>
       </div>
+      <div class="home-briefs">
       <div class="ld-picks">
         <span class="ld-h">{t("انتخاب تحریریه", "Editors' picks")}</span>
         {rows}
+      </div>
+      {utility}
       </div>
     </section>"""
 
@@ -572,6 +584,8 @@ def tools():
 
 
 def latest(items):
+    if not items:
+        return ""
     cards = "".join(card(x, "slide") for x in items[:10])   # the caller leaves out what the lead already shows
     return f"""
     <section class="fp-sec dm-sec" id="latest">
@@ -645,16 +659,17 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
         return ""
     first, rest = mine[0], mine[1:]
     extra = market_numbers() if numbers else ""
+    accent = "" if HOME else f' style="--dk:{desk_color(key)}"'
     if layout == "grid3":      # three equal picture cards, then three plain headlines
         return f"""
-    <section class="fp-sec fp-desk fp-l-grid3 dm-sec" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-desk fp-l-grid3 dm-sec"{accent} id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <div class="fp-three">{''.join(card(x) for x in mine[:3])}</div>
       <div class="fp-hls">{''.join(headline(x) for x in mine[3:6])}</div>
     </section>"""
     if layout == "feature":    # one wide story across the page, then four small cards
         return f"""
-    <section class="fp-sec fp-l-feature dm-sec" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-l-feature dm-sec"{accent} id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       <a class="fp-wide" href="{esc(first['u'])}">
         <span class="fp-wide-img">{cover(first)}</span>
@@ -665,7 +680,7 @@ def desk_band(key, items, n=4, numbers=False, layout="split"):
       <div class="fp-four">{''.join(card(x) for x in rest[:4])}</div>
     </section>"""
     return f"""
-    <section class="fp-sec fp-desk dm-sec" style="--dk:{desk_color(key)}" id="{key}">
+    <section class="fp-sec fp-desk dm-sec"{accent} id="{key}">
       {head(d['fa'], d['en'], d['href'])}
       {extra}
       <div class="fp-split">{card(first, 'big')}<div class="fp-list">{''.join(row(x) for x in rest)}</div></div>
@@ -678,11 +693,19 @@ def no_zero(tagline, sep):
     return (sep + " ").join(p.strip() for p in parts) or tagline
 
 
+def company_of_day():
+    comps = []
+    for f in sorted((ROOT / "data" / "companies").glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("status") == "published" and (ROOT / "companies" / c["slug"] / "cover.webp").exists():
+            comps.append(c)
+    return comps[datetime.date.today().toordinal() % len(comps)] if comps else None
+
+
 def navigator():
     nav = json.loads((ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))
-    colors = {g["id"]: g["color"] for g in nav["groups"]}
     cells = "".join(
-        f'<a class="fp-pil" href="{p.get("href") or "iran.html#pillars"}" style="--gc:{colors[p["group"]]}">'
+        f'<a class="fp-pil" href="{p.get("href") or "iran.html#pillars"}">'
         f'<img src="iran/pillars/{p["n"]:02d}-s.webp" alt="" loading="lazy" width="480" height="320" />'
         f'<b>{t(esc(p["name"]["fa"]), esc(p["name"]["en"]))}</b></a>' for p in nav["pillars"])
     comps = []
@@ -731,11 +754,20 @@ def book_today():
 
 
 def learn_library(items):
-    lesson = next(x for x in items if x["k"] == "lesson")
-    book = book_today() or next(x for x in items if x["desk"] == "library")
+    lesson = next((x for x in items if x["k"] == "lesson"), None)
+    book = book_today() or next((x for x in items if x["desk"] == "library"), None)
+    if not (lesson or book):
+        return ""
 
     def box(x, lab_fa, lab_en, more, more_fa, more_en):
-        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{cover(x)}</span>'
+        if not x:
+            return ""
+        jacket = f'assets/books/web/{x["u"].removesuffix(".html")}.webp'
+        if x is book and (ROOT / jacket).is_file():
+            image = f'<img class="home-jacket" src="{esc(jacket)}" alt="" width="90" height="120" loading="lazy">'
+        else:
+            image = cover(x)
+        return (f'<div class="fp-duo"><a class="fp-duo-main" href="{esc(x["u"])}"><span class="fp-img">{image}</span>'
                 f'<span class="fp-body"><span class="fp-kicker">{t(lab_fa, lab_en)}</span><b class="fp-t">{t(esc(x["f"]), esc(x["t"]))}</b></span></a>'
                 f'<a class="fp-more" href="{more}">{t(more_fa, more_en)}<i aria-hidden="true"></i></a></div>')
     return f"""
@@ -745,15 +777,34 @@ def learn_library(items):
         {box(lesson, "درس امروز", "Lesson of the day", "learn.html", "مسیر یادگیری", "The learning path")}
         {box(book, "کتاب امروز", "Book of the day", "books.html", "همه‌ی کتاب‌ها", "The whole library")}
       </div>
-      {recent_books()}
+      {recent_books(book["u"] if book else None)}
     </section>"""
 
 
-def recent_books():
-    """Plain links to the twelve newest book summaries, under «کتاب امروز» (scripts/books/common.recent_html)."""
+def recent_books(featured):
+    """Keep the original links available, but show only three non-duplicated covers at first."""
     sys.path.insert(0, str(ROOT / "scripts" / "books"))
     import common as books_common
-    return books_common.recent_html(12, tag="h3")
+    shelf, more = [], []
+    for book in books_common.recent(12):
+        slug = book["slug"]
+        if slug + ".html" == featured:
+            continue
+        name = t(esc(book["fa"]), esc(book["en"]))
+        image = f"assets/books/web/{slug}.webp"
+        if len(shelf) < 3 and (ROOT / image).is_file():
+            shelf.append(f'<a href="{slug}.html"><img loading="lazy" decoding="async" src="{image}" '
+                         f'width="120" height="184" alt=""><b>{name}</b></a>')
+        else:
+            more.append(f'<li><a href="{slug}.html">{name}</a></li>')
+    if not shelf and not more:
+        return ""
+    covers = f'<div class="home-shelf">{"".join(shelf)}</div>' if shelf else ""
+    other = (f'<details><summary>{t("خلاصه‌های بیشتر", "More summaries")}</summary>'
+             f'<ul>{"".join(more)}</ul></details>') if more else ""
+    return (f'<nav class="home-books" aria-labelledby="book-summaries"><h3 id="book-summaries">'
+            f'{t("خلاصه کتاب‌های تازه", "New book summaries")}</h3>{covers}{other}</nav>')
+
 
 
 ICONS = {
@@ -1159,28 +1210,20 @@ def video_band(items):
 
 
 def tmn_band():
-    """The TMN card on the front page: where Ditoman began (the token, 2022), what TMN is for now,
-    and the three ways in. Same white card and yellow kicker as the learning cards (Dec 2026).
-    Utility, not price: the card says what TMN is used for and never what it may be worth."""
-    steps = [("۲۰۲۲", "2022", "ساخت TMN روی BNB Smart Chain، با نامی برگرفته از تومان", "TMN created on BNB Smart Chain, named after the Toman"),
-             ("۲۰۲۲ تا ۲۰۲۵", "2022 to 2025", "سال‌های بی‌سروصدا: بدون تبلیغ و فروش توکن، صرف این‌که دیتومان باید چه باشد", "The quiet years: no promotion, no token sale, working out what Ditoman should be"),
-             ("۲۰۲۶", "2026", "رسانه‌ی دیتومان راه افتاد؛ مالکیت توکن کنار گذاشته شد و حدود ۲۰٪ عرضه از گردش خارج شد", "The Ditoman publication launched; token ownership renounced and about 20% of supply removed")]
-    tl = "".join(f'<li><b>{t(a, b)}</b><span>{t(c, d)}</span></li>' for a, b, c, d in steps)
-    wp = ('<span class="tm-wp"><a class="tm-act i-fa" lang="fa" href="whitepaper-v5-fa.pdf"><b>وایت‌پیپر</b><span>منطق و مسیر پروژه، به فارسی (PDF)</span></a>'
-          '<a class="tm-act i-en" lang="en" href="whitepaper-v5.pdf"><b>Whitepaper</b><span>The project’s reasoning and direction (PDF)</span></a></span>')
+    """A separate community section. Reward terms and the timeline live on their source pages."""
     return f"""
-    <section class="fp-sec fo-tmn" id="tmn">
-      <div class="tm-top"><span class="fp-kicker">{t("داستان دیتومان", "The Ditoman story")}</span><span class="fo-tmn-k" translate="no"><!--i18n:keep-->TMN<!--/i18n:keep--></span></div>
-      <h2>{t("همه‌چیز از یک توکن شروع شد", "It all started with a token")}</h2>
-      <p class="tm-lead">{t("ایده‌ی دیتومان در سال ۲۰۲۲ با توکن TMN شروع شد. امروز TMN توکن جامعه‌ی این رسانه است و هرچه جامعه‌ی دیتومان بزرگ‌تر شود، کاربرد بیشتری پیدا می‌کند.", "The idea of Ditoman began in 2022 with the TMN token. Today TMN is the community token of this publication, and the larger the Ditoman community grows, the more it is used for.")}</p>
-      <details class="tm-more"><summary><span class="tm-open">{t("داستان کامل را بخوان", "Read the full story")}</span><span class="tm-close">{t("بستن داستان", "Close the story")}</span></summary>
-      <div class="tm-story"><p>{t("سه سال بعد از ساخت توکن، بی‌سروصدا و بدون تبلیغ یا فروش توکن، صرف این شد که روشن شود دیتومان واقعاً باید چه باشد؛ نتیجه، همین رسانه است. حالا TMN ابزار مشارکت خواننده‌هاست: پاداش برای یادگیری، قدردانی از کسانی که به رسانه کمک می‌کنند و دسترسی به بخش‌هایی از جامعه.", "The three years after the token was created were spent quietly, with no promotion and no token sale, working out what Ditoman should really be; this publication is the result. Now TMN is how readers take part: rewards for learning, credit for people who help the publication, and access to parts of the community.")}</p>
-      <ol class="tm-tl">{tl}</ol></div></details>
-      <div class="tm-acts"><a class="tm-act tm-main" href="learn-earn.html"><b>{t("طرح پاداش آموزش", "Learning rewards")}</b><span>{t("ده درس بخوان، در آزمون قبول شو و ۵۰۰٬۰۰۰ TMN پاداش بگیر", "Read ten lessons, pass the test and receive 500,000 TMN")}</span></a>
-      <a class="tm-act" href="tmn.html"><b>{t("صفحه‌ی TMN", "The TMN page")}</b><span>{t("قرارداد، تاریخچه، نقشه‌ی راه و افشای کامل", "Contract, history, roadmap and full disclosure")}</span></a>
-      {wp}</div>
-      <p class="tm-note">{t("TMN ابزار مشارکت است، نه وعده‌ی سود یا توصیه‌ی خرید.", "TMN is a way to take part, not a promise of profit or advice to buy.")}</p>
+    <section class="fp-sec home-tmn" id="tmn" aria-labelledby="tmn-title">
+      <img src="img/home/tmn.webp" width="82" height="82" loading="lazy" alt="">
+      <h2 id="tmn-title">{t("توکن دیتومان", "Ditoman token")} <bdi>TMN</bdi></h2>
+      <p>{t("با داستان توکن دیتومان و نقش آن در طرح پاداش آموزش آشنا شوید.", "Explore the history of the Ditoman token and its role in learning rewards.")}</p>
+      <div class="home-tmn-links">
+        <a href="tmn.html">{t("داستان و مشخصات توکن", "Token history and details")}</a>
+        <a href="learn-earn.html">{t("طرح پاداش آموزش", "Learning rewards")}</a>
+        <a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf">وایت‌پیپر</a><a class="i-en" lang="en" href="whitepaper-v5.pdf">Whitepaper</a>
+      </div>
+      <small>{t("توکن دیتومان از تحریریه مستقل است. این معرفی توصیه به خرید نیست.", "TMN is separate from editorial coverage. This is not a recommendation to buy.")}</small>
     </section>"""
+
 
 
 def edition_links():
@@ -1664,6 +1707,7 @@ def shell(name, title_fa, title_en, desc_fa, body, active=None, desc_en=None, sh
 
 
 def credits_page(items):
+    import home_page
     by_slug = {x["u"][:-5]: x for x in items}
     kinds = {"real": ("واقعی", "Real"), "archive": ("آرشیوی", "Archive"), "related": ("مرتبط", "Related"), "subject": ("موضوعی", "Subject")}
     rows = []
@@ -1688,7 +1732,7 @@ def credits_page(items):
       <p>{t("هر گزارش دو تصویر دارد: کاور طراحی‌شده برای شبکه‌های اجتماعی و یک عکس بدون نوشته برای سایت. این صفحه منبع، صاحب اثر و مجوز هر عکس را نشان می‌دهد. «واقعی» یعنی عکس خودِ موضوع گزارش، «آرشیوی» یعنی عکس واقعی ولی قدیمی‌تر از همان موضوع، و «مرتبط» یعنی عکسی واقعی که فقط موضوع را نشان می‌دهد.",
               "Every report has two images: a designed cover for social media and a text-free photo for the site. This page lists the source, author and licence of each photo. Real means the subject of the report itself, Archive means a real but older photo of that subject, and Related means a real photo that only illustrates the topic.")}</p>
     </section>
-    <section class="pc">{''.join(rows)}</section>"""
+    <section class="pc">{home_page.credit_rows(t, keep, esc)}{''.join(rows)}</section>"""
     return shell("photo-credits.html", "منابع تصاویر | دیتومان", "Photo credits | Ditoman", "منبع، صاحب اثر و مجوز عکس‌های دیتومان.", body,
                  desc_en="Source, author and licence of every photo used on Ditoman.")
 
@@ -1823,7 +1867,7 @@ def auto_band(items):
     if len(mine) < 3:
         return ""
     return f"""
-    <section class="fp-sec fp-desk fp-auto dm-sec" style="--dk:#C44B27" id="auto">
+    <section class="fp-sec fp-desk fp-auto dm-sec" id="auto">
       {head("خودرو و حمل‌ونقل", "Cars and transport", "automotive.html")}
       <div class="fp-three">{''.join(card(x) for x in mine)}</div>
     </section>"""
@@ -2075,7 +2119,7 @@ def housing_col(items):
     rows = "".join(headline(x) for x in [x for x in items if x["u"] in want][:3])
     if not rows:
         return ""
-    return (f'<div class="tb-col dm-sec" style="--dk:#3E7CB1">{head("معماری، ساختمان و مسکن", "Architecture, building and housing", "housing.html")}'
+    return (f'<div class="tb-col dm-sec">{head("معماری، ساختمان و مسکن", "Architecture, building and housing", "housing.html")}'
             f'<div class="tb-list">{rows}</div></div>')
 
 
@@ -2087,8 +2131,11 @@ def topics_band(items):
     for key in ("health", "culture"):
         d = TOPICS[key]
         rows = "".join(headline(by[u]) for u in d["stories"][:3] if u in by)
-        cols.append(f'<div class="tb-col dm-sec" style="--dk:{d["color"]}">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
+        if rows:
+            cols.append(f'<div class="tb-col dm-sec">{head(d["fa"], d["en"], d["href"])}<div class="tb-list">{rows}</div></div>')
     cols = [c for c in cols if c]
+    if not cols:
+        return ""
     return f'<section class="fp-sec fp-topics{" tb-3" if len(cols) == 3 else ""}">{"".join(cols)}</section>'
 
 
@@ -2142,7 +2189,7 @@ body:not(#_) main.fp .dm-sec > .fp-head .fp-more { align-self: center; white-spa
 # 1 lead and editors' picks, 2 latest, 3 markets, 4 inside Iran, 5 the Tehran banner and quick paths, 6 Lights On,
 # 7 science and technology, 8 life and culture, 9 learning and TMN, 10 the footer (nav_v2.py writes it). The first
 # element of each part carries data-fs="N"; HOME_JS reports to analytics how far down each visitor came.
-HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "tehran", "lights-on", "science-tech", "life-culture", "learning", "footer"]
+HOME_PARTS = ["lead", "latest", "markets", "inside-iran", "iran-areas", "lights-on", "science-tech", "life-culture", "learning", "footer"]
 
 
 def part(n, block):
@@ -2154,8 +2201,10 @@ def market_tools():
     """Part 3: the stock exchange and the market calendar, in the same box as the practical guides."""
     return f"""
     <section class="fp-sec fp-guides dm-sec" id="market-tools">
-      {head("بورس و تقویم بازار", "Stock exchange and market calendar", "markets.html")}
+      {head("بورس و تقویم بازار", "Bourse and calendar", "tools.html")}
       <div class="gb-in">
+        <a class="gb-main" href="prices.html#profit"><b>{t("ترازوی دیتومان", "Ditoman Scale")}</b>
+          <span>{t("سود معامله را با تغییر ارزش پول مقایسه کنید.", "Compare a trade’s gain with the change in the value of money.")}</span></a>
         <a class="gb-main" href="bourse.html"><b>{t("تالار بورس", "Stock exchange")}</b>
           <span>{t("بورس و فرابورس تهران؛ نمای بازار و جست‌وجوی شرکت‌های بورسی", "Tehran Stock Exchange and Fara Bourse: market view and a search of listed companies")}</span></a>
         <a class="gb-main" href="calendar.html"><b>{t("تقویم بازار", "Market calendar")}</b>
@@ -2288,23 +2337,16 @@ def _front(items):
     else:
         feed = [x for x in items if x["desk"] not in ("library",)]
         lead_pool = lead_items([x for x in feed if x["k"] == "story"])
-    shown = {x["u"] for x in lead_pool[:4]}
-    rest = [x for x in feed if x["u"] not in shown]   # a story in the lead is not repeated in the section bands below
-    auto = auto_band(items)
-    body = (part(1, lead(lead_pool) if lead_pool else "")
-            + part(2, latest(rest))
-            + part(3, desk_band("markets", rest, 6, numbers=True)) + f'<div class="fp-pair">{living()}{market_tools()}</div>'
-            + part(4, navigator()) + f'<div class="fp-pair">{guides_band()}{market_day()}</div>'
-            + part(5, banner()) + quick()
-            + part(6, desk_band("lights", rest, 5, layout="feature"))
-            + part(7, desk_band("technology", rest, 6, layout="grid3"))
-            + (video_band(feed) if not LIVE else "")
-            + (part(8, auto) + topics_band(items) if auto else part(8, topics_band(items)))
-            + part(9, learn_library(items)) + tmn_band()
-            + HOME_JS)
-    return shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
+    import types
+    import home_page
+    body = home_page.body(types.SimpleNamespace(**globals()), items, feed, lead_pool) + HOME_JS
+    page = shell("index.html" if LIVE else "front.html", "دیتومان؛ اقتصاد، فناوری و فرصت‌های ایران و جهان به زبان ساده",
                  "Ditoman: economy, technology and opportunity in Iran and the world, made simple",
                  "دیتومان؛ رسانه‌ی اقتصاد، فناوری، آموزش و شناخت ایران با داده.", body, show_editions=LIVE, extra_css=HOME_CSS)
+    if not LIVE:
+        import nav_v2
+        return nav_v2.home_order(page)
+    return page
 
 
 def hub(key, items):
@@ -2513,14 +2555,18 @@ def main():
             for f in (ROOT / name, ROOT / name.replace(".html", ".en.html")):
                 f.write_text(hl.put(f.read_text(encoding="utf-8"), f.name), encoding="utf-8")   # every language this page exists in
                 build_seo.process(f)
+    import nav_v2
     if LIVE:   # navigation v2 on the Persian and English pages written here (scripts/nav_v2.py)
-        import nav_v2
         nav_v2.run([ROOT / n for name in pages for n in (name, name.replace(".html", ".en.html"))])
     for f, old in kept.items():
         new = f.read_text(encoding="utf-8")
         a, b = re.search(r"<main\b.*?</main>", old, re.S), re.search(r"<main\b.*?</main>", new, re.S)
         if a and b:
-            f.write_text(old[:a.start()] + b.group(0) + old[a.end():], encoding="utf-8")
+            merged = old[:a.start()] + b.group(0) + old[a.end():]
+            # Migrate the old home shell once. Subsequent refreshes leave the header and footer alone.
+            if nav_v2.HOME_STYLE not in merged:
+                merged = nav_v2.apply(merged, f.name, names) if LIVE else nav_v2.home_order(merged)
+            f.write_text(merged, encoding="utf-8")
     if HOME_ONLY:   # served in Persian only (Search upkeep does this for the other pages at its end)
         import fa_only
         for p in (ROOT / home, ROOT / home.replace(".html", ".en.html")):   # apply() leaves an English page's text alone

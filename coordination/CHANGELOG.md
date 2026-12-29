@@ -8,6 +8,13 @@
 ## 2026-12-27 · Claude (project chat)
 - Telegram posts for three reports never announced: iran-top-500-companies, iran-bank-card-sheba-codes, iran-nanofilters-power-plants (square photos in social/<slug>/tg.jpg). Management's order.
 
+## 2026-12-29 · CL-2026-12-29-01 · Claude (project chat): new home page, by management's order, during the freeze
+- دستور مدیر: «۳ ۴ ۵ اوکی منتشر کن». فقط index.html و index.en.html: چیدمان تازه‌ی صفحه‌ی اول؛ پس از این، چیدمان تا ۳۱ مارس ۲۰۲۷ قفل است.
+- `scripts/home_page.py` بدنه‌ی صفحه، `home.css` ظاهر آن (فقط همین دو صفحه)؛ `scripts/build_front.py` و `scripts/nav_v2.py` آن را صدا می‌زنند. پایه: شاخه‌ی codex/ditoman-home-fa-en-20261228 (جداگانه ادغام نشود).
+- چهار کارت: چراغ روشن، بانک شرکت‌ها، ترازوی دیتومان، یادگیری. ده عکس واقعی و دارای مجوز در `img/home/`؛ صاحبان عکس‌ها در photo-credits.html.
+- آزمون: ۳۲۰، ۳۶۰، ۳۹۰، ۷۶۸ و ۱۴۴۰ پیکسل، فارسی و انگلیسی؛ home_check قبول. هشت زبان دیگر تغییری نکرده‌اند.
+- بازگشت: revert همین commit و اجرای workflow «Home page» با full=true.
+
 ## FREEZE — تا ۳۱ مارس ۲۰۲۷ (۱۱ فروردین ۱۴۰۶)
 
 از ۱۸ دسامبر ۲۰۲۶ تا ۳۱ مارس ۲۰۲۷ سایت منجمد است. **فقط محتوا** اضافه می‌شود: خبر و گزارش، خلاصه‌ی کتاب، قیمت‌ها (و پست‌های تلگرام همین محتوا).
