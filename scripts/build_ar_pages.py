@@ -41,7 +41,7 @@ AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-col
 AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses-2c-iran-water', 'iran-crypto-sanctions-pressure']]
 AR_PAGES += [f"{n}.html" for n in ["bitcoin-50k-trust-or-new-era", "xdrive-personalized-cancer-treatment", "eco-summit-tehran-regional-trade"]]
 AR_PAGES += ["iran-solar-528mw-dec-2026.html"]
-AR_PAGES += [f"{n}.html" for n in ["divandarreh-hydroponic-greenhouse", "fakoor-sanat-180m-euro-dri-plant", "hormuz-oil-household-economy", "iran-canned-food-ready-meals-export", "iran-shetab-mir-card-payment-russia", "iran-trademark-ranking-global-brand-export", "kashan-ornamental-fish-industry", "reshadat-q4-living-platform-sadra"]]   # reports for the neighbours, 29 Dec 2026
+AR_PAGES += [f"{n}.html" for n in ["azadi-milad-towers-tehran", "divandarreh-hydroponic-greenhouse", "fakoor-sanat-180m-euro-dri-plant", "hormuz-oil-household-economy", "iran-canned-food-ready-meals-export", "iran-shetab-mir-card-payment-russia", "iran-trademark-ranking-global-brand-export", "kashan-ornamental-fish-industry", "liqvan-cheese-ripening-caves", "reshadat-q4-living-platform-sadra"]]   # reports for the neighbours, 29 Dec 2026
 AR_PAGES += [f"{n}.html" for n in ["creative-destruction-schumpeter-economic-progress", "information-overload-uncertainty-tolerance", "medicine-beyond-earth-iss-research"]]
 AR_PAGES += [f"{n}.html" for n in ['rolls-royce-zeekr-ultra-luxury-redefined', 'gulf-shared-economic-security', 'starlink-dual-use-connectivity']]
 FA = re.compile(r"[؀-ۿ]")
@@ -81,7 +81,7 @@ def tr(raw, where):
     if not FA.search(t):
         # English-only text on a bilingual page: translate only when a translation exists
         return D.get(t)
-    out = D.get(t) or ar_rules.apply(t)
+    out = D.get(f"{str(where).split('.html')[0]}: {t}") or D.get(t) or ar_rules.apply(t)   # page-specific key first, as in build_lang_pages.py
     if out is None and t.endswith(" | دیتومان") and D.get(t[:-len(" | دیتومان")]):   # the site name added since
         out = D[t[:-len(" | دیتومان")]] + " | ديتومان"
     if out is None:

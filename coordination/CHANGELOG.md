@@ -4,6 +4,10 @@
 
 ## 2026-12-29 · Claude (project chat)
 - Two articles by management order (FA+EN, PDF): bis-basel-bank-of-central-banks-history, how-countries-write-ai-rules-red-flag-act. Documented history only; no unverified claims.
+## 2026-12-29 · CL-2026-12-29-12 · دو گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `azadi-milad-towers-tehran`، `liqvan-cheese-ripening-caves`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
 ## 2026-12-29 · CL-2026-12-29-11 · صفحه‌ی آموزش با ۱۰۰ درس در هشت زبان (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه صفحه اول و همه قسمت ایران رو توی همه زبانا داشته باشیم»)؛ استثنای FREEZE، نوع content و template.
 - متن‌های تازه‌ی صفحه‌ی آموزش (۱۰ مسیر، درس‌های ۸۱ تا ۱۰۰) به ترکی، روسی، آلمانی، فرانسوی، اسپانیایی، پرتغالی و چینی. بی این‌ها نسخه‌ی این زبان‌ها روی ۸۰ درس می‌ماند.
