@@ -40,3 +40,10 @@ def localise(page, lang, tr, name, pages):
         d["H"] = {b: f"iran-{b}.{lang if f'iran-{b}' in pages else 'en'}.html" for b in d["B"]}
         return m[1] + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m[3]
     return BLOCK.sub(one, page)
+
+
+def fit_names(s):
+    """Company tiles without a logo carry the name of their field in small type: a long translation is set smaller, so
+    that it stays inside the tile (companies page, 29 Dec 2026)."""
+    return re.sub(r'(<text x="200" y="64"[^>]*? font-size=")17("[^>]*>)([^<]{35,})(</text>)',
+                  lambda m: f"{m[1]}{17 * 34 / len(m[3]):.1f}{m[2]}{m[3]}{m[4]}", s)

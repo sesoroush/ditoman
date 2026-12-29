@@ -24,6 +24,7 @@ import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: othe
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import ar_rules  # noqa: E402
 import hl  # noqa: E402
+import lang_rules  # noqa: E402
 import mapdata  # noqa: E402
 import unesco_page  # noqa: E402
 from population import charts  # noqa: E402
@@ -33,7 +34,8 @@ BASE = "https://ditoman.com/"
 # index.ar.html is the Arabic edition home page made by build_front.edition("ar") (3 Dec 2026).
 AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
-AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html", "iran-unesco.html"]   # Iran Navigator branch pages (27 Dec 2026)
+AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html", "iran-unesco.html"]
+AR_PAGES += ["iran-technology.html", "companies.html", "iran-services.html", "iran-vehicles.html", "iran-built.html", "navigator.html"]   # the rest of the Iran section (29 Dec 2026)   # Iran Navigator branch pages (27 Dec 2026)
 AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
 AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses-2c-iran-water', 'iran-crypto-sanctions-pressure']]
@@ -48,11 +50,13 @@ HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 ATTRS = ("alt", "title", "aria-label", "placeholder", "data-fa", "data-fa-label", "data-kicker")
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n  '
         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />\n  '
-        '<link rel="stylesheet" href="ar.css?v=20261203a" />')
+        '<link rel="stylesheet" href="ar.css?v=20261229a" />')
 
 D = {}
 for f in sorted((ROOT / "data" / "i18n" / "src").glob("ar-*.json")):
     D.update(json.loads(f.read_text(encoding="utf-8")))
+for _k in [k for k in D if k.endswith(" | دیتومان")]:   # a title that has since lost the site name at its end
+    D.setdefault(_k[:-len(" | دیتومان")], re.sub(r" \| ديتومان$", "", D[_k]))
 missing = {}
 
 
@@ -80,7 +84,7 @@ def tr(raw, where):
     if out is None:
         missing.setdefault(t, where)
         return None
-    return out
+    return out.translate(ar_rules.AR_DIG)
 
 
 def tr_text(m, where):
@@ -203,6 +207,8 @@ def make_ar(src, name):
         if target in AR_PAGES:
             return f'{m.group(1)}"{ar_name(target)}{rest}"'
         if (ROOT / (target[:-5] + ".en.html")).exists():   # like the other seven languages (27 Dec 2026)
+            if rest and f'id="en-{rest[1:]}"' in (ROOT / (target[:-5] + ".en.html")).read_text(encoding="utf-8"):
+                rest = "#en-" + rest[1:]   # the English page prefixes the anchors of its sections
             return f'{m.group(1)}"{target[:-5]}.en.html{rest}"'
         return m.group(0)
     s = re.sub(r'(href=)"([a-z0-9\-]+\.html)(#[^"]*)?"', link, s)
@@ -213,6 +219,9 @@ def make_ar(src, name):
         return f"social/{folder}/{new}.webp" if (ROOT / "social" / folder / f"{new}.webp").exists() else m.group(0)
     s = re.sub(r'social/([^/"\s]+)/(card|thumb|post)\.webp', cover, s)
     s = re.sub(r'(href=)"(\./?)"', lambda m: 'href="index.ar.html"', s)
+    if name == "learn.html":
+        s = lang_rules.english_cards(s)
+        s = re.sub(r'<h3>[A-Za-z0-9 .]+</h3>\s*<span lang="fa">([^<]*)</span>', r'<h3 lang="fa">\1</h3>', s)   # the English line above it goes
     # month names that page scripts write later (prices chart): Arabic spelling of the Iranian months
     s = s.replace('["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"]',
                   '["فروردين","أرديبهشت","خرداد","تير","مرداد","شهريور","مهر","آبان","آذر","دي","بهمن","إسفند"]')
@@ -225,11 +234,11 @@ def make_ar(src, name):
 
 
 def main():
-    for name in AR_PAGES:
+    for name in sorted(AR_PAGES, key=lambda n: n == "index.html"):   # the home page last: its headlines are read from the pages built just before
         p = ROOT / name
         if name == "index.html":   # the Arabic edition home page (see build_front.edition)
             import build_front
-            src = strip(build_front.edition("ar"))
+            src = strip(NAV2.edition(build_front.edition("ar"), "index.html", {f.name for f in ROOT.glob("*.html")}, "ar"))
         else:
             src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         (ROOT / ar_name(name)).write_text(make_ar(src, name), encoding="utf-8")
@@ -241,6 +250,8 @@ def main():
                     twin.write_text(t2, encoding="utf-8")
     (ROOT / "data" / "i18n" / "ar-missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"{len(AR_PAGES)} Arabic pages; {len(missing)} strings still in Persian")
+    for t, where in list(missing.items())[:10]:   # in the log of the run: what to translate next
+        print("  ", where, "|", t[:160])
 
 
 if __name__ == "__main__":

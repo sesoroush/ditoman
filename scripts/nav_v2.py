@@ -63,7 +63,7 @@ COLS5 = [
         ("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets"),
         ("calendar.html", "تقویم بازار", "Market calendar", "calendar")]),
     (("درون ایران", "Inside Iran"), [
-        ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
+        ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"), ("companies.html", "بانک شرکت‌ها", "Company database", "companies"),
         ("markets-atlas.html", "اطلس بازارهای ایران و جهان", "Atlas of Iran and world markets", "iran"),
         ("iran-services.html", "سامانه‌های ایران", "Iran's online services", "guides"),
         ("navigator.html", "راهنمای مجوزهای کسب‌وکار", "Business licence guide", "whitepaper")]
@@ -104,6 +104,7 @@ def header(name, en_page, names):
     base = name.replace(".en.html", ".html")
     home = "index.en.html" if en_page else "/"  # Persian home uses its canonical URL
     iran = link("iran.html", en_page, names)
+    iran_tab = "Inside Iran"   # on the home page too since 29 Dec 2026: the same words as the Persian tab and every other page
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
         f'<a class="hd2-tl{" hd2-bourse" if "bourse" in href else ""}{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
@@ -116,12 +117,17 @@ def header(name, en_page, names):
         f'    <div class="wrap nav hd2-bar">\n      <div class="hd2-acc">{F.MENU_BTN}</div>\n      {F.brand_link(home)}\n'
         f'      <div class="nav-right"></div>\n    </div>\n'
         f'    <nav class="hd2-tabs" aria-label="اصلی | Main">{tab(home, "خانه", "Home", base == "index.html")}'
-        f'{tab(iran, "درون ایران", "Inside Iran", base == "iran.html")}</nav>\n'
+        f'{tab(iran, "درون ایران", iran_tab, base == "iran.html")}</nav>\n'
         f'    {panel(en_page, names)}\n  </header>')
 
 
+HOME_STYLE = '<link rel="stylesheet" href="home.css">'
+
+
 def home_order(s):
-    """Home opens with the lead story and the editors' picks; the brand banner and quick links follow the news."""
+    """Preserve the order emitted by the home builder, including its access links."""
+    if HOME_STYLE not in s:
+        s = s.replace("</head>", HOME_STYLE + "\n</head>", 1)
     # Since 17 Dec 2026 build_front.py writes the home page in its final order (ten parts marked data-fs="N",
     # the banner is part 5): nothing is moved here any more.
     if 'data-fs="' in s:
@@ -154,6 +160,7 @@ def restore(s):
     """The page exactly as build_chrome left it, before this script: for build_chrome, the language builders and
     every script that reads a page's header. The old header travels with the page, compressed, in one comment."""
     s = seo_titles.plain(fa_only.restore(s))   # first: the English half of a Persian page back in its place, and its own title
+    s = s.replace(HOME_STYLE + "\n", "", 1)
     s = map_restore(desc_restore(h1_restore(foot_restore(prices_restore(s)))))
     m = STASH.search(s)
     if not m or 'class="hd2"' not in s:
@@ -189,7 +196,7 @@ def apply(s, name, names):
         s = s.replace("</header>", "</header>" + TK_NEW, 1)
     if 'data-nav="2"' not in s:
         s = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} data-nav="2">', s, count=1)
-    s = foot_apply(s, en_page, names)
+    s = foot_apply(s, en_page, names, home=name in ("index.html", "index.en.html"))
     s = h1_apply(s, name, en_page, names)
     s = desc_apply(s, name)
     s = map_apply(s, name)
@@ -203,6 +210,28 @@ def apply(s, name, names):
 # ---------- One language per H1 (11 Dec 2026) ----------
 # A page with its own twin (X.html and X.en.html) shows only its language; the other language's half of the main
 # heading is kept in a comment, so restore() hands the language builders the bilingual heading they expect.
+def edition(s, name, names, lang=""):
+    """The home page of another language, with the menu, footer and stylesheet of the Persian and English one (manager,
+    29 Dec 2026). It is built afresh every time, so no copy of the old header travels with it."""
+    s = home_order(apply(s, name, names))
+    fa = name == "index.html"   # the Arabic page is made from the Persian one, the seven others from the English one
+    for label, own in (("بازارها | Markets", ("بازارها", "Markets")), ("اصلی | Main", ("منوی اصلی", "Main menu")),
+                       ("همه‌ی بخش‌ها | All sections", ("همه‌ی بخش‌ها", "All sections")), ("Ditoman | دیتومان", ("دیتومان", "Ditoman"))):
+        s = s.replace(f'aria-label="{label}"', f'aria-label="{own[0 if fa else 1]}"')
+    if fa:
+        s = s.replace("whitepaper-v5-fa.pdf", "whitepaper-v5.pdf")   # English is nearer to an Arab reader than Persian
+    else:
+        for old in re.findall(DMETA, s):
+            s = s.replace(old, re.sub(r'content="[^"]*"', f'content="{DESC_EN}"', old), 1)
+    # "Other editions" in the footer: Persian and English too, and not the language of the page itself. Full addresses,
+    # so that the language builders do not turn them into this language's own home page.
+    s = re.sub(rf'<a href="index\.{lang}\.html" hreflang="{lang}"[^>]*>[^<]*</a>(?: · )?', "", s) if lang else s
+    s = re.sub(r'(<p class="fo-eds">.*?</span> )(?=<a )', lambda m: m[1] + '<!--i18n:keep--><a href="https://ditoman.com/" hreflang="fa" lang="fa-IR">فارسی</a> · '
+               '<a href="https://ditoman.com/index.en.html" lang="en">English</a><!--/i18n:keep--> · ', s, count=1, flags=re.S)
+    s = re.sub(r"</a> · </p>", "</a></p>", s)
+    return re.sub(r"<!--nav(?:1|1f|2h|2d|2m):[A-Za-z0-9+/=]*-->", "", s)
+
+
 HSTASH = re.compile(r"<!--nav2h:([A-Za-z0-9+/=]*)-->")
 
 
@@ -229,6 +258,7 @@ def h1_restore(s):
 
 
 # ---------- Home description (Persian): a fuller snippet for search results, Persian home only (11 Dec 2026) ----------
+DESC_EN = "Ditoman is an independent media site with Iranian roots: economy and markets, gold and dollar prices, technology, free lessons and Iran in data."   # the seven editions made from the English page
 DESC = {"index.html": "دیتومان، رسانه‌ی مستقل دانش و تحلیل با ریشه‌ی ایرانی و نگاه جهانی: اخبار اقتصاد و بازار، قیمت دلار و طلا، تالار بورس، فناوری، آموزش و شناخت ایران."}
 DSTASH = re.compile(r"<!--nav2d:([A-Za-z0-9+/=]*)-->")
 DMETA = r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*"\s*/?>'
@@ -293,7 +323,7 @@ EDITIONS = [("ar", "العربية"), ("zh", "中文"), ("tr", "Türkçe"), ("ru
 FCOLS = [(head, [(h, fa, en) for h, fa, en, _ in items]) for head, items in COLS5]   # the same five columns as the menu
 
 
-def footer(en_page, names, logo):
+def footer(en_page, names, logo, home=False):
     t = lambda fa, en: f'<span class="i-fa" lang="fa">{fa}</span><span class="i-en" lang="en">{en}</span>'
     cols = []
     for (hfa, hen), items in FCOLS:
@@ -307,8 +337,9 @@ def footer(en_page, names, logo):
           '<a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a>')
     org_links = "".join(wp if h == "whitepaper" else f'<a href="{link(h, en_page, names)}">{t(fa, en)}</a>' for h, fa, en, _ in ORG)
     chan_links = "".join(f'<a href="{h}" target="_blank" rel="noopener noreferrer">{t(fa, en)}</a>' for h, fa, en in CHANNELS)
+    channels = t("دنبال کنید", "Follow us") if home else t("کانال‌ها", "Channels")
     org = (f'<p><span class="fo-org-h">{t("دیتومان", "Ditoman")}</span>{org_links}</p>'
-           f'<p><span class="fo-org-h">{t("کانال‌ها", "Channels")}</span>{chan_links}</p>')
+           f'<p><span class="fo-org-h">{channels}</span>{chan_links}</p>')
     eds = " · ".join(f'<a href="index.{c}.html" hreflang="{c}" lang="{c}">{n}</a>' for c, n in EDITIONS)
     year = time.gmtime().tm_year
     return ('<footer class="fo fo2">\n    <div class="fo-in">\n'
@@ -320,7 +351,7 @@ def footer(en_page, names, logo):
             '    </div>\n  </footer>')
 
 
-def foot_apply(s, en_page, names):
+def foot_apply(s, en_page, names, home=False):
     if 'class="fo fo2"' in s:
         old = None
     else:
@@ -333,7 +364,7 @@ def foot_apply(s, en_page, names):
     logo = lg.group(0) if lg else ""
     if not en_page:
         logo = logo.replace('href="index.html"', 'href="/"', 1)
-    new = footer(en_page, names, logo)
+    new = footer(en_page, names, logo, home=home)
     if old is None:
         return re.sub(r'<footer class="fo fo2">.*?</footer>', lambda _: new, s, count=1, flags=re.S)
     return s.replace(old, new + "<!--nav1f:" + pack(old) + "-->", 1)
@@ -600,8 +631,9 @@ PRICES_JS = r"""
         return '<li><span><span lang="fa">' + f[1] + '</span><span lang="en">' + f[2] + '</span></span><span>' + nf(s[f[0]]) + ' <small><span lang="fa">تومان/کیلو</span><span lang="en">toman/kg</span></small></span></li>';
       }).join("");
       document.getElementById("foodList").innerHTML = li;
-      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + s.period + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
-      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + s.period + " average");
+      var periodEn = String(s.period).replace(/(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)/, function (m) { return { "فروردین": "Farvardin", "اردیبهشت": "Ordibehesht", "خرداد": "Khordad", "تیر": "Tir", "مرداد": "Mordad", "شهریور": "Shahrivar", "مهر": "Mehr", "آبان": "Aban", "آذر": "Azar", "دی": "Dey", "بهمن": "Bahman", "اسفند": "Esfand" }[m]; }).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + periodEn + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
+      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + periodEn + " average");
     }).catch(function () {});
 
     // the report archive: the latest month first, the rest on request

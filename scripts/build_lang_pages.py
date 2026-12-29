@@ -61,10 +61,12 @@ def norm(s):
 MAX_MISSING = 20
 
 
-def run(lang, names):
+def run(lang, names, only=None):
     D = {}
     for f in sorted((ROOT / "data" / "i18n" / "src").glob(f"{lang}-*.json")):
         D.update(json.loads(f.read_text(encoding="utf-8")))
+    for k in [k for k in D if k.endswith(" | Ditoman")]:   # a title that has since lost the site name at its end
+        D.setdefault(k[:-len(" | Ditoman")], re.sub(r" \| Ditoman$", "", D[k]))
     missing = {}
 
     def tr(raw, where):
@@ -108,9 +110,9 @@ def run(lang, names):
                 raw = m.group(0)
                 out = tr(raw, name)
                 if out is None:
-                    return raw
+                    return raw if name.startswith(("lesson", "learn", "prices")) else lang_rules.numbers(lang, raw)
                 lead, trail = raw[: len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
-                return lead + html.escape(out, quote=False) + trail
+                return lead + html.escape(lang_rules.glue(lang, out), quote=False) + trail
             seg = re.sub(r"(?<=>)[^<>]+(?=<)", text, seg)
 
             def attr(m):
@@ -140,6 +142,8 @@ def run(lang, names):
             # search engines see one language per page, and the page is lighter
             s = build_en_pages.static_english(s)
 
+        if name.split(".")[0] == "companies":
+            s = mapdata.fit_names(s)
         if name.split(".")[0] == "iran-population-map":
             s = charts.place(s, lang)
         if name.split(".")[0] == "iran-unesco":
@@ -151,6 +155,8 @@ def run(lang, names):
             return f'{m.group(1)}{t}.{lang if ok else "en"}.html'
         s = re.sub(r'(href=(?:&quot;|["\']))([a-z0-9\-]+)(?:\.en)?\.html', link, s)
         s = re.sub(r'(href=)"(\./?)"', lambda m: f'href="index.{lang}.html"', s)
+        if name == "learn":
+            s = lang_rules.english_cards(s)
 
         def cover(m):
             folder, kind = m.group(1), m.group(2) or ""
@@ -174,12 +180,12 @@ def run(lang, names):
         return s
 
     built = []
-    for name in names:
+    for name in (names if only is None else only):
         p = ROOT / f"{name}.en.html"
         if name == "index":   # each language has its own edition home page (build_front.edition)
             import build_front
             every = {f.name for f in ROOT.glob("*.html")}
-            src = strip(build_en_pages.make_en(build_front.edition(lang), "index.html", every))
+            src = strip(NAV2.edition(build_en_pages.make_en(build_front.edition(lang), "index.html", every), "index.en.html", every, lang))
             built.append((name, make(src, name)))
             continue
         if not p.exists():
@@ -198,28 +204,29 @@ def main():
     report = {}
     for lang, names in PAGES.items():
         names = [n for n in names if (ROOT / f"{n}.en.html").exists()]
-        built, missing = run(lang, set(names))
-        left = {}
-        for k, w in missing.items():
-            left.setdefault(w, []).append(k)
-        done = 0
-        for name, out in built:
-            f = ROOT / f"{name}.{lang}.html"
-            # A few new strings (e.g. today's headlines on the homepage) stay in English until
-            # translated; only a page that is largely untranslated is held back.
-            # A page that is largely untranslated is held back; an edition that already exists is kept as it is
-            # (deleting it would break its links and search listing).
-            if len(left.get(name, [])) > MAX_MISSING and "--force" not in sys.argv:
-                continue
-            f.write_text(hl.put(out, name), encoding="utf-8")
-            done += 1
+        left, done = {}, 0
+        # the home page last: its headlines are read from the pages built just before
+        for part in (set(names) - {"index"}, {"index"} & set(names)):
+            built, missing = run(lang, set(names), part)
+            for k, w in missing.items():
+                left.setdefault(w, []).append(k)
+            for name, out in built:
+                f = ROOT / f"{name}.{lang}.html"
+                # A few new strings (e.g. today's headlines on the homepage) stay in English until
+                # translated; only a page that is largely untranslated is held back.
+                # A page that is largely untranslated is held back; an edition that already exists is kept as it is
+                # (deleting it would break its links and search listing).
+                if len(left.get(name, [])) > MAX_MISSING and "--force" not in sys.argv:
+                    continue
+                f.write_text(hl.put(out, name), encoding="utf-8")
+                done += 1
         (ROOT / "data" / "i18n" / f"{lang}-missing.json").write_text(json.dumps(left, ensure_ascii=False, indent=0), encoding="utf-8")
         report[lang] = (done, sum(len(v) for v in left.values()))
         print(lang, f"{done} pages built;", report[lang][1], "strings missing on", len(left), "pages")
-    # hreflang on the other editions of every page that has one
+    # hreflang on every edition of a page, now that all of them exist (the first languages built could not see the later ones)
     for p in ROOT.glob("*.html"):
         b = hl.base_of(p.name)
-        if any((ROOT / f"{b}.{l}.html").exists() for l in PAGES) and p.name.split(".")[-2] not in PAGES:
+        if any((ROOT / f"{b}.{l}.html").exists() for l in PAGES):
             t = p.read_text(encoding="utf-8")
             t2 = hl.put(t, p.name)
             if t2 != t:

@@ -2,11 +2,79 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · CL-2026-12-29-08 · بخش ایران و صفحه‌ی درس‌ها در هشت زبان (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه صفحه اول و همه قسمت ایران رو توی همه زبانا داشته باشیم»)؛ استثنای FREEZE، نوع content و template.
+- شش صفحه‌ی تازه در عربی، ترکی، روسی، آلمانی، فرانسوی، اسپانیایی، پرتغالی و چینی: `iran-technology`، `companies`، `iran-services`، `iran-vehicles`، `iran-built`، `navigator`. متن‌ها دوباره در هر زبان خوانده و حدود ۴۵۰ جمله اصلاح شد (بازخوانی با هوش مصنوعی؛ هنوز بومی‌زبان انسانی نخوانده).
+- `learn` در هشت زبان با هر ۸۰ درس به‌روز شد (نسخه‌های قبلی روی ۵۰ درس مانده بود)؛ درسی که هنوز فقط انگلیسی است برچسب EN دارد.
+- دکمه‌های Email و SMS در صفحه‌های ترجمه‌شده «undefined» نشان می‌داد؛ `share.js` اصلاح شد. عددها در هر زبان با شیوه‌ی همان زبان نوشته می‌شود و وسط عدد یا پیش از علامت‌های فرانسوی خط نمی‌شکند (`scripts/i18n/lang_rules.py`).
+- شرح عکس‌ها و نام ۳۵ شرکت در صفحه‌های عربی بخش ایران به عربی نوشته شد. جست‌وجوی `iran-services` متن روی صفحه را هم می‌گردد.
+- همه‌ی صفحه‌های عربی یک شیوه‌ی رقم دارند (2026، نه ٢٠٢٦). در همه‌ی زبان‌ها: جدول دوستونی `iran-vehicles` در موبایل جا می‌شود، متن معرفی دسته در `companies` تمام‌عرض است، و پیش از لینک «راهنمای مجوزها» در شش صفحه‌ی شاخه فاصله گذاشته شد.
+- آزمون: هر صفحه در هشت زبان در ۳۹۰ و ۱۴۴۰ پیکسل، بی سرریز و بی خطای اسکریپت؛ هیچ رشته‌ی ترجمه‌نشده‌ای نمانده. بازگشت: revert همین کامیت‌ها و اجرای Search upkeep.
+
+## 2026-12-29 · CL-2026-12-29-07 · ساخت لینک‌های درون متن سریع شد (Claude, project chat)
+- `scripts/build_links.py`؛ استثنای FREEZE، نوع infra، برای کامل شدن انتشار CL-2026-12-29-06. دو اجرای Search upkeep در سقف ۴۵ دقیقه نیمه‌کاره ماند: وقتی منو یا نشانی یک اسکریپت در همه‌ی صفحه‌ها عوض شود، ۳٬۱۱۹ صفحه از نو لینک می‌شود و این گام به‌تنهایی بیش از ۲۸ دقیقه می‌کشید (اجرای کامل شبانه هم به همین سقف می‌خورد).
+- حالا برای هر صفحه فقط واژه‌هایی آزموده می‌شود که در همان صفحه هستند: حدود ۲۰ برابر سریع‌تر، با همان لینک‌ها (۱٬۰۲۰ صفحه‌ی اتفاقی با ۱٬۵۶۷ لینک و ۶٬۴۰۱ شکل نوشتن واژه‌ها با روش قبلی مقایسه شد، بی تفاوت).
+- بازگشت: revert همین کامیت.
+
+## 2026-12-29 · Claude (project chat)
+- Two desk articles (FA+EN, PDF): state-companies-408-review, mehrieh-14-coin-cap-fact-check. Telegram after pages are live.
+
+## 2026-12-29 · Claude (project chat)
+- Three desk articles (FA+EN, PDF, licensed photo): spacex-lunarlink-moon-internet, birth-order-firstborn-success-research, zcash-post-quantum-upgrade. Telegram posts follow after the pages are live.
+
+## 2026-12-29 · Claude (project chat)
+- گزارش تازه `independent-living-tehran-30m-salary` (فارسی، انگلیسی، PDF) از PDF مدیریت؛ به دستور مدیر. فقط محتوا.
+
+## 2026-12-29 · Claude (project chat)
+- Expanded three short articles (Kashan ornamental fish, Divandarreh greenhouse, Mashhad potato harvester) in place to full reference length, FA+EN, new PDFs. Correction: Divandarreh first phase is 5 ha of a 10 ha site (not 10 ha operating).
+
+## 2026-12-29 · CL-2026-12-29-06 · صفحه‌ی اول تازه در هشت زبان، با بازخوانی واژه‌ها (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه صفحه اول و همه قسمت ایران رو توی همه زبانا» و «همه رو بذار دیگه، انجام بده»)؛ استثنای FREEZE، نوع template و content.
+- `index.<ar|tr|ru|de|fr|es|pt|zh>.html` با همان چیدمان صفحه‌ی اول فارسی و انگلیسی ساخته می‌شود (`build_front.edition` از راه `home_page.body`، و `nav_v2.edition`). فقط گزارش‌ها و درس‌هایی می‌آیند که در آن زبان هستند؛ لینک به صفحه‌ی انگلیسی برچسب EN دارد. در هر اجرا آخر از همه ساخته می‌شود تا تیترها از صفحه‌های تازه بیایند.
+- واژه‌های صفحه‌ی اول هر زبان بازخوانی شد (بازخوانی با هوش مصنوعی؛ هنوز بومی‌زبان انسانی نخوانده) و فرهنگ واژه‌ها اصلاح شد: عربی برای عراق، امارات، عمان و عربستان (نام خلیج فارس هم در عربی یکدست شد)، ترکی، روسی، آلمانی، فرانسوی، اسپانیایی (۱۱۹ سطر روسی در سه گزارش اسپانیایی)، پرتغالی پرتغال، چینی. صفحه‌ی قیمت‌ها در هشت زبان کامل شد.
+- انگلیسی: «Company bank» شد «Company database»، «Areas of Iran» شد «Iran by topic»، «Gold and coin» شد «Gold and coins»، «Learning rewards» شد «Learn and earn»، سربرگ «Inside Iran». متن صفحه‌ی اول فارسی عوض نشد.
+- پنجره‌ی جست‌وجو و نوار قیمت در هر زبان با واژه و شیوه‌ی عدد همان زبان. پانوشت نسخه‌ها: فارسی و انگلیسی هم اضافه شد.
+- آزمون: هشت زبان در ۳۲۰، ۳۹۰، ۷۶۸ و ۱۴۴۰ پیکسل، بی سرریز، بی خطا، بی عکس شکسته؛ `scripts/test_home_feed.py` قبول. بازگشت: revert همین کامیت و اجرای Search upkeep.
+
+## 2026-12-29 · Claude (project chat)
+- دو گزارش تازه `divandarreh-hydroponic-greenhouse` و `iran-potato-harvester-mashhad` (فارسی، انگلیسی، PDF)؛ به دستور مدیر. فقط محتوا.
+
+## 2026-12-29 · Claude (project chat)
+- گزارش تازه `kashan-ornamental-fish-industry` (فارسی، انگلیسی، PDF)؛ به دستور مدیر. گلخانه دیواندره و کمباین سیب‌زمینی پس از آن. فقط محتوا.
+
+## 2026-12-29 · CL-2026-12-29-05 · نسخه‌ی قدیمی عکس‌های سایت دوم: ۳ روز به جای ۱۴ روز (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («بله ۳ روز»)؛ استثنای FREEZE، نوع infra. `hold_days` در `data/media-site.json` از ۱۴ به ۳ رفت.
+- دلیل: سایت منتشرشده ۱٬۰۶۷ مگابایت برآورد شد (سقف Pages یک گیگ) و حدود ۳۸۷ مگابایت آن نسخه‌ی قدیمی عکس‌هایی بود که صفحه‌ها از سایت دوم می‌خوانند.
+- فایل‌ها در مخزن می‌مانند؛ فقط از انتشار کنار می‌روند. `scripts/test_media_site.py` قبول.
+- بازگشت: `hold_days` را ۱۴ کنید؛ اجرای بعدی Search upkeep نشانی‌های قدیمی را برمی‌گرداند.
+
+## 2026-12-29 · Economy · علائم تجاری ایران، رتبه ۱۲ جهان (news desk)
+- صفحه تازه `iran-trademark-ranking-global-brand-export` (فارسی و انگلیسی، PDF، عکس تلگرام). منبع عددها: WIPO 2026. رتبه ۶۴ خارج، ۴۸ درخواست مادرید و دو درصد کاهش داخل/خارج تأیید نشد و نیامد.
+- Content only. No changes to templates, scripts or workflows.
+
+## 2026-12-29 · Claude (project chat)
+- گزارش مرجع تازه‌ی `iran-export-capacity-map-goods-services` (درون ایران · تجارت و صادرات)، فارسی و انگلیسی، با ۶۲ منبع، چهار نمودار، PDF و عکس تلگرام؛ به دستور مدیر. فقط محتوا؛ هیچ قالب، اسکریپت یا workflow تغییر نکرده است. پست تلگرام پس از بالا آمدن صفحه افزوده می‌شود.
+- `assets/fetch.txt`: سی خط درخواست عکس که پیش‌تر انجام شده بود با «# done:» علامت خورد تا دوباره دانلود نشود. هیچ خطی از کار دیگران پاک نشد.
+
+## 2026-12-29 · Claude (project chat)
+- گزارش تازه‌ی `wealth-beyond-money-today` (زندگی و فرهنگ · سبک زندگی)، فارسی و انگلیسی، با PDF و عکس تلگرام؛ به دستور مدیر. فقط محتوا؛ هیچ قالب، اسکریپت یا workflow تغییر نکرده است. پست تلگرام پس از بالا آمدن صفحه افزوده می‌شود.
+
+## 2026-12-29 · Claude (project chat)
+- Management's rule: at least 9 minutes between one Telegram post and the next. telegram.yml now queues and waits; push posts as usual, no need to time them by hand.
+
 ## 2026-12-27 · Claude (project chat)
 - Management's order: five popular reference reports sent to Telegram again, ~15 min apart, updated text and real photos (telegram/drafts/resend-*.md, social/<slug>/tg-resend.jpg). Sent by manual dispatch; do not resend.
 
 ## 2026-12-27 · Claude (project chat)
 - Telegram posts for three reports never announced: iran-top-500-companies, iran-bank-card-sheba-codes, iran-nanofilters-power-plants (square photos in social/<slug>/tg.jpg). Management's order.
+
+## 2026-12-29 · CL-2026-12-29-01 · Claude (project chat): new home page, by management's order, during the freeze
+- دستور مدیر: «۳ ۴ ۵ اوکی منتشر کن». فقط index.html و index.en.html: چیدمان تازه‌ی صفحه‌ی اول؛ پس از این، چیدمان تا ۳۱ مارس ۲۰۲۷ قفل است.
+- `scripts/home_page.py` بدنه‌ی صفحه، `home.css` ظاهر آن (فقط همین دو صفحه)؛ `scripts/build_front.py` و `scripts/nav_v2.py` آن را صدا می‌زنند. پایه: شاخه‌ی codex/ditoman-home-fa-en-20261228 (جداگانه ادغام نشود).
+- چهار کارت: چراغ روشن، بانک شرکت‌ها، ترازوی دیتومان، یادگیری. ده عکس واقعی و دارای مجوز در `img/home/`؛ صاحبان عکس‌ها در photo-credits.html.
+- آزمون: ۳۲۰، ۳۶۰، ۳۹۰، ۷۶۸ و ۱۴۴۰ پیکسل، فارسی و انگلیسی؛ home_check قبول. هشت زبان دیگر تغییری نکرده‌اند.
+- بازگشت: revert همین commit و اجرای workflow «Home page» با full=true.
+- CL-2026-12-29-02، رفع خرابی: Search upkeep از ۰۸:۵۸ با نوع عکس «photo» در data/editorial.json متوقف می‌شد (credits_page)؛ برچسب گزارش تازه دیگر از «خبر و تحلیل» خوانده نمی‌شود و بخش اصلی گزارش می‌آید (home_feed.py).
 
 ## FREEZE — تا ۳۱ مارس ۲۰۲۷ (۱۱ فروردین ۱۴۰۶)
 
@@ -14,6 +82,54 @@
 - ساختار، منو، قالب‌ها، طراحی، فونت‌ها، رنگ‌ها، لوگو و نشانی‌ها تغییر نمی‌کنند.
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
+
+### 2026-12-29 · Site review follow-up, by management's approval
+- `bank-credit-non-oil-exports-iran`: ردیف ۰٫۲۱ به جدول برگشت (منبع تریبون اقتصاد، بازنشر اکوایران، را مدیر خواند و تأیید کرد)؛ نام ردیف‌های ۰٫۲۱ و ۰٫۱۸ «مدل اصلی / main model» شد.
+- برچسب‌های گزارش دبی («چین» حذف) و شتاب–میر؛ کاور اسکناس یورو ۱۶:۹ شد (فقط فایل عکس)؛ دو لینک بخش‌دار صفحه‌های عربی.
+- استثنای FREEZE با تأیید مدیر: دو خط در `scripts/build_ar_pages.py` برای همان لینک‌ها.
+- گزارش دورکاری تغییر نکرد. طراحی و صفحه‌ی اول دست نخورد؛ پست تلگرام فرستاده نشد. بازگشت: revert همین merge.
+
+### 2026-12-29 · Site review fixes (content and HTML), by management's approval
+- تاریخ شمسی پنج گزارش، لینک ویکی‌پدیای گزارش شتاب–میر، چند خطای نگارشی فارسی و انگلیسی، و نسخه‌ی انگلیسی فهرست منابع `ai-health-early-detection`.
+- ردیف ۰٫۲۱ به جدول `bank-credit-non-oil-exports-iran` اضافه نشد: متن منبع اکوایران مستقیم خوانده نشد.
+- HTML: بستن `div` جاافتاده و حذف تگ‌های بسته‌ی اضافه در صفحه‌های گزارش؛ DOM رندرشده پیش و پس از تغییر یکسان بود. دو صفحه‌ی `bitcoin-realized-loss-292-billion.html` و `persepolis-women-academy-football-revenue.html` به‌خاطر تداخل، نسخه‌ی main ماندند.
+- استثنای FREEZE با تأیید مدیر، فقط برای نام ماه در نسخه‌ی انگلیسی صفحه‌ی قیمت‌ها: `scripts/nav_v2.py` (و `prices.html`، `prices.en.html`).
+- طراحی، منو، رنگ، چیدمان و workflowها تغییر نکردند. پست تلگرام ساخته نشد.
+- بازگشت: revert همین merge.
+
+### 2026-12-29 · Economy & markets · Bitcoin realized loss; Persepolis women and academy (news desk)
+- دو گزارش دوزبانه `bitcoin-realized-loss-292-billion` (عکس مرتبط سکه نمادین، Shixart1985، CC BY 2.0) و `persepolis-women-academy-football-revenue` (عکس آرشیوی المپیک نوجوانان ۲۰۱۰، Monfie، CC BY 2.5)، PDF و کارت صفحه اول.
+- پرونده تازه `persepolis-club` در اطلس شرکت‌ها (بخش تازه «ورزش و سرگرمی») با پیوند دوطرفه.
+- تاریخ دقیق مجمع پرسپولیس تأیید نشد و نیامده است.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-29 · Science & technology · Iranian ground jay (news desk)
+- گزارش دوزبانه `iranian-ground-jay-endemic-bird` با PDF، عکس خود پرنده (موسی مزینانیان، CC BY 4.0) و کارت صفحه اول.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-29 · Science & technology · Growing cities, passive cooling and the Yazd windcatcher (news desk)
+- گزارش دوزبانه `cities-2050-heat-passive-cooling-badgir` با PDF، عکس مرتبط برج‌های دوحه (P. Hughes، CC BY 4.0) و کارت صفحه اول.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · Economy & markets · Shetab-Mir card payments in Russia (news desk)
+- گزارش دوزبانه `iran-shetab-mir-card-payment-russia` با PDF، عکس مرتبط پرداخت با گوشی (کمیسیون اروپا، CC BY 4.0) و کارت صفحه اول.
+- سقف، کارمزد و فهرست بانک‌ها در منابع نبود و در متن همین گفته شده است.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · Inside Iran · Fakoor Sanat €180m DRI contract (news desk)
+- گزارش دوزبانه `fakoor-sanat-180m-euro-dri-plant` با PDF، عکس آرشیوی فولاد مبارکه (CC BY-SA 3.0) و کارت صفحه اول.
+- پرونده تازه `fakoor-sanat` در اطلس شرکت‌ها با پیوند دوطرفه.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · News & analysis · World economy 2027 (news desk)
+- گزارش دوزبانه `world-economy-2027-five-things-to-watch` با PDF، عکس آرشیوی بندر آنتورپ (CC BY 4.0) و کارت صفحه اول.
+- برای ایران رقم جداگانه‌ای در منابع خوانده‌شده نبود و عددی نیامده است.
+- Content only. No changes to templates, scripts or workflows.
+
+### 2026-12-28 · Economy & markets · Bank lending and non-oil exports (news desk)
+- گزارش دوزبانه `bank-credit-non-oil-exports-iran` با PDF، عکس آرشیوی بندر شهید رجایی (CC BY 4.0) و کارت صفحه اول.
+- متن مقاله علمی دیده نشد؛ عددها از روایت اکوایران است و ناهم‌خوانی‌های آن در متن گفته شده.
+- Content only. No changes to templates, scripts or workflows.
 
 ### 2026-12-28 · Lights On · Kian Beheshtian, 17, and SoodSood (Claude, manager's request in chat)
 - گزارش دوزبانه `sodsod-online-store-without-stock-iran` (چراغ روشن · کارآفرینی؛ ورودی: اسکرین‌شات‌های پست اینستاگرام بنیان‌گذار از ارائه در رویداد «تا ثریا»، قزوین): روش کار سامانه، تعرفه سه پلن و حساب سربه‌سر آن‌ها (محاسبه دیتومان)، رقبا، نکته‌های پیش از باز کردن فروشگاه بی‌انبار و شرط ۱۸ سال برای اینماد. ۲۱ منبع.

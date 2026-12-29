@@ -24,7 +24,11 @@
   if (!ph) header.parentNode.insertBefore(bar, header.nextSibling);
   var track = bar.firstChild;
 
-  var nf = function (v, d) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
+  // the other editions write numbers their own way: 290.190 in Turkish and German, 290 190 in Russian, French, Spanish and Portuguese (29 Dec 2026)
+  var site = document.documentElement.getAttribute("data-site-lang"),
+    SEP = { tr: [".", ","], de: [".", ","], ru: ["\u00a0", ","], fr: ["\u202f", ","], es: ["\u00a0", ","], pt: ["\u00a0", ","] }[site];
+  var own10 = function (s) { return SEP ? s.replace(/[.,]/g, function (c) { return c === "," ? SEP[0] : SEP[1]; }) : s; };
+  var nf = function (v, d) { return own10(Number(v).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 })); };
   var both = function (fa, e) { return '<span lang="fa">' + fa + '</span><span lang="en">' + e + "</span>"; };
   var data = {}, live = false, stamp = "";
 
@@ -36,7 +40,7 @@
   function item(key, fa, e, value, unitFa, unitEn, chg) {
     var c = "";
     if (chg != null && !isNaN(chg) && Math.abs(chg) >= 0.005) {
-      c = '<i class="' + (chg >= 0 ? "up" : "dn") + '">' + (chg >= 0 ? "▲" : "▼") + " " + Math.abs(chg).toFixed(2) + "%</i>";
+      c = '<i class="' + (chg >= 0 ? "up" : "dn") + '">' + (chg >= 0 ? "▲" : "▼") + " " + (site === "tr" ? "%" + own10(Math.abs(chg).toFixed(2)) : own10(Math.abs(chg).toFixed(2)) + "%") + "</i>";
     }
     var url = own && PAGES[key] ? PAGES[key] + (en ? ".en.html" : ".html") : pricesUrl;
     return '<a class="tk-item" data-k="' + key + '" href="' + url + '"><span class="tk-l">' + both(fa, e) + "</span><b>" + value +

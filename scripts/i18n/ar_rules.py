@@ -2,6 +2,7 @@
 import re
 
 FA_DIG = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
+AR_DIG = str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫٪", "0123456789,.%")   # one digit style on every Arabic page, the Western one
 # first day of each Iranian month in 1405 as (Gregorian month, day); the year rolls over in Dey
 MONTH_START = {"فروردین": (3, 21), "اردیبهشت": (4, 21), "خرداد": (5, 22), "تیر": (6, 22), "مرداد": (7, 23), "شهریور": (8, 23),
                "مهر": (9, 23), "آبان": (10, 23), "آذر": (11, 22), "دی": (12, 22), "بهمن": (1, 21), "اسفند": (2, 20)}
@@ -28,6 +29,7 @@ def minutes(n):
 
 MONTHS_RE = "|".join(MONTH_START)
 PATTERNS = [
+    (re.compile(r"^[+−–\-]?[\d,.]*\d[٪%]?$"), lambda m: m[0].replace("٪", "%")),   # a number on its own, in tables
     (re.compile(rf"^(\d+) ({MONTHS_RE}) · (\d+) دقیقه مطالعه$"), lambda m: f"{greg(m[1], m[2])} · قراءة {minutes(m[3])}"),
     (re.compile(r"^(\d+) دقیقه مطالعه$"), lambda m: f"قراءة {minutes(m[1])}"),
     (re.compile(r"^(\d+) دقیقه$"), lambda m: minutes(m[1])),

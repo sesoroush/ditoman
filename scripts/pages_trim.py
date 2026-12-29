@@ -24,7 +24,7 @@ Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
     A jacket, or its light copy in assets/books/web/ (scripts/books/jacket_web.py), is published from the first upkeep
     run after a page, script or index names it. The lists the jacket tools keep for themselves (JACKET_LISTS) are no use.
   * pictures served from the media site (scripts/media_site.py, 23 Dec 2026): the old address of a moved picture stays
-    published for 14 days after the last page, script, feed or list named it, whatever the rules above say, and is then
+    published for hold_days (data/media-site.json; 3 since 29 Dec 2026) after the last page, script, feed or list named it, whatever the rules above say, and is then
     left out in any folder. Until it has moved, a picture outside social/, press/ and world/ is always published.
   * size guard: after writing the list, the published size is estimated from the files Jekyll will publish; above
     WARN_MB a ::warning goes to the run log and the run summary.

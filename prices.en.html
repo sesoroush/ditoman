@@ -1129,8 +1129,9 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
         return '<li><span><span lang="fa">' + f[1] + '</span><span lang="en">' + f[2] + '</span></span><span>' + nf(s[f[0]]) + ' <small><span lang="fa">تومان/کیلو</span><span lang="en">toman/kg</span></small></span></li>';
       }).join("");
       document.getElementById("foodList").innerHTML = li;
-      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + s.period + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
-      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + s.period + " average");
+      var periodEn = String(s.period).replace(/(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)/, function (m) { return { "فروردین": "Farvardin", "اردیبهشت": "Ordibehesht", "خرداد": "Khordad", "تیر": "Tir", "مرداد": "Mordad", "شهریور": "Shahrivar", "مهر": "Mehr", "آبان": "Aban", "آذر": "Azar", "دی": "Dey", "بهمن": "Bahman", "اسفند": "Esfand" }[m]; }).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+      put("foodNote", "میانگین شهری " + s.period + "، " + (s.src_food || ""), "Average urban prices, " + periodEn + " (Persian calendar), from Statistical Centre of Iran figures as reported in the press.");
+      if (s.chicken) put("tv-food", "مرغ " + nf(s.chicken) + " تومان/کیلو · میانگین " + s.period, "Chicken " + nf(s.chicken) + " toman/kg · " + periodEn + " average");
     }).catch(function () {});
 
     // the report archive: the latest month first, the rest on request

@@ -862,7 +862,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
   function run(){
     var t=norm(q.value).trim(), n=0;
     all.forEach(function(el){
-      var ok=(cat==='all'||el.dataset.cat===cat)&&(aud==='all'||(' '+el.dataset.aud+' ').indexOf(' '+aud+' ')>-1)&&(!t||norm(el.dataset.s).indexOf(t)>-1);
+      var ok=(cat==='all'||el.dataset.cat===cat)&&(aud==='all'||(' '+el.dataset.aud+' ').indexOf(' '+aud+' ')>-1)&&(!t||norm(el.dataset.s+' '+el.textContent).indexOf(t)>-1);
       el.hidden=!ok; if(ok)n++;
     });
     document.querySelectorAll('.sv-sec').forEach(function(s){s.hidden=!s.querySelector('.sv-it:not([hidden])');});
