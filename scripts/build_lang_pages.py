@@ -74,7 +74,7 @@ def run(lang, names, only=None):
         if t and FA.search(t):   # mixed Latin/Persian source-list lines: translated only when a translation exists, never reported missing
             return D.get(t)
         if not t or not LAT.search(t):
-            return None
+            return D.get(f"{where}: {t}") if t else None   # one-letter words ("A") only through a page-specific key
         out = D.get(f"{where}: {t}") or lang_rules.apply(lang, t) or D.get(t) or shortened(t)
         if out is None:
             missing.setdefault(t, where)
