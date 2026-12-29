@@ -3,6 +3,9 @@
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
 ## 2026-12-29 · Claude (project chat)
+- گزارش تازه `independent-living-tehran-30m-salary` (فارسی، انگلیسی، PDF) از PDF مدیریت؛ به دستور مدیر. فقط محتوا.
+
+## 2026-12-29 · Claude (project chat)
 - Expanded three short articles (Kashan ornamental fish, Divandarreh greenhouse, Mashhad potato harvester) in place to full reference length, FA+EN, new PDFs. Correction: Divandarreh first phase is 5 ha of a 10 ha site (not 10 ha operating).
 
 ## 2026-12-29 · CL-2026-12-29-06 · صفحه‌ی اول تازه در هشت زبان، با بازخوانی واژه‌ها (Claude, project chat)
