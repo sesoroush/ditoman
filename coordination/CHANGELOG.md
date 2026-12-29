@@ -3,6 +3,9 @@
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
 ## 2026-12-29 · Claude (project chat)
+- گزارش تازه‌ی `wealth-beyond-money-today` (زندگی و فرهنگ · سبک زندگی)، فارسی و انگلیسی، با PDF و عکس تلگرام؛ به دستور مدیر. فقط محتوا؛ هیچ قالب، اسکریپت یا workflow تغییر نکرده است. پست تلگرام پس از بالا آمدن صفحه افزوده می‌شود.
+
+## 2026-12-29 · Claude (project chat)
 - Management's rule: at least 9 minutes between one Telegram post and the next. telegram.yml now queues and waits; push posts as usual, no need to time them by hand.
 
 ## 2026-12-27 · Claude (project chat)
