@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · CL-2026-12-29-17 · هفت گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `bank-credit-non-oil-exports-iran`، `tarif-taarof-tarefe-one-root`، `iran-women-physicists-top-100-ad-index-2027`، `iran-dust-sources-region-2026`، `cities-2050-heat-passive-cooling-badgir`، `frankincense-supply-traceability`، `china-us-iran-electricity-2026`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
 ## 2026-12-29 · Claude (project chat)
 - Two articles by management order (FA+EN, PDF): bis-basel-bank-of-central-banks-history, how-countries-write-ai-rules-red-flag-act. Documented history only; no unverified claims.
 ## 2026-12-29 · CL-2026-12-29-16 · سه گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
