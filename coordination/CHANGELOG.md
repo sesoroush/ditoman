@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · CL-2026-12-29-07 · ساخت لینک‌های درون متن سریع شد (Claude, project chat)
+- `scripts/build_links.py`؛ استثنای FREEZE، نوع infra، برای کامل شدن انتشار CL-2026-12-29-06. دو اجرای Search upkeep در سقف ۴۵ دقیقه نیمه‌کاره ماند: وقتی منو یا نشانی یک اسکریپت در همه‌ی صفحه‌ها عوض شود، ۳٬۱۱۹ صفحه از نو لینک می‌شود و این گام به‌تنهایی بیش از ۲۸ دقیقه می‌کشید (اجرای کامل شبانه هم به همین سقف می‌خورد).
+- حالا برای هر صفحه فقط واژه‌هایی آزموده می‌شود که در همان صفحه هستند: حدود ۲۰ برابر سریع‌تر، با همان لینک‌ها (۱٬۰۲۰ صفحه‌ی اتفاقی با ۱٬۵۶۷ لینک و ۶٬۴۰۱ شکل نوشتن واژه‌ها با روش قبلی مقایسه شد، بی تفاوت).
+- بازگشت: revert همین کامیت.
+
 ## 2026-12-29 · Claude (project chat)
 - Expanded three short articles (Kashan ornamental fish, Divandarreh greenhouse, Mashhad potato harvester) in place to full reference length, FA+EN, new PDFs. Correction: Divandarreh first phase is 5 ha of a 10 ha site (not 10 ha operating).
 

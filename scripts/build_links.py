@@ -20,6 +20,7 @@ translations are keyed by whole text nodes; running this script twice changes no
                                            fingerprint is kept, so the nightly full run (no option) redoes every page
 A full run links the pages in parallel, one process per CPU.
 """
+import functools
 import hashlib
 import html
 import json
@@ -128,10 +129,36 @@ def load():
     rx = {}
     for lang, rows in table.items():
         rows.sort(key=lambda r: -len(r[3]))
-        # longest first; one alternation, each row a named group
-        parts = [f"(?P<g{i}>{'' if cs else '(?i:'}{pat}{'' if cs else ')'})" for i, (pat, cs, _, _) in enumerate(rows)]
-        rx[lang] = (re.compile("|".join(parts)), rows)
+        rx[lang] = (alternation(rows, range(len(rows))), rows)
     return cfg, rx, dropped
+
+
+def alternation(rows, which):
+    """These rows as one pattern, longest first, each row a named group."""
+    parts = [f"(?P<g{i}>{'' if rows[i][1] else '(?i:'}{rows[i][0]}{'' if rows[i][1] else ')'})" for i in which]
+    return re.compile("|".join(parts) or "(?!)")
+
+
+LOOSE = {ord(c): None for c in ZW + " \u00a0\u0307"} | {0x131: "i"}
+
+
+def loose(s):
+    """A spelling in which a term equals every text its pattern accepts: no case, spaces or half-spaces."""
+    return s.casefold().translate(LOOSE)
+
+
+def on_page(rx, src):
+    """The same tables with a pattern of only the terms that occur in this page (29 Dec 2026). Trying all 1,400 terms at
+    every letter took close to an hour of computing for the whole site, more than a run may last; the links are the same."""
+    have, out = loose(src), {}
+    for lang, (_, rows) in rx.items():
+        out[lang] = (alternation(rows, [i for i, r in enumerate(rows) if _loose_term(r[3]) in have]), rows)
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def _loose_term(term):
+    return loose(term)
 
 
 def is_letter(ch, lang):
@@ -385,7 +412,7 @@ def _link_one(name):
     s = fa_only.restore((ROOT / name).read_text(encoding="utf-8"))
     base = strip(s)
     stats = {}
-    new = base if name.split(".")[0] in skip else link_page(base, name, rx, existing, stats)
+    new = base if name.split(".")[0] in skip else link_page(base, name, on_page(rx, base), existing, stats)
     if strip(new) != base:
         return name, "", stats, True
     return name, (new if new != s else None), stats, False
