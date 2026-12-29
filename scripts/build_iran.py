@@ -710,7 +710,7 @@ def branch_page(b, companies):
     {tourism_heritage() if b["slug"] == "tourism" else ""}
 
     <dl class="ir-official">
-      <div><dt>{t(UI["authority"])}</dt><dd>{t(b["authority"])}<a href="navigator.html#map">{t(UI["guide"])}</a></dd></div>
+      <div><dt>{t(UI["authority"])}</dt><dd>{t(b["authority"])} <a href="navigator.html#map">{t(UI["guide"])}</a></dd></div>
       <div><dt>{t(UI["association"])}</dt><dd>{t(b["association"])}</dd></div>
       <div><dt>{t(UI["isic"])}</dt><dd><b>{e(b["isic"]["section"])}</b>{t(b["isic"])}</dd></div>
     </dl>

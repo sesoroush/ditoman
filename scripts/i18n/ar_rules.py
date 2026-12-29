@@ -2,6 +2,7 @@
 import re
 
 FA_DIG = str.maketrans("۰۱۲۳۴۵۶۷۸۹٬٫", "0123456789,.")
+AR_DIG = str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫٪", "0123456789,.%")   # one digit style on every Arabic page, the Western one
 # first day of each Iranian month in 1405 as (Gregorian month, day); the year rolls over in Dey
 MONTH_START = {"فروردین": (3, 21), "اردیبهشت": (4, 21), "خرداد": (5, 22), "تیر": (6, 22), "مرداد": (7, 23), "شهریور": (8, 23),
                "مهر": (9, 23), "آبان": (10, 23), "آذر": (11, 22), "دی": (12, 22), "بهمن": (1, 21), "اسفند": (2, 20)}

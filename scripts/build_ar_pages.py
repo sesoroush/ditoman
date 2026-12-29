@@ -84,7 +84,7 @@ def tr(raw, where):
     if out is None:
         missing.setdefault(t, where)
         return None
-    return out
+    return out.translate(ar_rules.AR_DIG)
 
 
 def tr_text(m, where):
@@ -106,8 +106,6 @@ def translate_body(s, name):
 
         def attr(m):
             out = tr(m.group(3), name)
-            if out is None and m.group(1) == "alt":   # a picture whose description is English on the Persian page too
-                out = D.get(norm(m.group(3)))
             if out is None:
                 return m.group(0).translate(ar_rules.FA_DIG) if FA.search(m.group(3)) else m.group(0)
             return f'{m.group(1)}={m.group(2)}{html.escape(out)}{m.group(2)}'
