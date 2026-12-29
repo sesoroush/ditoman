@@ -11,7 +11,7 @@ import re
 ACCESS = (
     ("lights-on", "lights-on.html", "entry-steel", ("چراغ روشن", "Lights On"), ("آن‌چه ایرانی‌ها می‌سازند", "What Iranians build"), ("ببینید", "See"), ("فولاد مذاب در فولاد مبارکه‌ی اصفهان", "Molten steel at Mobarakeh Steel, Isfahan"), "Iranian engineer (Wikimedia Commons)", "https://commons.wikimedia.org/wiki/File:Foolad_Mobarakeh21.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
     ("companies", "companies.html", "entry-exchange", ("بانک شرکت‌ها", "Companies"), ("شرکت‌ها و صنایع ایران", "Firms and industries"), ("پیدا کنید", "Find"), ("ساختمان بورس تهران", "The Tehran Stock Exchange building"), "GTVM92", "https://commons.wikimedia.org/wiki/File:Tehran_Stock_Exchange_new_building_8261.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    ("finance-tools", "tools.html", "entry-calculator", ("ابزارهای مالی", "Finance tools"), ("محاسبه‌ی طلا، ارز و وام", "Gold, currency, loans"), ("حساب کنید", "Calculate"), ("دکمه‌های یک ماشین‌حساب از نزدیک", "Close-up of calculator keys"), "striegel", "https://commons.wikimedia.org/wiki/File:Macro_of_keyboard_on_HP_50g_calculator_(21203862700).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"),
+    ("ditoman-scale", "prices.html#profit", "entry-calculator", ("ترازوی دیتومان", "Ditoman Scale"), ("سود و زیان واقعی", "Real gain or loss"), ("حساب کنید", "Calculate"), ("دکمه‌های یک ماشین‌حساب از نزدیک", "Close-up of calculator keys"), "striegel", "https://commons.wikimedia.org/wiki/File:Macro_of_keyboard_on_HP_50g_calculator_(21203862700).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"),
     ("learning", "learn.html", "entry-library", ("یادگیری", "Learning"), ("درس‌ها و کتاب‌ها", "Lessons and books"), ("شروع کنید", "Start"), ("کتابخانه‌ی ایران‌مال در تهران", "The Iran Mall library in Tehran"), "ZarlokX", "https://commons.wikimedia.org/wiki/File:Iran_Mall,_Téhéran_(6).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
 )
 TOOLS = (
@@ -86,7 +86,7 @@ def body(F, items, feed, lead_pool):
 
     # 1. the four entries
     tiles = "".join(f'<a id="{key}" class="home-tile" href="{href}">{alt(image, subject)}'
-                    f'<h2 class="hm-tt">{t(*title)}</h2><small>{t(*cap)}</small><span class="home-verb">{t(*verb)}{chev}</span></a>'
+                    f'<h2 class="hm-tt">{t(*title)}</h2><small>{t(*cap)}</small><span class="home-verb">{t(*verb)}<i class="hm-ar" aria-hidden="true"></i></span></a>'
                     for key, href, image, title, cap, verb, subject, *_ in ACCESS)
     out = (f'\n    <nav id="explore" class="hm-tint" aria-labelledby="home-intro"><h1 id="home-intro">'
            f'{t("اقتصاد و صنعت ایران، به زبان ساده و با منبع", "Iran’s economy and industry, explained")}</h1><div class="home-grid">{tiles}</div></nav>')
@@ -103,8 +103,8 @@ def body(F, items, feed, lead_pool):
     if lead_pool:
         x = lead_pool[0]
         note = F.kind_note(x)
-        lead = (f'<div class="ld-main hm-lead dm-box"><span class="hm-big">{F.cover(x, eager=True, kind="lead")}<span class="hm-flag">{t("گزارش منتخب", "Lead report")}</span>'
-                f'<span class="hm-cr">{note}{F.credit(x)}</span></span><div class="hm-ltx"><p class="hm-meta">{F.cat_label(x)}<span>{day(x)}</span></p>'
+        lead = (f'<div class="ld-main hm-lead dm-box"><span class="hm-big">{F.cover(x, eager=True, kind="lead")}<span class="hm-flag">{t("گزارش منتخب", "Lead report")}{F.cat_label(x)}</span>'
+                f'<span class="hm-cr">{note}{F.credit(x)}</span></span><div class="hm-ltx"><p class="hm-meta"><span>{day(x)}</span></p>'
                 f'{go(x, "hm-lt", 2)}<p class="hm-dek">{t(esc(F.dek(x, "fa")), esc(F.dek(x, "en")))}</p>'
                 f'<span class="hm-cta" aria-hidden="true">{t("ادامه‌ی گزارش", "Read the report")}<i class="hm-ar"></i></span></div></div>')
         tabs = [("picks", "انتخاب تحریریه", "Editors’ picks", lead_pool[1:4], 'class="ld-picks"', None),

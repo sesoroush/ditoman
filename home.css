@@ -51,17 +51,24 @@ body[data-fp="o"] header.hd2 .hd2-tabs {
 body[data-fp="o"] header.hd2 .hd2-tabs a { color: #c5c6ca !important; font-size: .91rem; }
 body[data-fp="o"] header.hd2 .hd2-tabs a.active { color: white !important; }
 body[data-fp="o"] header.hd2 .hd2-tabs a.active::after { height: 2px; background: var(--gold); }
-body[data-fp="o"][data-nav="2"] .tk { background: #fff; border-bottom: 1px solid #e2dbcf; }
+/* price strip, dark, in the order of the approved picture: date, dollar, yuan, gold, coin, then the rest */
+body[data-fp="o"][data-nav="2"] .tk { background: #11141a; border-bottom: 0; }
 body[data-fp="o"] .tk .tk-track { min-height: 38px; }
-body[data-fp="o"] .tk .tk-item { color: var(--ink) !important; padding: 8px 11px; font-size: .84rem; }
-body[data-fp="o"] .tk .tk-item:hover { background: #f7f2e9; }
-body[data-fp="o"] .tk .tk-item b { color: var(--ink); }
-body[data-fp="o"] .tk .tk-item :is(.tk-l, small) { color: #57504a; }
-body[data-fp="o"] .tk .tk-item i.up { color: #0f7a45; }
-body[data-fp="o"] .tk .tk-item i.dn { color: #b3261e; }
-body[data-fp="o"]:not(#_) .tk .tk-all { color: #7a5208 !important; }
-body[data-fp="o"] .tk.tk-run::before { background: linear-gradient(to right, #fff, transparent); }
-body[data-fp="o"] .tk.tk-run::after { background: linear-gradient(to left, #fff, transparent); }
+body[data-fp="o"] .tk .tk-item { color: #fff !important; padding: 8px 11px; font-size: .84rem; align-items: center; }
+body[data-fp="o"] .tk .tk-item:hover { background: #1b1e24; }
+body[data-fp="o"] .tk .tk-item b { color: #fff; }
+body[data-fp="o"] .tk .tk-item :is(.tk-l, small) { color: #c9cbd1; }
+body[data-fp="o"] .tk .tk-item i.up { color: #5fd08a; }
+body[data-fp="o"] .tk .tk-item i.dn { color: #ff8f86; }
+body[data-fp="o"]:not(#_) .tk .tk-all { color: var(--gold) !important; order: 3; }
+body[data-fp="o"] .tk [data-k="usdt"] { order: 1; }
+body[data-fp="o"] .tk :is([data-k="btc"], [data-k="xau"], [data-k="brent"], [data-k="eur"]) { order: 2; }
+body[data-fp="o"] .tk.tk-run::before { background: linear-gradient(to right, #11141a, transparent); }
+body[data-fp="o"] .tk.tk-run::after { background: linear-gradient(to left, #11141a, transparent); }
+/* the English name under the second tab, on the Persian page only */
+html[lang="fa"] body[data-fp="o"] header.hd2 .hd2-tabs { height: 48px; }
+html[lang="fa"] body[data-fp="o"] header.hd2 .hd2-tabs a[href="iran.html"] { flex-direction: column; justify-content: center; gap: 0; line-height: 1.35; }
+html[lang="fa"] body[data-fp="o"]:not(#_) header.hd2 .hd2-tabs a[href="iran.html"]::after { content: "Inside Iran" / ""; position: static; display: block; width: auto; height: auto; background: none; font: 400 .68rem/1.3 Poppins, sans-serif; color: #a9abb2; }
 
 /* 28 Dec 2026: the page itself, in the order of scripts/home_page.py. Full-width bands without a 100vw box. */
 #explore, .hm-tint { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
@@ -86,13 +93,13 @@ main.fp #explore .home-tile { position: relative; isolation: isolate; overflow: 
 #explore img { z-index: -2; object-fit: cover; transition: transform .36s ease; }
 #explore .home-tile::after { content: ""; z-index: -1; background: linear-gradient(to left, rgb(6 8 11 / .8), rgb(6 8 11 / .42) 60%, rgb(6 8 11 / .04)), linear-gradient(to top, rgb(6 8 11 / .5), transparent 46%); }
 [dir="ltr"] #explore .home-tile::after { transform: scaleX(-1); }
-#finance-tools img { filter: brightness(.66); }   /* the white digits must not compete with the words */
+#ditoman-scale img { filter: brightness(.66); }   /* the white digits must not compete with the words */
 main.fp #explore :is(.hm-tt, small, .home-verb) { color: #fff; text-shadow: 0 1px 6px #000; }
 main.fp #explore .hm-tt { margin: 0; line-height: 1.5; font-size: clamp(1.1rem, 1.7vw, 1.44rem); font-weight: 800; }
 #explore small { font-size: clamp(.82rem, 1.05vw, .98rem); }
 /* the button: white words and an arrow, no yellow behind or around it (manager, 28 Dec 2026, 22:54) */
 #explore .home-verb { margin-top: auto; font-size: .92rem; font-weight: 700; padding: 0; background: none; border: 0; }
-#explore .home-verb .hm-ch { transition: translate .2s; }
+#explore .home-verb .hm-ar { transition: translate .2s; }
 #explore .home-tile:active { filter: brightness(1.25); }
 @media (hover: hover) { #explore .home-tile:hover img { transform: scale(1.06); } #explore .home-tile:hover .home-verb { text-decoration: underline; text-underline-offset: 6px; } }
 @media (prefers-reduced-motion: reduce) { #explore img { transition: none; } #explore .home-tile:hover img { transform: none; } }
@@ -105,8 +112,10 @@ main.fp :is(.hm-big, .hm-ph) img { width: 100% !important; height: 100% !importa
 main.fp .hm-big .cv-fill { position: absolute; inset: 0; background-size: cover; filter: blur(16px); }
 main.fp .hm-big .cv-fill ~ img { position: absolute; inset: 0; object-fit: contain; }
 main.fp .hm-ph .fp-kind, main.fp .hm-big > .fp-kind { display: none; }
-.hm-flag { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; background: #14171b; color: #fff; font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 5px; }
-.hm-flag::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f5bd3d; margin-inline-end: 8px; }
+.hm-flag { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; display: flex; align-items: center; background: #fff; color: var(--ink); font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 5px; }
+.hm-flag .dm-catline, .hm-flag > .dm-cat { display: inline-flex; align-items: center; margin: 0; }
+body[data-fp="o"]:not(#_) main.fp .hm-flag .dm-cat { color: #57504a !important; font-size: inherit; font-weight: 500; }
+.hm-flag .dm-cat::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #f5bd3d; margin-inline: 9px; }
 .hm-cr { position: absolute; z-index: 1; bottom: 8px; inset-inline-end: 8px; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 0 8px; background: rgb(12 14 18 / .78); color: #fff; font-size: .72rem; line-height: 1.7; padding: 2px 8px; border-radius: 4px; }
 body:not(#_) main.fp .hm-cr :is(.fp-credit, .fp-kind, .fp-pk) { position: static; display: inline; background: none; padding: 0; margin: 0; color: inherit; font-size: inherit; max-width: none; white-space: normal; }
 body:not(#_) main.fp .hm-cr .fp-credit-by { display: inline; font-size: inherit; color: inherit; }
@@ -261,8 +270,11 @@ body[data-nav="2"] footer.fo2 .fo-tag { color: #e3dbcf; }
 /* the full five-column footer: a yellow edge, as in the approved picture */
 body[data-nav="2"] footer.fo2 { padding-top: 0 !important; background: #090909 !important; border-top: 3px solid #f5bd3d; margin-top: 0; }
 body[data-nav="2"] footer.fo2::before { content: none !important; }
-body[data-fp="o"] .tk .tk-item { align-items: center; }
 @media (max-width: 700px) {
   body[data-fp="o"] main.fp { padding-inline: 16px; }
   body[data-fp="o"]:not(#_) header.hd2 .hd2-bar .nav-right :is(.lang-btn, .search-btn) { border-color: transparent !important; background: none !important; }
 }
+/* three bars on the menu button, as in the approved picture; the open state keeps its cross */
+body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars { height: 13px; width: 19px; }
+body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars i:last-child { top: 12px; }
+body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars::before { content: ""; position: absolute; inset-inline: 0; top: 6.5px; height: 1.5px; border-radius: 2px; background: #fff; }
