@@ -227,7 +227,7 @@ def edition(s, name, names, lang=""):
     # so that the language builders do not turn them into this language's own home page.
     s = re.sub(rf'<a href="index\.{lang}\.html" hreflang="{lang}"[^>]*>[^<]*</a>(?: · )?', "", s) if lang else s
     s = re.sub(r'(<p class="fo-eds">.*?</span> )(?=<a )', lambda m: m[1] + '<!--i18n:keep--><a href="https://ditoman.com/" hreflang="fa" lang="fa-IR">فارسی</a> · '
-               '<a href="https://ditoman.com/index.en.html" lang="en">English</a><!--/i18n:keep--> · ', s, count=1, flags=re.S)
+               '<a href="https://ditoman.com/index.en.html" lang="en-GB">English</a><!--/i18n:keep--> · ', s, count=1, flags=re.S)
     s = re.sub(r"</a> · </p>", "</a></p>", s)
     return re.sub(r"<!--nav(?:1|1f|2h|2d|2m):[A-Za-z0-9+/=]*-->", "", s)
 
