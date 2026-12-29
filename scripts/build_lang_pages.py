@@ -223,10 +223,10 @@ def main():
         (ROOT / "data" / "i18n" / f"{lang}-missing.json").write_text(json.dumps(left, ensure_ascii=False, indent=0), encoding="utf-8")
         report[lang] = (done, sum(len(v) for v in left.values()))
         print(lang, f"{done} pages built;", report[lang][1], "strings missing on", len(left), "pages")
-    # hreflang on the other editions of every page that has one
+    # hreflang on every edition of a page, now that all of them exist (the first languages built could not see the later ones)
     for p in ROOT.glob("*.html"):
         b = hl.base_of(p.name)
-        if any((ROOT / f"{b}.{l}.html").exists() for l in PAGES) and p.name.split(".")[-2] not in PAGES:
+        if any((ROOT / f"{b}.{l}.html").exists() for l in PAGES):
             t = p.read_text(encoding="utf-8")
             t2 = hl.put(t, p.name)
             if t2 != t:

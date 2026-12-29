@@ -250,6 +250,8 @@ def main():
                     twin.write_text(t2, encoding="utf-8")
     (ROOT / "data" / "i18n" / "ar-missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"{len(AR_PAGES)} Arabic pages; {len(missing)} strings still in Persian")
+    for t, where in list(missing.items())[:10]:   # in the log of the run: what to translate next
+        print("  ", where, "|", t[:160])
 
 
 if __name__ == "__main__":
