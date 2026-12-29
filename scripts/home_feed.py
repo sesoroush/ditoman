@@ -93,7 +93,11 @@ def _badge(src):
         return "مطلب", "Story"
     fa = re.search(r'<span lang="fa">(.*?)</span>', m.group(1), re.S)
     en = re.search(r'<span lang="en">(.*?)</span>', m.group(1), re.S)
-    first = lambda x, d: _text(x.group(1)).split("·")[0].strip() if x else d
+
+    def first(x, d):   # "News and analysis · Science and technology": the general word says nothing, the next one does
+        parts = [p.strip() for p in _text(x.group(1)).split("·") if p.strip()] if x else []
+        named = [p for p in parts if p.lower() not in ("خبر و تحلیل", "news and analysis", "news & analysis")]
+        return (named or parts or [d])[0]
     return first(fa, "مطلب"), first(en, "Story")
 
 

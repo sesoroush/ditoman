@@ -1722,7 +1722,7 @@ def credits_page(items):
             f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
             f'<div><dt>{t("مجوز", "Licence")}</dt><dd>{lic}</dd></div>'
-            f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds[ph["kind"]])}</dd></div>'
+            f'<div><dt>{t("نوع تصویر", "Kind")}</dt><dd>{t(*kinds.get(ph["kind"], ("عکس", "Photo")))}</dd></div>'
             f'<div><dt>{t("سال عکس", "Year taken")}</dt><dd>{t(fa_num(ph["year"]), str(ph["year"])) if ph.get("year") else t("ثبت نشده", "not recorded")}</dd></div>'
             f'<div><dt>{t("منبع", "Source")}</dt><dd>{(f'<a href="{esc(ph["source"])}" target="_blank" rel="noopener noreferrer">' + keep("Wikimedia Commons") + "</a>") if (ph.get("source") or "").startswith("http") else keep("Wikimedia Commons")}</dd></div>'
             f'<div><dt>{t("تاریخ دریافت", "Retrieved")}</dt><dd>{keep(ph.get("retrieved") or "2026-12-02")}</dd></div></dl></div></div>')
