@@ -15,6 +15,10 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-29 · Science & technology · Iranian ground jay (news desk)
+- گزارش دوزبانه `iranian-ground-jay-endemic-bird` با PDF، عکس خود پرنده (موسی مزینانیان، CC BY 4.0) و کارت صفحه اول.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-29 · Science & technology · Growing cities, passive cooling and the Yazd windcatcher (news desk)
 - گزارش دوزبانه `cities-2050-heat-passive-cooling-badgir` با PDF، عکس مرتبط برج‌های دوحه (P. Hughes، CC BY 4.0) و کارت صفحه اول.
 - Content only. No changes to templates, scripts or workflows.
