@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · Economy · جشنواره مبل و منبت ملایر (news desk)
+- صفحه تازه `malayer-furniture-festival-local-economy` (فارسی و انگلیسی، PDF، عکس تلگرام). عددها اظهارات اتحادیه و فرماندار به نقل از تسنیم.
+- Content only. No changes to templates, scripts or workflows.
+
 ## 2026-12-29 · Economy · علائم تجاری ایران، رتبه ۱۲ جهان (news desk)
 - صفحه تازه `iran-trademark-ranking-global-brand-export` (فارسی و انگلیسی، PDF، عکس تلگرام). منبع عددها: WIPO 2026. رتبه ۶۴ خارج، ۴۸ درخواست مادرید و دو درصد کاهش داخل/خارج تأیید نشد و نیامد.
 - Content only. No changes to templates, scripts or workflows.
