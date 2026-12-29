@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · Claude (project chat)
+- Two articles by management order (FA+EN, PDF): bis-basel-bank-of-central-banks-history, how-countries-write-ai-rules-red-flag-act. Documented history only; no unverified claims.
+
 ## 2026-12-29 · CL-2026-12-29-10 · دو گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
 - عربی و ترکی: `divandarreh-hydroponic-greenhouse`، `reshadat-q4-living-platform-sadra`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
