@@ -4,6 +4,31 @@
 
 ## 2026-12-29 · Claude (project chat)
 - Two articles by management order (FA+EN, PDF): bis-basel-bank-of-central-banks-history, how-countries-write-ai-rules-red-flag-act. Documented history only; no unverified claims.
+## 2026-12-29 · CL-2026-12-29-16 · سه گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `global-literacy-iran-2026`، `fateh-reactor`، `pistachio-ai`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
+## 2026-12-29 · CL-2026-12-29-15 · شش گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `sina-surgical-simulator-training-before-operating-room`، `cinnagen`، `morvarid-eo`، `iranian-ground-jay-endemic-bird`، `iran-potato-harvester-mashhad`، `iran-nanofilters-power-plants`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
+## 2026-12-29 · CL-2026-12-29-14 · یک گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `iran-turkey-power-capacity-2026`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
+## 2026-12-29 · CL-2026-12-29-13 · دو گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `iran-yeast-industry-export-markets`، `turkey-energy-hub-2026`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
+## 2026-12-29 · CL-2026-12-29-12 · دو گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
+- عربی و ترکی: `azadi-milad-towers-tehran`، `liqvan-cheese-ripening-caves`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
+
+## 2026-12-29 · CL-2026-12-29-11 · صفحه‌ی آموزش با ۱۰۰ درس در هشت زبان (Claude, project chat)
+- دستور صریح مدیر، ۲۹ دسامبر («همه صفحه اول و همه قسمت ایران رو توی همه زبانا داشته باشیم»)؛ استثنای FREEZE، نوع content و template.
+- متن‌های تازه‌ی صفحه‌ی آموزش (۱۰ مسیر، درس‌های ۸۱ تا ۱۰۰) به ترکی، روسی، آلمانی، فرانسوی، اسپانیایی، پرتغالی و چینی. بی این‌ها نسخه‌ی این زبان‌ها روی ۸۰ درس می‌ماند.
+- `learn-hub.js`: متن خانه‌ی جست‌وجو و دکمه‌ی «دیدن درس‌ها» در همه‌ی زبان‌های غیرانگلیسی فارسی بود؛ حالا به زبان همان صفحه است. طرح و رفتار عوض نشد.
+- `scripts/build_lang_pages.py`: واژه‌ی یک‌حرفی انگلیسی («A») پیش از لینک هم با کلید مخصوص همان صفحه ترجمه می‌شود. بازگشت: revert همین کامیت.
 
 ## 2026-12-29 · CL-2026-12-29-10 · دو گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.

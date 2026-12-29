@@ -1,18 +1,23 @@
 (function(){
 var hub=document.querySelector('.lh');if(!hub)return;
-var fa=document.documentElement.lang!=='en';
+var T={fa:['جست‌وجو در درس‌ها و موضوعات…','دیدن درس‌ها','بستن درس‌ها'],en:['Search lessons and topics…','Show lessons','Hide lessons'],
+ar:['ابحث في الدروس والموضوعات…','عرض الدروس','إخفاء الدروس'],tr:['Ders ve konu ara…','Dersleri göster','Dersleri gizle'],
+ru:['Поиск уроков и тем…','Показать уроки','Скрыть уроки'],de:['Lektionen und Themen suchen…','Lektionen anzeigen','Lektionen ausblenden'],
+fr:['Chercher une leçon ou un thème…','Afficher les leçons','Masquer les leçons'],es:['Buscar lecciones y temas…','Ver lecciones','Ocultar lecciones'],
+pt:['Procurar lições e temas…','Ver lições','Ocultar lições'],zh:['搜索课程和主题…','查看课程','收起课程']};
+var t=T[document.documentElement.lang.slice(0,2)]||T.en;
 var input=hub.querySelector('.lh-search'),all=hub.querySelector('.lh-all'),none=hub.querySelector('.lh-none');
 var cats=[].slice.call(hub.querySelectorAll('.lh-cat'));
 var secs=cats.map(function(c){return document.getElementById(c.getAttribute('href').slice(1))}).filter(Boolean);
 function norm(s){return (s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ')
 .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\s+/g,' ').trim()}
-input.placeholder=fa?'جست‌وجو در درس‌ها و موضوعات…':'Search lessons and topics…';
+input.placeholder=t[0];
 input.setAttribute('aria-label',input.placeholder);input.hidden=false;
 var toggles=secs.map(function(s){
  var b=document.createElement('button');b.type='button';b.className='lh-tog';
  s.querySelector('.topic-head').appendChild(b);
  b.addEventListener('click',function(){open(s,s.classList.contains('lh-closed'))});return b});
-function label(s,o){var b=toggles[secs.indexOf(s)];b.textContent=fa?(o?'بستن درس‌ها':'دیدن درس‌ها'):(o?'Hide lessons':'Show lessons');b.setAttribute('aria-expanded',o)}
+function label(s,o){var b=toggles[secs.indexOf(s)];b.textContent=o?t[2]:t[1];b.setAttribute('aria-expanded',o)}
 function open(s,o){s.classList.toggle('lh-closed',!o);label(s,o)}
 var picked=null;
 function show(s){picked=s;input.value='';
