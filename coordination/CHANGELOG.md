@@ -26,6 +26,14 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-29 · Site review fixes (content and HTML), by management's approval
+- تاریخ شمسی پنج گزارش، لینک ویکی‌پدیای گزارش شتاب–میر، چند خطای نگارشی فارسی و انگلیسی، و نسخه‌ی انگلیسی فهرست منابع `ai-health-early-detection`.
+- ردیف ۰٫۲۱ به جدول `bank-credit-non-oil-exports-iran` اضافه نشد: متن منبع اکوایران مستقیم خوانده نشد.
+- HTML: بستن `div` جاافتاده و حذف تگ‌های بسته‌ی اضافه در صفحه‌های گزارش؛ DOM رندرشده پیش و پس از تغییر یکسان بود. دو صفحه‌ی `bitcoin-realized-loss-292-billion.html` و `persepolis-women-academy-football-revenue.html` به‌خاطر تداخل، نسخه‌ی main ماندند.
+- استثنای FREEZE با تأیید مدیر، فقط برای نام ماه در نسخه‌ی انگلیسی صفحه‌ی قیمت‌ها: `scripts/nav_v2.py` (و `prices.html`، `prices.en.html`).
+- طراحی، منو، رنگ، چیدمان و workflowها تغییر نکردند. پست تلگرام ساخته نشد.
+- بازگشت: revert همین merge.
+
 ### 2026-12-29 · Economy & markets · Bitcoin realized loss; Persepolis women and academy (news desk)
 - دو گزارش دوزبانه `bitcoin-realized-loss-292-billion` (عکس مرتبط سکه نمادین، Shixart1985، CC BY 2.0) و `persepolis-women-academy-football-revenue` (عکس آرشیوی المپیک نوجوانان ۲۰۱۰، Monfie، CC BY 2.5)، PDF و کارت صفحه اول.
 - پرونده تازه `persepolis-club` در اطلس شرکت‌ها (بخش تازه «ورزش و سرگرمی») با پیوند دوطرفه.
