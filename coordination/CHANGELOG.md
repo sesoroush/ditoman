@@ -3,6 +3,9 @@
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
 ## 2026-12-29 · Claude (project chat)
+- Three desk articles (FA+EN, PDF, licensed photo): spacex-lunarlink-moon-internet, birth-order-firstborn-success-research, zcash-post-quantum-upgrade. Telegram posts follow after the pages are live.
+
+## 2026-12-29 · Claude (project chat)
 - گزارش تازه `independent-living-tehran-30m-salary` (فارسی، انگلیسی، PDF) از PDF مدیریت؛ به دستور مدیر. فقط محتوا.
 
 ## 2026-12-29 · Claude (project chat)
