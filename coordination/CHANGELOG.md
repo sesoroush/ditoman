@@ -3,6 +3,9 @@
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
 ## 2026-12-29 · Claude (project chat)
+- دو گزارش تازه `divandarreh-hydroponic-greenhouse` و `iran-potato-harvester-mashhad` (فارسی، انگلیسی، PDF)؛ به دستور مدیر. فقط محتوا.
+
+## 2026-12-29 · Claude (project chat)
 - گزارش تازه `kashan-ornamental-fish-industry` (فارسی، انگلیسی، PDF)؛ به دستور مدیر. گلخانه دیواندره و کمباین سیب‌زمینی پس از آن. فقط محتوا.
 
 ## 2026-12-29 · CL-2026-12-29-05 · نسخه‌ی قدیمی عکس‌های سایت دوم: ۳ روز به جای ۱۴ روز (Claude, project chat)
