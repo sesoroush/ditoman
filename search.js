@@ -102,9 +102,11 @@
   }
 
   // A short excerpt around the first match, taken from the raw text so it reads naturally.
+  // Arabic edition: a page it does not have opens in English, not in Persian (29 Dec 2026)
+  function foreign() { return isEn() || edition === "ar"; }
   function resultUrl(base) {
     if (localPages[base]) return localPages[base].u;
-    if (!isEn()) return base;
+    if (!foreign()) return base;
     return base === "./" ? "index.en.html" : base.replace(/\.html$/, ".en.html");
   }
 
@@ -184,9 +186,9 @@
   function kindLabel(e) { var k = KIND[e.k] || KIND.page; return '<span class="sx-kind">' + esc(t(k[0], k[1])) + "</span>"; }
 
   function item(e, snip) {
-    var en = isEn(), local = localPages[e.u];
+    var en = foreign(), local = localPages[e.u];
     var title = local ? local.t : (en ? (e.t || e.f) : (e.f || e.t));
-    var cat = en ? e.ce : e.c;
+    var cat = isEn() ? e.ce : e.c;
     return '<li role="none"><a role="option" href="' + esc(resultUrl(e.u)) + '">' +
       ((en && e.ie) || e.i ? '<img src="' + esc((en && e.ie) || e.i) + '" alt="" loading="lazy" width="56" height="56" />' : '<span class="sx-noimg"></span>') +
       '<span class="sx-txt"><span class="sx-cat">' + (NAV2 ? kindLabel(e) : "") + esc(cat) + "</span>" +
@@ -196,10 +198,12 @@
   function idle() {
     if (NAV2) {
       var h2 = '<p class="sx-hint">' + t("پیشنهاد دیتومان", "Ditoman suggests") + '</p><p class="sx-sugg">';
-      SUGGEST2.forEach(function (p) { var w = t(p[0], p[1]); h2 += '<button type="button" data-q="' + esc(w) + '">' + esc(w) + "</button>"; });
+      SUGGEST2.forEach(function (p) { h2 += '<button type="button" data-q="' + esc(foreign() ? p[1] : p[0]) + '">' + esc(t(p[0], p[1])) + "</button>"; });
       h2 += "</p>";
       if (data) {
-        var picks = data.filter(function (e) { return e.k === "story"; }).slice(0, 3);
+        var picks = data.filter(function (e) { return e.k === "story"; });
+        var mine = picks.filter(function (e) { return localPages[e.u]; });   // language editions: reports in the reader's own language first
+        picks = (mine.length > 2 ? mine : picks).slice(0, 3);
         if (picks.length) h2 += '<p class="sx-hint">' + t("تازه از دیتومان", "New on Ditoman") + '</p><ol class="sx-list" role="listbox" id="sx-list">' +
           picks.map(function (e) { return item(e, ""); }).join("") + "</ol>";
       }

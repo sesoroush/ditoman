@@ -61,10 +61,12 @@ def norm(s):
 MAX_MISSING = 20
 
 
-def run(lang, names):
+def run(lang, names, only=None):
     D = {}
     for f in sorted((ROOT / "data" / "i18n" / "src").glob(f"{lang}-*.json")):
         D.update(json.loads(f.read_text(encoding="utf-8")))
+    for k in [k for k in D if k.endswith(" | Ditoman")]:   # a title that has since lost the site name at its end
+        D.setdefault(k[:-len(" | Ditoman")], re.sub(r" \| Ditoman$", "", D[k]))
     missing = {}
 
     def tr(raw, where):
@@ -174,12 +176,12 @@ def run(lang, names):
         return s
 
     built = []
-    for name in names:
+    for name in (names if only is None else only):
         p = ROOT / f"{name}.en.html"
         if name == "index":   # each language has its own edition home page (build_front.edition)
             import build_front
             every = {f.name for f in ROOT.glob("*.html")}
-            src = strip(build_en_pages.make_en(build_front.edition(lang), "index.html", every))
+            src = strip(NAV2.edition(build_en_pages.make_en(build_front.edition(lang), "index.html", every), "index.en.html", every, lang))
             built.append((name, make(src, name)))
             continue
         if not p.exists():
@@ -198,21 +200,22 @@ def main():
     report = {}
     for lang, names in PAGES.items():
         names = [n for n in names if (ROOT / f"{n}.en.html").exists()]
-        built, missing = run(lang, set(names))
-        left = {}
-        for k, w in missing.items():
-            left.setdefault(w, []).append(k)
-        done = 0
-        for name, out in built:
-            f = ROOT / f"{name}.{lang}.html"
-            # A few new strings (e.g. today's headlines on the homepage) stay in English until
-            # translated; only a page that is largely untranslated is held back.
-            # A page that is largely untranslated is held back; an edition that already exists is kept as it is
-            # (deleting it would break its links and search listing).
-            if len(left.get(name, [])) > MAX_MISSING and "--force" not in sys.argv:
-                continue
-            f.write_text(hl.put(out, name), encoding="utf-8")
-            done += 1
+        left, done = {}, 0
+        # the home page last: its headlines are read from the pages built just before
+        for part in (set(names) - {"index"}, {"index"} & set(names)):
+            built, missing = run(lang, set(names), part)
+            for k, w in missing.items():
+                left.setdefault(w, []).append(k)
+            for name, out in built:
+                f = ROOT / f"{name}.{lang}.html"
+                # A few new strings (e.g. today's headlines on the homepage) stay in English until
+                # translated; only a page that is largely untranslated is held back.
+                # A page that is largely untranslated is held back; an edition that already exists is kept as it is
+                # (deleting it would break its links and search listing).
+                if len(left.get(name, [])) > MAX_MISSING and "--force" not in sys.argv:
+                    continue
+                f.write_text(hl.put(out, name), encoding="utf-8")
+                done += 1
         (ROOT / "data" / "i18n" / f"{lang}-missing.json").write_text(json.dumps(left, ensure_ascii=False, indent=0), encoding="utf-8")
         report[lang] = (done, sum(len(v) for v in left.values()))
         print(lang, f"{done} pages built;", report[lang][1], "strings missing on", len(left), "pages")

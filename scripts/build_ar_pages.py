@@ -53,6 +53,8 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n  '
 D = {}
 for f in sorted((ROOT / "data" / "i18n" / "src").glob("ar-*.json")):
     D.update(json.loads(f.read_text(encoding="utf-8")))
+for _k in [k for k in D if k.endswith(" | دیتومان")]:   # a title that has since lost the site name at its end
+    D.setdefault(_k[:-len(" | دیتومان")], re.sub(r" \| ديتومان$", "", D[_k]))
 missing = {}
 
 
@@ -227,11 +229,11 @@ def make_ar(src, name):
 
 
 def main():
-    for name in AR_PAGES:
+    for name in sorted(AR_PAGES, key=lambda n: n == "index.html"):   # the home page last: its headlines are read from the pages built just before
         p = ROOT / name
         if name == "index.html":   # the Arabic edition home page (see build_front.edition)
             import build_front
-            src = strip(build_front.edition("ar"))
+            src = strip(NAV2.edition(build_front.edition("ar"), "index.html", {f.name for f in ROOT.glob("*.html")}, "ar"))
         else:
             src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         (ROOT / ar_name(name)).write_text(make_ar(src, name), encoding="utf-8")

@@ -68,4 +68,8 @@ def apply(lang, t):
     m = re.match(rf"^(\d+) ({MONRE})$", t)
     if m:
         return r["date"](m[1], m[2])
+    m = re.match(rf"^(\d+) ({MONRE}) (\d{{4}})$", t)   # home page: 9 Dec 2026
+    if m:
+        d = r["date"](m[1], m[2])
+        return f"{m[3]}年{d}" if lang == "zh" else f"{d} {m[3]}"
     return None

@@ -63,7 +63,7 @@ COLS5 = [
         ("prices.html", "قیمت‌های بازار", "Market prices", "prices"), ("bourse.html", "تالار بورس", "Stock exchange", "markets"),
         ("calendar.html", "تقویم بازار", "Market calendar", "calendar")]),
     (("درون ایران", "Inside Iran"), [
-        ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
+        ("iran.html", "ایران نویگیتر", "Iran Navigator", "iran"), ("companies.html", "بانک شرکت‌ها", "Company database", "companies"),
         ("markets-atlas.html", "اطلس بازارهای ایران و جهان", "Atlas of Iran and world markets", "iran"),
         ("iran-services.html", "سامانه‌های ایران", "Iran's online services", "guides"),
         ("navigator.html", "راهنمای مجوزهای کسب‌وکار", "Business licence guide", "whitepaper")]
@@ -104,7 +104,7 @@ def header(name, en_page, names):
     base = name.replace(".en.html", ".html")
     home = "index.en.html" if en_page else "/"  # Persian home uses its canonical URL
     iran = link("iran.html", en_page, names)
-    iran_tab = "Iran Navigator" if base == "index.html" else "Inside Iran"
+    iran_tab = "Inside Iran"   # on the home page too since 29 Dec 2026: the same words as the Persian tab and every other page
     tab = lambda href, fa, en, on: f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if on else ""}>{F.t(fa, en)}</a>'
     top = lambda href, svg, fa, fa_plain, en, on: (
         f'<a class="hd2-tl{" hd2-bourse" if "bourse" in href else ""}{" active" if on else ""}" href="{href}"{" aria-current=\"page\"" if on else ""}>{svg}'
@@ -210,6 +210,28 @@ def apply(s, name, names):
 # ---------- One language per H1 (11 Dec 2026) ----------
 # A page with its own twin (X.html and X.en.html) shows only its language; the other language's half of the main
 # heading is kept in a comment, so restore() hands the language builders the bilingual heading they expect.
+def edition(s, name, names, lang=""):
+    """The home page of another language, with the menu, footer and stylesheet of the Persian and English one (manager,
+    29 Dec 2026). It is built afresh every time, so no copy of the old header travels with it."""
+    s = home_order(apply(s, name, names))
+    fa = name == "index.html"   # the Arabic page is made from the Persian one, the seven others from the English one
+    for label, own in (("بازارها | Markets", ("بازارها", "Markets")), ("اصلی | Main", ("منوی اصلی", "Main menu")),
+                       ("همه‌ی بخش‌ها | All sections", ("همه‌ی بخش‌ها", "All sections")), ("Ditoman | دیتومان", ("دیتومان", "Ditoman"))):
+        s = s.replace(f'aria-label="{label}"', f'aria-label="{own[0 if fa else 1]}"')
+    if fa:
+        s = s.replace("whitepaper-v5-fa.pdf", "whitepaper-v5.pdf")   # English is nearer to an Arab reader than Persian
+    else:
+        for old in re.findall(DMETA, s):
+            s = s.replace(old, re.sub(r'content="[^"]*"', f'content="{DESC_EN}"', old), 1)
+    # "Other editions" in the footer: Persian and English too, and not the language of the page itself. Full addresses,
+    # so that the language builders do not turn them into this language's own home page.
+    s = re.sub(rf'<a href="index\.{lang}\.html" hreflang="{lang}"[^>]*>[^<]*</a>(?: · )?', "", s) if lang else s
+    s = re.sub(r'(<p class="fo-eds">.*?</span> )(?=<a )', lambda m: m[1] + '<!--i18n:keep--><a href="https://ditoman.com/" hreflang="fa" lang="fa-IR">فارسی</a> · '
+               '<a href="https://ditoman.com/index.en.html" lang="en">English</a><!--/i18n:keep--> · ', s, count=1, flags=re.S)
+    s = re.sub(r"</a> · </p>", "</a></p>", s)
+    return re.sub(r"<!--nav(?:1|1f|2h|2d|2m):[A-Za-z0-9+/=]*-->", "", s)
+
+
 HSTASH = re.compile(r"<!--nav2h:([A-Za-z0-9+/=]*)-->")
 
 
@@ -236,6 +258,7 @@ def h1_restore(s):
 
 
 # ---------- Home description (Persian): a fuller snippet for search results, Persian home only (11 Dec 2026) ----------
+DESC_EN = "Ditoman is an independent media site with Iranian roots: economy and markets, gold and dollar prices, technology, free lessons and Iran in data."   # the seven editions made from the English page
 DESC = {"index.html": "دیتومان، رسانه‌ی مستقل دانش و تحلیل با ریشه‌ی ایرانی و نگاه جهانی: اخبار اقتصاد و بازار، قیمت دلار و طلا، تالار بورس، فناوری، آموزش و شناخت ایران."}
 DSTASH = re.compile(r"<!--nav2d:([A-Za-z0-9+/=]*)-->")
 DMETA = r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*"\s*/?>'

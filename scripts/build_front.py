@@ -79,7 +79,7 @@ MORE = [
                                         ("health.html", "سلامت و پزشکی", "Health & medicine", "health"),
                                         (None, "ورزش", "Sports", "health")]),
     (("داده و ابزار", "Data & tools"), [("prices.html", "قیمت‌ها", "Prices", "prices"), ("calendar.html", "تقویم بازار", "Market calendar", "calendar"),
-                                      ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company bank", "companies"),
+                                      ("press.html", "مرور مطبوعات", "Press review", "press"), ("companies.html", "بانک شرکت‌ها", "Company database", "companies"),
                                       ("navigator.html", "راهنمای مجوزها", "Licence guide", "whitepaper"), ("fact-check.html", "راستی‌آزمایی", "Fact check", "whitepaper")]),
     (("یادگیری", "Learning"), [("learn-earn.html", "یاد بگیر، توکن بگیر", "Learn and earn", "tmn"),
                                ("guides-emergency.html" if GUIDES_PUBLIC else None, "اتفاقی افتاده؟", "Something happened?", "calendar")]),
@@ -542,7 +542,8 @@ def credit(x):
     if not ph:   # the designed cover, not a news photograph (it may hold drawn or generated imagery): said so on the lead
         return f'<span class="fp-kind">{t("طرح جلد دیتومان", "Ditoman cover design")}</span>'
 
-    return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{keep(ph["author"])}</span></span>'
+    by = t(keep(ph["author"]), keep(ph["author_en"])) if ph.get("author_en") else keep(ph["author"])   # a name kept in Persian has its Latin form beside it
+    return f'<span class="fp-credit"><span class="fp-credit-by"><span>{t("عکس:", "Photo:")}</span>{by}</span></span>'
 
 
 def clip(text, n=170):
@@ -574,7 +575,7 @@ def tools():
     items = [("fact-check.html", "راستی‌آزمایی", "Fact check", "ادعاها، سنجیده با منبع", "Claims tested against sources", "M4 12l5 5 11-11"), ("prices.html", "قیمت‌های زنده", "Live prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coin, bitcoin", "M4 16l5-6 4 3 7-8"),
              ("tools.html", "ابزارهای مالی", "Financial tools", "طلا، ارز، وام، حقوق، تورم", "Gold, currency, loans, pay, inflation", "M6 3h12v18H6z M9 7h6 M9 11h.01 M12 11h.01 M15 11h.01 M9 15h.01 M12 15h.01 M15 15h.01"),
              ("calendar.html", "تقویم بازار", "Market calendar", "رویدادهای هفته", "The week's events", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"),
-             ("companies.html", "بانک شرکت‌ها", "Company bank", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
+             ("companies.html", "بانک شرکت‌ها", "Company database", "پرونده‌ی شرکت‌های ایرانی", "Records of Iranian companies", "M4 20V6l8-3v17M12 9l8 3v8M3 20h18"),
              ("iran.html#glance", "ایران در یک نگاه", "Iran at a glance", "ده شاخص با منبع", "Ten sourced indicators", "M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z")]
     cells = "".join(
         f'<a class="fp-tool" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}" fill="none" stroke="currentColor" '
@@ -826,7 +827,7 @@ def icon_css():
 
 # ---------- one menu for the whole site (header links, full-screen menu, footer) ----------
 # build_chrome.py writes these into every other page; build_articles.py uses them for the rebuilt reports.
-TOOLS = [("companies.html", "بانک شرکت‌ها", "Company bank", "companies"), ("prices.html", "قیمت‌ها", "Prices", "prices"),
+TOOLS = [("companies.html", "بانک شرکت‌ها", "Company database", "companies"), ("prices.html", "قیمت‌ها", "Prices", "prices"),
          ("calendar.html", "تقویم بازار", "Market calendar", "calendar"), ("press.html", "مرور مطبوعات", "Press review", "press"),
          ("tmn.html", "توکن TMN", "TMN token", "tmn"), ("whitepaper", "وایت‌پیپر", "Whitepaper", "whitepaper")]
 PANEL_ICONS = {
@@ -1251,7 +1252,7 @@ def footer_o(show_editions=False):
         (("دانش", "Knowledge"), [link("learn.html", "آموزش", "Learn")] + ([link("guides.html", "راهنماها", "Guides")] if GUIDES_PUBLIC else []) + [link("books.html", "کتابخانه", "Library"),
                                 link("iran.html", "ایران نویگیتر", "Iran Navigator"), link("prices.html", "قیمت‌ها", "Prices"),
                                 link("calendar.html", "تقویم بازار", "Market calendar")]),
-        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company bank"), link("navigator.html", "راهنمای مجوزها", "Licence guide")]),
+        (("کسب‌وکار", "Business"), [link("companies.html", "بانک شرکت‌ها", "Company database"), link("navigator.html", "راهنمای مجوزها", "Licence guide")]),
         (("مشارکت", "Participation"), [link("tmn.html", "توکن TMN", "TMN token"),
                                       '<span class="fo-wp"><a href="whitepaper-v5-fa.pdf" class="i-fa" lang="fa">وایت‌پیپر</a><a href="whitepaper-v5.pdf" class="i-en" lang="en">Whitepaper</a></span>']),
         (("اعتماد", "Trust"), [link("photo-credits.html", "منابع تصاویر", "Photo credits"),
@@ -1838,7 +1839,7 @@ def guides_band():
       <div class="gb-in">
         <a class="gb-main" href="navigator.html"><b>{t("ثبت شرکت و مجوزها", "Starting a business and licences")}</b>
           <span>{t("کدام نهاد، کدام مجوز، از کجا شروع کنم", "Which body, which licence, where to start")}</span></a>
-        <a class="gb-main" href="companies.html"><b>{t("بانک شرکت‌ها", "Company bank")}</b>
+        <a class="gb-main" href="companies.html"><b>{t("بانک شرکت‌ها", "Company database")}</b>
           <span>{t("پرونده‌ی شرکت‌های ایرانی با منبع", "Records of Iranian companies, with sources")}</span></a>
       </div>
     </section>"""
@@ -1952,7 +1953,7 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
      "From foundations to facades: builders, materials, steel and cement, and an industry that pulls dozens of others with it",
      ["iran-built.html"],
      [("iran-industry.html", "صنعت ایران و شرکت‌های بورسی", "Iran's industry and listed companies"),
-      ("mobarakeh-steel.html", "فولاد مبارکه", "Mobarakeh Steel"), ("companies.html", "بانک شرکت‌ها", "Company bank")]),
+      ("mobarakeh-steel.html", "فولاد مبارکه", "Mobarakeh Steel"), ("companies.html", "بانک شرکت‌ها", "Company database")]),
     ("market", "بازار مسکن و اقتصاد خانه", "The housing market and the household",
      "جایی که ساختمان خانه می‌شود: سرپناه و بزرگ‌ترین دارایی بیشتر خانواده‌ها؛ قیمت، اجاره، وام و سنجیدن ملک در برابر تورم",
      "Where a building becomes a home: shelter and most families' largest asset; prices, rent, mortgages and property measured against inflation",
@@ -2381,8 +2382,6 @@ def keep_classic():
 # The Persian/English front page lists ~40 reports, most of them only in Persian and English, so each other language gets
 # its own honest home page: the reports, lessons and tools that exist in it, and a clear way into the full English edition.
 # build_lang_pages.py and build_ar_pages.py call edition() for "index" and translate it like any other page.
-EDITION_REPORTS = ["fusion-l-h-transition-solved", "universities-in-the-age-of-ai", "water-from-desert-air-iran",
-                   "saxo-outrageous-predictions-2027", "south-korea-trillion-dollar-exports", "ford-cologne-end-of-car-production"]
 
 
 def _title_in(page):
@@ -2393,106 +2392,73 @@ def _title_in(page):
     return re.sub(r"\s+", " ", html.unescape(words)).strip()
 
 
-# language home pages: Iran Navigator cards, page and the number of the area whose photo it shows (data/iran/navigator.json)
-NAV_EDITION = [("iran", 1), ("iran-resources", 3), ("iran-energy", 4), ("iran-transport", 5), ("iran-industry", 9), ("iran-tourism", 12)]
+class _Kept(str):
+    """Text already in the page's language (the title of a translated report): the language builders leave it alone."""
 
 
 def edition(lang):
-    """Persian-shell source of index.<lang>.html; the language builders translate it."""
-    global LIVE
-    live, LIVE = LIVE, True
-    stories = load()
-    items = {x["u"]: x for x in stories}
-    # the newest reports already translated into this language come first (4 Dec 2026: the list was fixed), then the
-    # earlier fixed list; a report with no page in this language is never shown
-    newest = [x["u"][:-5] for x in stories if x["k"] == "story" and x["desk"] not in ("library", "learn")
-              and x["u"] not in set(FRONT.get("not_lead", [])) and (ROOT / f'{x["u"][:-5]}.{lang}.html').exists()]
-    order = list(dict.fromkeys(newest + EDITION_REPORTS))[:6]
-    cards = []
-    for n in order:
-        page = f"{n}.{lang}.html"
-        if not (ROOT / page).exists() or f"{n}.html" not in items:
-            continue
-        x = items[f"{n}.html"]
-        ph = photo_of(x)
-        img = (f'<img src="{ph["file"]}-800.webp" alt="" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" loading="lazy" />' if ph
-               else f'<img src="{esc(x.get("ie") or x["i"])}" alt="" width="900" height="900" loading="lazy" />')
-        ttl = esc(_title_in(page))
-        cards.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img">{img}</span><span class="fp-body">{pill(x)}'
-                     f'<b class="fp-t" translate="no"><!--i18n:keep-->{ttl}<!--/i18n:keep--></b></span></a>')
-    # Iran Navigator comes first on the eight language home pages (manager, 26 Dec 2026): its main page and every branch
-    # page that exists in this language, with the navigator's own photos and their credits
-    import iran_gateway as NG
-    pillar = {x["n"]: x for x in NG.NAV["pillars"]}
-    nav = []
-    for n, no in NAV_EDITION:
-        page = ROOT / f"{n}.{lang}.html"
-        if not page.exists():
-            continue
-        x = pillar[no]
-        src = re.search(r'src="([^"]+)"', NG.img(x)).group(1)
-        nm = t("ایران نویگیتر", "Iran Navigator") if n == "iran" else t(x["name"]["fa"], x["name"]["en"])
-        nav.append(f'<a class="fp-card fp-std" href="{n}.html"><span class="fp-img"><img src="{src}" alt="" width="800" height="600" loading="lazy" /></span>'
-                   f'<span class="fp-body"><b class="fp-t">{nm}</b>'
-                   f'<span class="ed-cr" translate="no"><!--i18n:keep-->{esc(x["photo"]["author"])}, {esc(x["photo"]["licence"])}<!--/i18n:keep--></span></span></a>')
-    nav_sec = (f'<section class="wrap ed-sec"><h2>{t("ایران نویگیتر", "Iran Navigator")}</h2><div class="ed-grid ed-nav">{"".join(nav)}</div></section>' if nav else "")
-    full = "https://ditoman.com/index.en.html"
-    guide = (("guides.en.html", "راهنمای زندگی و کسب‌وکار", "Life & business guides") if GUIDES_PUBLIC else
-             ("navigator.en.html", "راهنمای مجوزها", "Licence guide"))
-    more = "".join(f'<a class="ed-link" href="https://ditoman.com/{h}">{t(fa, en)}</a>' for h, fa, en in [
-        ("markets.en.html", "اقتصاد و بازار", "Economy & Markets"), ("technology.en.html", "علم و فناوری", "Science & Technology"),
-        ("lights-on.en.html", "چراغ روشن", "Lights On"), ("books.en.html", "کتابخانه", "Library"), guide])
-    tools = "".join(f'<a class="ed-tile" href="{h}"><b>{t(fa, en)}</b><span>{t(dfa, den)}</span></a>' for h, fa, en, dfa, den in [
-        ("iran.html", "ایران نویگیتر", "Iran Navigator", "ایران با داده", "Iran in data"),
-        ("learn.html", "آموزش", "Learn", "۵۰ درس پول و کریپتو", "50 lessons on money and crypto"),
-        ("prices.html", "قیمت‌ها", "Prices", "دلار، طلا، سکه، بیت‌کوین", "Dollar, gold, coins, bitcoin"),
-        ("tmn.html", "توکن TMN", "TMN token", "قرارداد، عرضه و افشای شفاف", "Contract, supply and open disclosure")])
-    body = f"""
-<main class="fp ed">
-  <section class="ed-hero">
-    <div class="wrap">
-      <h1>{t("اقتصاد، فناوری و ایران، به زبان ساده", "Economy, technology and Iran, explained")}</h1>
-      <p>{t("دیتومان رسانه و پلتفرم دانش است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", "Ditoman is a media and knowledge platform: how the world economy works, and where Iran stands in it.")}</p>
-      <p class="ed-note">{t("نسخه‌ی کامل دیتومان به زبان شما پیش از پایان ۲۰۲۷ فعال می‌شود. تا آن زمان، کل سایت به فارسی و انگلیسی در دسترس است.", "The full Ditoman edition in your language will launch before the end of 2027. Until then, the whole site is available in Persian and English.")}</p>
-      <div class="ed-act"><a class="fp-cta" href="iran.html">{t("ایران نویگیتر", "Iran Navigator")}</a><a class="btn-ghost" href="{full}">{t("نسخه‌ی کامل انگلیسی", "Full English edition")}</a></div>
-    </div>
-  </section>
-  {nav_sec}
-  <section class="wrap ed-sec"><h2>{t("گزارش‌ها به زبان شما", "Reports in your language")}</h2><div class="ed-grid">{"".join(cards)}</div></section>
-  <section class="wrap ed-sec"><h2>{t("ابزارها", "Tools")}</h2><div class="ed-tiles">{tools}</div></section>
-  <section class="wrap ed-sec"><h2>{t("بیشتر به انگلیسی", "More in English")}</h2><div class="ed-more">{more}</div></section>
-</main>
-<style>
-.ed .wrap {{ width: min(1180px, 100% - 32px); margin-inline: auto; }}
-.ed-hero {{ padding: 44px 0 10px; }}
-.ed-hero h1 {{ font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.15; color: #090909; max-width: 22ch; }}
-html[lang="ar"] .ed-hero h1, html[lang="zh"] .ed-hero h1 {{ font-family: inherit; font-weight: 800; line-height: 1.4; }}
-.ed-hero p {{ font-size: 1.12rem; line-height: 1.8; color: #3b332c; margin-top: 12px; max-width: 62ch; }}
-.ed-hero .ed-note {{ font-size: 1.05rem; font-weight: 800; color: #101F22; }}
-.ed-act {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }}
-.ed-sec {{ margin-top: 40px; }}
-.ed-sec h2 {{ font-size: 1.4rem; font-weight: 600; color: #090909; border-top: 2px solid #090909; padding-top: 12px; margin-bottom: 16px; }}
-.ed-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }}
-.ed .fp-card {{ background: #fff; border: 1px solid #e2d5c5; border-radius: 4px; }}
-.ed .fp-card .fp-img {{ aspect-ratio: 3 / 2; overflow: hidden; display: block; background: #efe4d6; }}
-.ed .fp-card .fp-img img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
-.ed .fp-card .fp-t {{ color: #090909; font-weight: 600; line-height: 1.5; }}
-.ed-cr {{ display: block; margin-top: 6px; color: #5c5248; font-size: 0.78rem; font-weight: 400; direction: ltr; text-align: start; }}
-.ed-tiles {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }}
-.ed-tile {{ display: block; padding: 14px 2px; border-bottom: 1px solid #e2d5c5; color: #090909 !important; text-decoration: none; }}
-.ed-tile b {{ display: block; font-weight: 600; }} .ed-tile span {{ display: block; color: #5c5248; font-size: 0.9rem; }}
-.ed-tile:hover b {{ color: #192B78; }}
-.ed-more {{ display: flex; flex-wrap: wrap; gap: 8px 22px; }}
-.ed-link {{ color: #192B78 !important; text-decoration: underline; text-decoration-color: rgba(25, 43, 120, 0.35); text-underline-offset: 4px; padding: 6px 0; }}
-@media (max-width: 900px) {{ .ed-grid {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }} .ed-tiles {{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }} }}
-@media (max-width: 560px) {{ .ed-grid, .ed-tiles {{ grid-template-columns: minmax(0, 1fr); }} }}
-</style>"""
-    out = shell("index.html", "دیتومان: اقتصاد، فناوری و ایران، به زبان ساده", "Ditoman: economy, technology and Iran, explained",
-                "دیتومان رسانه و پلتفرم دانش ده‌زبانه است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", body,
-                desc_en="Ditoman is a ten-language media and knowledge platform: how the world economy works, and where Iran stands in it.")
-    out = out.replace("</head>", '<link rel="canonical" href="https://ditoman.com/" />\n<meta property="og:url" content="https://ditoman.com/" />\n</head>', 1)
-    LIVE = live
-    return out
+    """Persian-shell source of index.<lang>.html, in the layout of the Persian and English home pages (manager, 29 Dec 2026:
+    the new home page in every language). Only reports and lessons that exist in this language are shown, with their
+    titles in it; sections that exist only in English say so. The language builders translate the rest."""
+    global LIVE, HOME
+    import types
+    import home_page
+    live, LIVE, home, HOME = LIVE, True, HOME, True
+    try:
+        there = lambda u: (ROOT / f"{u[:-5]}.{lang}.html").is_file()
+        sep = {"tr": ".,", "de": ".,", "ru": "\u00a0,", "fr": "\u202f,", "es": "\u00a0,", "pt": "\u00a0,"}.get(lang, ",.")   # thousands, decimals
+
+        def headline(s, lesson):
+            """A title as it stands on its own page, written the way this language writes headlines."""
+            if lesson:   # "What Is Blockchain? Lesson 1": the card already says it is a lesson
+                s = re.sub(r"[\s|·:,،–-]*(?:الدرس|Ders|Lektion|Leçon|Lección|Lição|Урок|第)\s*[\d٠-٩]+\s*[课講讲]?\s*$", "", s)
+            if lang == "ar":   # one digit style, and the colon Arabic headlines use where Persian has a semicolon
+                return re.sub("[٠-٩]", lambda d: str("٠١٢٣٤٥٦٧٨٩".index(d[0])), s).replace("؛ ", ": ")
+            return re.sub(r"(?<=\w)'(?=\w)", "’", s)
+        hide = set(FRONT.get("not_lead", []))
+        mine = []
+        for x in load():
+            if there(x["u"]) and x["desk"] != "library" and x["u"] not in hide:
+                name = _Kept(headline(_title_in(f"{x['u'][:-5]}.{lang}.html"), x["k"] == "lesson"))
+                mine.append({**x, "f": name, "t": name})
+
+        def words(s):
+            return f"<!--i18n:keep-->{html.escape(s)}<!--/i18n:keep-->" if isinstance(s, _Kept) else esc(s)
+
+        def standfirst(x, _):
+            m = re.search(r'<meta name="description" content="([^"]*)"', (ROOT / f"{x['u'][:-5]}.{lang}.html").read_text(encoding="utf-8"))
+            text = html.unescape(m.group(1)) if m else ""
+            return "" if lang == "ar" and re.search("[گچپژی]", text) else _Kept(clip(text))   # a page still described in Persian
+
+        def picture(x, cls="", eager=False, kind="std"):   # the headline beside it says the same: no second reading of it
+            out = re.sub(r' alt="[^"]*"', ' alt=""', cover(x, cls, eager, kind))
+            if lang == "ar":   # built from the Persian half of the page, but a designed cover shows its English wording, not the Persian
+                out = re.sub(r'<img class="i-fa[^>]*>|<span class="cv-fill i-fa"[^>]*></span>', "", out)
+                out = re.sub(r'<(?:img|span) class="(?:cv-fill )?i-en[^>]*>', lambda m: m[0].replace("i-en", "i-fa", 1).replace('lang="en"', 'lang="fa"', 1), out)
+            return out
+        feed = [x for x in mine if x["k"] == "story"]
+        lessons = [x for x in mine if x["k"] == "lesson"]
+        today = datetime.date.today().toordinal()
+        lessons = lessons[today % len(lessons):][:1] if lessons else []
+        F = types.SimpleNamespace(**{**globals(), "esc": words, "dek": standfirst, "cover": picture, "company_of_day": lambda: None,
+                                     "edition_lang": lang, "kept": _Kept,
+                                     "num": lambda v: str(v).translate({ord(","): sep[0], ord("."): sep[1]})})
+        top = sorted(feed, key=lambda x: not photo_of(x))   # newest first, those with a real photograph before the designed covers
+        body = home_page.body(F, lessons + feed, feed, top[:4])
+
+        def english(m):   # a link to a page this language does not have opens the English one: marked, so nobody is surprised
+            tag, page = m.group(0), m.group(1)
+            if there(page) or not (ROOT / page).is_file():
+                return tag
+            return tag.replace("<a ", '<a data-en-only ', 1)
+        body = re.sub(r'<a [^>]*?href="([a-z0-9\-]+\.html)(?:#[^"]*)?"[^>]*>', english, body)
+        out = shell("index.html", "دیتومان: اقتصاد، فناوری و ایران، به زبان ساده", "Ditoman: economy, technology and Iran, explained",
+                    "دیتومان رسانه و پلتفرم دانش ده‌زبانه است: اقتصاد جهان چطور کار می‌کند و ایران کجای آن ایستاده است.", body,
+                    desc_en="Ditoman is a ten-language media and knowledge platform: how the world economy works, and where Iran stands in it.",
+                    show_editions=True, extra_css=HOME_CSS)
+    finally:
+        LIVE, HOME = live, home
+    return out.replace("</head>", '<link rel="canonical" href="https://ditoman.com/" />\n<meta property="og:url" content="https://ditoman.com/" />\n</head>', 1)
 
 
 HOME_ONLY = "--home-only" in sys.argv   # only index.html and index.en.html (the home page workflow, home.yml)
