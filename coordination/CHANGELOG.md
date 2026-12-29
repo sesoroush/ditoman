@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-29 · Claude (project chat)
+- Management's rule: at least 9 minutes between one Telegram post and the next. telegram.yml now queues and waits; push posts as usual, no need to time them by hand.
+
 ## 2026-12-27 · Claude (project chat)
 - Management's order: five popular reference reports sent to Telegram again, ~15 min apart, updated text and real photos (telegram/drafts/resend-*.md, social/<slug>/tg-resend.jpg). Sent by manual dispatch; do not resend.
 
