@@ -1,8 +1,8 @@
 /* Only the two home pages include this stylesheet. Keep DOM and reading order identical. */
 body[data-fp="o"] {
-  --night: #0c0e12;
+  --night: #0c0f12;
   --panel: #1b1e24;
-  --gold: #ffd05a;
+  --gold: #e5a93b;
   --paper: #ffffff;
   --tint: #f7f2e9;
   --line: #e2dbcf;
@@ -75,7 +75,7 @@ html[lang="fa"] body[data-fp="o"]:not(#_) header.hd2 .hd2-tabs a[href="iran.html
 .hm-sec, #explore { padding-block: 20px; margin: 0; }
 main.fp > :is(section, nav) { order: 0 !important; }
 main.fp :is(.hm-sec, #explore, .hm-tmn) a { color: var(--ink); text-decoration: none; }
-main.fp #home-intro, main.fp .hm-head h2 { margin: 0; padding-inline-start: 12px; border-inline-start: 4px solid #f5bd3d; color: var(--ink); font-weight: 800; line-height: 1.45; }
+main.fp #home-intro, main.fp .hm-head h2 { margin: 0; padding-inline-start: 12px; border-inline-start: 4px solid #e5a93b; color: var(--ink); font-weight: 800; line-height: 1.45; }
 main.fp #home-intro { font-size: clamp(1.02rem, 1.7vw, 1.4rem); margin-bottom: 14px; }
 main.fp .hm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 main.fp .hm-head h2 { font-size: clamp(1.16rem, 1.7vw, 1.44rem); }
@@ -88,20 +88,20 @@ main.fp .hm-all { font-size: .84rem; color: #57504a; white-space: nowrap; paddin
 [dir="ltr"] .hm-ar::after { transform: rotate(-135deg); }
 
 .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-main.fp #explore .home-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 9px; min-height: 124px; padding: 13px; display: flex; flex-direction: column; align-items: flex-start; background: #141615; color: #fff; line-height: 1.5; }
+main.fp #explore .home-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 9px; min-height: 136px; padding: 13px; display: flex; flex-direction: column; align-items: flex-start; background: #141615; color: #fff; line-height: 1.5; }
 #explore img, #explore .home-tile::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #explore img { z-index: -2; object-fit: cover; transition: transform .36s ease; }
-#explore .home-tile::after { content: ""; z-index: -1; background: linear-gradient(to left, rgb(6 8 11 / .8), rgb(6 8 11 / .42) 60%, rgb(6 8 11 / .04)), linear-gradient(to top, rgb(6 8 11 / .5), transparent 46%); }
+#explore .home-tile::after { content: ""; z-index: -1; background: linear-gradient(to left, rgb(6 8 11 / .74), rgb(6 8 11 / .38) 55%, transparent), linear-gradient(to bottom, rgb(6 8 11 / .34), transparent 62%); }
 [dir="ltr"] #explore .home-tile::after { transform: scaleX(-1); }
-#ditoman-scale img { filter: brightness(.66); }   /* the white digits must not compete with the words */
-main.fp #explore :is(.hm-tt, small, .home-verb) { color: #fff; text-shadow: 0 1px 6px #000; }
+#ditoman-scale img { filter: brightness(.76); }   /* the white digits must not compete with the words */
+main.fp #explore :is(.hm-tt, small) { color: #fff; text-shadow: 0 1px 6px #000; }
 main.fp #explore .hm-tt { margin: 0; line-height: 1.5; font-size: clamp(1.1rem, 1.7vw, 1.44rem); font-weight: 800; }
 #explore small { font-size: clamp(.82rem, 1.05vw, .98rem); }
-/* the button: white words and an arrow, no yellow behind or around it (manager, 28 Dec 2026, 22:54) */
-#explore .home-verb { margin-top: auto; font-size: .92rem; font-weight: 700; padding: 0; background: none; border: 0; }
+/* the button: saffron, dark words and an arrow; the whole card is the touch target (manager, 29 Dec 2026) */
+main.fp #explore .home-verb { display: inline-flex; align-items: center; margin-top: auto; min-height: 32px; padding: 2px 12px; border-radius: 6px; background: #e5a93b; color: #14161a; text-shadow: none; font-size: .9rem; font-weight: 700; }
 #explore .home-verb .hm-ar { transition: translate .2s; }
 #explore .home-tile:active { filter: brightness(1.25); }
-@media (hover: hover) { #explore .home-tile:hover img { transform: scale(1.06); } #explore .home-tile:hover .home-verb { text-decoration: underline; text-underline-offset: 6px; } }
+@media (hover: hover) { #explore .home-tile:hover img { transform: scale(1.06); } #explore .home-tile:hover .home-verb { background: #ffd05a; } }
 @media (prefers-reduced-motion: reduce) { #explore img { transition: none; } #explore .home-tile:hover img { transform: none; } }
 main.fp :is(a, button, summary, input):focus-visible { outline: 3px solid #131313; outline-offset: 2px; box-shadow: 0 0 0 3px #ffd000; }
 
@@ -115,7 +115,7 @@ main.fp .hm-ph .fp-kind, main.fp .hm-big > .fp-kind { display: none; }
 .hm-flag { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; display: flex; align-items: center; background: #fff; color: var(--ink); font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 5px; }
 .hm-flag .dm-catline, .hm-flag > .dm-cat { display: inline-flex; align-items: center; margin: 0; }
 body[data-fp="o"]:not(#_) main.fp .hm-flag .dm-cat { color: #57504a !important; font-size: inherit; font-weight: 500; }
-.hm-flag .dm-cat::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #f5bd3d; margin-inline: 9px; }
+.hm-flag .dm-cat::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #e5a93b; margin-inline: 9px; }
 .hm-cr { position: absolute; z-index: 1; bottom: 8px; inset-inline-end: 8px; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 0 8px; background: rgb(12 14 18 / .78); color: #fff; font-size: .72rem; line-height: 1.7; padding: 2px 8px; border-radius: 4px; }
 body:not(#_) main.fp .hm-cr :is(.fp-credit, .fp-kind, .fp-pk) { position: static; display: inline; background: none; padding: 0; margin: 0; color: inherit; font-size: inherit; max-width: none; white-space: normal; }
 body:not(#_) main.fp .hm-cr .fp-credit-by { display: inline; font-size: inherit; color: inherit; }
@@ -128,11 +128,11 @@ main.fp .hm-ltx { padding-top: 12px; }
 main.fp .hm-ltx .hm-meta { font-size: .88rem; }
 main.fp .hm-lt { display: block; margin: 0; font-size: clamp(1.34rem, 2.1vw, 1.9rem); font-weight: 800; line-height: 1.6; color: var(--ink); }
 main.fp .hm-dek { margin: 8px 0 0; font-size: .98rem; line-height: 1.95; color: #4c463f; }
-.hm-cta { display: inline-block; margin-top: 10px; padding-bottom: 4px; border-bottom: 2px solid #f5bd3d; font-weight: 700; font-size: .95rem; color: var(--ink); }
+.hm-cta { display: inline-block; margin-top: 10px; padding-bottom: 4px; border-bottom: 2px solid #e5a93b; font-weight: 700; font-size: .95rem; color: var(--ink); }
 .hm-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 20px; background: #f1ebe1; border-radius: 7px; overflow: hidden; }
 .hm-tabs[hidden], main.fp [role="tabpanel"][hidden] { display: none !important; }
 .hm-tabs button { min-height: 46px; padding: 4px; border: 0; border-bottom: 3px solid transparent; background: none; color: #57504a; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
-.hm-tabs button[aria-selected="true"] { background: #15181c; color: #fff; border-color: #f5bd3d; font-weight: 700; }
+.hm-tabs button[aria-selected="true"] { background: #15181c; color: #fff; border-color: #e5a93b; font-weight: 700; }
 main.fp section.ld-picks { display: block; border: 0; margin: 0; padding: 0; }
 main.fp .hm-row { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; min-height: 0; box-shadow: none; }
 main.fp .hm-row:last-child { border-bottom: 0; }
@@ -268,7 +268,7 @@ body[data-nav="2"] footer.fo2 .fo-tag { color: #e3dbcf; }
 
 
 /* the full five-column footer: a yellow edge, as in the approved picture */
-body[data-nav="2"] footer.fo2 { padding-top: 0 !important; background: #090909 !important; border-top: 3px solid #f5bd3d; margin-top: 0; }
+body[data-nav="2"] footer.fo2 { padding-top: 0 !important; background: #090909 !important; border-top: 3px solid #e5a93b; margin-top: 0; }
 body[data-nav="2"] footer.fo2::before { content: none !important; }
 @media (max-width: 700px) {
   body[data-fp="o"] main.fp { padding-inline: 16px; }
@@ -278,3 +278,5 @@ body[data-nav="2"] footer.fo2::before { content: none !important; }
 body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars { height: 13px; width: 19px; }
 body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars i:last-child { top: 12px; }
 body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars::before { content: ""; position: absolute; inset-inline: 0; top: 6.5px; height: 1.5px; border-radius: 2px; background: #fff; }
+/* the emblem in the logo: red and amber on the two home pages, as in the approved picture */
+body[data-fp="o"] header.hd2 .lg-sky { --sk1: #a8231f !important; --sk2: #c8391f !important; --sk3: #b8691f !important; --glow: rgba(255, 196, 110, .22) !important; }
