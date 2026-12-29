@@ -179,7 +179,7 @@ def run(lang, names):
         if name == "index":   # each language has its own edition home page (build_front.edition)
             import build_front
             every = {f.name for f in ROOT.glob("*.html")}
-            src = strip(build_en_pages.make_en(build_front.edition(lang), "index.html", every))
+            src = strip(NAV2.edition(build_en_pages.make_en(build_front.edition(lang), "index.html", every), "index.en.html", every))
             built.append((name, make(src, name)))
             continue
         if not p.exists():

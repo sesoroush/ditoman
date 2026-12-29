@@ -210,6 +210,15 @@ def apply(s, name, names):
 # ---------- One language per H1 (11 Dec 2026) ----------
 # A page with its own twin (X.html and X.en.html) shows only its language; the other language's half of the main
 # heading is kept in a comment, so restore() hands the language builders the bilingual heading they expect.
+def edition(s, name, names):
+    """The home page of another language, with the menu, footer and stylesheet of the Persian and English one (manager,
+    29 Dec 2026). It is built afresh every time, so no copy of the old header travels with it."""
+    s = home_order(apply(s, name, names))
+    a, b = s.index('<nav class="hd2-tabs"'), s.index("</nav>", s.index('<nav class="hd2-tabs"'))
+    s = s[:a] + s[a:b].replace("Iran Navigator", "Inside Iran") + s[b:]   # the same words as the Persian tab
+    return re.sub(r"<!--nav(?:1|1f|2h|2d|2m):[A-Za-z0-9+/=]*-->", "", s)
+
+
 HSTASH = re.compile(r"<!--nav2h:([A-Za-z0-9+/=]*)-->")
 
 

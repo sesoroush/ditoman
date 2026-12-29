@@ -231,7 +231,7 @@ def main():
         p = ROOT / name
         if name == "index.html":   # the Arabic edition home page (see build_front.edition)
             import build_front
-            src = strip(build_front.edition("ar"))
+            src = strip(NAV2.edition(build_front.edition("ar"), "index.html", {f.name for f in ROOT.glob("*.html")}))
         else:
             src = strip(NAV2.restore(p.read_text(encoding="utf-8")))
         (ROOT / ar_name(name)).write_text(make_ar(src, name), encoding="utf-8")

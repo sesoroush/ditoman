@@ -40,7 +40,7 @@ JS = """<script>(function(){
 var b=document.querySelector('.hm-tabs');if(b){b.hidden=false;var t=[].slice.call(b.children),s=function(x){t.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);y.tabIndex=on?0:-1;
 document.getElementById(y.getAttribute('aria-controls')).hidden=!on})};t.forEach(function(x,i){x.onclick=function(){s(x)};x.onkeydown=function(e){var k=e.key;if(k!=='ArrowLeft'&&k!=='ArrowRight')return;
 var d=(k==='ArrowRight')===(document.documentElement.dir==='rtl')?-1:1,n=t[(i+d+t.length)%t.length];s(n);n.focus()}});s(t[0])}
-var q=document.querySelector('.hm-find input');if(q&&document.documentElement.lang==='en'){q.placeholder=q.getAttribute('data-en');q.setAttribute('aria-label',q.getAttribute('data-en-label'))}
+var q=document.querySelector('.hm-find input');if(q&&!/^(fa|ar)$/.test(document.documentElement.lang)){q.placeholder=q.getAttribute('data-en');q.setAttribute('aria-label',q.getAttribute('data-en-label'))}
 document.querySelectorAll('.home-tile').forEach(function(a){a.addEventListener('click',function(){var l=document.documentElement.lang||'fa';try{if(window.gtag)window.gtag('event','home_card',{card:a.id,page_lang:l})}catch(e){}
 try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'home-card-'+l+'-'+a.id,title:'home-card',event:true})}catch(e){}})})})();</script>"""
 
@@ -129,11 +129,14 @@ def body(F, items, feed, lead_pool):
         q = datetime.datetime.fromisoformat(m["gold18_gram"]["quoted_at"])
     except (KeyError, ValueError, TypeError):
         q = datetime.datetime.now(F.TEHRAN)
+    fa_q, en_q = (F.solar(q.year, q.month, q.day), "تومان"), (f"{q.day} {F.EN_MONTH[q.month - 1]} {q.year}", "toman")
+    quoted = (f'{t(fa_q[0], en_q[0])} <!--i18n:keep-->·<!--/i18n:keep--> {t(fa_q[1], en_q[1])}' if getattr(F, "edition_lang", None)   # two parts: each has its translation
+              else t(" · ".join(fa_q), " · ".join(en_q)))
     cells = "".join(f'<a href="{h}">{icon(d)}<b>{t(fa, en)}</b></a>' for h, fa, en, d in TOOLS)
     out += (f'\n    <section class="hm-sec hm-tint" id="market-tools" data-fs="3">{head("ابزارهای مالی", "Finance tools", "tools.html", "همه‌ی ابزارها", "All tools")}'
             f'<div class="hm-two"><div><div class="hm-cells hm-4">{cells}</div><div class="hm-duo"><a href="bourse.html">{icon(UP)}<b>{t("تالار بورس", "Stock exchange")}</b>{chev}</a>'
             f'<a href="calendar.html">{icon(CAL)}<b>{t("تقویم بازار", "Calendar")}</b>{chev}</a></div></div>'
-            f'<div id="living"><div class="hm-box"><div class="hm-pr hm-prh"><b>{t("طلا و سکه", "Gold and coin")}</b><span>{t(F.solar(q.year, q.month, q.day) + " · تومان", f"{q.day} {F.EN_MONTH[q.month - 1]} {q.year} · toman")}</span></div>'
+            f'<div id="living"><div class="hm-box"><div class="hm-pr hm-prh"><b>{t("طلا و سکه", "Gold and coin")}</b><span>{quoted}</span></div>'
             f'{price("gold18_gram", "طلای ۱۸ عیار، هر گرم", "18k gold, gram")}{price("coin_emami", "سکه‌ی امامی", "Emami coin")}</div>'
             f'<p class="hm-cost"><b>{t("هزینه‌ی زندگی", "Cost of living")}</b><a href="rent-deposit-calculator.html">{t("رهن و اجاره", "Rent")}{chev}</a>'
             f'<a href="inflation-calculator.html">{t("قدرت خرید", "Buying power")}{chev}</a></p></div></div></section>')
@@ -178,11 +181,12 @@ def body(F, items, feed, lead_pool):
     sys.path.insert(0, str(F.ROOT / "scripts" / "books"))
     import common as books_common
     shelf = ""
-    short = lambda s: esc(re.split("[؛:]", s)[0].strip())
+    kept = getattr(F, "kept", str)   # language editions: the books are read in English, so their titles stay so
+    short = lambda s: esc(kept(re.split("[؛:]", s)[0].strip()))
     for b in books_common.recent(12):
         image = f'assets/books/web/{b["slug"]}.webp'
         if shelf.count("<a ") < 3 and (F.ROOT / image).is_file():
-            shelf += f'<a href="{b["slug"]}.html"><span><img loading="lazy" decoding="async" src="{image}" width="120" height="184" alt=""></span><b>{t(short(b["fa"]), short(b["en"]))}</b></a>'
+            shelf += f'<a href="{b["slug"]}.html"><span><img loading="lazy" decoding="async" src="{image}" width="120" height="184" alt=""></span><b>{t(short(b["en"] if kept is not str else b["fa"]), short(b["en"]))}</b></a>'
     if shelf:
         blocks += f'<div>{head("خلاصه‌ی کتاب‌ها", "Book summaries", "books.html", "کتابخانه", "Library")}<div class="hm-shelf">{shelf}</div></div>'
     if blocks:
@@ -193,6 +197,8 @@ def body(F, items, feed, lead_pool):
     housing = {u for h in F.HOUSING_CATS for u in h[5]}
     pools = ([x for x in stories if x["desk"] == "technology"], [x for x in stories if "اقتصاد" in F.cat_label(x)], [by[u] for u in F.AUTO_STORIES if u in by],
              [x for x in stories if x["u"] in housing], [by[u] for u in F.TOPICS["culture"]["stories"] if u in by], [by[u] for u in F.TOPICS["health"]["stories"] if u in by])
+    if getattr(F, "edition_lang", None):   # few reports exist in these languages: the newest ones left, whatever their section
+        pools = [stories] * 6
     other = []
     for p in pools:
         x = next((x for x in p if x["u"] not in used and x["u"] not in shown), None)

@@ -282,3 +282,16 @@ body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bar
 body[data-fp="o"]:not(#_) header .menu-btn:not([aria-expanded="true"]) .menu-bars::before { content: ""; position: absolute; inset-inline: 0; top: 6.5px; height: 1.5px; border-radius: 2px; background: #fff; }
 /* the emblem in the logo: red and amber on the two home pages, as in the approved picture */
 body[data-fp="o"] header.hd2 .lg-sky { --sk1: #a8231f !important; --sk2: #c8391f !important; --sk3: #b8691f !important; --glow: rgba(255, 196, 110, .22) !important; }
+
+/* other languages: a door that opens the English page says so */
+body[data-fp="o"] .home-tile[data-en-only] .hm-tt::after,
+body[data-fp="o"] a[data-en-only] > b::after,
+body[data-fp="o"] .hm-all[data-en-only]::before {
+  content: "EN"; display: inline-block; margin-inline: 5px 0; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px;
+  font: 600 .58rem/1.35 Inter, system-ui, sans-serif; letter-spacing: .02em; vertical-align: 2px; opacity: .72;
+}
+body[data-fp="o"] .hm-all[data-en-only]::before { margin-inline: 0 5px; order: -1; }
+html[data-site-lang] main.fp :is(.hm-all, .dm-cat, .dm-catline) { white-space: normal; }
+html[data-site-lang] main.fp .hm-all { text-align: end; overflow-wrap: normal; }
+html[data-site-lang] main.fp :is(.hm-learn > div, .hm-tx, .hm-head h2) { min-width: 0; }
+@media (max-width: 359px) { html[data-site-lang] main.fp .hm-head { flex-wrap: wrap; } }
