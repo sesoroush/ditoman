@@ -1,3 +1,23 @@
+/* media-site:start (written by scripts/media_site.py, do not edit by hand) */
+(function () {
+  var B = "https://sesoroush.github.io/ditoman-media/", F = /^\/(social|editorial|assets\/art|data\/iran|iran|photos|press|world|companies|img)\/[^?#]+\.(webp|jpg|jpeg|png|gif|avif)$/i;
+  function fix(t) {
+    if (!t || t.tagName !== "IMG" || t.dataset.mf) return false;
+    var u = document.createElement("a"), p = t.parentNode;
+    u.href = t.currentSrc || t.src;
+    if (u.host !== location.host || !F.test(u.pathname)) return false;
+    t.dataset.mf = 1;
+    if (p && p.tagName === "PICTURE") p.querySelectorAll("source").forEach(function (x) { x.remove(); });
+    t.removeAttribute("srcset");
+    t.src = B + u.pathname.slice(1);
+    return true;
+  }
+  function all() { [].forEach.call(document.images, function (t) { if (t.complete && !t.naturalWidth && (t.currentSrc || t.src)) fix(t); }); }
+  document.addEventListener("error", function (e) { if (fix(e.target)) e.stopImmediatePropagation(); }, true);
+  all();
+  document.addEventListener("DOMContentLoaded", all);
+})();
+/* media-site:end */
 /* Ditoman language switch.
    Persian is the default. The button in the header switches the page to English,
    and the choice is remembered.

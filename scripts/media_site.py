@@ -42,7 +42,8 @@ SITE = "https://ditoman.com/"
 PICTURE = (".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif")
 SETTLE_DAYS = 2
 SMALL = re.compile(r"^(social/[^/]+/)(post|1-cover|ig1)\.webp$")   # posts.html shows card.webp for these, without naming it
-NEVER = ("brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
+NEVER = ("img/social/",   # join-bar.js puts these addresses together itself
+         "brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
 FEEDS = ("feed.xml", "feed.en.xml", "news-sitemap.xml")   # full addresses
 LISTS = ("press/index.json", "world/index.json", "calendar/index.json", "market/reports/index.json",
@@ -207,10 +208,48 @@ def _one(job):
     return p.name if new != s else None
 
 
+HELP = re.compile(r"/\* media-site:start.*?media-site:end \*/\n", re.S)
+
+
+def help_script():
+    """In lang.js, which every page loads: a picture of an opened folder that is no longer at its old address (a page built
+    without apply, an old copy of a page, the search box) is asked for once at the media site. Written from the config."""
+    p = ROOT / "lang.js"
+    if not p.exists():
+        return
+    base = next(s["base"] for s in config()["sites"] if s.get("open"))
+    tops = "|".join(re.escape(f.strip("/")).replace("/", r"\/") for f in config()["folders"])
+    code = "/* media-site:start (written by scripts/media_site.py, do not edit by hand) */\n" + (
+        "(function () {\n"
+        f"  var B = {json.dumps(base)}, F = /^\\/({tops})\\/[^?#]+\\.({'|'.join(x[1:] for x in PICTURE)})$/i;\n"
+        "  function fix(t) {\n"
+        "    if (!t || t.tagName !== \"IMG\" || t.dataset.mf) return false;\n"
+        "    var u = document.createElement(\"a\"), p = t.parentNode;\n"
+        "    u.href = t.currentSrc || t.src;\n"
+        "    if (u.host !== location.host || !F.test(u.pathname)) return false;\n"
+        "    t.dataset.mf = 1;\n"
+        "    if (p && p.tagName === \"PICTURE\") p.querySelectorAll(\"source\").forEach(function (x) { x.remove(); });\n"
+        "    t.removeAttribute(\"srcset\");\n"
+        "    t.src = B + u.pathname.slice(1);\n"
+        "    return true;\n"
+        "  }\n"
+        "  function all() { [].forEach.call(document.images, function (t) { if (t.complete && !t.naturalWidth && (t.currentSrc || t.src)) fix(t); }); }\n"
+        "  document.addEventListener(\"error\", function (e) { if (fix(e.target)) e.stopImmediatePropagation(); }, true);\n"
+        "  all();\n"
+        "  document.addEventListener(\"DOMContentLoaded\", all);\n"
+        "})();\n" if config()["on"] else "") + "/* media-site:end */\n"
+    s = p.read_text(encoding="utf-8")
+    new = code + HELP.sub("", s)
+    if new != s:
+        p.write_text(new, encoding="utf-8")
+
+
 def tree(pages=None, back=False, write=True):
     """Every page, feed and list of the site root (or those given). -> names of the files that change"""
     if not back and not (config()["on"] and state()):
         return []
+    if write and not back:
+        help_script()
     files = [ROOT / n for n in pages] if pages else [*sorted(ROOT.glob("*.html")), *(ROOT / n for n in JSON_PAGES + FEEDS)]
     jobs = [(p, back, write) for p in files if p.exists()]
     if len(jobs) > 40 and (os.cpu_count() or 1) > 1:

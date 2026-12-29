@@ -96,6 +96,11 @@ age(14); assert m.left_out() == set(PICS)
 age(20); assert m.left_out() == set(PICS[:2]) and m.state()[PICS[2]][2] == day(0), "named again: the days start again"
 (root / "y.html").unlink(); assert PICS[2] not in m.left_out()
 
+# lang.js asks the media site for a picture that is gone from its old address; written from the config, once
+(root / "lang.js").write_text("rest"); m.tree(); js = (root / "lang.js").read_text(); m.tree()
+assert (root / "lang.js").read_text() == js and js.endswith("rest") and BASE in js and "(social|photos)" in js
+(root / "lang.js").unlink()
+
 # posts.html shows card.webp for the post.webp the feed names: the old address of the card is still asked for
 (root / "telegram/feed.json").write_text('[{"thumb":"social/n/post.webp"}]'); assert "social/n/card.webp" in m.names()
 (root / "telegram/feed.json").write_text('[{"thumb":"social/a/post.webp"}]')
