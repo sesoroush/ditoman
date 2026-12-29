@@ -50,7 +50,7 @@ LESSON = {'number': 96,
        'change. A claim of percent growth from a zero starting value is undefined under the usual formula.\n'
        '## A real example from productivity\n'
        'The U.S. Bureau of Labor Statistics reported that nonfarm business labour productivity rose 1.6 '
-       'percent in 2023 and 2.3 percent in 2024. The difference between these reported annual growth rates '
+       'percent in 2023 and 2.3 percent in 2024. Those were its February 2025 figures; official statistics are often revised later. The difference between these reported annual growth rates '
        'is 0.7 percentage points. That does not mean total productivity rose by just 0.7 percent in 2024; '
        'the published 2024 growth rate is 2.3 percent. These national-sector estimates are separate from '
        "Arta's course data.\n"
@@ -99,7 +99,7 @@ LESSON = {'number': 96,
        '## مثالی واقعی از بهره\u200cوری\n'
        'اداره\u200cی آمار کار آمریکا گزارش کرده است که بهره\u200cوری نیروی کار در بخش کسب\u200cوکار '
        'غیرکشاورزی در سال ۲۰۲۳ به اندازه\u200cی ۱٫۶ درصد و در سال ۲۰۲۴ به اندازه\u200cی ۲٫۳ درصد افزایش '
-       'یافته است. اختلاف این دو نرخ رشد سالانه\u200cی گزارش\u200cشده ۰٫۷ واحد درصد است. این به معنی افزایش '
+       'یافته است. این‌ها رقم‌های فوریه‌ی ۲۰۲۵ است و آمار رسمی ممکن است بعداً بازبینی شود. اختلاف این دو نرخ رشد سالانه\u200cی گزارش\u200cشده ۰٫۷ واحد درصد است. این به معنی افزایش '
        'فقط ۰٫۷ درصدی بهره\u200cوری کل در سال ۲۰۲۴ نیست؛ نرخ رشد منتشرشده برای همان سال ۲٫۳ درصد است. این '
        'برآوردهای مربوط به بخش اقتصادی در مقیاس ملی، جدا از اطلاعات آموزشگاه آرتا هستند.\n'
        'یکی از اشتباه\u200cهای رایج استفاده از کلمه\u200cی درصد برای هر نوع اختلاف یا مقایسه\u200cی نسبی '
