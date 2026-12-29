@@ -24,6 +24,7 @@ import nav_v2 as NAV2  # noqa: E402  (pages are read with their old header: othe
 sys.path.insert(0, str(ROOT / "scripts" / "i18n"))
 import ar_rules  # noqa: E402
 import hl  # noqa: E402
+import lang_rules  # noqa: E402
 import mapdata  # noqa: E402
 import unesco_page  # noqa: E402
 from population import charts  # noqa: E402
@@ -49,7 +50,7 @@ HSTART, HEND = "<!-- hreflang:start -->", "<!-- hreflang:end -->"
 ATTRS = ("alt", "title", "aria-label", "placeholder", "data-fa", "data-fa-label", "data-kicker")
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com" />\n  '
         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />\n  '
-        '<link rel="stylesheet" href="ar.css?v=20261203a" />')
+        '<link rel="stylesheet" href="ar.css?v=20261229a" />')
 
 D = {}
 for f in sorted((ROOT / "data" / "i18n" / "src").glob("ar-*.json")):
@@ -220,6 +221,9 @@ def make_ar(src, name):
         return f"social/{folder}/{new}.webp" if (ROOT / "social" / folder / f"{new}.webp").exists() else m.group(0)
     s = re.sub(r'social/([^/"\s]+)/(card|thumb|post)\.webp', cover, s)
     s = re.sub(r'(href=)"(\./?)"', lambda m: 'href="index.ar.html"', s)
+    if name == "learn.html":
+        s = lang_rules.english_cards(s)
+        s = re.sub(r'<h3>[A-Za-z0-9 .]+</h3>\s*<span lang="fa">([^<]*)</span>', r'<h3 lang="fa">\1</h3>', s)   # the English line above it goes
     # month names that page scripts write later (prices chart): Arabic spelling of the Iranian months
     s = s.replace('["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"]',
                   '["فروردين","أرديبهشت","خرداد","تير","مرداد","شهريور","مهر","آبان","آذر","دي","بهمن","إسفند"]')
