@@ -9,18 +9,10 @@ import re
 
 # Keep the destination and the licence together. The images are resized WebP versions, cropped in CSS; credits: photo-credits.html
 ACCESS = (
-    ("lights-on", "lights-on.html", "steel", ("چراغ روشن", "Lights On"), ("آن‌چه ایرانی‌ها می‌سازند", "What Iranians build"), ("ببینید", "See"),
-     ("فولاد مذاب در فولاد مبارکه‌ی اصفهان", "Molten steel at Mobarakeh Steel, Isfahan"), "Hasan Majidi", "https://commons.wikimedia.org/wiki/File:Foolad_Mobarakeh21.jpg",
-     "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
-    ("iran-atlas", "companies.html", "tse", ("اطلس ایران", "Iran Atlas"), ("شرکت‌ها و صنایع ایران", "Firms and industries"), ("پیدا کنید", "Find"),
-     ("ساختمان بورس تهران", "Tehran Stock Exchange"), "GTVM92", "https://commons.wikimedia.org/wiki/File:Tehran_Stock_Exchange_new_building_8261.jpg",
-     "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    ("ditoman-scale", "prices.html#profit", "calculator", ("ترازوی دیتومان", "Ditoman Scale"), ("سود و زیان واقعی", "Real gain or loss"), ("حساب کنید", "Calculate"),
-     ("ماشین‌حساب", "Calculator"), "striegel", "https://commons.wikimedia.org/wiki/File:Macro_of_keyboard_on_HP_50g_calculator_(21203862700).jpg",
-     "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"),
-    ("learning", "learn.html", "iranmall", ("یادگیری", "Learning"), ("درس‌ها و کتاب‌ها", "Lessons and books"), ("شروع کنید", "Start"),
-     ("کتابخانه‌ی ایران‌مال", "Iran Mall library"), "Akbar Nemati", "https://www.pexels.com/photo/interior-of-iran-mall-book-cafe-9212537/",
-     "Pexels", "https://www.pexels.com/license/"),
+    ("lights-on", "lights-on.html", "entry-steel", ("چراغ روشن", "Lights On"), ("آن‌چه ایرانی‌ها می‌سازند", "What Iranians build"), ("ببینید", "See"), ("فولاد مذاب در فولاد مبارکه‌ی اصفهان", "Molten steel at Mobarakeh Steel, Isfahan"), "Iranian engineer (Wikimedia Commons)", "https://commons.wikimedia.org/wiki/File:Foolad_Mobarakeh21.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
+    ("iran-atlas", "companies.html", "entry-tehran", ("اطلس ایران", "Iran Atlas"), ("شرکت‌ها و صنایع ایران", "Firms and industries"), ("پیدا کنید", "Find"), ("تهران، برج میلاد و کوه توچال از بالا", "Tehran, Milad Tower and Mount Tochal from the air"), "Hansueli Krapf", "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Tehran_and_Tochal.JPG", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
+    ("ditoman-scale", "prices.html#profit", "entry-timcheh", ("ترازوی دیتومان", "Ditoman Scale"), ("سود و زیان واقعی", "Real gain or loss"), ("حساب کنید", "Calculate"), ("تیمچه‌ی امین‌الدوله در بازار کاشان", "Timcheh Amin al-Dowleh in the Kashan bazaar"), "10-shahramsalimi", "https://commons.wikimedia.org/wiki/File:Timcheh_Amin_al-Dawlah.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    ("learning", "learn.html", "entry-library", ("یادگیری", "Learning"), ("درس‌ها و کتاب‌ها", "Lessons and books"), ("شروع کنید", "Start"), ("کتابخانه‌ی ایران‌مال در تهران", "The Iran Mall library in Tehran"), "ZarlokX", "https://commons.wikimedia.org/wiki/File:Iran_Mall,_Téhéran_(6).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
 )
 TOOLS = (
     ("prices.html#profit", "ترازوی دیتومان", "Ditoman Scale", "M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"),
@@ -33,9 +25,13 @@ IRAN = (
     ("markets-atlas.html", "اطلس بازارها", "Markets atlas", "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"),
     ("navigator.html", "راهنمای مجوزها", "Licence guide", "M6 3h9l4 4v14H6zM9 10h6M9 13.5h6M9 17h4"),
 )
-AREAS = (   # number in data/iran/navigator.json, short name for the small tile
-    (9, "صنعت و کسب‌وکار", "Industry"), (11, "فناوری و نوآوری", "Technology"), (4, "انرژی و آب", "Energy and water"),
-    (3, "منابع و معادن", "Resources"), (5, "حمل‌ونقل", "Transport"), (12, "فرهنگ و گردشگری", "Culture"),
+AREAS = (   # number in data/iran/navigator.json, short name, photo, and the credit of the photo
+    (9, "صنعت و کسب‌وکار", "Industry", "area-industry", ("رول‌های فولاد در فولاد مبارکه‌ی اصفهان", "Steel coils at Mobarakeh Steel, Isfahan"), "Iranian engineer (Wikimedia Commons)", "https://commons.wikimedia.org/wiki/File:Foolad_Mobarakeh59.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
+    (11, "فناوری و نوآوری", "Technology", "area-technology", ("شبکه‌ی نور تهران در شب از برج میلاد", "The lights of Tehran at night from Milad Tower"), "Toyota 1999", "https://commons.wikimedia.org/wiki/File:Milad_tower2023.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    (4, "انرژی و آب", "Energy and water", "area-energy", ("پل و دریاچه‌ی سد کارون ۳", "The bridge and lake of the Karun-3 Dam"), "Koorosh Nozad Tehrani", "https://commons.wikimedia.org/wiki/File:Karun_3_Dam_Bridge_(31895628206).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"),
+    (3, "منابع و معادن", "Resources", "area-resources", ("خاک و کانی‌های رنگی جزیره‌ی هرمز", "Coloured soil and minerals of Hormuz Island"), "ImanFakhri", "https://commons.wikimedia.org/wiki/File:Picture_8_-_Hormuz_Island.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    (5, "حمل‌ونقل", "Transport", "area-transport", ("تخلیه و بارگیری در بندر شهید کلانتری چابهار", "Loading at Shahid Kalantari port, Chabahar"), "Dadkan1996", "https://commons.wikimedia.org/wiki/File:تخلیه_و_بارگیری_بندر_شهید_کلانتری.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    (12, "فرهنگ و گردشگری", "Culture", "area-culture", ("میدان نقش جهان اصفهان از سردر قیصریه", "Naqsh-e Jahan Square, Isfahan, from the Qeysarieh gate"), "Amir Pashaei", "https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square_from_the_gheisariye_Vault.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
 )
 CAL = "M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"
 UP = "M3 17l6-6 4 4 8-8M15 7h6v6"
@@ -53,11 +49,11 @@ def credit_rows(t, keep, esc):
     """The photos of the four entries, for photo-credits.html (the licences ask for the author's name)."""
     return "".join(
         f'<div class="pc-row"><a class="pc-img" href="index.html" tabindex="-1" aria-hidden="true"><img src="img/home/{image}.webp" alt="" loading="lazy" /></a>'
-        f'<div class="pc-body"><a class="pc-title" href="index.html">{t("صفحه‌ی اول", "Home page")}</a><p>{t(subject[0] + ". برش‌خورده و تیره‌شده.", subject[1] + ". Cropped and darkened.")}</p>'
+        f'<div class="pc-body"><a class="pc-title" href="index.html">{t("صفحه‌ی اول", "Home page")}</a><p>{t(subject[0] + ". برش و اصلاح رنگ.", subject[1] + ". Cropped, colours adjusted.")}</p>'
         f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(esc(author))}</dd></div>'
         f'<div><dt>{t("مجوز", "Licence")}</dt><dd><a href="{terms}" target="_blank" rel="noopener noreferrer">{keep(licence)}</a></dd></div>'
         f'<div><dt>{t("منبع", "Source")}</dt><dd><a href="{esc(source)}" target="_blank" rel="noopener noreferrer">{keep("Pexels" if licence == "Pexels" else "Wikimedia Commons")}</a></dd></div></dl></div></div>'
-        for _, _, image, _, _, _, subject, author, source, licence, terms in ACCESS)
+        for image, subject, author, source, licence, terms in [(a[2], *a[6:]) for a in ACCESS] + [a[3:] for a in AREAS])
 
 
 def body(F, items, feed, lead_pool):
@@ -76,14 +72,22 @@ def body(F, items, feed, lead_pool):
         d = ts.astimezone(F.TEHRAN)
         return t(F.solar(d.year, d.month, d.day), f"{d.day} {F.EN_MONTH[d.month - 1]} {d.year}")
 
+    def go(x, cls, level=3):   # one H1 on the page, H2 for the sections and the lead, H3 for the stories
+        return f'<h{level} class="{cls}"><a class="dm-go" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a></h{level}>'
+
     def row(x):
         return (f'<div class="hm-row dm-box"><span class="hm-ph">{F.cover(x, kind="row")}</span><div class="hm-tx">'
-                f'<p class="hm-meta">{F.cat_label(x)}{F.kind_note(x)}</p>{F.go(x, t(esc(x["f"]), esc(x["t"])), "hm-t")}</div></div>')
+                f'<p class="hm-meta">{F.cat_label(x)}{F.kind_note(x)}</p>{go(x, "hm-t")}</div></div>')
+
+    def alt(image, subject, lazy=False):   # what the photo shows, in the reader's own language (English pages: scripts read data-en-label)
+        late = ' loading="lazy"' if lazy else ""
+        return (f'<img class="i-fa" lang="fa" src="img/home/{image}.webp" decoding="async"{late} alt="{esc(subject[0])}">'
+                f'<img class="i-en" lang="en" src="img/home/{image}.webp" decoding="async"{late} alt="{esc(subject[1])}">')
 
     # 1. the four entries
-    tiles = "".join(f'<a id="{key}" class="home-tile" href="{href}"><img src="img/home/{image}.webp" decoding="async" alt="">'
-                    f'<strong>{t(*title)}</strong><small>{t(*cap)}</small><span class="home-verb">{t(*verb)}{chev}</span></a>'
-                    for key, href, image, title, cap, verb, *_ in ACCESS)
+    tiles = "".join(f'<a id="{key}" class="home-tile" href="{href}">{alt(image, subject)}'
+                    f'<h2 class="hm-tt">{t(*title)}</h2><small>{t(*cap)}</small><span class="home-verb">{t(*verb)}{chev}</span></a>'
+                    for key, href, image, title, cap, verb, subject, *_ in ACCESS)
     out = (f'\n    <nav id="explore" class="hm-tint" aria-labelledby="home-intro"><h1 id="home-intro">'
            f'{t("اقتصاد و صنعت ایران، به زبان ساده و با منبع", "Iran’s economy and industry, explained")}</h1><div class="home-grid">{tiles}</div></nav>')
 
@@ -101,7 +105,7 @@ def body(F, items, feed, lead_pool):
         note = F.kind_note(x)
         lead = (f'<div class="ld-main hm-lead dm-box"><span class="hm-big">{F.cover(x, eager=True, kind="lead")}<span class="hm-flag">{t("گزارش منتخب", "Lead report")}</span>'
                 f'<span class="hm-cr">{note}{F.credit(x)}</span></span><div class="hm-ltx"><p class="hm-meta">{F.cat_label(x)}<span>{day(x)}</span></p>'
-                f'{F.go(x, t(esc(x["f"]), esc(x["t"])), "hm-lt")}<p class="hm-dek">{t(esc(F.dek(x, "fa")), esc(F.dek(x, "en")))}</p>'
+                f'{go(x, "hm-lt", 2)}<p class="hm-dek">{t(esc(F.dek(x, "fa")), esc(F.dek(x, "en")))}</p>'
                 f'<span class="hm-cta" aria-hidden="true">{t("ادامه‌ی گزارش", "Read the report")}<i class="hm-ar"></i></span></div></div>')
         tabs = [("picks", "انتخاب تحریریه", "Editors’ picks", lead_pool[1:4], 'class="ld-picks"', None),
                 ("latest", "تازه‌ها", "Latest", latest, 'class="hm-pane"', "posts.html"),
@@ -147,8 +151,8 @@ def body(F, items, feed, lead_pool):
         comp = (f'<a class="hm-comp" href="{c["slug"]}.html"><small>{t("شرکت امروز", "Company of the day")}</small><b>{t(esc(c["name"]["fa"]), esc(c["name"]["en"]))}</b>'
                 f'<span>{t(tag("fa"), tag("en"))}</span>{chev}</a>')
     pillars = {p["n"]: p for p in json.loads((F.ROOT / "data" / "iran" / "navigator.json").read_text(encoding="utf-8"))["pillars"]}
-    areas = "".join(f'<a class="hm-area" href="{pillars[n].get("href") or "iran.html#pillars"}"><img src="iran/pillars/{n:02d}-s.webp" alt="" loading="lazy" width="480" height="320">'
-                    f'<b>{t(fa, en)}</b></a>' for n, fa, en in AREAS)
+    areas = "".join(f'<a class="hm-area" href="{pillars[n].get("href") or "iran.html#pillars"}">{alt(image, subject, True)}'
+                    f'<b>{t(fa, en)}</b></a>' for n, fa, en, image, subject, *_ in AREAS)
     doors = "".join(f'<a href="{h}">{icon(d)}<b>{t(fa, en)}</b></a>' for h, fa, en, d in IRAN)
     out += f"""
     <section class="hm-sec hm-tint" id="navigator" data-fs="4">
@@ -168,7 +172,7 @@ def body(F, items, feed, lead_pool):
     blocks = ""
     if lesson:
         blocks += (f'<div>{head("یادگیری", "Learn", "learn.html", "همه‌ی درس‌ها", "All lessons")}<div class="hm-row hm-lesson dm-box"><span class="hm-ph">{F.cover(lesson, kind="std")}</span>'
-                   f'<div class="hm-tx"><p class="hm-meta">{t("درس امروز", "Lesson of the day")}</p>{F.go(lesson, t(esc(lesson["f"]), esc(lesson["t"])), "hm-t")}'
+                   f'<div class="hm-tx"><p class="hm-meta">{t("درس امروز", "Lesson of the day")}</p>{go(lesson, "hm-t")}'
                    f'<span class="hm-cta" aria-hidden="true">{t("شروع درس", "Start the lesson")}<i class="hm-ar"></i></span></div></div></div>')
     import sys
     sys.path.insert(0, str(F.ROOT / "scripts" / "books"))
