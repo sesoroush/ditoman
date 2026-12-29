@@ -26,6 +26,12 @@
 - `scripts/`، `.github/workflows/`، `theme.css` و فایل‌های قالب تغییر نمی‌کنند. workflowها همان‌طور که هستند اجرا می‌شوند.
 - استثنا فقط با دستور صریح مدیر: رفع خرابی‌ای که انتشار محتوا یا درستی عدد را از کار بیندازد. چنین تغییری روی شاخه‌ی جدا ساخته می‌شود و پیش از ادغام تأیید می‌گیرد.
 
+### 2026-12-29 · Economy & markets · Bitcoin realized loss; Persepolis women and academy (news desk)
+- دو گزارش دوزبانه `bitcoin-realized-loss-292-billion` (عکس مرتبط سکه نمادین، Shixart1985، CC BY 2.0) و `persepolis-women-academy-football-revenue` (عکس آرشیوی المپیک نوجوانان ۲۰۱۰، Monfie، CC BY 2.5)، PDF و کارت صفحه اول.
+- پرونده تازه `persepolis-club` در اطلس شرکت‌ها (بخش تازه «ورزش و سرگرمی») با پیوند دوطرفه.
+- تاریخ دقیق مجمع پرسپولیس تأیید نشد و نیامده است.
+- Content only. No changes to templates, scripts or workflows.
+
 ### 2026-12-29 · Science & technology · Iranian ground jay (news desk)
 - گزارش دوزبانه `iranian-ground-jay-endemic-bird` با PDF، عکس خود پرنده (موسی مزینانیان، CC BY 4.0) و کارت صفحه اول.
 - Content only. No changes to templates, scripts or workflows.
