@@ -48,7 +48,7 @@
   function walk(node) {
     if (node.nodeType === 3) { var o = tr(node.nodeValue); if (o != null && o !== node.nodeValue) node.nodeValue = o; return; }
     if (node.nodeType !== 1 || SKIP[node.nodeName]) return;
-    if (node.classList && node.classList.contains("lang-opt")) return;   // the language list: every language keeps its own name
+    if (node.classList && node.classList.contains("lang-opt") || node.hreflang === "fa") return;   // the language list: every language keeps its own name
     ["aria-label", "placeholder", "title", "alt"].forEach(function (a) {
       var v = node.getAttribute && node.getAttribute(a);
       if (v && (FA.test(v) || D[v])) { var o = FA.test(v) ? tr(v) : D[v]; if (o != null) node.setAttribute(a, o); }
