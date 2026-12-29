@@ -110,9 +110,9 @@ def run(lang, names, only=None):
                 raw = m.group(0)
                 out = tr(raw, name)
                 if out is None:
-                    return raw
+                    return raw if name.startswith(("lesson", "learn", "prices")) else lang_rules.numbers(lang, raw)
                 lead, trail = raw[: len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
-                return lead + html.escape(out, quote=False) + trail
+                return lead + html.escape(lang_rules.glue(lang, out), quote=False) + trail
             seg = re.sub(r"(?<=>)[^<>]+(?=<)", text, seg)
 
             def attr(m):
@@ -142,6 +142,8 @@ def run(lang, names, only=None):
             # search engines see one language per page, and the page is lighter
             s = build_en_pages.static_english(s)
 
+        if name.split(".")[0] == "companies":
+            s = mapdata.fit_names(s)
         if name.split(".")[0] == "iran-population-map":
             s = charts.place(s, lang)
         if name.split(".")[0] == "iran-unesco":

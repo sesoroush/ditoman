@@ -28,6 +28,7 @@ def minutes(n):
 
 MONTHS_RE = "|".join(MONTH_START)
 PATTERNS = [
+    (re.compile(r"^[+−–\-]?[\d,.]*\d[٪%]?$"), lambda m: m[0].replace("٪", "%")),   # a number on its own, in tables
     (re.compile(rf"^(\d+) ({MONTHS_RE}) · (\d+) دقیقه مطالعه$"), lambda m: f"{greg(m[1], m[2])} · قراءة {minutes(m[3])}"),
     (re.compile(r"^(\d+) دقیقه مطالعه$"), lambda m: f"قراءة {minutes(m[1])}"),
     (re.compile(r"^(\d+) دقیقه$"), lambda m: minutes(m[1])),

@@ -27,9 +27,9 @@ R = {
 # company tiles of the Iran Navigator branch pages: "Rank 14", "353.2 trn toman", "709 bn toman (1403)".
 # trn is 10^12 and bn 10^9: Portuguese, Spanish, French and German name them on the long scale; Chinese counts in 10^12 and 10^8
 RANK = {"zh": "第{}位", "tr": "{}. sıra", "ru": "{}-е место", "pt": "{}.º lugar", "es": "Puesto {}", "fr": "Rang {}", "de": "Rang {}"}
-TRN = {"zh": "{}万亿土曼", "tr": "{} trilyon toman", "ru": "{} трлн томанов", "pt": "{} biliões de tomans", "es": "{} billones de tomanes",
+TRN = {"zh": "{}万亿土曼", "tr": "{} trilyon tümen", "ru": "{} трлн томанов", "pt": "{} biliões de tomans", "es": "{} billones de tomanes",
        "fr": "{} billions de tomans", "de": "{} Bio. Toman"}
-BN = {"zh": "{}亿土曼", "tr": "{} milyar toman", "ru": "{} млрд томанов", "pt": "{} mil milhões de tomans", "es": "{} mil millones de tomanes",
+BN = {"zh": "{}亿土曼", "tr": "{} milyar tümen", "ru": "{} млрд томанов", "pt": "{} mil milhões de tomans", "es": "{} mil millones de tomanes",
       "fr": "{} milliards de tomans", "de": "{} Mrd. Toman"}
 
 
@@ -73,3 +73,35 @@ def apply(lang, t):
         d = r["date"](m[1], m[2])
         return f"{m[3]}年{d}" if lang == "zh" else f"{d} {m[3]}"
     return None
+
+
+# thousands and decimal marks where a page shows a number without words around it ("171,000 (+18%)", "18.10%", "1.42M"):
+# "171,000" on a German page would read as one hundred and seventy-one. Chinese writes numbers as English does.
+MARKS = {"tr": (".", ","), "de": (".", ","), "ru": ("\u00a0", ","), "fr": ("\u202f", ","), "es": ("\u00a0", ","), "pt": ("\u00a0", ",")}
+NUM = re.compile(r"(?<![\w.,:/])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?![\d:/.]|,\d)")   # not an ISIC code (C20.1), not "3.1."
+
+
+def numbers(lang, raw):
+    if lang not in MARKS or re.search(r"[^\W\d_]{2}", raw) or not NUM.search(raw):
+        return raw
+    big, dec = MARKS[lang]
+
+    def one(m):
+        whole, _, part = m[0].partition(".")
+        if len(whole) == 5 and lang in ("es", "pt", "ru"):   # four figures stay together: 4300
+            whole = whole.replace(",", "")
+        return whole.replace(",", big) + (dec + part if part else "")
+    return NUM.sub(one, raw)
+
+
+# a space that must not end a line: inside a number (45 500), before a percent sign, and before or inside French marks
+GLUE = {"fr": [(r"(?<=\d) (?=\d{3}(?!\d))", "\u202f"), (r"(?<=\d) (?=[%€])", "\u00a0"), (r" (?=[:»])", "\u00a0"), (r" (?=[;!?])", "\u202f"), (r"(?<=«) ", "\u00a0")]}
+for _l in ("es", "pt", "ru"):
+    GLUE[_l] = [(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0"), (r"(?<=\d) (?=[%€])", "\u00a0")]
+GLUE["de"] = [(r"(?<=\d) (?=[%€])", "\u00a0")]
+
+
+def glue(lang, t):
+    for pat, to in GLUE.get(lang, ()):
+        t = re.sub(pat, to, t)
+    return t

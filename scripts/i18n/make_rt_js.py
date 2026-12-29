@@ -93,7 +93,9 @@ JS = r'''/* %(lang)s pages (X.%(lang)s.html): translates the English text that s
 
 rt = set(json.loads((ROOT / "data/i18n/work/rt.json").read_text(encoding="utf-8")))
 for lang in ("zh", "tr", "ru", "pt", "es", "fr", "de"):
-    srcs = sorted((ROOT / "data/i18n/src").glob(f"{lang}-*.json"))
+    # the "-iran-" files hold text that is only ever in the pages themselves, never written by a script: left out, or
+    # every page of the language would carry it
+    srcs = sorted(f for f in (ROOT / "data/i18n/src").glob(f"{lang}-*.json") if "-iran-" not in f.name)
     if not srcs:
         continue
     core = {}

@@ -33,7 +33,8 @@ BASE = "https://ditoman.com/"
 # index.ar.html is the Arabic edition home page made by build_front.edition("ar") (3 Dec 2026).
 AR_PAGES = ["index.html", "learn.html", "prices.html", "tmn.html", "learn-earn.html"] + [f"lesson{n:02d}.html" for n in range(1, 31)]
 AR_PAGES += ["iran.html"]
-AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html", "iran-unesco.html"]   # Iran Navigator branch pages (27 Dec 2026)
+AR_PAGES += ["iran-industry.html", "iran-resources.html", "iran-tourism.html", "iran-energy.html", "iran-transport.html", "iran-population-map.html", "iran-unesco.html"]
+AR_PAGES += ["iran-technology.html", "companies.html", "iran-services.html", "iran-vehicles.html", "iran-built.html", "navigator.html"]   # the rest of the Iran section (29 Dec 2026)   # Iran Navigator branch pages (27 Dec 2026)
 AR_PAGES += [f"{n}.html" for n in ['fusion-l-h-transition-solved', 'universities-in-the-age-of-ai', 'water-from-desert-air-iran']]
 AR_PAGES += [f"{n}.html" for n in ["saxo-outrageous-predictions-2027", "ford-cologne-end-of-car-production", "south-korea-trillion-dollar-exports"]]
 AR_PAGES += [f"{n}.html" for n in ['satoshi-era-bitcoin-awakens', 'world-crosses-2c-iran-water', 'iran-crypto-sanctions-pressure']]
@@ -104,6 +105,8 @@ def translate_body(s, name):
 
         def attr(m):
             out = tr(m.group(3), name)
+            if out is None and m.group(1) == "alt":   # a picture whose description is English on the Persian page too
+                out = D.get(norm(m.group(3)))
             if out is None:
                 return m.group(0).translate(ar_rules.FA_DIG) if FA.search(m.group(3)) else m.group(0)
             return f'{m.group(1)}={m.group(2)}{html.escape(out)}{m.group(2)}'
