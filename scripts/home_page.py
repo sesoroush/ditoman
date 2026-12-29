@@ -191,7 +191,7 @@ def body(F, items, feed, lead_pool):
     # 7. one report from each of the other sections
     by = {x["u"]: x for x in feed}
     housing = {u for h in F.HOUSING_CATS for u in h[5]}
-    pools = ([x for x in stories if x["desk"] == "technology"], [x for x in stories if x["desk"] == "markets"], [by[u] for u in F.AUTO_STORIES if u in by],
+    pools = ([x for x in stories if x["desk"] == "technology"], [x for x in stories if "اقتصاد" in F.cat_label(x)], [by[u] for u in F.AUTO_STORIES if u in by],
              [x for x in stories if x["u"] in housing], [by[u] for u in F.TOPICS["culture"]["stories"] if u in by], [by[u] for u in F.TOPICS["health"]["stories"] if u in by])
     other = []
     for p in pools:
