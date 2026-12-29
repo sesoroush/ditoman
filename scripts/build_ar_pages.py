@@ -203,6 +203,8 @@ def make_ar(src, name):
         if target in AR_PAGES:
             return f'{m.group(1)}"{ar_name(target)}{rest}"'
         if (ROOT / (target[:-5] + ".en.html")).exists():   # like the other seven languages (27 Dec 2026)
+            if rest and f'id="en-{rest[1:]}"' in (ROOT / (target[:-5] + ".en.html")).read_text(encoding="utf-8"):
+                rest = "#en-" + rest[1:]   # the English page prefixes the anchors of its sections
             return f'{m.group(1)}"{target[:-5]}.en.html{rest}"'
         return m.group(0)
     s = re.sub(r'(href=)"([a-z0-9\-]+\.html)(#[^"]*)?"', link, s)
