@@ -64,8 +64,9 @@ def strict(rel):
 START, END = "  # pages-trim:start (written by scripts/pages_trim.py, do not edit by hand)", "  # pages-trim:end"
 
 
-def corpus(skip=()):
-    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below) and skip (prefixes)."""
+def corpus(skip=(), media=False):
+    """Every text file GitHub Pages publishes, except Telegram post sources (handled by date below) and skip (prefixes).
+    media=True: what the pages ask for at the media site counts too."""
     parts = []
     for p in ROOT.rglob("*"):
         if not p.is_file() or p.suffix.lower() not in TEXT:
@@ -80,8 +81,10 @@ def corpus(skip=()):
                 body = json.dumps([{k: v for k, v in it.items() if k != "image"} for it in json.loads(body)])
             except Exception:
                 pass
+        if rel == "data/editorial.json":   # the share picture ("og") is a record too; a page that uses it names it itself
+            body = re.sub(r'"og":\s*"[^"]*"', "", body)
         for b in media_site.bases():   # asked for at the media site, not here
-            body = re.sub(re.escape(b) + r"[^\s\"'()<>,?#\\]+", " ", body)
+            body = body.replace(b, "") if media else re.sub(re.escape(b) + r"[^\s\"'()<>,?#\\]+", " ", body)
         parts.append(body)
     return "\n".join(parts)
 
@@ -170,6 +173,12 @@ def plan():
                 used.add(rel)
             else:
                 unused[rel] = p.stat().st_size
+    # the two pictures of a new report that no page shows (share picture and PDF cover); one the media site has stays there
+    for p in (ROOT / "editorial").glob("*/*.jpg"):
+        rel = p.relative_to(ROOT).as_posix()
+        if p.name in ("og.jpg", "pdf-cover.jpg") and rel not in media_site.state() and rel not in keep and rel not in fresh and rel not in whole:
+            used.discard(rel)
+            unused[rel] = p.stat().st_size
     # whole folders where nothing is used; otherwise single files
     entries, covered = [], set()
     dirs = sorted({str(pathlib.PurePosixPath(r).parent) for r in unused}, key=lambda d: d.count("/"))

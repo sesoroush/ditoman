@@ -5,6 +5,7 @@ import datetime, functools, http.server, json, os, pathlib, subprocess, sys, tem
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import media_site as m  # noqa: E402
+import pages_trim  # noqa: E402
 
 tmp = pathlib.Path(tempfile.mkdtemp())
 root, web = tmp / "main", tmp / "web"
@@ -23,6 +24,7 @@ os.environ["no_proxy"] = "127.0.0.1"
 BASE = f"http://127.0.0.1:{srv.server_port}/"
 time.sleep = lambda s: None
 
+pages_trim.ROOT = root
 m.ROOT, m.CONFIG, m.STATE = root, root / "data/media-site.json", root / "scripts/media-state.json"
 PICS = ["social/a/card.webp", "social/a/post.webp", "photos/b/photo-800.webp"]
 for i, r in enumerate(PICS):
@@ -150,7 +152,9 @@ size(705); m.switch(); assert m.open_site() == 0, "the next one does not answer 
 (web2 / "manifest.json").write_text('{"files":{},"bytes":0}'); m.switch(); assert m.open_site() == 1
 js = (root / "lang.js").read_text(); assert js.index(BASE2) < js.index(BASE), "both are asked, the open one first"
 assert m.STATE.read_text() == before
-(root / "social/new").mkdir(); (root / "social/new/card.webp").write_bytes(b"new"); (root / "z.html").write_text('<img src="social/new/card.webp">'); sh("add", "-A"); m.plan()
+(root / "social/new").mkdir(); (root / "social/new/card.webp").write_bytes(b"new"); (root / "social/new/tg.jpg").write_bytes(b"upload"); (root / "z.html").write_text('<img src="social/new/card.webp">'); sh("add", "-A"); m.plan()
+assert "social/new/tg.jpg" not in m.state(), "a picture no page shows takes no room"
+(root / "z2.html").write_text(f'<img src="{BASE2}social/new/tg.jpg">'); m.plan(); assert "social/new/tg.jpg" in m.state(), "a page already asks for it there"
 assert m.state()["social/new/card.webp"][0] == 1 and m.state()[PICS[0]][0] == 0
 m.switch(); assert m.open_site() == 1
 print("media site: all rules hold")

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Lighter PDFs and pictures in place: same path, same name, same pixel size, no visible difference.
 
-PDFs (pdf/*.pdf): only the pictures inside are compressed again, to about 150 dpi and JPEG quality 80 or more (logos: 300 dpi, no loss). Text,
+PDFs (pdf/*.pdf): only the pictures inside are compressed again, to about 150 dpi at the lowest JPEG quality that looks the same (logos: 300 dpi, no loss). Text,
 fonts, links, bookmarks and page count stay as they were. Every page is rendered before and after and compared; the
-original stays when anything differs, or when the whole file would shrink by less than 15%.
+original stays when anything differs, or when the whole file would shrink by less than 5%.
 
 Pictures (published .webp and .jpg above 200 KB): same format and pixel size, at the lowest quality step whose
 difference stays under the visibility limit (SSIM, whole picture and worst part). When the lossless .png original of
@@ -45,11 +45,13 @@ STATE = ROOT / "scripts" / "media-slim.json"
 MIN_SAVING = 0.15
 SETTLE_DAYS = 2
 PIC_BYTES = 200_000
+NEW_BYTES = 40_000                   # the same for a new picture: in its builder, and at night for those of the last week
 LOSSLESS_SAVING = 0.02
 PIC_STEPS = (72, 76, 80, 84, 88)
 PIC_MEAN, PIC_LOW = 0.975, 0.90      # whole picture; the worst 1% of its 8x8 areas
 PDF_WARN = 3_000_000
-PDF_DPI, PDF_Q = 150, (80, 86, 92)
+PDF_DPI, PDF_Q = 150, (70, 76, 82, 88, 92)
+PDF_SAVING = 0.05
 PDF_LOGO_DPI = 300
 PDF_MIN_PX = 900                     # a small figure keeps this many pixels, so zooming in still shows its detail
 PDF_MEAN, PDF_PAGE = 0.96, 0.98      # one picture inside a PDF; a whole rendered page
@@ -136,10 +138,10 @@ def lighter(im, fmt, info, limit):
 
 
 def fit(path, im):
-    """For the picture builders, right after im was saved to path: above 200 KB, save it again as light as it can be
+    """For the picture builders, right after im was saved to path: above 40 KB, save it again as light as it can be
     without a visible difference. im is the picture in memory, so nothing is compressed twice. Never stops a builder."""
     path = pathlib.Path(path)
-    if path.stat().st_size <= PIC_BYTES:
+    if path.stat().st_size <= NEW_BYTES:
         return
     try:
         from PIL import Image
@@ -152,7 +154,7 @@ def fit(path, im):
         if path.stat().st_size > PIC_BYTES:
             print(f"note: {path.name} stays {path.stat().st_size // 1000} KB; less would show")
     except ImportError as exc:
-        print(f"note: {path.name} is above 200 KB and was not made lighter ({exc.name} is missing); the nightly run will do it")
+        print(f"note: {path.name} is above 40 KB and was not made lighter ({exc.name} is missing); the nightly run will do it")
 
 
 def original(rel, im):
@@ -306,7 +308,7 @@ def slim_image(obj, pts):
         target = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
     for q in PDF_Q:
         buf = io.BytesIO()
-        target.save(buf, "JPEG", quality=q, optimize=True, progressive=False, subsampling=0 if q > PDF_Q[0] else 2)
+        target.save(buf, "JPEG", quality=q, optimize=True, progressive=False, subsampling=0 if q > 82 else 2)
         if len(buf.getvalue()) > raw * (1 - MIN_SAVING):
             return 0
         if looks_same(target, Image.open(io.BytesIO(buf.getvalue())), PDF_MEAN, 0.80):
@@ -336,6 +338,55 @@ def slim_logo(obj, pts):
     for o, data in ((obj, im.convert("RGB").tobytes()), (mask, im.getchannel("A").tobytes())):
         o.write(zlib.compress(data, 9), filter=pikepdf.Name("/FlateDecode"))
         o.Width, o.Height = im.size
+
+
+def repack(obj):
+    """The same pixels of a logo, mask or drawing, packed as PNG does it (each row stored as the difference to its neighbours)."""
+    import numpy as np
+    import pikepdf
+    n = {"/DeviceRGB": 3, "/DeviceGray": 1}.get(str(obj.get("/ColorSpace"))) or \
+        (int(obj.ColorSpace[1].get("/N", 0)) if isinstance(obj.get("/ColorSpace"), pikepdf.Array) and str(obj.ColorSpace[0]) == "/ICCBased" else 0)
+    if not n or str(obj.get("/Filter")) != "/FlateDecode" or int(obj.get("/BitsPerComponent", 0)) != 8:
+        return
+    w, h, raw, data = int(obj.Width), int(obj.Height), len(obj.read_raw_bytes()), obj.read_bytes()
+    if len(data) != w * h * n:
+        return
+    a = np.frombuffer(data, np.uint8).reshape(h, w * n).astype(np.int16)
+    left = np.pad(a, ((0, 0), (n, 0)))[:, :-n]
+    up = np.pad(a, ((1, 0), (0, 0)))[:-1]
+    rows = [(a - x).astype(np.uint8) for x in (0 * a, left, up, (left + up) // 2)]   # PNG filters 0, 1, 2, 3
+    cost = np.stack([np.minimum(r, 256 - r.astype(np.int16)).sum(1) for r in rows])
+    best = min((zlib.compress(np.concatenate([np.array([k], np.uint8).repeat(h)[:, None] if isinstance(k, int) else k[:, None].astype(np.uint8),
+                np.stack(rows)[k if isinstance(k, np.ndarray) else np.full(h, k), np.arange(h)]], 1).tobytes(), 9)
+                for k in (0, 1, 2, 3, cost.argmin(0))), key=len)
+    if len(best) < raw * 0.95:
+        obj.write(best, filter=pikepdf.Name("/FlateDecode"),
+                  decode_parms=pikepdf.Dictionary(Predictor=15, Colors=n, BitsPerComponent=8, Columns=w))
+
+
+def merge_twins(pdf):
+    """A font or picture that is in the file several times is kept once."""
+    import pikepdf
+    first, twin = {}, {}
+    for o in pdf.objects:
+        if isinstance(o, pikepdf.Stream) and len(o.read_raw_bytes()) > 2000:
+            key = (o.read_raw_bytes(), str(sorted((k, v.unparse() if hasattr(v, "unparse") else v) for k, v in o.stream_dict.items() if k != "/SMask")),
+                   digest(o.SMask.read_raw_bytes()) if "/SMask" in o else "")
+            if first.setdefault(key, o).objgen != o.objgen:
+                twin[o.objgen] = first[key]
+
+    def swap(c):
+        for k, v in (list(c.items()) if isinstance(c, pikepdf.Dictionary) else list(enumerate(c))):
+            if isinstance(v, pikepdf.Object) and v.is_indirect and v.objgen in twin:
+                c[k] = twin[v.objgen]
+            elif isinstance(v, (pikepdf.Dictionary, pikepdf.Array)) and not v.is_indirect:
+                swap(v)
+    if twin:
+        for o in pdf.objects:
+            if isinstance(o, pikepdf.Stream):
+                swap(o.stream_dict)
+            elif isinstance(o, (pikepdf.Dictionary, pikepdf.Array)):
+                swap(o)
 
 
 def facts(path):
@@ -386,11 +437,14 @@ def do_pdf(rel, write=True):
                     slim_logo(o, sizes.get(o.objgen[0]))
                 elif o.objgen not in masks:
                     slim_image(o, sizes.get(o.objgen[0]))
+            for o in pics:
+                repack(o)
+            merge_twins(pdf)
             pdf.save(tmp, compress_streams=True, recompress_flate=True,
                      object_stream_mode=pikepdf.ObjectStreamMode.generate)
         new = tmp.stat().st_size
-        if new > size * (1 - MIN_SAVING):
-            return rel, size, size, "kept: saving under 15%"
+        if new > size * (1 - PDF_SAVING):
+            return rel, size, size, "kept: saving under 5%"
         if facts(p) != facts(tmp):
             return rel, size, size, "kept: text, links, fonts or pages would change"
         look = same_look(p, tmp)
@@ -460,7 +514,9 @@ def candidates(kind, everything):
         tg = telegram_text()
     if kind == "pictures":
         from pages_trim import corpus
-        tg, pages = telegram_text(), corpus()   # a picture no page names may be somebody's original: left alone
+        tg, pages = telegram_text(), corpus(media=True)   # a picture no page names may be somebody's original: left alone
+    week = set(git("-c", "core.quotepath=off", "log", "--since=7.days", "--diff-filter=A", "--name-only", "--pretty=format:").splitlines()) \
+        if kind == "pictures" and not everything else set()
     for rel in tracked:
         p = ROOT / rel
         low = rel.lower()
@@ -474,7 +530,7 @@ def candidates(kind, everything):
             continue
         if rel in fresh or not p.is_file() or not test(rel):
             continue
-        if kind == "pictures" and (p.stat().st_size <= PIC_BYTES or rel in tg or rel not in pages):
+        if kind == "pictures" and (p.stat().st_size <= (NEW_BYTES if rel in week else PIC_BYTES) or rel in tg or rel not in pages):
             continue
         e = done.get(rel)
         if e and e.get("ll" if kind == "lossless" else "sha") == digest(p.read_bytes()):

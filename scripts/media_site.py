@@ -357,14 +357,23 @@ def switch():
           "New files stay on ditoman.com when it is full. Open the next one (coordination/MEDIA_SITE.md).")
 
 
+def shown():
+    """Pictures of social/ and editorial/ that a published file names, here or at the media site. The others (upload
+    copies for Telegram and Instagram, share pictures no page uses) are not given to the media site: half of a report."""
+    import pages_trim
+    found = set(re.findall(r"(?:social|editorial)/[^\s\"'()<>,?#\\&]+", pages_trim.corpus(media=True)))
+    return found | {SMALL.sub(r"\1card.webp", x) for x in found}
+
+
 def plan():
     switch()
     from media_slim import published_filter
+    asked = shown()
     test, st, n = published_filter((ROOT / "_config.yml").read_text(encoding="utf-8")), dict(state()), 0
     folders = tuple(f.rstrip("/") + "/" for f in config()["folders"])
     for rel in git("ls-files", "-z").split("\0"):
         if rel and folders and rel.startswith(folders) and rel.lower().endswith(PICTURE) and not rel.startswith(NEVER) \
-                and rel not in st and test(rel) and re.fullmatch(r"[\w./@+~-]+", rel) and (ROOT / rel).is_file():
+                and rel not in st and (rel in asked or not rel.startswith(("social/", "editorial/"))) and test(rel) and re.fullmatch(r"[\w./@+~-]+", rel) and (ROOT / rel).is_file():
             st[rel] = [open_site(), "", ""]
             n += 1
     if n:
