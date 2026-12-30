@@ -265,16 +265,20 @@ def photo_of(x):
     return None
 
 
-# how wide each kind of picture is drawn on the homepage, so the browser fetches the smallest file that is sharp
-# enough: (editorial photo, filling its box; square cover, drawn at the height of its box) — measured 4 Dec 2026
-SIZES = {"lead": ("(max-width: 960px) 100vw, 460px", "(max-width: 960px) 56vw, 310px"),
-         "pick": ("84px", "64px"), "row": ("92px", "92px"), "slide": ("258px", "172px"),
-         "std": ("(max-width: 960px) 100vw, 490px", "(max-width: 960px) 60vw, 330px")}
+# how wide each kind of picture is drawn, so the browser fetches the smallest file that is sharp enough:
+# (editorial photo, filling its box; square cover, drawn at the height of its box). Measured at 320, 390, 768, 1024 and
+# 1440 px on 30 Dec 2026: a hub card is half a phone screen wide, and "100vw" made every phone fetch the 1600 px file.
+# (What a 3x screen does with them: light_pictures.py.)
+SIZES = {"lead": ("(max-width: 600px) 92vw, (max-width: 999px) 96vw, (max-width: 1360px) 54vw, 724px", "(max-width: 960px) 56vw, 326px"),
+         "pick": ("84px", "64px"), "row": ("139px", "104px"), "slide": ("258px", "172px"),
+         "std": ("(max-width: 600px) 52vw, (max-width: 960px) 56vw, (max-width: 1240px) 28vw, 490px", "(max-width: 960px) 36vw, 350px"),
+         "wide": ("(max-width: 600px) 92vw, (max-width: 960px) 52vw, 490px", "(max-width: 600px) 61vw, 350px")}   # one report alone on its line
 
 
-def _small(path):
-    """The 240-pixel copy next to a cover (social/<slug>/card.webp -> thumb.webp, en-card.webp -> en-thumb.webp)."""
-    thumb = re.sub(r"(^|/)(en-|ar-)?card\.webp$", r"\1\2thumb.webp", path)
+def _small(path, name="thumb"):
+    """The 240-pixel copy next to a cover (social/<slug>/card.webp -> thumb.webp, en-card.webp -> en-thumb.webp), or with
+    name="card-480" the 480-pixel one that make_thumbs.py makes of the heavy covers."""
+    thumb = re.sub(r"(^|/)(en-|ar-)?card\.webp$", rf"\1\2{name}.webp", path)
     return thumb if thumb != path and valid_image(thumb, "thumb") else None
 
 
@@ -290,14 +294,14 @@ def _wide(path, sizes):
     return None
 
 
-def editorial_variants(path, sizes):
+def editorial_variants(path, sizes, widths=(400, 800, 1600)):
     """Reuse existing article WebPs on the home page; never create or overwrite source images."""
     if not path or not re.fullmatch(r"editorial/.+/16x9-(?:400|800|1600)\.webp", path):
         return None
     from PIL import Image
     stem = path.rsplit("-", 1)[0]
     candidates = []
-    for width in (400, 800, 1600):
+    for width in widths:
         file = f"{stem}-{width}.webp"
         if not valid_image(file, "thumb" if width == 400 else "cover"):
             continue
@@ -325,10 +329,10 @@ def prioritize_english_lead(text):
             tag = img.group(0)
             if 'lang="en"' not in tag:
                 return tag
-            tag = re.sub(r'\s+(?:loading|fetchpriority)="[^"]*"', "", tag)
+            tag = re.sub(r'\s+(?:loading|decoding|fetchpriority)="[^"]*"', "", tag)
             return tag.replace("<img ", '<img fetchpriority="high" ', 1)
         return re.sub(r"<img\b[^>]*>", promote, match.group(0))
-    return re.sub(r'<span class="ld-img[^"]*"[^>]*>.*?(?=<span class="ld-body">)',
+    return re.sub(r'<span class="(?:ld-img|hm-big)[^"]*"[^>]*>.*?(?=<span class="(?:ld-body|hm-flag)">)',
                   lead_image, text, count=1, flags=re.S)
 
 
@@ -339,7 +343,8 @@ def cover(x, cls="", eager=False, kind="std"):
     size_ph, size_cv = SIZES.get(kind, SIZES["std"])
     if ph:   # the text-free editorial photo; the designed cover stays for social media
         w, h = ph["sizes"]["800"]
-        src = f'src="{ph["file"]}-800.webp" srcset="{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="{size_ph}"'
+        small = f'{ph["file"]}-400.webp 400w, ' if kind != "lead" and valid_image(ph["file"] + "-400.webp", "thumb") else ""
+        src = f'src="{ph["file"]}-800.webp" srcset="{small}{ph["file"]}-800.webp 800w, {ph["file"]}-1600.webp {ph["sizes"]["1600"][0]}w" sizes="{size_ph}"'
         badge = f'<span class="fp-kind">{t(*KIND[ph["kind"]])}</span>' if ph["kind"] in KIND else ""
         pos = f' style="object-position:{ph["focus"]}"' if ph.get("focus") else ""
         return (f'<img class="i-fa ph {cls}" lang="fa"{pos} {src} alt="{esc(ph["caption"]["fa"])}" width="{w}" height="{h}"{load_attr} />'
@@ -349,16 +354,20 @@ def cover(x, cls="", eager=False, kind="std"):
     en = x["ie"] if valid_image(x.get("ie")) else x["i"]
 
     def src(path):
-        editorial = editorial_variants(path, size_ph)
+        editorial = editorial_variants(path, size_ph, (800, 1600) if kind == "lead" else (400, 800, 1600))
         if editorial:
             return editorial
         wide = _wide(path, size_ph)
         if wide:
             return wide + ' width="1600" height="900"'
-        small = _small(path)
-        attrs = (f'src="{esc(path)}" srcset="{esc(small)} 240w, {esc(path)} 900w" sizes="{size_cv}"' if small
-                 else f'src="{esc(path)}"')
-        return attrs + ' width="900" height="900"'
+        small, middle = _small(path), _small(path, "card-480")
+        if small:
+            middle = f"{esc(middle)} 480w, " if middle else ""
+            return f'src="{esc(path)}" srcset="{esc(small)} 240w, {middle}{esc(path)} 900w" sizes="{size_cv}" width="900" height="900"'
+        light = path.rsplit(".", 1)[0] + "-400.webp"   # a lesson photo (photos/learn100/p200.jpg), 1600 px
+        if path.startswith("photos/") and kind != "lead" and valid_image(light, "thumb"):
+            return f'src="{esc(path)}" srcset="{esc(light)} 400w, {esc(path)} 1600w" sizes="{size_ph}" width="900" height="900"'
+        return f'src="{esc(path)}" width="900" height="900"'
     if kind == "lead":
         # Lead frame (manager and ChatGPT, 4 Dec 2026, Issue #11): a report may bring its own horizontal picture for the site,
         # social/<folder>/site-16x9.webp (and en-site-16x9.webp), which fills the frame. Otherwise the square cover is shown
@@ -1718,7 +1727,7 @@ def credits_page(items):
             continue
         lic = f'<a href="{ph["licence_url"]}" target="_blank" rel="noopener noreferrer">{keep(ph["licence"])}</a>' if ph.get("licence_url") else keep(ph["licence"])
         rows.append(
-            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-800.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
+            f'<div class="pc-row"><a class="pc-img" href="{esc(x["u"])}" tabindex="-1" aria-hidden="true"><img src="{ph["file"]}-{400 if valid_image(ph["file"] + "-400.webp", "thumb") else 800}.webp" alt="" loading="lazy" width="{ph["sizes"]["800"][0]}" height="{ph["sizes"]["800"][1]}" /></a>'
             f'<div class="pc-body"><a class="pc-title" href="{esc(x["u"])}">{t(esc(x["f"]), esc(x["t"]))}</a>'
             f'<p>{t(esc(ph["caption"]["fa"]), esc(ph["caption"]["en"]))}</p>'
             f'<dl><div><dt>{t("عکاس یا صاحب اثر", "Author")}</dt><dd>{keep(ph["author"])}</dd></div>'
@@ -1968,7 +1977,7 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
 def dm_lead(x):
     """A lead item: its picture beside the title and the first line of the report (section-divider brief, 12 Dec 2026)."""
     desc = f'<span class="dm-d">{t(esc(x["d"]), "")}</span>' if x.get("d") else ""
-    return (f'<a class="dm-lead" href="{esc(x["u"])}"><span class="dm-ph">{cover(x)}</span>'
+    return (f'<a class="dm-lead" href="{esc(x["u"])}"><span class="dm-ph">{cover(x, kind="wide")}</span>'
             f'<span class="dm-tx"><span class="dm-k">{t(esc(x.get("c", "")), esc(x.get("ce", "")))}</span>'
             f'<b>{t(esc(x["f"]), esc(x["t"]))}</b>{desc}</span></a>')
 
@@ -2432,6 +2441,8 @@ def edition(lang):
 
         def picture(x, cls="", eager=False, kind="std"):   # the headline beside it says the same: no second reading of it
             out = re.sub(r' alt="[^"]*"', ' alt=""', cover(x, cls, eager, kind))
+            if eager:   # these pages are made from the English half (Arabic: its picture moves to the Persian half below)
+                out = re.sub(r'<img class="i-en[^>]*>', lambda m: m[0].replace(' loading="lazy" decoding="async"', ' fetchpriority="high"'), out)
             if lang == "ar":   # built from the Persian half of the page, but a designed cover shows its English wording, not the Persian
                 out = re.sub(r'<img class="i-fa[^>]*>|<span class="cv-fill i-fa"[^>]*></span>', "", out)
                 out = re.sub(r'<(?:img|span) class="(?:cv-fill )?i-en[^>]*>', lambda m: m[0].replace("i-en", "i-fa", 1).replace('lang="en"', 'lang="fa"', 1), out)

@@ -6,11 +6,13 @@ social/<slug>/post.webp (or 1-cover.webp / ig1.webp), often 1-2 MB, gets two sib
   card.webp   900 px, for the featured report card
 A wide lead picture, site-16x9.webp or en-site-16x9.webp (sometimes 1.5 MB), gets
   site-16x9-800.webp and site-16x9-1600.webp (en- likewise), which the homepage lead offers by screen width.
+Then light_pictures.py writes the light copies that phones get.
 Existing copies are only rebuilt when post.webp is newer, and not when it is only a lighter copy of the same picture
 (media_slim.py): after a checkout every file looks new. Run from the repo root.
 """
 from pathlib import Path
 from PIL import Image
+import light_pictures
 from image_quality import valid
 from media_slim import slimmed
 
@@ -53,4 +55,6 @@ for wide in sorted((ROOT / "social").glob("*/*site-16x9.webp")):
                 im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
             im.save(out, "WEBP", quality=quality, method=6)
         made += 1
+
+made += light_pictures.make()   # the light copies that phones get
 print(f"{made} images written")
