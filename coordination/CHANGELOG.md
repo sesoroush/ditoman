@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-01 · فونت برند روی جلد PDF گزارش‌ها (Claude, project chat)
+- تأیید مدیر، ۲۹ دسامبر؛ استثنای FREEZE. فقط `scripts/make_pdf.py`: صفحه‌ی جلد فونتی نداشت و با فونت پیش‌فرض دستگاه ساخته می‌شد؛ حالا IRANYekanX است و سطر لاتین و نشانی صفحه Poppins (تا عدد داخل نشانی فارسی نشود).
+- آزمون: سه PDF با اسکریپت قبلی و تازه ساخته و مقایسه شد؛ شمار صفحه‌ها و متن همه‌ی صفحه‌های داخلی یکسان ماند. هیچ workflowی این اسکریپت را اجرا نمی‌کند و صفحه‌های سایت تغییری ندارند.
+- از این پس PDF تازه با جلد درست ساخته می‌شود؛ PDFهای قبلی دوباره ساخته نشده‌اند. بازگشت: revert همین commit.
+
 ## 2026-12-29 · CL-2026-12-29-17 · هفت گزارش دیگر ایران به عربی و ترکی (Claude, project chat)
 - دستور صریح مدیر، ۲۹ دسامبر («همه رو استفاده کن برای کاری که مونده»)؛ استثنای FREEZE، نوع content.
 - عربی و ترکی: `bank-credit-non-oil-exports-iran`، `tarif-taarof-tarefe-one-root`، `iran-women-physicists-top-100-ad-index-2027`، `iran-dust-sources-region-2026`، `cities-2050-heat-passive-cooling-badgir`، `frankincense-supply-traceability`، `china-us-iran-electricity-2026`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.

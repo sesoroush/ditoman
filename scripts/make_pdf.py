@@ -73,8 +73,11 @@ dl{margin:0 0 4mm}dt{font-weight:900;margin-top:2mm}dd{margin:0 0 1mm}
 .end img{height:20mm}.end .t{font-size:13pt;font-weight:900}.end .s{font-size:9.6pt;color:#555;max-width:130mm;line-height:1.9;text-align:center}
 .end .u{direction:ltr;font-weight:700;letter-spacing:.06em;font-size:9.6pt}
 """
-COVER_CSS = """
-@page{size:A4;margin:0}html,body{margin:0;padding:0}
+# The cover is its own page, so it needs the brand fonts too. IRANYekanX FaNum draws every digit in Persian, so the Latin
+# line and the page address (e.g. iran-top-500-companies) are set in Poppins.
+COVER_CSS = FONTS + "@font-face{font-family:'PP';font-weight:500;src:url('%s') format('woff')}" % b64(ROOT / "fonts/poppins/Poppins-Medium.woff", "font/woff") + """
+@page{size:A4;margin:0}html,body{margin:0;padding:0;font-family:'IY',Tahoma,sans-serif}
+.cover .top span,.cover .meta span:last-child{font-family:'PP',Arial,sans-serif;font-weight:500}
 .cover{height:296.5mm;width:210mm;position:relative;color:#fff;background:#0c0c0c;overflow:hidden}
 .cover .img{position:absolute;inset:0;background-size:cover;background-position:62% 50%}
 .cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.78) 0%,rgba(8,8,8,.12) 30%,rgba(8,8,8,.12) 50%,rgba(8,8,8,.9) 100%)}
