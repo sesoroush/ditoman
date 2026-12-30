@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-10 · Testosterone study report FA/EN (Claude, project chat)
+- Added testosterone-risk-investing-study-explained (pages, PDF, social images, index entries).
+
 ## 2026-12-30 · CL-2026-12-30-09 · Cobalt report FA/EN (Claude, project chat)
 - Added cobalt-kashan-blue-to-batteries-cuba-reserves (pages, PDF, social images, index entries).
 
