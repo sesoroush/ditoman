@@ -1,16 +1,20 @@
 /* media-site:start (written by scripts/media_site.py, do not edit by hand) */
 (function () {
-  var B = "https://sesoroush.github.io/ditoman-media/", F = /^\/(social|editorial|assets\/art|data\/iran|iran|photos|press|world|companies|img)\/[^?#]+\.(webp|jpg|jpeg|png|gif|avif)$/i;
-  window.ditomanMedia = ["https://sesoroush.github.io/ditoman-media/"];   // share.js and 404.html look for new PDFs there
+  var B = ["https://sesoroush.github.io/ditoman-media/"], F = /^\/(social|editorial|assets\/art|data\/iran|iran|photos|press|world|companies|img)\/[^?#]+\.(webp|jpg|jpeg|png|gif|avif)$/i;
+  window.ditomanMedia = [];   // share.js and 404.html look for new PDFs there
   function fix(t) {
-    if (!t || t.tagName !== "IMG" || t.dataset.mf) return false;
+    if (!t || t.tagName !== "IMG") return false;
+    var n = +t.dataset.mn;
+    if (n && B[n] && t.src.indexOf(B[n - 1]) === 0) { t.dataset.mn = n + 1; t.src = B[n] + t.src.slice(B[n - 1].length); return true; }   // not on this media site: the next one
+    if (t.dataset.mf) return false;
     var u = document.createElement("a"), p = t.parentNode;
     u.href = t.currentSrc || t.src;
     if (t.src && u.href !== t.src) { one(t, p); return true; }
     if (u.host !== location.host || !F.test(u.pathname)) return false;
     t.dataset.mf = 1;
     one(t, p);
-    t.src = B + u.pathname.slice(1);
+    t.dataset.mn = 1;
+    t.src = B[0] + u.pathname.slice(1);
     return true;
   }
   function one(t, p) {

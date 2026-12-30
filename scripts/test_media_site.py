@@ -135,4 +135,22 @@ for r in PICS[:2]: (web / r).unlink()
 assert len(m.live(heal=True)) == 2 and moved() == set(PICS[:2])
 c = json.loads(m.CONFIG.read_text()); c["on"] = False; m.CONFIG.write_text(json.dumps(c)); m.config.cache_clear(); m.good.cache_clear()
 m.tree(back=True); assert (root / "x.html").read_text() == page and m.served(page) == page
+
+# the next media site opens by itself before the present one is full, and only when it answers; nothing moves house
+c["on"] = True; web2 = pathlib.Path(tempfile.mkdtemp()); two = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(web2)))
+threading.Thread(target=two.serve_forever, daemon=True).start(); BASE2 = f"http://127.0.0.1:{two.server_port}/"
+c["sites"].append({"base": BASE2, "old_bases": [], "repo": "x/two", "warn_mb": 800, "open": False}); c["sites"][0]["switch_mb"] = 700
+def conf():
+    m.CONFIG.write_text(json.dumps(c)); m.config.cache_clear(); m.good.cache_clear()
+def size(mb):
+    k = json.loads((web / "manifest.json").read_text()); k["bytes"] = mb * 1e6; (web / "manifest.json").write_text(json.dumps(k))
+(root / "lang.js").write_text("rest"); before = m.STATE.read_text()
+conf(); size(690); m.switch(); assert m.open_site() == 0, "there is room"
+size(705); m.switch(); assert m.open_site() == 0, "the next one does not answer yet"
+(web2 / "manifest.json").write_text('{"files":{},"bytes":0}'); m.switch(); assert m.open_site() == 1
+js = (root / "lang.js").read_text(); assert js.index(BASE2) < js.index(BASE), "both are asked, the open one first"
+assert m.STATE.read_text() == before
+(root / "social/new").mkdir(); (root / "social/new/card.webp").write_bytes(b"new"); (root / "z.html").write_text('<img src="social/new/card.webp">'); sh("add", "-A"); m.plan()
+assert m.state()["social/new/card.webp"][0] == 1 and m.state()[PICS[0]][0] == 0
+m.switch(); assert m.open_site() == 1
 print("media site: all rules hold")

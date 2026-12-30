@@ -8,7 +8,13 @@
 - متن و زمان پست‌ها عوض نمی‌شود: فقط نشانی پشت لینک PDF، همان لحظه‌ی ارسال و فقط اگر فایل روی سایت دوم با همان بایت‌ها باز شود؛ وگرنه نشانی ditoman.com، و آن PDF برای همیشه همان‌جا می‌ماند.
 - آزمون با یک PDF (`fednow-cross-border-private-payments-2027`): دکمه ۱۳ حالت (رایانه، اندروید، آیفون و مرورگر داخل تلگرام شبیه‌سازی‌شده؛ سایت دوم خاموش، کند یا بی‌فایل) قبول؛ گام ارسال با گیرنده‌ی ساختگی قبول. روی خود ditoman-media و روی گوشی واقعی هنوز آزموده نشده، چون انتشار منتظر تأیید است.
 - انتشار: اول `publish.py` و زمان‌بندی در main مخزن دوم، بعد `python3 scripts/pdf_media.py freeze` روی آخرین main و یک push. بدون `data/pdf-current.json` هیچ چیز عوض نمی‌شود.
-- بازگشت: `"on": false` در `data/media-site.json`، یا revert؛ فایل‌ها از مخزن اصلی پاک نمی‌شوند.
+- تأیید مدیر، ۳۰ دسامبر: انتشار در پنجره‌ی همان شب. شرط‌ها: مخزن سوم خودکار پیش از ۸۰۰ مگابایت، انتشار هیچ‌وقت متوقف نشود، بررسی اولین PDF و پستش روی سایت زنده، و بازگشت به ditoman.com اگر مشکلی بود.
+- رفتن خودکار به `ditoman-media-2`: از ۷۴۰ مگابایت به بعد فایل تازه به سایت بعدی می‌رود، به شرطی که جواب بدهد (`media_site.py switch`). سایت پر فقط فایل تازه نمی‌گیرد و دیگر با خطا نمی‌ایستد.
+- بازگشت فقط برای PDFها: `"pdfs": false` در `data/media-site.json` و یک Search upkeep. عکس‌ها دست نمی‌خورند. فایل‌ها از مخزن اصلی پاک نمی‌شوند.
+
+## 2026-12-30 · CL-2026-12-30-13 · Collectibles emotional yield report (Claude, project chat)
+
+- New FA/EN page, PDF and images: collectibles-emotional-yield-art-wine-diamonds (news desk item).
 
 ## 2026-12-30 · CL-2026-12-30-12 · FedNow and private payments report (Claude, project chat)
 

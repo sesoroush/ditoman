@@ -57,6 +57,9 @@ assert P.feed(f"[x]({D}new.pdf?u=1) [y]({D}late.pdf) [z]({D}old.pdf)") == f"[x](
 conf["sites"][0]["open"] = False; conf["sites"].append({"base": B2, "old_bases": [], "repo": "x/two", "open": True})
 there |= {(0, "new"), (1, "quiet")}
 u = {}; assert P.links(f"[x]({D}new.pdf) [y]({D}quiet.pdf)", u) == f"[x]({B}pdf/new.pdf) [y]({B2}pdf/quiet.pdf)" and u["quiet"] == "media 1"
+# only the PDFs switched off: back to ditoman.com, whatever was sent
+conf["pdfs"] = False; assert P.leaving("") == [] and P.links(f"[x]({D}new.pdf)") == f"[x]({D}new.pdf)" and P.links(f"[x]({B}pdf/new.pdf)") == f"[x]({D}new.pdf)"
+conf["pdfs"] = True; assert P.leaving("") == ["pdf/new.pdf"]
 # switched off: every new PDF is on ditoman.com again
 conf["on"] = False; assert P.leaving("") == [] and P.links(f"[x]({D}quiet.pdf)") == f"[x]({D}quiet.pdf)"
 print("new PDFs: all rules hold")

@@ -71,7 +71,7 @@ def new_pdfs(git, tree, live_files):
     files = {rel: b for rel, b in tree.items() if rel.startswith("pdf/") and rel.count("/") == 1 and rel.endswith(".pdf") and rel[4:-4] not in old}
     fresh = [r for r in files if r not in live_files]
     if fresh:
-        here = conf["sites"][CONF["site"]].get("open")
+        here = CONF["site"] < len(conf["sites"]) and conf["sites"][CONF["site"]].get("open")
         elsewhere = other_pdfs(conf) if here else set()
         for r in fresh:
             if not here or r[4:-4] in elsewhere:
@@ -99,6 +99,19 @@ def main(src, out):
         blobs[rel] = b[:16]
         ids.add(b)
     carried = {r: b for r, b in old.get("files", {}).items() if r.startswith("pdf/") and r not in blobs and r not in gone}
+    # Never over the limit and never stopped by it: what is live stays and is renewed, new files wait. They are on
+    # ditoman.com meanwhile, and scripts/media_site.py there opens the next site long before this happens.
+    known = old.get("files", {})
+    waiting = sorted(r for r in blobs if r not in known)
+    if waiting and old.get("bytes", 0) > (CONF["stop_mb"] - 150) * 1e6:   # only near the limit: asking for sizes is slow
+        full = {row.split("\t", 1)[1]: int(row.split()[3]) for row in git("ls-tree", "-r", "-l", "-z", "HEAD", "--", *waiting).split("\0") if row}
+        room = CONF["stop_mb"] * 1e6 - old["bytes"] - 5e6   # 5 MB for files that grew
+        for r in waiting:
+            room -= full[r]
+            if room < 0:
+                del blobs[r]
+        if room < 0:
+            print(f"::warning::This media site is full ({old['bytes'] / 1e6:.0f} MB): {sum(r not in blobs for r in waiting)} new files wait on ditoman.com. Open the next media site (coordination/MEDIA_SITE.md in sesoroush/ditoman).")
     lost = sorted(set(old.get("files", {})) - set(blobs) - set(carried) - gone)
     if lost:
         sys.exit(f"::error::{len(lost)} pictures that are live here are missing from the new set, first {lost[:5]}. Nothing was published.")

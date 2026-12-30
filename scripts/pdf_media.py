@@ -49,6 +49,12 @@ def address(slug, i=None):
     return f"{media_site.config()['sites'][i]['base']}pdf/{slug}.pdf"
 
 
+def on():
+    """"pdfs": false in data/media-site.json brings every PDF back to ditoman.com and leaves the pictures alone."""
+    c = media_site.config()
+    return c["on"] and c.get("pdfs", True) and current() is not None
+
+
 def load(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
@@ -65,8 +71,6 @@ def is_new(slug):
 
 def find(slug, **how):
     """The number of the media site where the PDF opens now, or None."""
-    if not media_site.config()["on"]:
-        return None
     return next((i for i, _ in sites() if opens(slug, i, **how)), None)
 
 
@@ -100,12 +104,14 @@ def links(text, used=None):
         if slug not in chosen:
             before = sent.get(slug, {})
             # announced earlier with the media address only: the copy on ditoman.com may have left, so there is no way back
-            i = before["site"] if "media" in before and "main" not in before else find(slug)
+            i = None if not on() else before["site"] if "media" in before and "main" not in before else find(slug)
             chosen[slug] = "main" if i is None else f"media {i}"
         return f"https://ditoman.com/pdf/{slug}.pdf" if chosen[slug] == "main" else address(slug, int(chosen[slug][6:]))
 
     def one(m):
         slug = m["a"] or m["b"] or m["c"]
+        if not on() and not m["b"]:
+            return m[0]
         if not slug or not is_new(slug):
             return m[0]
         go = choose(slug)
@@ -118,7 +124,7 @@ def links(text, used=None):
     rx = re.compile(rf"(?P<md>\[[^\]\n]+\]\()(?:{MAIN % 'a'}|(?:{base})pdf/(?P<b>{NAME})\.pdf[^\s()]*)(?=\))"
                     rf"|(?P<skip>\[[^\]\n]+\]\([^)\s]*\)|\*\*.+?\*\*)|{typed}", re.S)
     out = rx.sub(one, text)
-    if used is not None:
+    if used is not None and current() is not None:
         used.update(chosen)
         for m in re.finditer(MAIN % "s", re.sub(r"\[[^\]\n]+\]\(", "(", out)):   # inside bold, for example: went out as typed
             if is_new(m["s"]):
@@ -152,7 +158,7 @@ def leaving(corpus):
     today, out = datetime.datetime.now(datetime.timezone.utc).date(), []
     ready = [s for s, e in load(SENT).items() if is_new(s) and "main" not in e and "media" in e
              and (today - datetime.date.fromisoformat(e["media"])).days >= media_site.config()["hold_days"]]
-    if not ready or not media_site.config()["on"]:
+    if not ready or not on():
         return []
     there = {i: held(i) for i in {load(SENT)[s]["site"] for s in ready}}
     for slug in ready:   # listed there: the site publishes list and files together, so it opens there
@@ -171,15 +177,15 @@ def held(i):
 
 def publish(slugs, wait=360):
     """Never stops a publication: without an answer the Telegram post uses the ditoman.com address by itself."""
-    if current() is None:
-        return print("new PDFs: not begun yet (data/pdf-current.json)")
+    if not on():
+        return print("new PDFs: not begun, or switched off; they are on ditoman.com")
     slugs = [s for s in slugs if is_new(s)] or ([] if slugs else [s for s in sorted(p.stem for p in (ROOT / "pdf").glob("*.pdf")) if is_new(s) and s not in load(SENT)])
     todo = [s for s in slugs if find(s) is None]
     if not todo:
         return print("new PDFs: nothing to wait for; " + (", ".join(address(s) for s in slugs) or "no new PDF"))
     r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{sites()[0][1]['repo']}/actions/workflows/publish.yml/dispatches", "-f", "ref=main"], capture_output=True, text=True)
     if r.returncode:
-        return print(f"new PDFs: the media site could not be asked ({(r.stderr or r.stdout).strip()[:200]}). Go on: the Telegram post will use the ditoman.com address.")
+        return print(f"new PDFs: the media site could not be asked; attach {sites()[0][1]['repo']} with add_repo (access push) and run this again ({(r.stderr or r.stdout).strip()[:200]}). Or go on: the Telegram post will use the ditoman.com address.")
     end = time.time() + wait
     while todo and time.time() < end:
         time.sleep(15)

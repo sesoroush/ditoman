@@ -220,22 +220,29 @@ def help_script():
     p = ROOT / "lang.js"
     if not p.exists():
         return
-    base = next(s["base"] for s in config()["sites"] if s.get("open"))
-    every = [s["base"] for s in sorted(config()["sites"], key=lambda s: not s.get("open"))]
+    import pdf_media
+    sites = config()["sites"]
+    used = {open_site()} | {e[0] for e in state().values()} | {e.get("site", 0) for e in pdf_media.load(pdf_media.SENT).values()}
+    order = sorted((i for i in used if i < len(sites)), key=lambda i: not sites[i].get("open"))
+    every = [sites[i]["base"] for i in order]
     tops = "|".join(re.escape(f.strip("/")).replace("/", r"\/") for f in config()["folders"])
     code = "/* media-site:start (written by scripts/media_site.py, do not edit by hand) */\n" + (
         "(function () {\n"
-        f"  var B = {json.dumps(base)}, F = /^\\/({tops})\\/[^?#]+\\.({'|'.join(x[1:] for x in PICTURE)})$/i;\n"
-        f"  window.ditomanMedia = {json.dumps(every)};   // share.js and 404.html look for new PDFs there\n"
+        f"  var B = {json.dumps(every)}, F = /^\\/({tops})\\/[^?#]+\\.({'|'.join(x[1:] for x in PICTURE)})$/i;\n"
+        f"  window.ditomanMedia = {'B' if pdf_media.on() else '[]'};   // share.js and 404.html look for new PDFs there\n"
         "  function fix(t) {\n"
-        "    if (!t || t.tagName !== \"IMG\" || t.dataset.mf) return false;\n"
+        "    if (!t || t.tagName !== \"IMG\") return false;\n"
+        "    var n = +t.dataset.mn;\n"
+        "    if (n && B[n] && t.src.indexOf(B[n - 1]) === 0) { t.dataset.mn = n + 1; t.src = B[n] + t.src.slice(B[n - 1].length); return true; }   // not on this media site: the next one\n"
+        "    if (t.dataset.mf) return false;\n"
         "    var u = document.createElement(\"a\"), p = t.parentNode;\n"
         "    u.href = t.currentSrc || t.src;\n"
         "    if (t.src && u.href !== t.src) { one(t, p); return true; }\n"
         "    if (u.host !== location.host || !F.test(u.pathname)) return false;\n"
         "    t.dataset.mf = 1;\n"
         "    one(t, p);\n"
-        "    t.src = B + u.pathname.slice(1);\n"
+        "    t.dataset.mn = 1;\n"
+        "    t.src = B[0] + u.pathname.slice(1);\n"
         "    return true;\n"
         "  }\n"
         "  function one(t, p) {\n"
@@ -325,7 +332,33 @@ def open_site():
     return next(i for i, s in enumerate(config()["sites"]) if s.get("open"))
 
 
+def switch():
+    """Open the next media site while the present one still has room (manager, 30 Dec 2026): from switch_mb on, new files go
+    to the next site that answers. What is on a site stays there with its address. Files given but not yet copied count."""
+    i, sites = open_site(), config()["sites"]
+    held, limit = manifest(i), sites[i].get("switch_mb", 750)
+    if not held:
+        return
+    waiting = sum((ROOT / r).stat().st_size for r, e in state().items() if e[0] == i and r not in held["files"] and (ROOT / r).is_file())
+    if held["bytes"] + waiting < limit * 1e6:
+        return
+    for n in range(i + 1, len(sites)):
+        if manifest(n) is not None:
+            text = CONFIG.read_text(encoding="utf-8")
+            new = json.loads(text)
+            for k, s in enumerate(new["sites"]):
+                s["open"] = k == n
+            CONFIG.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            config.cache_clear()
+            help_script()
+            print(f"::notice::media site {i + 1} holds {held['bytes'] / 1e6:.0f} MB: new files go to media site {n + 1} ({sites[n]['repo']}) from now on")
+            return
+    print(f"::warning::media site {i + 1} holds {held['bytes'] / 1e6:.0f} MB (switch at {limit}) and no next media site answers. "
+          "New files stay on ditoman.com when it is full. Open the next one (coordination/MEDIA_SITE.md).")
+
+
 def plan():
+    switch()
     from media_slim import published_filter
     test, st, n = published_filter((ROOT / "_config.yml").read_text(encoding="utf-8")), dict(state()), 0
     folders = tuple(f.rstrip("/") + "/" for f in config()["folders"])
@@ -488,7 +521,7 @@ def report():
         h = sorted(m.get("history", {}).items())
         grow = f", {(m['bytes'] - h[-2][1]) / 1e6:+.1f} MB since {h[-2][0]}" if len(h) > 1 else ""
         lines.append(f"- Media site {i + 1} ({s['repo']}): {m['bytes'] / 1e6:.0f} MB in {len(m['files'])} files, {sum(r.startswith('pdf/') for r in m['files'])} of them PDFs{grow}.")
-        if m["bytes"] > s["warn_mb"] * 1e6:
+        if m["bytes"] > s["warn_mb"] * 1e6 and s.get("open"):
             msg = f"Media site {i + 1} is {m['bytes'] / 1e6:.0f} MB, over {s['warn_mb']} MB: open the next one (coordination/MEDIA_SITE.md)."
             print(f"::warning::{msg}")
             lines.append(f"- WARNING: {msg}")
