@@ -2,6 +2,15 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-27 · راهنمای «دیما»، شعبه دیجیتال بانک ملت + تکمیل پرونده بانک ملت (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر). صفحه تازه فارسی و انگلیسی، PDF، سه نمودار و عکس‌ها: `dima-bank-mellat-digital-branch-guide`. ورودی، سه تصویر استوری درباره «دیما» و جشنواره «میلیاردیما» بود؛ گزارش آگهی نیست و کد دعوت ندارد.
+- اطلس: پرونده `bank-mellat` از قبل بود و تکمیل شد (مشتریان، شعبه‌ها، سپرده و تسهیلات با سرانه، دیما، خط زمان، پنج منبع تازه، `meta_desc`). برای خود دیما پرونده جدا ساخته نشد، چون شرکت نیست. پیوند برگشتی در behpardakht-mellat, bank-saman, bank-pasargad, bank-mehr-iran, bank-saderat, snapp-pay, digipay.
+- `build_companies.py` اجرا نشد؛ در صفحه‌های موجود فقط همان خط تازه اضافه شد. بخش پرسش‌ها در `bank-mellat.html` دستی است و با ساخت دوباره می‌افتد.
+- اصلاح نگارش: نام برند در ۲۹ پرونده بانکی «دیتومن» نوشته شده بود و «دیتومان» شد (داده، صفحه و `scripts/companies_banks_2026_12.py`).
+- جدول‌ها و توضیح تصویرهای همین گزارش: اگر با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/dima-bank-mellat-digital-branch-guide/after_build.py` اجرا شود.
+- عکس‌ها: Maometto (CC BY-SA 4.0) و Ali Safdarian (CC BY 3.0)، هر دو از ویکی‌انبار. عکس‌های `dima-atm.*` که جست‌وجوی خودکار آورد به کار نرفت.
+- باز: متن سایت‌های ایرانی از نمایه جست‌وجو خوانده شده؛ تعداد کاربران فعال، سازنده نرم‌افزار و هزینه امروز صدور کارت پیدا نشد (در خود گزارش آمده).
+
 ## 2026-12-30 · CL-2026-12-30-26 · Cement power and waste heat recovery report (Claude, project chat)
 
 - New FA/EN page, PDF and images: cement-power-waste-heat-recovery-iran (news desk item).
