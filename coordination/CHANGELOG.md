@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-21 · مقاله مرجع «طلا یا بیت‌کوین؟» (Claude, project chat)
+- دستور مدیر، ۳۰ دسامبر: مقایسه کامل طلا و بیت‌کوین برای سایت و تلگرام. صفحه تازه فارسی و انگلیسی، PDF، سه نمودار و عکس‌ها: `gold-vs-bitcoin-full-comparison`.
+- بازده، سقوط، نوسان، حباب و سرانه از `market/series` و `market/latest.json` حساب شده است. قیمت‌ها عکس لحظه‌ای ۹ دی است و با نوار قیمت عوض نمی‌شود.
+- جدول‌های همین صفحه در موبایل تمام‌ستون دیده می‌شوند؛ قالب عمومی تغییر نکرد. اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/gold-vs-bitcoin-full-comparison/after_build.py` اجرا شود.
+- لینک به مقاله تازه در سه گزارش مرتبط اضافه شد: `gold-2026-one-metal-two-economies-iran`، `crypto-year-end-analysis-2026`، `bitcoin-50k-trust-or-new-era`.
+
 ## 2026-12-30 · CL-2026-12-30-20 · Stock perpetuals court ruling report (Claude, project chat)
 
 - New FA/EN page, PDF and images: stock-perpetual-futures-court-ruling-explained (news desk item).
