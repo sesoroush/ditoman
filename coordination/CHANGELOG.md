@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-03 · گزارش میز خبر: نفوذ به محیط آزمایشی گوگل و درس امنیتی (Claude, project chat)
+
+- صفحه تازه google-gemini-model-code-theft-security-lesson (فارسی، انگلیسی، PDF).
+
 ## 2026-12-30 · CL-2026-12-30-02 · دو گزارش از میز خبر: آزمایشگاه‌های کوانتوم و کسب‌وکار یک‌نفره (Claude, project chat)
 
 - صفحه فارسی و انگلیسی، عکس و PDF: iran-quantum-teaching-labs-sharif-isfahan-beheshti و one-person-business-new-jobs-youth-skills
