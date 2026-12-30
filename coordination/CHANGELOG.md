@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-23 · Mobarakeh, traffic and AI homework reports (Claude, project chat)
+
+- New FA/EN page, PDF and images: mobarakeh-steel-domestic-rebar-story, cities-that-cut-traffic-congestion, ai-homework-learning-penalty-students (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-22 · گزارش مرجع آب ایران و پاکستان + ۲ پرونده شرکت (Claude, project chat)
 - نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر). صفحه تازه فارسی و انگلیسی، PDF و عکس‌ها: `iran-pakistan-water-cooperation-2026`. ورودی، پست اینستاگرامی دیدار ۹ دی اسلام‌آباد بود؛ متن خبرگزاری پاکستان نشان می‌دهد هنوز سندی امضا نشده و گزارش همین را می‌گوید.
 - پرونده‌های تازه اطلس: `pumpiran`, `farab`؛ دو کارت در `companies.html` (تجهیزات صنعتی ۱۴ به ۱۶) و پیوند برگشتی در kayson, azarab, machine-sazi-arak, aryasasol, mobarakeh-steel.
