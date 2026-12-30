@@ -207,6 +207,11 @@ jobs:
             # **bold** markers -> real Telegram bold (entities), markers removed from the text.
             # prices.html had a cached old preview in Telegram; the extensionless URL shows the new homepage image.
             text="$(printf '%s' "$text" | sed 's#https://ditoman.com/prices.html#https://ditoman.com/prices#g')"
+            # A new PDF is served from the media site: its address there when it opens now, else the ditoman.com address
+            # (scripts/pdf_media.py). The words of the post stay the same, and a fault here never holds back a post.
+            rm -f /tmp/pdf-now.txt
+            if pdfs="$(printf '%s' "$text" | timeout 90 python3 scripts/pdf_media.py links "$f" --sent /tmp/pdf-now.txt)" && [ -n "$pdfs" ]; then text="$pdfs"
+            else echo "::warning::The PDF links of $f could not be checked; posting them as they are."; rm -f /tmp/pdf-now.txt; fi
             # Every ditoman.com link carries utm_source=telegram and utm_campaign=<series>-<publication date> (scripts/tg_utm.py),
             # and a link to a Persian page opens in Persian (lang=fa, read by lang.js). A fault there never holds back a post.
             if labelled="$(printf '%s' "$text" | python3 scripts/tg_utm.py "$f")" && [ -n "$labelled" ]; then text="$labelled"
@@ -293,6 +298,7 @@ jobs:
               send_text
             fi
             echo "Sent $f at $(date -u +%H:%M:%S) UTC"
+            if [ -s /tmp/pdf-now.txt ]; then cat /tmp/pdf-now.txt >> /tmp/pdf-sent.txt; fi
           done < files.txt
 
       - name: Update website feed
@@ -321,8 +327,10 @@ jobs:
           # commit of the run before it. Up to three tries.
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/pdf_media.py record /tmp/pdf-sent.txt || echo "::warning::The PDF addresses sent were not recorded; those PDFs stay on ditoman.com."
             python3 scripts/build_feed.py
             git add telegram/feed.json telegram/feed-new.json telegram/thumbs
+            if [ -f data/pdf-sent.json ]; then git add data/pdf-sent.json; fi
             if git diff --cached --quiet; then echo "no change"; exit 0; fi
             git commit -q -m "Update posts feed"
             if git push origin HEAD:main; then exit 0; fi

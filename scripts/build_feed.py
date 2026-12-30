@@ -15,7 +15,10 @@ shows a picture. build_feed.py writes it as "thumb" (+ "thumb_w", "thumb_h", "th
   4. the 16:9 desk picture of the post's subject (editorial/_desk-<desk>/16x9-800.webp)
 Never the heavy originals (post.webp / tg.png are 0.5-2 MB).
 """
-import datetime, json, re, pathlib, subprocess
+import datetime, json, re, pathlib, subprocess, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import pdf_media
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TG = ROOT / "telegram"
@@ -168,7 +171,7 @@ def main():
             lines = lines[1:]
         if lines and lines[0].startswith("video-first:"):
             lines = lines[1:]
-        text = "\n".join(lines).strip()
+        text = pdf_media.feed("\n".join(lines).strip())   # a new PDF at the address its post was sent with
         item = {"id": f.stem, "date": date, "order": order, "image": image, "text": text, "_t": when}
         en = TG / "en" / f.name  # English version for the website (Persian-only channel posts)
         if en.exists():

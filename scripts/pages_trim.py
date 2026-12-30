@@ -40,6 +40,7 @@ import sys
 import time
 
 import media_site
+import pdf_media
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOPE = ("social", "press", "world")
@@ -130,7 +131,8 @@ def jackets():
 
 
 def plan():
-    text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), corpus()))   # every picture path any file names
+    whole = corpus()
+    text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), whole))   # every picture path any file names
     text |= {media_site.SMALL.sub(r"\1card.webp", x) for x in text}   # and the small copy posts.html shows for it
     keep = recent_telegram()
     fresh = recent_commits()
@@ -184,7 +186,8 @@ def plan():
     if preview:
         entries.append(PREVIEW)
     books, books_size = jackets()
-    return sorted(entries + books), sum(unused.values()) + preview + books_size, \
+    pdfs = pdf_media.leaving(whole)   # new PDFs that readers get from the media site (scripts/pdf_media.py)
+    return sorted(entries + books + pdfs), sum(unused.values()) + preview + books_size + sum((ROOT / r).stat().st_size for r in pdfs), \
         f"{len(unused)} unused pictures, book jackets no page shows and the {PREVIEW}/ folder"
 
 

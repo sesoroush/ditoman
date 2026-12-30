@@ -1,6 +1,7 @@
 /* media-site:start (written by scripts/media_site.py, do not edit by hand) */
 (function () {
   var B = "https://sesoroush.github.io/ditoman-media/", F = /^\/(social|editorial|assets\/art|data\/iran|iran|photos|press|world|companies|img)\/[^?#]+\.(webp|jpg|jpeg|png|gif|avif)$/i;
+  window.ditomanMedia = ["https://sesoroush.github.io/ditoman-media/"];   // share.js and 404.html look for new PDFs there
   function fix(t) {
     if (!t || t.tagName !== "IMG" || t.dataset.mf) return false;
     var u = document.createElement("a"), p = t.parentNode;

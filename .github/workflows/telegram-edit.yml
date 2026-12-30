@@ -45,6 +45,8 @@ jobs:
             text="$(cat "$FILE")"
           fi
           text="$(printf '%s' "$text" | sed 's#https://ditoman.com/prices.html#https://ditoman.com/prices#g')"
+          # A new PDF at the address it was sent with (scripts/pdf_media.py).
+          if pdfs="$(printf '%s' "$text" | timeout 90 python3 scripts/pdf_media.py links "$FILE")" && [ -n "$pdfs" ]; then text="$pdfs"; fi
           # The same link labels as when it was sent, with the post's own date (scripts/tg_utm.py).
           if labelled="$(printf '%s' "$text" | python3 scripts/tg_utm.py "$FILE" --original-date)" && [ -n "$labelled" ]; then text="$labelled"
           else echo "::warning::The links could not be labelled; editing with the links as they are."; fi

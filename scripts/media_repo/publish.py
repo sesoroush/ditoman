@@ -2,8 +2,10 @@
 """Copy the pictures of ditoman.com that belong to this site into out/, ready for GitHub Pages.
 
 Reads the public repository sesoroush/ditoman; no token, no secret. scripts/media-state.json there says which pictures
-belong to this site (its number is SITE in site.json here). A picture once published here is never dropped: if the
-new set misses one that is live, the run stops and the site stays as it is.
+belong to this site (its number is SITE in site.json here). Every report PDF that is not in data/pdf-current.json there is
+published too, while this site is the open one (scripts/pdf_media.py there); pdf/index.json lists them. A picture once published here is never dropped: if the
+new set misses one that is live, the run stops and the site stays as it is. A PDF that is gone from the main repository
+(renamed, for example) is carried over from the live site: its address may stand in a Telegram post.
 
   python3 publish.py <checkout of sesoroush/ditoman, git history of one commit, blobs on demand> out
 """
@@ -45,6 +47,38 @@ def live():
         raise
 
 
+def other_pdfs(conf):
+    """PDFs that a media site before this one got: they stay there."""
+    out = set()
+    for i, s in enumerate(conf["sites"]):
+        if i != CONF["site"]:
+            try:
+                with urllib.request.urlopen(s["base"] + "pdf/index.json?" + str(int(datetime.datetime.now().timestamp())), timeout=60) as r:
+                    out |= set(json.load(r))
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    raise
+    return out
+
+
+def new_pdfs(git, tree, live_files):
+    """{pdf/<slug>.pdf: blob} of the PDFs this site publishes. None before the day it begins."""
+    try:
+        old = set(json.loads(git("show", "HEAD:data/pdf-current.json"))["pdfs"])
+        conf = json.loads(git("show", "HEAD:data/media-site.json"))
+    except subprocess.CalledProcessError:
+        return {}
+    files = {rel: b for rel, b in tree.items() if rel.startswith("pdf/") and rel.count("/") == 1 and rel.endswith(".pdf") and rel[4:-4] not in old}
+    fresh = [r for r in files if r not in live_files]
+    if fresh:
+        here = conf["sites"][CONF["site"]].get("open")
+        elsewhere = other_pdfs(conf) if here else set()
+        for r in fresh:
+            if not here or r[4:-4] in elsewhere:
+                del files[r]
+    return files
+
+
 def main(src, out):
     git = lambda *a, **k: subprocess.run(["git", "-C", src, "-c", "core.quotepath=off", *a], check=True, text=True, stdout=subprocess.PIPE, **k).stdout
     try:
@@ -52,15 +86,20 @@ def main(src, out):
     except subprocess.CalledProcessError:
         state = {}
     mine = {rel for rel, e in state.items() if e[0] == CONF["site"]}
-    blobs, ids = {}, set()
+    blobs, ids, tree = {}, set(), {}
     for row in git("ls-tree", "-r", "-z", "HEAD").split("\0"):
         if row:
             meta, rel = row.split("\t", 1)
+            tree[rel] = meta.split()[2]
             if rel in mine:
                 blobs[rel] = meta.split()[2][:16]
                 ids.add(meta.split()[2])
-    old = live()
-    lost = sorted(set(old.get("files", {})) - set(blobs))
+    old, gone = live(), set(CONF.get("withdrawn", []))   # "pdf/<slug>.pdf" taken offline on purpose (the manager's decision only)
+    for rel, b in new_pdfs(git, tree, old.get("files", {})).items():
+        blobs[rel] = b[:16]
+        ids.add(b)
+    carried = {r: b for r, b in old.get("files", {}).items() if r.startswith("pdf/") and r not in blobs and r not in gone}
+    lost = sorted(set(old.get("files", {})) - set(blobs) - set(carried) - gone)
     if lost:
         sys.exit(f"::error::{len(lost)} pictures that are live here are missing from the new set, first {lost[:5]}. Nothing was published.")
     if not blobs and old:   # the very first run publishes the empty site, which proves that Pages works
@@ -68,8 +107,8 @@ def main(src, out):
         return output("publish", "no")
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     history = old.get("history", {})
-    if blobs == old.get("files") and today in history:
-        say(f"Nothing new: {len(blobs)} pictures, {old['bytes'] / 1e6:.0f} MB.")
+    if {**blobs, **carried} == old.get("files") and today in history:
+        say(f"Nothing new: {len(blobs)} files, {old['bytes'] / 1e6:.0f} MB.")
         return output("publish", "no")
     if blobs:
         # all pictures in one request; the checkout below would ask for them one by one (about 5 a second), and still does if this fails
@@ -85,13 +124,25 @@ def main(src, out):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(pathlib.Path(src) / rel, dest)
         total += dest.stat().st_size
+    for rel in carried:
+        with urllib.request.urlopen(CONF["base"] + rel, timeout=120) as r:
+            data = r.read()
+        if data[:5] != b"%PDF-":
+            sys.exit(f"::error::{rel} is live here but could not be carried over. Nothing was published.")
+        (out / "pdf").mkdir(exist_ok=True)
+        (out / rel).write_bytes(data)
+        total += len(data)
+    blobs.update(carried)
+    pdfs = sorted(r[4:-4] for r in blobs if r.startswith("pdf/"))
+    (out / "pdf").mkdir(exist_ok=True)
+    (out / "pdf" / "index.json").write_text(json.dumps(pdfs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     history = dict(sorted({**history, today: total}.items())[-60:])
     (out / "manifest.json").write_text(json.dumps({"source": git("rev-parse", "HEAD").strip(), "bytes": total, "history": history, "files": dict(sorted(blobs.items()))},
                                                   separators=(",", ":")), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     shutil.copyfile(HERE / "index.html", out / "index.html")
     before = [b for d, b in history.items() if d < today]
-    say(f"Media site {CONF['site'] + 1}: {total / 1e6:.0f} MB in {len(blobs)} pictures" + (f", {(total - before[-1]) / 1e6:+.1f} MB since the last day" if before else "") + ".")
+    say(f"Media site {CONF['site'] + 1}: {total / 1e6:.0f} MB in {len(blobs) - len(pdfs)} pictures and {len(pdfs)} PDFs" + (f", {(total - before[-1]) / 1e6:+.1f} MB since the last day" if before else "") + ".")
     if total > CONF["stop_mb"] * 1e6:
         sys.exit(f"::error::{total / 1e6:.0f} MB is over {CONF['stop_mb']} MB (GitHub Pages limit 1 GB). Nothing was published; open the next media site (coordination/MEDIA_SITE.md in sesoroush/ditoman).")
     if total > CONF["warn_mb"] * 1e6:

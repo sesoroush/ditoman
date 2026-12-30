@@ -93,6 +93,11 @@ def post_text(path):
         lines = lines[1:]
     text = "\n".join(lines).strip("\n")
     text = text.replace("https://ditoman.com/prices.html", "https://ditoman.com/prices")
+    try:   # a new PDF at the address it was sent with (scripts/pdf_media.py)
+        import pdf_media
+        text = pdf_media.links(text)
+    except Exception as e:  # noqa
+        print("PDF links left as they are:", repr(e)[:200], file=sys.stderr)
     try:   # the same link labels as when it was sent, with the post's own date
         import tg_utm
         text = tg_utm.apply(text, f"{tg_utm.series(path, text)}-{tg_utm.original_date(path)}")

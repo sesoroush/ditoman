@@ -121,9 +121,36 @@
 
   // PDF: shown only if the slug is listed in pdf/index.json (written by scripts/make_pdf.py).
   // One small list instead of probing pdf/<slug>.pdf, so pages without a PDF make no 404 request.
+  // A new PDF is served from the media site (scripts/pdf_media.py): its own list, published together with the files,
+  // says which it holds. Without an answer the button keeps the address on ditoman.com.
+  // Browsers ignore the "download" name of a file on another site and would open it over the page. So the file is fetched
+  // and saved under its Persian name. On an iPhone or iPad, and inside an app (Telegram, Instagram ...), where saving
+  // this way is not reliable, the PDF opens at its own address, in a new tab where there are tabs.
+  var ua = navigator.userAgent, app = /; wv\)|Telegram|Instagram|FBA[NV]|Line\/|Twitter/i.test(ua) || !!window.TelegramWebviewProxy;
+  var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  function save(ev, a, nm) {
+    if (a.host === location.host || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;   // on this site the browser does it itself
+    if (app || ios || !window.URL || !URL.createObjectURL) { if (!app) a.target = "_blank"; a.rel = "noopener"; return; }
+    ev.preventDefault();
+    if (a.getAttribute("aria-busy")) return;
+    a.setAttribute("aria-busy", "true"); a.style.opacity = ".6";
+    var done = function () { a.removeAttribute("aria-busy"); a.style.opacity = ""; };
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { if (b.size < 1000) throw 0; return b; }); };
+    get(a.href).catch(function () { return get("pdf/" + m[1] + ".pdf"); }).then(function (b) {   // the copy on this site, while there is one
+      var t = document.createElement("a"), o = URL.createObjectURL(b);
+      t.href = o; t.download = nm; document.body.appendChild(t); t.click(); t.remove();
+      setTimeout(function () { URL.revokeObjectURL(o); }, 60000); done();
+    }).catch(function () { done(); location.href = a.href; });
+  }
   var m = location.pathname.match(/\/([^\/]+)\.html$/);
   if (m && !/\.(en|ar|zh|tr|ru|pt|es|fr|de)$/.test(m[1]) && lang === "fa") {
     var pdf = "pdf/" + m[1] + ".pdf";
+    var bases = window.ditomanMedia || [], ask = bases.map(function (b) {
+      return fetch(b + "pdf/index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+        return Array.isArray(l) && l.indexOf(m[1]) >= 0 ? b + pdf : "";
+      }).catch(function () { return ""; });
+    });
+    var far = Promise.all(ask).then(function (x) { return x.filter(Boolean)[0] || ""; });
     fetch("pdf/index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       if (!Array.isArray(list) || list.indexOf(m[1]) < 0) return;
       var nm = "دیتومان - " + title.replace(/\s*[|\-–]\s*دیتومان.*$/, "").replace(/[^\p{L}\p{N}\s._-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 90) + ".pdf";
@@ -136,6 +163,9 @@
       if (row) { var b2 = a.cloneNode(true); b2.className = "shr-b"; b2.removeAttribute("title"); row.insertBefore(b2, row.firstChild); }
       var sheet = fab.querySelector(".shr-sheet"), b3 = a.cloneNode(true); b3.className = ""; b3.removeAttribute("title");
       sheet.insertBefore(b3, sheet.children[1]);
+      var all = [a, b2, b3].filter(Boolean);
+      far.then(function (x) { if (x) all.forEach(function (e) { e.href = x; }); });
+      all.forEach(function (e) { e.addEventListener("click", function (ev) { save(ev, e, nm); }); });
     }).catch(function () {});
   }
 })();

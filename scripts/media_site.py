@@ -221,10 +221,12 @@ def help_script():
     if not p.exists():
         return
     base = next(s["base"] for s in config()["sites"] if s.get("open"))
+    every = [s["base"] for s in sorted(config()["sites"], key=lambda s: not s.get("open"))]
     tops = "|".join(re.escape(f.strip("/")).replace("/", r"\/") for f in config()["folders"])
     code = "/* media-site:start (written by scripts/media_site.py, do not edit by hand) */\n" + (
         "(function () {\n"
         f"  var B = {json.dumps(base)}, F = /^\\/({tops})\\/[^?#]+\\.({'|'.join(x[1:] for x in PICTURE)})$/i;\n"
+        f"  window.ditomanMedia = {json.dumps(every)};   // share.js and 404.html look for new PDFs there\n"
         "  function fix(t) {\n"
         "    if (!t || t.tagName !== \"IMG\" || t.dataset.mf) return false;\n"
         "    var u = document.createElement(\"a\"), p = t.parentNode;\n"
@@ -485,7 +487,7 @@ def report():
             continue
         h = sorted(m.get("history", {}).items())
         grow = f", {(m['bytes'] - h[-2][1]) / 1e6:+.1f} MB since {h[-2][0]}" if len(h) > 1 else ""
-        lines.append(f"- Media site {i + 1} ({s['repo']}): {m['bytes'] / 1e6:.0f} MB in {len(m['files'])} pictures{grow}.")
+        lines.append(f"- Media site {i + 1} ({s['repo']}): {m['bytes'] / 1e6:.0f} MB in {len(m['files'])} files, {sum(r.startswith('pdf/') for r in m['files'])} of them PDFs{grow}.")
         if m["bytes"] > s["warn_mb"] * 1e6:
             msg = f"Media site {i + 1} is {m['bytes'] / 1e6:.0f} MB, over {s['warn_mb']} MB: open the next one (coordination/MEDIA_SITE.md)."
             print(f"::warning::{msg}")
