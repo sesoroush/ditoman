@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-25 · Refinery complexity report (Claude, project chat)
+
+- New FA/EN page, PDF and images: refinery-complexity-more-value-per-barrel (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-24 · Europe inflation 2027 report (Claude, project chat)
 
 - New FA/EN page, PDF and images: europe-inflation-2027-household-guide (news desk item).
