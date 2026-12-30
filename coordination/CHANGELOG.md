@@ -8,7 +8,7 @@
 
 ## 2026-12-30 · CL-2026-12-30-04 · اصلاح چهار تیتر، و دو شرکت زعفران به عربی و ترکی (Claude, project chat)
 - تأیید صریح مدیر، ۳۰ دسامبر («همه کارهایی که قبلش سوال کردی رو انجام بده»)؛ استثنای FREEZE، نوع content.
-- تیترها: iran-potato-harvester-mashhad (فارسی: «از طراحی رایانه‌ای تا مزرعه»)؛ انگلیسی reshadat-q4-living-platform-sadra («living-quarters platform»)، iran-canned-food-ready-meals-export («ready-meal shelf and its export potential»)، persepolis-women-academy-football-revenue («women's and academy teams»). همان عبارت در classic، sadra و فایل‌های منبع هم درست شد. نشانی صفحه‌ها عوض نشده؛ پست‌های تلگرام دست نخورده‌اند.
+- تیترها: iran-potato-harvester-mashhad (فارسی: «از طراحی رایانه‌ای تا مزرعه»)؛ انگلیسی reshadat-q4-living-platform-sadra («living-quarters platform»)، iran-canned-food-ready-meals-export («ready-meal shelf and its export potential»)، persepolis-women-academy-football-revenue («women's and academy teams»). همان عبارت در classic، sadra و فایل‌های منبع هم درست شد. نشانی صفحه‌ها عوض نشده؛ پست‌های تلگرام دست نخورده‌اند. متن انگلیسی این سه صفحه در نسخه‌ی دوزبانه‌ی پنهان صفحه‌ی فارسی (`scripts/fa_only.py`) هم درست شد تا Search upkeep تیتر قبلی را برنگرداند.
 - عربی و ترکی: `esfedan-saffron`، `saharkhiz-saffron`. ترجمه با هوش مصنوعی. بازگشت: revert همین کامیت.
 
 ## 2026-12-30 · CL-2026-12-30-03 · گزارش میز خبر: نفوذ به محیط آزمایشی گوگل و درس امنیتی (Claude, project chat)
