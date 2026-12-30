@@ -2,6 +2,9 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-09 · Cobalt report FA/EN (Claude, project chat)
+- Added cobalt-kashan-blue-to-batteries-cuba-reserves (pages, PDF, social images, index entries).
+
 ## 2026-12-30 · CL-2026-12-30-08 · سبک کردن «تازه‌ها» و عکس‌های مرور مطبوعات و رسانه‌های جهان (Claude, project chat)
 - دستور مدیر، ۳۰ دسامبر؛ استثنای FREEZE، روی شاخه‌ی جدا، ادغام فقط با تأیید مدیر. طراحی تغییر نکرده است.
 - «تازه‌ها»: `scripts/build_feed.py` کنار `telegram/feed.json` فهرست کوتاه `telegram/feed-new.json` (پنج روز آخر) را هم می‌سازد و هر دو workflow تلگرام آن را با هم ثبت می‌کنند. صفحه اول فهرست کوتاه را می‌گیرد (۸۲۶ ← ۱۴۲ کیلوبایت فشرده) و فهرست کامل را فقط با «پست‌های قدیمی‌تر» یا پیوند یک پست قدیمی.
