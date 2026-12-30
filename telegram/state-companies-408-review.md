@@ -17,8 +17,11 @@ image: social/state-companies-408-review/tg.jpg
 فهرست وقتی ارزش دارد که یک سال بعد بشود پرسید: چند مورد اجرا شد و خدمت به مردم بهتر شد؟
 
 [🔎 هر مسیر یعنی چه و پیشرفت را چطور بسنجیم؟](https://ditoman.com/state-companies-408-review.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/state-companies-408-review.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 📷 عکس تزیینی تهران: Ninara · CC BY-SA 3.0
 یادگیری • ارتباط • تکامل

@@ -26,8 +26,11 @@ image: social/bis-basel-bank-of-central-banks-history/tg.jpg
 درباره این برج داستان زیاد است. سند را از روایت جدا کنید؛ واقعیتش به اندازه کافی شگفت‌انگیز است.
 
 [🔎 داستان کامل: طلا، برج و قواعد بازل](https://ditoman.com/bis-basel-bank-of-central-banks-history.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/bis-basel-bank-of-central-banks-history.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 📷 عکس آرشیوی بانک انگلستان (ساختمان BIS نیست): Noodles Bacon · CC0
 یادگیری • ارتباط • تکامل

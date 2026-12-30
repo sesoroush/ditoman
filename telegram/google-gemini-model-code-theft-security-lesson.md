@@ -19,8 +19,11 @@ image: social/google-gemini-model-code-theft-security-lesson/tg.jpg
 زنجیره امنیت از همان گوشه‌ای می‌شکند که کم‌اهمیت حسابش کرده‌ایم. و امنیت سایبری، برای جوانی که دنبال مهارت است، راهی جدی و پرتقاضاست.
 
 [🔎 ماجرای کامل و پنج کار برای امنیت حساب‌ها](https://ditoman.com/google-gemini-model-code-theft-security-lesson.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/google-gemini-model-code-theft-security-lesson.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 
 📷 عکس آرشیوی مقر گوگل: The Pancake of Heaven! · CC BY-SA 4.0 · برش مربع و نشان D

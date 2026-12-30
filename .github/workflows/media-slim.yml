@@ -37,6 +37,9 @@ jobs:
           python3 scripts/media_slim.py --pdf --pictures --lossless --nightly
       - name: Light copies of new book jackets (not published until a page shows them)
         run: python3 scripts/books/jacket_web.py
+      - name: Rules of the media site, and the picture addresses the posts pages make themselves
+        run: |
+          python3 scripts/test_media_site.py || echo "::warning::scripts/test_media_site.py failed: a page may ask for a picture this script does not know of"
       - name: Pictures for the media site (scripts/media_site.py; only what already answers there moves)
         run: |
           python3 scripts/pages_trim.py

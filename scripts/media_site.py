@@ -43,6 +43,7 @@ SITE = "https://ditoman.com/"
 PICTURE = (".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif")
 SETTLE_DAYS = 2
 SMALL = re.compile(r"^(social/[^/]+/)(post|1-cover|ig1)\.webp$")   # posts.html shows card.webp for these, without naming it
+WIDE = re.compile(r"(/16x9)-800\.webp$")                               # and the 400 px size for these
 NEVER = ("img/social/",   # join-bar.js puts these addresses together itself
          "brand/", "telegram/", "scripts/", "preview/", "coordination/", "assets/books/", "assets/brand-src/")
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
@@ -99,15 +100,21 @@ def _rx():
     return re.compile(re.escape(SITE) + path), re.compile(r"(?<![\w./:%&=-])" + path)
 
 
+def small(rel):
+    """The picture posts.html asks for when a list names rel: the same steps as small() in that page. A new step there
+    has to be written here too; scripts/test_media_site.py runs the page's own function and compares."""
+    return WIDE.sub(r"\1-400.webp", SMALL.sub(r"\1card.webp", rel))
+
+
 @functools.lru_cache(None)
 def list_map(name):
     """{path in a fetched list: media address} for the moved pictures it names. The list itself stays as it is; a small
-    script in the pages that fetch it (_head) changes the paths on arrival. posts.html shows card.webp for post.webp."""
+    script in the pages that fetch it (_head) changes the paths on arrival. posts.html shows smaller copies (small)."""
     p, out = ROOT / name, {}
     for rel in sorted(set(re.findall(r'"([^"\\\s]+/[^"\\\s]+)"', p.read_text(encoding="utf-8")))) if p.exists() else ():
-        small = SMALL.sub(r"\1card.webp", rel) if name.startswith("telegram/feed") else rel
-        if good(rel) and good(small):
-            out[rel] = good(small)
+        if good(rel) and (not name.startswith("telegram/feed") or good(small(rel))):
+            # the page makes the 400 px address itself, from the address of the 800 px one
+            out[rel] = good(SMALL.sub(r"\1card.webp", rel)) if name.startswith("telegram/feed") else good(rel)
     return out
 
 
@@ -298,7 +305,7 @@ def names():
     tops = {r.split("/", 1)[0] for r in state()}
     found = set(re.findall(r"(?<![\w.:-])((?:%s)/[^\s\"'()<>,?#\\&]+)" % ("|".join(map(re.escape, tops)) or "(?!)"),
                            re.sub(r"https?://(?:www\.)?ditoman\.com/", " ", text)))
-    return found | {SMALL.sub(r"\1card.webp", x) for x in found}
+    return found | {small(x) for x in found}
 
 
 def left_out(named=None):
@@ -362,7 +369,7 @@ def shown():
     copies for Telegram and Instagram, share pictures no page uses) are not given to the media site: half of a report."""
     import pages_trim
     found = set(re.findall(r"(?:social|editorial)/[^\s\"'()<>,?#\\&]+", pages_trim.corpus(media=True)))
-    return found | {SMALL.sub(r"\1card.webp", x) for x in found}
+    return found | {small(x) for x in found}
 
 
 def plan():

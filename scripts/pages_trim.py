@@ -83,6 +83,8 @@ def corpus(skip=(), media=False):
                 pass
         if rel == "data/editorial.json":   # the share picture ("og") is a record too; a page that uses it names it itself
             body = re.sub(r'"og":\s*"[^"]*"', "", body)
+        if media:   # the list media_site.py itself writes into a page is no use of a picture
+            body = re.sub(r"<script data-media>.*?</script>", " ", body, flags=re.S)
         for b in media_site.bases():   # asked for at the media site, not here
             body = body.replace(b, "") if media else re.sub(re.escape(b) + r"[^\s\"'()<>,?#\\]+", " ", body)
         parts.append(body)
@@ -136,7 +138,7 @@ def jackets():
 def plan():
     whole = corpus()
     text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), whole))   # every picture path any file names
-    text |= {media_site.SMALL.sub(r"\1card.webp", x) for x in text}   # and the small copy posts.html shows for it
+    text |= {media_site.small(x) for x in text}   # and the small copy posts.html shows for it
     keep = recent_telegram()
     fresh = recent_commits()
     if fresh is None:

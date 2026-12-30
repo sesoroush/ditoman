@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rules of the media site (scripts/media_site.py), in a throw-away repository with a small local media server.
    python3 scripts/test_media_site.py"""
-import datetime, functools, http.server, json, os, pathlib, subprocess, sys, tempfile, threading, time
+import datetime, functools, http.server, json, os, pathlib, re, subprocess, sys, tempfile, threading, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import media_site as m  # noqa: E402
@@ -157,4 +157,37 @@ assert "social/new/tg.jpg" not in m.state(), "a picture no page shows takes no r
 (root / "z2.html").write_text(f'<img src="{BASE2}social/new/tg.jpg">'); m.plan(); assert "social/new/tg.jpg" in m.state(), "a page already asks for it there"
 assert m.state()["social/new/card.webp"][0] == 1 and m.state()[PICS[0]][0] == 0
 m.switch(); assert m.open_site() == 1
+
+# a list names the 800 px picture, the posts page asks for the 400 px one: both are needed (manager, 30 Dec 2026)
+(root / "editorial/_desk-x").mkdir(parents=True); c["folders"].append("editorial"); conf()
+(root / "_config.yml").write_text('include:\n  - "editorial/_desk-x"\n' + (root / "_config.yml").read_text())
+for w in (400, 800, 1600): (root / f"editorial/_desk-x/16x9-{w}.webp").write_bytes(b"%d" % w)
+(root / "telegram/feed.json").write_text('[{"thumb":"editorial/_desk-x/16x9-800.webp","image":"social/new/post.webp"}]'); sh("add", "-A")
+WANT = {f"editorial/_desk-x/16x9-{w}.webp" for w in (400, 800)}
+assert WANT <= m.shown() and "editorial/_desk-x/16x9-1600.webp" not in m.shown() and "social/new/card.webp" in m.shown()
+m.plan(); assert WANT <= m.names() and WANT <= set(m.state()) and "editorial/_desk-x/16x9-1600.webp" not in m.state()
+st = m.state()
+for r in WANT: st[r][1:] = [m.blob(root / r), day(0)]
+st["editorial/_desk-x/16x9-400.webp"][1:] = ["", ""]; m.save(st); m.good.cache_clear(); m.list_map.cache_clear()
+assert m.list_map("telegram/feed.json") == {}, "not sent to the media site while the size the page asks for is not there"
+
+# the real pages: small() of the posts pages, run as it is over every picture the feeds name, gives what small() here says;
+# and no other page script changes a picture's name. A new one makes this test fail: teach media_site.small() the same step
+REAL = pathlib.Path(__file__).resolve().parent.parent
+CHANGES = re.compile(r"\.replace\([^\n]{0,160}?(?:webp|jpe?g|png|avif)|\+\s*[\"'`][^\"'`\n]{0,60}\.(?:webp|jpe?g|png|avif)|`[^`\n]*\$\{[^`\n]*\.(?:webp|jpe?g|png|avif)")
+makers = set()
+for p in [*REAL.glob("*.html"), *REAL.glob("*.js"), *REAL.glob("guide/**/*.html")]:
+    t = p.read_text(encoding="utf-8", errors="ignore")
+    if p.suffix == ".html":
+        t = "\n".join(re.findall(r"<script(?![^>]*json)[^>]*>(.*?)</script>", t, re.S))
+    if CHANGES.search(t): makers.add(p.name)
+assert makers == {"posts.html", "posts.en.html", "join-bar.js"}, f"these scripts make picture addresses: {sorted(makers)}"
+thumbs = sorted({x["thumb"] for f in ("feed.json", "feed-new.json") for x in json.loads((REAL / "telegram" / f).read_text(encoding="utf-8")) if x.get("thumb")}
+                | {"social/x/post.webp", "social/x/1-cover.webp", "social/x/ig1.webp", "editorial/x/16x9-800.webp", "editorial/_desk-x/16x9-800.webp"})
+for page_name in ("posts.html", "posts.en.html"):
+    code = re.search(r"function small\(u\) \{.*?\n", (REAL / page_name).read_text(encoding="utf-8")).group(0)
+    out = json.loads(subprocess.run(["node", "-e", code + ";console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(small)))"],
+                                    input=json.dumps(thumbs), capture_output=True, text=True, check=True).stdout)
+    assert [re.sub(r"^https://[^/]+/ditoman-media(-\d+)?/", "", x) for x in out] == [m.small(x) for x in thumbs], page_name
+print(f"posts pages: {len(thumbs)} pictures of the feeds, each asked for as media_site.small() says")
 print("media site: all rules hold")

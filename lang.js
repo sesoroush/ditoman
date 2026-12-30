@@ -457,6 +457,8 @@
       '.lang-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:120;display:grid;grid-template-columns:repeat(3,auto);gap:10px;padding:12px;' +
       'background:#192b2e;border:1px solid rgba(87,217,199,.35);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
       '.lang-menu[hidden]{display:none}' +
+      // with the "all sections" menu open, the flags open over it (its panel is z-index 120 !important in the same header)
+      'header .lang-wrap.is-open{z-index:130}' +
       '.lang-opt{display:block;padding:3px;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;line-height:0}' +
       '.lang-opt svg{width:44px;height:29px;border-radius:5px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}' +
       '.lang-opt[aria-current="true"]{border-color:#57d9c7}' +
@@ -531,11 +533,12 @@
     }
     apply(to);
   }
-  function closeMenu() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  function closeMenu() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); wrap.classList.remove("is-open"); }
   btn.addEventListener("click", function (ev) {
     ev.stopPropagation();
     menu.hidden = !menu.hidden;
     btn.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    wrap.classList.toggle("is-open", !menu.hidden);
   });
   menu.addEventListener("click", function (ev) {
     var o = ev.target.closest(".lang-opt");
