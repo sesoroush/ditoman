@@ -606,10 +606,11 @@
     function small(u) { return String(u).replace(/^(social\/[^\/]+\/)(post|1-cover|ig1)\.webp$/, "$1card.webp").replace(/(\/16x9)-800\.webp$/, "$1-400.webp"); }
     var imageCatalog = document.getElementById("post-editorial-images");
     var coveredReports = new Set(imageCatalog ? JSON.parse(imageCatalog.textContent) : []);
-    fetch("telegram/feed.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw Error(r.status);
-      return r.json();
-    }).then(function (items) {
+    // The newest days come first (telegram/feed-new.json); the whole list, eight times heavier, only for a reader who goes further back.
+    function json(r) { if (!r.ok) throw Error(r.status); return r.json(); }
+    function wholeList() { return fetch("telegram/feed.json", { cache: "no-cache" }).then(json); }
+    var whole = false;
+    fetch("telegram/feed-new.json", { cache: "no-cache" }).then(json).catch(function () { whole = true; return wholeList(); }).then(function (items) {
       var el = document.getElementById("feed");
       if (!items.length) { el.innerHTML = '<p class="empty"><span lang="fa">هنوز پستی نیست.</span><span lang="en">No posts yet.</span></p>'; return; }
       function paragraphs(it) {
@@ -667,7 +668,10 @@
 
       // One card per story: posts of the same page within two days (parts of one report, or the same post sent again)
       // are shown once, at the place of the newest, with a line that says where the other posts come from.
-      var cards = [], open = {};
+      var cards;
+      function stack(items) {
+      var open = {};
+      cards = [];
       items.forEach(function (it) {
         var pg = page(it), key = pg && !DAILY.test(it.id) ? pg : "";
         var c = key && open[key];
@@ -678,6 +682,16 @@
       });
       // the English page shows the posts that have an English headline (a post's signature line is not one)
       if (english) cards = cards.filter(function (c) { return enLines(c)[0]; });
+      // in the short list, a story of the last two days may have older parts that are not in it: its card waits for the whole list
+      var end = new Date(items[items.length - 1].date);
+      if (!whole) cards = cards.filter(function (c) { return new Date(c.posts[0].date) - end > 2 * 864e5; });
+      }
+      stack(items);
+      var coming;
+      function getWhole() {   // the cards already on the page are the same in both lists, so the rest simply goes on after them
+        if (whole) return Promise.resolve();
+        return coming = coming || wholeList().then(function (all) { whole = true; stack(all); }).catch(function (e) { coming = null; throw e; });
+      }
       function date(it) {
         var p = it.date.split("-").map(Number), j = g2j(p[0], p[1], p[2]);
         return '<p class="pc-date"><span lang="en">' + p[2] + " " + EN_M[p[1] - 1] + " " + p[0] + '</span><span class="fa-date" dir="rtl" lang="fa">' + fd(j[2]) + " " + FA_M[j[1] - 1] + " " + fd(j[0]) + "</span></p>";
@@ -714,28 +728,33 @@
       function appendCards(count) {
         more.insertAdjacentHTML("beforebegin", cards.slice(offset, offset + count).map(renderCard).join(""));
         offset += count;
-        if (offset >= cards.length) more.remove();
+        if (whole && offset >= cards.length) more.remove();
       }
       function showLinkedPost() {
         var targetId = location.hash.slice(1);
         if (!targetId) return;
         var index = cards.findIndex(function (c) { return c.posts.some(function (p) { return p.id === targetId; }); });
-        if (index < 0) return;
+        if (index < 0) { if (!whole && !document.getElementById(targetId)) getWhole().then(showLinkedPost, function () {}); return; }
         if (index >= offset) appendCards(index + 1 - offset);
         var card = document.getElementById(targetId).closest(".pc"), b = card.querySelector(".pc-t button");
         if (b && b.getAttribute("aria-expanded") === "false") b.click();
         card.scrollIntoView();
       }
-      appendCards(batchSize);
-      showLinkedPost();
+      if (cards.length < batchSize && !whole) getWhole().then(function () { appendCards(batchSize); showLinkedPost(); }, function () { appendCards(batchSize); });
+      else { appendCards(batchSize); showLinkedPost(); }
       window.addEventListener("hashchange", showLinkedPost);
       more.addEventListener("click", function () {
+        if (!whole && offset + batchSize > cards.length) { getWhole().then(older, function () {}); return; }
+        older();
+      });
+      function older() {
+        if (offset >= cards.length) return;
         var firstNew = cards[offset].posts[0];
         appendCards(batchSize);
         var post = document.getElementById(firstNew.id);
         post.tabIndex = -1;
         post.focus();
-      });
+      }
       el.addEventListener("click", function (e) {   // a card without a page opens the full post in place
         var b = e.target.closest(".pc-t button"); if (!b) return;
         var f = b.closest(".pc").querySelector(".pc-full"), on = b.getAttribute("aria-expanded") === "true";

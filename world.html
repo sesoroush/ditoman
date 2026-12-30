@@ -201,6 +201,7 @@
     var EN_M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     var fd = function (s) { return String(s).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); };
     function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function light(small, big) { return small ? ' srcset="' + small + " 720w, " + big + ' 2132w" sizes="(max-width: 600px) 54vw, 1200px"' : ""; }   // a phone gets the light copy (scripts/light_pictures.py, daily)
     function item(it) {
       var src = it.src ? '<span class="src" lang="fa">منبع: ' + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.src) + '</a>' : esc(it.src)) + '</span>' : "";
       var srcEn = it.url ? '<span class="src" lang="en">Source: <a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + '</a></span>' : "";
@@ -218,8 +219,8 @@
         var enDate = p[2] + " " + EN_M[p[1] - 1] + " " + p[0];
         var faDate = esc(d.weekday_fa) + " " + fd(j[2]) + " " + FA_M[j[1] - 1] + " " + fd(j[0]);
         return '<article class="day" id="d' + d.date + '">' +
-          '<a class="shot" lang="fa" href="' + d.post + '" target="_blank" rel="noopener"><img loading="lazy" src="' + d.post + '" alt="World daily press summary, ' + enDate + '" /></a>' +
-          (d.post_en ? '<a class="shot" lang="en" href="' + d.post_en + '" target="_blank" rel="noopener"><img loading="lazy" src="' + d.post_en + '" alt="World daily press summary, ' + enDate + '" /></a>' : "") +
+          '<a class="shot" lang="fa" href="' + d.post + '" target="_blank" rel="noopener"><img loading="lazy"' + light(d.post_light, d.post) + ' src="' + d.post + '" alt="World daily press summary, ' + enDate + '" /></a>' +
+          (d.post_en ? '<a class="shot" lang="en" href="' + d.post_en + '" target="_blank" rel="noopener"><img loading="lazy"' + light(d.post_en_light, d.post_en) + ' src="' + d.post_en + '" alt="World daily press summary, ' + enDate + '" /></a>' : "") +
           '<div class="day-body"><div class="day-meta"><span lang="en">' + enDate + '</span><span class="fa-date" dir="rtl" lang="fa">' + faDate + '</span></div>' +
           '<h2 dir="rtl" lang="fa">خلاصه رسانه‌های جهان · ' + faDate + '</h2><h2 lang="en">World daily press summary · ' + enDate + '</h2>' +
           (d.lead_fa ? '<p class="lead" lang="fa">' + esc(d.lead_fa) + '</p>' : "") + (d.lead_en ? '<p class="lead" lang="en">' + esc(d.lead_en) + '</p>' : "") +

@@ -19,7 +19,7 @@ from jalali import g2j  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(ROOT / "scripts"))
-import media_slim  # noqa: E402
+import light_pictures, media_slim  # noqa: E402
 FONTS = ROOT / "scripts" / "report" / "fonts"
 LOGO = ROOT / "tmn-logo-512.png"
 BG = ROOT / "press" / "bg.png"
@@ -236,6 +236,7 @@ def main(path):
                 "lead_fa": data.get("lead_fa", ""), "lead_en": data.get("lead_en", ""),
                 "front_fa": data.get("front_fa", ""), "front_en": data.get("front_en", ""), "sections": data["sections"]})
     idx.sort(key=lambda x: x["date"], reverse=True)
+    light_pictures.daily(idx)   # the 720 px copies that phones get
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", out, f"and {od}/index.json", f"({len(idx)} days)")
 
