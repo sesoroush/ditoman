@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-20 · Stock perpetuals court ruling report (Claude, project chat)
+
+- New FA/EN page, PDF and images: stock-perpetual-futures-court-ruling-explained (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-19 · نوار سیاه بالای سایت وسط صفحه (Claude, command chat)
 - دستور مدیر، ۳۰ دسامبر («نوار رو درست کن»). استثنای FREEZE، رفع خطا. در دسکتاپ، نوار لوگو و دکمه‌ها در صفحه‌هایی که `site.css` ندارند (گزارش، کتاب، درس) ۱۳۰ پیکسل از وسط کنار بود.
 - `scripts/nav_v2.py` و همان خط در `theme.css`: عرض و وسط‌چینی `.hd2-bar` در خود سرصفحه نوشته شد، برابر با صفحه‌ی اول. صفحه‌ی اول و موبایل تغییر نکرد.
