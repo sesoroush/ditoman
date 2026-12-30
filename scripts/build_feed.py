@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TG = ROOT / "telegram"
 THUMBS = TG / "thumbs"
 THUMB_W = 640
+NEW_DAYS = 5   # of the short list, telegram/feed-new.json
 LIGHT = 350_000  # an original this small can be shown as it is when Pillow is not installed
 
 try:
@@ -183,7 +184,12 @@ def main():
         it.pop("_t", None); it.pop("_after", None)
     add_thumbs(items)
     (TG / "feed.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(items)} posts")
+    # posts.html opens with the newest days alone and fetches the whole list when a reader goes further back. Both files
+    # are always written, and committed, together
+    first = datetime.date.fromisoformat(items[0]["date"]) - datetime.timedelta(days=NEW_DAYS) if items else None
+    new = [{k: v for k, v in x.items() if k != "image"} for x in items if datetime.date.fromisoformat(x["date"]) >= first]
+    (TG / "feed-new.json").write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(items)} posts, {len(new)} of them in the short list")
 
 if __name__ == "__main__":
     main()

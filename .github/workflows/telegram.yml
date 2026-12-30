@@ -322,7 +322,7 @@ jobs:
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/build_feed.py
-            git add telegram/feed.json telegram/thumbs
+            git add telegram/feed.json telegram/feed-new.json telegram/thumbs
             if git diff --cached --quiet; then echo "no change"; exit 0; fi
             git commit -q -m "Update posts feed"
             if git push origin HEAD:main; then exit 0; fi

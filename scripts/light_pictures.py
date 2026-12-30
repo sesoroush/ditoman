@@ -234,5 +234,21 @@ def make():
         return sum(pool.map(write, [(j[0], out, *j[1:]) for out, j in sorted(jobs.items())], chunksize=4))
 
 
+def daily(days):
+    """The picture of a day in the press and world digests (text on a 2132 px page, 540 KB): a 720 px copy, 100 KB, named in
+    the list that the page reads. press/build.py calls this; a day without a copy shows the full picture. -> copies written"""
+    made = 0
+    for d in days:
+        for key in ("post", "post_en"):
+            big = ROOT / (d.get(key) or "-")
+            small = big.with_name(f"{big.stem}-w{LIGHT}.webp")
+            if big.is_file():
+                made += write((big, small, LIGHT, 76, 90))
+            d.pop(key + "_light", None)
+            if ON and small.is_file():
+                d[key + "_light"] = small.relative_to(ROOT).as_posix()
+    return made
+
+
 if __name__ == "__main__":
     print(f"{make()} light copies written")

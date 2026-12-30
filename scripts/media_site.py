@@ -48,7 +48,7 @@ NEVER = ("img/social/",   # join-bar.js puts these addresses together itself
 JSON_PAGES = ("search-index.json",)          # lists the pages' scripts read, written by builders: relative paths
 FEEDS = ("feed.xml", "feed.en.xml", "news-sitemap.xml")   # full addresses
 LISTS = ("press/index.json", "world/index.json", "calendar/index.json", "market/reports/index.json",
-         "market/staples.json", "market/latest.json", "telegram/feed.json")   # lists page scripts fetch; never rewritten
+         "market/staples.json", "market/latest.json", "telegram/feed.json", "telegram/feed-new.json")   # lists page scripts fetch; never rewritten
 LD = re.compile(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
 
@@ -105,7 +105,7 @@ def list_map(name):
     script in the pages that fetch it (_head) changes the paths on arrival. posts.html shows card.webp for post.webp."""
     p, out = ROOT / name, {}
     for rel in sorted(set(re.findall(r'"([^"\\\s]+/[^"\\\s]+)"', p.read_text(encoding="utf-8")))) if p.exists() else ():
-        small = SMALL.sub(r"\1card.webp", rel) if name == "telegram/feed.json" else rel
+        small = SMALL.sub(r"\1card.webp", rel) if name.startswith("telegram/feed") else rel
         if good(rel) and good(small):
             out[rel] = good(small)
     return out
