@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-13 · Collectibles emotional yield report (Claude, project chat)
+
+- New FA/EN page, PDF and images: collectibles-emotional-yield-art-wine-diamonds (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-12 · FedNow and private payments report (Claude, project chat)
 
 - New FA/EN page, PDF and images: fednow-cross-border-private-payments-2027 (news desk item).
