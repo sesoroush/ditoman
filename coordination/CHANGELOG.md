@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-16 · Skydive voice computer control report (Claude, project chat)
+
+- New FA/EN page, PDF and images: skydive-voice-computer-control-mouse-history (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-15 · New Year Eve report (Claude, project chat)
 
 - New FA/EN page, PDF and images: new-year-eve-markets-customs-leap-second (news desk item).
