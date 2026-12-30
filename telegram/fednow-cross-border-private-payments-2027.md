@@ -19,8 +19,11 @@ image: social/fednow-cross-border-private-payments-2027/tg.jpg
 سرعت بدون داده درست و حریم تجاری، نیمه‌کاره است.
 
 [🔎 مسیر پول، راز محرمانگی و پرسش‌های کوتاه](https://ditoman.com/fednow-cross-border-private-payments-2027.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/fednow-cross-border-private-payments-2027.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 
 📷 تصویر آرشیوی ساختمان فدرال رزرو: Federal Reserve، مالکیت عمومی

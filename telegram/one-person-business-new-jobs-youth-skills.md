@@ -23,8 +23,11 @@ image: social/one-person-business-new-jobs-youth-skills/tg.jpg
 هدف اول میلیونر شدن نیست؛ داشتن یک مشتری راضی است. مشتری دوم از همان‌جا می‌آید.
 
 [🔎 نقشه کامل و پنج مهارت برای شروع](https://ditoman.com/one-person-business-new-jobs-youth-skills.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/one-person-business-new-jobs-youth-skills.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 📷 عکس تزیینی: Simon Hattinga Verschure · CC0
 یادگیری • ارتباط • تکامل

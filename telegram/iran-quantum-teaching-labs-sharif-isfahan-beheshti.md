@@ -20,8 +20,11 @@ image: social/iran-quantum-teaching-labs-sharif-isfahan-beheshti/tg.jpg
 دستگاه را می‌شود خرید؛ آدم کارآزموده را باید تربیت کرد. این آزمایشگاه‌ها رایانه کوانتومی نیستند، اما جای تربیت همان آدم‌هایند.
 
 [🔎 داستان کامل: از اینشتین تا میز آزمایش](https://ditoman.com/iran-quantum-teaching-labs-sharif-isfahan-beheshti.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/iran-quantum-teaching-labs-sharif-isfahan-beheshti.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 📷 عکس مرتبط از آزمایشگاهی دیگر: Giorgio Brida · CC BY 2.0
 یادگیری • ارتباط • تکامل

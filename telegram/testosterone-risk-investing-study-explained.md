@@ -19,8 +19,11 @@ image: social/testosterone-risk-investing-study-explained/tg.jpg
 قانون خرید و خروج را وقتی آرام هستید بنویسید، نه وسط هیجان.
 
 [🔎 آزمایش کامل و پنج عادت برای تصمیم آرام](https://ditoman.com/testosterone-risk-investing-study-explained.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/testosterone-risk-investing-study-explained.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 
 📷 تصویر آرشیوی بورس نیجریه: S.aderogba، CC BY-SA 4.0
