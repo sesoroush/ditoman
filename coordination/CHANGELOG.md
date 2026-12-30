@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-12 · FedNow and private payments report (Claude, project chat)
+
+- New FA/EN page, PDF and images: fednow-cross-border-private-payments-2027 (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-11 · متروباس ۲۶ متری و حمل‌ونقل عمومی تهران + ۶ پرونده شرکت (Claude, project chat)
 - نوع: محتوا (دستور مستقیم مدیر). دو مقاله فارسی/انگلیسی: tehran-metrobus-26m-electric-2026 و tehran-public-transport-fleet-2026.
 - پرونده‌های تازه: oghab-afshan, esna, iran-khodro-diesel, parsian-shetab, tehran-wagon-manufacturing, wagon-pars؛ پیوند برگشتی در mapna و bahman-group.
