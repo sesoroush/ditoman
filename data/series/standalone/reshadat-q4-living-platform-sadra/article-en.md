@@ -1,4 +1,4 @@
-# A 2,300-tonne home in the Persian Gulf: Reshadat's living platform, built in Bushehr
+# A 2,300-tonne home in the Persian Gulf: Reshadat's living-quarters platform, built in Bushehr
 
 Picture a six-storey building made on land, carried across the sea and set on legs offshore so that 43 people can live in it. That happened today, 28 December 2026, at the Reshadat oil field.
 

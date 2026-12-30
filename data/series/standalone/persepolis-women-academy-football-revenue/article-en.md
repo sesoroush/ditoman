@@ -1,4 +1,4 @@
-# Persepolis's women and academy teams
+# Persepolis's women's and academy teams
 
 A girl on the training pitch and a teenager in the academy can both become assets for their club. Persepolis says it wants their matches to earn money too. Europe shows the road is open, but not easy.
 
