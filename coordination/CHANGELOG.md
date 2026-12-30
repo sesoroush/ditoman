@@ -2,6 +2,7 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+<<<<<<< Updated upstream
 ## 2026-12-30 · CL-2026-12-30-10 · Testosterone study report FA/EN (Claude, project chat)
 - Added testosterone-risk-investing-study-explained (pages, PDF, social images, index entries).
 
@@ -14,6 +15,14 @@
 - مطبوعات و جهان: گوشی نسخه‌ی ۷۲۰ پیکسلی عکس روز را می‌گیرد (حدود ۵۴۰ ← ۱۰۰ کیلوبایت)؛ لمس عکس و دانلود همان فایل کامل است. `scripts/press/build.py` از این پس خودش می‌سازد؛ فایل‌های `*-w720.webp` هم باید با عکس‌های روز ثبت شوند. اگر نباشند، عکس کامل نشان داده می‌شود.
 - آزمون: ۶۵۴ کارت فارسی و ۴۷۲ کارت انگلیسی و پیوند پست‌های قدیمی، پیش و پس یکسان؛ چهار صفحه‌ی مرور در ۳۹۰ و ۱۴۴۰ بدون جابه‌جایی.
 - بازگشت: revert همین commit.
+=======
+## 2026-12-30 · CL-2026-12-30-08 · متروباس ۲۶ متری و حمل‌ونقل عمومی تهران + ۶ پرونده شرکت (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر). دو مقاله فارسی/انگلیسی: tehran-metrobus-26m-electric-2026 و tehran-public-transport-fleet-2026.
+- پرونده‌های تازه: oghab-afshan, esna, iran-khodro-diesel, parsian-shetab, tehran-wagon-manufacturing, wagon-pars؛ پیوند برگشتی در mapna و bahman-group.
+- build_companies.py اجرا نشد؛ فقط صفحه‌های همین کار ساخته شد. اسکریپت و قالب تغییر نکرد.
+- عکس‌ها: ویکی‌انبار (Kabelleger / David Gubler, CC BY-SA 4.0؛ Masih mahmudi, CC BY-SA 4.0؛ KK70088, CC BY-SA 2.0). عکس متروباس تازه با مجوز بازنشر نداریم.
+- باز: قیمت قرارداد و کد مدل منتشر نشده؛ چند منبع فقط از خلاصه جست‌وجو خوانده شده؛ افزودن مقاله‌ها به automotive.html به تغییر build_front.py نیاز دارد (منتظر تأیید).
+>>>>>>> Stashed changes
 
 ## 2026-12-30 · CL-2026-12-30-07 · گزارش میز خبر: خودروی پرنده و چتر نجات (Claude, project chat)
 
