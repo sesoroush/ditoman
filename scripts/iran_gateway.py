@@ -220,7 +220,7 @@ def target(p):
 def img(p, small=True):
     n = f'{p["n"]:02d}'
     attrs = (f'src="iran/pillars/{n}-s.webp" srcset="iran/pillars/{n}-s.webp 640w, iran/pillars/{n}.webp 1200w" '
-             f'sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px" width="640" height="480" loading="lazy"')
+             f'sizes="(max-width: 600px) 92vw, (max-width: 900px) 50vw, 400px" width="640" height="480" loading="lazy"')
     s = p["photo"]["subject"]
     return f'<img class="i-fa" lang="fa" {attrs} alt="{e(s["fa"])}" /><img class="i-en" lang="en" {attrs} alt="{e(s["en"])}" />'
 

@@ -34,6 +34,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import light_pictures  # noqa: E402  (phones get a light copy of a heavy picture: the same last step, taken out by local() too)
 from picture_size import image_size  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -167,9 +168,10 @@ def served(text, name="page.html"):
     if not config()["on"] or not state():
         return text
     src = local(text, name)
-    new = _swap(src)
     if name.endswith(".html"):
-        new = _room(_head(new))
+        new = _room(_head(_swap(light_pictures.put(src, name))))
+    else:
+        new = _swap(src)
     if new == src:
         return src
     if local(new, name) != src:
@@ -181,7 +183,7 @@ def served(text, name="page.html"):
 def local(text, name="page.html"):
     """Repository paths again: full ditoman.com addresses in meta tags, JSON-LD and feeds, relative ones elsewhere."""
     text = re.sub(r'<link rel="preconnect" href="[^"]*" data-media />|<script data-media>.*?</script>', "", text, flags=re.S)
-    text = RESERVED.sub("", text)
+    text = light_pictures.take(RESERVED.sub("", text))
     found = [b for b in bases() if b in text]
     for b in found:
         if name.endswith(".xml"):
@@ -213,7 +215,8 @@ HELP = re.compile(r"/\* media-site:start.*?media-site:end \*/\n", re.S)
 
 def help_script():
     """In lang.js, which every page loads: a picture of an opened folder that is no longer at its old address (a page built
-    without apply, an old copy of a page, the search box) is asked for once at the media site. Written from the config."""
+    without apply, an old copy of a page, the search box) is asked for once at the media site. Written from the config.
+    Before that: one of several sizes of a picture (srcset, a light copy) that does not answer gives way to the one in src."""
     p = ROOT / "lang.js"
     if not p.exists():
         return
@@ -226,12 +229,16 @@ def help_script():
         "    if (!t || t.tagName !== \"IMG\" || t.dataset.mf) return false;\n"
         "    var u = document.createElement(\"a\"), p = t.parentNode;\n"
         "    u.href = t.currentSrc || t.src;\n"
+        "    if (t.src && u.href !== t.src) { one(t, p); return true; }\n"
         "    if (u.host !== location.host || !F.test(u.pathname)) return false;\n"
         "    t.dataset.mf = 1;\n"
-        "    if (p && p.tagName === \"PICTURE\") p.querySelectorAll(\"source\").forEach(function (x) { x.remove(); });\n"
-        "    t.removeAttribute(\"srcset\");\n"
+        "    one(t, p);\n"
         "    t.src = B + u.pathname.slice(1);\n"
         "    return true;\n"
+        "  }\n"
+        "  function one(t, p) {\n"
+        "    if (p && p.tagName === \"PICTURE\") p.querySelectorAll(\"source\").forEach(function (x) { x.remove(); });\n"
+        "    t.removeAttribute(\"srcset\");\n"
         "  }\n"
         "  function all() { [].forEach.call(document.images, function (t) { if (t.complete && !t.naturalWidth && (t.currentSrc || t.src)) fix(t); }); }\n"
         "  document.addEventListener(\"error\", function (e) { if (fix(e.target)) e.stopImmediatePropagation(); }, true);\n"
