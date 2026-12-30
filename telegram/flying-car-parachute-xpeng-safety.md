@@ -16,8 +16,11 @@ image: social/flying-car-parachute-xpeng-safety/tg.jpg
 پیشرفت فقط بالا رفتن نیست؛ سالم برگشتن هم هست. سؤال «اگر خراب شد چه؟» را در کار خودمان هم زود بپرسیم.
 
 [🔎 چتر پرتابی چطور کار می‌کند و کجا ناتوان است](https://ditoman.com/flying-car-parachute-xpeng-safety.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/flying-car-parachute-xpeng-safety.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 
 📷 خودروی حامل هواگرد، گوانگ‌جو ۲۰۲۵: Tim Wu · CC BY-SA 4.0 · برش مربع و نشان D

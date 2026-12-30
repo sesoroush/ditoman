@@ -942,7 +942,7 @@ header.hd2 .hd2-tl.hd2-bourse .hd2-i { color: #57D9C7; }
 header.hd2 .hd2-tl.hd2-bourse { color: #FFD000 !important; }
 header.hd2 .hd2-tl.active::after { content: ""; position: absolute; bottom: 0; inset-inline: 18%; height: 3px; background: #FFD000; }
 header.hd2 .hd2-tl:hover, header.hd2 .hd2-tl:focus-visible { color: #FFD000 !important; }
-header.hd2 .hd2-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 62px !important; gap: 8px; }
+header.hd2 .hd2-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 62px !important; gap: 8px; width: min(1180px, 100% - 32px); margin-inline: auto; }
 header.hd2 .hd2-bar .brand { justify-self: center; }
 header.hd2 .hd2-bar .nav-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
 header.hd2 .hd2-acc { justify-self: start; display: flex; align-items: center; }

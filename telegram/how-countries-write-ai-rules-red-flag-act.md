@@ -24,8 +24,11 @@ image: social/how-countries-write-ai-rules-red-flag-act/tg.jpg
 کسی که این قاعده‌ها را زودتر یاد بگیرد، محصولش آسان‌تر از مرزها می‌گذرد.
 
 [🔎 پنج مسیر و درس پرچم سرخ](https://ditoman.com/how-countries-write-ai-rules-red-flag-act.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/how-countries-write-ai-rules-red-flag-act.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 📷 عکس مرتبط، مرکز داده NERSC: Derrick Coetzee · CC0
 یادگیری • ارتباط • تکامل

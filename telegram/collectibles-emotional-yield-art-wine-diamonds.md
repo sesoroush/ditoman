@@ -21,8 +21,11 @@ image: social/collectibles-emotional-yield-art-wine-diamonds/tg.jpg
 دو عدد جدا بنویسید: چقدر برای لذتش می‌دهم و چقدر به‌عنوان سرمایه می‌ارزد.
 
 [🔎 راز سود احساسی و پنج پرسش پیش از خرید](https://ditoman.com/collectibles-emotional-yield-art-wine-diamonds.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [📄 نسخه PDF، فارسی و انگلیسی](https://ditoman.com/pdf/collectibles-emotional-yield-art-wine-diamonds.pdf?utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [🎓 یاد بگیر، توکن بگیر: درس کوتاه، پاداش TMN](https://ditoman.com/learn-earn.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
+
 [💰 دلار، طلا و بیت‌کوین، همین لحظه](https://ditoman.com/prices.html?lang=fa&utm_source=telegram&utm_medium=channel&utm_campaign=report-2026-12-30)
 
 📷 تصویر تزیینی: Petragems، CC BY-SA 4.0
