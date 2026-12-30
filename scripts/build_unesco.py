@@ -116,7 +116,9 @@ document.querySelectorAll('.un-site').forEach(function (s) {
   var main = s.querySelector('.un-main img'), credit = s.querySelector('.un-credit');
   s.querySelectorAll('.un-thumbs button').forEach(function (b) {
     b.addEventListener('click', function () {
-      main.src = b.getAttribute('data-src');
+      var small = b.querySelector('img'), frame = main.parentNode;   // on a phone the button already has the light copy (light_pictures.py)
+      if (frame.tagName === 'PICTURE') { frame.querySelectorAll('source').forEach(function (x) { x.remove(); }); }
+      main.src = (matchMedia('(max-width: 600px)').matches && small.currentSrc) || b.getAttribute('data-src');
       credit.innerHTML = b.getAttribute('data-credit');
       s.querySelectorAll('.un-thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
     });

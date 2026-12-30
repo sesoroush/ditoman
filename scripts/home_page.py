@@ -33,6 +33,8 @@ AREAS = (   # number in data/iran/navigator.json, short name, photo, and the cre
     (5, "حمل‌ونقل", "Transport", "area-transport", ("تخلیه و بارگیری در بندر شهید کلانتری چابهار", "Loading at Shahid Kalantari port, Chabahar"), "Dadkan1996", "https://commons.wikimedia.org/wiki/File:تخلیه_و_بارگیری_بندر_شهید_کلانتری.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
     (12, "فرهنگ و گردشگری", "Culture", "area-culture", ("میدان نقش جهان اصفهان از سردر قیصریه", "Naqsh-e Jahan Square, Isfahan, from the Qeysarieh gate"), "Amir Pashaei", "https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square_from_the_gheisariye_Vault.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
 )
+# The entry and area photos: width of the file, width of its light copy (scripts/light_pictures.py), and how wide the photo is drawn
+SMALL = {"entry-": (800, 480, "(max-width: 480px) 227px, (max-width: 999px) 48vw, 295px"), "area-": (600, 320, "(max-width: 699px) 144px, 190px")}
 CAL = "M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"
 UP = "M3 17l6-6 4 4 8-8M15 7h6v6"
 
@@ -82,8 +84,12 @@ def body(F, items, feed, lead_pool):
 
     def alt(image, subject, lazy=False):   # what the photo shows, in the reader's own language (English pages: scripts read data-en-label)
         late = ' loading="lazy"' if lazy else ""
-        return (f'<img class="i-fa" lang="fa" src="img/home/{image}.webp" decoding="async"{late} alt="{esc(subject[0])}">'
-                f'<img class="i-en" lang="en" src="img/home/{image}.webp" decoding="async"{late} alt="{esc(subject[1])}">')
+        big, small, sizes = next((b, w, z) for k, (b, w, z) in SMALL.items() if image.startswith(k))
+        src = f'src="img/home/{image}.webp"'
+        if (F.ROOT / "img" / "home" / f"{image}-{small}.webp").is_file():
+            src += f' srcset="img/home/{image}-{small}.webp {small}w, img/home/{image}.webp {big}w" sizes="{sizes}"'
+        return (f'<img class="i-fa" lang="fa" {src} decoding="async"{late} alt="{esc(subject[0])}">'
+                f'<img class="i-en" lang="en" {src} decoding="async"{late} alt="{esc(subject[1])}">')
 
     # 1. the four entries
     tiles = "".join(f'<a id="{key}" class="home-tile" href="{href}">{alt(image, subject)}'
