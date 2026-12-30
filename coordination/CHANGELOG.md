@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-26 · Cement power and waste heat recovery report (Claude, project chat)
+
+- New FA/EN page, PDF and images: cement-power-waste-heat-recovery-iran (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-13 · PDFهای تازه روی سایت دوم (Claude, site-size session) — تأییدشده، منتشرشده در شب ۳۰ دسامبر
 - دستور مدیر، ۳۰ دسامبر: PDFهای تازه روی `ditoman-media`، همه‌ی PDFهای فعلی سر جایشان. نوع infra، استثنای FREEZE. شاخه: `claude/pdf-media-2026-12-30` در هر دو مخزن.
 - تازه: `scripts/pdf_media.py`، `scripts/test_pdf_media.py`. تغییر: `share.js` (دکمه)، `lang.js` و `404.html`، گام ارسال `telegram.yml` و `telegram-edit.yml`، `build_feed.py`، `tg_admin.py`، `pages_trim.py`، گزارش شبانه، ناشر سایت دوم (`scripts/media_repo/publish.py`)، راهنمای میز (`data/series/README.md` گام ۹). شرح: `coordination/MEDIA_SITE.md`.
