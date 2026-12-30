@@ -2,6 +2,13 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-17 · محاسبه‌گر داخل مقاله استقلال مسکن تهران (Claude, project chat)
+- نوع: ابزار تعاملی، دستور مستقیم مدیر. آدرس مقاله، متن، عکس‌ها و منابع تغییر نکرد؛ فقط دکمهٔ «با حقوق خودت حساب کن» و بخش #calculator در فارسی و انگلیسی اضافه شد.
+- فایل‌ها: tehran-calculator.js و tehran-calculator.css (۹۹ ردیف نمونه داخل js)، data/series/standalone/independent-living-tehran-30m-salary/add_calculator.py.
+- مهم: اگر صفحه با build_article.py دوباره ساخته شد، بعدش add_calculator.py اجرا شود وگرنه محاسبه‌گر می‌افتد.
+- حریم خصوصی: مبالغ کاربر ذخیره یا ارسال نمی‌شود؛ GA4 و GoatCounter فقط نام رویداد (calc_*) را می‌گیرند.
+- تلگرام و تبلیغ: چیزی منتشر نشد.
+
 ## 2026-12-30 · CL-2026-12-30-16 · Skydive voice computer control report (Claude, project chat)
 
 - New FA/EN page, PDF and images: skydive-voice-computer-control-mouse-history (news desk item).
