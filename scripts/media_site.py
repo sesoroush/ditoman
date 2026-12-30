@@ -79,14 +79,14 @@ def blob(path):
 
 @functools.lru_cache(None)
 def off():
-    """Pictures taken off the media site because nothing shows them (data/media-off.json, written by "unused"). The files
+    """Pictures taken off the media site because nothing shows them (scripts/media-off.json, written by "unused"). The files
     stay in this repository; a picture that leaves the list is copied to the media site again by its next run."""
-    p = ROOT / "data/media-off.json"
+    p = ROOT / "scripts/media-off.json"
     return frozenset(json.loads(p.read_text(encoding="utf-8"))["files"]) if p.exists() else frozenset()
 
 
 def save_off(files, day=None):
-    (ROOT / "data/media-off.json").write_text(json.dumps({"date": day or datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "files": sorted(files)}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    (ROOT / "scripts/media-off.json").write_text(json.dumps({"date": day or datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "files": sorted(files)}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     off.cache_clear(), good.cache_clear(), list_map.cache_clear()
 
 

@@ -86,7 +86,7 @@ def main(src, out):
     except subprocess.CalledProcessError:
         state = {}
     try:   # pictures nothing shows (scripts/media_site.py unused); the files stay in the main repository
-        off = set(json.loads(git("show", "HEAD:data/media-off.json", stderr=subprocess.DEVNULL))["files"])
+        off = set(json.loads(git("show", "HEAD:scripts/media-off.json", stderr=subprocess.DEVNULL))["files"])
     except subprocess.CalledProcessError:
         off = set()
     mine = {rel for rel, e in state.items() if e[0] == CONF["site"] and rel not in off}
