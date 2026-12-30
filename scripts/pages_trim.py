@@ -146,7 +146,7 @@ def plan():
     used, unused = set(), {}
     named = media_site.names() if media_site.config()["on"] else set()
     gone = media_site.left_out(named)
-    moved = {r for r, e in media_site.state().items() if e[2]} if media_site.config()["on"] else set()
+    moved = {r for r, e in media_site.state().items() if e[2] or r in media_site.off()} if media_site.config()["on"] else set()
     for rel in moved:
         top = rel.split("/", 1)[0]
         if top in SCOPE:

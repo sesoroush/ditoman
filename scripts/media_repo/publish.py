@@ -85,7 +85,11 @@ def main(src, out):
         state = json.loads(git("show", "HEAD:scripts/media-state.json"))
     except subprocess.CalledProcessError:
         state = {}
-    mine = {rel for rel, e in state.items() if e[0] == CONF["site"]}
+    try:   # pictures nothing shows (scripts/media_site.py unused); the files stay in the main repository
+        off = set(json.loads(git("show", "HEAD:data/media-off.json", stderr=subprocess.DEVNULL))["files"])
+    except subprocess.CalledProcessError:
+        off = set()
+    mine = {rel for rel, e in state.items() if e[0] == CONF["site"] and rel not in off}
     blobs, ids, tree = {}, set(), {}
     for row in git("ls-tree", "-r", "-z", "HEAD").split("\0"):
         if row:
@@ -94,7 +98,7 @@ def main(src, out):
             if rel in mine:
                 blobs[rel] = meta.split()[2][:16]
                 ids.add(meta.split()[2])
-    old, gone = live(), set(CONF.get("withdrawn", []))   # "pdf/<slug>.pdf" taken offline on purpose (the manager's decision only)
+    old, gone = live(), set(CONF.get("withdrawn", [])) | off   # "pdf/<slug>.pdf" taken offline on purpose (the manager's decision only)
     for rel, b in new_pdfs(git, tree, old.get("files", {})).items():
         blobs[rel] = b[:16]
         ids.add(b)

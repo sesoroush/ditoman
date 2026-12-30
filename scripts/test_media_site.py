@@ -171,6 +171,23 @@ for r in WANT: st[r][1:] = [m.blob(root / r), day(0)]
 st["editorial/_desk-x/16x9-400.webp"][1:] = ["", ""]; m.save(st); m.good.cache_clear(); m.list_map.cache_clear()
 assert m.list_map("telegram/feed.json") == {}, "not sent to the media site while the size the page asks for is not there"
 
+# pictures nothing shows leave the media site, never one the posts pages ask for; and each of them can come back
+st = m.state()
+(root / "social/new/en.webp").write_bytes(b"en"); (root / "editorial/_desk-x/16x9-1600.webp").write_bytes(b"1600")
+for r in ("social/new/en.webp", "editorial/_desk-x/16x9-1600.webp", *WANT): st[r] = [0, m.blob(root / r), day(0)]
+m.save(st); m.good.cache_clear(); m.list_map.cache_clear()
+(root / "telegram/feed-new.json").write_text("[]"); (root / "z2.html").unlink(); sh("add", "-A"); sh("commit", "-qm", "3", when="2026-01-03T00:00:00Z")
+k = json.loads((web / "manifest.json").read_text()); k["files"].update({r: "x" for r in st}); (web / "manifest.json").write_text(json.dumps(k))
+m.unused(True); OFF = {"social/new/en.webp", "editorial/_desk-x/16x9-1600.webp"}
+assert OFF <= m.off() and not (m.off() & (WANT | m.thumbs() | {PICS[0], PICS[2]})), sorted(m.off())
+assert all(m.good(r) is None for r in OFF) and OFF <= m.left_out(), "not back on ditoman.com either"
+real_thumbs, m.thumbs = m.thumbs, lambda: {"social/new/en.webp"}
+try: m.unused(True); raise AssertionError("a picture of the posts pages in the list has to stop it")
+except SystemExit as e: assert "posts pages" in str(e)
+m.thumbs = real_thumbs
+(root / "z3.html").write_text('<img src="social/new/en.webp">'); m.plan(); assert "social/new/en.webp" not in m.off() and "editorial/_desk-x/16x9-1600.webp" in m.off()
+m.save_off([]); assert not m.off() and m.good("editorial/_desk-x/16x9-1600.webp"), "all back"
+
 # the real pages: small() of the posts pages, run as it is over every picture the feeds name, gives what small() here says;
 # and no other page script changes a picture's name. A new one makes this test fail: teach media_site.small() the same step
 REAL = pathlib.Path(__file__).resolve().parent.parent

@@ -138,7 +138,7 @@ jobs:
           fi
           git config user.name "ditoman-bot"
           git config user.email "ditoman-bot@users.noreply.github.com"
-          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' 'social/*/*card-480.webp' 'photos/*-400.webp' '*-w[0-9][0-9][0-9].webp' 'img/home/*-[0-9][0-9][0-9].webp' pdf/index.json _config.yml scripts/media-state.json data/media-site.json lang.js data/seo/links-state.json
+          git add -A -- '*.html' theme.css sitemap.xml news-sitemap.xml feed.xml feed.en.xml search-index.json 'search-local/*.json' data/publish-log.json data/editorial-image-audit.json 'social/*/thumb.webp' 'social/*/card.webp' 'social/*/*site-16x9-*.webp' 'social/*/*card-480.webp' 'photos/*-400.webp' '*-w[0-9][0-9][0-9].webp' 'img/home/*-[0-9][0-9][0-9].webp' pdf/index.json _config.yml scripts/media-state.json data/media-site.json $(ls data/media-off.json 2>/dev/null) lang.js data/seo/links-state.json
           git commit -m "Update search metadata" || echo "no change"
           # Several sessions push pages one after another. If main moved under this run and touched the same page,
           # stop, warn and start a fresh run from the newer tree.

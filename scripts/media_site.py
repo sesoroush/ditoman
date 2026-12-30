@@ -78,10 +78,23 @@ def blob(path):
 
 
 @functools.lru_cache(None)
+def off():
+    """Pictures taken off the media site because nothing shows them (data/media-off.json, written by "unused"). The files
+    stay in this repository; a picture that leaves the list is copied to the media site again by its next run."""
+    p = ROOT / "data/media-off.json"
+    return frozenset(json.loads(p.read_text(encoding="utf-8"))["files"]) if p.exists() else frozenset()
+
+
+def save_off(files, day=None):
+    (ROOT / "data/media-off.json").write_text(json.dumps({"date": day or datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "files": sorted(files)}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    off.cache_clear(), good.cache_clear(), list_map.cache_clear()
+
+
+@functools.lru_cache(None)
 def good(rel):
     """The media address of a moved picture, or None: not moved, or its file here is newer than the copy there."""
     e = state().get(rel)
-    if not e or not e[2] or not config()["on"]:
+    if not e or not e[2] or not config()["on"] or rel in off():
         return None
     p = ROOT / rel
     if p.exists() and blob(p) != e[1]:
@@ -317,6 +330,10 @@ def left_out(named=None):
     today = datetime.datetime.now(datetime.timezone.utc).date()
     out, st, dirty = set(), state(), False
     for rel, e in st.items():
+        if rel in off():
+            if rel not in named:
+                out.add(rel)
+            continue
         if not e[2]:
             continue
         if rel in named or not good(rel):
@@ -372,8 +389,56 @@ def shown():
     return found | {small(x) for x in found}
 
 
+def used():
+    """Every picture any published file asks for, by whatever part of its path, here or at a media site, with the copies
+    the posts pages make themselves (small)."""
+    import pages_trim
+    text = re.sub(r'https?://[^/\s"]+/(ditoman-media[^/]*/)?', " ", pages_trim.corpus(media=True))
+    found = {x[2:] if x.startswith("./") else x.lstrip("/") for x in re.split(r'[\s"\'()<>,?#\\&=]+', text) if len(x) < 300 and x.lower().endswith(PICTURE)}
+    found |= {small(x) for x in found}
+    return found, lambda rel: any(rel[k:] in found for k in [0, *(i + 1 for i, c in enumerate(rel) if c == "/")])
+
+
+def thumbs():
+    """What posts.html and posts.en.html ask for: the thumbs of both lists after small()."""
+    return {small(x["thumb"]) for f in ("telegram/feed.json", "telegram/feed-new.json") for x in json.loads((ROOT / f).read_text(encoding="utf-8")) if x.get("thumb")}
+
+
+def unused(write=False):
+    """A fresh list of the pictures on the media sites that nothing shows. Kept: whatever a page, script, feed or list of
+    today asks for, or a page of the last days asked for at the media site, a Telegram post of the last 2 days, and files of the last 2 days."""
+    import pages_trim
+    _, asked = used()
+    keep = pages_trim.recent_telegram() | set(git("log", f"--since={SETTLE_DAYS}.days", "--name-only", "--pretty=format:").splitlines())
+    for back in (1, 2, 3, 4):   # addresses that may be in a shared link or a search engine since the pictures moved
+        c = git("rev-list", "-1", f"--before={back}.days", "HEAD").strip()
+        if c:
+            hits = subprocess.run(["git", "grep", "-ohE", r"ditoman-media(-[0-9]+)?/[^\"' ,)<>?&]+", c, "--", "*.html", "*.xml", "*.json", ":!scripts", ":!coordination"], cwd=ROOT, capture_output=True, text=True).stdout
+            hits = re.sub(r"(?m)^ditoman-media[^/]*/", "", hits).splitlines()
+            lists = {r for r in hits if r.startswith("social/") and r.endswith(("/tg.jpg", "/tg.png"))}   # only in the lists _head writes
+            keep |= set(hits) - lists
+    held = [(manifest(i) or {}).get("files", {}) for i in range(len(config()["sites"]))]
+    files = [r for r, e in state().items() if r not in off() and r in held[e[0]] and r not in keep and not asked(r)]
+    both = thumbs() & (set(files) | off())
+    size = sum((ROOT / r).stat().st_size for r in files)
+    print(f"media site: {len(files)} pictures nothing shows, {size / 1e6:.1f} MB; asked for by the posts pages: {len(thumbs())}, in both: {len(both)}")
+    if both:
+        sys.exit(f"::error::the posts pages ask for {sorted(both)[:5]}: no list written")
+    if any(not (ROOT / r).is_file() for r in files):
+        sys.exit("::error::a picture is not in this repository, so it could not come back: no list written")
+    if write:
+        save_off(off() | set(files))
+    return files
+
+
 def plan():
     switch()
+    if off():   # shown again somewhere: back to the media site
+        asked = used()[1]
+        back = {r for r in off() if asked(r)}
+        if back:
+            save_off(off() - back)
+            print(f"media site: {len(back)} pictures are shown again and come back: {sorted(back)[:5]}")
     from media_slim import published_filter
     asked = shown()
     test, st, n = published_filter((ROOT / "_config.yml").read_text(encoding="utf-8")), dict(state()), 0
@@ -460,7 +525,7 @@ def move(limit_mb=None):
     on_site = published_filter((ROOT / "_config.yml").read_text(encoding="utf-8"))
     for rel, e in sorted(st.items(), key=lambda x: x[0]):
         p = ROOT / rel
-        if rel in fresh or not p.exists() or (not e[2] and not on_site(rel)):
+        if rel in fresh or rel in off() or not p.exists() or (not e[2] and not on_site(rel)):
             continue
         now = blob(p)
         if e[2] and e[1] == now or held[e[0]].get(rel) != now:
@@ -558,6 +623,8 @@ def main():
         sys.exit(1 if check() else 0)
     elif cmd == "live":
         sys.exit(1 if live(int(pages[0]) if pages else None, "--heal" in sys.argv) else 0)
+    elif cmd == "unused":   # --write: take them off the media site; --undo: all of them back
+        save_off([]) if "--undo" in sys.argv else unused("--write" in sys.argv)
     elif cmd == "report":
         print("\n".join(report()))
     else:
