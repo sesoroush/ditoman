@@ -136,6 +136,14 @@ def gate(files, allow_repeat=False):
     if problems:
         print("Nothing was sent. Fix the post or the page, or run the workflow by hand to send a repeat on purpose.")
         return 1
+    try:   # only a reminder, never a reason to stop: a post sent before its PDF is on the media site carries the ditoman.com address for good
+        import pdf_media
+        new = {x for f in files for x in re.findall(r"ditoman\.com/pdf/([\w-]+)\.pdf", pathlib.Path(f).read_text(encoding="utf-8"))}
+        for x in sorted(new):
+            if pdf_media.on() and pdf_media.is_new(x) and pdf_media.find(x) is None:
+                print(f"NOTE: the new PDF {x} is not on the media site yet. Run this before you push the post: python3 scripts/pdf_media.py publish {x}")
+    except Exception as exc:
+        print(f"note: media site not asked ({type(exc).__name__})")
     print(f"{len(files)} post(s) checked: every linked page and image is on the site, no repeated report.")
     return 0
 

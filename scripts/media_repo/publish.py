@@ -154,6 +154,8 @@ def main(src, out):
                                                   separators=(",", ":")), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     shutil.copyfile(HERE / "index.html", out / "index.html")
+    if (HERE / "check").is_dir():   # small files of this repository itself, to try the address of a new site
+        shutil.copytree(HERE / "check", out / "check", dirs_exist_ok=True)
     before = [b for d, b in history.items() if d < today]
     say(f"Media site {CONF['site'] + 1}: {total / 1e6:.0f} MB in {len(blobs) - len(pdfs)} pictures and {len(pdfs)} PDFs" + (f", {(total - before[-1]) / 1e6:+.1f} MB since the last day" if before else "") + ".")
     if total > CONF["stop_mb"] * 1e6:

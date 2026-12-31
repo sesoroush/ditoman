@@ -112,7 +112,7 @@ def list_map(name):
     script in the pages that fetch it (_head) changes the paths on arrival. posts.html shows smaller copies (small)."""
     p, out = ROOT / name, {}
     for rel in sorted(set(re.findall(r'"([^"\\\s]+/[^"\\\s]+)"', p.read_text(encoding="utf-8")))) if p.exists() else ():
-        if good(rel) and (not name.startswith("telegram/feed") or good(small(rel))):
+        if good(rel) and (not name.startswith("telegram/feed") or good(small(rel)) and state()[small(rel)][0] == state()[rel][0]):
             # the page makes the 400 px address itself, from the address of the 800 px one
             out[rel] = good(SMALL.sub(r"\1card.webp", rel)) if name.startswith("telegram/feed") else good(rel)
     return out
@@ -381,7 +381,9 @@ def plan():
     for rel in git("ls-files", "-z").split("\0"):
         if rel and folders and rel.startswith(folders) and rel.lower().endswith(PICTURE) and not rel.startswith(NEVER) \
                 and rel not in st and (rel in asked or not rel.startswith(("social/", "editorial/"))) and test(rel) and re.fullmatch(r"[\w./@+~-]+", rel) and (ROOT / rel).is_file():
-            st[rel] = [open_site(), "", ""]
+            # the sizes of one cover stay together: posts.html makes the address of the 400 px one from that of the 800 px one
+            mate = next((st[x] for x in (re.sub(r"/16x9-\d+\.", f"/16x9-{w}.", rel) for w in (800, 400)) if x != rel and x in st), None)
+            st[rel] = [mate[0] if mate else open_site(), "", ""]
             n += 1
     if n:
         save(st)
