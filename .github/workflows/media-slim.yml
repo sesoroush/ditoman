@@ -73,7 +73,7 @@ jobs:
             [ "$h" -ge 22 ] || [ "$h" -lt 6 ] || { say "Outside 22:00-06:00 UTC: no push, the next night does this work."; exit 0; }
             git fetch -q origin main
             news="$(git log origin/main --since='15 minutes ago' --format=%h -- 'telegram/*.md' '*.html' data/editorial.json | head -1)"
-            busy="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[]|select(.name=="pages build and deployment")]|length' || echo 1)"
+            busy="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=in_progress&per_page=50" --jq '[.workflow_runs[]|select(.name=="Publish site (Pages)" or .name=="pages build and deployment")]|length' || echo 1)"
             if [ -z "$news" ] && [ "$busy" = 0 ]; then
               git reset -q --hard origin/main
               if [ "$work" != "$base" ] && ! git cherry-pick "$work" > /dev/null; then
