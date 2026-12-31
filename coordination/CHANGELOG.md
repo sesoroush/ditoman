@@ -2,6 +2,13 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-07 · The site publishes itself, and prices refresh every half hour (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Publishing: the manager switched Settings > Pages > Source to "GitHub Actions" and set `PAGES_FROM_ACTIONS=true` at 20:13 UTC. "Publish site (Pages)" (`pages.yml`) now publishes; GitHub's "pages build and deployment" no longer runs, so do not wait for it: ask for the page on ditoman.com instead. A build that has started is no longer cancelled by the next push. Before the switch 77 of the last 100 builds were cancelled. Test run 53003819474: 11,715 files, every one identical with GitHub's publish. First publish 20:13 to 20:19 UTC.
+- Rollback: Source back to "Deploy from a branch" (main, root) and the variable to false.
+- `.github/workflows/price-clock.yml` (new): starts "Price strip" at about :07 and :37. GitHub's cron ran it 6 to 11 times a day instead of 48. Off: disable the workflow "Price clock".
+- New report PDFs: right after the push of a report run `python3 scripts/pdf_media.py publish <slug>` (data/series/README.md, step 9). On 31 December 11 of 17 new PDFs were posted with the ditoman.com address because this was left out.
+
 ## 2026-12-31 · CL-2026-12-31-06 · Aluminium recycling report and three Golpayegan company records (Claude, project chat)
 
 - New FA/EN page, PDF, three charts in each language and images: aluminium-recycling-electricity-savings-iran (news desk item: a video claim on the electricity in recycled aluminium, checked). Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
