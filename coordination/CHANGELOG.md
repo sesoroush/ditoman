@@ -18,6 +18,41 @@
 - تأیید مدیر، ۳۰ دسامبر: انتشار این بخش در شب ۳۱ دسامبر. برداشتن عکس‌های بی‌استفاده‌ی سایت دوم در یک شب جدا، با فهرست تازه.
 
 ## 2026-12-30 · CL-2026-12-30-13 · PDFهای تازه روی سایت دوم (Claude, site-size session) — روی شاخه، منتظر تأیید مدیر
+## 2026-12-31 · CL-2026-12-31-08 · گزارش مرجع معماران و ساختمان‌های شاخص تهران و نه پرونده شرکت (Claude, project chat)
+
+- نوع: محتوا، به دستور مستقیم مدیر (۳۱ دسامبر: مقاله کامل، پرونده دفترها در بانک شرکت‌ها و بخشی برای آن‌ها در معماری). صفحه تازه فارسی و انگلیسی، PDF، دو نمودار و یک طرح مقایسه سبک‌ها در هر زبان، ۱۲ عکس: `tehran-architects-landmark-buildings-styles`.
+- پرونده‌های تازه، دوطرفه با گزارش: `fluid-motion-architects`، `bonsar-architecture`، `nextoffice`، `arsh-4d-studio`، `fmzd-architects`، `alidoost-and-partners`، `zandigan-architects`، `at-design-architects`، `nexa-building-group`. در `companies.html` بخش تازه `#architecture` (معماری و ساختمان‌سازی، ۹ کارت). `build_companies.py` روی همه اجرا نشد؛ فقط همین نه صفحه با `company_page()` ساخته شد.
+- `scripts/build_front.py`: فقط داده `HOUSING_CATS` (گزارش در صدر «معماری و طراحی» و لینک دفترها). کد و قالبی عوض نشد.
+- لوگو: برای هیچ دفتری نیامده است. فهرست دریافت لوگو و عکس در `assets/fetch.txt` ثبت نشد، چون سامانه ایمنی نشست آن را نپذیرفت؛ تصمیم با مدیر.
+- راستی‌آزمایی: ورودی، فهرست‌های اینستاگرامی یک مشاور املاک بود. شش خطای آن فهرست‌ها در بخش ۷ گزارش آمده، بی‌نام منتشرکننده. نام‌هایی که سند مستقل نداشتند (دلیری، ابراهیم‌زاده، محمودی، موسی‌پناه، غلام‌پور، جوانمرد، حجت، سیدی) فقط به نام آمده‌اند و بیشتر سازنده‌ها پرونده نگرفتند.
+- لینک کیلید و دیدبان ایران (قیمت‌های آذر) به صفحه اصلی آن سایت‌هاست؛ لینک دقیق هر دو باید جایگزین شود. قیمت متوسط کل تهران در سال‌های میانی چون لینک قابل‌ارجاع نداشت نیامد.
+- عکس‌ها از ویکی‌انبار: Safa Daneshvar (CC BY-SA 4.0 و CC0)، mehrad afkham (CC BY-SA 3.0)، ninara (CC BY-SA 2.0)، LE.B.B (CC0)، Kasir (CC BY-SA 4.0)، Jan Honvehlmann (CC BY-SA 4.0)، Daniel Case (CC BY-SA 3.0)، Kidfly182 (CC BY 4.0). از پروژه‌های یازده معمار فقط ارگ تجریش عکس مجاز داشت.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/tehran-architects-landmark-buildings-styles/after_build.py` اجرا شود.
+- تلگرام و اینستاگرام: فرستاده نشده؛ منتظر تأیید مدیر.
+
+## 2026-12-31 · CL-2026-12-31-07 · The site publishes itself, and prices refresh every half hour (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Publishing: the manager switched Settings > Pages > Source to "GitHub Actions" and set `PAGES_FROM_ACTIONS=true` at 20:13 UTC. "Publish site (Pages)" (`pages.yml`) now publishes; GitHub's "pages build and deployment" no longer runs, so do not wait for it: ask for the page on ditoman.com instead. A build that has started is no longer cancelled by the next push. Before the switch 77 of the last 100 builds were cancelled. Test run 53003819474: 11,715 files, every one identical with GitHub's publish. First publish 20:13 to 20:19 UTC.
+- Rollback: Source back to "Deploy from a branch" (main, root) and the variable to false.
+- `.github/workflows/price-clock.yml` (new): starts "Price strip" at about :07 and :37. GitHub's cron ran it 6 to 11 times a day instead of 48. Off: disable the workflow "Price clock".
+- New report PDFs: right after the push of a report run `python3 scripts/pdf_media.py publish <slug>` (data/series/README.md, step 9). On 31 December 11 of 17 new PDFs were posted with the ditoman.com address because this was left out.
+
+## 2026-12-31 · CL-2026-12-31-06 · Aluminium recycling report and three Golpayegan company records (Claude, project chat)
+
+- New FA/EN page, PDF, three charts in each language and images: aluminium-recycling-electricity-savings-iran (news desk item: a video claim on the electricity in recycled aluminium, checked). Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
+- New FA/EN company records, linked both ways with the report: golpayegan-melting-technology negin-aluminium-golpayegan azin-zob-golpayegan. The recycling section of companies.html goes from 5 to 8 cards. No logo or factory photo with a free licence was found, so they carry the labelled illustration.
+- PDF: its internal links were set to https://ditoman.com/ by hand. `scripts/make_pdf.py` writes them as file:// paths of the machine that builds the PDF (seen in the PDFs of 30 and 31 December too), so they do not open for readers. Not changed here because it is a script: for the next Code session.
+- No template or code change. Ten photo requests in assets/fetch.txt marked done.
+
+## 2026-12-31 · CL-2026-12-31-05 · Telegram: a post waits for its page, and a repeated photo is stopped (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Why: the 09:33 post of 31 December linked a report that opened only at 09:58, and its photo had already been used on 15 and 29 December.
+- `scripts/post_ready.py` (new) and a step in `telegram.yml`: every ditoman.com page a post links is asked for on the live site until it opens, up to two hours; if it still does not open nothing is sent and the run fails. Pages already open cost a second. If the site does not answer at all for ten minutes the post goes out with a warning.
+- `scripts/photo_repeat.py` (new), asked by `publish_check.py --gate`: a report post whose picture is the picture of an earlier report post (same source in data/photos.json, or the same photograph by a fingerprint) is stopped. Fixed cards, books, `social/pick-*` and a post of the same page are not looked at. A run by hand (`--allow-repeat`) may still repeat on purpose.
+- Tests (branch run 53004720969, nothing sent): 69 live pages open at once; a missing page is stopped; the cyber-defence post is stopped with and without Pillow; the 12 newest posts pass. Fingerprints of 179 pictures: one photo 0 to 5 bits apart, different photos 30 or more; limit 10.
+- For whoever writes posts: run `python3 scripts/photo_repeat.py telegram/<slug>.md` before the push (added to EDITORIAL_RULES.md and data/series/README.md).
+- Rollback: revert this commit.
+
 ## 2026-12-31 · CL-2026-12-31-04 · Copper tariff, self-funding AI agents, India crypto platform ID, kids smartwatch, ten trends 2027 and UAE ports fact check (Claude, project chat)
 
 - New FA/EN page, PDF and images: us-refined-copper-tariff-2027-london-price-iran self-funding-ai-agents-suleyman-ban-explained india-crypto-platforms-permanent-id-form-167 kids-smartwatch-security-setracker-parents-guide business-trends-2027-ten-numbers-iran-business uae-ports-472-vessels-circular-cancelled-fact-check (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.

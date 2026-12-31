@@ -110,6 +110,13 @@ jobs:
             sleep 10
           done
 
+      - name: Wait until the linked pages open on the site
+        run: |
+          # Management, 31 Dec 2026: a post goes out only when its report really opens on ditoman.com (scripts/post_ready.py).
+          [ -s files.txt ] || exit 0
+          [ -z "${{ github.event.inputs.dry_run }}" ] || exit 0
+          python3 scripts/post_ready.py --minutes 120 $(cat files.txt)
+
       - name: Keep at least 9 minutes between posts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -138,6 +145,7 @@ jobs:
           [ -s files.txt ] || exit 0
           REPEAT=""
           [ "${{ github.event_name }}" = "workflow_dispatch" ] && REPEAT="--allow-repeat"
+          python3 -m pip install --quiet pillow || echo "no Pillow: a repeated photo is looked for by its source address only"
           python3 scripts/publish_check.py --gate $(cat files.txt) $REPEAT
 
       - name: Send to Telegram
