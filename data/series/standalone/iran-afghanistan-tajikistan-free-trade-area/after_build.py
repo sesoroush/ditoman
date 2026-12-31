@@ -1,6 +1,7 @@
 """Run after build_article.py for this page only: tables that fit a phone. Without it the last column is off screen
 (template minimum 480 px). The wide country tables (five columns, and four in English) also get smaller type and
 tighter cells on a phone, and the two long English country names may break in the header.
+The builder also copies the credit link of a caption into the picture description; that part is cut off here.
 Usage, from the repo root:
   python3 data/series/standalone/iran-afghanistan-tajikistan-free-trade-area/after_build.py"""
 import pathlib
@@ -23,4 +24,5 @@ def fit(m):
 
 
 s = re.sub(r'<div class="tw"><table>.*?</table>', fit, s, flags=re.S)
+s = re.sub(r'(<img\b[^>]*?\balt="[^"]*?)\s(?:Archive photo|Photo|Map|عکس آرشیوی|عکس|نقشه): [^"]*"', r'\1"', s)
 p.write_text(s, encoding="utf-8")

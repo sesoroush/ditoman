@@ -9,6 +9,7 @@
 - پیوند برگشتی در `farab` و `esfedan-saffron` (داده و صفحه). `build_companies.py` اجرا نشد و اسکریپت یا قالبی تغییر نکرد.
 - اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/iran-afghanistan-tajikistan-free-trade-area/after_build.py` اجرا شود (جدول‌ها در موبایل).
 - عکس‌ها، همه از ویکی‌انبار: Kondephy (CC BY-SA 4.0)، Ibrahim Rustamov (CC BY-SA 2.5)، Safa Daneshvar (CC BY-SA 3.0)، Emad Yeganehdoost (CC BY 4.0)، Zinhor Nasri (CC BY-SA 4.0)، Carl Montgomery (CC BY 2.0). نقشه: دیتومان بر پایه Natural Earth.
+- ۳۱ دسامبر: پست تلگرام رفت (`telegram/iran-afghanistan-tajikistan-free-trade-area.md`). توضیح تصویرها در همین صفحه تمیز شد؛ سازنده عمومی، نشانی لینک اعتبار عکس را هم در `alt` می‌نویسد و گزارش‌های دیگر هم شاید همین را داشته باشند (قالب دست نخورد).
 - باز: نتیجه محموله آزمایشی دوشنبه تا مرز ایران هنوز منتشر نشده؛ چند منبع فقط از متن نمایه‌شده خوانده شد (در یادداشت پایان گزارش آمده).
 
 ## 2026-12-30 · CL-2026-12-30-27 · راهنمای «دیما»، شعبه دیجیتال بانک ملت + تکمیل پرونده بانک ملت (Claude, project chat)
