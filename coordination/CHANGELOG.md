@@ -2,6 +2,13 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-06 · Aluminium recycling report and three Golpayegan company records (Claude, project chat)
+
+- New FA/EN page, PDF, three charts in each language and images: aluminium-recycling-electricity-savings-iran (news desk item: a video claim on the electricity in recycled aluminium, checked). Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
+- New FA/EN company records, linked both ways with the report: golpayegan-melting-technology negin-aluminium-golpayegan azin-zob-golpayegan. The recycling section of companies.html goes from 5 to 8 cards. No logo or factory photo with a free licence was found, so they carry the labelled illustration.
+- PDF: its internal links were set to https://ditoman.com/ by hand. `scripts/make_pdf.py` writes them as file:// paths of the machine that builds the PDF (seen in the PDFs of 30 and 31 December too), so they do not open for readers. Not changed here because it is a script: for the next Code session.
+- No template or code change. Ten photo requests in assets/fetch.txt marked done.
+
 ## 2026-12-31 · CL-2026-12-31-05 · Telegram: a post waits for its page, and a repeated photo is stopped (Claude, on the manager's order of 31 Dec; FREEZE exception)
 
 - Why: the 09:33 post of 31 December linked a report that opened only at 09:58, and its photo had already been used on 15 and 29 December.
