@@ -11,6 +11,32 @@
 - تأیید مدیر، ۳۰ دسامبر: انتشار این بخش در شب ۳۱ دسامبر. برداشتن عکس‌های بی‌استفاده‌ی سایت دوم در یک شب جدا، با فهرست تازه.
 
 ## 2026-12-30 · CL-2026-12-30-13 · PDFهای تازه روی سایت دوم (Claude, site-size session) — روی شاخه، منتظر تأیید مدیر
+## 2026-12-31 · CL-2026-12-31-04 · Copper tariff, self-funding AI agents, India crypto platform ID, kids smartwatch, ten trends 2027 and UAE ports fact check (Claude, project chat)
+
+- New FA/EN page, PDF and images: us-refined-copper-tariff-2027-london-price-iran self-funding-ai-agents-suleyman-ban-explained india-crypto-platforms-permanent-id-form-167 kids-smartwatch-security-setracker-parents-guide business-trends-2027-ten-numbers-iran-business uae-ports-472-vessels-circular-cancelled-fact-check (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2026-12-31 · CL-2026-12-31-03 · English search descriptions on 18 English report pages (Claude, project chat)
+
+- 18 English pages of 29 to 31 December (news desk reports with a short English subtitle) carried the Persian meta, og and twitter description, and so did their items in feed.en.xml. Each now has its own English description; it is also kept in scripts/meta.json so that later builds keep it. No template or code change.
+- For whoever adds a report with data/series/standalone: put the English description in scripts/meta.json ("page.html": {"en": {"desc": …}}), because build_en_pages.py uses the English subtitle only when it is longer than 40 characters.
+
+## 2026-12-31 · CL-2026-12-31-02 · brain navigation map, innovation index 2026, e-government index, iPhone 17 free zones, Sejam dividends and caviar (Claude, project chat)
+
+- New FA/EN page, PDF and images: brain-navigation-map-11-regions-berkeley iran-global-innovation-index-2026 iran-e-government-index-2026 iphone-17-iran-free-zones-registry-guide sejam-dividends-average-vs-your-payment iran-caviar-seven-year-wait-economics (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2026-12-31 · CL-2026-12-31-01 · گزارش مرجع «ژاپن دوباره در قاب»، چشم‌انداز ۲۰۲۷ (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۱ دسامبر: مقاله کامل برای سایت و خبر کامل برای تلگرام). صفحه تازه فارسی و انگلیسی، PDF بیست‌صفحه‌ای، سه نمودار دوزبانه و عکس‌ها: `japan-2027-stocks-industry-technology-trade-iran`. ورودی، شش اسکرین‌شات از ویدئوی ۳۰ دسامبر بلومبرگ بود.
+- گزارش ۱۶ دسامبر `japan-economy-2027-outlook` (پول و نرخ بهره) سر جایش ماند و دوطرفه لینک نشد؛ گزارش تازه به آن لینک می‌دهد. آن صفحه هنوز می‌گوید افزایش نرخ دسامبر قطعی نیست؛ نرخ ۱۸ دسامبر ۱٫۵ درصد شد.
+- قاب: بازار، دستمزد، بازسازی شرکت‌ها، ربات و تراشه، تجارت با آمریکا و چین فقط از دید اقتصادی و بی‌داوری، ایران و ژاپن با یک تاریخ آغاز (۱۹۲۹) و آمار ۲۰۱۴ به بعد؛ دوره پیش از انقلاب نیامده است. بخش «برآورد دیتومان» با برچسب تحلیل؛ متن توصیه سرمایه‌گذاری نیست.
+- ۶۴ منبع. خود ویدئوی بلومبرگ و متن کامل جپن تایمز باز نشد (فقط عنوان و متن نمایه‌شده)؛ چند عدد بازار از یک خبرنامه است که به آمار بورس ژاپن استناد می‌کند. همه در یادداشت پایان گزارش آمده است. سرانه‌ها حساب دیتومان.
+- عکس‌ها از ویکی‌انبار، همه با برچسب آرشیوی: Morio (شینجوکو و فوجی، CC BY-SA 3.0؛ مجوز از صفحه نسخه «revised» همان عکس خوانده شد)، Chris 73 (تالار بورس توکیو، CC BY-SA 3.0)، Michael KR (ربات‌های موتومن، CC BY-SA 4.0)، Hetarllen Mumriken (ربات دوبازو، CC BY-SA 2.0). اصل‌ها در `assets/brand-src/photos/japan27-*`. عکس‌های تالاب انزلی که جست‌وجو آورد نشان خبرگزاری داشت و به کار نرفت.
+- پیوند برگشتی فقط در داده `data/companies/bahman-group.json`؛ صفحه `bahman-group` در اجرای بعدی سازنده شرکت‌ها به‌روز می‌شود. اسکریپت یا قالبی تغییر نکرد.
+- تلگرام: پیام‌های ۱۵۳۰ (عکس) و ۱۵۳۱ (متن)، ۳۱ دسامبر ۱۱:۲۸ UTC، پس از دیدن صفحه زنده. فقط یک بار رفته است؛ دوباره فرستاده نشود. نشانی PDF در پست از سایت دوم است.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/japan-2027-stocks-industry-technology-trade-iran/after_build.py` اجرا شود (جدول‌ها در موبایل و متن جایگزین عکس‌ها). عکس‌های درون PDF دستی به JPEG فشرده شد تا زیر ۳ مگابایت بماند.
+## 2026-12-30 · CL-2026-12-30-29 · Free zones, cyber defence, Dakar and Akwaba reports (Claude, project chat)
+
+- New FA/EN page, PDF and images: free-zones-lessons-shenzhen-jebel-ali-mauritius, small-organisation-cyber-defence-five-habits, dakar-electric-brt-digital-green-transition, akwaba-ivory-coast-culture-of-welcome (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-28 · خبر خاص دیتومان: منطقه آزاد ایران، افغانستان و تاجیکستان (Claude, project chat)
 - نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر: مقاله کامل، برچسب «خبر خاص دیتومان»، سایت و تلگرام). صفحه تازه فارسی و انگلیسی، PDF، نقشه و عکس‌ها: `iran-afghanistan-tajikistan-free-trade-area`. ورودی، پستی در اینستاگرام درباره «یکی شدن سه کشور» بود.
 - قاب گزارش: سناریوی اقتصادی، نه خبر توافق. مرز، پرچم و قانون هر سه کشور سر جایش است و در خود گزارش آمده که هیچ دولتی چنین تصمیمی اعلام نکرده است.
@@ -18,6 +44,7 @@
 - پیوند برگشتی در `farab` و `esfedan-saffron` (داده و صفحه). `build_companies.py` اجرا نشد و اسکریپت یا قالبی تغییر نکرد.
 - اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/iran-afghanistan-tajikistan-free-trade-area/after_build.py` اجرا شود (جدول‌ها در موبایل).
 - عکس‌ها، همه از ویکی‌انبار: Kondephy (CC BY-SA 4.0)، Ibrahim Rustamov (CC BY-SA 2.5)، Safa Daneshvar (CC BY-SA 3.0)، Emad Yeganehdoost (CC BY 4.0)، Zinhor Nasri (CC BY-SA 4.0)، Carl Montgomery (CC BY 2.0). نقشه: دیتومان بر پایه Natural Earth.
+- ۳۱ دسامبر: پست تلگرام رفت (`telegram/iran-afghanistan-tajikistan-free-trade-area.md`). توضیح تصویرها در همین صفحه تمیز شد؛ سازنده عمومی، نشانی لینک اعتبار عکس را هم در `alt` می‌نویسد و گزارش‌های دیگر هم شاید همین را داشته باشند (قالب دست نخورد).
 - باز: نتیجه محموله آزمایشی دوشنبه تا مرز ایران هنوز منتشر نشده؛ چند منبع فقط از متن نمایه‌شده خوانده شد (در یادداشت پایان گزارش آمده).
 
 ## 2026-12-30 · CL-2026-12-30-27 · راهنمای «دیما»، شعبه دیجیتال بانک ملت + تکمیل پرونده بانک ملت (Claude, project chat)
