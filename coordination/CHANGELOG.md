@@ -2,6 +2,18 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-08 · گزارش مرجع معماران و ساختمان‌های شاخص تهران و نه پرونده شرکت (Claude, project chat)
+
+- نوع: محتوا، به دستور مستقیم مدیر (۳۱ دسامبر: مقاله کامل، پرونده دفترها در بانک شرکت‌ها و بخشی برای آن‌ها در معماری). صفحه تازه فارسی و انگلیسی، PDF، دو نمودار و یک طرح مقایسه سبک‌ها در هر زبان، ۱۲ عکس: `tehran-architects-landmark-buildings-styles`.
+- پرونده‌های تازه، دوطرفه با گزارش: `fluid-motion-architects`، `bonsar-architecture`، `nextoffice`، `arsh-4d-studio`، `fmzd-architects`، `alidoost-and-partners`، `zandigan-architects`، `at-design-architects`، `nexa-building-group`. در `companies.html` بخش تازه `#architecture` (معماری و ساختمان‌سازی، ۹ کارت). `build_companies.py` روی همه اجرا نشد؛ فقط همین نه صفحه با `company_page()` ساخته شد.
+- `scripts/build_front.py`: فقط داده `HOUSING_CATS` (گزارش در صدر «معماری و طراحی» و لینک دفترها). کد و قالبی عوض نشد.
+- لوگو: برای هیچ دفتری نیامده است. فهرست دریافت لوگو و عکس در `assets/fetch.txt` ثبت نشد، چون سامانه ایمنی نشست آن را نپذیرفت؛ تصمیم با مدیر.
+- راستی‌آزمایی: ورودی، فهرست‌های اینستاگرامی یک مشاور املاک بود. شش خطای آن فهرست‌ها در بخش ۷ گزارش آمده، بی‌نام منتشرکننده. نام‌هایی که سند مستقل نداشتند (دلیری، ابراهیم‌زاده، محمودی، موسی‌پناه، غلام‌پور، جوانمرد، حجت، سیدی) فقط به نام آمده‌اند و بیشتر سازنده‌ها پرونده نگرفتند.
+- لینک کیلید و دیدبان ایران (قیمت‌های آذر) به صفحه اصلی آن سایت‌هاست؛ لینک دقیق هر دو باید جایگزین شود. قیمت متوسط کل تهران در سال‌های میانی چون لینک قابل‌ارجاع نداشت نیامد.
+- عکس‌ها از ویکی‌انبار: Safa Daneshvar (CC BY-SA 4.0 و CC0)، mehrad afkham (CC BY-SA 3.0)، ninara (CC BY-SA 2.0)، LE.B.B (CC0)، Kasir (CC BY-SA 4.0)، Jan Honvehlmann (CC BY-SA 4.0)، Daniel Case (CC BY-SA 3.0)، Kidfly182 (CC BY 4.0). از پروژه‌های یازده معمار فقط ارگ تجریش عکس مجاز داشت.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/tehran-architects-landmark-buildings-styles/after_build.py` اجرا شود.
+- تلگرام و اینستاگرام: فرستاده نشده؛ منتظر تأیید مدیر.
+
 ## 2026-12-31 · CL-2026-12-31-07 · The site publishes itself, and prices refresh every half hour (Claude, on the manager's order of 31 Dec; FREEZE exception)
 
 - Publishing: the manager switched Settings > Pages > Source to "GitHub Actions" and set `PAGES_FROM_ACTIONS=true` at 20:13 UTC. "Publish site (Pages)" (`pages.yml`) now publishes; GitHub's "pages build and deployment" no longer runs, so do not wait for it: ask for the page on ditoman.com instead. A build that has started is no longer cancelled by the next push. Before the switch 77 of the last 100 builds were cancelled. Test run 53003819474: 11,715 files, every one identical with GitHub's publish. First publish 20:13 to 20:19 UTC.
