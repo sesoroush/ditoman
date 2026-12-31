@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-04 · Copper tariff, self-funding AI agents, India crypto platform ID, kids smartwatch, ten trends 2027 and UAE ports fact check (Claude, project chat)
+
+- New FA/EN page, PDF and images: us-refined-copper-tariff-2027-london-price-iran self-funding-ai-agents-suleyman-ban-explained india-crypto-platforms-permanent-id-form-167 kids-smartwatch-security-setracker-parents-guide business-trends-2027-ten-numbers-iran-business uae-ports-472-vessels-circular-cancelled-fact-check (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
 ## 2026-12-31 · CL-2026-12-31-03 · English search descriptions on 18 English report pages (Claude, project chat)
 
 - 18 English pages of 29 to 31 December (news desk reports with a short English subtitle) carried the Persian meta, og and twitter description, and so did their items in feed.en.xml. Each now has its own English description; it is also kept in scripts/meta.json so that later builds keep it. No template or code change.
