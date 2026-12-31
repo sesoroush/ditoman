@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-30 · CL-2026-12-30-29 · Free zones, cyber defence, Dakar and Akwaba reports (Claude, project chat)
+
+- New FA/EN page, PDF and images: free-zones-lessons-shenzhen-jebel-ali-mauritius, small-organisation-cyber-defence-five-habits, dakar-electric-brt-digital-green-transition, akwaba-ivory-coast-culture-of-welcome (news desk item).
+
 ## 2026-12-30 · CL-2026-12-30-28 · خبر خاص دیتومان: منطقه آزاد ایران، افغانستان و تاجیکستان (Claude, project chat)
 - نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر: مقاله کامل، برچسب «خبر خاص دیتومان»، سایت و تلگرام). صفحه تازه فارسی و انگلیسی، PDF، نقشه و عکس‌ها: `iran-afghanistan-tajikistan-free-trade-area`. ورودی، پستی در اینستاگرام درباره «یکی شدن سه کشور» بود.
 - قاب گزارش: سناریوی اقتصادی، نه خبر توافق. مرز، پرچم و قانون هر سه کشور سر جایش است و در خود گزارش آمده که هیچ دولتی چنین تصمیمی اعلام نکرده است.
