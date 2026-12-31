@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-03 · English search descriptions on 18 English report pages (Claude, project chat)
+
+- 18 English pages of 29 to 31 December (news desk reports with a short English subtitle) carried the Persian meta, og and twitter description, and so did their items in feed.en.xml. Each now has its own English description; it is also kept in scripts/meta.json so that later builds keep it. No template or code change.
+- For whoever adds a report with data/series/standalone: put the English description in scripts/meta.json ("page.html": {"en": {"desc": …}}), because build_en_pages.py uses the English subtitle only when it is longer than 40 characters.
+
 ## 2026-12-31 · CL-2026-12-31-02 · brain navigation map, innovation index 2026, e-government index, iPhone 17 free zones, Sejam dividends and caviar (Claude, project chat)
 
 - New FA/EN page, PDF and images: brain-navigation-map-11-regions-berkeley iran-global-innovation-index-2026 iran-e-government-index-2026 iphone-17-iran-free-zones-registry-guide sejam-dividends-average-vs-your-payment iran-caviar-seven-year-wait-economics (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
