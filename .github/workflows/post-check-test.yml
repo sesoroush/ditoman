@@ -1,0 +1,29 @@
+name: Post check test (nothing is sent)
+on:
+  push:
+    branches: ["claude/post-check-20261231"]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: pages open, and one that does not
+        run: |
+          python3 scripts/post_ready.py --minutes 1 $(ls telegram/*.md | tail -40)
+          printf 'https://ditoman.com/no-such-page-test.html\n' > telegram/zz-test.md
+          python3 scripts/post_ready.py --minutes 1 telegram/zz-test.md && exit 1 || echo "stopped, as it should"
+          rm telegram/zz-test.md
+      - name: repeated photo
+        run: |
+          python3 scripts/publish_check.py --gate telegram/small-organisation-cyber-defence-five-habits.md || echo "source only: stopped"
+          python3 -m pip install --quiet pillow
+          time python3 scripts/publish_check.py --gate telegram/small-organisation-cyber-defence-five-habits.md && exit 1 || echo "stopped, as it should"
+          time python3 scripts/photo_repeat.py --all || true
+          git status --porcelain
+      - name: newest posts against their earlier ones
+        run: |
+          for f in $(git log -60 --diff-filter=A --name-only --format= -- 'telegram/*.md' | grep -v drafts | head -12); do echo "== $f"; python3 scripts/publish_check.py --gate $f | tail -3; done
