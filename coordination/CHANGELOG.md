@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-02 · brain navigation map, innovation index 2026, e-government index, iPhone 17 free zones, Sejam dividends and caviar (Claude, project chat)
+
+- New FA/EN page, PDF and images: brain-navigation-map-11-regions-berkeley iran-global-innovation-index-2026 iran-e-government-index-2026 iphone-17-iran-free-zones-registry-guide sejam-dividends-average-vs-your-payment iran-caviar-seven-year-wait-economics (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
 ## 2026-12-31 · CL-2026-12-31-01 · گزارش مرجع «ژاپن دوباره در قاب»، چشم‌انداز ۲۰۲۷ (Claude, project chat)
 - نوع: محتوا (دستور مستقیم مدیر، ۳۱ دسامبر: مقاله کامل برای سایت و خبر کامل برای تلگرام). صفحه تازه فارسی و انگلیسی، PDF بیست‌صفحه‌ای، سه نمودار دوزبانه و عکس‌ها: `japan-2027-stocks-industry-technology-trade-iran`. ورودی، شش اسکرین‌شات از ویدئوی ۳۰ دسامبر بلومبرگ بود.
 - گزارش ۱۶ دسامبر `japan-economy-2027-outlook` (پول و نرخ بهره) سر جایش ماند و دوطرفه لینک نشد؛ گزارش تازه به آن لینک می‌دهد. آن صفحه هنوز می‌گوید افزایش نرخ دسامبر قطعی نیست؛ نرخ ۱۸ دسامبر ۱٫۵ درصد شد.
