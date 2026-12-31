@@ -2,6 +2,15 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2026-12-31 · CL-2026-12-31-05 · Telegram: a post waits for its page, and a repeated photo is stopped (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Why: the 09:33 post of 31 December linked a report that opened only at 09:58, and its photo had already been used on 15 and 29 December.
+- `scripts/post_ready.py` (new) and a step in `telegram.yml`: every ditoman.com page a post links is asked for on the live site until it opens, up to two hours; if it still does not open nothing is sent and the run fails. Pages already open cost a second. If the site does not answer at all for ten minutes the post goes out with a warning.
+- `scripts/photo_repeat.py` (new), asked by `publish_check.py --gate`: a report post whose picture is the picture of an earlier report post (same source in data/photos.json, or the same photograph by a fingerprint) is stopped. Fixed cards, books, `social/pick-*` and a post of the same page are not looked at. A run by hand (`--allow-repeat`) may still repeat on purpose.
+- Tests (branch run 53004720969, nothing sent): 69 live pages open at once; a missing page is stopped; the cyber-defence post is stopped with and without Pillow; the 12 newest posts pass. Fingerprints of 179 pictures: one photo 0 to 5 bits apart, different photos 30 or more; limit 10.
+- For whoever writes posts: run `python3 scripts/photo_repeat.py telegram/<slug>.md` before the push (added to EDITORIAL_RULES.md and data/series/README.md).
+- Rollback: revert this commit.
+
 ## 2026-12-31 · CL-2026-12-31-04 · Copper tariff, self-funding AI agents, India crypto platform ID, kids smartwatch, ten trends 2027 and UAE ports fact check (Claude, project chat)
 
 - New FA/EN page, PDF and images: us-refined-copper-tariff-2027-london-price-iran self-funding-ai-agents-suleyman-ban-explained india-crypto-platforms-permanent-id-form-167 kids-smartwatch-security-setracker-parents-guide business-trends-2027-ten-numbers-iran-business uae-ports-472-vessels-circular-cancelled-fact-check (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
