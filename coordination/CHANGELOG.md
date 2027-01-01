@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-05 · Three reports: MAP30 locomotive, aerogel, the four hard parts of a pump (Claude, project chat)
+
+- New FA/EN page, PDF and images: map30-iran-freight-locomotive-mapna-4000-horsepower aerogel-frozen-smoke-insulation-iran-energy pump-four-hard-parts-seal-impeller-bearing-iran  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Date line on new pages now comes from build_authors.py during the build (it was copied from the template page until Search upkeep corrected it). New company record: Pakan Atieh Nano Danesh; links added in MAPNA, Pumpiran and Iran Glass Wool.
+
 ## 2027-01-01 · CL-2027-01-01-04 · Six reports: human skills, household budget, weather and the economy, Korean shipyards, data leaks, five lessons from exporters (Claude, project chat)
 
 - New FA/EN page, PDF and images: seven-human-skills-ai-makes-more-valuable-2027 household-budget-high-inflation-ten-rules-iran how-weather-moves-world-economy-el-nino-2026 south-korea-shipbuilding-smaller-share-bigger-profit my-data-leaked-what-to-do-three-checks-iran iranian-firms-exported-more-hard-year-five-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
