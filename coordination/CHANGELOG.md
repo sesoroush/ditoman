@@ -2,6 +2,14 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-COMPANIES · Company bank: real photos, logos in place of the repeated drawings (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
+
+- companies.html: an archive photo with author and licence after each of the 20 sector headings and the start guide (`data/company-directory/section-images.json`, `img/company-sections/`). Order, anchors and card texts unchanged. All 30 pictures were matched with Wikimedia Commons (same file by SHA-1, same licence) on 1 Jan.
+- New own photo for nine records: chadormalu, fluid-motion-architects, hamrah-aval, iran-khodro-diesel, oghab-afshan, persepolis-club, post-bank-iran, sadra, wagon-pars (number plates blurred on two buses).
+- `scripts/build_companies.py`: a company without a photo shows its own logo on a white card (94); without a logo, its name card (57). On the record itself: photo, then logo, then the archive photo of the sector with the words "not this company". Run `directory()` and `company_page()` as before.
+- Not published: addresses, legal names and branches from the same package; their sources are still being checked.
+- Rollback: revert this commit.
+
 ## 2027-01-01 · CL-2027-01-01-06 · Five reports: terms of trade, raffle ticket, years to build a product, smart chamber, Hsinchu (Claude, project chat)
 
 - New FA/EN page, PDF and images: terms-of-trade-iran-one-tonne-exports-buys-2026 what-is-a-ticket-really-worth-expected-value how-many-years-to-build-complex-product-train-plane-engine chamber-of-commerce-ai-tools-for-members-2026 hsinchu-science-park-breakfast-chip-industry-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
