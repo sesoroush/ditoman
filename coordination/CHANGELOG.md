@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-PRICES · New prices also reach the site every half hour (Claude; completes CL-2026-12-31-07)
+
+- Found in the morning check: "Price clock" started "Price strip" on time all night (25 refreshes), but the new prices waited on main until something else was published, because GitHub starts no "workflow_run" after a run that github-actions[bot] started.
+- `prices-live.yml` now asks "Publish site (Pages)" itself at its end; `pages.yml` has an input `decide` so that such a request follows the normal rules, and data alone is published when the last publish is 25 minutes old (was 30).
+- Rollback: revert this commit.
+
 ## 2026-12-31 · باز شدن سایت سوم (Claude, site-size session) — دستور مدیر، ۳۱ دسامبر
 - `ditoman-media-2` در `data/media-site.json` با `"open": true` فایل‌های تازه را می‌گیرد. فایل‌های `ditoman-media` و نشانی‌هایشان سر جایشان می‌مانند. رفتن خودکار از ۷۴۰ مگابایت همان است.
 - میز خبر برای `pdf_media.py publish` از این پس `sesoroush/ditoman-media-2` را لازم دارد (`data/series/README.md` گام ۹).

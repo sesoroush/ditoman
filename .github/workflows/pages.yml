@@ -24,6 +24,10 @@ on:
   push:
     branches: [main, "claude/*pages*"]
   workflow_dispatch:
+    inputs:
+      decide:
+        description: "true = publish only if the rules below say so (prices-live.yml asks this way after each refresh)"
+        default: "false"
   # Commits pushed by workflows with the default token start no push workflow (GitHub's own Pages build is the only
   # exception). So this workflow also runs when any workflow that pushes to main finishes; the decide job then
   # compares main with the last published commit, so a run that pushed nothing publishes nothing.
@@ -65,7 +69,7 @@ permissions:
 
 env:
   DATA_ONLY: '^(market/latest\.json|data/seo/.*|data/books/claims\.json|coordination/.*)$'
-  DATA_GAP: "30"
+  DATA_GAP: "25"   # prices come every half hour (price-clock.yml); 30 would let every second one wait
 
 jobs:
   decide:
@@ -93,7 +97,7 @@ jobs:
           if [ -z "$LIVE" ]; then
             say() { echo "OBSERVE ONLY, would decide: $1" | tee -a "$GITHUB_STEP_SUMMARY"; echo "publish=no" >> "$GITHUB_OUTPUT"; exit 0; }
           fi
-          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ -n "$LIVE" ] && say "Started by hand: publish." yes
+          [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${{ github.event.inputs.decide }}" != "true" ] && [ -n "$LIVE" ] && say "Started by hand: publish." yes
           # Already being published: another run of this workflow for the same commit is building or deploying.
           busy="$(gh api "repos/$R/actions/workflows/pages.yml/runs?branch=main&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .head_sha == \"$SHA\" and .status != \"completed\")] | length" 2>/dev/null || echo 0)"
           [ "$busy" != "0" ] && [ -n "$LIVE" ] && say "Commit ${SHA:0:8} is already being published by another run: nothing more to do." no
