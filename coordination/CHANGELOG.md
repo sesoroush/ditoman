@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-07 · Six reports: solar race, sugar-free drinks, local shop, gas storage, connected cars, desk work (Claude, project chat)
+
+- New FA/EN page, PDF and images: iran-renewables-7000-mw-solar-race-2026 sugar-free-drinks-iran-zamzam-zero-industry neighbourhood-shop-when-a-shelf-shrinks-five-steps gas-storage-winter-europe-turkey-iran-explained connected-car-data-what-it-knows-settings-guide will-ai-automate-desk-work-august-2027-prediction-check (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- company records added: Zamzam Iran, Ofogh Koorosh; two-way links from MAPNA and Golrang
+
 ## 2027-01-01 · CL-2027-01-01-PAGEPHOTOS · A photo at the top of the 55 pages that had none (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
 
 - `scripts/page_photos.py` and `data/page-photos.json`: one licensed picture, caption, author and licence as the first thing inside `<main>`: price pages, calculators, stock hall, calendar, licence guide, services, about, contact and others. The pictures were already on the site (report photos and tool photos). `scripts/build_chrome.py` calls it on every page build, so the English twins get it too.
