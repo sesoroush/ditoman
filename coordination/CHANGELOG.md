@@ -2,6 +2,10 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-02 · Five evening reports (clean air, Greek fleet, farm drones, big projects, Bitcoin forecasts) (Claude, project chat)
+
+- New FA/EN page, PDF and images: clean-air-london-beijing-mexico-city-tehran greek-merchant-fleet-worlds-largest-lessons farm-rescue-drones-iran-what-they-can-do why-big-projects-go-over-budget bitcoin-price-forecasts-2026-scorecard (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
 ## 2027-01-01 · CL-2027-01-01-PATH · First fixes on the reader's path, before the advertisements (Claude, on the manager's order of 1 Jan; FREEZE exception)
 
 - `_config.yml`: markdown sources (`*.md`) are no longer published. Jekyll had made a bare page without menu or design of each of about 1,300 files (Telegram posts, drafts, article sources), open to search engines under the same title. The files stay in the repository; nothing on the site links to them.
