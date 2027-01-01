@@ -13,6 +13,7 @@ Body text uses a tiny markup, one block per line:
   `0x`              Latin letters and digits kept as typed inside Persian text
   anything else     a paragraph
 
+Every page built here then passes through finish.py (answers behind a button, next lesson by learning path, links.json).
 Run from the repo root: python3 scripts/lessons/build.py [lesson12 ...]
 Then run build_en_pages.py, build_seo.py and build_search.py.
 """
@@ -24,6 +25,8 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
+sys.path.append(str(Path(__file__).resolve().parent))
+import finish  # noqa: E402  (quiz format, reading order, links into the site: the last step of every lesson)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA = Path(__file__).resolve().parent / "data"
@@ -322,7 +325,7 @@ def main():
         if only and L["slug"] not in only:
             continue
         nxt = slugs[i + 1] if i + 1 < len(slugs) else None
-        (ROOT / f'{L["slug"]}.html').write_text(page(L, head, tail, slugs[i - 1], nxt), encoding="utf-8")
+        (ROOT / f'{L["slug"]}.html').write_text(finish.finish(page(L, head, tail, slugs[i - 1], nxt), L["number"]), encoding="utf-8")
         print("built", L["slug"], "|", L["title"][0])
 
 

@@ -29,7 +29,7 @@ def _articles():
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_seo
     names = set(build_seo.ARTICLES) - {"books.html"}
-    names |= {p.name for p in ROOT.glob("lesson[0-9][0-9].html")}
+    names |= {p.name for p in ROOT.glob("lesson[0-9]*.html") if re.fullmatch(r"lesson\d+\.html", p.name)}
     return names
 
 
