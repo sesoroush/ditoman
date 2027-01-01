@@ -83,6 +83,13 @@
 - `prices-live.yml` now asks "Publish site (Pages)" itself at its end; `pages.yml` has an input `decide` so that such a request follows the normal rules, and data alone is published when the last publish is 25 minutes old (was 30).
 - Rollback: revert this commit.
 
+## 2027-01-01 · برداشتن عکس‌های بی‌استفاده از سایت دوم (Claude, site-size session) — تأیید مدیر، ۳۰ دسامبر
+- عکس‌هایی که هیچ صفحه، فهرست یا اسکریپتی نشان نمی‌دهد از سایت دوم برداشته می‌شوند؛ فایل‌ها در مخزن اصلی می‌مانند. فهرست در `scripts/media-off.json` است و درست پیش از push ساخته شد.
+- نشانی‌هایی که از ۲۵ دسامبر به بعد (روز اول انتقال) در صفحه‌ای بوده‌اند نگه داشته می‌شوند.
+- شرط: اشتراک با thumbهای `telegram/feed.json` و `feed-new.json` پس از `small()` صفر است؛ ابزار در غیر این صورت می‌ایستد.
+- سایت سوم با فایل‌های واقعی دیده شد: ۱۹۳ فایل، ۶۱ مگابایت، همه بایت‌به‌بایت درست؛ پست‌های ۱ ژانویه با نشانی PDF همان سایت رفتند.
+- **بازگشت:** `python3 scripts/media_site.py unused --undo`، push و یک اجرای Publish در `ditoman-media`.
+
 ## 2026-12-31 · باز شدن سایت سوم (Claude, site-size session) — دستور مدیر، ۳۱ دسامبر
 - `ditoman-media-2` در `data/media-site.json` با `"open": true` فایل‌های تازه را می‌گیرد. فایل‌های `ditoman-media` و نشانی‌هایشان سر جایشان می‌مانند. رفتن خودکار از ۷۴۰ مگابایت همان است.
 - میز خبر برای `pdf_media.py publish` از این پس `sesoroush/ditoman-media-2` را لازم دارد (`data/series/README.md` گام ۹).
