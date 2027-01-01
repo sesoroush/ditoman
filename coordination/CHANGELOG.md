@@ -5,7 +5,7 @@
 ## 2027-01-01 · CL-2027-01-01-03 · Ten guides: scams, Iraq market, PMI, crypto rules, stadium finance, remote work, order book, seasons, central-bank calendar, transformers (Claude, project chat)
 
 - New FA/EN page, PDF and images: bitcoin-price-forecasts-2026-scorecard seven-signs-online-scam-first-hour iraq-market-guide-iranian-producers-2026 what-is-pmi-shamekh-how-to-read-iran-2026 crypto-rules-dubai-singapore-hong-kong-2026 manchester-united-100000-stadium-financing-lessons cities-compete-remote-workers-2026-lessons order-book-explained-bid-ask-depth-walls how-seasons-move-economy-power-gas-saffron central-bank-rate-decision-dates-2027-calendar india-electrical-equipment-exports-2035-iran-lessons niroutrans (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
-- Bitcoin forecasts page: the photo was replaced (the first one repeated a post of 29 December). New company record: niroutrans; iran-transfo links to the transformer report. The seasons article was written for an input of Mrs. Yakhchali's desk.
+- Bitcoin forecasts page: the photo was replaced (the first one repeated a post of 29 December). New company record: niroutrans; iran-transfo links to the transformer report. The seasons article answers an input of the fourth news desk.
 
 ## 2027-01-01 · CL-2027-01-01-02 · Five evening reports (clean air, Greek fleet, farm drones, big projects, Bitcoin forecasts) (Claude, project chat)
 
