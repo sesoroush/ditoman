@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-06 · Five reports: terms of trade, raffle ticket, years to build a product, smart chamber, Hsinchu (Claude, project chat)
+
+- New FA/EN page, PDF and images: terms-of-trade-iran-one-tonne-exports-buys-2026 what-is-a-ticket-really-worth-expected-value how-many-years-to-build-complex-product-train-plane-engine chamber-of-commerce-ai-tools-for-members-2026 hsinchu-science-park-breakfast-chip-industry-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- companies list: Pakan Atieh Nano Danesh added
+
 ## 2027-01-01 · CL-2027-01-01-05 · Three reports: MAP30 locomotive, aerogel, the four hard parts of a pump (Claude, project chat)
 
 - New FA/EN page, PDF and images: map30-iran-freight-locomotive-mapna-4000-horsepower aerogel-frozen-smoke-insulation-iran-energy pump-four-hard-parts-seal-impeller-bearing-iran  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.

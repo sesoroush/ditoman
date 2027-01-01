@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>ساختن یک محصول پیچیده چند سال طول می‌کشد؟ | دیتومان</title>
+<meta name="description" content="قطار کره ۱۴ سال، هواپیمای چین ۱۵ سال، جت برزیل و لوکوموتیو ایران ۲۶ سال. این سال‌ها کجا خرج می‌شود و خبر «خودمان ساختیم» را چطور بخوانیم؟" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="ساختن یک محصول پیچیده چند سال طول می‌کشد؟ | دیتومان" />
+<meta property="og:description" content="قطار کره ۱۴ سال، هواپیمای چین ۱۵ سال، جت برزیل و لوکوموتیو ایران ۲۶ سال. این سال‌ها کجا خرج می‌شود و خبر «خودمان ساختیم» را چطور بخوانیم؟" />
+<meta property="og:url" content="https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/how-many-years-to-build-complex-product-train-plane-engine/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ساختن یک محصول پیچیده چند سال طول می‌کشد؟ | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ساختن یک محصول پیچیده چند سال طول می‌کشد؟ | دیتومان" />
+<meta name="twitter:description" content="قطار کره ۱۴ سال، هواپیمای چین ۱۵ سال، جت برزیل و لوکوموتیو ایران ۲۶ سال. این سال‌ها کجا خرج می‌شود و خبر «خودمان ساختیم» را چطور بخوانیم؟" />
+<meta name="twitter:image" content="https://ditoman.com/editorial/how-many-years-to-build-complex-product-train-plane-engine/og.jpg" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html#article",
+   "mainEntityOfPage": "https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html",
+   "headline": "ساختن یک محصول پیچیده چند سال طول می‌کشد؟",
+   "description": "قطار کره ۱۴ سال، هواپیمای چین ۱۵ سال، جت برزیل و لوکوموتیو ایران ۲۶ سال. این سال‌ها کجا خرج می‌شود و خبر «خودمان ساختیم» را چطور بخوانیم؟",
+   "image": "https://ditoman.com/editorial/how-many-years-to-build-complex-product-train-plane-engine/og.jpg",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ساختن یک محصول پیچیده چند سال طول می‌کشد؟",
+     "item": "https://ditoman.com/how-many-years-to-build-complex-product-train-plane-engine.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company database</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-800.webp" srcset="editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-400.webp 400w, editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-800.webp 800w, editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="هواپیمای مسافری C919 شرکت چاینا ایسترن با چرخ‌های باز در آسمان، هنگام نزدیک شدن به فرودگاه" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-800.webp" srcset="editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-400.webp 400w, editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-800.webp 800w, editorial/how-many-years-to-build-complex-product-train-plane-engine/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A China Eastern C919 airliner in the sky with its landing gear down on final approach" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">هواپیمای C919 هنگام فرود در شانگهای، ۴ مه ۲۰۲۶؛ عکس آرشیوی: 4300streetcar، CC BY 4.0.</span><span lang="en">A C919 on final approach to Shanghai, 4 May 2026; archive photo: 4300streetcar, CC BY 4.0.</span></p></div>
+<div class="lesson-badge"><span lang="en">News · Industry and technology</span><span lang="fa">خبر و تحلیل · صنعت و فناوری</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">ساختن یک محصول پیچیده چند سال طول می‌کشد؟</h1>
+<div data-h1 lang="en">How many years does it take to build a complex product?</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">پنج ساعت روی دیوار</p>
+<p class="subtitle" lang="en">Five clocks on the wall</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa">میز اقتصاد و بازار · ویرایش: <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span><span class="i-en" lang="en">Economy &amp; Markets desk · Edited by <a href="author-sma.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SMA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۱۱ تا ۲۶</b><b lang="en">11 to 26</b><span lang="fa">سال از شروع تا محصول</span><span lang="en">Years from start to product</span></div>
+<div class="stat"><b lang="fa">۲۰۰ هزار</b><b lang="en">200,000</b><span lang="fa">کیلومتر آزمون قطار کره</span><span lang="en">Kilometres of tests for Korea's train</span></div>
+<div class="stat"><b lang="fa">۱۰ میلیون</b><b lang="en">10 million</b><span lang="fa">مسافر C919 تا دسامبر ۲۰۲۶</span><span lang="en">C919 passengers by December 2026</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h2 data-sh>در یک نگاه</h2>
+<blockquote>هر چند وقت یک بار خبری می‌آید: «فلان دستگاه را هم خودمان ساختیم.» بعضی‌ها دست می‌زنند و بعضی‌ها ابرو بالا می‌اندازند. هر دو گروه معمولاً یک پرسش را جا می‌گذارند: اصلاً ساختن چنین چیزی چند سال طول می‌کشد؟</blockquote>
+<p>سراغ قطار تندرو کره، هواپیمای چین، جت برزیل و لوکوموتیو ایران رفتیم و ساعت گرفتیم. جواب کوتاه این است: یازده تا بیست‌وشش سال. جواب بلند جالب‌تر است، چون نشان می‌دهد این سال‌ها دقیقاً کجا خرج می‌شود و چطور می‌شود چند سالش را نگه داشت.</p>
+<h2 data-sh id="s1"><span class="check-number">۱.</span> پنج ساعت روی دیوار</h2>
+<div class="tw"><table><thead><tr><th>محصول</th><th>شروع جدی</th><th>آماده کار</th><th>سال</th></tr></thead><tbody><tr><td>صنعت تراشه تایوان، از اولین آموزش تا TSMC</td><td>۱۹۷۶</td><td>۱۹۸۷</td><td>۱۱</td></tr><tr><td>قطار KTX-Sancheon، کره جنوبی</td><td>۱۹۹۶</td><td>۲۰۱۰</td><td>۱۴</td></tr><tr><td>هواپیمای C919، چین</td><td>۲۰۰۸</td><td>۲۰۲۳</td><td>۱۵</td></tr><tr><td>امبرائر، از تأسیس تا نخستین پرواز جت مسافری‌اش</td><td>۱۹۶۹</td><td>۱۹۹۵</td><td>۲۶</td></tr><tr><td>لوکوموتیو MAP30، ایران، از مونتاژ تا موتور خودی</td><td>۱۹۹۸</td><td>۲۰۲۴</td><td>۲۶</td></tr></tbody></table></div>
+<p>دو ردیف آخر را دوباره ببینید. برزیل امروز یکی از سه هواپیماساز بزرگ مسافری جهان را دارد و راهش درست به اندازه <a href="map30-iran-freight-locomotive-mapna-4000-horsepower.html">لوکوموتیو ایرانی</a> طول کشید.</p>
+<h2 data-sh id="s2"><span class="check-number">۲.</span> این سال‌ها کجا می‌رود؟</h2>
+<p>هواپیمای چینی نمونه خوبی است، چون تاریخ همه مرحله‌هایش معلوم است.</p>
+<div class="tw"><table><thead><tr><th>مرحله</th><th>از ــ تا</th><th>مدت</th></tr></thead><tbody><tr><td>طراحی</td><td>۲۰۰۸ تا ۲۰۱۱</td><td>سه سال</td></tr><tr><td>ساخت نخستین نمونه</td><td>۲۰۱۱ تا ۲۰۱۵</td><td>چهار سال</td></tr><tr><td>از سالن تا پرواز اول</td><td>۲۰۱۵ تا ۲۰۱۷</td><td>یک‌ونیم سال</td></tr><tr><td>آزمون و گواهی</td><td>۲۰۱۷ تا ۲۰۲۲</td><td>بیش از پنج سال</td></tr><tr><td>نخستین مسافر</td><td>مه ۲۰۲۳</td><td>هشت ماه بعد</td></tr></tbody></table></div>
+<p>پس بلندترین مرحله نه نقشه است و نه ساخت. ثابت کردن است. همین مرحله است که در بیشتر خبرها جا می‌افتد، چون عکس قشنگی ندارد: مهندسی که برای بار چهارصدم یک عدد را یادداشت می‌کند. باید به کسی که جانش را به دستگاه می‌سپارد نشان بدهید که هزار بار کار کرده و نشکسته.</p>
+<p>قول اول این بود که هواپیما در ۲۰۱۴ بپرد. سه سال دیر شد. هیچ‌کس هم سرش را پایین نینداخت؛ تا ۱۰ دسامبر ۲۰۲۶ ده میلیون مسافر با آن سفر کردند.</p>
+<h2 data-sh id="s3"><span class="check-number">۳.</span> قطاری که دویست هزار کیلومتر خالی رفت</h2>
+<p>کره قطار تندرو را از فرانسه خرید؛ ۴۶ رام که ۳۴ تایش در خود کره سوار شد. همان روزها، در پایان ۱۹۹۶، برنامه دیگری را هم شروع کرد: ده مؤسسه پژوهشی، شانزده دانشگاه و سی‌وپنج شرکت، با یک هدف: دفعه بعد خودمان.</p>
+<p>در ۲۰۰۲ یک قطار آزمایشی ساختند که هیچ مسافری سوارش نشد. پنج سال رفت و آمد و دویست هزار کیلومتر پیمود؛ پنج بار دور زمین. از دل آن، قطار تجاری ۲۰۱۰ بیرون آمد. سال اول پانزده بار خراب شد. امروز همان صنعت به ازبکستان قطار می‌فروشد.</p>
+<p>خرابی سال اول شکست نیست. هزینه ثبت‌نام است.</p>
+<h2 data-sh id="s4"><span class="check-number">۴.</span> «ساخت داخل» یعنی صددرصد؟</h2>
+<p>هیچ‌جا نه.</p>
+<ul><li>موتور C919 هنوز خارجی است و نمونه چینی آن زودتر از ۲۰۲۷ یا ۲۰۲۸ گواهی نمی‌گیرد.</li><li>امبرائر سال‌ها تجهیزات الکترونیک پرواز را وارد می‌کرد.</li><li>در کره، پس از ۱۶ سال کار با قطار فرانسوی، سهم قطعه داخلی تعمیرات از ۵۸٫۵ فقط به ۶۴٫۶ درصد رسید.</li></ul>
+<p>هنر اصلی این نیست که همه چیز را بسازید. این است که نقشه کل، قطعه‌های سخت و حق تغییر دست خودتان باشد. <a href="pump-four-hard-parts-seal-impeller-bearing-iran.html">چهار قطعه سخت یک پمپ</a> همین را در مقیاس کوچک نشان می‌دهد.</p>
+<h2 data-sh id="s5"><span class="check-number">۵.</span> خبر «خودمان ساختیم» را چطور بخوانیم؟</h2>
+<p>پنج پرسش بپرسید؛ بدون بدبینی و بدون ذوق‌زدگی:</p>
+<p>1. این نمونه است، گواهی گرفته، یا خط تولید دارد؟</p>
+<p>2. چند دستگاه تحویل شده و به چه کسی؟</p>
+<p>3. تا امروز چند ساعت کار کرده است؟</p>
+<p>4. کدام قطعه هنوز از بیرون می‌آید؟</p>
+<p>5. اگر فردا خراب شود، چه کسی تعمیرش می‌کند؟</p>
+<p>اگر خبری به سه پرسش جواب داد، خبر خوبی است. اگر به هیچ‌کدام، فقط یک عکس است.</p>
+<p>توربین گازی MGT-75 مپنا را امتحان کنیم. مرداد ۱۴۰۴ رونمایی شد، ۲۲۲ مگاوات برق می‌دهد و نخستین دستگاهش برای نیروگاهی در تهران در نظر گرفته شده است. سه جواب داریم. شمار ساعت کار را باید سال‌های بعد بپرسیم.</p>
+<h2 data-sh id="s6"><span class="check-number">۶.</span> چطور چند سال جلو بیفتیم؟</h2>
+<ul><li>از تعمیر شروع کنید. کسی که صد دستگاه را باز کرده، نقشه نصفش را از حفظ است.</li><li>آزمون را از روز اول بسازید، نه روز آخر. میز آزمون گران به نظر می‌رسد تا روزی که مشتری گواهی بخواهد.</li><li>مشتری اول را پیش از نمونه پیدا کنید. پنجاه لوکوموتیو فولاد مبارکه همین کار را برای مپنا کرد.</li><li>دانشگاه را با یک مسئله مشخص صدا بزنید، نه با تفاهم‌نامه.</li><li>شکست‌ها را بنویسید. تیم بعدی از همان‌جا شروع می‌کند، نه از صفر.</li></ul>
+<h2 data-sh id="s7"><span class="check-number">۷.</span> محصول کارگاه شما چند ساله است؟</h2>
+<p>یک حساب سرانگشتی، پیشنهاد دیتومان: قطعه‌هایی را که تا حالا نساخته‌اید بشمارید. برای هر قطعه ساده سه ماه بگذارید و برای هر قطعه‌ای که حرکت، فشار یا گرما دارد یک سال. بعد یک سال هم برای آزمون اضافه کنید.</p>
+<p>عددی که درمی‌آید ممکن است ناامیدکننده باشد. ولی حالا می‌دانید از کدام قطعه شروع کنید. معمولاً سخت‌ترین.</p>
+<h2 data-sh id="s8"><span class="check-number">۸.</span> چه چیزی را نمی‌دانیم؟</h2>
+<ul><li>برای «شروع» تعریف یکسانی نیست؛ ما نخستین قرارداد یا تأسیس را گرفتیم.</li><li>هزینه واقعی C919 رسمی منتشر نشده و برآوردها از ۵۸ تا بیش از ۱۲۵ میلیارد یوان است.</li><li>تعداد MAP30های در حال کار تا دی ۱۴۰۵ اعلام نشده است.</li></ul>
+<h2 data-sh id="s9"><span class="check-number">۹.</span> جمع‌بندی</h2>
+<p>هیچ‌کدام از این کشورها منتظر نشد تا همه چیز آماده شود. یک جا شروع کرد و بیست سال دست برنداشت. اگر امروز جوانی بیست‌ساله در شهرک صنعتی کاوه پیچ اول را ببندد، در چهل‌وشش‌سالگی کنار محصولش عکس می‌گیرد. زمان به هر حال می‌گذرد. بهتر است با چیزی در دست بگذرد.</p>
+<h2 data-sh>منابع</h2>
+<ul><li><a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000206789" rel="noopener">Hyundai Motor Group: قطار آزمایشی HSR-350X و ۲۰۰ هزار کیلومتر آزمون</a></li><li><a href="https://rollingstockworld.com/passenger-cars/south-koreas-high-speed-trains-the-story-behind-the-first-export-order-to-uzbekistan/" rel="noopener">ROLLINGSTOCK: قطارهای تندرو کره و نخستین صادرات</a></li><li><a href="https://www.wikipedia.org/wiki/HSR-350x" rel="noopener">ویکی‌پدیا: برنامه G7 و HSR-350x</a></li><li><a href="https://www.wikiwand.com/en/articles/KTX-II" rel="noopener">ویکی‌پدیا: قطار KTX-Sancheon و خرابی‌های سال اول</a></li><li><a href="https://www.asiae.co.kr/en/article/2020100315083655530" rel="noopener">Asia Economy: سهم قطعه داخلی در KTX پس از ۱۶ سال</a></li><li><a href="https://aerocorner.com/aircraft/comac-c919/" rel="noopener">Aerocorner: تاریخ‌های C919</a></li><li><a href="https://interestingengineering.com/transportation/c919-hits-10-million-passenger-milestone" rel="noopener">Interesting Engineering: ده میلیون مسافر C919</a></li><li><a href="https://migflug.com/aircraft/comac-c919/" rel="noopener">MiGFlug: موتور C919 و شمار تحویل</a></li><li><a href="https://www.encyclopedia.com/books/politics-and-business-magazines/empresa-brasileira-de-aeronautica-sa-embraer" rel="noopener">Encyclopedia.com: تاریخ امبرائر</a></li><li><a href="https://airlinegeeks.com/2019/08/19/embraer-2/" rel="noopener">AirlineGeeks: پنجاه سال امبرائر</a></li><li><a href="https://taiwantoday.tw/AMP/economics/top-news/9508/" rel="noopener">Taiwan Today: آموزش مهندسان تایوان در RCA</a></li><li><a href="https://www.hamshahrionline.ir/news/1095234" rel="noopener">همشهری‌آنلاین: توربین MGT-75 مپنا</a></li><li><a href="https://irannewsdaily.com/?p=125225" rel="noopener">Iran News: نخستین MGT-75 برای نیروگاه تهران</a></li></ul>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>گواهی نوع</dt><dd>تأیید رسمی که می‌گوید یک مدل هواپیما برای پرواز ایمن است.</dd><dt>نمونه اولیه</dt><dd>نخستین دستگاه برای آزمودن؛ هنوز برای فروش نیست.</dd><dt>میز آزمون</dt><dd>دستگاهی که قطعه را زیر فشار و گرمای واقعی می‌آزماید.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="learn-earn.html">یاد بگیر، توکن بگیر</a></li><li><a href="map30-iran-freight-locomotive-mapna-4000-horsepower.html">MAP30؛ از مونتاژ تا موتور خودی</a></li><li><a href="why-big-projects-go-over-budget.html">چرا پروژه‌های بزرگ گران‌تر تمام می‌شوند؟</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000206789" target="_blank" rel="noopener">Hyundai Motor Group: قطار آزمایشی HSR-350X و ۲۰۰ هزار کیلومتر آزمون</a></li><li><a href="https://rollingstockworld.com/passenger-cars/south-koreas-high-speed-trains-the-story-behind-the-first-export-order-to-uzbekistan/" target="_blank" rel="noopener">ROLLINGSTOCK: قطارهای تندرو کره و نخستین صادرات</a></li><li><a href="https://www.wikipedia.org/wiki/HSR-350x" target="_blank" rel="noopener">ویکی‌پدیا: برنامه G7 و HSR-350x</a></li><li><a href="https://www.wikiwand.com/en/articles/KTX-II" target="_blank" rel="noopener">ویکی‌پدیا: قطار KTX-Sancheon و خرابی‌های سال اول</a></li><li><a href="https://www.asiae.co.kr/en/article/2020100315083655530" target="_blank" rel="noopener">Asia Economy: سهم قطعه داخلی در KTX پس از ۱۶ سال</a></li><li><a href="https://aerocorner.com/aircraft/comac-c919/" target="_blank" rel="noopener">Aerocorner: تاریخ‌های C919</a></li><li><a href="https://interestingengineering.com/transportation/c919-hits-10-million-passenger-milestone" target="_blank" rel="noopener">Interesting Engineering: ده میلیون مسافر C919</a></li><li><a href="https://migflug.com/aircraft/comac-c919/" target="_blank" rel="noopener">MiGFlug: موتور C919 و شمار تحویل</a></li><li><a href="https://www.encyclopedia.com/books/politics-and-business-magazines/empresa-brasileira-de-aeronautica-sa-embraer" target="_blank" rel="noopener">Encyclopedia.com: تاریخ امبرائر</a></li><li><a href="https://airlinegeeks.com/2019/08/19/embraer-2/" target="_blank" rel="noopener">AirlineGeeks: پنجاه سال امبرائر</a></li><li><a href="https://taiwantoday.tw/AMP/economics/top-news/9508/" target="_blank" rel="noopener">Taiwan Today: آموزش مهندسان تایوان در RCA</a></li><li><a href="https://www.hamshahrionline.ir/news/1095234" target="_blank" rel="noopener">همشهری‌آنلاین: توربین MGT-75 مپنا</a></li><li><a href="https://irannewsdaily.com/?p=125225" target="_blank" rel="noopener">Iran News: نخستین MGT-75 برای نیروگاه تهران</a></li></ul>
+<p>منابع تا ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) بررسی شد. محاسبه‌ها از دیتومان است. تولید محتوا: تحریریه دیتومان.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h2 data-sh>At a glance</h2>
+<blockquote>Every so often a piece of news arrives: we have built this machine ourselves as well. Some people clap and some raise an eyebrow. Both groups usually leave out one question. How many years does it take to build such a thing at all?</blockquote>
+<p>We looked at Korea's fast train, China's airliner, Brazil's jet and Iran's locomotive, and held a clock to them. The short answer is between eleven and twenty-six years. The long answer is more interesting, because it shows exactly where those years are spent and how a few of them can be saved.</p>
+<h2 data-sh id="en-s1"><span class="check-number">1.</span> Five clocks on the wall</h2>
+<div class="tw"><table><thead><tr><th>Product</th><th>Serious start</th><th>Ready for work</th><th>Years</th></tr></thead><tbody><tr><td>Taiwan's chip industry, from the first training to TSMC</td><td>1976</td><td>1987</td><td>11</td></tr><tr><td>The KTX-Sancheon train, South Korea</td><td>1996</td><td>2010</td><td>14</td></tr><tr><td>The C919 airliner, China</td><td>2008</td><td>2023</td><td>15</td></tr><tr><td>Embraer, from its founding to the first flight of its passenger jet</td><td>1969</td><td>1995</td><td>26</td></tr><tr><td>The MAP30 locomotive, Iran, from assembly to an engine of its own</td><td>1998</td><td>2024</td><td>26</td></tr></tbody></table></div>
+<p>Look at the last two rows again. Brazil today has one of the world's three big makers of passenger aircraft, and its road was exactly as long as that of <a href="map30-iran-freight-locomotive-mapna-4000-horsepower.en.html">the Iranian locomotive</a>.</p>
+<h2 data-sh id="en-s2"><span class="check-number">2.</span> Where do the years go?</h2>
+<p>The Chinese airliner is a good example, because the date of each stage is known.</p>
+<div class="tw"><table><thead><tr><th>Stage</th><th>From and to</th><th>Length</th></tr></thead><tbody><tr><td>Design</td><td>2008 to 2011</td><td>Three years</td></tr><tr><td>Building the first example</td><td>2011 to 2015</td><td>Four years</td></tr><tr><td>From the hall to the first flight</td><td>2015 to 2017</td><td>A year and a half</td></tr><tr><td>Testing and certification</td><td>2017 to 2022</td><td>More than five years</td></tr><tr><td>The first passenger</td><td>May 2023</td><td>Eight months later</td></tr></tbody></table></div>
+<p>The longest stage, then, is neither the drawing nor the building. It is the proof. This is the stage that most news leaves out, because it has no pretty picture: an engineer writing down the same number for the four hundredth time. You have to show the person who trusts the machine with his life that it has worked a thousand times and has not broken.</p>
+<p>The first promise was that the aircraft would fly in 2014. It was three years late. Nobody gave up. By 10 December 2026 ten million passengers had travelled on it.</p>
+<h2 data-sh id="en-s3"><span class="check-number">3.</span> The train that ran 200,000 kilometres empty</h2>
+<p>Korea bought its fast train from France: 46 sets, of which 34 were put together in Korea. In those same days, at the end of 1996, it began a second programme. Ten research institutes, sixteen universities and thirty-five companies had one aim: next time, we do it ourselves.</p>
+<p>In 2002 they built a test train that never carried a paying passenger. For five years it went back and forth and covered 200,000 kilometres, which is five times round the Earth. Out of it came the commercial train of 2010. It broke down fifteen times in its first year. Today the same industry sells trains to Uzbekistan.</p>
+<p>A breakdown in the first year is not a failure. It is the enrolment fee.</p>
+<h2 data-sh id="en-s4"><span class="check-number">4.</span> Does "made at home" mean one hundred percent?</h2>
+<p>Nowhere.</p>
+<ul><li>The engine of the C919 is still foreign, and the Chinese one is not expected to be certified before 2027 or 2028.</li><li>For years Embraer imported its flight electronics.</li><li>In Korea, after 16 years of work with the French train, the share of home-made parts in its upkeep rose only from 58.5% to 64.6%.</li></ul>
+<p>The real art is not to make everything. It is to hold the overall design, the hard parts and the right to change them. <a href="pump-four-hard-parts-seal-impeller-bearing-iran.en.html">The four hard parts of a pump</a> show the same thing on a small scale.</p>
+<h2 data-sh id="en-s5"><span class="check-number">5.</span> How should we read the news "we built it ourselves"?</h2>
+<p>Ask five questions, without cynicism and without excitement:</p>
+<p>1. Is it an example, has it been certified, or is there a production line?</p>
+<p>2. How many have been delivered, and to whom?</p>
+<p>3. How many hours has it worked so far?</p>
+<p>4. Which part still comes from outside?</p>
+<p>5. If it breaks tomorrow, who will repair it?</p>
+<p>News that answers three of these is good news. News that answers none is only a photograph.</p>
+<p>Let us try MAPNA's MGT-75 gas turbine. It was unveiled in August 2025, it gives 222 megawatts of power, and the first one is meant for a power station in Tehran. That makes three answers. The hours of work we will have to ask about in later years.</p>
+<h2 data-sh id="en-s6"><span class="check-number">6.</span> How can a few years be saved?</h2>
+<ul><li>Begin with repair. Someone who has taken a hundred machines apart knows half the design by heart.</li><li>Build the test on the first day and not the last. A test bench looks expensive until the day a customer asks for a certificate.</li><li>Find the first customer before the first example. Fifty locomotives for Mobarakeh Steel did that for MAPNA.</li><li>Call on a university with one clear problem, not with a memorandum.</li><li>Write the failures down. The next team begins there and not from zero.</li></ul>
+<h2 data-sh id="en-s7"><span class="check-number">7.</span> How many years is your workshop's product?</h2>
+<p>A rule of thumb, proposed by Ditoman: count the parts that you have never made. Allow three months for each simple part and a year for each part that moves, holds pressure or gets hot. Then add one more year for testing.</p>
+<p>The number that comes out may be discouraging. But now you know which part to begin with. It is usually the hardest.</p>
+<h2 data-sh id="en-s8"><span class="check-number">8.</span> What do we not know?</h2>
+<ul><li>There is no single definition of a "start". We took the first contract or the founding.</li><li>The true cost of the C919 has not been published, and estimates run from 58 to more than 125 billion yuan.</li><li>The number of MAP30 locomotives at work by January 2027 has not been announced.</li></ul>
+<h2 data-sh id="en-s9"><span class="check-number">9.</span> In short</h2>
+<p>None of these countries waited until everything was ready. Each began in one place and did not let go for twenty years. If a twenty-year-old in an Iranian industrial town tightens the first bolt today, he will stand for a photograph beside his product at forty-six. The time will pass in any case. It is better to have something in your hands when it does.</p>
+<h2 data-sh>Sources</h2>
+<ul><li><a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000206789" rel="noopener">Hyundai Motor Group: the HSR-350X and 200,000 km of tests</a></li><li><a href="https://rollingstockworld.com/passenger-cars/south-koreas-high-speed-trains-the-story-behind-the-first-export-order-to-uzbekistan/" rel="noopener">ROLLINGSTOCK: Korea's fast trains and their first export</a></li><li><a href="https://www.wikipedia.org/wiki/HSR-350x" rel="noopener">Wikipedia: the G7 project and the HSR-350x</a></li><li><a href="https://www.wikiwand.com/en/articles/KTX-II" rel="noopener">Wikipedia: the KTX-Sancheon and its first year</a></li><li><a href="https://www.asiae.co.kr/en/article/2020100315083655530" rel="noopener">Asia Economy: home-made parts in the KTX after 16 years</a></li><li><a href="https://aerocorner.com/aircraft/comac-c919/" rel="noopener">Aerocorner: the dates of the C919</a></li><li><a href="https://interestingengineering.com/transportation/c919-hits-10-million-passenger-milestone" rel="noopener">Interesting Engineering: ten million passengers on the C919</a></li><li><a href="https://migflug.com/aircraft/comac-c919/" rel="noopener">MiGFlug: the C919's engine and deliveries</a></li><li><a href="https://www.encyclopedia.com/books/politics-and-business-magazines/empresa-brasileira-de-aeronautica-sa-embraer" rel="noopener">Encyclopedia.com: the history of Embraer</a></li><li><a href="https://airlinegeeks.com/2019/08/19/embraer-2/" rel="noopener">AirlineGeeks: fifty years of Embraer</a></li><li><a href="https://taiwantoday.tw/AMP/economics/top-news/9508/" rel="noopener">Taiwan Today: Taiwanese engineers trained at RCA</a></li><li><a href="https://www.hamshahrionline.ir/news/1095234" rel="noopener">Hamshahri Online: MAPNA's MGT-75 turbine (Persian)</a></li><li><a href="https://irannewsdaily.com/?p=125225" rel="noopener">Iran News: the first MGT-75 for a Tehran power station</a></li></ul>
+<h2 data-sh>Short glossary</h2><dl><dt>Type certificate</dt><dd>The official approval that an aircraft model is safe to fly.</dd><dt>Prototype</dt><dd>The first example, built for testing and not for sale.</dd><dt>Test bench</dt><dd>A rig that tries a part under real pressure and heat.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="learn-earn.en.html">Learn and earn</a></li><li><a href="map30-iran-freight-locomotive-mapna-4000-horsepower.en.html">MAP30: from assembly to an engine of its own</a></li><li><a href="why-big-projects-go-over-budget.en.html">Why big projects go over budget</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://www.hyundaimotorgroup.com/en/story/CONT0000000000206789" target="_blank" rel="noopener">Hyundai Motor Group: the HSR-350X and 200,000 km of tests</a></li><li><a href="https://rollingstockworld.com/passenger-cars/south-koreas-high-speed-trains-the-story-behind-the-first-export-order-to-uzbekistan/" target="_blank" rel="noopener">ROLLINGSTOCK: Korea&#x27;s fast trains and their first export</a></li><li><a href="https://www.wikipedia.org/wiki/HSR-350x" target="_blank" rel="noopener">Wikipedia: the G7 project and the HSR-350x</a></li><li><a href="https://www.wikiwand.com/en/articles/KTX-II" target="_blank" rel="noopener">Wikipedia: the KTX-Sancheon and its first year</a></li><li><a href="https://www.asiae.co.kr/en/article/2020100315083655530" target="_blank" rel="noopener">Asia Economy: home-made parts in the KTX after 16 years</a></li><li><a href="https://aerocorner.com/aircraft/comac-c919/" target="_blank" rel="noopener">Aerocorner: the dates of the C919</a></li><li><a href="https://interestingengineering.com/transportation/c919-hits-10-million-passenger-milestone" target="_blank" rel="noopener">Interesting Engineering: ten million passengers on the C919</a></li><li><a href="https://migflug.com/aircraft/comac-c919/" target="_blank" rel="noopener">MiGFlug: the C919&#x27;s engine and deliveries</a></li><li><a href="https://www.encyclopedia.com/books/politics-and-business-magazines/empresa-brasileira-de-aeronautica-sa-embraer" target="_blank" rel="noopener">Encyclopedia.com: the history of Embraer</a></li><li><a href="https://airlinegeeks.com/2019/08/19/embraer-2/" target="_blank" rel="noopener">AirlineGeeks: fifty years of Embraer</a></li><li><a href="https://taiwantoday.tw/AMP/economics/top-news/9508/" target="_blank" rel="noopener">Taiwan Today: Taiwanese engineers trained at RCA</a></li><li><a href="https://www.hamshahrionline.ir/news/1095234" target="_blank" rel="noopener">Hamshahri Online: MAPNA&#x27;s MGT-75 turbine (Persian)</a></li><li><a href="https://irannewsdaily.com/?p=125225" target="_blank" rel="noopener">Iran News: the first MGT-75 for a Tehran power station</a></li></ul>
+<p>Sources checked up to 1 January 2027. Calculations are Ditoman's. Produced by the Ditoman newsroom.</p>
+</div>
+</section>
+<!-- storynav:start --><!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company database</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a><a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۷ دیتومان</span><span class="i-en" lang="en">© 2022–2027 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9P40YUv/dTTH3YUx1DoBStkkhditRVYbtqkXpcTewhHsWescaThJV6aBGEHPIpegmgdqNsqFb0wKGfwg63fpK+GTshAQeGVZAA4zzm95v35/feTOWQc0kEcgMcx1XrkFu1LxB8VTzavntpU5a/f/CJ5JFVq+C5NwFvcAv5ghxWLco8clTyZRhYCAuK7QDXSVC1vqOSh5ihX1EyvO0nl2kvPU0GaReWomFjbrFOiPRP+xBbKBZu1aoLzDynQ+qOly0CH9ntsh3QNrH97c0SfBRp25jIp8w3y9ocrR99hYwWRuUnLdfLW5npxpGFOtSTftUqr22CSwht+EBpswzOCODh3t6Rs3T3hC3dPWE57jflJ7c+s93Yemzf95dcsumZ2fra9sMdb27c7XhjK99xHne9VQfPUiqOIBfmcgo3LCQBLw6wJFWLQVZWvrRtur7NXjYJiWy7tkewYOjfT2iHM0ZcqR532zxoE2XpzJtWHLU+/ILMXZLFLg9iwHjwEt75G7UFflSnYoBZA4ywVUtGyViFLz2b4ixaq9Bl1vBU2ycexTNCam2cl0rEYxlnpfIE4GUySD6mZ//91k/PkoEJ6h64MZYzWHyHGmLRJIa4g/QYsP8G9CFKeyg5Vzzge2RCYdfljIfv0Qu0n0EWscEtSA8uIamMCH1Ie8kwGaU9EwI7WBRi+rwVU9YwAYQ6vVa1moygbvtIxT35AAWsy1e5BJ7Gk4u0a8LnW+H6VELmtgSB6mrRwAMa4J+cUBFXMPcZB4F9b+Sf6/QkPdW8fk+7wLGniJtw+9mlhLkEyBzMEIv4BKq8Y5szEzqTLpTKIPkHqYglV2Ze2tMI6EdWBO+2AuU9o9CdgQdGmS8AH/6aDM2iBOgvUI5UmD8ElM03isc4PYEonCaXmscNFM/V5MIsIt9rFGASgoC4lC1Q0cL2eeI1VKmbXJlQ+IHxTkC8BimUr0DpsZEX/khPIf4fzUC1zBe5vc5500i2JhdaMM+hUo1Veo9CtxOFKU+hLZmpJWjEKBOGbtq77U90szcTy9cAgt7gNm1gyUURjUhQlxjtPz2+7auce0a7eKsXL6w4HBDmYWHWp9JjtXGQoOe1iqxBoCnWajId0mCcnCsn9ODRkMkrpcQkjgsz3uUhvKRmUVAeAM25QMlVMlIp+Yxw7Gig98jDEtdxXKhCbJosRmRUXoIEqsZ121dd609VkcbTBGSH6g6NFvVWpENA4UoFRXnGKEOxkCCDEZaUs8LoyJAZJmlPdWx0sP/GBBjMkORNsqBJ98bXTnYiynh0VJOPcESE3f4awEuRd2gtdUNPy4ZOjhuonBuVpnjJYvdWWuT5y8wyi8zcBPx5jWKQXGeTTmLUNw9Ea27gXJhzfS4BVUAfM5s7oV10tYBfo2z8VKJiVr9vFRbKsQoHzjpvSaM8gTlTq9hID95QNYuHN6NZQoGh/AhUxEbR5HBKDsym3+STyhOoHMXmMvlLj6XwbdbjdqdgKOIBdQubHczsErvSsJBUcozNBE0vuzJhH+jp9uQ5kupjODUGxcLuSxnFLx1HlkLi5OF6J0M4kmLRUAfrd3VYqWkhoa4yGOcRYXCFwjj8NxGCiKdddTIZahE+NaolEpCGwGHh9JlzrQekRIUzO1+viuo5HCGM0ukVdOvHCBIqMS5BzwSOB6vlqCXTLO67isVjNEWrTps4c+WKaapTzznMgRdmVH/STB7j2ul0SpTFcFsCyaFdm9/MlNQhATsr9TCU2Fh5+TmJ+3pK7mGlP3IXo0acKaEnLoGm14jq7ieWJVReK5cNrn9mjxUnu/6s/Q8CKtU6-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="feedback.js?v=20261228a" defer></script>
+</body>
+</html>
