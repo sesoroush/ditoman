@@ -20,6 +20,17 @@
   // profile links the icon row replaces
   var OLD = /^https?:\/\/(t\.me\/Ditoman_tm|ble\.ir\/Ditoman|(www\.)?instagram\.com\/ditoman\.tmn)\/?$/i;
 
+  // A click on any of our channels, wherever the link is, is counted as "join_click" (1 Jan 2027): for an advertisement the
+  // number of people who go on to a channel says more than the number of visits. Nothing about the reader is stored.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]"), c;
+    if (!a) return;
+    c = CHANNELS.filter(function (x) { return a.href.toLowerCase().split(/[?#]/)[0].replace(/\/$/, "") === x.url.toLowerCase().replace(/\/$/, ""); })[0];
+    if (!c) return;
+    try { if (window.gtag) gtag("event", "join_click", { channel: c.id, join_page: location.pathname }); } catch (x) {}
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "join-" + c.id, title: "join " + c.id, event: true }); } catch (x) {}
+  }, true);
+
   function grid() {
     var g = document.createElement("div");
     g.className = "ch-grid";
