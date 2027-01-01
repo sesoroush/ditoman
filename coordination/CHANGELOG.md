@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-PAGEPHOTOS · A photo at the top of the 55 pages that had none (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
+
+- `scripts/page_photos.py` and `data/page-photos.json`: one licensed picture, caption, author and licence as the first thing inside `<main>`: price pages, calculators, stock hall, calendar, licence guide, services, about, contact and others. The pictures were already on the site (report photos and tool photos). `scripts/build_chrome.py` calls it on every page build, so the English twins get it too.
+- Style in `scripts/skin.css` (written to theme.css). Left out in print. Home page untouched.
+- To change a picture, edit the JSON file. Rollback: revert this commit.
+
 ## 2027-01-01 · CL-2027-01-01-COMPANIES · Company bank: real photos, logos in place of the repeated drawings (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
 
 - companies.html: an archive photo with author and licence after each of the 20 sector headings and the start guide (`data/company-directory/section-images.json`, `img/company-sections/`). Order, anchors and card texts unchanged. All 30 pictures were matched with Wikimedia Commons (same file by SHA-1, same licence) on 1 Jan.

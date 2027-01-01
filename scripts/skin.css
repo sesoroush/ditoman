@@ -499,3 +499,15 @@ body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 0; }
    head is a flex column with numbered parts, and a part without a number went to the top. */
 body[data-sk="a"] .hero .pdfdl { order: 4; align-self: flex-start; }
 body[data-sk="a"] .hero .meta-grid { order: 6; margin-top: 22px; }
+
+/* a photo at the top of pages that had none (scripts/page_photos.py) */
+html body main > figure.pg-ph { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto 18px; }
+html body main:not(.wrap):not(.fp) > figure.pg-ph { padding: 18px 16px 0; margin-bottom: 0; }
+html body main > figure.pg-ph img { display: block; width: 100%; height: 300px; max-width: none; object-fit: cover; border-radius: 4px; background: #fff; }
+html body main > figure.pg-obj img { object-fit: contain; padding: 18px; box-sizing: border-box; }
+html body main > figure.pg-dark img { background: #090909; }
+html body main > figure.pg-ph figcaption { margin-top: 6px; font-size: .74rem; line-height: 1.7; color: #5C5248; }
+html body main > figure.pg-ph figcaption a { color: inherit; text-decoration: underline; margin-inline-start: 8px; }
+html body main > figure.pg-ph bdi, html body main > figure.pg-ph .pg-l { font-family: Inter, Arial, IRANYekanX, sans-serif; }
+@media (max-width: 700px) { html body main > figure.pg-ph { margin-bottom: 10px; } html body main > figure.pg-ph img { height: 158px; } html body main > figure.pg-obj img { padding: 12px; } }
+@media print { html body main > figure.pg-ph { display: none; } }
