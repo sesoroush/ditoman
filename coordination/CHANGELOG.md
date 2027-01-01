@@ -2,6 +2,16 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-ARCHITECTS · تکمیل و اصلاح گزارش معماران تهران (Claude, project chat) — دستور مدیر، ۱ ژانویه
+
+- نوع: محتوا. ورودی، PDF «پشت نمای تهران» (پیوست تحریریه، ساخته ChatGPT) که مدیر فرستاد و خواست در همان صفحه بیاید. صفحه `tehran-architects-landmark-buildings-styles` (فارسی و انگلیسی) و PDF آن دوباره ساخته شد؛ نشانی، عنوان، جلد، شناسه بخش‌ها و تاریخ نخستین انتشار همان است.
+- افزوده شد: سه تعریف خانه گران و معاملات مرداد ۱۴۰۳ بانک مرکزی، قیمت معامله در ۲۲ منطقه، میانگین منطقه یک و کل شهر از ۱۴۰۰ تا ۱۴۰۳، پروانه‌های تابستان ۱۴۰۵، پروانه‌های ۱۴۰۴ به تفکیک منطقه، تیم هشت ساختمان، روش مقایسه جهانی، آزمون پنج‌ساله هزینه. دو نمودار تازه در هر زبان و دو عکس (Mota Ehdaei و Mahdi Mahmoodi، مجوز Unsplash، از همان PDF).
+- برداشته یا اصلاح شد: جدول نرخ آگهی ۱۳۸۰ تا امروز، ضریب ۳۱۵ و «۴ تا ۶ برابر رشد واقعی»، شاخص کیلید و دیدبان با لینک صفحه اول، نمودار یک میلیون دلار، «پول خوابیده»، شمار خانه‌های ساید پارک (۱۵۶ یا ۱۶۲)، سال‌های بتیس دروس، یکی دانستن «آفرینش محمودیه» و مهرآفرین. لینک ارگ تجریش از شناسه 781058 (پروژه دیگری از همان دفتر) به 783535 رفت. مساحت میکا: زمین ۵٬۸۴۳ و زیربنا ۵۰ هزار متر.
+- اطلس شرکت‌ها: شش پرونده اصلاح شد (بن‌سار، نکست‌آفیس، ارش چهاربعدی، نکسا، علی‌دوست، ای‌تی دیزاین) و دو پرونده تازه آمد: `isatis-architecture` و `arad-architecture-office`. بخش `companies.html#architecture` حالا ۱۱ کارت دارد. `scripts/build_front.py`: فقط دو لینک در داده `HOUSING_CATS`.
+- راستی‌آزمایی: جدول منطقه‌ها، میانگین‌ها و شمار معامله با خود گزارش بانک مرکزی سنجیده شد (جمع ۲۲ منطقه ۳٬۶۶۵). سهم‌های ۵٫۶، ۲٫۵ و ۲٫۱ درصد و عددهای نقشه اکوایران در تصویرند و از روی PDF مدیر آمده‌اند. صفحه‌های بن‌سار، لینکدین، تجارت طلایی، ساختمان دولت و پژوهش روشن باز نشد؛ نقل از همان PDF با لینک خودشان.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `after_build.py` همان پوشه اجرا شود.
+- تلگرام: پست ۱۶۰۰ پس از بالا آمدن صفحه با همین متن ویرایش می‌شود (پست تازه فرستاده نمی‌شود).
+
 ## 2027-01-01 · CL-2027-01-01-01 · nine reports from the news desk: Optimus Gen 3, ten years ahead, Nvidia 2026, cheap solar, JBL speaker, liveable cities, Gilan, meat price, cyber emergency (Claude, project chat)
 
 - New FA/EN page, PDF and images: tesla-optimus-gen-3-video-what-is-proven write-your-life-ten-years-ahead-new-year nvidia-stock-2026-record-sales-value-fell cheap-solar-poor-countries-energy-2026 jbl-speaker-ocean-barnacles-ip67-fact-check most-liveable-cities-2026-copenhagen-lessons gilan-economy-1405-steel-pharma-ports iran-meat-price-farm-to-table-1405 us-states-cyber-emergency-small-organisations (news desk items); world-economy-2027-five-things-to-watch got a new section 9 (weather, self-running AI, buyers) for the desk item on The Economist's 2027 video. Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.

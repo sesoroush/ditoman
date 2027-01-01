@@ -23,4 +23,8 @@ def alt(m):
 
 s = re.sub(r'<div class="tw"><table>.*?</table>', fit, s, flags=re.S)
 s = re.sub(r'(?<=loading="lazy" )alt="([^"]*)"', alt, s)
+# tall pictures keep a readable size on a wide screen and stay on one page of the PDF (the two charts are drawn for a phone)
+for name, width in ((r"chart-[a-z-]+", 480), ("half-built", 560)):
+    s = re.sub(r'(<img [^>]*src="photos/[^"]*/' + name + r'\.webp"[^>]*style=")width:100%',
+               lambda m: f"{m.group(1)}display:block;margin:0 auto;max-width:{width}px;width:100%", s)
 p.write_text(s, encoding="utf-8")

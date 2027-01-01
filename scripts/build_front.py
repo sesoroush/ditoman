@@ -1950,6 +1950,8 @@ HOUSING_CATS = [   # in the order a building lives: designed, built as a landmar
       ("alidoost-and-partners.html", "علی‌دوست و همکاران", "Alidoost and Partners"),
       ("zandigan-architects.html", "زندیگان", "Zandigan"),
       ("at-design-architects.html", "ای‌تی دیزاین", "AT Design"),
+      ("isatis-architecture.html", "ایساتیس", "Isatis"),
+      ("arad-architecture-office.html", "دفتر آراد", "ARAD"),
       ("iran-unesco.html", "آثار جهانی ایران", "Iran's World Heritage sites"),
       ("artwork-w305-persepolis-apadana-reliefs.html", "پلکان آپادانا، تخت جمشید", "The Apadana staircase, Persepolis"),
       ("artist-a127-zaha-hadid.html", "زاها حدید", "Zaha Hadid"), ("artist-a130-tadao-ando.html", "تادائو آندو", "Tadao Ando"),
