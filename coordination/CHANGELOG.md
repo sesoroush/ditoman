@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-04 · Six reports: human skills, household budget, weather and the economy, Korean shipyards, data leaks, five lessons from exporters (Claude, project chat)
+
+- New FA/EN page, PDF and images: seven-human-skills-ai-makes-more-valuable-2027 household-budget-high-inflation-ten-rules-iran how-weather-moves-world-economy-el-nino-2026 south-korea-shipbuilding-smaller-share-bigger-profit my-data-leaked-what-to-do-three-checks-iran iranian-firms-exported-more-hard-year-five-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Also: new company record iran-glass-wool (FA/EN) for the exporters report, with two-way links; the Korean shipyards report is linked from the records of sadra and isoico, and the exporters report from alvand-tile.
+
 ## 2027-01-01 · CL-2027-01-01-03 · Ten guides: scams, Iraq market, PMI, crypto rules, stadium finance, remote work, order book, seasons, central-bank calendar, transformers (Claude, project chat)
 
 - New FA/EN page, PDF and images: bitcoin-price-forecasts-2026-scorecard seven-signs-online-scam-first-hour iraq-market-guide-iranian-producers-2026 what-is-pmi-shamekh-how-to-read-iran-2026 crypto-rules-dubai-singapore-hong-kong-2026 manchester-united-100000-stadium-financing-lessons cities-compete-remote-workers-2026-lessons order-book-explained-bid-ask-depth-walls how-seasons-move-economy-power-gas-saffron central-bank-rate-decision-dates-2027-calendar india-electrical-equipment-exports-2035-iran-lessons niroutrans (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
