@@ -1,0 +1,34 @@
+name: Build test (nothing is published)
+on:
+  push:
+    branches: ["claude/build-check-20270101"]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*.html
+            /_config.yml
+            /*.js
+            /telegram/
+            /data/
+            /drafts/
+            /brand/
+          sparse-checkout-cone-mode: false
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+          future: false
+          token: ${{ github.token }}
+      - run: |
+          find . -path ./_site -prune -o -path ./.git -prune -o -type f -print | sed 's#^\./##' | grep -v '^\.' | sort > /tmp/src; (cd _site; find . -type f | sed 's#^\./##' | sort > /tmp/out)
+          echo "RESULT html outside root: $(grep '/' /tmp/out | grep -c '\.html$')"; grep '/' /tmp/out | grep '\.html$' | sed 's#/[^/]*$##' | sort | uniq -c | sort -rn | head -12 | sed 's/^/RESULT /'
+          echo "RESULT md: $(grep -c '\.md$' /tmp/out)"; echo "RESULT source files not published, by type:"; comm -23 /tmp/src /tmp/out | sed 's/.*\.//' | sort | uniq -c | sort -rn | head | sed 's/^/RESULT /'
+          comm -23 /tmp/src /tmp/out | grep -v '\.md$' | grep -vE '^_config' | sed 's#\(.*\)/.*#\1#' | sort | uniq -c | sort -rn | head -12 | sed 's/^/RESULT other /'
+          echo "RESULT root html $(grep -v / /tmp/out | grep -c html) of $(grep -v / /tmp/src | grep -c html)"
