@@ -26,7 +26,7 @@ At the end of the month, sort the payments into three piles: things you must pay
 Do not judge the numbers. This first month is only for seeing.
 
 ## One well-known rule of thumb: 50/30/20
-In her 2005 book *All Your Worth*, the American lawyer and later senator Elizabeth Warren described a simple split of take-home pay, the money that actually reaches your account after tax.
+In her 2005 book “All Your Worth”, the American lawyer and later senator Elizabeth Warren described a simple split of take-home pay, the money that actually reaches your account after tax.
 
 **50% for needs:** housing, utilities, transport, groceries, basic clothing, insurance, health care and the minimum payments on debts.
 

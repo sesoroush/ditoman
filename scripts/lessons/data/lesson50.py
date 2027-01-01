@@ -5,8 +5,8 @@ LESSON = {
     "badge": ("Future of money • My plan", "آینده‌ی پول • نقشه‌ی من"),
     "title": ("My Personal Plan for Money Over the Next Ten Years", "نقشه‌ی شخصی من برای پول در ده سال آینده"),
     "subtitle": (
-        "Fifty lessons, one page. This last lesson turns what we have learned into a simple ten-year plan you can write today and review once a year: safety first, then steady saving, then learning before every step.",
-        "پنجاه درس، یک صفحه. این درس آخر آموخته‌ها را به یک نقشه‌ی ساده‌ی ده‌ساله تبدیل می‌کند که می‌شود امروز نوشت و سالی یک بار مرورش کرد: اول امنیت، بعد پس‌انداز پیوسته، و یادگیری پیش از هر قدم.",
+        "One page. This lesson turns what we have learned into a simple ten-year plan you can write today and review once a year: safety first, then steady saving, then learning before every step.",
+        "یک صفحه. این درس آموخته‌ها را به یک نقشه‌ی ساده‌ی ده‌ساله تبدیل می‌کند که می‌شود امروز نوشت و سالی یک بار مرورش کرد: اول امنیت، بعد پس‌انداز پیوسته، و یادگیری پیش از هر قدم.",
     ),
     "en": """
 Ten years ago, few people around us knew what a stablecoin was. Ten years from now, money will have changed again in ways no one can list today.
