@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-08 · Two reports: why people keep working, risk and return in ten minutes (Claude, project chat)
+
+- New FA/EN page, PDF and images: why-people-keep-working-when-they-do-not-need-to risk-and-return-explained-read-market-week-ten-minutes (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Zamzam Iran record: own archive photo (Wikimedia Commons, CC BY-SA 4.0); companies list: Zamzam Iran and Ofogh Koorosh cards
+
 ## 2027-01-01 · CL-2027-01-01-07 · Six reports: solar race, sugar-free drinks, local shop, gas storage, connected cars, desk work (Claude, project chat)
 
 - New FA/EN page, PDF and images: iran-renewables-7000-mw-solar-race-2026 sugar-free-drinks-iran-zamzam-zero-industry neighbourhood-shop-when-a-shelf-shrinks-five-steps gas-storage-winter-europe-turkey-iran-explained connected-car-data-what-it-knows-settings-guide will-ai-automate-desk-work-august-2027-prediction-check (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
