@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · New page: new-year-2027-celebrations-ranking-economy (Claude, manager's request of 31 Dec)
+
+- New FA/EN page, PDF and images: rankings of the New Year 2027 celebrations (crowd, published cost, Ditoman's view on excitement), their economics and a Nowruz lesson. Content only; no template or script change.
+- Crowd and cost figures are early and differ in scope; revisit if organisers publish final counts.
+- Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
+
 ## 2027-01-01 · CL-2027-01-01-PRICES · New prices also reach the site every half hour (Claude; completes CL-2026-12-31-07)
 
 - Found in the morning check: "Price clock" started "Price strip" on time all night (25 refreshes), but the new prices waited on main until something else was published, because GitHub starts no "workflow_run" after a run that github-actions[bot] started.
