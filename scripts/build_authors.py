@@ -13,6 +13,7 @@ when needed, single pages that belong to someone else. From it this script:
 build_seo.py reads the same file (author_of) and names the editor as the Person author of each article.
 Run before build_en_pages.py: the English twins are made from these pages. Running it twice changes nothing.
 """
+import datetime
 import html
 import json
 import pathlib
@@ -21,6 +22,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from report.jalali import g2j  # noqa: E402
 import fa_only  # noqa: E402  (the English half of a Persian page, kept packed in it)
 BASE = "https://ditoman.com/"
 DATA = json.loads((ROOT / "data" / "authors.json").read_text(encoding="utf-8"))
@@ -102,12 +104,41 @@ def person_ld(pid, lang="fa"):
             "jobTitle": p["fa"] if lang == "fa" else p["en"], "worksFor": {"@id": BASE + "#organization"}}
 
 
-def byline(name):
+_SEO = None
+JMONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
+
+
+def published(name, text):
+    """(ISO time, Persian date, English date) of a report: the time build_seo.py gives in its NewsArticle data, in Tehran time.
+    None for lessons, book summaries and pages that are not reports. The reader sees the same day that search engines are
+    told (manager's order, 1 Jan 2027: a reader who arrives on a report must see how new it is)."""
+    global _SEO
+    m = re.search(r'"@type": "NewsArticle".*?"datePublished": "([^"]+)"', text, re.S)
+    when = m.group(1) if m else ""
+    if not when:
+        if _SEO is None:
+            import build_seo as _SEO
+        base = _SEO.base_of(name)
+        if base not in _SEO.ARTICLES or base in _SEO.BOOKS:
+            return None
+        when = _SEO.first_time(base) or _SEO.first_time(name)   # a new report: the same answer build_seo.py gives after this
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", when):
+        return None
+    d = datetime.datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ") + datetime.timedelta(hours=3, minutes=30)
+    y, mo, da = g2j(d.year, d.month, d.day)
+    fa = f"{da} {JMONTHS[mo - 1]} {y}".translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+    return when, fa, f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+def byline(name, text=""):
     pid, p, desk = author_of(name)
     dfa, den, hub = DESK_NAMES.get(desk, DESK_NAMES["markets"])
     link = f'<a href="author-{pid}.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{esc(p["code"])}</a>'
+    day = published(name, text)
+    dfa_at = f'<time datetime="{day[0]}">{day[1]}</time> · ' if day else ""
+    den_at = f'<time datetime="{day[0]}">{day[2]}</time> · ' if day else ""
     return (f'{BSTART}<p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85">'
-            f'{t(f"میز {esc(dfa)} · ویرایش: {link}", f"{esc(den)} desk · Edited by {link}")}</p>{BEND}')
+            f'{t(f"{dfa_at}میز {esc(dfa)} · ویرایش: {link}", f"{den_at}{esc(den)} desk · Edited by {link}")}</p>{BEND}')
 
 
 def put_byline(path):
@@ -117,7 +148,7 @@ def put_byline(path):
     m = re.search(r"</h1>((?:\s*<div data-h1[^>]*>.*?</div><!--/h1-->|\s*<p class=\"subtitle\"[^>]*>.*?</p>)*)", s2, flags=re.S)
     if not m:
         return False
-    new = s2[:m.end()] + "\n" + byline(path.name) + s2[m.end():]
+    new = s2[:m.end()] + "\n" + byline(path.name, s2) + s2[m.end():]
     if new != s:
         path.write_text(new, encoding="utf-8")
         return True

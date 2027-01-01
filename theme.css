@@ -2119,6 +2119,11 @@ body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 0; }
 @media (max-width: 960px) { body:not(#_) .fp-pair > .dm-sec + .dm-sec { margin-top: 30px !important; } }
 @media (max-width: 600px) { body:not(#_) .fp-nav.dm-sec h2 { font-size: 25px; } }
 
+/* Lesson facts (level, time, step, quiz) and the PDF button come after the headline, not before it (1 Jan 2027): the page
+   head is a flex column with numbered parts, and a part without a number went to the top. */
+body[data-sk="a"] .hero .pdfdl { order: 4; align-self: flex-start; }
+body[data-sk="a"] .hero .meta-grid { order: 6; margin-top: 22px; }
+
 /* living sky (Master V4.0 section 3; written by scripts/build_front.live_css) */
 @property --sk1 { syntax: "<color>"; inherits: false; initial-value: #000; }
 @property --sk2 { syntax: "<color>"; inherits: false; initial-value: #000; }

@@ -2,6 +2,16 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-PATH · First fixes on the reader's path, before the advertisements (Claude, on the manager's order of 1 Jan; FREEZE exception)
+
+- `_config.yml`: markdown sources (`*.md`) are no longer published. Jekyll had made a bare page without menu or design of each of about 1,300 files (Telegram posts, drafts, article sources), open to search engines under the same title. The files stay in the repository; nothing on the site links to them.
+- Reports show their publication day (Tehran time) before the desk name, the same time as in the NewsArticle data, and carry `article:published_time` (`build_authors.py`, `build_seo.py`). Lessons and book summaries stay without a date.
+- Share picture of reports: the 1200x630 `og.jpg` or the 1600 px cover instead of the 800 px one (`share_picture` in `build_seo.py`); Google's large card asks for 1200 px.
+- Lesson pages: the headline comes first again; level, time, step and quiz stand under the picture. Reports: the PDF button stands under the introduction, not above the headline (`scripts/skin.css`, `theme.css`).
+- Learn: 100 lessons in title and description (was 80).
+- `join-bar.js`: a click on one of our channels is counted as `join_click` in Analytics (channel and page) and `join-<channel>` in GoatCounter.
+- The pages themselves are rebuilt by "Search upkeep" after this push. Rollback: revert this commit.
+
 ## 2027-01-01 · CL-2027-01-01-ARCHITECTS · تکمیل و اصلاح گزارش معماران تهران (Claude, project chat) — دستور مدیر، ۱ ژانویه
 
 - نوع: محتوا. ورودی، PDF «پشت نمای تهران» (پیوست تحریریه، ساخته ChatGPT) که مدیر فرستاد و خواست در همان صفحه بیاید. صفحه `tehran-architects-landmark-buildings-styles` (فارسی و انگلیسی) و PDF آن دوباره ساخته شد؛ نشانی، عنوان، جلد، شناسه بخش‌ها و تاریخ نخستین انتشار همان است.

@@ -227,6 +227,18 @@ def crumbs(*items):
 OG_OVERRIDE = {"iran-free-zone-car-imports-1405.html": "editorial/iran-free-zone-car-imports-1405/og.jpg", "mammoth-carbon-removal-2026.html": "editorial/mammoth-carbon-removal-2026/og.jpg", "real-profit-toman-dollar-gold.html": "editorial/real-profit-toman-dollar-gold/og.jpg", "shaparak-iran-card-payments-aban-1405.html": "editorial/shaparak-iran-card-payments-aban-1405/og.jpg", "europe-political-gaps-euro-dollar-gold-2027.html": "editorial/europe-political-gaps-euro-dollar-gold-2027/og.jpg", "laser-grid-vegetation-iran.html": "editorial/laser-grid-vegetation-iran/og.jpg", "dubai-abu-dhabi-capital-security-mirage.html": "editorial/dubai-abu-dhabi-capital-security-mirage/og.jpg", "digital-euro-deal-december-2026.html": "editorial/digital-euro-deal-december-2026/og.jpg", "cost-of-non-expert-decisions.html": "editorial/cost-of-non-expert-decisions/og.jpg", "urban-night-economy-interactive-lighting.html": "editorial/urban-night-economy-interactive-lighting/og.jpg", "rare-earth-free-motor-ornl-borgwarner.html": "editorial/rare-earth-free-motor-ornl-borgwarner/og.jpg", "philosophy-art-of-living-stoicism-descartes-existentialism.html": "editorial/philosophy-art-of-living-stoicism-descartes-existentialism/og.jpg", "rolls-royce-zeekr-ultra-luxury-redefined.html": "editorial/rolls-royce-zeekr-ultra-luxury-redefined/og.jpg", "gulf-shared-economic-security.html": "editorial/gulf-shared-economic-security/og.jpg", "starlink-dual-use-connectivity.html": "editorial/starlink-dual-use-connectivity/og.jpg", "ai-neuralese-human-oversight.html": "editorial/ai-neuralese-human-oversight/og.jpg", "farre-iran-2026-technology-industry.html": "editorial/farre-iran-2026-technology-industry/og.jpg"}
 
 
+def share_picture(image):
+    """A report's 800 px cover gives way to the 1200x630 copy (og.jpg) or the 1600 px one that lies next to it: Google's
+    large picture card (Discover, Top stories) and share previews ask for 1200 px or more (1 Jan 2027)."""
+    m = re.fullmatch(r"(editorial/[^/]+/)16x9-800\.webp", image)
+    if m:
+        for bigger in ("og.jpg", "16x9-1600.webp"):
+            size = image_size(ROOT / (m.group(1) + bigger))
+            if size and size[0] >= 1200:
+                return m.group(1) + bigger
+    return image
+
+
 def hero_image(text):
     for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text):
         if "logo" not in src and not src.startswith(("http", "data:", "brand/")):   # brand/: header and footer logos (V4.0)
@@ -547,6 +559,7 @@ def process(path):
     if existing_img in ("og-image.jpg", "og-home.jpg"):   # the site-wide share picture is now the homepage view (manager, 4 Dec 2026)
         existing_img = ""
     image = OG_OVERRIDE.get(base_of(name)) or (hero_image(bare) if is_article else (existing_img or "og-site.jpg"))
+    image = share_picture(image)
     e = lambda s: html.escape(s, quote=True)
 
     tags = []
@@ -562,6 +575,10 @@ def process(path):
     want('og:title', f'<meta property="og:title" content="{e(title)}" />')
     want('og:description', f'<meta property="og:description" content="{e(desc)}" />')
     want('og:url', f'<meta property="og:url" content="{url}" />')
+    if is_article and base_of(name) in ARTICLES and base_of(name) not in BOOKS:   # aggregators and messengers read the date here
+        when = first_time(base_of(name)) or first_time(name)
+        if when:
+            want('article:published_time', f'<meta property="article:published_time" content="{when}" />')
     want('og:image', f'<meta property="og:image" content="{BASE}{image}" />')
     dims = image_size(ROOT / image.split("?")[0])
     if dims:   # share previews draw at the right shape on the first share (Facebook, LinkedIn, WhatsApp)
