@@ -11,6 +11,7 @@
 
 - `scripts/page_photos.py` and `data/page-photos.json`: one licensed picture, caption, author and licence as the first thing inside `<main>`: price pages, calculators, stock hall, calendar, licence guide, services, about, contact and others. The pictures were already on the site (report photos and tool photos). `scripts/build_chrome.py` calls it on every page build, so the English twins get it too.
 - Style in `scripts/skin.css` (written to theme.css). Left out in print. Home page untouched.
+- Second step, 21:55: 37 of the 55 pictures replaced from the manager's reviewed package (Ditoman-A), cropped for the frame, in `img/page-photos/`; author and licence of each matched with Wikimedia Commons the same evening.
 - To change a picture, edit the JSON file. Rollback: revert this commit.
 
 ## 2027-01-01 · CL-2027-01-01-COMPANIES · Company bank: real photos, logos in place of the repeated drawings (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)

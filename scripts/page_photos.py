@@ -32,6 +32,7 @@ def t(fa, en):
 def figure(p):
     kind = " pg-obj" if p.get("object") else ""
     kind += " pg-dark" if p.get("dark") else ""
+    pos = f' style="object-position:{e(p["pos"])}"' if p.get("pos") else ""   # which part stays in the low frame
     by = ""
     if p.get("author"):
         fa = "مالکیت عمومی" if p["licence"].lower().startswith("public domain") else p["licence"]
@@ -39,7 +40,7 @@ def figure(p):
         if p.get("licence_url"):
             lic = f'<a href="{e(p["licence_url"])}" rel="noopener license">{lic}</a>'
         by = f' <a href="{e(p["page"])}" rel="noopener"><bdi translate="no">{e(p["author"])}</bdi></a> <span class="pg-l">{lic}</span>'
-    return (f'{START}<figure class="pg-ph{kind}"><img src="{e(p["file"])}" width="{p["w"]}" height="{p["h"]}" alt="" fetchpriority="high" decoding="async">'
+    return (f'{START}<figure class="pg-ph{kind}"><img src="{e(p["file"])}" width="{p["w"]}" height="{p["h"]}" alt=""{pos} fetchpriority="high" decoding="async">'
             f'<figcaption><span class="pg-c">{t(p["fa"], p["en"])}</span>{by}</figcaption></figure>{END}')
 
 
