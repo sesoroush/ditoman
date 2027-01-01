@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+<title>هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول | دیتومان</title>
+<meta name="description" content="هفت نشانه‌ای که می‌شود روی در یخچال چسباند، یک نمونه واقعی از پیامک کالابرگ و شش کاری که در ساعت اول پس از رفتن پول باید انجام داد." />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: "IRANYekanX Fa", Arial, Helvetica, sans-serif;
+background: radial-gradient(circle at top, #12343b 0%, #071116 35%, #03070a 100%);
+color: #f4f7f8;
+line-height: 1.7;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+.container {
+width: 90%;
+max-width: 1180px;
+margin: 0 auto;
+}
+header {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: rgba(4, 10, 14, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(68, 221, 204, 0.18);
+}
+.nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 0;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.brand-logo {
+width: 42px;
+height: 42px;
+object-fit: contain;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.04);
+padding: 3px;
+box-shadow: 0 0 14px rgba(127, 245, 222, 0.18);
+}
+.logo-text {
+font-size: 1.25rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: #7ff5de;
+}
+.nav-links {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+.nav-links a {
+color: #d8ffff;
+transition: 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+color: #7ff5de;
+}
+.hero {
+padding: 70px 0 34px;
+}
+.hero-image {
+width: 100%;
+border-radius: 28px;
+overflow: hidden;
+border: 1px solid rgba(127, 245, 222, 0.2);
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+margin-bottom: 34px;
+}
+.hero-image img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+display: block;
+}
+.lesson-badge {
+display: inline-block;
+margin-bottom: 16px;
+padding: 8px 16px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.1);
+border: 1px solid rgba(127, 245, 222, 0.22);
+color: #7ff5de;
+font-size: 0.9rem;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+h1 {
+font-size: clamp(2.2rem, 5vw, 4.4rem);
+line-height: 1.1;
+margin-bottom: 14px;
+color: #ffffff;
+}
+.subtitle {
+max-width: 850px;
+color: #b8d7d9;
+font-size: 1.12rem;
+margin-bottom: 24px;
+}
+.meta-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 14px;
+margin-top: 24px;
+}
+.meta-box {
+border-radius: 18px;
+padding: 16px;
+background: rgba(127, 245, 222, 0.08);
+border: 1px solid rgba(127, 245, 222, 0.16);
+}
+.meta-box span {
+display: block;
+color: #7ff5de;
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-bottom: 4px;
+}
+.meta-box strong {
+color: #ffffff;
+font-size: 1rem;
+}
+.section {
+padding: 42px 0;
+}
+.section-title {
+font-size: 2rem;
+color: #ffffff;
+margin-bottom: 14px;
+}
+.section-subtitle {
+color: #a7c6c9;
+margin-bottom: 26px;
+max-width: 850px;
+}
+.language-toggle {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 26px;
+}
+.lang-button {
+border: 1px solid rgba(127, 245, 222, 0.32);
+background: rgba(127, 245, 222, 0.12);
+color: #7ff5de;
+padding: 12px 22px;
+border-radius: 999px;
+font-weight: 700;
+cursor: pointer;
+}
+.lang-button.active {
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+}
+.lesson-content {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 24px;
+padding: 32px;
+}
+.lesson-content p {
+color: #c1dbde;
+margin-bottom: 18px;
+font-size: 1.05rem;
+}
+.lesson-content h3 {
+color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;
+}
+.lesson-content h3:first-child {
+margin-top: 0;
+}
+.check-number {
+color: #7ff5de;
+font-weight: 800;
+}
+.fa {
+direction: rtl;
+text-align: right;
+display: none;
+}
+.en {
+display: block;
+}
+.grid-two {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 22px;
+}
+.card {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.card h3 {
+color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;
+}
+.card ul {
+padding-left: 22px;
+color: #a8c4c7;
+}
+.card li {
+margin-bottom: 8px;
+}
+.self-check {
+background:
+radial-gradient(circle at top left, rgba(127, 245, 222, 0.14), transparent 34%),
+linear-gradient(135deg, rgba(8, 18, 24, 0.92), rgba(10, 39, 45, 0.9));
+border: 1px solid rgba(127, 245, 222, 0.22);
+border-radius: 24px;
+padding: 32px;
+}
+.self-check p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.quiz-list {
+display: grid;
+gap: 18px;
+}
+.quiz-item {
+background: rgba(8, 18, 24, 0.86);
+border: 1px solid rgba(78, 227, 206, 0.14);
+border-radius: 22px;
+padding: 24px;
+}
+.quiz-item h3 {
+color: #ffffff;
+margin-bottom: 10px;
+}
+.quiz-item p {
+color: #a8c4c7;
+margin-bottom: 8px;
+}
+.answer {
+color: #7ff5de !important;
+font-weight: 700;
+}
+.instagram-box {
+background: linear-gradient(135deg, rgba(73, 227, 194, 0.12), rgba(111, 66, 193, 0.16), rgba(255, 191, 73, 0.08));
+border: 1px solid rgba(127, 245, 222, 0.18);
+border-radius: 24px;
+padding: 30px;
+}
+.instagram-box p {
+color: #c1dbde;
+margin-bottom: 18px;
+}
+.cta-row {
+display: flex;
+gap: 14px;
+flex-wrap: wrap;
+margin-top: 22px;
+}
+.button {
+display: inline-block;
+padding: 12px 22px;
+border-radius: 999px;
+background: rgba(127, 245, 222, 0.12);
+border: 1px solid rgba(127, 245, 222, 0.32);
+color: #7ff5de;
+font-weight: 700;
+}
+.cta {
+display: inline-block;
+padding: 14px 26px;
+border-radius: 999px;
+background: linear-gradient(90deg, #49e3c2, #2db7ff);
+color: #041015;
+font-weight: 700;
+box-shadow: 0 0 24px rgba(73, 227, 194, 0.28);
+}
+footer {
+border-top: 1px solid rgba(127, 245, 222, 0.12);
+padding: 28px 0 40px;
+color: #8fb2b7;
+text-align: center;
+font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 640px) {
+.nav {
+flex-direction: column;
+gap: 14px;
+}
+.nav-links {
+justify-content: center;
+gap: 16px;
+}
+.meta-grid,
+.grid-two {
+grid-template-columns: 1fr;
+}
+.lesson-content,
+.self-check {
+padding: 24px;
+}
+}
+.lesson-content li{margin-bottom:12px}
+.tw table{table-layout:auto;width:100%;min-width:480px !important}
+.tw td,.tw th{white-space:normal !important;word-break:keep-all;overflow-wrap:normal;vertical-align:top}
+blockquote{border-right:4px solid #ffc94a;background:rgba(255,201,74,.07);padding:14px 18px;border-radius:10px;margin:18px 0;font-weight:700}
+.en blockquote{border-right:0;border-left:4px solid #ffc94a}
+/* sh:start */
+.lesson-content h2[data-sh]{color: #ffffff;
+font-size: 1.3rem;
+margin-top: 28px;
+margin-bottom: 12px;}
+.lesson-content h2[data-sh]:first-child{margin-top: 0;}
+.card h2[data-sh]{color: #ffffff;
+margin-bottom: 12px;
+font-size: 1.25rem;}
+.quiz-item h2[data-sh]{color: #ffffff;
+margin-bottom: 10px;}
+/* sh:end */
+</style>
+<script>try{if(localStorage.getItem("ditoman-lang")==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}</script>
+  <link rel="stylesheet" href="theme.css?v=20261204b" />
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="fa" href="https://ditoman.com/seven-signs-online-scam-first-hour.html" />
+  <link rel="alternate" hreflang="en" href="https://ditoman.com/seven-signs-online-scam-first-hour.en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ditoman.com/seven-signs-online-scam-first-hour.html" />
+  <!-- hreflang:end -->
+<!-- seo:start -->
+<link rel="canonical" href="https://ditoman.com/seven-signs-online-scam-first-hour.html" />
+<link rel="icon" href="favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" /><link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:site_name" content="Ditoman" />
+<meta property="og:title" content="هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول | دیتومان" />
+<meta property="og:description" content="هفت نشانه‌ای که می‌شود روی در یخچال چسباند، یک نمونه واقعی از پیامک کالابرگ و شش کاری که در ساعت اول پس از رفتن پول باید انجام داد." />
+<meta property="og:url" content="https://ditoman.com/seven-signs-online-scam-first-hour.html" />
+<meta property="og:image" content="https://ditoman.com/editorial/seven-signs-online-scam-first-hour/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول | دیتومان" />
+<meta name="robots" content="max-image-preview:large" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول | دیتومان" />
+<meta name="twitter:description" content="هفت نشانه‌ای که می‌شود روی در یخچال چسباند، یک نمونه واقعی از پیامک کالابرگ و شش کاری که در ساعت اول پس از رفتن پول باید انجام داد." />
+<meta name="twitter:image" content="https://ditoman.com/editorial/seven-signs-online-scam-first-hour/og.jpg" />
+<link rel="alternate" type="application/rss+xml" title="دیتومان — تازه‌ترین گزارش‌ها" href="https://ditoman.com/feed.xml" />
+<link rel="preload" href="fonts/iranyekanx/IRANYekanXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "NewsArticle",
+   "@id": "https://ditoman.com/seven-signs-online-scam-first-hour.html#article",
+   "mainEntityOfPage": "https://ditoman.com/seven-signs-online-scam-first-hour.html",
+   "headline": "هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول",
+   "description": "هفت نشانه‌ای که می‌شود روی در یخچال چسباند، یک نمونه واقعی از پیامک کالابرگ و شش کاری که در ساعت اول پس از رفتن پول باید انجام داد.",
+   "image": "https://ditoman.com/editorial/seven-signs-online-scam-first-hour/og.jpg",
+   "inLanguage": "fa",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ditoman.com/author-sma.html#person",
+    "name": "SMA",
+    "url": "https://ditoman.com/author-sma.html",
+    "jobTitle": "سردبیر دیتومان و ویراستار میز اقتصاد و بازار",
+    "worksFor": {
+     "@id": "https://ditoman.com/#organization"
+    }
+   },
+   "publisher": {
+    "@type": "NewsMediaOrganization",
+    "@id": "https://ditoman.com/#organization",
+    "name": "Ditoman",
+    "alternateName": [
+     "دیتومان",
+     "DiToman",
+     "Ditoman TMN"
+    ],
+    "url": "https://ditoman.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ditoman.com/icon-512.png",
+     "width": 512,
+     "height": 512
+    },
+    "foundingDate": "2022",
+    "description": "دیتومان صنعت و فناوری ایران را با داده‌ی بازار، راستی‌آزمایی و درس‌های رایگان پول و کریپتو مستند می‌کند، به فارسی و انگلیسی.",
+    "sameAs": [
+     "https://www.instagram.com/ditoman.media/",
+     "https://t.me/Ditoman_tm",
+     "https://ble.ir/Ditoman",
+     "https://eitaa.com/DiToman",
+     "https://rubika.ir/DiToman"
+    ],
+    "publishingPrinciples": "https://ditoman.com/editorial.html",
+    "correctionsPolicy": "https://ditoman.com/editorial.html",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "editorial",
+     "url": "https://ditoman.com/contact.html",
+     "availableLanguage": [
+      "fa",
+      "en"
+     ]
+    }
+   },
+   "isAccessibleForFree": true
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "دیتومان",
+     "item": "https://ditoman.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول",
+     "item": "https://ditoman.com/seven-signs-online-scam-first-hour.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD13ZZBQL6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD13ZZBQL6');</script>
+<!-- seo:end -->
+</head>
+<body data-sk="a" data-nav="2">
+<header class="hd2">
+    <nav class="hd2-top" aria-label="بازارها | Markets"><a class="hd2-tl" href="prices.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">قیمت‌هـای بـــازار</span><span class="hd2-sr">قیمت‌های بازار</span></span><span class="i-en" lang="en">Market prices</span></a><a class="hd2-tl hd2-bourse" href="bourse.html"><svg class="hd2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="i-fa" lang="fa"><span aria-hidden="true">بـــورس</span><span class="hd2-sr">بورس</span></span><span class="i-en" lang="en">Stock exchange</span></a></nav>
+    <div class="wrap nav hd2-bar">
+      <div class="hd2-acc"><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"><i></i><i></i></span><span class="menu-word"><span class="i-fa" lang="fa">همه‌ی بخش‌ها</span><span class="i-en" lang="en">All sections</span></span></button></div>
+      <a class="brand" href="/" aria-label="Ditoman | دیتومان"><span class="lg lg-fa"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /></span><span class="lg lg-en"><span class="lg-sky" aria-hidden="true"></span><img class="brand-wm brand-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></span></a>
+      <div class="nav-right"></div>
+    </div>
+    <nav class="hd2-tabs" aria-label="اصلی | Main"><a href="/"><span class="i-fa" lang="fa">خانه</span><span class="i-en" lang="en">Home</span></a><a href="iran.html"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></a></nav>
+    <div class="menu-panel mp" id="menuPanel" hidden role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها | All sections">
+      <div class="wrap">
+        <div class="mp-cols"><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></p><div class="menu-grid"><a class="menu-tile" href="posts.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></span></a><a class="menu-tile" href="markets.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></span></a><a class="menu-tile" href="technology.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></span></a><a class="menu-tile" href="lights-on.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></span></a><a class="menu-tile" href="fact-check.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></span></a><a class="menu-tile" href="press.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></span></a><a class="menu-tile" href="world.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></p><div class="menu-grid"><a class="menu-tile" href="prices.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></span></a><a class="menu-tile" href="bourse.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></span></a><a class="menu-tile" href="calendar.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></p><div class="menu-grid"><a class="menu-tile" href="iran.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></span></a><a class="menu-tile" href="companies.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7 9h2M7 13h2M15 15h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company database</span></span></a><a class="menu-tile" href="markets-atlas.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z M12 7.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></span></a><a class="menu-tile" href="iran-services.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></span></a><a class="menu-tile" href="navigator.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></p><div class="menu-grid"><a class="menu-tile" href="learn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5-9-3.5z M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></span></a><a class="menu-tile" href="books.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></span></a><a class="menu-tile" href="learn-earn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></span></a><a class="menu-tile" href="tmn.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></p><div class="menu-grid"><a class="menu-tile" href="automotive.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6.5 16l1.4-4.6A2 2 0 0 1 9.8 10h4.4a2 2 0 0 1 1.9 1.4L17.5 16 M5 16v2.5M19 16v2.5 M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></span></a><a class="menu-tile" href="housing.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></span></a><a class="menu-tile" href="health.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M7 12h3l1.5-2.5 2 4 1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></span></a><a class="menu-tile" href="culture.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.2-1.7-.4-1 .3-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></span></a></div></section><section class="mp-col"><p class="mp-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></p><div class="menu-grid"><a class="menu-tile" href="about.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></span></a><a class="menu-tile" href="editorial.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7M7 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></span></a><a class="menu-tile" href="photo-credits.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></span></a><a class="menu-tile" href="contact.html"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></span></a><span class="mp-wp"><a class="menu-tile i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">وایت‌پیپر</span></a><a class="menu-tile i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer"><span class="mt-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-l">Whitepaper</span></a></span></div></section></div>
+        <p class="mp-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></p>
+        <div class="mp-ch"><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></div>
+      </div>
+    </div>
+  </header><!--nav1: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-->
+  <div class="tk" data-ph aria-hidden="true"></div>
+
+<style>
+.fa{display:block;font-family:"IRANYekanX Fa",Tahoma,Arial,sans-serif}
+html[data-lang="fa"] .hero .container,html[data-lang="fa"] .instagram-box{direction:rtl;text-align:right}
+.en{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.stat{border-radius:18px;padding:18px;background:rgba(127,245,222,.08);border:1px solid rgba(127,245,222,.16)}
+.stat b{display:block;font-size:2rem;color:#7ff5de;line-height:1.1}
+.stat span{color:#c1dbde;font-size:.95rem}
+.timeline{list-style:none;border-inline-start:2px solid rgba(127,245,222,.3);padding-inline-start:18px;margin-bottom:18px}
+.timeline li{color:#c1dbde;margin-bottom:10px}
+.timeline li strong{color:#7ff5de}
+.note{border-radius:18px;padding:18px 20px;background:rgba(255,191,73,.08);border:1px solid rgba(255,191,73,.25);margin:18px 0}
+.note p{margin-bottom:8px !important}
+.lesson-content ul{padding-inline-start:22px;color:#c1dbde;margin-bottom:18px}
+.lesson-content li{margin-bottom:6px}
+.sources li{word-break:break-word}
+.tw{overflow-x:auto;margin:14px 0 20px}.tw table{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.tw th,.tw td{padding:9px 10px;border-bottom:1px solid rgba(127,245,222,.15);text-align:start;vertical-align:top;color:#c1dbde}.tw th{color:#7ff5de;font-weight:700}.tw tr.me td{background:rgba(127,245,222,.07);color:#fff}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-image"><img lang="fa" src="editorial/seven-signs-online-scam-first-hour/16x9-800.webp" srcset="editorial/seven-signs-online-scam-first-hour/16x9-400.webp 400w, editorial/seven-signs-online-scam-first-hour/16x9-800.webp 800w, editorial/seven-signs-online-scam-first-hour/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="دستی که در تاریکی گوشی هوشمندی را نگه داشته و انگشتش روی صفحه است" onerror="this.parentElement.style.display='none'"><img lang="en" src="editorial/seven-signs-online-scam-first-hour/16x9-800.webp" srcset="editorial/seven-signs-online-scam-first-hour/16x9-400.webp 400w, editorial/seven-signs-online-scam-first-hour/16x9-800.webp 800w, editorial/seven-signs-online-scam-first-hour/16x9-1600.webp 1600w" sizes="(max-width: 600px) 92vw, 760px" width="1600" height="900" alt="A hand holding a smartphone in the dark with a finger on the screen" onerror="this.parentElement.style.display='none'"><p style="font-size:.82rem;opacity:.75;margin:6px 2px 0"><span lang="fa">گوشی هوشمند در دست؛ عکس نمادین: bohed و Océanos y dados، CC0.</span><span lang="en">A smartphone in the hand; illustrative photo: bohed and Océanos y dados, CC0.</span></p></div>
+<div class="lesson-badge"><span lang="en">News · Family security</span><span lang="fa">خبر و تحلیل · امنیت خانواده</span></div>
+<h1 lang="fa" dir="rtl" style="text-align:right">هفت نشانه کلاهبرداری آنلاین و کار درست در ساعت اول</h1>
+<div data-h1 lang="en">Seven signs of an online scam and the first hour</div><!--/h1-->
+<p class="subtitle" lang="fa" dir="rtl" style="text-align:right">یک لحظه صبر کن</p>
+<p class="subtitle" lang="en">One moment, please</p>
+<!-- byline:start (scripts/build_authors.py) --><p class="dm-by" style="order:4;margin:10px 0 16px;font-size:0.92rem;opacity:0.85"><span class="i-fa" lang="fa"><time datetime="2026-12-24T15:13:03Z">۳ دی ۱۴۰۵</time> · میز علم و فناوری · ویرایش: <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span><span class="i-en" lang="en"><time datetime="2026-12-24T15:13:03Z">24 December 2026</time> · Science &amp; Technology desk · Edited by <a href="author-sa.html" rel="author" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SA</a></span></p><!-- byline:end -->
+<div class="stats">
+<div class="stat"><b lang="fa">۷۳٪</b><b lang="en">73%</b><span lang="fa">مالباخته‌هایی که هشدار را شنیده بودند</span><span lang="en">Victims who had heard the warning</span></div>
+<div class="stat"><b lang="fa">۱ ساعت</b><b lang="en">1 hour</b><span lang="fa">زمان طلایی برگشت پول</span><span lang="en">Golden time for getting money back</span></div>
+<div class="stat"><b lang="fa">۱۹٪−</b><b lang="en">−19%</b><span lang="fa">جرم سایبری در پنج ماه اول ۱۴۰۵</span><span lang="en">Cybercrime in the first five months of 1405</span></div>
+</div>
+</div>
+</section>
+<section class="section"><div class="container">
+<div class="language-toggle"><button class="lang-button active" onclick="showLanguage('fa')">فارسی</button><button class="lang-button" onclick="showLanguage('en')">English</button></div>
+<div class="lesson-content fa" id="fa-content" dir="rtl" style="text-align:right">
+<h2 data-sh>در یک نگاه</h2>
+<blockquote>بیشتر قربانی‌های کلاهبرداری آنلاین قبلاً هشدارش را شنیده بودند. پلیس فتا می‌گوید ۷۳ درصد مالباخته‌ها چنین بوده‌اند. پس مسئله ندانستن نیست؛ مسئله همان یک دقیقه‌ای است که عجله، ترس یا خوشحالی جای فکر را می‌گیرد.</blockquote>
+<p>این گزارش برای همان یک دقیقه است: هفت نشانه‌ای که می‌شود روی در یخچال چسباند، و کارهایی که اگر پول رفت باید در یک ساعت اول انجام داد.</p>
+<h2 data-sh id="s1"><span class="check-number">۱.</span> چقدر رایج است؟</h2>
+<div class="tw"><table><thead><tr><th>کجا</th><th>عدد</th><th>منبع</th></tr></thead><tbody><tr><td>۴۲ کشور، ۱۲ ماه</td><td>۶۴ درصد بزرگسالان با کلاهبرداری روبه‌رو شدند</td><td>اتحاد جهانی ضد کلاهبرداری، ۲۰۲۶</td></tr><tr><td>۴۲ کشور</td><td>۹ درصد پول از دست دادند</td><td>همان</td></tr><tr><td>آمریکا، ۲۰۲۵</td><td>۲۰٫۹ میلیارد دلار زیان گزارش‌شده</td><td>FBI</td></tr><tr><td>ایران</td><td>کلاهبرداری و برداشت غیرمجاز در صدر پرونده‌ها</td><td>پلیس فتا، دی ۱۴۰۵</td></tr><tr><td>ایران، پنج ماه اول ۱۴۰۵</td><td>۱۹ درصد جرم سایبری کمتر از سال پیش</td><td>پلیس فتا</td></tr></tbody></table></div>
+<p>ردیف آخر امیدبخش است. آموزش و قفل‌های تازه بانکی اثر دارد.</p>
+<h2 data-sh id="s2"><span class="check-number">۲.</span> هفت نشانه</h2>
+<p>1. پیام بی‌مقدمه از یک نام آشنا. بانک، قوه قضاییه، پست، یک فروشگاه بزرگ یا حتی دوست شما. نام و شماره روی صفحه را می‌شود جعل کرد.</p>
+<p>2. لینک یا فایل نصبی داخل پیام. کالابرگ، سهام عدالت، ابلاغیه، بسته پستی، دعوت عروسی. پلیس فتا گفته است هر پیامک کالابرگ که لینک داشته باشد رسمی نیست.</p>
+<p>3. عجله. «تا یک ساعت دیگر حسابتان بسته می‌شود.» کسی که نمی‌گذارد فکر کنید، دلیلی دارد.</p>
+<p>4. جایزه، سود تضمینی یا مشکل ناگهانی. یا خیلی خوب است یا خیلی بد. هیچ سودی تضمینی نیست.</p>
+<p>5. درخواست رمز، کد یا عکس کارت. کد پیامکی مثل کلید خانه است. هیچ کارمند واقعی آن را نمی‌خواهد.</p>
+<p>6. روش پرداخت خاص. کارت به کارت به نام یک آدم ناشناس، رمزارز یا کارت هدیه؛ راه‌هایی که برگشت پول سخت است.</p>
+<p>7. به کسی نگو. می‌خواهد تلفن را قطع نکنید، با خانواده حرف نزنید یا گفتگو را به یک پیام‌رسان دیگر ببرید.</p>
+<p>یک نشانه یعنی مکث. دو نشانه یعنی نه.</p>
+<h2 data-sh id="s3"><span class="check-number">۳.</span> یک نمونه واقعی</h2>
+<p>پاییز ۱۴۰۵ پیامک‌هایی با عنوان «ثبت‌نام کالابرگ جدید» و «افزایش اعتبار کالابرگ» به گوشی مردم رسید. لینک، صفحه‌ای شبیه سایت رسمی باز می‌کرد یا برنامه‌ای نصب می‌شد که به پیامک‌ها دسترسی داشت. پلیس تهران گروه سازنده را با ۵٫۴ میلیارد تومان کلاهبرداری دستگیر کرد.</p>
+<p>حالا هفت نشانه را روی آن بگذارید: نام آشنا، لینک، وعده پول، درخواست اطلاعات. چهار از هفت. همین فهرست کافی بود.</p>
+<h2 data-sh id="s4"><span class="check-number">۴.</span> چرا آدم‌های باهوش هم گول می‌خورند؟</h2>
+<ul><li>۶۹ درصد مردم مطمئن‌اند کلاهبرداری را می‌شناسند؛ همین اطمینان نگهبان را خواب می‌کند.</li><li>یک‌پنجم کلاهبرداری‌ها در کمتر از یک روز از اولین تماس تمام می‌شود.</li><li>۵۱ درصد کسانی که پول از دست داده‌اند، بیش از یک بار از دست داده‌اند.</li><li>صدا و تصویر ساختگی هم اضافه شده است. در آمریکا بیش از ۲۲ هزار شکایت سال ۲۰۲۵ به هوش مصنوعی ربط داشت.</li></ul>
+<p>پس قربانی شدن نشانه کم‌هوشی نیست. نشانه این است که پیام در لحظه درست به آدم خسته رسیده است.</p>
+<h2 data-sh id="s5"><span class="check-number">۵.</span> خرید آنلاین، دام هر روزه</h2>
+<p>در گزارش جهانی ۲۰۲۶ خرید، سرمایه‌گذاری و «پول غیرمنتظره» سه نوعی‌اند که مردم بیش از همه با آن‌ها درگیر می‌شوند. برای خرید چهار عادت کافی است:</p>
+<ul><li>روی نماد اعتماد کلیک کنید و ببینید صفحه رسمی به نام همان فروشگاه باز می‌شود، نه فقط یک عکس.</li><li>پرداخت را داخل همان سایت یا اپ انجام دهید. فروشنده‌ای که می‌گوید بیرون از برنامه کارت به کارت کن، پشتیبانی را از شما می‌گیرد.</li><li>قیمت خیلی پایین را شانس ندانید؛ نشانه سوم و چهارم را با هم دارد.</li><li>بیعانه را فقط وقتی بدهید که کالا یا خانه را خودتان دیده باشید.</li></ul>
+<h2 data-sh id="s6"><span class="check-number">۶.</span> یک ساعت اول</h2>
+<p>رئیس پلیس فتای اصفهان می‌گوید زمان طلایی برگشت پول، یک ساعت پس از برداشت است. به ترتیب:</p>
+<p>1. به بانک زنگ بزنید و کارت و حساب را ببندید. شماره پشت کارت را همین امروز در دفترچه بنویسید.</p>
+<p>2. اینترنت گوشی را قطع کنید و برنامه‌ای را که تازه نصب شده پاک کنید.</p>
+<p>3. با مرکز فوریت‌های سایبری پلیس، شماره ۰۹۶۳۸۰، تماس بگیرید و شکایت ثبت کنید.</p>
+<p>4. رمزها را با یک گوشی یا رایانه دیگر عوض کنید؛ اول ایمیل، بعد بانک، بعد پیام‌رسان.</p>
+<p>5. به مخاطبان خبر بدهید. کلاهبردار از حساب شما برای پول خواستن از دوستانتان استفاده می‌کند.</p>
+<p>6. از پیام، شماره کارت مقصد و رسید عکس بگیرید و چیزی را پاک نکنید.</p>
+<p>بعد از این هم مراقب «نجات‌دهنده» باشید: کسی که در ازای پیش‌پرداخت قول می‌دهد پولتان را برگرداند، معمولاً کلاهبردار دوم است.</p>
+<h2 data-sh id="s7"><span class="check-number">۷.</span> قرارداد خانوادگی</h2>
+<p>پنج دقیقه سر شام بس است:</p>
+<ul><li>یک کلمه رمز خانوادگی بگذارید. هر کس با عجله پول خواست، اول کلمه را بگوید.</li><li>قانون ده دقیقه: هیچ پرداخت ناگهانی پیش از ده دقیقه مکث و یک تلفن انجام نمی‌شود.</li><li>برای پدربزرگ و مادربزرگ، سقف انتقال روزانه را پایین بیاورید.</li><li>به نوجوان بگویید اگر گول خورد، اول به شما بگوید و سرزنش نمی‌شود. ترس از سرزنش، زمان طلایی را می‌سوزاند.</li></ul>
+<h2 data-sh id="s8"><span class="check-number">۸.</span> برای مغازه و شرکت کوچک</h2>
+<ul><li>تغییر شماره حسابِ تأمین‌کننده را همیشه با تلفن به شماره قدیمی تأیید کنید. دام‌های ایمیل کاری، که این ترفند یکی از رایج‌ترینشان است، در آمریکا بیش از ۳ میلیارد دلار در سال زیان زد.</li><li>رسید کارت به کارت را با موجودی حساب بسنجید، نه با عکس.</li><li>برای پرداخت‌های بزرگ دو نفر تأیید کنند.</li></ul>
+<p>شیوه کار گروه‌های حمله بزرگ‌تر را در <a href="bank-cyber-attacks.html">حمله‌های سایبری به بانک‌ها</a> توضیح داده‌ایم.</p>
+<h2 data-sh id="s9"><span class="check-number">۹.</span> جمع‌بندی</h2>
+<p>کلاهبردار قفل را نمی‌شکند؛ از ما می‌خواهد در را باز کنیم. پس قوی‌ترین ابزار امنیتی خانه نه نرم‌افزار، بلکه یک جمله است: «یک لحظه صبر کن، بعد خودم زنگ می‌زنم.» این جمله را تمرین کنید. آدم درستکار از آن ناراحت نمی‌شود.</p>
+<p>این راهنما عمومی است و جای مشاوره حقوقی را نمی‌گیرد.</p>
+<h2 data-sh>منابع</h2>
+<ul><li><a href="https://newshub.medianet.com.au/2026/11/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam-encounters-9-lost-money/182924/" rel="noopener">اتحاد جهانی ضد کلاهبرداری: وضعیت جهان در ۲۰۲۶</a></li><li><a href="https://securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025" rel="noopener">SecurityWeek: گزارش ۲۰۲۵ پلیس فدرال آمریکا</a></li><li><a href="https://infosecurity-magazine.com/news/17bn-lost-to-cyber-fraud-warns-fbi" rel="noopener">Infosecurity: شکایت‌های مرتبط با هوش مصنوعی</a></li><li><a href="https://consumer.ftc.gov/articles/how-avoid-scam" rel="noopener">کمیسیون تجارت فدرال آمریکا: چهار نشانه کلاهبرداری</a></li><li><a href="https://www.mehrnews.com/news/6996130" rel="noopener">مهر: پیامک جعلی کالابرگ، ۱۰ آبان ۱۴۰۵</a></li><li><a href="https://www.etemadonline.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-23/755703-%D8%B4%DA%AF%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%DA%A9%D9%84%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D8%A8%D8%B1%DA%AF" rel="noopener">اعتمادآنلاین: پیامک کالابرگ با لینک رسمی نیست</a></li><li><a href="https://www.mehrnews.com/news/6800751/" rel="noopener">مهر: پول خواستن از دوستان با حساب هک‌شده</a></li><li><a href="https://www.mehrnews.com/news/6957236/" rel="noopener">مهر: زمان طلایی یک‌ساعته</a></li><li><a href="https://www.mehrnews.com/news/6570803/" rel="noopener">مهر: ۷۳ درصد مالباخته‌ها هشدار شنیده بودند</a></li><li><a href="https://digiato.com/iran-technology-news/police-fata-cyber-crime-elecomp" rel="noopener">دیجیاتو: کاهش ۱۹ درصدی جرایم سایبری</a></li><li><a href="https://www.zoomit.ir/report/474047-iran-cybercrime-internet-fraud-fata-police/" rel="noopener">زومیت: پنج جرم اولویت‌دار سایبری، دی ۱۴۰۵</a></li></ul>
+<h2 data-sh>واژه‌نامه کوتاه</h2><dl><dt>فیشینگ</dt><dd>ساختن صفحه یا پیام جعلی برای گرفتن رمز و اطلاعات.</dd><dt>نماد اعتماد</dt><dd>نشان رسمی فروشگاه‌های اینترنتی که با کلیک، صفحه خودش باز می‌شود.</dd><dt>۰۹۶۳۸۰</dt><dd>شماره مرکز فوریت‌های سایبری پلیس فتا.</dd></dl>
+<h2 data-sh>بیشتر بخوانید</h2><ul><li><a href="learn-earn.html">یاد بگیر، توکن بگیر</a></li><li><a href="bank-cyber-attacks.html">حمله‌های سایبری به بانک‌ها</a></li><li><a href="small-organisation-cyber-defence-five-habits.html">پنج عادت دفاع سایبری</a></li></ul>
+<h2 data-sh>منابع مستقیم</h2><ul class="sources"><li><a href="https://newshub.medianet.com.au/2026/11/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam-encounters-9-lost-money/182924/" target="_blank" rel="noopener">اتحاد جهانی ضد کلاهبرداری: وضعیت جهان در ۲۰۲۶</a></li><li><a href="https://securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025" target="_blank" rel="noopener">SecurityWeek: گزارش ۲۰۲۵ پلیس فدرال آمریکا</a></li><li><a href="https://infosecurity-magazine.com/news/17bn-lost-to-cyber-fraud-warns-fbi" target="_blank" rel="noopener">Infosecurity: شکایت‌های مرتبط با هوش مصنوعی</a></li><li><a href="https://consumer.ftc.gov/articles/how-avoid-scam" target="_blank" rel="noopener">کمیسیون تجارت فدرال آمریکا: چهار نشانه کلاهبرداری</a></li><li><a href="https://www.mehrnews.com/news/6996130" target="_blank" rel="noopener">مهر: پیامک جعلی کالابرگ، ۱۰ آبان ۱۴۰۵</a></li><li><a href="https://www.etemadonline.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-23/755703-%D8%B4%DA%AF%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%DA%A9%D9%84%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D8%A8%D8%B1%DA%AF" target="_blank" rel="noopener">اعتمادآنلاین: پیامک کالابرگ با لینک رسمی نیست</a></li><li><a href="https://www.mehrnews.com/news/6800751/" target="_blank" rel="noopener">مهر: پول خواستن از دوستان با حساب هک‌شده</a></li><li><a href="https://www.mehrnews.com/news/6957236/" target="_blank" rel="noopener">مهر: زمان طلایی یک‌ساعته</a></li><li><a href="https://www.mehrnews.com/news/6570803/" target="_blank" rel="noopener">مهر: ۷۳ درصد مالباخته‌ها هشدار شنیده بودند</a></li><li><a href="https://digiato.com/iran-technology-news/police-fata-cyber-crime-elecomp" target="_blank" rel="noopener">دیجیاتو: کاهش ۱۹ درصدی جرایم سایبری</a></li><li><a href="https://www.zoomit.ir/report/474047-iran-cybercrime-internet-fraud-fata-police/" target="_blank" rel="noopener">زومیت: پنج جرم اولویت‌دار سایبری، دی ۱۴۰۵</a></li></ul>
+<p>منابع تا ۱۱ دی ۱۴۰۵ (۱ ژانویه ۲۰۲۷) بررسی شد. محاسبه‌ها از دیتومان است. تولید محتوا: تحریریه دیتومان.</p>
+</div>
+<div class="lesson-content en" id="en-content" style="display:none">
+<h2 data-sh>At a glance</h2>
+<blockquote>Most victims of online fraud had heard the warnings before. Iran's cyber police say this was true of 73 percent of those who lost money. Ignorance is therefore not the problem. The problem is the one minute in which hurry, fear or joy takes the place of thought.</blockquote>
+<p>This report is written for that minute: seven signs that could hang on a fridge door, and what to do in the first hour if the money has gone.</p>
+<h2 data-sh id="en-s1"><span class="check-number">1.</span> How common is it?</h2>
+<div class="tw"><table><thead><tr><th>Where</th><th>Figure</th><th>Source</th></tr></thead><tbody><tr><td>42 countries, 12 months</td><td>64 percent of adults met a scam</td><td>Global Anti-Scam Alliance, 2026</td></tr><tr><td>42 countries</td><td>9 percent lost money</td><td>The same</td></tr><tr><td>United States, 2025</td><td>20.9 billion dollars in reported losses</td><td>FBI</td></tr><tr><td>Iran</td><td>Fraud and unauthorised withdrawals head the list of cases</td><td>Cyber police, December 2026</td></tr><tr><td>Iran, March to August 2026</td><td>19 percent less cybercrime than a year earlier</td><td>Cyber police</td></tr></tbody></table></div>
+<p>The last row is encouraging. Education and the new locks that banks have added are having an effect.</p>
+<h2 data-sh id="en-s2"><span class="check-number">2.</span> Seven signs</h2>
+<p>1. An unexpected message from a familiar name. A bank, a court, the post, a large shop or even your friend. The name and number on the screen can be faked.</p>
+<p>2. A link or an app to install inside the message. Food vouchers, shares, a court notice, a parcel, a wedding invitation. The Iranian police say that any text about food vouchers that contains a link is not official.</p>
+<p>3. Hurry. "Your account will be closed in an hour." Someone who does not let you think has a reason.</p>
+<p>4. A prize, a guaranteed profit or a sudden problem. It is either very good or very bad. No profit is guaranteed.</p>
+<p>5. A request for a password, a code or a photo of your card. A code sent by text is like the key to your home. No genuine employee asks for it.</p>
+<p>6. A special way to pay. A transfer to the card of a stranger, cryptocurrency or a gift card, all of which are hard to reverse.</p>
+<p>7. "Tell no one." They want you to stay on the line, not to speak to your family or to move the chat to another app.</p>
+<p>One sign means pause. Two signs mean no.</p>
+<h2 data-sh id="en-s3"><span class="check-number">3.</span> A real example</h2>
+<p>In the autumn of 2026 texts headed "register for the new voucher" and "increase your voucher credit" reached people's phones in Iran. The link opened a page that looked like the official site, or installed an app that could read text messages. Tehran police arrested the group behind it, with fraud of 5.4 billion tomans.</p>
+<p>Now hold the seven signs against it: a familiar name, a link, a promise of money and a request for information. Four out of seven. This list would have been enough.</p>
+<h2 data-sh id="en-s4"><span class="check-number">4.</span> Why are clever people fooled too?</h2>
+<ul><li>69 percent of people are confident that they can recognise a scam, and that very confidence puts the guard to sleep.</li><li>One fifth of scams are over in less than a day from the first contact.</li><li>51 percent of those who lost money had lost it more than once.</li><li>Faked voices and pictures have been added. In the United States more than 22,000 complaints in 2025 were linked to artificial intelligence.</li></ul>
+<p>Being a victim is thus no sign of low intelligence. It is a sign that the message reached a tired person at the right moment.</p>
+<h2 data-sh id="en-s5"><span class="check-number">5.</span> Online shopping, the everyday trap</h2>
+<p>In the global report for 2026, shopping, investment and "unexpected money" are the three kinds of scam people most often engage with. Four habits are enough for shopping:</p>
+<ul><li>Click on the trust badge and see whether the official page opens in the name of that shop. A picture of the badge proves nothing.</li><li>Pay inside the same site or app. A seller who asks for a transfer outside it takes the platform's support away from you.</li><li>Do not take a very low price for luck. It carries the third and the fourth sign together.</li><li>Pay a deposit only after you have seen the goods or the home yourself.</li></ul>
+<h2 data-sh id="en-s6"><span class="check-number">6.</span> The first hour</h2>
+<p>The head of the cyber police in Isfahan says the golden time for getting money back is the first hour after it leaves the account. In order:</p>
+<p>1. Call the bank and block the card and the account. Write the number on the back of your card in a notebook today.</p>
+<p>2. Cut the phone's internet and delete the app that was just installed.</p>
+<p>3. Report it. In Iran the cyber emergency centre of the police is on 096380.</p>
+<p>4. Change your passwords from another phone or computer: first email, then the bank, then messengers.</p>
+<p>5. Warn your contacts. The fraudster uses your account to ask your friends for money.</p>
+<p>6. Take pictures of the message, the receiving card number and the receipt, and delete nothing.</p>
+<p>Be careful of the "rescuer" afterwards too. Someone who promises to recover your money for an advance payment is usually the second fraudster.</p>
+<h2 data-sh id="en-s7"><span class="check-number">7.</span> A family agreement</h2>
+<p>Five minutes at dinner are enough:</p>
+<ul><li>Choose a family password. Whoever asks for money in a hurry says the word first.</li><li>The ten-minute rule: no sudden payment without a ten-minute pause and one phone call.</li><li>Lower the daily transfer limit for grandparents.</li><li>Tell teenagers that if they are fooled they should come to you first and will not be blamed. Fear of blame burns up the golden hour.</li></ul>
+<h2 data-sh id="en-s8"><span class="check-number">8.</span> For shops and small companies</h2>
+<ul><li>When a supplier's account number changes, always confirm it by phone on the old number. Traps laid through business email, of which this trick is one of the most common, cost more than 3 billion dollars in the United States in a year.</li><li>Check a transfer against your account balance and not against a photo of the receipt.</li><li>Let two people approve large payments.</li></ul>
+<p>How larger attack groups work is explained in <a href="bank-cyber-attacks.en.html">cyber attacks on banks</a>.</p>
+<h2 data-sh id="en-s9"><span class="check-number">9.</span> Summing up</h2>
+<p>A fraudster does not break the lock but asks us to open the door. The strongest security tool at home is therefore not software but a sentence: "One moment, I will call you back myself." Practise it. An honest person will not be offended.</p>
+<p>This is general guidance and does not replace legal advice.</p>
+<h2 data-sh>Sources</h2>
+<ul><li><a href="https://newshub.medianet.com.au/2026/11/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam-encounters-9-lost-money/182924/" rel="noopener">Global Anti-Scam Alliance: the state of the world in 2026</a></li><li><a href="https://securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025" rel="noopener">SecurityWeek: the FBI's report for 2025</a></li><li><a href="https://infosecurity-magazine.com/news/17bn-lost-to-cyber-fraud-warns-fbi" rel="noopener">Infosecurity: complaints linked to artificial intelligence</a></li><li><a href="https://consumer.ftc.gov/articles/how-avoid-scam" rel="noopener">US Federal Trade Commission: four signs of a scam</a></li><li><a href="https://www.mehrnews.com/news/6996130" rel="noopener">Mehr: fake voucher texts, 1 November 2026</a></li><li><a href="https://www.etemadonline.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-23/755703-%D8%B4%DA%AF%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%DA%A9%D9%84%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D8%A8%D8%B1%DA%AF" rel="noopener">Etemad Online: a voucher text with a link is not official</a></li><li><a href="https://www.mehrnews.com/news/6800751/" rel="noopener">Mehr: asking friends for money from a hacked account</a></li><li><a href="https://www.mehrnews.com/news/6957236/" rel="noopener">Mehr: the golden hour</a></li><li><a href="https://www.mehrnews.com/news/6570803/" rel="noopener">Mehr: 73 percent of victims had heard the warnings</a></li><li><a href="https://digiato.com/iran-technology-news/police-fata-cyber-crime-elecomp" rel="noopener">Digiato: a 19 percent fall in cybercrime</a></li><li><a href="https://www.zoomit.ir/report/474047-iran-cybercrime-internet-fraud-fata-police/" rel="noopener">Zoomit: five priority cybercrimes, December 2026</a></li></ul>
+<h2 data-sh>Short glossary</h2><dl><dt>Phishing</dt><dd>Building a fake page or message to obtain passwords and data.</dd><dt>Trust badge</dt><dd>The official mark of online shops in Iran, which opens its own page when clicked.</dd><dt>096380</dt><dd>The number of the Iranian police's cyber emergency centre.</dd></dl>
+<h2 data-sh>Read more</h2><ul><li><a href="learn-earn.en.html">Learn and earn</a></li><li><a href="bank-cyber-attacks.en.html">Cyber attacks on banks</a></li><li><a href="small-organisation-cyber-defence-five-habits.en.html">Five habits of cyber defence</a></li></ul>
+<h2 data-sh>Direct sources</h2><ul class="sources"><li><a href="https://newshub.medianet.com.au/2026/11/global-scams-remain-widespread-nearly-two-in-three-adults-worldwide-report-scam-encounters-9-lost-money/182924/" target="_blank" rel="noopener">Global Anti-Scam Alliance: the state of the world in 2026</a></li><li><a href="https://securityweek.com/fbi-cybercrime-losses-neared-21-billion-in-2025" target="_blank" rel="noopener">SecurityWeek: the FBI&#x27;s report for 2025</a></li><li><a href="https://infosecurity-magazine.com/news/17bn-lost-to-cyber-fraud-warns-fbi" target="_blank" rel="noopener">Infosecurity: complaints linked to artificial intelligence</a></li><li><a href="https://consumer.ftc.gov/articles/how-avoid-scam" target="_blank" rel="noopener">US Federal Trade Commission: four signs of a scam</a></li><li><a href="https://www.mehrnews.com/news/6996130" target="_blank" rel="noopener">Mehr: fake voucher texts, 1 November 2026</a></li><li><a href="https://www.etemadonline.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-23/755703-%D8%B4%DA%AF%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%DA%A9%D9%84%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D8%A8%D8%B1%DA%AF" target="_blank" rel="noopener">Etemad Online: a voucher text with a link is not official</a></li><li><a href="https://www.mehrnews.com/news/6800751/" target="_blank" rel="noopener">Mehr: asking friends for money from a hacked account</a></li><li><a href="https://www.mehrnews.com/news/6957236/" target="_blank" rel="noopener">Mehr: the golden hour</a></li><li><a href="https://www.mehrnews.com/news/6570803/" target="_blank" rel="noopener">Mehr: 73 percent of victims had heard the warnings</a></li><li><a href="https://digiato.com/iran-technology-news/police-fata-cyber-crime-elecomp" target="_blank" rel="noopener">Digiato: a 19 percent fall in cybercrime</a></li><li><a href="https://www.zoomit.ir/report/474047-iran-cybercrime-internet-fraud-fata-police/" target="_blank" rel="noopener">Zoomit: five priority cybercrimes, December 2026</a></li></ul>
+<p>Sources checked up to 1 January 2027. Calculations are Ditoman's. Produced by the Ditoman newsroom.</p>
+</div>
+</section>
+<!-- storynav:start --><!-- storynav:end -->
+</main>
+
+
+<footer class="fo fo2">
+    <div class="fo-in">
+      <div class="fo-top"><a class="fo-logo" href="/" aria-label="Ditoman | دیتومان"><img class="fo-wm fo-wm-fa" src="brand/web/ditoman-fa-v2-live-h84.webp" srcset="brand/web/ditoman-fa-v2-live-h42.webp 1x, brand/web/ditoman-fa-v2-live-h84.webp 2x, brand/web/ditoman-fa-v2-live-h126.webp 3x" width="204" height="42" alt="دیتومان" /><img class="fo-wm fo-wm-en" src="brand/web/ditoman-en-live-h72.webp" srcset="brand/web/ditoman-en-live-h36.webp 1x, brand/web/ditoman-en-live-h72.webp 2x, brand/web/ditoman-en-live-h108.webp 3x" width="243" height="36" alt="Ditoman" /></a><span class="fo-tag" translate="no"><!--i18n:keep-->Learn · Connect · Evolve<!--/i18n:keep--></span></div>
+      <div class="fo-cols"><div class="fo-col"><h3><span class="i-fa" lang="fa">خبر و تحلیل</span><span class="i-en" lang="en">News & analysis</span></h3><a href="posts.html"><span class="i-fa" lang="fa">تازه‌ها</span><span class="i-en" lang="en">Latest</span></a><a href="markets.html"><span class="i-fa" lang="fa">اقتصاد و بازار</span><span class="i-en" lang="en">Economy & markets</span></a><a href="technology.html"><span class="i-fa" lang="fa">علم و فناوری</span><span class="i-en" lang="en">Science & technology</span></a><a href="lights-on.html"><span class="i-fa" lang="fa">چراغ روشن</span><span class="i-en" lang="en">Lights On</span></a><a href="fact-check.html"><span class="i-fa" lang="fa">راستی‌آزمایی</span><span class="i-en" lang="en">Fact check</span></a><a href="press.html"><span class="i-fa" lang="fa">مرور مطبوعات ایران</span><span class="i-en" lang="en">Iran press review</span></a><a href="world.html"><span class="i-fa" lang="fa">خلاصه‌ی رسانه‌های جهان</span><span class="i-en" lang="en">World media digest</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">بازار</span><span class="i-en" lang="en">Markets</span></h3><a href="prices.html"><span class="i-fa" lang="fa">قیمت‌های بازار</span><span class="i-en" lang="en">Market prices</span></a><a href="bourse.html"><span class="i-fa" lang="fa">تالار بورس</span><span class="i-en" lang="en">Stock exchange</span></a><a href="calendar.html"><span class="i-fa" lang="fa">تقویم بازار</span><span class="i-en" lang="en">Market calendar</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">درون ایران</span><span class="i-en" lang="en">Inside Iran</span></h3><a href="iran.html"><span class="i-fa" lang="fa">ایران نویگیتر</span><span class="i-en" lang="en">Iran Navigator</span></a><a href="companies.html"><span class="i-fa" lang="fa">بانک شرکت‌ها</span><span class="i-en" lang="en">Company database</span></a><a href="markets-atlas.html"><span class="i-fa" lang="fa">اطلس بازارهای ایران و جهان</span><span class="i-en" lang="en">Atlas of Iran and world markets</span></a><a href="iran-services.html"><span class="i-fa" lang="fa">سامانه‌های ایران</span><span class="i-en" lang="en">Iran's online services</span></a><a href="navigator.html"><span class="i-fa" lang="fa">راهنمای مجوزهای کسب‌وکار</span><span class="i-en" lang="en">Business licence guide</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">یادگیری</span><span class="i-en" lang="en">Learning</span></h3><a href="learn.html"><span class="i-fa" lang="fa">آموزش</span><span class="i-en" lang="en">Learn</span></a><a href="books.html"><span class="i-fa" lang="fa">کتابخانه</span><span class="i-en" lang="en">Library</span></a><a href="learn-earn.html"><span class="i-fa" lang="fa">یاد بگیر و توکن بگیر</span><span class="i-en" lang="en">Learn and earn</span></a><a href="tmn.html"><span class="i-fa" lang="fa">توکن TMN</span><span class="i-en" lang="en">TMN token</span></a></div><div class="fo-col"><h3><span class="i-fa" lang="fa">زندگی و فرهنگ</span><span class="i-en" lang="en">Life & culture</span></h3><a href="automotive.html"><span class="i-fa" lang="fa">خودرو</span><span class="i-en" lang="en">Cars</span></a><a href="housing.html"><span class="i-fa" lang="fa">معماری، ساختمان و مسکن</span><span class="i-en" lang="en">Architecture, building & housing</span></a><a href="health.html"><span class="i-fa" lang="fa">سلامت و پزشکی</span><span class="i-en" lang="en">Health & medicine</span></a><a href="culture.html"><span class="i-fa" lang="fa">هنر، فرهنگ و میراث</span><span class="i-en" lang="en">Arts, culture & heritage</span></a></div></div>
+      <div class="fo-org"><p><span class="fo-org-h"><span class="i-fa" lang="fa">دیتومان</span><span class="i-en" lang="en">Ditoman</span></span><a href="about.html"><span class="i-fa" lang="fa">درباره‌ی دیتومان</span><span class="i-en" lang="en">About Ditoman</span></a><a href="editorial.html"><span class="i-fa" lang="fa">خط‌مشی تحریریه</span><span class="i-en" lang="en">Editorial policy</span></a><a href="photo-credits.html"><span class="i-fa" lang="fa">منابع تصاویر</span><span class="i-en" lang="en">Photo credits</span></a><a href="contact.html"><span class="i-fa" lang="fa">تماس</span><span class="i-en" lang="en">Contact</span></a><a class="i-fa" lang="fa" href="whitepaper-v5-fa.pdf" target="_blank" rel="noopener noreferrer">وایت‌پیپر</a><a class="i-en" lang="en" href="whitepaper-v5.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</a></p><p><span class="fo-org-h"><span class="i-fa" lang="fa">کانال‌ها</span><span class="i-en" lang="en">Channels</span></span><a href="https://t.me/Ditoman_tm" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">تلگرام</span><span class="i-en" lang="en">Telegram</span></a><a href="https://ble.ir/Ditoman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">بله</span><span class="i-en" lang="en">Bale</span></a><a href="https://eitaa.com/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">ایتا</span><span class="i-en" lang="en">Eitaa</span></a><a href="https://rubika.ir/DiToman" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">روبیکا</span><span class="i-en" lang="en">Rubika</span></a><a href="https://www.instagram.com/ditoman.media/" target="_blank" rel="noopener noreferrer"><span class="i-fa" lang="fa">اینستاگرام</span><span class="i-en" lang="en">Instagram</span></a></p></div>
+      <div class="fo-base2"><p class="fo-copy"><span class="i-fa" lang="fa">© ۲۰۲۲–۲۰۲۷ دیتومان</span><span class="i-en" lang="en">© 2022–2027 Ditoman</span></p><p class="fo-eds"><span class="fo-eds-h"><span class="i-fa" lang="fa">نسخه‌های دیگر:</span><span class="i-en" lang="en">Other editions:</span></span> <a href="index.ar.html" hreflang="ar" lang="ar">العربية</a> · <a href="index.zh.html" hreflang="zh" lang="zh">中文</a> · <a href="index.tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="index.ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="index.pt.html" hreflang="pt" lang="pt">Português</a> · <a href="index.es.html" hreflang="es" lang="es">Español</a> · <a href="index.fr.html" hreflang="fr" lang="fr">Français</a> · <a href="index.de.html" hreflang="de" lang="de">Deutsch</a></p></div>
+    </div>
+  </footer><!--nav1f:eNqtWE9P40YUv/dTTH3YUx1DoBStkkhditRVYbtqkXpcTewhHsWescaThJV6aBGEHPIpegmgdqNsqFb0wKGfwg63fpK+GTshAQeGVZAA4zzm95v35/feTOWQc0kEcgMcx1XrkFu1LxB8VTzavntpU5a/f/CJ5JFVq+C5NwFvcAv5ghxWLco8clTyZRhYCAuK7QDXSVC1vqOSh5ihX1EyvO0nl2kvPU0GaReWomFjbrFOiPRP+xBbKBZu1aoLzDynQ+qOly0CH9ntsh3QNrH97c0SfBRp25jIp8w3y9ocrR99hYwWRuUnLdfLW5npxpGFOtSTftUqr22CSwht+EBpswzOCODh3t6Rs3T3hC3dPWE57jflJ7c+s93Yemzf95dcsumZ2fra9sMdb27c7XhjK99xHne9VQfPUiqOIBfmcgo3LCQBLw6wJFWLQVZWvrRtur7NXjYJiWy7tkewYOjfT2iHM0ZcqR532zxoE2XpzJtWHLU+/ILMXZLFLg9iwHjwEt75G7UFflSnYoBZA4ywVUtGyViFLz2b4ixaq9Bl1vBU2ycexTNCam2cl0rEYxlnpfIE4GUySD6mZ//91k/PkoEJ6h64MZYzWHyHGmLRJIa4g/QYsP8G9CFKeyg5Vzzge2RCYdfljIfv0Qu0n0EWscEtSA8uIamMCH1Ie8kwGaU9EwI7WBRi+rwVU9YwAYQ6vVa1moygbvtIxT35AAWsy1e5BJ7Gk4u0a8LnW+H6VELmtgSB6mrRwAMa4J+cUBFXMPcZB4F9b+Sf6/QkPdW8fk+7wLGniJtw+9mlhLkEyBzMEIv4BKq8Y5szEzqTLpTKIPkHqYglV2Ze2tMI6EdWBO+2AuU9o9CdgQdGmS8AH/6aDM2iBOgvUI5UmD8ElM03isc4PYEonCaXmscNFM/V5MIsIt9rFGASgoC4lC1Q0cL2eeI1VKmbXJlQ+IHxTkC8BimUr0DpsZEX/khPIf4fzUC1zBe5vc5500i2JhdaMM+hUo1Veo9CtxOFKU+hLZmpJWjEKBOGbtq77U90szcTy9cAgt7gNm1gyUURjUhQlxjtPz2+7auce0a7eKsXL6w4HBDmYWHWp9JjtXGQoOe1iqxBoCnWajId0mCcnCsn9ODRkMkrpcQkjgsz3uUhvKRmUVAeAM25QMlVMlIp+Yxw7Gig98jDEtdxXKhCbJosRmRUXoIEqsZ121dd609VkcbTBGSH6g6NFvVWpENA4UoFRXnGKEOxkCCDEZaUs8LoyJAZJmlPdWx0sP/GBBjMkORNsqBJ98bXTnYiynh0VJOPcESE3f4awEuRd2gtdUNPy4ZOjhuonBuVpnjJYvdWWuT5y8wyi8zcBPx5jWKQXGeTTmLUNw9Ea27gXJhzfS4BVUAfM5s7oV10tYBfo2z8VKJiVr9vFRbKsQoHzjpvSaM8gTlTq9hID95QNYuHN6NZQoGh/AhUxEbR5HBKDsym3+STyhOoHMXmMvlLj6XwbdbjdqdgKOIBdQubHczsErvSsJBUcozNBE0vuzJhH+jp9uQ5kupjODUGxcLuSxnFLx1HlkLi5OF6J0M4kmLRUAfrd3VYqWkhoa4yGOcRYXCFwjj8NxGCiKdddTIZahE+NaolEpCGwGHh9JlzrQekRIUzO1+viuo5HCGM0ukVdOvHCBIqMS5BzwSOB6vlqCXTLO67isVjNEWrTps4c+WKaapTzznMgRdmVH/STB7j2ul0SpTFcFsCyaFdm9/MlNQhATsr9TCU2Fh5+TmJ+3pK7mGlP3IXo0acKaEnLoGm14jq7ieWJVReK5cNrn9mjxUnu/6s/Q8CKtU6-->
+
+<script>
+function showLanguage(language) {
+const fa = document.getElementById("fa-content");
+const en = document.getElementById("en-content");
+const buttons = document.querySelectorAll(".lang-button");
+buttons.forEach(b => b.classList.remove("active"));
+if (language === "fa") { fa.style.display = "block"; en.style.display = "none"; buttons[0].classList.add("active"); }
+else { fa.style.display = "none"; en.style.display = "block"; buttons[1].classList.add("active"); }
+}
+</script>
+<script data-goatcounter="https://ditoman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="join-bar.js?v=20261116b" defer></script>
+<script src="lang.js?v=20261121c" defer></script>
+<script src="search.js?v=20261204b" defer></script>
+<script src="menu.js?v=20261204b" defer></script>
+<script src="share.js?v=20261204b" defer></script>
+<script src="feedback.js?v=20261228a" defer></script>
+</body>
+</html>
