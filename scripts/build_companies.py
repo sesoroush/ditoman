@@ -364,7 +364,7 @@ def company_page(c):
     </section>'''
     lc = c.get("logo_credit")
     logo = (f'<div class="k-logo{" i-fa" if c.get("logo_fa_only") else ""}"><img src="companies/{e(slug)}/{e(c["logo"])}" alt="{e(c["name"]["en"])} logo" loading="lazy" /></div>'
-            if c.get("logo") else "")
+            if c.get("logo") and real_photo(c) else "")   # without a photo the logo is already the large picture
     credit_html = ""
     if lc:
         link = f' <a href="{e(lc["url"])}" target="_blank" rel="noopener noreferrer">↗</a>' if lc.get("url") else ""
@@ -375,7 +375,7 @@ def company_page(c):
       {TOGGLE}
     </div>
     <div class="k-gallery">
-      {shot(ph["main"], slug, "main")}
+      {hero_art(c)}
       {shot(ph["product"], slug) if ph.get("product") else ""}
       {shot(ph["office"], slug) if ph.get("office") else ""}
     </div>
@@ -413,7 +413,7 @@ def company_page(c):
     main_file = c["photos"]["main"].get("file")
     return page(title, c["tagline"]["en"], f"{slug}.html", body,
                 "draft" if c["status"] == "draft" else None,
-                f"companies/{slug}/{main_file}" if main_file else "og-image.jpg")
+                f"companies/{slug}/{main_file}" if main_file else "og-image.jpg").replace("</style>", LG_CSS + "</style>", 1)
 
 
 KB_NOTE = {
@@ -476,6 +476,93 @@ START = {
 _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
+
+# Scoped to the directory. Do not alter profiles, the homepage or global media fallbacks.
+DC_DIR = DATA.parent / "company-directory"
+DC_SECTIONS = json.loads((DC_DIR / "section-images.json").read_text(encoding="utf-8"))
+
+
+def directory_heading(key, title):
+    meta = DC_SECTIONS.get(key)
+    heading = f'<h2>{t(title)}</h2>'
+    if not meta:
+        return heading
+    caption = t({"fa": meta["alt_fa"], "en": meta["alt_en"]})
+    # the caption says "archive" itself where the picture is one; say it here only when it does not
+    dated = "آرشیوی" in meta["alt_fa"] or "مفهومی" in meta["alt_fa"]
+    note = t({"fa": "تغییر اندازه" if dated else "عکس آرشیوی · تغییر اندازه", "en": "Resized" if dated else "Archive photograph · resized"})
+    image_path = f'img/company-sections/{key}.webp'
+    # Decorative alt because the localized full caption is adjacent and visible.
+    return (f'{heading}<figure class="dc-photo">'
+            f'<img src="{e(image_path)}" width="{int(meta["web_width"])}" height="{int(meta["web_height"])}" alt="" loading="lazy" decoding="async">'
+            f'<figcaption><span>{caption}</span><br><span>{note}</span> · <a href="{e(meta["source"])}"><bdi class="dc-lat">{e(meta["author"])}</bdi></a>'
+            f' · <a href="{e(meta["license_url"])}"><bdi class="dc-lat">{e(meta["license"])}</bdi></a></figcaption>'
+            '</figure>')
+
+
+DC_CSS = """
+.k-dir .dc-photo{grid-column:1/-1;display:flex;align-items:center;gap:20px;min-width:0;margin:0 0 16px}
+.k-dir .dc-photo img{width:min(36%,360px);height:210px;object-fit:cover;border-radius:4px;display:block;flex:none}
+.k-dir .dc-photo figcaption{position:static;display:block;font:inherit;font-size:.85rem;line-height:1.75;color:inherit;margin:0;overflow-wrap:anywhere}
+.k-dir .dc-photo a{color:inherit;text-decoration:underline}
+.k-dir .dc-photo .dc-lat{font-family:Inter,Arial,sans-serif}
+.k-dir .k-start .dc-photo{margin-top:12px;color:#fff}
+@media(max-width:640px){.k-dir .dc-photo{display:grid;grid-template-columns:1fr;gap:8px}.k-dir .dc-photo img{width:100%;height:190px}.k-dir .dc-photo figcaption{font-size:.77rem}}
+"""
+
+
+def real_photo(c):
+    m = c["photos"]["main"]
+    return bool(m.get("file")) and not m.get("illustration")
+
+
+def logo_art(c, cls=""):
+    """A company without a photo of its own: its logo on a white card (1 Jan 2027; before, one drawing stood on many cards)."""
+    img = f'<img src="companies/{e(c["slug"])}/{e(c["logo"])}" alt="{e(c["name"]["en"])} logo" loading="lazy" />'
+    if c.get("logo_fa_only"):   # the mark is in Persian only: English pages get the name in type
+        img = (f'<span class="i-fa k-lgi" lang="fa">{img}</span>'
+               f'<span class="i-en k-lgn" lang="en">{e(c["name"]["en"])}</span>')
+    cap = f'<figcaption>{t({"fa": "نشان شرکت", "en": "Company logo"})}</figcaption>' if cls else ""
+    return f'<figure class="k-shot k-lg{" " + cls if cls else ""}">{img}{cap}</figure>'
+
+
+def card_art(c):
+    if real_photo(c):
+        return shot(dict(c["photos"]["main"], file=card_file(c)), c["slug"])
+    if c.get("logo"):
+        return logo_art(c)
+    return '<figure class="k-shot">' + name_tile(c) + '</figure>'
+
+
+# one building or one company fills these pictures, so they say nothing about another company of the sector
+SECTOR_HERO_NOT = {"knowledge", "holding", "banking"}
+
+
+def hero_art(c):
+    """The large picture of a record: its own photo, then its logo, then the archive picture of its sector, named as such."""
+    if real_photo(c):
+        return shot(c["photos"]["main"], c["slug"], "main")
+    if c.get("logo"):
+        return logo_art(c, "main")
+    meta = None if c["sector"]["id"] in SECTOR_HERO_NOT else DC_SECTIONS.get(c["sector"]["id"])
+    if not meta:
+        return shot(c["photos"]["main"], c["slug"], "main")
+    cut = lambda x: re.sub(r"\s*\((?:عکس آرشیوی|archive photograph)\)", "", x)
+    cap = t({"fa": f'عکس آرشیوی این صنعت، نه این شرکت: {cut(meta["alt_fa"])}', "en": f'Archive photo of the sector, not of this company: {cut(meta["alt_en"])}'})
+    credit = t({"fa": f'عکس: {meta["author"]}، ویکی‌انبار، {meta["license"]}', "en": f'Photo: {meta["author"]}, Wikimedia Commons, {meta["license"]}'})
+    return (f'<figure class="k-shot main"><img src="img/company-sections/{c["sector"]["id"]}.webp" width="{int(meta["web_width"])}" height="{int(meta["web_height"])}" alt="" fetchpriority="high" />'
+            f'<figcaption>{cap}<small class="k-credit">{credit} <a href="{e(meta["source"])}" target="_blank" rel="noopener noreferrer">↗</a></small></figcaption></figure>')
+
+
+LG_CSS = """
+.k-shot.k-lg{background:#fff}
+.k-shot.k-lg img,.k-sector>.k-card .k-shot.k-lg img{object-fit:contain!important;padding:17%;box-sizing:border-box;background:#fff}
+.k-shot.k-lg.main img{padding:9% 20%}
+.k-lgn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12%;text-align:center;font:800 1.15rem/1.4 Inter,Arial,sans-serif;color:#101F22}
+html:not([data-lang="en"]) .k-lgn[lang=en]{display:none}
+"""
+
+
 def start_block():
     """Starting a business: the Iran Navigator guide, as a sub-section of Companies."""
     steps = "".join(
@@ -483,7 +570,7 @@ def start_block():
         f'<span class="k-step-t">{t(title)}<small>{t(sub)}</small></span></a></li>'
         for n, (sid, title, sub) in enumerate(START["steps"], 1))
     return (f'<section class="k-start" id="start"><span class="k-start-kicker">{t(START["kicker"])}</span>'
-            f'<h2>{t(START["title"])}</h2><p>{t(START["intro"])}</p>'
+            f'{directory_heading("start", START["title"])}<p>{t(START["intro"])}</p>'
             f'<div class="k-start-grid"><a class="k-start-main" href="navigator.html">'
             f'<span class="k-start-kicker">{t(START["card_kicker"])}</span><h3>{t(START["card_title"])}</h3>'
             f'<p>{t(START["card_text"])}</p><span class="k-go">{t(START["card_go"])}</span></a>'
@@ -498,13 +585,13 @@ def directory(companies):
     ordered = sorted(sectors.values(), key=lambda s: 0 if s["name"]["id"] == "knowledge" else 1)
     for s in ordered:
         cards = "".join(
-            f'<a class="k-card" href="{e(c["slug"])}.html">{shot(dict(c["photos"]["main"], file=card_file(c)), c["slug"]) if c["photos"]["main"].get("file") else '<figure class="k-shot">' + name_tile(c) + '</figure>'}'
+            f'<a class="k-card" href="{e(c["slug"])}.html">{card_art(c)}'
             f'<div class="k-card-body"><h3>{t(c["name"])}</h3><p>{t(c["tagline"])}</p>'
             f'<span class="k-go">{t(UI["open_card"])}</span></div></a>' for c in s["items"])
         note = ""
         if s["name"]["id"] == "knowledge":
             note = "<p class=\"k-how\">" + t(KB_NOTE) + "</p>"
-        blocks.append(f'<section class="k-sector" id="{e(s["name"]["id"])}"><h2>{t(s["name"])}</h2>{note}{cards}</section>')
+        blocks.append(f'<section class="k-sector" id="{e(s["name"]["id"])}">{directory_heading(s["name"]["id"], s["name"])}{note}{cards}</section>')
     # a plain line of links to each sector (5 Dec 2026, SEO audit: directory grouped by sector)
     fa_n = lambda n: str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
     jump = " · ".join(f'<a href="#{e(s["name"]["id"])}">{t({"fa": s["name"]["fa"] + " (" + fa_n(len(s["items"])) + ")", "en": s["name"]["en"] + " (" + str(len(s["items"])) + ")"})}</a>' for s in ordered)
@@ -531,7 +618,7 @@ def directory(companies):
     draft = all(c["status"] == "draft" for c in companies)
     out = page("Iranian Companies | شرکت‌های ایرانی | Ditoman", intro["en"], "companies.html", body,
                "draft" if draft else None)
-    return out.replace("</style>", START_CSS + "</style>", 1)
+    return out.replace("</style>", START_CSS + DC_CSS + LG_CSS + "</style>", 1)
 
 
 HOME_KB = ["cinnagen-pharma", "cafebazaar", "digikala", "snapp", "parse-semiconductor", "sina-robotics"]

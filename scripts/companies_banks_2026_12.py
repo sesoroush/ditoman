@@ -336,7 +336,7 @@ def main():
                    {"href": "iran-technology.html#banks", "name": {"fa": "جدول ۲۹ بانک در شاپرک", "en": "The 29 banks in Shaparak's figures"},
                     "note": {"fa": "مقایسه‌ی همه‌ی بانک‌ها در اطلس فناوری", "en": "All banks compared in the technology atlas"}},
                    {"href": "shaparak-iran-card-payments-aban-1405.html", "name": {"fa": "گزارش پرداخت کارتی آبان ۱۴۰۵", "en": "Card payments, Aban 1405"},
-                    "note": {"fa": "روایت دیتومن از گزارش ۱۳۷ شاپرک", "en": "Ditoman's read of Shaparak report 137"}}]
+                    "note": {"fa": "روایت دیتومان از گزارش ۱۳۷ شاپرک", "en": "Ditoman's read of Shaparak report 137"}}]
         for href, nm, note, _ in GROUP.get(slug, []):
             related.insert(0, {"href": href, "name": {"fa": nm[0], "en": nm[1]}, "note": {"fa": note[0], "en": note[1]}})
         n_group = len(GROUP.get(slug, []))
@@ -373,7 +373,7 @@ def main():
         unconf = {"fa": ["دارایی‌ها، سپرده‌ها و تسهیلات از صورت‌های مالی رسمی (کدال)", "سود و درآمد سال مالی اخیر", "تعداد شعبه‌ها و کارکنان در تاریخ مشخص"],
                   "en": ["Assets, deposits and loans from official statements (Codal)", "Latest annual income and profit", "Branch and staff counts at a stated date"]}
         if not sym and slug != CBI:
-            unconf["fa"].append("وضعیت بورسی (در داده‌ی TSETMC دیتومن نیامده است)")
+            unconf["fa"].append("وضعیت بورسی (در داده‌ی TSETMC دیتومان نیامده است)")
             unconf["en"].append("Exchange listing (not in Ditoman's TSETMC data)")
 
         rec = {

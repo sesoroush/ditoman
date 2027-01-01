@@ -251,6 +251,8 @@ def main():
     desk = desks()
     pages = [p for p in sorted(ROOT.glob("*.html")) if not LANG.search(p.name)]
     n = sum(fix(p, desk) for p in pages)
+    import page_photos
+    page_photos.main()   # a photo at the top of the pages that had none (data/page-photos.json)
     print(f"skin written to theme.css; header, menu and footer set on {n} of {len(pages)} pages")
 
 

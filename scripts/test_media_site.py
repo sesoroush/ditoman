@@ -188,6 +188,17 @@ m.thumbs = real_thumbs
 (root / "z3.html").write_text('<img src="social/new/en.webp">'); m.plan(); assert "social/new/en.webp" not in m.off() and "editorial/_desk-x/16x9-1600.webp" in m.off()
 m.save_off([]); assert not m.off() and m.good("editorial/_desk-x/16x9-1600.webp"), "all back"
 
+# the two sizes never come from two media sites
+st = m.state(); (root / "editorial/new").mkdir()
+for w in (400, 800): (root / f"editorial/new/16x9-{w}.webp").write_bytes(b"%d" % w)
+E8, E4 = "editorial/new/16x9-800.webp", "editorial/new/16x9-400.webp"
+(root / "telegram/feed.json").write_text(json.dumps([{"thumb": E8}])); sh("add", "-A"); assert m.open_site() == 1
+m.save({**st, E8: [0, m.blob(root / E8), day(0)]}); m.good.cache_clear(); m.plan(); assert m.state()[E4][0] == 0, "goes where its other size is"
+m.save({**st, E8: [0, m.blob(root / E8), day(0)], E4: [1, m.blob(root / E4), day(0)]}); m.good.cache_clear(); m.list_map.cache_clear()
+assert m.list_map("telegram/feed.json") == {}, "on two sites: the page asks here"
+m.save({**st, E8: [1, m.blob(root / E8), day(0)], E4: [1, m.blob(root / E4), day(0)]}); m.good.cache_clear(); m.list_map.cache_clear()
+assert m.list_map("telegram/feed.json") == {E8: BASE2 + E8}
+
 # the real pages: small() of the posts pages, run as it is over every picture the feeds name, gives what small() here says;
 # and no other page script changes a picture's name. A new one makes this test fail: teach media_site.small() the same step
 REAL = pathlib.Path(__file__).resolve().parent.parent

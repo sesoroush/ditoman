@@ -57,7 +57,19 @@ The IMF lists trade tensions among the risks. For an exporter, more than one mar
 
 The OECD statement and the reviews we read give no separate figure for Iran, and we do not invent one. What is clear is Asia's weight: India at 7% and China above 4% are large, nearby markets.
 
-## 9. Lessons for the new year
+## 9. Three more things that could change the year
+
+Tom Standage, who edits The Economist's annual look ahead, sees 2027 as a year with several unpredictable players. Two of them, the weather and artificial intelligence, bear directly on business plans, and we have covered both.
+
+- The weather: forecasts make 2027 a candidate for the [hottest year on record](el-nino-2027-hottest-year.html). We worked out the effect on Iran's water, power and food prices in [2027, a preview of 2035](global-heat-2027-preview-2035-iran-economy.html).
+
+- Self-running AI: programs that earn their own money are the year's hot debate. In one real test [none of their 15 businesses made a profit](self-funding-ai-agents-suleyman-ban-explained.html).
+
+- How people buy: from machine shoppers to energy and food, we put one number on each of [ten business trends for 2027](business-trends-2027-ten-numbers-iran-business.html).
+
+Source for this section: [The World on 2027](https://theworld.org/stories/2026/12/30/why-2027-is-shaping-out-to-be-a-pivotal-year-in-so-many-ways), 30 December 2026. Added on 1 January 2027.
+
+## 10. Lessons for the new year
 
 - Write the year's plan with two scenarios, normal and hard.
 
@@ -67,7 +79,7 @@ The OECD statement and the reviews we read give no separate figure for Iran, and
 
 - Before a long loan, work out the effect of a higher rate.
 
-## 10. Learn more
+## 11. Learn more
 
 - [The G20 summit in Miami](g20-miami-summit-economy-ai-energy.html)
 

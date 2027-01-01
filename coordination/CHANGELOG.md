@@ -2,15 +2,190 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-01 · CL-2027-01-01-07 · Six reports: solar race, sugar-free drinks, local shop, gas storage, connected cars, desk work (Claude, project chat)
+
+- New FA/EN page, PDF and images: iran-renewables-7000-mw-solar-race-2026 sugar-free-drinks-iran-zamzam-zero-industry neighbourhood-shop-when-a-shelf-shrinks-five-steps gas-storage-winter-europe-turkey-iran-explained connected-car-data-what-it-knows-settings-guide will-ai-automate-desk-work-august-2027-prediction-check (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- company records added: Zamzam Iran, Ofogh Koorosh; two-way links from MAPNA and Golrang
+
+## 2027-01-01 · CL-2027-01-01-PAGEPHOTOS · A photo at the top of the 55 pages that had none (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
+
+- `scripts/page_photos.py` and `data/page-photos.json`: one licensed picture, caption, author and licence as the first thing inside `<main>`: price pages, calculators, stock hall, calendar, licence guide, services, about, contact and others. The pictures were already on the site (report photos and tool photos). `scripts/build_chrome.py` calls it on every page build, so the English twins get it too.
+- Style in `scripts/skin.css` (written to theme.css). Left out in print. Home page untouched.
+- Second step, 21:55: 37 of the 55 pictures replaced from the manager's reviewed package (Ditoman-A), cropped for the frame, in `img/page-photos/`; author and licence of each matched with Wikimedia Commons the same evening.
+- To change a picture, edit the JSON file. Rollback: revert this commit.
+
+## 2027-01-01 · CL-2027-01-01-COMPANIES · Company bank: real photos, logos in place of the repeated drawings (Claude, on the manager's order of 1 Jan, 21:35; FREEZE exception)
+
+- companies.html: an archive photo with author and licence after each of the 20 sector headings and the start guide (`data/company-directory/section-images.json`, `img/company-sections/`). Order, anchors and card texts unchanged. All 30 pictures were matched with Wikimedia Commons (same file by SHA-1, same licence) on 1 Jan.
+- New own photo for nine records: chadormalu, fluid-motion-architects, hamrah-aval, iran-khodro-diesel, oghab-afshan, persepolis-club, post-bank-iran, sadra, wagon-pars (number plates blurred on two buses).
+- `scripts/build_companies.py`: a company without a photo shows its own logo on a white card (94); without a logo, its name card (57). On the record itself: photo, then logo, then the archive photo of the sector with the words "not this company". Run `directory()` and `company_page()` as before.
+- Not published: addresses, legal names and branches from the same package; their sources are still being checked.
+- Rollback: revert this commit.
+
+## 2027-01-01 · CL-2027-01-01-06 · Five reports: terms of trade, raffle ticket, years to build a product, smart chamber, Hsinchu (Claude, project chat)
+
+- New FA/EN page, PDF and images: terms-of-trade-iran-one-tonne-exports-buys-2026 what-is-a-ticket-really-worth-expected-value how-many-years-to-build-complex-product-train-plane-engine chamber-of-commerce-ai-tools-for-members-2026 hsinchu-science-park-breakfast-chip-industry-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- companies list: Pakan Atieh Nano Danesh added
+
+## 2027-01-01 · CL-2027-01-01-05 · Three reports: MAP30 locomotive, aerogel, the four hard parts of a pump (Claude, project chat)
+
+- New FA/EN page, PDF and images: map30-iran-freight-locomotive-mapna-4000-horsepower aerogel-frozen-smoke-insulation-iran-energy pump-four-hard-parts-seal-impeller-bearing-iran  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Date line on new pages now comes from build_authors.py during the build (it was copied from the template page until Search upkeep corrected it). New company record: Pakan Atieh Nano Danesh; links added in MAPNA, Pumpiran and Iran Glass Wool.
+
+## 2027-01-01 · CL-2027-01-01-04 · Six reports: human skills, household budget, weather and the economy, Korean shipyards, data leaks, five lessons from exporters (Claude, project chat)
+
+- New FA/EN page, PDF and images: seven-human-skills-ai-makes-more-valuable-2027 household-budget-high-inflation-ten-rules-iran how-weather-moves-world-economy-el-nino-2026 south-korea-shipbuilding-smaller-share-bigger-profit my-data-leaked-what-to-do-three-checks-iran iranian-firms-exported-more-hard-year-five-lessons (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Also: new company record iran-glass-wool (FA/EN) for the exporters report, with two-way links; the Korean shipyards report is linked from the records of sadra and isoico, and the exporters report from alvand-tile.
+
+## 2027-01-01 · CL-2027-01-01-03 · Ten guides: scams, Iraq market, PMI, crypto rules, stadium finance, remote work, order book, seasons, central-bank calendar, transformers (Claude, project chat)
+
+- New FA/EN page, PDF and images: bitcoin-price-forecasts-2026-scorecard seven-signs-online-scam-first-hour iraq-market-guide-iranian-producers-2026 what-is-pmi-shamekh-how-to-read-iran-2026 crypto-rules-dubai-singapore-hong-kong-2026 manchester-united-100000-stadium-financing-lessons cities-compete-remote-workers-2026-lessons order-book-explained-bid-ask-depth-walls how-seasons-move-economy-power-gas-saffron central-bank-rate-decision-dates-2027-calendar india-electrical-equipment-exports-2035-iran-lessons niroutrans (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Bitcoin forecasts page: the photo was replaced (the first one repeated a post of 29 December). New company record: niroutrans; iran-transfo links to the transformer report. The seasons article answers an input of the fourth news desk.
+
+## 2027-01-01 · CL-2027-01-01-02 · Five evening reports (clean air, Greek fleet, farm drones, big projects, Bitcoin forecasts) (Claude, project chat)
+
+- New FA/EN page, PDF and images: clean-air-london-beijing-mexico-city-tehran greek-merchant-fleet-worlds-largest-lessons farm-rescue-drones-iran-what-they-can-do why-big-projects-go-over-budget bitcoin-price-forecasts-2026-scorecard (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2027-01-01 · CL-2027-01-01-PATH · First fixes on the reader's path, before the advertisements (Claude, on the manager's order of 1 Jan; FREEZE exception)
+
+- `_config.yml`: markdown sources (`*.md`) are no longer published. Jekyll had made a bare page without menu or design of each of about 1,300 files (Telegram posts, drafts, article sources), open to search engines under the same title. The files stay in the repository; nothing on the site links to them.
+- Reports show their publication day (Tehran time) before the desk name, the same time as in the NewsArticle data, and carry `article:published_time` (`build_authors.py`, `build_seo.py`). Lessons and book summaries stay without a date.
+- Share picture of reports: the 1200x630 `og.jpg` or the 1600 px cover instead of the 800 px one (`share_picture` in `build_seo.py`); Google's large card asks for 1200 px.
+- Lesson pages: the headline comes first again; level, time, step and quiz stand under the picture. Reports: the PDF button stands under the introduction, not above the headline (`scripts/skin.css`, `theme.css`).
+- Learn: 100 lessons in title and description (was 80).
+- `join-bar.js`: a click on one of our channels is counted as `join_click` in Analytics (channel and page) and `join-<channel>` in GoatCounter.
+- The pages themselves are rebuilt by "Search upkeep" after this push. Rollback: revert this commit.
+
+## 2027-01-01 · CL-2027-01-01-ARCHITECTS · تکمیل و اصلاح گزارش معماران تهران (Claude, project chat) — دستور مدیر، ۱ ژانویه
+
+- نوع: محتوا. ورودی، PDF «پشت نمای تهران» (پیوست تحریریه، ساخته ChatGPT) که مدیر فرستاد و خواست در همان صفحه بیاید. صفحه `tehran-architects-landmark-buildings-styles` (فارسی و انگلیسی) و PDF آن دوباره ساخته شد؛ نشانی، عنوان، جلد، شناسه بخش‌ها و تاریخ نخستین انتشار همان است.
+- افزوده شد: سه تعریف خانه گران و معاملات مرداد ۱۴۰۳ بانک مرکزی، قیمت معامله در ۲۲ منطقه، میانگین منطقه یک و کل شهر از ۱۴۰۰ تا ۱۴۰۳، پروانه‌های تابستان ۱۴۰۵، پروانه‌های ۱۴۰۴ به تفکیک منطقه، تیم هشت ساختمان، روش مقایسه جهانی، آزمون پنج‌ساله هزینه. دو نمودار تازه در هر زبان و دو عکس (Mota Ehdaei و Mahdi Mahmoodi، مجوز Unsplash، از همان PDF).
+- برداشته یا اصلاح شد: جدول نرخ آگهی ۱۳۸۰ تا امروز، ضریب ۳۱۵ و «۴ تا ۶ برابر رشد واقعی»، شاخص کیلید و دیدبان با لینک صفحه اول، نمودار یک میلیون دلار، «پول خوابیده»، شمار خانه‌های ساید پارک (۱۵۶ یا ۱۶۲)، سال‌های بتیس دروس، یکی دانستن «آفرینش محمودیه» و مهرآفرین. لینک ارگ تجریش از شناسه 781058 (پروژه دیگری از همان دفتر) به 783535 رفت. مساحت میکا: زمین ۵٬۸۴۳ و زیربنا ۵۰ هزار متر.
+- اطلس شرکت‌ها: شش پرونده اصلاح شد (بن‌سار، نکست‌آفیس، ارش چهاربعدی، نکسا، علی‌دوست، ای‌تی دیزاین) و دو پرونده تازه آمد: `isatis-architecture` و `arad-architecture-office`. بخش `companies.html#architecture` حالا ۱۱ کارت دارد. `scripts/build_front.py`: فقط دو لینک در داده `HOUSING_CATS`.
+- راستی‌آزمایی: جدول منطقه‌ها، میانگین‌ها و شمار معامله با خود گزارش بانک مرکزی سنجیده شد (جمع ۲۲ منطقه ۳٬۶۶۵). سهم‌های ۵٫۶، ۲٫۵ و ۲٫۱ درصد و عددهای نقشه اکوایران در تصویرند و از روی PDF مدیر آمده‌اند. صفحه‌های بن‌سار، لینکدین، تجارت طلایی، ساختمان دولت و پژوهش روشن باز نشد؛ نقل از همان PDF با لینک خودشان.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `after_build.py` همان پوشه اجرا شود.
+- تلگرام: پست ۱۶۰۰ پس از بالا آمدن صفحه در همان جا ویرایش شد (`CLAUDE-2027-01-01-ARCHITECTS-EDIT`)؛ پست تازه فرستاده نشد.
+- خطای من: چهار نمودار کنارگذاشته‌شده (`chart-price-*` و `chart-million-*`) را از مخزن پاک کرده بودم و انتشار سایت عکس‌ها (`ditoman-media`) ایستاد، چون عکس منتشرشده آنجا حذف نمی‌شود. همان روز برگردانده شد؛ هیچ صفحه‌ای دیگر آن‌ها را نشان نمی‌دهد. پاک نشوند.
+
+## 2027-01-01 · CL-2027-01-01-01 · nine reports from the news desk: Optimus Gen 3, ten years ahead, Nvidia 2026, cheap solar, JBL speaker, liveable cities, Gilan, meat price, cyber emergency (Claude, project chat)
+
+- New FA/EN page, PDF and images: tesla-optimus-gen-3-video-what-is-proven write-your-life-ten-years-ahead-new-year nvidia-stock-2026-record-sales-value-fell cheap-solar-poor-countries-energy-2026 jbl-speaker-ocean-barnacles-ip67-fact-check most-liveable-cities-2026-copenhagen-lessons gilan-economy-1405-steel-pharma-ports iran-meat-price-farm-to-table-1405 us-states-cyber-emergency-small-organisations (news desk items); world-economy-2027-five-things-to-watch got a new section 9 (weather, self-running AI, buyers) for the desk item on The Economist's 2027 video. Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2027-01-01 · New page: new-year-2027-celebrations-ranking-economy (Claude, manager's request of 31 Dec)
+
+- New FA/EN page, PDF and images: rankings of the New Year 2027 celebrations (crowd, published cost, Ditoman's view on excitement), their economics and a Nowruz lesson. Content only; no template or script change.
+- Crowd and cost figures are early and differ in scope; revisit if organisers publish final counts.
+- Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
+
+## 2027-01-01 · CL-2027-01-01-PRICES · New prices also reach the site every half hour (Claude; completes CL-2026-12-31-07)
+
+- Found in the morning check: "Price clock" started "Price strip" on time all night (25 refreshes), but the new prices waited on main until something else was published, because GitHub starts no "workflow_run" after a run that github-actions[bot] started.
+- `prices-live.yml` now asks "Publish site (Pages)" itself at its end; `pages.yml` has an input `decide` so that such a request follows the normal rules, and data alone is published when the last publish is 25 minutes old (was 30).
+- Rollback: revert this commit.
+
+## 2026-12-31 · باز شدن سایت سوم (Claude, site-size session) — دستور مدیر، ۳۱ دسامبر
+- `ditoman-media-2` در `data/media-site.json` با `"open": true` فایل‌های تازه را می‌گیرد. فایل‌های `ditoman-media` و نشانی‌هایشان سر جایشان می‌مانند. رفتن خودکار از ۷۴۰ مگابایت همان است.
+- میز خبر برای `pdf_media.py publish` از این پس `sesoroush/ditoman-media-2` را لازم دارد (`data/series/README.md` گام ۹).
+- **بازگشت:** جای `true` و `false` در `data/media-site.json` عوض شود و `media_site.help_script()` یا یک Search upkeep اجرا شود. آنچه تا آن وقت روی سایت سوم رفته، همان‌جا می‌ماند و باز می‌شود.
+
 ## 2026-12-30 · فایل‌های تازه سبک‌تر (Claude, site-size session) — تأییدشده، انتشار شب ۳۱ دسامبر
 - از عکس‌های `social/` و `editorial/` فقط آنهایی به سایت عکس‌ها می‌روند که صفحه، اسکریپت یا فهرستی نامشان را برده باشد (`media_site.py shown`). نسخه‌های آپلود تلگرام و اینستاگرام در مخزن می‌مانند.
 - عکس تازه از ۴۰ کیلوبایت به بالا (قبلاً ۲۰۰) با همان آزمون «تفاوت دیده نشود» سبک می‌شود. PDF: کیفیت از ۷۰ شروع می‌شود با همان آزمون‌ها، لوگوها بی‌افت بهتر بسته می‌شوند، فونت و عکس تکراری یک بار می‌ماند.
 - اندازه‌گیری، گزارش‌های ۲۳ تا ۳۰ دسامبر: عکس هر گزارش ۱٫۳۳ به ۰٫۳۹ مگابایت (۱۱۴ گزارش)، PDF ۱٫۰۰ به ۰٫۹۲ (نمونه‌ی ۳۲تایی).
 - خطایی که مدیر پیدا کرد: `small()` در `posts.html` نشانی `16x9-800.webp` را در مرورگر به `16x9-400.webp` تبدیل می‌کند و اسکریپت فقط `card.webp` را می‌شناخت؛ ۱۵۶ فایل ۴۰۰ پیکسلی به‌اشتباه بی‌استفاده شمرده شدند. حالا یک تابع (`media_site.small`) هر دو تبدیل را دارد و در `shown`، `names`، `list_map` و `pages_trim.py` به کار می‌رود.
 - آزمون: خود `small()` هر دو صفحه روی همه‌ی thumbهای feed اجرا و مقایسه می‌شود؛ اسکریپت تازه‌ای که نشانی عکس بسازد آزمون را رد می‌کند؛ هر شب در کار سبک‌سازی اجرا می‌شود. در مرورگر، ۱۲ صفحه روی موبایل باز شد: هیچ عکسی بیرون از فهرست خواسته نشد. جز این دو صفحه فقط `join-bar.js` نشانی می‌سازد که پوشه‌اش از قبل مستثناست.
-- تأیید مدیر، ۳۰ دسامبر: انتشار این بخش در شب ۳۱ دسامبر. برداشتن عکس‌های بی‌استفاده‌ی سایت دوم در یک شب جدا، با فهرست تازه.
+- اندازه‌های یک جلد همیشه روی یک سایت می‌مانند (`plan`)، چون `posts.html` نشانی ۴۰۰ را از نشانی ۸۰۰ می‌سازد؛ با باز شدن سایت سوم لازم است.
+- `publish_check.py --gate` یادآوری می‌کند که PDF تازه هنوز روی سایت دوم نیست و دستورش را می‌نویسد؛ جلوی چیزی را نمی‌گیرد. ۳۱ دسامبر ۱۱ گزارش از ۱۷ با نشانی ditoman.com رفتند، چون کسی درخواست کپی نزده بود یا کپی به خطای گذرای GitHub خورده بود.
+- تأیید مدیر، ۳۰ دسامبر: انتشار این بخش در شب ۳۱ دسامبر.
+- **منتشر شد:** ۳۱ دسامبر ۲۲:۳۰ UTC (`6b16ce652`). آزمون‌ها سالم، فهرست برداشت روی main و شاخه یکی، انتشار سایت و Search upkeep بدون خطا، صفحه‌های زنده در ۳۹۰ و ۱۴۴۰ پیکسل بدون عکس خراب. بازگشت: `git revert -m 1 6b16ce652`.
+- سایت از امروز با `pages.yml` منتشر می‌شود؛ بررسی فرصت آرام در `media-slim.yml` این نام را هم می‌شناسد. برداشتن عکس‌های بی‌استفاده‌ی سایت دوم در یک شب جدا، با فهرست تازه.
 
 ## 2026-12-30 · CL-2026-12-30-13 · PDFهای تازه روی سایت دوم (Claude, site-size session) — روی شاخه، منتظر تأیید مدیر
+## 2026-12-31 · CL-2026-12-31-08 · گزارش مرجع معماران و ساختمان‌های شاخص تهران و نه پرونده شرکت (Claude, project chat)
+
+- نوع: محتوا، به دستور مستقیم مدیر (۳۱ دسامبر: مقاله کامل، پرونده دفترها در بانک شرکت‌ها و بخشی برای آن‌ها در معماری). صفحه تازه فارسی و انگلیسی، PDF، دو نمودار و یک طرح مقایسه سبک‌ها در هر زبان، ۱۲ عکس: `tehran-architects-landmark-buildings-styles`.
+- پرونده‌های تازه، دوطرفه با گزارش: `fluid-motion-architects`، `bonsar-architecture`، `nextoffice`، `arsh-4d-studio`، `fmzd-architects`، `alidoost-and-partners`، `zandigan-architects`، `at-design-architects`، `nexa-building-group`. در `companies.html` بخش تازه `#architecture` (معماری و ساختمان‌سازی، ۹ کارت). `build_companies.py` روی همه اجرا نشد؛ فقط همین نه صفحه با `company_page()` ساخته شد.
+- `scripts/build_front.py`: فقط داده `HOUSING_CATS` (گزارش در صدر «معماری و طراحی» و لینک دفترها). کد و قالبی عوض نشد.
+- لوگو: برای هیچ دفتری نیامده است. فهرست دریافت لوگو و عکس در `assets/fetch.txt` ثبت نشد، چون سامانه ایمنی نشست آن را نپذیرفت؛ تصمیم با مدیر.
+- راستی‌آزمایی: ورودی، فهرست‌های اینستاگرامی یک مشاور املاک بود. شش خطای آن فهرست‌ها در بخش ۷ گزارش آمده، بی‌نام منتشرکننده. نام‌هایی که سند مستقل نداشتند (دلیری، ابراهیم‌زاده، محمودی، موسی‌پناه، غلام‌پور، جوانمرد، حجت، سیدی) فقط به نام آمده‌اند و بیشتر سازنده‌ها پرونده نگرفتند.
+- لینک کیلید و دیدبان ایران (قیمت‌های آذر) به صفحه اصلی آن سایت‌هاست؛ لینک دقیق هر دو باید جایگزین شود. قیمت متوسط کل تهران در سال‌های میانی چون لینک قابل‌ارجاع نداشت نیامد.
+- عکس‌ها از ویکی‌انبار: Safa Daneshvar (CC BY-SA 4.0 و CC0)، mehrad afkham (CC BY-SA 3.0)، ninara (CC BY-SA 2.0)، LE.B.B (CC0)، Kasir (CC BY-SA 4.0)، Jan Honvehlmann (CC BY-SA 4.0)، Daniel Case (CC BY-SA 3.0)، Kidfly182 (CC BY 4.0). از پروژه‌های یازده معمار فقط ارگ تجریش عکس مجاز داشت.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/tehran-architects-landmark-buildings-styles/after_build.py` اجرا شود.
+- تلگرام و اینستاگرام: فرستاده نشده؛ منتظر تأیید مدیر.
+
+## 2026-12-31 · CL-2026-12-31-07 · The site publishes itself, and prices refresh every half hour (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Publishing: the manager switched Settings > Pages > Source to "GitHub Actions" and set `PAGES_FROM_ACTIONS=true` at 20:13 UTC. "Publish site (Pages)" (`pages.yml`) now publishes; GitHub's "pages build and deployment" no longer runs, so do not wait for it: ask for the page on ditoman.com instead. A build that has started is no longer cancelled by the next push. Before the switch 77 of the last 100 builds were cancelled. Test run 53003819474: 11,715 files, every one identical with GitHub's publish. First publish 20:13 to 20:19 UTC.
+- Rollback: Source back to "Deploy from a branch" (main, root) and the variable to false.
+- `.github/workflows/price-clock.yml` (new): starts "Price strip" at about :07 and :37. GitHub's cron ran it 6 to 11 times a day instead of 48. Off: disable the workflow "Price clock".
+- New report PDFs: right after the push of a report run `python3 scripts/pdf_media.py publish <slug>` (data/series/README.md, step 9). On 31 December 11 of 17 new PDFs were posted with the ditoman.com address because this was left out.
+
+## 2026-12-31 · CL-2026-12-31-06 · Aluminium recycling report and three Golpayegan company records (Claude, project chat)
+
+- New FA/EN page, PDF, three charts in each language and images: aluminium-recycling-electricity-savings-iran (news desk item: a video claim on the electricity in recycled aluminium, checked). Credit line: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom.
+- New FA/EN company records, linked both ways with the report: golpayegan-melting-technology negin-aluminium-golpayegan azin-zob-golpayegan. The recycling section of companies.html goes from 5 to 8 cards. No logo or factory photo with a free licence was found, so they carry the labelled illustration.
+- PDF: its internal links were set to https://ditoman.com/ by hand. `scripts/make_pdf.py` writes them as file:// paths of the machine that builds the PDF (seen in the PDFs of 30 and 31 December too), so they do not open for readers. Not changed here because it is a script: for the next Code session.
+- No template or code change. Ten photo requests in assets/fetch.txt marked done.
+
+## 2026-12-31 · CL-2026-12-31-05 · Telegram: a post waits for its page, and a repeated photo is stopped (Claude, on the manager's order of 31 Dec; FREEZE exception)
+
+- Why: the 09:33 post of 31 December linked a report that opened only at 09:58, and its photo had already been used on 15 and 29 December.
+- `scripts/post_ready.py` (new) and a step in `telegram.yml`: every ditoman.com page a post links is asked for on the live site until it opens, up to two hours; if it still does not open nothing is sent and the run fails. Pages already open cost a second. If the site does not answer at all for ten minutes the post goes out with a warning.
+- `scripts/photo_repeat.py` (new), asked by `publish_check.py --gate`: a report post whose picture is the picture of an earlier report post (same source in data/photos.json, or the same photograph by a fingerprint) is stopped. Fixed cards, books, `social/pick-*` and a post of the same page are not looked at. A run by hand (`--allow-repeat`) may still repeat on purpose.
+- Tests (branch run 53004720969, nothing sent): 69 live pages open at once; a missing page is stopped; the cyber-defence post is stopped with and without Pillow; the 12 newest posts pass. Fingerprints of 179 pictures: one photo 0 to 5 bits apart, different photos 30 or more; limit 10.
+- For whoever writes posts: run `python3 scripts/photo_repeat.py telegram/<slug>.md` before the push (added to EDITORIAL_RULES.md and data/series/README.md).
+- Rollback: revert this commit.
+
+## 2026-12-31 · CL-2026-12-31-04 · Copper tariff, self-funding AI agents, India crypto platform ID, kids smartwatch, ten trends 2027 and UAE ports fact check (Claude, project chat)
+
+- New FA/EN page, PDF and images: us-refined-copper-tariff-2027-london-price-iran self-funding-ai-agents-suleyman-ban-explained india-crypto-platforms-permanent-id-form-167 kids-smartwatch-security-setracker-parents-guide business-trends-2027-ten-numbers-iran-business uae-ports-472-vessels-circular-cancelled-fact-check (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2026-12-31 · CL-2026-12-31-03 · English search descriptions on 18 English report pages (Claude, project chat)
+
+- 18 English pages of 29 to 31 December (news desk reports with a short English subtitle) carried the Persian meta, og and twitter description, and so did their items in feed.en.xml. Each now has its own English description; it is also kept in scripts/meta.json so that later builds keep it. No template or code change.
+- For whoever adds a report with data/series/standalone: put the English description in scripts/meta.json ("page.html": {"en": {"desc": …}}), because build_en_pages.py uses the English subtitle only when it is longer than 40 characters.
+
+## 2026-12-31 · CL-2026-12-31-02 · brain navigation map, innovation index 2026, e-government index, iPhone 17 free zones, Sejam dividends and caviar (Claude, project chat)
+
+- New FA/EN page, PDF and images: brain-navigation-map-11-regions-berkeley iran-global-innovation-index-2026 iran-e-government-index-2026 iphone-17-iran-free-zones-registry-guide sejam-dividends-average-vs-your-payment iran-caviar-seven-year-wait-economics (news desk items). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+
+## 2026-12-31 · CL-2026-12-31-01 · گزارش مرجع «ژاپن دوباره در قاب»، چشم‌انداز ۲۰۲۷ (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۱ دسامبر: مقاله کامل برای سایت و خبر کامل برای تلگرام). صفحه تازه فارسی و انگلیسی، PDF بیست‌صفحه‌ای، سه نمودار دوزبانه و عکس‌ها: `japan-2027-stocks-industry-technology-trade-iran`. ورودی، شش اسکرین‌شات از ویدئوی ۳۰ دسامبر بلومبرگ بود.
+- گزارش ۱۶ دسامبر `japan-economy-2027-outlook` (پول و نرخ بهره) سر جایش ماند و دوطرفه لینک نشد؛ گزارش تازه به آن لینک می‌دهد. آن صفحه هنوز می‌گوید افزایش نرخ دسامبر قطعی نیست؛ نرخ ۱۸ دسامبر ۱٫۵ درصد شد.
+- قاب: بازار، دستمزد، بازسازی شرکت‌ها، ربات و تراشه، تجارت با آمریکا و چین فقط از دید اقتصادی و بی‌داوری، ایران و ژاپن با یک تاریخ آغاز (۱۹۲۹) و آمار ۲۰۱۴ به بعد؛ دوره پیش از انقلاب نیامده است. بخش «برآورد دیتومان» با برچسب تحلیل؛ متن توصیه سرمایه‌گذاری نیست.
+- ۶۴ منبع. خود ویدئوی بلومبرگ و متن کامل جپن تایمز باز نشد (فقط عنوان و متن نمایه‌شده)؛ چند عدد بازار از یک خبرنامه است که به آمار بورس ژاپن استناد می‌کند. همه در یادداشت پایان گزارش آمده است. سرانه‌ها حساب دیتومان.
+- عکس‌ها از ویکی‌انبار، همه با برچسب آرشیوی: Morio (شینجوکو و فوجی، CC BY-SA 3.0؛ مجوز از صفحه نسخه «revised» همان عکس خوانده شد)، Chris 73 (تالار بورس توکیو، CC BY-SA 3.0)، Michael KR (ربات‌های موتومن، CC BY-SA 4.0)، Hetarllen Mumriken (ربات دوبازو، CC BY-SA 2.0). اصل‌ها در `assets/brand-src/photos/japan27-*`. عکس‌های تالاب انزلی که جست‌وجو آورد نشان خبرگزاری داشت و به کار نرفت.
+- پیوند برگشتی فقط در داده `data/companies/bahman-group.json`؛ صفحه `bahman-group` در اجرای بعدی سازنده شرکت‌ها به‌روز می‌شود. اسکریپت یا قالبی تغییر نکرد.
+- تلگرام: پیام‌های ۱۵۳۰ (عکس) و ۱۵۳۱ (متن)، ۳۱ دسامبر ۱۱:۲۸ UTC، پس از دیدن صفحه زنده. فقط یک بار رفته است؛ دوباره فرستاده نشود. نشانی PDF در پست از سایت دوم است.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/japan-2027-stocks-industry-technology-trade-iran/after_build.py` اجرا شود (جدول‌ها در موبایل و متن جایگزین عکس‌ها). عکس‌های درون PDF دستی به JPEG فشرده شد تا زیر ۳ مگابایت بماند.
+## 2026-12-30 · CL-2026-12-30-29 · Free zones, cyber defence, Dakar and Akwaba reports (Claude, project chat)
+
+- New FA/EN page, PDF and images: free-zones-lessons-shenzhen-jebel-ali-mauritius, small-organisation-cyber-defence-five-habits, dakar-electric-brt-digital-green-transition, akwaba-ivory-coast-culture-of-welcome (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-28 · خبر خاص دیتومان: منطقه آزاد ایران، افغانستان و تاجیکستان (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر: مقاله کامل، برچسب «خبر خاص دیتومان»، سایت و تلگرام). صفحه تازه فارسی و انگلیسی، PDF، نقشه و عکس‌ها: `iran-afghanistan-tajikistan-free-trade-area`. ورودی، پستی در اینستاگرام درباره «یکی شدن سه کشور» بود.
+- قاب گزارش: سناریوی اقتصادی، نه خبر توافق. مرز، پرچم و قانون هر سه کشور سر جایش است و در خود گزارش آمده که هیچ دولتی چنین تصمیمی اعلام نکرده است.
+- عددهای پست سنجیده شد: دهمین پهنه جهان درست؛ ۱۴۷ میلیون نفر برای ۲۰۲۵ (۲۰۲۶: ۱۴۹ میلیون)؛ «بیش از ۵۰۰ میلیارد دلار» قدیمی است (حدود ۳۵۳ میلیارد، برآورد اکتبر ۲۰۲۶ صندوق بین‌المللی پول).
+- پیوند برگشتی در `farab` و `esfedan-saffron` (داده و صفحه). `build_companies.py` اجرا نشد و اسکریپت یا قالبی تغییر نکرد.
+- اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/iran-afghanistan-tajikistan-free-trade-area/after_build.py` اجرا شود (جدول‌ها در موبایل).
+- عکس‌ها، همه از ویکی‌انبار: Kondephy (CC BY-SA 4.0)، Ibrahim Rustamov (CC BY-SA 2.5)، Safa Daneshvar (CC BY-SA 3.0)، Emad Yeganehdoost (CC BY 4.0)، Zinhor Nasri (CC BY-SA 4.0)، Carl Montgomery (CC BY 2.0). نقشه: دیتومان بر پایه Natural Earth.
+- ۳۱ دسامبر: پست تلگرام رفت (`telegram/iran-afghanistan-tajikistan-free-trade-area.md`). توضیح تصویرها در همین صفحه تمیز شد؛ سازنده عمومی، نشانی لینک اعتبار عکس را هم در `alt` می‌نویسد و گزارش‌های دیگر هم شاید همین را داشته باشند (قالب دست نخورد).
+- باز: نتیجه محموله آزمایشی دوشنبه تا مرز ایران هنوز منتشر نشده؛ چند منبع فقط از متن نمایه‌شده خوانده شد (در یادداشت پایان گزارش آمده).
+
+## 2026-12-30 · CL-2026-12-30-27 · راهنمای «دیما»، شعبه دیجیتال بانک ملت + تکمیل پرونده بانک ملت (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر). صفحه تازه فارسی و انگلیسی، PDF، سه نمودار و عکس‌ها: `dima-bank-mellat-digital-branch-guide`. ورودی، سه تصویر استوری درباره «دیما» و جشنواره «میلیاردیما» بود؛ گزارش آگهی نیست و کد دعوت ندارد.
+- اطلس: پرونده `bank-mellat` از قبل بود و تکمیل شد (مشتریان، شعبه‌ها، سپرده و تسهیلات با سرانه، دیما، خط زمان، پنج منبع تازه، `meta_desc`). برای خود دیما پرونده جدا ساخته نشد، چون شرکت نیست. پیوند برگشتی در behpardakht-mellat, bank-saman, bank-pasargad, bank-mehr-iran, bank-saderat, snapp-pay, digipay.
+- `build_companies.py` اجرا نشد؛ در صفحه‌های موجود فقط همان خط تازه اضافه شد. بخش پرسش‌ها در `bank-mellat.html` دستی است و با ساخت دوباره می‌افتد.
+- اصلاح نگارش: نام برند در ۲۹ پرونده بانکی «دیتومن» نوشته شده بود و «دیتومان» شد (داده، صفحه و `scripts/companies_banks_2026_12.py`).
+- جدول‌ها و توضیح تصویرهای همین گزارش: اگر با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/dima-bank-mellat-digital-branch-guide/after_build.py` اجرا شود.
+- عکس‌ها: Maometto (CC BY-SA 4.0) و Ali Safdarian (CC BY 3.0)، هر دو از ویکی‌انبار. عکس‌های `dima-atm.*` که جست‌وجوی خودکار آورد به کار نرفت.
+- باز: متن سایت‌های ایرانی از نمایه جست‌وجو خوانده شده؛ تعداد کاربران فعال، سازنده نرم‌افزار و هزینه امروز صدور کارت پیدا نشد (در خود گزارش آمده).
+
+## 2026-12-30 · CL-2026-12-30-26 · Cement power and waste heat recovery report (Claude, project chat)
+
+- New FA/EN page, PDF and images: cement-power-waste-heat-recovery-iran (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-13 · PDFهای تازه روی سایت دوم (Claude, site-size session) — تأییدشده، منتشرشده در شب ۳۰ دسامبر
 - دستور مدیر، ۳۰ دسامبر: PDFهای تازه روی `ditoman-media`، همه‌ی PDFهای فعلی سر جایشان. نوع infra، استثنای FREEZE. شاخه: `claude/pdf-media-2026-12-30` در هر دو مخزن.
 - تازه: `scripts/pdf_media.py`، `scripts/test_pdf_media.py`. تغییر: `share.js` (دکمه)، `lang.js` و `404.html`، گام ارسال `telegram.yml` و `telegram-edit.yml`، `build_feed.py`، `tg_admin.py`، `pages_trim.py`، گزارش شبانه، ناشر سایت دوم (`scripts/media_repo/publish.py`)، راهنمای میز (`data/series/README.md` گام ۹). شرح: `coordination/MEDIA_SITE.md`.
 - متن و زمان پست‌ها عوض نمی‌شود: فقط نشانی پشت لینک PDF، همان لحظه‌ی ارسال و فقط اگر فایل روی سایت دوم با همان بایت‌ها باز شود؛ وگرنه نشانی ditoman.com، و آن PDF برای همیشه همان‌جا می‌ماند.
@@ -18,7 +193,44 @@
 - انتشار: اول `publish.py` و زمان‌بندی در main مخزن دوم، بعد `python3 scripts/pdf_media.py freeze` روی آخرین main و یک push. بدون `data/pdf-current.json` هیچ چیز عوض نمی‌شود.
 - تأیید مدیر، ۳۰ دسامبر: انتشار در پنجره‌ی همان شب. شرط‌ها: مخزن سوم خودکار پیش از ۸۰۰ مگابایت، انتشار هیچ‌وقت متوقف نشود، بررسی اولین PDF و پستش روی سایت زنده، و بازگشت به ditoman.com اگر مشکلی بود.
 - رفتن خودکار به `ditoman-media-2`: از ۷۴۰ مگابایت به بعد فایل تازه به سایت بعدی می‌رود، به شرطی که جواب بدهد (`media_site.py switch`). سایت پر فقط فایل تازه نمی‌گیرد و دیگر با خطا نمی‌ایستد.
+- نتیجه (۳۰ دسامبر، push در 22:03 UTC، `8f8588eae`): ۲۴۹ PDF قبلی همه باز و هم‌اندازه. اولین PDF تازه `cement-power-waste-heat-recovery-iran`: push در 22:29، باز روی سایت دوم در 22:31، پست تلگرام 1515 در 22:37 با نشانی سایت دوم. دکمه در اندازه‌ی موبایل و رایانه همان بایت‌ها را داد. درخواست کپی را این جلسه زد، نه میز خبر.
+- دیده شد: صفحه‌ی همان گزارش تازه 23:00 زنده شد، چون pushهای پیاپی ده ساخت Pages را لغو کردند؛ پست ۲۳ دقیقه زودتر از صفحه رفته بود.
 - بازگشت فقط برای PDFها: `"pdfs": false` در `data/media-site.json` و یک Search upkeep. عکس‌ها دست نمی‌خورند. فایل‌ها از مخزن اصلی پاک نمی‌شوند.
+
+## 2026-12-30 · CL-2026-12-30-25 · Refinery complexity report (Claude, project chat)
+
+- New FA/EN page, PDF and images: refinery-complexity-more-value-per-barrel (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-24 · Europe inflation 2027 report (Claude, project chat)
+
+- New FA/EN page, PDF and images: europe-inflation-2027-household-guide (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-23 · Mobarakeh, traffic and AI homework reports (Claude, project chat)
+
+- New FA/EN page, PDF and images: mobarakeh-steel-domestic-rebar-story, cities-that-cut-traffic-congestion, ai-homework-learning-penalty-students (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-22 · گزارش مرجع آب ایران و پاکستان + ۲ پرونده شرکت (Claude, project chat)
+- نوع: محتوا (دستور مستقیم مدیر، ۳۰ دسامبر). صفحه تازه فارسی و انگلیسی، PDF و عکس‌ها: `iran-pakistan-water-cooperation-2026`. ورودی، پست اینستاگرامی دیدار ۹ دی اسلام‌آباد بود؛ متن خبرگزاری پاکستان نشان می‌دهد هنوز سندی امضا نشده و گزارش همین را می‌گوید.
+- پرونده‌های تازه اطلس: `pumpiran`, `farab`؛ دو کارت در `companies.html` (تجهیزات صنعتی ۱۴ به ۱۶) و پیوند برگشتی در kayson, azarab, machine-sazi-arak, aryasasol, mobarakeh-steel.
+- `build_companies.py` اجرا نشد؛ در صفحه‌های موجود فقط همان خط تازه اضافه شد. اسکریپت و قالب تغییر نکرد. برچسب‌ها در `data/tags.json` (override) آمد.
+- جدول‌های همین صفحه در موبایل تمام‌ستون دیده می‌شوند. اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/iran-pakistan-water-cooperation-2026/after_build.py` اجرا شود.
+- عکس‌ها: ESA Copernicus Sentinel-2 (CC BY-SA 2.0)، سولماز دریانی (CC BY-SA 4.0)، M samadi (CC BY-SA 3.0)، همه از ویکی‌انبار.
+- باز: چند منبع فقط از متن نمایه‌شده خوانده شده (در یادداشت پایان گزارش آمده)؛ نشان و عکس مستند پمپیران و فراب با مجوز بازنشر نداریم.
+
+## 2026-12-30 · CL-2026-12-30-21 · مقاله مرجع «طلا یا بیت‌کوین؟» (Claude, project chat)
+- دستور مدیر، ۳۰ دسامبر: مقایسه کامل طلا و بیت‌کوین برای سایت و تلگرام. صفحه تازه فارسی و انگلیسی، PDF، سه نمودار و عکس‌ها: `gold-vs-bitcoin-full-comparison`.
+- بازده، سقوط، نوسان، حباب و سرانه از `market/series` و `market/latest.json` حساب شده است. قیمت‌ها عکس لحظه‌ای ۹ دی است و با نوار قیمت عوض نمی‌شود.
+- جدول‌های همین صفحه در موبایل تمام‌ستون دیده می‌شوند؛ قالب عمومی تغییر نکرد. اگر صفحه با `build_article.py` دوباره ساخته شد، بعدش `data/series/standalone/gold-vs-bitcoin-full-comparison/after_build.py` اجرا شود.
+- لینک به مقاله تازه در سه گزارش مرتبط اضافه شد: `gold-2026-one-metal-two-economies-iran`، `crypto-year-end-analysis-2026`، `bitcoin-50k-trust-or-new-era`.
+
+## 2026-12-30 · CL-2026-12-30-20 · Stock perpetuals court ruling report (Claude, project chat)
+
+- New FA/EN page, PDF and images: stock-perpetual-futures-court-ruling-explained (news desk item).
+
+## 2026-12-30 · CL-2026-12-30-19 · نوار سیاه بالای سایت وسط صفحه (Claude, command chat)
+- دستور مدیر، ۳۰ دسامبر («نوار رو درست کن»). استثنای FREEZE، رفع خطا. در دسکتاپ، نوار لوگو و دکمه‌ها در صفحه‌هایی که `site.css` ندارند (گزارش، کتاب، درس) ۱۳۰ پیکسل از وسط کنار بود.
+- `scripts/nav_v2.py` و همان خط در `theme.css`: عرض و وسط‌چینی `.hd2-bar` در خود سرصفحه نوشته شد، برابر با صفحه‌ی اول. صفحه‌ی اول و موبایل تغییر نکرد.
+- آزمون: ۷۰ صفحه در ۳۲۰، ۳۹۰، ۸۰۰، ۱۰۲۴، ۱۴۴۰ و ۱۹۲۰. بازگشت: revert همین commit.
 
 ## 2026-12-30 · CL-2026-12-30-18 · پرچم‌های زبان روی منوی باز (Claude, command chat)
 - دستور مدیر، ۳۰ دسامبر: وقتی «همه‌ی بخش‌ها» باز است و دکمه‌ی زبان زده می‌شود، پرچم‌ها پشت منو می‌ماندند. حالا روی منو باز می‌شوند و منو باز می‌ماند. استثنای FREEZE، رفع خطا.

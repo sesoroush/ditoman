@@ -8,7 +8,8 @@ and uses its cover (social/<slug>/tg.png). This script checks the two halves aga
                                                 (run by the Search upkeep workflow after every build)
   python3 scripts/publish_check.py --gate F...  before Telegram sends the post files F: stop (exit 1) when a post links
                                                 a ditoman.com page or image that is not on the site, or repeats a report
-                                                that an earlier post already announced (--allow-repeat to send anyway)
+                                                that an earlier post already announced, or shows a photo an earlier report post
+                                already showed (scripts/photo_repeat.py) (--allow-repeat to send anyway)
 
 Instagram account (CL-2026-12-18-15): the media's account is instagram.com/ditoman.media. ditoman.tmn is the token's
 account and belongs only on the ten token pages (tmn.html, tmn.<lang>.html). Both modes warn, without stopping, when a
@@ -109,6 +110,16 @@ def reports_announced(files):
     return seen
 
 
+def photo_repeats(p, earlier):
+    """scripts/photo_repeat.py; a fault there never holds back a post."""
+    try:
+        import photo_repeat
+        return photo_repeat.repeats(p, earlier)[:3]
+    except Exception as exc:
+        print(f"::warning::The picture of {p.name} could not be compared with earlier posts ({type(exc).__name__}).")
+        return []
+
+
 def gate(files, allow_repeat=False):
     problems = []
     earlier = [p for p in posts() if f"telegram/{p.name}" not in files]
@@ -129,6 +140,9 @@ def gate(files, allow_repeat=False):
         for u in story:
             if u in announced and not allow_repeat:
                 problems.append(f"{f}: {u} was already announced by {', '.join(announced[u])}")
+        if not allow_repeat:
+            for name, why in photo_repeats(p, earlier):
+                problems.append(f"{f}: its picture was already used by {name} ({why}); find another photo for the report and the post")
     for x in token_instagram(files):
         print("WARNING:", x)
     for x in problems:
@@ -136,6 +150,14 @@ def gate(files, allow_repeat=False):
     if problems:
         print("Nothing was sent. Fix the post or the page, or run the workflow by hand to send a repeat on purpose.")
         return 1
+    try:   # only a reminder, never a reason to stop: a post sent before its PDF is on the media site carries the ditoman.com address for good
+        import pdf_media
+        new = {x for f in files for x in re.findall(r"ditoman\.com/pdf/([\w-]+)\.pdf", pathlib.Path(f).read_text(encoding="utf-8"))}
+        for x in sorted(new):
+            if pdf_media.on() and pdf_media.is_new(x) and pdf_media.find(x) is None:
+                print(f"NOTE: the new PDF {x} is not on the media site yet. Run this before you push the post: python3 scripts/pdf_media.py publish {x}")
+    except Exception as exc:
+        print(f"note: media site not asked ({type(exc).__name__})")
     print(f"{len(files)} post(s) checked: every linked page and image is on the site, no repeated report.")
     return 0
 
