@@ -21,7 +21,7 @@ LESSON = {'number': 100,
               'US Department of Energy, 2021 Summit Industrial Meetup, PDF page 38, program impact and '
               'results']],
  'source_note': ['Lesson 100: narrative data are hypothetical; the cited primary source is separate.',
-                 'درس 100: اعداد داستان فرضی هستند؛ منبع اصلی جداگانه مشخص شده است.'],
+                 'درس ۱۰۰: عددهای داستان فرضی‌اند؛ منبع اصلی جداگانه مشخص شده است.'],
  'concepts': [['Baseline', 'Alternatives', 'Decision review'],
               ['خط مبنا', 'گزینه\u200cهای جایگزین', 'بازبینی تصمیم']],
  'objectives': [['Explain baseline in context.',

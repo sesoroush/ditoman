@@ -15,7 +15,7 @@ LESSON = {'number': 91,
               'Reuters Institute, Digital News Report 2024, section on trustworthy news, chart on concern '
               'about real and fake news']],
  'source_note': ['Lesson 91: narrative data are hypothetical; the cited primary source is separate.',
-                 'درس 91: اعداد داستان فرضی هستند؛ منبع اصلی جداگانه مشخص شده است.'],
+                 'درس ۹۱: عددهای داستان فرضی‌اند؛ منبع اصلی جداگانه مشخص شده است.'],
  'concepts': [['Primary source', 'Independence', 'Evidence'], ['منبع دست\u200cاول', 'استقلال', 'شواهد']],
  'objectives': [['Explain primary source in context.',
                  'Apply independence to a new example.',
