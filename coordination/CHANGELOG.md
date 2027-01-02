@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-10 · The family 72-hour bag: two lists, not a warehouse (Claude, project chat)
+
+- New FA/EN page, PDF and images: family-72-hour-bag-two-lists-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Own topic under the manager's order of 2 January 2027, 08:29 (useful, hopeful coverage in days of war); list and amounts follow Iran's Red Crescent notice 22.
+
 ## 2027-01-02 · CL-2027-01-02-09 · Inflation calculator: Azar 1405 (Claude, project chat)
 
 - data/cpi-iran.json: Azar 1405 = 848.1 (1400 = 100), Statistical Centre of Iran, reported 9 Dey 1405 (IMNA, Javan, Khabarfoori). The file reproduces the published rates: 6.3% on the month, 94.9% on the year, 83.4% over twelve months.
