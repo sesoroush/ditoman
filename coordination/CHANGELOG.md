@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-02 · What is a war economy: a bill left open for 61 years (Claude, project chat)
+
+- New FA/EN page, PDF and images: what-is-war-economy-history-cost-lessons-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Explicit order of the manager, 2 Jan 2027, for his own PDF on war economy: history, money, recovery; no judgement on any war, country or asset of today.
+
 ## 2027-01-02 · CL-2027-01-02-01 · Seven reports: driverless tractors, laser weeding, orchard drones, closing crypto funds, quantum-safe wallets, car awards, payment safety pause (Claude, project chat)
 
 - New FA/EN page, PDF and images: driverless-tractors-120000-hours-what-iran-can-use laser-weeding-robots-instead-of-herbicide-iran heavy-lift-drones-carry-fruit-mountain-orchards-iran when-a-crypto-fund-closes-what-happens-to-your-money quantum-safe-crypto-wallet-what-to-do-now-2027 carbuzz-awards-2027-how-to-read-car-of-the-year why-banks-slow-down-payments-safety-pause  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
