@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-11 · A calmer picture for the flare-gas report (Claude, project chat)
+
+- iran-flare-gas-capture-7-to-18-million-cubic-metres-value: the refinery flare with black smoke is replaced by a blue kitchen flame (Ivan Radic, Wikimedia Commons, CC BY 2.0) on the page, in the PDF and in the social images, so that the report cannot be misread on a day of war. Text and figures unchanged. Marker: calmer picture for the flare-gas report.
+- Its Telegram post was stopped before sending (`telegram/iran-flare-gas-capture-7-to-18-million-cubic-metres-value.md` removed in 35966fc68) and goes out with the new picture.
+- When a published page is re-built with ship3.sh, its images are put back by the revert step: run mk.py and make_pdf.py once more afterwards.
+
 ## 2027-01-02 · CL-2027-01-02-DRONES · The economics of drone war: a $500 drone, a $4m missile (Claude, project chat)
 
 - New FA/EN page, PDF, chart and images: drone-war-economics-million-drones-iran. Explicit order of the manager, 2 Jan 2027, from a Middle East Eye post: war seen from the economic side only, facts with sources, Iran's part in low-cost drones, and the wording «رژیم صهیونیستی» / "the Zionist regime" in the text (source titles keep their own names). An exception to the coverage rules for this page, not a new rule.
