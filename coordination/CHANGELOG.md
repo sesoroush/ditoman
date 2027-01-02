@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-12 · Iran's dates in India: bigger market, smaller share (Claude, project chat)
+
+- New FA/EN page, PDF and images: iran-dates-india-market-share-2025 (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Desk item of 2 January 2027 (the manager's own text and photo): figures checked against World Bank WITS and CEPII BACI; added the tariff gap, the base value, freight and the container sums.
+
 ## 2027-01-02 · CL-2027-01-02-11 · A calmer picture for the flare-gas report (Claude, project chat)
 
 - iran-flare-gas-capture-7-to-18-million-cubic-metres-value: the refinery flare with black smoke is replaced by a blue kitchen flame (Ivan Radic, Wikimedia Commons, CC BY 2.0) on the page, in the PDF and in the social images, so that the report cannot be misread on a day of war. Text and figures unchanged. Marker: calmer picture for the flare-gas report.
