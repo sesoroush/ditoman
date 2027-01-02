@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-13 · A bridge in 13 hours, power in 55 minutes: fast repair (Claude, project chat)
+
+- New FA/EN page, PDF and images: fast-repair-railway-13-hours-power-55-minutes-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Own topic under the manager's order of 2 January 2027, 08:29 (economic and hopeful coverage in days of war): how the railway and the grid came back after the spring and July 2026 damage, from official statements; no place of today's damage, no military detail.
+
 ## 2027-01-02 · CL-2027-01-02-12 · Iran's dates in India: bigger market, smaller share (Claude, project chat)
 
 - New FA/EN page, PDF and images: iran-dates-india-market-share-2025 (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
