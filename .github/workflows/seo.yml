@@ -145,6 +145,7 @@ jobs:
           for i in 1 2 3; do
             if ! git pull --rebase --autostash origin main; then
               git rebase --abort || true
+              bash scripts/trim_only.sh || true   # the site-size list does not wait for the pages
               not_pushed "main moved and the same page changed"
             fi
             if git push origin HEAD:main; then exit 0; fi
