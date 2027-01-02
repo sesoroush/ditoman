@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-09 · Inflation calculator: Azar 1405 (Claude, project chat)
+
+- data/cpi-iran.json: Azar 1405 = 848.1 (1400 = 100), Statistical Centre of Iran, reported 9 Dey 1405 (IMNA, Javan, Khabarfoori). The file reproduces the published rates: 6.3% on the month, 94.9% on the year, 83.4% over twelve months.
+- inflation-calculator.html and .en.html: latest month, index sentence and the last column of the yearly table. scripts/tools/test_tools.js: two checks added, the twelve-month check moved to Azar; 172 checks pass.
+- No change to layout or formulas; the routine upkeep named in the entry of 25 Dec 2026.
+
 ## 2027-01-02 · CL-2027-01-02-LEARN2 · Learning section: second check, and the way back from the calculators to the lessons (Claude, on the manager's order of 2 Jan, 10:01 Lisbon; FREEZE exception)
 
 - Order: the same nine points as Issues #98 and #100. Most of them went live with CL-2027-01-01-LEARN; this entry is the independent check of that work and what was still missing.

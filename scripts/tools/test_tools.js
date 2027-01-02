@@ -122,9 +122,9 @@ same("today in Tehran, just after midnight there", T.dayOut(T.today(Date.UTC(202
 
 // the price index file reproduces the inflation rates the Statistical Centre published
 const C = JSON.parse(require("fs").readFileSync(__dirname + "/../../data/cpi-iran.json", "utf8")), P = (k, b) => (C.m[k] / C.m[b] - 1) * 100;
-near("Aban 1405 on a year before", P("1405-08", "1404-08"), 91.0, 0.05); near("Aban 1405 on Mehr", P("1405-08", "1405-07"), 4.7, 0.05); near("Bahman 1404 on a year before", P("1404-11", "1403-11"), 68.1, 0.05);
+near("Azar 1405 on a year before", P("1405-09", "1404-09"), 94.9, 0.05); near("Azar 1405 on Aban", P("1405-09", "1405-08"), 6.3, 0.05); near("Aban 1405 on a year before", P("1405-08", "1404-08"), 91.0, 0.05); near("Aban 1405 on Mehr", P("1405-08", "1405-07"), 4.7, 0.05); near("Bahman 1404 on a year before", P("1404-11", "1403-11"), 68.1, 0.05);
 near("Azar 1404 on a year before", P("1404-09", "1403-09"), 52.6, 0.05); near("Esfand 1404 on a year before", P("1404-12", "1403-12"), 71.8, 0.05);
-{ const k = Object.keys(C.m).sort(), sum = a => a.reduce((x, y) => x + C.m[y], 0); near("twelve months to Aban 1405", (sum(k.slice(-12)) / sum(k.slice(-24, -12)) - 1) * 100, 80.1, 0.05);
+{ const k = Object.keys(C.m).sort(), sum = a => a.reduce((x, y) => x + C.m[y], 0); near("twelve months to Azar 1405", (sum(k.slice(-12)) / sum(k.slice(-24, -12)) - 1) * 100, 83.4, 0.05);
   for (let y = 1396; y <= 1404; y++) near("yearly inflation " + y, (C.y[y] / C.y[y - 1] - 1) * 100, C.rate[y], 0.11); same("the last month is in the file", C.m[C.last] > 0 && k[k.length - 1] === C.last, true); }
 let f = T.inflation({ amount: 100e6, at: { index: 100, pos: 1400.5 }, to: { index: 400, pos: 1404.5 } });
 near("inflation value", f.value, 400e6, 1e-6); near("inflation a year", f.yearly, Math.SQRT2 - 1, 1e-12); near("inflation, cash kept", f.left, 25e6, 1e-6); near("inflation, lost", f.lost, 0.75, 1e-12);
