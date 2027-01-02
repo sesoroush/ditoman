@@ -2,6 +2,14 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-03 · Calm in wartime: stress, decisions, rebuilding (Claude, project chat)
+
+- New FA/EN page, PDF and images: calm-in-wartime-stress-decisions-rebuilding. Explicit order of the manager, 2 Jan 2027, 07:49 Lisbon, on the morning of the new attacks: a guide on staying calm, not deciding in haste, household and small-business steps, companies that came out of hard times, six recent books. No politics, no blame, no investment advice.
+- Linked with the sister report of the same morning (what-is-war-economy-history-cost-lessons-iran, CL-2027-01-02-02); the two use the same figure for the cost of war (AER 2026).
+- The manager's line "war also creates opportunity" is carried as "people create the opportunity": on a day with casualties the headline does not say that war is an opportunity.
+- Photo: Damavand before sunrise, Safa.daneshvar, CC BY-SA 4.0, archive (2017). Tags set by hand in data/tags.json. If the page is rebuilt with build_article.py, run after_build.py of the same folder.
+- Telegram: one post after the page is live. Instagram: nothing.
+
 ## 2027-01-02 · CL-2027-01-02-02 · What is a war economy: a bill left open for 61 years (Claude, project chat)
 
 - New FA/EN page, PDF and images: what-is-war-economy-history-cost-lessons-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
