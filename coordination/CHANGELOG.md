@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-04 · Backup heating, news or editorial, and a 25% recession risk (Claude, project chat)
+
+- New FA/EN page, PDF and images: backup-heating-home-iran-kerosene-electric-gas-safety news-analysis-or-editorial-five-signs-ten-seconds recession-probability-25-percent-2027-how-to-read (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29 Lisbon: war-related news is allowed when it is not against Iran and raises no legal problem, told from the economic side and with hope. Inputs of the morning: kerosene heaters, a newspaper editorial (made into a news-literacy guide), The Economist on 2027. No picture or place of any strike.
+
 ## 2027-01-02 · CL-2027-01-02-03 · Calm in wartime: stress, decisions, rebuilding (Claude, project chat)
 
 - New FA/EN page, PDF and images: calm-in-wartime-stress-decisions-rebuilding. Explicit order of the manager, 2 Jan 2027, 07:49 Lisbon, on the morning of the new attacks: a guide on staying calm, not deciding in haste, household and small-business steps, companies that came out of hard times, six recent books. No politics, no blame, no investment advice.
