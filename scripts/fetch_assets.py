@@ -23,8 +23,12 @@ for line in (ROOT / "assets/fetch.txt").read_text(encoding="utf-8").splitlines()
             (OUT / f"full-{key}.jpg").write_bytes(get(ii.get("thumburl") or ii["url"]))
             idx["full-" + key] = dict(title=p["title"], page=ii["descriptionurl"], meta={k: strip(v.get("value") if isinstance(v.get("value"), str) else str(v.get("value"))) for k, v in ii["extmetadata"].items()})
             continue
-        r = json.loads(get(api + "500&generator=search&gsrnamespace=6&gsrlimit=24&gsrsearch=" + urllib.parse.quote(q + " filetype:bitmap")))
-        n = 0
+        if any(k.startswith(key + "-") for k in idx): continue
+        for k in range(4):
+          r = json.loads(get(api + "500&generator=search&gsrnamespace=6&gsrlimit=24&gsrsearch=" + urllib.parse.quote(q + " filetype:bitmap")))
+          if (r.get("query") or {}).get("pages"): break
+          print("EMPTY", key, str(r)[:200]); time.sleep(15)
+        time.sleep(2); n = 0
         for p in sorted((r.get("query") or {}).get("pages", {}).values(), key=lambda x: x.get("index", 99)):
             ii = p["imageinfo"][0]; m = ii.get("extmetadata", {}); lic = strip((m.get("LicenseShortName") or {}).get("value"))
             if ii["width"] < 1600 or ii["height"] > ii["width"] * .95 or not re.match(r"(CC BY|CC0|Public domain|PDM|No restrictions)", lic) or re.search("NC|ND", lic): continue
