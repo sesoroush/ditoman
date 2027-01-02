@@ -2,6 +2,16 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-06 · Gold in 2027: three paths, eight crises, twenty years of the dollar (Claude, project chat)
+
+- New FA/EN page, PDF and images: gold-2027-war-dollar-crypto-outlook. Explicit order of the manager, 2 Jan 2027, 07:55 Lisbon, with a picture of The Economic Times: a complete report on gold, the new round of conflict, the 2027 outlook, twenty years of the dollar, tomorrow's needs, and gold beside crypto and other markets.
+- War only through its effect on prices: no judgement, the parties are not named, no advice to buy or sell. The World Gold Council's ranges are called scenarios (it gives no probabilities); the dollar figures are our multiplication of its percentages by $3,653.
+- Own calculations from `market/series` (TGJU closing prices): eight-crisis test, returns over 1, 5, 10 and 20 years, gold/Bitcoin correlation, the dollar by three rulers. Charts: `charts.py` in the source folder. If the page is rebuilt with build_article.py, run `after_build.py` of the same folder (alt texts, table and chart sizes).
+- The Iranian prices in section 8 are a snapshot of 2 January and carry their hour. To revisit: 27 January (Fed decision), 17 March (Fed decision), and when the council publishes its full-year 2026 demand figures.
+- Photos: "Pouring gold", Allen Drebert, La Luz mine, Nicaragua, 1957 to 1961, and West Point gold bars, US Mint, 2011; both public domain, archive.
+- One link to the report added to the reading lists of gold-vs-bitcoin-full-comparison, gold-2026-one-metal-two-economies-iran and central-bank-rate-decision-dates-2027-calendar. Nothing else changed on them.
+- Telegram: one post after the page is live. Instagram: nothing.
+
 ## 2027-01-02 · CL-2027-01-02-05 · Panic buying, oil in three wars, and the way to compensation (Claude, project chat)
 
 - New FA/EN page, PDF and images: how-fear-empties-shelves-panic-buying-osaka-tehran day-war-began-oil-fell-lessons-three-wars war-damage-compensation-home-car-steps-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
