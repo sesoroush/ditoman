@@ -2,6 +2,12 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-DRONES · The economics of drone war: a $500 drone, a $4m missile (Claude, project chat)
+
+- New FA/EN page, PDF, chart and images: drone-war-economics-million-drones-iran. Explicit order of the manager, 2 Jan 2027, from a Middle East Eye post: war seen from the economic side only, facts with sources, Iran's part in low-cost drones, and the wording «رژیم صهیونیستی» / "the Zionist regime" in the text (source titles keep their own names). An exception to the coverage rules for this page, not a new rule.
+- Chart: `data/series/standalone/drone-war-economics-million-drones-iran/charts.py`; after `build_article.py` run `after_build.py` of the same folder. Credit line: «تولید محتوا: تحریریه دیتومان».
+- Rollback: revert this commit.
+
 ## 2027-01-02 · CL-2027-01-02-10 · The family 72-hour bag: two lists, not a warehouse (Claude, project chat)
 
 - New FA/EN page, PDF and images: family-72-hour-bag-two-lists-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
