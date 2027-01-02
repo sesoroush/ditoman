@@ -75,7 +75,7 @@ The figures say that small work starts soon and large work needs patience. For f
 
 ## 9. Businesses
 
-Shops and workshops are registered too; just say "business" for the kind of unit. After the 40-day war, 450 of 1,013 damaged industrial units were back at work by October. On the very first day save four things: the stock list, the invoices of your machines, the staff insurance list and the money owed to you. Keep a copy away from the workplace.
+Shops and workshops are registered too; just say "business" for the kind of unit. After the 40-day war, 450 of 1,013 damaged industrial units were back at work by November. On the very first day save four things: the stock list, the invoices of your machines, the staff insurance list and the money owed to you. Keep a copy away from the workplace.
 
 ## Ditoman's view
 

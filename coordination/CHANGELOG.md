@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-07 · How the US Congress can stop a war, Iran's flare gas, a caretaker at the UN and Shazand Petrochemical (Claude, project chat)
+
+- New FA/EN page, PDF and images: how-us-congress-can-stop-a-war-three-tools-calendar un-caretaker-secretary-general-succession-lessons-family-business iran-flare-gas-capture-7-to-18-million-cubic-metres-value shazand-petrochemical-what-it-makes-how-plants-return (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29: war-related items from an economic, hopeful angle; nothing on hits, places or military details. Shazand Petrochemical gets its own company record with two-way links; the English compensation guide says by November (source: Aban).
+
 ## 2027-01-02 · CL-2027-01-02-06 · Gold in 2027: three paths, eight crises, twenty years of the dollar (Claude, project chat)
 
 - New FA/EN page, PDF and images: gold-2027-war-dollar-crypto-outlook. Explicit order of the manager, 2 Jan 2027, 07:55 Lisbon, with a picture of The Economic Times: a complete report on gold, the new round of conflict, the 2027 outlook, twenty years of the dollar, tomorrow's needs, and gold beside crypto and other markets.
