@@ -171,7 +171,7 @@ def page(L, shell_head, shell_tail, prev_slug, next_slug):
 <div class="meta-grid">
 <div class="meta-box"><span lang="en">Level</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">سطح</span><strong lang="en">Beginner</strong><strong lang="fa" dir="rtl" style="display:block">مقدماتی</strong></div>
 <div class="meta-box"><span lang="en">Reading Time</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">زمان مطالعه</span><strong lang="en">{minutes} Minutes</strong><strong lang="fa" dir="rtl" style="display:block">{fa_num(minutes)} دقیقه</strong></div>
-<div class="meta-box"><span lang="en">Learning Points</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">امتیاز یادگیری</span><strong lang="en">20 LP</strong><strong lang="fa" dir="rtl" style="display:block">۲۰ امتیاز</strong></div>
+<div class="meta-box"><span lang="en">Step</span><span lang="fa">قدم</span><strong lang="en">{n}</strong><strong lang="fa">{fa_num(n)}</strong></div>
 <div class="meta-box"><span lang="en">Quiz</span><span lang="fa" dir="rtl" style="letter-spacing:0;text-transform:none">آزمونک</span><strong lang="en">{len(L["quiz"])} Questions</strong><strong lang="fa" dir="rtl" style="display:block">{fa_num(len(L["quiz"]))} پرسش</strong></div>
 </div>
 </div>
@@ -294,7 +294,6 @@ def enrich(s,L):
         credit.append(f'<p class="lz-by" lang="{lang}" {d}>{cap} {lab} · <a href="{html.escape(pic["url"],quote=True)}"><bdi>{esc(pic["author"])}</bdi></a> · <a href="{html.escape(pic["license_url"],quote=True)}"><bdi>{esc(pic["license"])}</bdi></a></p>')
     s=re.sub(r'<div class="hero-image">.*?</div>',lambda _: '<div class="hero-image">'+''.join(images)+''.join(credit)+'</div>',s,count=1,flags=re.S)
     s=s.replace('Reading Time','Lesson and practice').replace('زمان مطالعه','درس و تمرین')
-    s=re.sub(r'<div class="meta-box"><span lang="en">Learning Points</span>.*?</div>',lambda _:f'<div class="meta-box"><span lang="en">Step</span><span lang="fa">قدم</span><strong lang="en">{L["step"]}</strong><strong lang="fa">{fa_num(L["step"])}</strong></div>',s,count=1,flags=re.S)
     s=s.replace('New lessons are announced first on Ditoman\'s channels.','Continue along the learning path.').replace('درس‌های تازه اول در کانال‌های دیتومان معرفی می‌شوند.','یادگیری را در همین مسیر ادامه دهید.')
     for j,lang in enumerate(("en","fa")):
         link=L["related"]["links"][0]

@@ -9,10 +9,13 @@ build.py calls finish() too, so a lesson built again keeps all of this. Running 
 
 What it does to lessonNN.html (the bilingual source; the English and other editions are made from it as usual):
   style      figures, tables, answers and buttons come from lesson.css instead of two style blocks in every page
-  pictures   Persian description on the Persian page, sizes on every cover
+  pictures   a licensed photo from credits100.json at the top (number 100 + lesson); a lesson without one keeps its drawn cover,
+             with a Persian description on the Persian page and its size
   quiz       the answer opens under "Show answer"; lessons 3 and 4 have real questions; in lessons 24-50 the right
              option is no longer always the first one
   next       Previous and Next follow the learning paths of learn.html, not the lesson number
+  step       the third box under the title is the lesson's step on the learning path (lessons 1-50 showed "learning
+             points" there, which nothing counted; removed on the manager's word, 2 January 2027)
   links      links.json: reports, a book, a company or an Iran page, a free tool, and the exercise of the Learning Lab
   progress   lesson.js: "I have read this lesson", kept in the reader's own browser
   search     learn-keys.json, the key ideas behind the search box of learn.html (from keys.json and scripts/meta.json)
@@ -150,10 +153,29 @@ def h1_fa(s):
     raise ValueError("no Persian heading")
 
 
+def photo(n):
+    """The real, licensed photo of lesson n: photos/learn100/p<100+n>.jpg, described in credits100.json. No words stand on it, so
+    every language shows the same file. Lessons 51-100 get theirs in build.py; lessons 1-50 from here, as soon as credits100.json
+    has the number (the older drawn covers stay in the repository, no page shows them)."""
+    c = context()["credits"].get(str(100 + n))
+    if n > 50 or not c:
+        return None
+    img = "".join(f'<img lang="{lang}" src="photos/learn100/p{100 + n}.jpg" width="1600" height="900" alt="{html.escape(c["alt"][j], quote=True)}" style="width:100%;height:auto">'
+                  for j, lang in enumerate(("en", "fa")))
+    who = (f'<!--i18n:keep--><a href="{html.escape(c["url"], quote=True)}"><bdi>{esc(c["author"])}</bdi></a> · '
+           f'<a href="{html.escape(c["license_url"], quote=True)}"><bdi>{esc(c["license"])}</bdi></a><!--/i18n:keep-->')
+    by = "".join(f'<p class="lz-by" lang="{lang}" dir="{d}">{FULL}{esc(c["caption"][j])} {END}{cut} · {who}</p>'
+                 for j, (lang, d, cut) in enumerate((("en", "ltr", "Cropped to 16:9"), ("fa", "rtl", "برش افقی"))))
+    return f'<div class="hero-image">{img}{by}</div>'
+
+
 def pictures(s, n):
     m = re.search(r'<div class="hero-image">.*?</div>', s, re.S)
     if not m or n > 50:
         return s
+    new = photo(n)
+    if new:
+        return s[:m.start()] + new + s[m.end():]
     alt_fa = html.escape(f"جلد درس {fa_num(n)} دیتومان: {h1_fa(s)}", quote=True)
 
     def one(t):
@@ -350,6 +372,16 @@ def steps(s, n, seq):
     return s[:hits[0].start()] + new + "".join(s[hits[k].end():(hits[k + 1].start() if k + 1 < len(hits) else len(s))] for k in range(len(hits)))
 
 
+# ---------------------------------------------------------------- the third box under the title
+def step(s, k):
+    """k: the lesson's place in the reading order of learn.html, the number its card shows there."""
+    s = re.sub(r'(<div class="meta-box">\s*)<span lang="en">(?:Learning Points|Step)</span>.*?</div>',
+               lambda m: f'{m.group(1)}<span lang="en">Step</span><span lang="fa">قدم</span><strong lang="en">{k}</strong><strong lang="fa">{fa_num(k)}</strong></div>', s, count=1, flags=re.S)
+    # lessons 1-5: the two languages stand in two boxes
+    s = re.sub(r'(<div class="meta-box">\s*<span[^>]*>)(?:Learning Points|Step)(</span>\s*<strong>)[^<]*(</strong>)', lambda m: f"{m.group(1)}Step{m.group(2)}{k}{m.group(3)}", s, count=1)
+    return re.sub(r'(<div class="meta-box">\s*<span[^>]*>)(?:امتیاز یادگیری|قدم)(</span>\s*<strong>)[^<]*(</strong>)', lambda m: f"{m.group(1)}قدم{m.group(2)}{fa_num(k)}{m.group(3)}", s, count=1)
+
+
 # ---------------------------------------------------------------- links into the rest of the site
 KIND = {"report": ("Report", "گزارش"), "book": ("Book", "خلاصه‌ی کتاب"), "company": ("Company", "شرکت"), "tool": ("Free tool", "ابزار رایگان"),
         "iran": ("Iran Navigator", "ایران نویگیتر"), "page": ("On Ditoman", "در دیتومان"), "lab": ("Exercise", "تمرین عملی")}
@@ -440,7 +472,7 @@ _ctx = {}
 def context():
     if not _ctx:
         lab = HERE / "lab_cases.json"
-        _ctx.update(seq=order(), idx=index(), links=json.loads((HERE / "links.json").read_text(encoding="utf-8")),
+        _ctx.update(seq=order(), idx=index(), credits=json.loads((HERE / "credits100.json").read_text(encoding="utf-8")), links=json.loads((HERE / "links.json").read_text(encoding="utf-8")),
                     labs=json.loads(lab.read_text(encoding="utf-8"))["lessons"] if lab.exists() and (ROOT / f"{LAB}.html").exists() else {})
     return _ctx
 
@@ -453,7 +485,7 @@ def finish(s, n):
     if n == 4:
         s = quiz4(s)
     s = mix(answers(s, n), n)
-    s = steps(s, n, c["seq"])
+    s = step(steps(s, n, c["seq"]), c["seq"].index(n) + 1)
     return onward(s, n, c["idx"], c["links"], c["labs"])
 
 

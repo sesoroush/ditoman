@@ -40,6 +40,8 @@ import time
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 
+import pdf_links
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / "scripts" / "media-slim.json"
 MIN_SAVING = 0.15
@@ -426,6 +428,8 @@ def do_pdf(rel, write=True):
     try:
         if b"c2pa" in p.read_bytes().lower() or has_credentials(p):
             return rel, size, size, "kept: signed Content Credentials"
+        if write and any(pdf_links.fix(p)):   # made by an older copy of make_pdf.py: links into the folder of that computer
+            size = p.stat().st_size
         sizes = drawn_sizes(p)
         with pikepdf.open(p) as pdf:
             if pdf.is_encrypted:

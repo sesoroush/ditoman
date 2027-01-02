@@ -14,7 +14,7 @@ import base64, io, json, pathlib, re, sys, tempfile
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
-import media_slim
+import media_slim, pdf_links
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "pdf"
@@ -111,7 +111,9 @@ def build(slug, play):
     pg.close()
     if not d:
         print("skip (no #fa-content):", slug); return None
-    body = d["body"]
+    # the page is opened from disk: a link to another Ditoman page gets its public address, one without a page is left as words
+    site = lambda m: (lambda u: f'href="{u}"' if u else "")(pdf_links.public(m[1]))
+    body = re.sub(r'href="(file:[^"]+)"', site, d["body"])
     body = re.sub(r"<blockquote>(.*?)</blockquote>", r'<p class="lead">\1</p>', body, count=1, flags=re.S)
     body = re.sub(r"≈\s*([۰-۹])", r"حدود \1", body)
     body = re.sub(r'(<span class="check-number">)([0-9۰-۹]+)\.(</span>)', r"\1\2 –\3", body)
