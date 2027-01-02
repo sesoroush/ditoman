@@ -2,6 +2,15 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-LEARN2 · Learning section: second check, and the way back from the calculators to the lessons (Claude, on the manager's order of 2 Jan, 10:01 Lisbon; FREEZE exception)
+
+- Order: the same nine points as Issues #98 and #100. Most of them went live with CL-2027-01-01-LEARN; this entry is the independent check of that work and what was still missing.
+- 19 calculators (FA/EN): one line of text at the end of the explanation leads to one or two lessons on the same idea (loan: lessons 19 and 24; gold: 18 and 49; payroll: 22 and 74 ...). 13 of them had no link to a lesson. Source: `LEARN` and `learn_line()` in `scripts/build_tools.py`. No new box, menu, colour or file.
+- Search of the Learn page: everyday words that found nothing (password, supply chain, mining, rumour, management, farming, transport, robot) now find their lesson: `scripts/lessons/keys.json`, `learn-keys.json`.
+- Checked again, no change needed: 204 pages (100 lessons, Learn, Learning Lab, FA/EN): titles and descriptions unique, one H1, canonical, hreflang, share picture, structured data, every picture and inside link present, no two lessons with one cover; at 390 px no page wider than the screen, no text under 11.5 px, every answer closed, no script error; right answers the same in Persian and English; reading progress and "Continue" work. `finish.py --check`: 0.
+- Not touched, waiting for the manager: the "learning points" label of lessons 1-50, the drawn covers of lessons 1-50, the outside sources of the lessons.
+- Rollback: revert this commit.
+
 ## 2027-01-02 · CL-2027-01-02-08 · Medicine at home in war days, a ship's war insurance and pay when a workplace closes (Claude, project chat)
 
 - New FA/EN page, PDF and images: medicine-at-home-war-days-how-much-iran ship-war-risk-insurance-hormuz-how-it-reaches-shelves war-closed-workplace-wages-unemployment-insurance-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.

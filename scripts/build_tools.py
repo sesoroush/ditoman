@@ -101,7 +101,7 @@ STAMP = '<p class="ft-stamp" data-rates-stamp></p>'
 RATE_HINT = ("با نرخ روز پر می‌شود؛ می‌توانید عوضش کنید.", "Filled in with today's rate; you can change it.")
 
 
-def how(parts):
+def how(parts, learn=""):
     out = []
     for p in parts:
         kind = p[0]
@@ -115,7 +115,46 @@ def how(parts):
             out.append('<div class="ft-fx">' + t(p[1], p[2]) + "</div>")   # a div: build_links.py adds its cross-links to <p> only
         elif kind == "ul":
             out.append("<ul>" + "".join("<li>" + t(fa, en) + "</li>" for fa, en in p[1]) + "</ul>")
-    return '<div class="ft-how">' + "".join(out) + "</div>"
+    return '<div class="ft-how">' + "".join(out) + learn + "</div>"
+
+
+# The lesson that explains the idea behind a calculator (2 Jan 2027): one line at the end of the text, no new element.
+LESSON = {
+    12: ("چرا پول ما هر سال قدرت خریدش را از دست می‌دهد؟", "Why does money lose its buying power?"),
+    15: ("چرا فرستادن پول به یک کشور دیگر هنوز سخت و گران است؟", "Why is sending money abroad still slow and expensive?"),
+    18: ("طلا، دلار یا بیت‌کوین؛ فرقشان برای پس‌انداز چیست؟", "Gold, dollars or Bitcoin: how do they differ for saving?"),
+    19: ("خرید امروز، پرداخت فردا؛ فرصت یا تله‌ی بدهی؟", "Buy today, pay tomorrow: opportunity or debt trap?"),
+    22: ("پول ماهانه‌ام کجا می‌رود؟", "Where does my monthly money go?"),
+    23: ("چقدر پول باید همیشه در دسترس باشد؟", "How much money should always be within reach?"),
+    24: ("سود بانکی چطور حساب می‌شود؟", "How is bank interest calculated?"),
+    25: ("نرخ ارز از کجا می‌آید؟", "Where does an exchange rate come from?"),
+    38: ("خرید پله‌ای: آیا تقسیم خرید در زمان کمکی می‌کند؟", "Buying in steps: does spreading a purchase over time help?"),
+    40: ("سهام، اوراق و صندوق به زبان ساده", "Stocks, bonds and funds, in plain words"),
+    49: ("هزینه‌های پنهان: کارمزد، اسپرد و لغزش قیمت", "Hidden costs: fees, spread and slippage"),
+    64: ("چرا شرکت سودده برای پرداخت کرایه پول ندارد؟", "Profit vs cash flow: why cash runs short"),
+    69: ("چقدر به یک تأمین‌کننده وابسته‌ایم؟", "Supplier dependence: the risk of one source"),
+    74: ("چطور میانگین بالا می‌رود و حقوق بیشتر افراد ثابت می‌ماند؟", "Mean vs median: reading average pay"),
+    75: ("چرا تورم من با تورم دیگری فرق دارد؟", "Personal inflation: why mine differs"),
+    77: ("هزینه‌ی فرصت یک واگن باری چقدر است؟", "Opportunity cost, with a freight wagon"),
+}
+LEARN = {
+    "currency-converter": (25, 49), "gold-calculator": (18, 49), "gold-unit-converter": (18,), "coin-bubble-calculator": (18,),
+    "loan-calculator": (19, 24), "deposit-calculator": (24, 12), "rent-deposit-calculator": (77, 24), "installment-calculator": (19, 64),
+    "savings-goal-calculator": (23, 12), "inflation-calculator": (75, 12), "salary-tax-calculator": (22, 74), "payroll-calculator": (22, 74),
+    "eidi-severance-calculator": (23, 22), "trade-calculator": (49, 38), "capital-increase-calculator": (40,), "treasury-yield-calculator": (40, 24),
+    "remittance-calculator": (15, 49), "import-cost-calculator": (25, 69), "cheque-date-calculator": (64,),
+}
+
+
+def learn_line(slug):
+    """Kept as text of its own: links to lesson pages that exist in Persian and English."""
+    ns = LEARN.get(slug, ())
+    if not ns:
+        return ""
+    a = lambda i, k, q: q[0] + '<a href="lesson%02d.html">' % i + LESSON[i][k] + "</a>" + q[1]   # build of the English twin turns the address into .en.html
+    fa = ("درس کوتاه درباره‌ی همین موضوع: " if len(ns) == 1 else "دو درس کوتاه درباره‌ی همین موضوع: ") + " و ".join(a(i, 0, "«»") for i in ns)
+    en = ("A short lesson on this: " if len(ns) == 1 else "Two short lessons on this: ") + " and ".join(a(i, 1, "“”") for i in ns)
+    return '<p class="ft-learn">' + t(fa, en) + "</p>"
 
 
 NOTE = ("<b>این ابزار ماشین‌حساب است، نه توصیه‌ی مالی.</b> عددها برآوردند و تصمیم با خود شماست. محاسبه در مرورگر خودتان انجام می‌شود و دیتومان هیچ عددی را که وارد می‌کنید ذخیره یا ارسال نمی‌کند.",
@@ -516,7 +555,7 @@ def tool_page(x):
     others = "".join('<a href="' + o["slug"] + '.html">' + t(*o["name"]) + "</a>" for o in near)
     body = (head([("markets.html", ("اقتصاد و بازار", "Economy &amp; Markets")), (HUB, ("ابزارهای مالی", "Financial tools")), (None, x["name"])],
                  ("ابزارهای مالی دیتومان", "Ditoman financial tools"), x["h1"], x["lede"])
-            + x["app"]() + how(x["how"]) + '<div class="ft-note">' + t(*NOTE) + "</div>"
+            + x["app"]() + how(x["how"], learn_line(x["slug"])) + '<div class="ft-note">' + t(*NOTE) + "</div>"
             + '<h2 class="ft-sec">' + t("ابزارهای دیگر", "More tools") + '</h2><nav class="ft-more" aria-label="tools">' + others
             + '<a href="' + HUB + '">' + t("همه‌ی ابزارها", "All tools") + "</a></nav>")
     return F.shell(x["slug"] + ".html", x["title"][0], x["title"][1], x["desc"][0], wrap(body), active="markets", desc_en=x["desc"][1])
