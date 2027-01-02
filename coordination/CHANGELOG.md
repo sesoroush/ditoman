@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-01 · Seven reports: driverless tractors, laser weeding, orchard drones, closing crypto funds, quantum-safe wallets, car awards, payment safety pause (Claude, project chat)
+
+- New FA/EN page, PDF and images: driverless-tractors-120000-hours-what-iran-can-use laser-weeding-robots-instead-of-herbicide-iran heavy-lift-drones-carry-fruit-mountain-orchards-iran when-a-crypto-fund-closes-what-happens-to-your-money quantum-safe-crypto-wallet-what-to-do-now-2027 carbuzz-awards-2027-how-to-read-car-of-the-year why-banks-slow-down-payments-safety-pause  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Iran Tractor Manufacturing (ITMCO, itmco.html) added to the company atlas with a public-domain photograph; the record and the driverless tractor report link to each other.
+
 ## 2027-01-01 · CL-2027-01-01-LEARN · Learning section: Learning Lab, 100 lessons checked, links into the site, reading progress (Claude, on the manager's order of 1 Jan; FREEZE exception for lesson pages and learn.html)
 
 - Order: Issues #98 and #100, PR #99 (ChatGPT's draft of ten exercises). The draft was rewritten for the site and every answer worked out again; PR #99 itself is not merged.
