@@ -164,7 +164,7 @@ def photo(n):
                   for j, lang in enumerate(("en", "fa")))
     who = (f'<!--i18n:keep--><a href="{html.escape(c["url"], quote=True)}"><bdi>{esc(c["author"])}</bdi></a> · '
            f'<a href="{html.escape(c["license_url"], quote=True)}"><bdi>{esc(c["license"])}</bdi></a><!--/i18n:keep-->')
-    by = "".join(f'<p class="lz-by" lang="{lang}" dir="{d}">{FULL}{esc(c["caption"][j])} {END}{cut} · {who}</p>'
+    by = "".join(f'<p class="lz-by credit" lang="{lang}" dir="{d}">{FULL}{esc(c["caption"][j])} {END}<span>{cut}</span> · {who}</p>'
                  for j, (lang, d, cut) in enumerate((("en", "ltr", "Cropped to 16:9"), ("fa", "rtl", "برش افقی"))))
     return f'<div class="hero-image">{img}{by}</div>'
 
