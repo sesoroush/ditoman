@@ -2,6 +2,49 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-08 · Medicine at home in war days, a ship's war insurance and pay when a workplace closes (Claude, project chat)
+
+- New FA/EN page, PDF and images: medicine-at-home-war-days-how-much-iran ship-war-risk-insurance-hormuz-how-it-reaches-shelves war-closed-workplace-wages-unemployment-insurance-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29: war-related items from an economic, hopeful angle. The tanker picture in the desk item is AI-made and is not used; the claim is given with both sides' accounts.
+
+## 2027-01-02 · CL-2027-01-02-07 · How the US Congress can stop a war, Iran's flare gas, a caretaker at the UN and Shazand Petrochemical (Claude, project chat)
+
+- New FA/EN page, PDF and images: how-us-congress-can-stop-a-war-three-tools-calendar un-caretaker-secretary-general-succession-lessons-family-business iran-flare-gas-capture-7-to-18-million-cubic-metres-value shazand-petrochemical-what-it-makes-how-plants-return (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29: war-related items from an economic, hopeful angle; nothing on hits, places or military details. Shazand Petrochemical gets its own company record with two-way links; the English compensation guide says by November (source: Aban).
+
+## 2027-01-02 · CL-2027-01-02-06 · Gold in 2027: three paths, eight crises, twenty years of the dollar (Claude, project chat)
+
+- New FA/EN page, PDF and images: gold-2027-war-dollar-crypto-outlook. Explicit order of the manager, 2 Jan 2027, 07:55 Lisbon, with a picture of The Economic Times: a complete report on gold, the new round of conflict, the 2027 outlook, twenty years of the dollar, tomorrow's needs, and gold beside crypto and other markets.
+- War only through its effect on prices: no judgement, the parties are not named, no advice to buy or sell. The World Gold Council's ranges are called scenarios (it gives no probabilities); the dollar figures are our multiplication of its percentages by $3,653.
+- Own calculations from `market/series` (TGJU closing prices): eight-crisis test, returns over 1, 5, 10 and 20 years, gold/Bitcoin correlation, the dollar by three rulers. Charts: `charts.py` in the source folder. If the page is rebuilt with build_article.py, run `after_build.py` of the same folder (alt texts, table and chart sizes).
+- The Iranian prices in section 8 are a snapshot of 2 January and carry their hour. To revisit: 27 January (Fed decision), 17 March (Fed decision), and when the council publishes its full-year 2026 demand figures.
+- Photos: "Pouring gold", Allen Drebert, La Luz mine, Nicaragua, 1957 to 1961, and West Point gold bars, US Mint, 2011; both public domain, archive.
+- One link to the report added to the reading lists of gold-vs-bitcoin-full-comparison, gold-2026-one-metal-two-economies-iran and central-bank-rate-decision-dates-2027-calendar. Nothing else changed on them.
+- Telegram: one post after the page is live. Instagram: nothing.
+
+## 2027-01-02 · CL-2027-01-02-05 · Panic buying, oil in three wars, and the way to compensation (Claude, project chat)
+
+- New FA/EN page, PDF and images: how-fear-empties-shelves-panic-buying-osaka-tehran day-war-began-oil-fell-lessons-three-wars war-damage-compensation-home-car-steps-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29 Lisbon: war-related news is allowed when it is not against Iran and raises no legal problem, told from the economic side and with hope. Practical guides for the home economy in war days. No picture or place of any strike, no price forecast.
+
+## 2027-01-02 · CL-2027-01-02-04 · Backup heating, news or editorial, and a 25% recession risk (Claude, project chat)
+
+- New FA/EN page, PDF and images: backup-heating-home-iran-kerosene-electric-gas-safety news-analysis-or-editorial-five-signs-ten-seconds recession-probability-25-percent-2027-how-to-read (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29 Lisbon: war-related news is allowed when it is not against Iran and raises no legal problem, told from the economic side and with hope. Inputs of the morning: kerosene heaters, a newspaper editorial (made into a news-literacy guide), The Economist on 2027. No picture or place of any strike.
+
+## 2027-01-02 · CL-2027-01-02-03 · Calm in wartime: stress, decisions, rebuilding (Claude, project chat)
+
+- New FA/EN page, PDF and images: calm-in-wartime-stress-decisions-rebuilding. Explicit order of the manager, 2 Jan 2027, 07:49 Lisbon, on the morning of the new attacks: a guide on staying calm, not deciding in haste, household and small-business steps, companies that came out of hard times, six recent books. No politics, no blame, no investment advice.
+- Linked with the sister report of the same morning (what-is-war-economy-history-cost-lessons-iran, CL-2027-01-02-02); the two use the same figure for the cost of war (AER 2026).
+- The manager's line "war also creates opportunity" is carried as "people create the opportunity": on a day with casualties the headline does not say that war is an opportunity.
+- Photo: Damavand before sunrise, Safa.daneshvar, CC BY-SA 4.0, archive (2017). Tags set by hand in data/tags.json. If the page is rebuilt with build_article.py, run after_build.py of the same folder.
+- Telegram: one post after the page is live. Instagram: nothing.
+
+## 2027-01-02 · CL-2027-01-02-02 · What is a war economy: a bill left open for 61 years (Claude, project chat)
+
+- New FA/EN page, PDF and images: what-is-war-economy-history-cost-lessons-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Explicit order of the manager, 2 Jan 2027, for his own PDF on war economy: history, money, recovery; no judgement on any war, country or asset of today.
+
 ## 2027-01-02 · CL-2027-01-02-01 · Seven reports: driverless tractors, laser weeding, orchard drones, closing crypto funds, quantum-safe wallets, car awards, payment safety pause (Claude, project chat)
 
 - New FA/EN page, PDF and images: driverless-tractors-120000-hours-what-iran-can-use laser-weeding-robots-instead-of-herbicide-iran heavy-lift-drones-carry-fruit-mountain-orchards-iran when-a-crypto-fund-closes-what-happens-to-your-money quantum-safe-crypto-wallet-what-to-do-now-2027 carbuzz-awards-2027-how-to-read-car-of-the-year why-banks-slow-down-payments-safety-pause  (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
