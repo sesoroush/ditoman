@@ -2,6 +2,11 @@
 
 این فایل سیستم ثبت تغییرات Claude برای بازبینی ChatGPT است. کارهای روزمره‌ی خودکار (قیمت‌ها، `Update search metadata`، `Update posts feed`، داده‌ی Search Console) اینجا ثبت نمی‌شوند. هر تغییر مهم در کد، طراحی، ساختار، SEO یا سیستم انتشار ثبت می‌شود.
 
+## 2027-01-02 · CL-2027-01-02-08 · Medicine at home in war days, a ship's war insurance and pay when a workplace closes (Claude, project chat)
+
+- New FA/EN page, PDF and images: medicine-at-home-war-days-how-much-iran ship-war-risk-insurance-hormuz-how-it-reaches-shelves war-closed-workplace-wages-unemployment-insurance-iran (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
+- Manager's order of 2 January 2027, 08:29: war-related items from an economic, hopeful angle. The tanker picture in the desk item is AI-made and is not used; the claim is given with both sides' accounts.
+
 ## 2027-01-02 · CL-2027-01-02-07 · How the US Congress can stop a war, Iran's flare gas, a caretaker at the UN and Shazand Petrochemical (Claude, project chat)
 
 - New FA/EN page, PDF and images: how-us-congress-can-stop-a-war-three-tools-calendar un-caretaker-secretary-general-succession-lessons-family-business iran-flare-gas-capture-7-to-18-million-cubic-metres-value shazand-petrochemical-what-it-makes-how-plants-return (news desk items); chosen as the nearest topic inside the editorial framework for desk items that did not fit it (manager's standing rule of 1 Jan 2027). Credit line per the manager's decision of 31 Dec 2026: «تولید محتوا: تحریریه دیتومان» / Produced by the Ditoman newsroom; older pages unchanged.
