@@ -158,6 +158,16 @@ assert "social/new/tg.jpg" not in m.state(), "a picture no page shows takes no r
 assert m.state()["social/new/card.webp"][0] == 1 and m.state()[PICS[0]][0] == 0
 m.switch(); assert m.open_site() == 1
 
+# the JPEG made for the Telegram upload is published only while a page shows it, however new it is (2 Jan 2027)
+assert "social/new/tg.jpg" not in pages_trim.upload_copies(), "a page shows it from the media site"
+(root / "z2.html").write_text('<script data-media>L={"social/new/tg.jpg":"x"}</script>')
+feed_was = (root / "telegram/feed.json").read_text() if (root / "telegram/feed.json").exists() else None
+(root / "telegram").mkdir(exist_ok=True); (root / "telegram/feed.json").write_text('[{"image":"social/new/tg.jpg"}]')
+assert pages_trim.upload_copies() == {"social/new/tg.jpg"}, "the two records are no use"
+(root / "z2.html").write_text('<img src="social/new/tg.jpg">'); assert not pages_trim.upload_copies(), "a page shows it"
+(root / "z2.html").write_text(f'<img src="{BASE2}social/new/tg.jpg">')
+(root / "telegram/feed.json").unlink() if feed_was is None else (root / "telegram/feed.json").write_text(feed_was)
+
 # a list names the 800 px picture, the posts page asks for the 400 px one: both are needed (manager, 30 Dec 2026)
 (root / "editorial/_desk-x").mkdir(parents=True); c["folders"].append("editorial"); conf()
 (root / "_config.yml").write_text('include:\n  - "editorial/_desk-x"\n' + (root / "_config.yml").read_text())

@@ -18,6 +18,9 @@ Manager's decision, 17 Dec 2026 (site over the 1 GB Pages limit):
     published only while a published text file names them. The two-day rules below do not keep them, because Telegram
     uploads them from the repository (photo=@file in .github/workflows/telegram.yml), never from ditoman.com.
 
+  * social/*/tg.jpg, the JPEG copy made for the Telegram upload, follows the same decision (2 Jan 2027): published only
+    while a page or list shows it. The list media_site.py writes into posts.html is a record, not a use.
+
   * the "image" field of telegram/feed.json does not count as a use (manager, 17 Dec 2026): posts.html never shows it;
     it only records which picture went to Telegram. The "thumb" pictures the page does show still count.
   * book jackets (manager, 23 Dec 2026): the originals in assets/books/ are read by the banner builder, not by a page.
@@ -61,6 +64,13 @@ def strict(rel):
     name = rel.rsplit("/", 1)[-1]
     return (rel.startswith("social/") and name in ("tg.png", "post.png")) or \
         (rel.startswith(("press/", "world/")) and name.lower().endswith(".png"))
+
+
+def upload_copies():
+    """social/*/tg.jpg that no published file shows, here or at the media site: Telegram gets them from the repository."""
+    return {p.relative_to(ROOT).as_posix() for p in (ROOT / "social").glob("*/tg.jpg")} - media_site.shown()
+
+
 START, END = "  # pages-trim:start (written by scripts/pages_trim.py, do not edit by hand)", "  # pages-trim:end"
 
 
@@ -139,6 +149,7 @@ def plan():
     whole = corpus()
     text = set(re.findall(r"(?:%s)/[^\s\"'()<>,?#\\]+" % "|".join(SCOPE), whole))   # every picture path any file names
     text |= {media_site.small(x) for x in text}   # and the small copy posts.html shows for it
+    upload = upload_copies()
     keep = recent_telegram()
     fresh = recent_commits()
     if fresh is None:
@@ -166,7 +177,11 @@ def plan():
             if not p.is_file():
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if rel in moved:
+            if rel in upload:
+                unused[rel] = p.stat().st_size
+                if rel in fresh or rel in keep:   # a new report: name the file, not its folder; the card may follow any minute
+                    used.add(rel)
+            elif rel in moved:
                 if rel in gone and rel not in keep and rel not in fresh:
                     unused[rel] = p.stat().st_size
                 else:
